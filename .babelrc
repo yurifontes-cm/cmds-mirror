@@ -1,0 +1,38 @@
+{
+    "env": {
+        "development": {
+            "ignore": [
+                "/_templates/",
+                "/css/",
+                "/constants/test.js",
+                "/utils/test/",
+                "/test/",
+                "**/**/*.spec.{js,jsx}"
+            ]
+        }
+    },
+
+    "presets": [
+        [
+            "env",
+            {
+                "modules": false,
+                "useBuiltIns": true,
+                "targets": {
+                    "uglify": true,
+                    "browsers": [
+                        "Chrome >= 60",
+                        "Safari >= 10",
+                        "iOS >= 10",
+                        "Firefox >= 54",
+                        "Edge >= 15"
+                    ]
+                }
+            }
+        ],
+        "react",
+        "stage-3"
+    ],
+
+    "ignore": ["node_modules/**/*"]
+}

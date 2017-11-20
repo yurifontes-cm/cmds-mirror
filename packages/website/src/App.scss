@@ -1,0 +1,63 @@
+@import '~cmds-tokens/index.scss';
+
+body {
+    color: $cmds-g-color-grey-900;
+    font-family: $cmds-g-font-family;
+    margin: 0;
+    font-size: $cmds-g-font-size-small * 1px;
+}
+
+.c-main {
+    display: flex;
+}
+
+.c-nav-logo {
+    padding: 2rem;
+}
+
+.c-nav-sub {
+    color: $cmds-g-color-grey-800;
+    font-size: $cmds-g-font-size-2x-small * 1px;
+    padding-bottom: 1rem;
+}
+
+$c-nav-size: 15rem;
+.c-content {
+    margin-left: $c-nav-size;
+    padding: 1rem;
+}
+
+.c-details {
+    width: 50rem;
+}
+
+.c-nav {
+    padding-top: 1rem;
+    background-color: $cmds-g-color-grey-200;
+    height: 100vh;
+    position: fixed;
+    width: $c-nav-size;
+
+    a {
+        text-decoration: none;
+        color: $cmds-g-color-grey-800;
+    }
+
+    ul {
+        list-style: none;
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    a:focus,
+    a:hover,
+    a.is-active {
+        color: $cmds-g-color-green-400;
+    }
+}
+
+a,
+a:focus,
+a:hover {
+    color: $cmds-g-color-blue-600;
+}
