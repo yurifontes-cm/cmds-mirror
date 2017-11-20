@@ -5,7 +5,7 @@
   "main": "dist/bundle.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "prepublish": "cd ../.. && npm run prepub @cmds-proto/button",
+    "prepublish": "cd ../.. && npm run prepub @cmds/button",
     "storybook": "start-storybook -p 9091",
     "build-storybook": "build-storybook"
   },
