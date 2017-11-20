@@ -3,6 +3,7 @@ import React from 'react';
 // import { Icon } from './../../private';
 // import { objectKeysToString } from './../../../utils';
 import './Button.scss';
+
 // import { ICONS, SPACING_SCALE, STATE_HOOKS } from './../../../constants';
 
 const STATE_HOOKS = Object.freeze({
@@ -89,10 +90,8 @@ const Button = ({
     const classNameButtonTextNode = 'c-button__text';
     // Tag needs to be uppercase to work
     const Tag = url ? 'a' : 'button';
-
     return (
         <Tag
-            {...props}
             className={classList}
             disabled={disabled && !url}
             href={url}

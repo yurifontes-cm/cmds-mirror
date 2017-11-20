@@ -19,7 +19,8 @@ const packages = fs.readdirSync('..').map(key => {
     const name = package['cmds:component'] || key;
     const docPath = path.resolve(__dirname, '../../packages/', key, 'docs');
     const sources = path.join(docPath, 'sources.js');
-    const examples = path.join(docPath, 'examples.js');
+    const exampleFile = path.join(docPath, 'examples.js');
+    const example = fs.statSync(exampleFile).isFile();
 
     const docs = require(sources).map(src => {
         const { file, name } = src;
@@ -31,7 +32,7 @@ const packages = fs.readdirSync('..').map(key => {
                 plugins: ['jsx'],
             }),
         }).code;
-        return Object.assign(docGen.parse(transformed), { name });
+        return Object.assign(docGen.parse(transformed), { name }, { example });
     });
 
     const dist = 'dist';

@@ -34,5 +34,16 @@
         "stage-3"
     ],
 
+    "plugins": [
+        [
+            "module-resolver",
+            {
+                "alias": {
+                    "@cmds": "../../"
+                }
+            }
+        ]
+    ],
+
     "ignore": ["node_modules/**/*"]
 }
