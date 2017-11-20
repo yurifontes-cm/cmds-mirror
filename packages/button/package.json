@@ -1,6 +1,6 @@
 {
-  "name": "@cmds-proto/button",
-  "version": "1.0.6",
+  "name": "@cmds/button",
+  "version": "1.0.0",
   "description": "",
   "main": "dist/bundle.js",
   "scripts": {

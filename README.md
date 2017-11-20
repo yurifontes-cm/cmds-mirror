@@ -1,5 +1,5 @@
-# cmds-proto
->cmds-proto. A prototype for cmds comp library in a monorepo. 
+# cmds
+>cmds. Campaign monitor component library 
 
 ## Prereq
  * Install [node/npm](https://nodejs.org/en/)
