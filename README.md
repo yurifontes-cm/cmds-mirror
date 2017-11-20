@@ -17,8 +17,9 @@ $ npm run storybook
 
 ## Creating a component
 To create a component use this command from the root directory:
-
+```
 $ npm run generate -- -c myComponent
+```
 
 This will create a directory in `/packages` for `myComponent`
 This will create a .jsx, .scss, .spec.js, and index.js file. This will also set up docs and storybook.
