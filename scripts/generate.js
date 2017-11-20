@@ -76,7 +76,7 @@ srcFiles.forEach(inputFile => {
 
     const outFile =
         inputFile.file !== 'index.js'
-            ? `${process.cwd()}/${destination}/${componentName.toLowerCase()}${extension}`
+            ? `${process.cwd()}/${destination}/${componentName}${extension}`
             : `${process.cwd()}/${destination}/${inputFile.file}`;
 
     fs.writeFileSync(outFile, parsed);
