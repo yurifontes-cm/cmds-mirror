@@ -6,7 +6,8 @@
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
         "prepub": "./scripts/prepub.sh",
-        "generate": "node ./scripts/generate.js"
+        "generate": "node ./scripts/generate.js",
+        "help": "node ./scripts/help.js"
     },
     "devDependencies": {
         "chalk": "^2.3.0",

@@ -10,18 +10,18 @@ Run it at the root of the monorepo first and then run it again on the package yo
 $ npm install
 ```
 
-To develop component locally, you may use storybook
+To develop component locally, we use storybook. Additional stories can be defined in `stories/index.js`
 ```
 $ npm run storybook
 ```
 
-If it's a new project and doesn't have storybook setup you can get it yourself
-```
-$ npm -i -g storybook-cli
-```
-```
-$ getstorybook
-```
+## Creating a component
+To create a component use this command from the root directory:
+
+$ npm run generate -- -c myComponent
+
+This will create a directory in `/packages` for `myComponent`
+This will create a .jsx, .scss, .spec.js, and index.js file. This will also set up docs and storybook.
 
 ## Publish
 To see an example of the final dist output you can run
