@@ -1,3 +1,3 @@
-import {Component} from './Component';
+import {{{Name}}} from './Component';
 
-export {Component};
+export {{Name}};

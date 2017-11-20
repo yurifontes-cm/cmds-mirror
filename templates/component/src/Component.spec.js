@@ -4,9 +4,9 @@ import {
     shallow
 } from 'enzyme';
 import React from 'react';
-import {Component} from './Component';
+import {{{Name}}} from './{{Name}}';
 
-describe('Component', () => {
+describe('{{Name}}', () => {
     it('should work', () => {
         expect(true).toBe(true);
     })

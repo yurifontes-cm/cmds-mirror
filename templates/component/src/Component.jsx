@@ -1,13 +1,13 @@
 import React from 'react';
-import './Component.scss';
+import './{{Name}}.scss';
 
-export const Component = ({
+export const {{Name}} = ({
     text = ''
 }) => {
    
     return (
-        <Component {...props}>
+        <{{Name}} {...props}>
             {text}
-        </Component>
+        </{{Name}}>
     );
 };
