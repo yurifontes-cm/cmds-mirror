@@ -3,7 +3,8 @@ const fse = require('fs-extra');
 const path = require('path');
 const handlebars = require('handlebars');
 const minimist = require('minimist');
-const execSync = require('child_process').execSync;
+const chalk = require('chalk');
+const shell = require('shelljs');
 
 const SRC_DIR = './templates/component/src';
 const DEST_DIR = './packages';
@@ -50,6 +51,15 @@ const transformFunc = (data, stringCase) => {
     }));
 };
 
+const copyStories = () => {
+    const input = fs.readFileSync('./templates/storybook/stories/index.js', 'utf8');
+    const parsed = transformFunc(input);
+    const destination = `${DEST_DIR}/${componentName}/stories`;
+    fse.ensureDirSync(destination);
+    const outFile = `${process.cwd()}/${destination}/index.js`;
+    fs.writeFileSync(outFile, parsed);
+}
+
 // Scaffold component files
 srcFiles.forEach(inputFile => {
     const input = fs.readFileSync(`${SRC_DIR}/${inputFile.file}`, 'utf8');
@@ -82,5 +92,31 @@ setupFiles.forEach(inputFile => {
     fs.writeFileSync(outFile, parsed);
 });
 
-console.log(chalk.blue(`New component: ${componentName} created.`));
-// add what to do next
+console.log(
+    chalk.blue(
+        `New component: ${componentName} created. Setting up storybook...`
+    )
+);
+
+// Copy storybook config
+shell.cp(
+    '-R',
+    './templates/storybook/config/',
+    `${DEST_DIR}/${componentName}/.storybook`
+);
+
+
+copyStories();
+
+console.log(
+    chalk.blue(
+        'Storybook setup complete. Installing packages...'
+    )
+);
+
+// install npm modules
+shell.cd(`${DEST_DIR}/${componentName}`);
+shell.exec('npm install');
+
+
+console.log(chalk.blue('Package installation complete.'));

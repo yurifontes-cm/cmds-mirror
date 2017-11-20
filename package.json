@@ -12,7 +12,9 @@
         "chalk": "^2.3.0",
         "fs-extra": "^4.0.2",
         "handlebars": "^4.0.11",
-        "minimist": "^1.2.0"
+        "minimist": "^1.2.0",
+        "progress": "^2.0.0",
+        "shelljs": "^0.7.8"
     },
     "dependencies": {
         "autoprefixer": "^7.1.6",
