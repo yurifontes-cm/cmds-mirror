@@ -2,11 +2,22 @@ const fs = require('fs');
 const fse = require('fs-extra');
 const path = require('path');
 const handlebars = require('handlebars');
-
-const componentName = 'Card';
+const minimist = require('minimist');
+const execSync = require('child_process').execSync;
 
 const SRC_DIR = './templates/component/src';
 const DEST_DIR = './packages';
+
+const argv = minimist(process.argv.slice(2), {
+    alias: {
+        c: 'componentName',
+    },
+    default: {
+        c: 'sample',
+    },
+});
+
+const { componentName } = argv;
 
 const srcFiles = [
     {
@@ -26,14 +37,17 @@ const srcFiles = [
 
 const setupFiles = ['package.json', 'index.js'];
 
-const transformFunc = (data, case) => {
+const transformFunc = (data, stringCase) => {
     const dataString = data.toString('utf8');
 
     const template = handlebars.compile(dataString);
 
-    return interpolation = template({
-        Name: case === 'lowercase' ? componentName.toLowerCase() : componentName,
-    });
+    return (interpolation = template({
+        Name:
+            stringCase === 'lowercase'
+                ? componentName.toLowerCase()
+                : componentName,
+    }));
 };
 
 // Scaffold component files
@@ -41,16 +55,16 @@ srcFiles.forEach(inputFile => {
     const input = fs.readFileSync(`${SRC_DIR}/${inputFile.file}`, 'utf8');
     const parsed = transformFunc(input);
 
-    const extension = inputFile.extension || path.extname(inputFile);
+    const extension = inputFile.extension || path.extname(inputFile.file);
 
-    const destination = `${DEST_DIR}/${componentName}/src`;
+    const destination = `${DEST_DIR}/${componentName.toLowerCase()}/src`;
 
     fse.ensureDirSync(destination);
 
     const outFile =
-        inputFile !== 'index.js'
+        inputFile.file !== 'index.js'
             ? `${process.cwd()}/${destination}/${componentName}${extension}`
-            : `${process.cwd()}/${destination}/${inputFile}`;
+            : `${process.cwd()}/${destination}/${inputFile.file}`;
 
     fs.writeFileSync(outFile, parsed);
 });
@@ -67,3 +81,6 @@ setupFiles.forEach(inputFile => {
     const outFile = `${process.cwd()}/${destination}/${inputFile}`;
     fs.writeFileSync(outFile, parsed);
 });
+
+console.log(chalk.blue(`New component: ${componentName} created.`));
+// add what to do next
