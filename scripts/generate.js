@@ -52,13 +52,16 @@ const transformFunc = (data, stringCase) => {
 };
 
 const copyStories = () => {
-    const input = fs.readFileSync('./templates/storybook/stories/index.js', 'utf8');
+    const input = fs.readFileSync(
+        './templates/storybook/stories/index.js',
+        'utf8'
+    );
     const parsed = transformFunc(input);
     const destination = `${DEST_DIR}/${componentName}/stories`;
     fse.ensureDirSync(destination);
     const outFile = `${process.cwd()}/${destination}/index.js`;
     fs.writeFileSync(outFile, parsed);
-}
+};
 
 // Scaffold component files
 srcFiles.forEach(inputFile => {
@@ -105,18 +108,12 @@ shell.cp(
     `${DEST_DIR}/${componentName}/.storybook`
 );
 
-
 copyStories();
 
-console.log(
-    chalk.blue(
-        'Storybook setup complete. Installing packages...'
-    )
-);
+console.log(chalk.blue('Storybook setup complete. Installing packages...'));
 
 // install npm modules
 shell.cd(`${DEST_DIR}/${componentName}`);
-shell.exec('npm install');
 
+shell.exec('npm install', {async: true});
 
-console.log(chalk.blue('Package installation complete.'));
