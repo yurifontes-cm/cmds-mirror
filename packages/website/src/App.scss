@@ -1,7 +1,11 @@
 @import '~cmds-tokens/index.scss';
 
+$primary: $cmds-g-color-grey-900;
+$primary-light: $cmds-g-color-grey-800;
+$secondary: $cmds-g-color-green-400;
+
 body {
-    color: $cmds-g-color-grey-900;
+    color: $primary;
     font-family: $cmds-g-font-family;
     margin: 0;
     font-size: $cmds-g-font-size-small * 1px;
@@ -16,7 +20,7 @@ body {
 }
 
 .c-nav-sub {
-    color: $cmds-g-color-grey-800;
+    color: $primary-light;
     font-size: $cmds-g-font-size-2x-small * 1px;
     padding-bottom: 1rem;
 }
@@ -27,8 +31,24 @@ $c-nav-size: 15rem;
     padding: 1rem;
 }
 
+.c-tag {
+    display: flex;
+    justify-content: space-between;
+    max-width: 15rem;
+    margin-bottom: 0.5rem;
+}
+.c-tag-label {
+    color: $primary-light;
+}
+
 .c-details {
     width: 50rem;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 400;
 }
 
 .c-nav {
@@ -52,7 +72,7 @@ $c-nav-size: 15rem;
     a:focus,
     a:hover,
     a.is-active {
-        color: $cmds-g-color-green-400;
+        color: $secondary;
     }
 }
 

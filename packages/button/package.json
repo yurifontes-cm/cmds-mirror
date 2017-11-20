@@ -33,6 +33,7 @@
   "devDependencies": {
     "@storybook/addon-actions": "^3.2.15",
     "@storybook/addon-links": "^3.2.15",
-    "@storybook/react": "^3.2.15"
+    "@storybook/react": "^3.2.15",
+    "eslint-config-cm": "^1.0.4"
   }
 }
