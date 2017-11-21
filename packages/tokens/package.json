@@ -1,14 +1,15 @@
 {
-  "name": "@cmds/tokens",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
- "publishConfig": {
-    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-  },
-  "private": false,
-  "license": "ISC"
+    "name": "@cmds/tokens",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC"
 }
