@@ -22,8 +22,8 @@
         "shelljs": "^0.7.8"
     },
     "dependencies": {
-        "@cmds/tokens": "^1.0.1",
-        "@cmds/utils": "^1.0.1",
+        "@cmds/tokens": "^1.0.0",
+        "@cmds/utils": "^1.0.0",
         "@storybook/addon-actions": "^3.2.16",
         "@storybook/addon-links": "^3.2.16",
         "@storybook/react": "^3.2.16",
