@@ -19,11 +19,9 @@ const argv = minimist(process.argv.slice(2), {
     },
 });
 
-const { componentName } = argv;
+const {componentName} = argv;
 
-const formattedComponentName = `${componentName
-    .charAt(0)
-    .toUpperCase()}${componentName.slice(1)}`;
+const formattedComponentName = `${componentName.charAt(0).toUpperCase()}${componentName.slice(1)}`;
 
 const srcFiles = [
     {
@@ -43,7 +41,7 @@ const srcFiles = [
 
 const docFiles = ['examples.js', 'sources.js'];
 
-const setupFiles = ['package.json', 'index.js'];
+const setupFiles = ['package.json'];
 
 const transformFunc = (data, stringCase) => {
     const dataString = data.toString('utf8');
@@ -51,22 +49,18 @@ const transformFunc = (data, stringCase) => {
     const template = handlebars.compile(dataString);
 
     return (interpolation = template({
-        Name:
-            stringCase === 'lowercase'
-                ? formattedComponentName.toLowerCase()
-                : formattedComponentName,
+        Name: stringCase === 'lowercase' ? formattedComponentName.toLowerCase() : formattedComponentName,
     }));
 };
 
 const copyStories = () => {
-    const input = fs.readFileSync(
-        './templates/storybook/stories/index.js',
-        'utf8'
-    );
+    const input = fs.readFileSync('./templates/storybook/stories/index.js', 'utf8');
     const parsed = transformFunc(input);
     const destination = `${DEST_DIR}/${formattedComponentName.toLowerCase()}/stories`;
+
     fse.ensureDirSync(destination);
     const outFile = `${process.cwd()}/${destination}/index.js`;
+
     fs.writeFileSync(outFile, parsed);
 };
 
@@ -82,9 +76,9 @@ srcFiles.forEach(inputFile => {
     fse.ensureDirSync(destination);
 
     const outFile =
-        inputFile.file !== 'index.js'
-            ? `${process.cwd()}/${destination}/${formattedComponentName}${extension}`
-            : `${process.cwd()}/${destination}/${inputFile.file}`;
+        inputFile.file !== 'index.js' ?
+            `${process.cwd()}/${destination}/${formattedComponentName}${extension}` :
+            `${process.cwd()}/${destination}/${inputFile.file}`;
 
     fs.writeFileSync(outFile, parsed);
 });
@@ -96,6 +90,7 @@ docFiles.forEach(file => {
     const parsed = transformFunc(input);
 
     const outFile = `${process.cwd()}/packages/${formattedComponentName.toLowerCase()}/docs/${file}`;
+
     fs.writeFileSync(outFile, parsed);
 });
 
@@ -104,28 +99,19 @@ setupFiles.forEach(inputFile => {
     const input = fs.readFileSync(`./templates/component/${inputFile}`, 'utf8');
     const parsed = transformFunc(input, 'lowercase');
     const destination = `${DEST_DIR}/${formattedComponentName.toLowerCase()}`;
+
     fse.ensureDirSync(destination);
     const outFile = `${process.cwd()}/${destination}/${inputFile}`;
+
     fs.writeFileSync(outFile, parsed);
 });
 
-console.log(
-    chalk.blue(
-        `New component: ${formattedComponentName} created. Setting up storybook...`
-    )
-);
+console.log(chalk.blue(`New component: ${formattedComponentName} created. Setting up storybook...`));
 
 // Copy storybook config
-shell.cp(
-    '-R',
-    './templates/storybook/config/',
-    `${DEST_DIR}/${componentName.toLowerCase()}/config`
-);
+shell.cp('-R', './templates/storybook/config/', `${DEST_DIR}/${componentName.toLowerCase()}/config`);
 
-shell.mv(
-    `${DEST_DIR}/${componentName.toLowerCase()}/config`,
-    `${DEST_DIR}/${componentName.toLowerCase()}/.storybook`
-);
+shell.mv(`${DEST_DIR}/${componentName.toLowerCase()}/config`, `${DEST_DIR}/${componentName.toLowerCase()}/.storybook`);
 
 copyStories();
 
@@ -134,4 +120,4 @@ console.log(chalk.blue('Storybook setup complete. Installing packages...'));
 // install npm modules
 shell.cd(`${DEST_DIR}/${componentName.toLowerCase()}`);
 
-shell.exec('npm install', { async: true });
+shell.exec('npm install', {async: true});

@@ -2,3 +2,4 @@ scripts/
 templates/
 webpack/
 node_modules/
+test/

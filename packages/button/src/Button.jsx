@@ -51,9 +51,9 @@ const Button = ({
     const classNameButtonTextNode = 'c-button__text';
     // Tag needs to be uppercase to work
     const Tag = url ? 'a' : 'button';
+
     return (
-        <Tag
-            className={classList}
+        <Tag className={classList}
             disabled={disabled && !url}
             href={url}
             tabIndex={url && disabled ? '-1' : null}
@@ -125,4 +125,4 @@ Button.propTypes = {
  * ☝☝☝
  */
 
-export { Button };
+export {Button};
