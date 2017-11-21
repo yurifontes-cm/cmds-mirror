@@ -7,7 +7,10 @@
         "test": "echo \"Error: no test specified\" && exit 1",
         "prepub": "./scripts/prepub.sh",
         "generate": "node ./scripts/generate.js",
-        "help": "node ./scripts/help.js"
+        "help": "node ./scripts/help.js",
+        "lint": "esw packages --color",
+        "lint:watch": "npm run lint -- --watch",
+        "lint:fix": "npm run lint -- --fix"
     },
     "devDependencies": {
         "chalk": "^2.3.0",
@@ -35,6 +38,7 @@
         "css-loader": "^0.28.7",
         "eslint": "^4.11.0",
         "eslint-config-cm": "^1.0.4",
+        "eslint-config-prettier": "^2.8.0",
         "eslint-plugin-babel": "^4.1.2",
         "eslint-plugin-flowtype": "^2.39.1",
         "eslint-plugin-immutable": "^1.0.0",
