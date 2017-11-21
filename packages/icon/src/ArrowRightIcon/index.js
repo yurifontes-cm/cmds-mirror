@@ -1,7 +1,7 @@
 import React from 'react';
 
 /* eslint-disable max-len */
-const ArrowRightIcon = ({className}) => (
+export const ArrowRightIcon = ({className}) => (
     <svg aria-hidden="true"
         className={className}
         viewBox="0 0 14 12"
@@ -16,4 +16,3 @@ const ArrowRightIcon = ({className}) => (
 );
 /* eslint-disable max-len */
 
-export {ArrowRightIcon};

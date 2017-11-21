@@ -1,7 +1,7 @@
 import React from 'react';
 
 /* eslint-disable max-len */
-const CaretIcon = ({className}) => (
+export const CaretIcon = ({className}) => (
     <svg aria-hidden="true"
         className={className}
         viewBox="0 0 10 7"
@@ -15,5 +15,3 @@ const CaretIcon = ({className}) => (
     </svg>
 );
 /* eslint-disable max-len */
-
-export {CaretIcon};

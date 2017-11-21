@@ -1,7 +1,7 @@
 import React from 'react';
 
 /* eslint-disable max-len */
-const CloseCircleIcon = ({className}) => (
+export const CloseCircleIcon = ({className}) => (
     <svg aria-hidden="true"
         className={className}
         viewBox="4 4 34 34"
@@ -26,5 +26,3 @@ const CloseCircleIcon = ({className}) => (
     </svg>
 );
 /* eslint-disable max-len */
-
-export {CloseCircleIcon};

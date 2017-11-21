@@ -1,7 +1,7 @@
 import React from 'react';
 
 /* eslint-disable max-len */
-const AddIcon = ({className}) => (
+export const AddIcon = ({className}) => (
     <svg aria-hidden="true"
         className={className}
         viewBox="0 0 10 10"
@@ -14,4 +14,3 @@ const AddIcon = ({className}) => (
 );
 /* eslint-disable max-len */
 
-export {AddIcon};
