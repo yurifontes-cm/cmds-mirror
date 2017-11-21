@@ -1,0 +1,6 @@
+{
+    "extends": ["prettier", "eslint-config-cm"],
+    "rules": {
+
+    }
+}
