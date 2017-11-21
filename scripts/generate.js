@@ -20,7 +20,9 @@ const argv = minimist(process.argv.slice(2), {
 
 const { componentName } = argv;
 
-const formattedComponentName = `${componentName.charAt(0).toUpperCase()}${componentName.slice(1)}`;
+const formattedComponentName = `${componentName
+    .charAt(0)
+    .toUpperCase()}${componentName.slice(1)}`;
 
 const srcFiles = [
     {
@@ -107,6 +109,11 @@ console.log(
 shell.cp(
     '-R',
     './templates/storybook/config/',
+    `${DEST_DIR}/${componentName.toLowerCase()}/config`
+);
+
+shell.mv(
+    `${DEST_DIR}/${componentName.toLowerCase()}/config`,
     `${DEST_DIR}/${componentName.toLowerCase()}/.storybook`
 );
 
@@ -117,5 +124,4 @@ console.log(chalk.blue('Storybook setup complete. Installing packages...'));
 // install npm modules
 shell.cd(`${DEST_DIR}/${componentName.toLowerCase()}`);
 
-shell.exec('npm install', {async: true});
-
+shell.exec('npm install', { async: true });
