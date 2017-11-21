@@ -10,6 +10,6 @@
  * font-size: rem(18);
  */
 
-@function pxToRem($pixel) {
+@function rem($pixel) {
     @return $pixel / $cmds-g-base-number * 1rem;
 }
