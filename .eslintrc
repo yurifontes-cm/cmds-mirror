@@ -1,6 +1,6 @@
 {
     "extends": ["prettier", "eslint-config-cm"],
     "rules": {
-
+        "immutable/no-mutation": 0
     }
 }

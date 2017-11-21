@@ -1,0 +1,17 @@
+import React from 'react';
+
+/* eslint-disable max-len */
+const AddIcon = ({className}) => (
+    <svg aria-hidden="true"
+        className={className}
+        viewBox="0 0 10 10"
+        xmlns="http://www.w3.org/2000/svg"
+    >
+        <path d="M10 4H6V0H4v4H0v2h4v4h2V6h4V4z"
+            fill="currentColor"
+        />
+    </svg>
+);
+/* eslint-disable max-len */
+
+export {AddIcon};
