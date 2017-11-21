@@ -1,0 +1,162 @@
+/* ============================================================================
+   COLOUR (GLOBAL)
+   ========================================================================= */
+
+
+/**
+ * The number colour scale works like the standard typography numbering
+ * system, lower numbers represent lighter shades of the colour, with the
+ * higher numbers representing the darker shades. Here's the scale:
+ *
+ *  50 - The lightiest of lights
+ * 100 – Ultra-light.
+ * 200 – Extra-light.
+ * 300 – Semi-light.
+ * 400 – Light.
+ * 500 – Normal.
+ * 600 – Dark.
+ * 700 – Semi-dark.
+ * 800 – Extra-dark.
+ * 900 – Ultra-dark.
+ */
+
+
+/**
+ * Black.
+ */
+
+$cmds-g-color-black: #000;
+
+/**
+ * White.
+ */
+
+$cmds-g-color-white: #fff;
+
+/**
+ * Greys.
+ */
+
+$cmds-g-color-grey-50: #fafafb;
+$cmds-g-color-grey-100: #f5f6f8;
+$cmds-g-color-grey-200: #e9ebef;
+$cmds-g-color-grey-300: #d2d7df;
+$cmds-g-color-grey-400: #c7cdd6;
+$cmds-g-color-grey-500: #bcc3ce;
+$cmds-g-color-grey-600: #a5afbe;
+$cmds-g-color-grey-700: #8e9aad;
+$cmds-g-color-grey-800: #717a8a;
+$cmds-g-color-grey-900: #434d5d;
+
+/**
+ * Greens.
+ */
+
+$cmds-g-color-green-50: #f3fbf7;
+$cmds-g-color-green-100: #bae8cf;
+$cmds-g-color-green-200: #98ddb8;
+$cmds-g-color-green-300: #76d1a1;
+$cmds-g-color-green-400: #23c576;
+$cmds-g-color-green-500: #1bb362;
+$cmds-g-color-green-600: #14a553;
+$cmds-g-color-green-700: #0e9843;
+$cmds-g-color-green-800: #088a35;
+$cmds-g-color-green-900: #016a19;
+
+/**
+ * Legacy greens.
+ */
+
+$cmds-g-legacy-color-green-50: #f8fbf5;
+$cmds-g-legacy-color-green-100: #e7f5d5;
+$cmds-g-legacy-color-green-200: #c7ddac;
+$cmds-g-legacy-color-green-300: #b3d18f;
+$cmds-g-legacy-color-green-400: #97c456;
+$cmds-g-legacy-color-green-500: #81b245;
+$cmds-g-legacy-color-green-600: #70a438;
+$cmds-g-legacy-color-green-700: #61962b;
+$cmds-g-legacy-color-green-800: #518a1f;
+$cmds-g-legacy-color-green-900: #30690b;
+
+/**
+ * Blues.
+ */
+
+$cmds-g-color-blue-50: #eef5ff;
+$cmds-g-color-blue-100: #cae1fc;
+$cmds-g-color-blue-200: #b0d2fb;
+$cmds-g-color-blue-300: #96c4fa;
+$cmds-g-color-blue-400: #63b1f9;
+$cmds-g-color-blue-500: #509cf6;
+$cmds-g-color-blue-600: #428cf4;
+$cmds-g-color-blue-700: #347df1;
+$cmds-g-color-blue-800: #266ef0;
+$cmds-g-color-blue-900: #104ce8;
+
+/**
+ * Sky blues.
+ */
+
+$cmds-g-color-sky-blue-500: #19a9e5;
+
+/**
+ * Reds.
+ */
+
+$cmds-g-color-red-50: #fef7f6;
+$cmds-g-color-red-100: #f9cbc7;
+$cmds-g-color-red-200: #f5b1ab;
+$cmds-g-color-red-300: #f2988f;
+$cmds-g-color-red-400: #f26d5c;
+$cmds-g-color-red-500: #e85244;
+$cmds-g-color-red-600: #e24437;
+$cmds-g-color-red-700: #dd362a;
+$cmds-g-color-red-800: #d8281e;
+$cmds-g-color-red-900: #ad0201;
+
+/**
+ * Oranges.
+ */
+
+$cmds-g-color-orange-400: #fb911b;
+
+/**
+ * Statuses.
+ */
+
+$cmds-g-color-status-error: $cmds-g-color-red-500;
+$cmds-g-color-status-information: $cmds-g-color-blue-500;
+$cmds-g-color-status-success: $cmds-g-color-green-600;
+$cmds-g-color-status-warning: $cmds-g-color-orange-400;
+
+/**
+ * Branding.
+ */
+
+$cmds-g-color-brand: $cmds-g-color-sky-blue-500;
+
+/**
+ * Form validation error.
+ */
+
+$cmds-g-color-form-validation-error: $cmds-g-color-status-error;
+
+/**
+ * Text.
+ */
+$cmds-g-color-text: $cmds-g-color-grey-900;
+$cmds-g-color-text-supplementary: $cmds-g-color-grey-700;
+$cmds-g-color-text-input-placeholder: $cmds-g-color-grey-500;
+
+/**
+ * Disabled.
+ */
+
+$cmds-g-color-disabled: $cmds-g-color-grey-300;
+
+/**
+ * Link.
+ */
+$cmds-g-color-link: $cmds-g-color-sky-blue-500;
+$cmds-g-color-link-hover: $cmds-g-color-sky-blue-500;
+$cmds-g-color-link-secondary: $cmds-g-color-grey-800;
