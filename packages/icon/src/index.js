@@ -15,3 +15,9 @@ export {CloseIcon};
 
 import {RemoveIcon} from './RemoveIcon';
 export {RemoveIcon};
+
+import {ResetIcon} from './ResetIcon';
+export {ResetIcon};
+
+import {SearchIcon} from './SearchIcon';
+export {SearchIcon};
