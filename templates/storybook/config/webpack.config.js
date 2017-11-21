@@ -1,13 +1,3 @@
-const path = require('path');
+const { extendRule } = require('../../../storybook/webpack.js');
 
-module.exports = {
-  module: {
-    rules: [
-      {
-        test: /\.scss$/,
-        loaders: ["style-loader", "css-loader", "sass-loader"],
-        include: path.resolve(__dirname, '../')
-      }
-    ]
-  }
-}
+module.exports = extendRule;
