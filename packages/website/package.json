@@ -1,12 +1,15 @@
 {
   "name": "@cmds/website",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "",
   "main": "index.js",
   "scripts": {
     "start": "node docgen.js && webpack-dev-server --hot --inline --config webpack.config.js",
     "docgen": "node docgen.js",
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "publishConfig": {
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
   },
   "author": "Kenley Bastari <kenleyb@campaignmonitor.com>",
   "private": false,
