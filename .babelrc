@@ -9,6 +9,14 @@
                 "/test/",
                 "**/**/*.spec.{js,jsx}"
             ]
+        },
+        "test": {
+            "presets": [
+                "es2015", // Jest needs this
+                "react",
+                "flow",
+                "stage-3"
+            ]
         }
     },
 
