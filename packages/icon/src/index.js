@@ -1,6 +1,9 @@
 import {AddIcon} from './AddIcon';
 export {AddIcon};
 
+import {ArrowDownIcon} from './ArrowDownIcon';
+export {ArrowDownIcon};
+
 import {ArrowRightIcon} from './ArrowRightIcon';
 export {ArrowRightIcon};
 
