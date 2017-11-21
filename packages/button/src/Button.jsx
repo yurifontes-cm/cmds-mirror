@@ -1,10 +1,7 @@
 import PropTypes from 'prop-types';
 import React from 'react';
-// import { Icon } from './../../private';
-// import { objectKeysToString } from './../../../utils';
+import classNames from 'classnames';
 import './Button.scss';
-
-// import { ICONS, SPACING_SCALE, STATE_HOOKS } from './../../../constants';
 
 const STATE_HOOKS = Object.freeze({
     hasCustomPositioningContext: 'has-custom-positioning-context',
@@ -24,51 +21,12 @@ const STATE_HOOKS = Object.freeze({
     isVisible: 'is-visible',
 });
 
-const ICONS = Object.freeze({
-    arrowLineRight: 'arrow-line-right',
-    arrowSolidSmallDown: 'arrow-solid-small-down',
-    caretInverted: 'caret-inverted',
-    download: 'download',
-    magnifyingGlass: 'magnifying-glass',
-    minus: 'minus',
-    plus: 'plus',
-    reset: 'reset',
-    X: 'x',
-    XCircle: 'x-circle',
-});
-
-const SPACING_SCALE = Object.freeze({
-    base: 'base',
-    large: 'large',
-    large2x: '2x-large',
-    large3x: '3x-large',
-    large4x: '4x-large',
-    large5x: '5x-large',
-    large6x: '6x-large',
-    largex: 'x-large',
-    small: 'small',
-    small2x: '2x-small',
-    smallx: 'x-small',
-});
-
-const Icon = ({ hasAriaHidden = true, className, id }) => (
-    <svg aria-hidden={hasAriaHidden} className={className}>
-        <use xlinkHref={`#${id}`} />
-    </svg>
-);
-
-const objectKeysToString = obj =>
-    Object.keys(obj)
-        // eslint-disable-next-line no-confusing-arrow
-        .reduce((r, k) => (obj[k] ? `${r} ${k}` : r), '')
-        .replace(/^\s\s*/, '')
-        .replace(/\s\s*$/, '');
-
 /**
  * The main button that is used as Call to Actions (CTAs) or [form submit buttons](/buttons/form-submit).
  */
 const Button = ({
-    hasArrowIcon,
+    className,
+    children,
     // eslint-disable-next-line react/prop-types
     disabled,
     isDanger,
@@ -79,14 +37,17 @@ const Button = ({
     url,
     ...props
 }) => {
-    const classList = objectKeysToString({
-        'c-button': true,
-        'c-button--danger': isDanger,
-        'c-button--secondary': isSecondary,
-        [STATE_HOOKS.isDisabled]: disabled && url,
-        [`qa-button-${qaHook}`]: qaHook,
-        [`c-button--${size}`]: size,
-    });
+    const classList = classNames(
+        {
+            'c-button': true,
+            'c-button--danger': isDanger,
+            'c-button--secondary': isSecondary,
+            [STATE_HOOKS.isDisabled]: disabled && url,
+            [`qa-button-${qaHook}`]: qaHook,
+            [`c-button--${size}`]: size,
+        },
+        className
+    );
     const classNameButtonTextNode = 'c-button__text';
     // Tag needs to be uppercase to work
     const Tag = url ? 'a' : 'button';
@@ -97,26 +58,17 @@ const Button = ({
             href={url}
             tabIndex={url && disabled ? '-1' : null}
         >
-            {hasArrowIcon ? (
+            {
                 <span className="c-button__inner">
                     <span className={classNameButtonTextNode}>{text}</span>
-                    <Icon
-                        className="c-button__icon"
-                        id={ICONS.arrowLineRight}
-                    />
+                    {children}
                 </span>
-            ) : (
-                <span className={classNameButtonTextNode}>{text}</span>
-            )}
+            }
         </Tag>
     );
 };
 
 Button.propTypes = {
-    /**
-     * Adds an arrow to a button to indicate progress to the next step.
-     */
-    hasArrowIcon: PropTypes.bool,
     /**
      * Colors a button red to indicate a high risk action.
      */
@@ -132,7 +84,7 @@ Button.propTypes = {
     /**
      * The size of the button.
      */
-    size: PropTypes.oneOf([SPACING_SCALE.small, SPACING_SCALE.large]),
+    size: PropTypes.oneOf(['small', 'large']),
     /**
      * The button text, which clearly describes the action.
      */

@@ -5,94 +5,61 @@
 
 // Primary colours
 $c-button-foreground-color: $cmds-g-color-white;
-
 $c-button-background-color: $cmds-g-legacy-color-green-700;
-
 $c-button-background-color-hover: $cmds-g-legacy-color-green-400;
-
 $c-button-gradient-top-color: $cmds-g-legacy-color-green-500;
-
 $c-button-gradient-top-color-hover: $c-button-gradient-top-color;
-
 $c-button-gradient-bottom-color: $c-button-background-color;
-
 $c-button-gradient-bottom-color-hover: $c-button-background-color-hover;
-
 $c-button-border-color: $c-button-background-color;
-
 $c-button-border-bottom-color: $cmds-g-legacy-color-green-900;
-
 $c-button-box-shadow-color: $c-button-background-color-hover;
-
 $c-button-box-shadow-color-active: $cmds-g-color-black;
-
 $c-button-text-shadow-color: $cmds-g-legacy-color-green-800;
 
 // Secondary colours
 $c-button-secondary-foreground-color: $cmds-g-color-text-supplementary;
-
 $c-button-secondary-background-color: $cmds-g-color-grey-50;
-
 $c-button-secondary-gradient-top-color: $c-button-secondary-background-color;
-
 $c-button-secondary-gradient-bottom-color: $cmds-g-color-grey-100;
-
 $c-button-secondary-border-color: $cmds-g-color-grey-300;
-
 $c-button-secondary-box-shadow-color: $cmds-g-color-white;
 
 // Danger colours
 $c-button-danger-background-color: $cmds-g-color-red-700;
-
 $c-button-danger-background-color-hover: $cmds-g-color-red-400;
-
 $c-button-danger-gradient-top-color: $cmds-g-color-red-500;
-
 $c-button-danger-gradient-top-color-hover: $c-button-danger-gradient-top-color;
-
 $c-button-danger-gradient-bottom-color: $c-button-danger-background-color;
 
 // stylelint-disable-next-line max-line-length
 $c-button-danger-gradient-bottom-color-hover: $c-button-danger-background-color-hover;
-
 $c-button-danger-border-color: $c-button-danger-background-color;
-
 $c-button-danger-border-bottom-color: $cmds-g-color-red-900;
-
 $c-button-danger-box-shadow-color: $c-button-danger-background-color-hover;
-
 $c-button-danger-text-shadow-color: $cmds-g-color-red-800;
 
 // Disabled state colours
 $c-button-disabled-foreground-color: $cmds-g-color-disabled;
-
 $c-button-disabled-background-color: $cmds-g-color-grey-100;
-
 $c-button-disabled-box-shadow-color: $cmds-g-color-white;
-
 $c-button-disabled-box-shadow-color-inset: $c-button-disabled-foreground-color;
-
 $c-button-disabled-text-shadow-color: $c-button-disabled-box-shadow-color;
 
 // Paddings
 $c-button-padding-ends: $cmds-g-spacing-small;
-
 $c-button-padding-sides: $cmds-g-spacing-large;
-
 $c-button-small-padding-ends: $cmds-g-spacing-x-small;
-
 $c-button-small-padding-sides: $cmds-g-spacing-small;
 
 // Box and text shadow props
 $c-button-box-shadow-props: 0 1px 0 0;
-
 $c-button-text-shadow-props: 0 1px 1px;
-
 $c-button-text-shadow-props-active: 0 -1px 1px;
+$c-button-transform-pressed: translateY(rem(1));
 
 // Icon
 $c-button-icon-left-margin: $c-button-padding-ends;
-
 $c-button-icon-dimensions: 16;
 
 /**
@@ -125,7 +92,9 @@ $c-button-icon-dimensions: 16;
     padding: rem($c-button-padding-ends) rem($c-button-padding-sides);
     text-decoration: none;
     text-shadow: $c-button-text-shadow-props $c-button-text-shadow-color;
-    // transition: background-color 0.12s ease, $g-transition-box-shadow;
+    transition: background-color $cmds-g-transition-fast
+            $cmds-g-transition-ease-in,
+        box-shadow $cmds-g-transition-fast $cmds-g-transition-ease-in;
 
     &:hover,
     &:focus {
@@ -149,7 +118,7 @@ $c-button-icon-dimensions: 16;
         text-shadow: $c-button-text-shadow-props-active
             $c-button-text-shadow-color;
         /* stylelint-enable max-line-length */
-        // transform: $g-transform-button-pressed;
+        transform: $c-button-transform-pressed;
     }
 }
 

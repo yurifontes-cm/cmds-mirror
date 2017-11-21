@@ -3,17 +3,11 @@ import React from 'react';
 import Prism from 'prismjs';
 import 'prismjs/components/prism-jsx';
 import 'prismjs/themes/prism-tomorrow.css';
+import './CodeBlock.scss';
 
-const CodeBlock = ({
-    children,
-    isFullWidth = false,
-    isSourceCode = false,
-    language = 'html',
-}) => {
-    const classLang = `language-{language}`;
-
+const CodeBlock = ({ children }) => {
     return (
-        <div>
+        <div className="c-codeblock">
             <pre>
                 <code
                     dangerouslySetInnerHTML={{

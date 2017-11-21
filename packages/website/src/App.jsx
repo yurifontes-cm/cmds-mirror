@@ -1,14 +1,14 @@
 import React, { Component } from 'react';
 import { BrowserRouter as Router, Route, Link } from 'react-router-dom';
 import { docs } from './docs';
-import { CodeBlock } from './components/CodeBlock';
+import { ExamplePanel } from './components/ExamplePanel';
 import './App.scss';
 
 const Content = data => {
     // Set placeholder docs here later instead of empty array
     const { description, name, props } = data;
     const examples = data.example
-        ? require(`../../${data.name.toLowerCase()}/docs/examples.js`).examples
+        ? require(`../../${name.toLowerCase()}/docs/examples.js`).examples
         : [];
     return (
         <div className="c-content">
@@ -21,17 +21,16 @@ const Content = data => {
                 </div>
                 <div className="c-tag">
                     <label className="c-tag-label">Source: </label>
-                    <a>Github</a>
+                    <a
+                        href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}
+                    >
+                        Github
+                    </a>
                 </div>
                 <h1>Examples</h1>
                 {examples.map((example, index) => {
-                    const { render: ExampleRender } = example;
                     return (
-                        <div key={`example-${index}`}>
-                            {example.title}
-                            <ExampleRender />
-                            <CodeBlock>{example.source}</CodeBlock>
-                        </div>
+                        <ExamplePanel {...example} key={`example-${index}`} />
                     );
                 })}
                 <h1>Props</h1>
