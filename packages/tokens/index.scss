@@ -21,6 +21,8 @@
  * The `$cmds` namespace prevents your project settings and CMDS's settings
  * from clashing with each other, and allows you to easily see what is coming
  * from CMDS and what isn't.
+ *
+ * Tokens should be imported eailer than utils.
  */
 
 @import 'imports/base';
