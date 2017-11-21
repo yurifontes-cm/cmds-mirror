@@ -7,6 +7,7 @@ const chalk = require('chalk');
 const shell = require('shelljs');
 
 const SRC_DIR = './templates/component/src';
+const DOCS_DIR = './templates/component/docs';
 const DEST_DIR = './packages';
 
 const argv = minimist(process.argv.slice(2), {
@@ -39,6 +40,8 @@ const srcFiles = [
         file: 'index.js',
     },
 ];
+
+const docFiles = ['examples.js', 'sources.js'];
 
 const setupFiles = ['package.json', 'index.js'];
 
@@ -86,8 +89,15 @@ srcFiles.forEach(inputFile => {
     fs.writeFileSync(outFile, parsed);
 });
 
-// create docs directory
+// // create docs directory
 fse.ensureDirSync(`${DEST_DIR}/${formattedComponentName.toLowerCase()}/docs`);
+docFiles.forEach(file => {
+    const input = fs.readFileSync(`${DOCS_DIR}/${file}`, 'utf8');
+    const parsed = transformFunc(input);
+
+    const outFile = `${process.cwd()}/packages/${formattedComponentName.toLowerCase()}/docs/${file}`;
+    fs.writeFileSync(outFile, parsed);
+});
 
 // create setup files
 setupFiles.forEach(inputFile => {

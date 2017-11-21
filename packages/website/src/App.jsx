@@ -4,6 +4,23 @@ import { docs } from './docs';
 import { ExamplePanel } from './components/ExamplePanel';
 import './App.scss';
 
+const defaultText =
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+const renderProps = props => {
+    return (
+        <div>
+            <h1>Props</h1>
+            {Object.keys(props).map((key, index) => {
+                return (
+                    <div key={`props-${index}`}>
+                        {key}
+                        <p>{props[key].description}</p>
+                    </div>
+                );
+            })}
+        </div>
+    );
+};
 const Content = data => {
     // Set placeholder docs here later instead of empty array
     const { description, name, props } = data;
@@ -14,7 +31,7 @@ const Content = data => {
         <div className="c-content">
             <div className="c-details">
                 <h1>{name}</h1>
-                <h3>{description}</h3>
+                <h3>{description || defaultText}</h3>
                 <div className="c-tag">
                     <label className="c-tag-label">Install: </label>
                     <code>yarn add @cmds/{name.toLowerCase()}</code>
@@ -33,15 +50,7 @@ const Content = data => {
                         <ExamplePanel {...example} key={`example-${index}`} />
                     );
                 })}
-                <h1>Props</h1>
-                {Object.keys(props).map((key, index) => {
-                    return (
-                        <div key={`props-${index}`}>
-                            {key}
-                            <p>{props[key].description}</p>
-                        </div>
-                    );
-                })}
+                {props && renderProps(props)}
             </div>
         </div>
     );
@@ -55,7 +64,10 @@ const App = () => (
                     <div className="c-nav-sub">COMPONENTS</div>
                     {docs.map((x, index) => {
                         return (
-                            <li key={`nav-menu-${index}`}>
+                            <li
+                                key={`nav-menu-${index}`}
+                                className="c-nav-item"
+                            >
                                 <Link to={`/${x.name.toLowerCase()}`}>
                                     > {x.name}
                                 </Link>

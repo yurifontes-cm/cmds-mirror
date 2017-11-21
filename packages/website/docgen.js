@@ -20,7 +20,8 @@ const packages = fs.readdirSync('..').map(key => {
     const docPath = path.resolve(__dirname, '../../packages/', key, 'docs');
     const sources = path.join(docPath, 'sources.js');
     const exampleFile = path.join(docPath, 'examples.js');
-    const example = fs.statSync(exampleFile).isFile();
+    const example =
+        fs.existsSync(exampleFile) && fs.statSync(exampleFile).isFile();
 
     const docs = require(sources).map(src => {
         const { file, name } = src;
@@ -34,15 +35,31 @@ const packages = fs.readdirSync('..').map(key => {
         }).code;
         return Object.assign(docGen.parse(transformed), { name }, { example });
     });
-
-    const dist = 'dist';
-    if (!fs.existsSync(dist)) {
-        fs.mkdirSync(dist);
-    }
-    fs.writeFileSync(
-        path.resolve('src', 'docs.js'),
-        `const docs = ${JSON.stringify(docs)}; module.exports = { docs };`,
-        'utf8'
-    );
-    console.log('Docs generated!');
+    return docs;
 });
+
+const sortByName = (a, b) => {
+    const nameA = a.name.toLowerCase();
+    const nameB = b.name.toLowerCase();
+    if (nameA < nameB) {
+        return -1;
+    }
+    if (nameA > nameB) {
+        return 1;
+    }
+    return 0;
+};
+
+const flattenedPackages = [].concat
+    .apply([], packages)
+    .filter(Boolean)
+    .sort(sortByName);
+
+fs.writeFileSync(
+    path.resolve('src', 'docs.js'),
+    `const docs = ${JSON.stringify(
+        flattenedPackages
+    )}; module.exports = { docs };`,
+    'utf8'
+);
+console.log('Docs generated!');
