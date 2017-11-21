@@ -1,35 +1,33 @@
 {
-  "name": "@cmds/button",
-  "version": "1.0.5",
-  "description": "",
-  "main": "dist/bundle.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "prepublish": "cd ../.. && npm run prepub @cmds/button",
-    "storybook": "cd ../../ && npm run storybook button",
-    "build-storybook": "build-storybook"
-  },
-  "files": [
-    "dist"
-  ],
-  "cmds:component": "Button",
-  "webpack:entry": "src/index.js",
-  "publishConfig": {
-    "access": "public",
-    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-  },
-  "author": {
-    "name": "Kenley Bastari",
-    "url": "https://git.campmon.com/kenleyb"
-  },
-  "private": false,
-  "license": "ISC",
-  "dependencies": {
-    "cmds-tokens": "^1.0.1",
-    "prop-types": "^15.6.0"
-  },
-  "peerDependencies": {
-    "react": "^15.3.2 || ^16.0.0"
-  },
-  "devDependencies": {}
+    "name": "@cmds/button",
+    "version": "1.0.5",
+    "description": "",
+    "main": "dist/bundle.js",
+    "scripts": {
+        "test": "../../node_modules/.bin/jest .",
+        "prepublish": "cd ../.. && npm run prepub @cmds/button",
+        "storybook": "cd ../../ && npm run storybook button",
+        "build-storybook": "build-storybook"
+    },
+    "files": ["dist"],
+    "cmds:component": "Button",
+    "webpack:entry": "src/index.js",
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "author": {
+        "name": "Kenley Bastari",
+        "url": "https://git.campmon.com/kenleyb"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "cmds-tokens": "^1.0.1",
+        "prop-types": "^15.6.0"
+    },
+    "peerDependencies": {
+        "react": "^15.3.2 || ^16.0.0"
+    },
+    "devDependencies": {}
 }

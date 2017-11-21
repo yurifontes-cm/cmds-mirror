@@ -1,10 +1,11 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require('path');
 const webpack = require('webpack');
-const { getIfUtils, removeEmpty } = require('webpack-config-utils');
+const {getIfUtils, removeEmpty} = require('webpack-config-utils');
 
-module.exports = function(env = 'dev') {
-    const { ifProd } = getIfUtils(env);
+module.exports = function (env = 'dev') {
+    const {ifProd} = getIfUtils(env);
+
     return {
         devtool: 'source-map',
         entry: {
@@ -29,10 +30,7 @@ module.exports = function(env = 'dev') {
             new webpack.optimize.CommonsChunkPlugin({
                 name: 'vendor',
                 minChunks: module => {
-                    return (
-                        module.context &&
-                        module.context.indexOf('node_modules') !== -1
-                    );
+                    return module.context && module.context.indexOf('node_modules') !== -1;
                 },
             }),
             ifProd(
@@ -56,6 +54,7 @@ module.exports = function(env = 'dev') {
                 {
                     use: ['style-loader', 'css-loader', 'sass-loader'],
                     test: /\.scss$/,
+                    include: path.resolve(__dirname, '../'),
                 },
                 {
                     use: ['style-loader', 'css-loader'],
