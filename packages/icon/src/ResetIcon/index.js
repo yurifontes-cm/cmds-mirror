@@ -1,6 +1,5 @@
 import React from 'react';
 import classNames from 'classnames';
-import './ResetIcon.scss';
 
 /* eslint-disable max-len */
 export const ResetIcon = ({size = '8', color = 'currentColor', className}) => (

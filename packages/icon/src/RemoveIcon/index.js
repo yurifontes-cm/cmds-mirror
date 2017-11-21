@@ -1,6 +1,5 @@
 import React from 'react';
 import classNames from 'classnames';
-import './RemoveIcon.scss';
 
 /* eslint-disable max-len */
 export const RemoveIcon = ({size = '8', color = 'currentColor', className}) => (

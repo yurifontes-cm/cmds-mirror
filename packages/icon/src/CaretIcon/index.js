@@ -1,6 +1,5 @@
 import React from 'react';
 import classNames from 'classnames';
-import './CaretIcon.scss';
 
 /* eslint-disable max-len */
 export const CaretIcon = ({size = '8', color = 'currentColor', className}) => (

@@ -1,6 +1,5 @@
 import React from 'react';
 import classNames from 'classnames';
-import './CloseCircleIcon.scss';
 
 /* eslint-disable max-len */
 export const CloseCircleIcon = ({size = '8', color = 'currentColor', className}) => (

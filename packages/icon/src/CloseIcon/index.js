@@ -1,6 +1,5 @@
 import React from 'react';
 import classNames from 'classnames';
-import './CloseIcon.scss';
 
 /* eslint-disable max-len */
 export const CloseIcon = ({size = '8', color = 'currentColor', className}) => (

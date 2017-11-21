@@ -1,6 +1,5 @@
 import React from 'react';
 import classNames from 'classnames';
-import './ArrowDownIcon.scss';
 
 /* eslint-disable max-len */
 export const ArrowDownIcon = ({size = '8', color = 'currentColor', className}) => (

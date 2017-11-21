@@ -1,6 +1,5 @@
 import React from 'react';
 import classNames from 'classnames';
-import './SearchIcon.scss';
 
 /* eslint-disable max-len */
 export const SearchIcon = ({size = '8', color = 'currentColor', className}) => (
