@@ -1,5 +1,7 @@
-// eslint-ignore immutable/no-mutation
+const cwd = process.cwd();
+
 module.exports = {
+    rootDir: cwd,
     globals: {
         window: true,
     },

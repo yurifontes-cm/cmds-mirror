@@ -34,11 +34,16 @@ a dist on the subpackage folder.
 
 Then you can follow up with this
 ```
-$ lerna publish
+$ npm version patch
 ```
-To publish
+to increment patch and then
+```
+$ npm publish
+```
+To publish individual packages.
 
-Pick either major, minor, patch and you're done!
+Avoid lerna publish as it will try to publish all the packages.
+
 
 ## Documentation
 There is a package `website` in this repo which has a script that uses react-docgen to traverse through all the packages directory to find all the doc files under `packages/{mypackage}/docs/`. This will output a `docs.js` json data which is then used to populate the cmds doc website.
