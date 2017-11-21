@@ -13,7 +13,7 @@ export {CaretIcon};
 import {CloseCircleIcon} from './CloseCircleIcon';
 export {CloseCircleIcon};
 
-import {CloseIcon} from './CloseCircle';
+import {CloseIcon} from './CloseIcon';
 export {CloseIcon};
 
 import {RemoveIcon} from './RemoveIcon';

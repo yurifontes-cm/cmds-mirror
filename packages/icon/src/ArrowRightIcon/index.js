@@ -1,9 +1,11 @@
 import React from 'react';
+import classNames from 'classnames';
+import './ArrowRightIcon.scss';
 
 /* eslint-disable max-len */
 export const ArrowRightIcon = ({className}) => (
     <svg aria-hidden="true"
-        className={className}
+        className={classNames('c-icon', className)}
         viewBox="0 0 14 12"
         xmlns="http://www.w3.org/2000/svg"
     >
@@ -15,4 +17,3 @@ export const ArrowRightIcon = ({className}) => (
     </svg>
 );
 /* eslint-disable max-len */
-

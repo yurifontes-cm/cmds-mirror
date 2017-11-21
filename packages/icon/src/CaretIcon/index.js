@@ -1,9 +1,11 @@
 import React from 'react';
+import classNames from 'classnames';
+import './CaretIcon.scss';
 
 /* eslint-disable max-len */
 export const CaretIcon = ({className}) => (
     <svg aria-hidden="true"
-        className={className}
+        className={classNames('c-icon', className)}
         viewBox="0 0 10 7"
         xmlns="http://www.w3.org/2000/svg"
     >

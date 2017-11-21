@@ -1,9 +1,11 @@
 import React from 'react';
+import classNames from 'classnames';
+import './AddIcon.scss';
 
 /* eslint-disable max-len */
 export const AddIcon = ({className}) => (
     <svg aria-hidden="true"
-        className={className}
+        className={classNames('c-icon', className)}
         viewBox="0 0 10 10"
         xmlns="http://www.w3.org/2000/svg"
     >
@@ -13,4 +15,3 @@ export const AddIcon = ({className}) => (
     </svg>
 );
 /* eslint-disable max-len */
-

@@ -1,9 +1,11 @@
 import React from 'react';
+import classNames from 'classnames';
+import './CloseCircleIcon.scss';
 
 /* eslint-disable max-len */
 export const CloseCircleIcon = ({className}) => (
     <svg aria-hidden="true"
-        className={className}
+        className={classNames('c-icon', className)}
         viewBox="4 4 34 34"
         xmlns="http://www.w3.org/2000/svg"
     >
