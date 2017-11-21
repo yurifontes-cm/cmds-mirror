@@ -1,5 +1,12 @@
-@import '~cmds-tokens/index.scss';
+
+@import '~@cmds/tokens/index.scss';
+
+@import '~@cmds/utils/index.scss';
 
 /**
  *  Icon
  */
+
+.something {
+    padding: pxtorem($cmds-g-spacing);
+}
