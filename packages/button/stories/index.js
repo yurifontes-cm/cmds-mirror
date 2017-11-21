@@ -4,10 +4,11 @@ import { storiesOf } from '@storybook/react';
 import { action } from '@storybook/addon-actions';
 import { linkTo } from '@storybook/addon-links';
 
-import { Button, Welcome } from '@storybook/react/demo';
-
-storiesOf('Welcome', module).add('to Storybook', () => <Welcome showApp={linkTo('Button')} />);
+import { Button, Welcome } from '../src/Button';
 
 storiesOf('Button', module)
-  .add('with text', () => <Button onClick={action('clicked')}>Hello Button</Button>)
-  .add('with some emoji', () => <Button onClick={action('clicked')}>😀 😎 👍 💯</Button>);
+  .add('Default', () => <Button text="Hello Button" />)
+  .add('with some emoji', () => <Button text="😀 😎 👍 💯" />)
+  .add('Danger', () => <Button text="Hello Button" isDanger={true} />)
+  .add('Secondary', () => <Button text="Hello Button" isSecondary={true} />)
+  .add('disabled', () => <Button text="Hello Button" disabled={true} />);
