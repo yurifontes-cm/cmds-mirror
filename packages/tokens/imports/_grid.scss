@@ -1,0 +1,21 @@
+/* ============================================================================
+   GRID (GLOBAL)
+   ========================================================================= */
+
+
+/**
+ * Grid column widths.
+ */
+
+$cmds-g-grid-1-col-width: calc(100% / 12);
+$cmds-g-grid-2-col-width: calc((100% / 12) * 2);
+$cmds-g-grid-3-col-width: 25%;
+$cmds-g-grid-4-col-width: calc((100% / 12) * 4);
+$cmds-g-grid-5-col-width: calc((100% / 12) * 5);
+$cmds-g-grid-6-col-width: 50%;
+$cmds-g-grid-7-col-width: calc((100% / 12) * 7);
+$cmds-g-grid-8-col-width: calc((100% / 12) * 8);
+$cmds-g-grid-9-col-width: 75%;
+$cmds-g-grid-10-col-width: calc((100% / 12) * 10);
+$cmds-g-grid-11-col-width: calc((100% / 12) * 11);
+$cmds-g-grid-12-col-width: 100%;

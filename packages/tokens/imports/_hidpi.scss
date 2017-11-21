@@ -1,0 +1,21 @@
+/* ============================================================================
+   HiDPI (GLOBAL)
+   ========================================================================= */
+
+
+/**
+ * The two HiDPI units required for full support, see:
+ * http://caniuse.com/#feat=css-media-resolution. Eventually the `dppx` unit
+ * will only be required.
+ */
+
+$cmds-g-hidpi-dppx: 2dppx;
+$cmds-g-hidpi-dpi: 192dpi;
+
+/**
+ * Easily target HiDPI resolutions with this media query
+ */
+
+/* stylelint-disable-next-line string-no-newline */
+$cmds-g-hidpi-mq: '(min-resolution: #{$cmds-g-hidpi-dpi}),
+                   (min-resolution: #{$cmds-g-hidpi-dppx})';

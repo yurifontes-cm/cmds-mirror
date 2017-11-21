@@ -1,0 +1,40 @@
+@charset 'UTF-8';
+
+
+/* ============================================================================
+   SETTINGS
+   ========================================================================= */
+
+
+/**
+ * CMDS global settings (SASS variables).
+ *
+ * All settings start with a global namespace: `$cmds` followed by one hyphen,
+ * like this:
+ *
+ * $cmds-
+ *
+ * "Global" settings include a letter "g" to easily identify them, like so:
+ *
+ * $cmds-g-
+ *
+ * The `$cmds` namespace prevents your project settings and CMDS's settings
+ * from clashing with each other, and allows you to easily see what is coming
+ * from CMDS and what isn't.
+ */
+
+@import 'imports/base';
+
+@import 'imports/color';
+
+@import 'imports/typography';
+
+@import 'imports/spacing';
+
+@import 'imports/breakpoints';
+
+@import 'imports/hidpi';
+
+@import 'imports/grid';
+
+@import 'imports/animation';

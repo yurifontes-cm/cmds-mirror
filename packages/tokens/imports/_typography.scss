@@ -1,0 +1,70 @@
+/* ============================================================================
+   TYPOGRAPHY (GLOBAL)
+   ========================================================================= */
+
+
+/**
+ * The scale based on 16:
+ *
+ * 2x-small - 12
+ *  x-small - 13 (App - Badge component)
+ *    small - 14 (App - All form components e.g., form field labels)
+ *     base - 16 (App - Base text size)
+ *    large - 18
+ *  x-large - 24
+ * 2x-large - 28
+ * 3x-large - 32
+ * 4x-large - 40
+ * 5x-large - 48
+ * 6x-large - 56
+ * 7x-large - 72 (Documentation - Heading)
+ */
+
+$cmds-g-font-size: $cmds-g-base-number;
+
+// Decrease based on the base: 14, 13, 12.
+$cmds-g-font-size-small: $cmds-g-base-number - 2;
+$cmds-g-font-size-x-small: $cmds-g-base-number - 3;
+$cmds-g-font-size-2x-small: $cmds-g-base-number - 4;
+
+// Increase based on the base: 18, 24, 28, 32, 40, 48, 56, 72.
+$cmds-g-font-size-large: $cmds-g-base-number + 2;
+$cmds-g-font-size-x-large: ceil($cmds-g-base-number / 2 * 3);
+$cmds-g-font-size-2x-large: ceil($cmds-g-base-number / 2 * 3.5);
+$cmds-g-font-size-3x-large: ceil($cmds-g-base-number / 2 * 4);
+$cmds-g-font-size-4x-large: ceil($cmds-g-base-number / 2 * 5);
+$cmds-g-font-size-5x-large: ceil($cmds-g-base-number / 2 * 6);
+$cmds-g-font-size-6x-large: ceil($cmds-g-base-number / 2 * 7);
+$cmds-g-font-size-7x-large: ceil($cmds-g-base-number / 2 * 9);
+
+/**
+ * Line height.
+ */
+
+$cmds-g-line-height: 1.5;
+
+/**
+ * Families.
+ */
+
+// Base
+$cmds-g-font-family: 'Helvetica Neue', sans-serif;
+// Mono-space
+$cmds-g-font-family-monospace: monospace, monospace;
+
+/**
+ * Weights.
+ */
+
+$cmds-g-font-weight-normal: 400;
+$cmds-g-font-weight-light: 300;
+$cmds-g-font-weight-bold: 700;
+
+/**
+ * Headings.
+ */
+
+$cmds-g-heading-headline-size: $cmds-g-font-size-x-large;
+$cmds-g-heading-headline-large-size: $cmds-g-font-size-2x-large;
+$cmds-g-heading-title: $cmds-g-font-size-large;
+$cmds-g-heading-sub-title: $cmds-g-font-size;
