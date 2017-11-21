@@ -2,13 +2,12 @@ import React from 'react';
 import './{{Name}}.scss';
 
 export const {{Name}} = ({
-    children,
-    ...props
+    children
 }) => {
    
     return (
-        <{{Name}} {...props}>
+        <div>
             {children}
-        </{{Name}}>
+        </div>
     );
 };
