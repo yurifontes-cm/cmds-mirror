@@ -54,7 +54,6 @@ module.exports = function (env = 'dev') {
                 {
                     use: ['style-loader', 'css-loader', 'sass-loader'],
                     test: /\.scss$/,
-                    include: path.resolve(__dirname, '../'),
                 },
                 {
                     use: ['style-loader', 'css-loader'],

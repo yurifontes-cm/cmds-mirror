@@ -1,15 +1,25 @@
 import React from 'react';
-import { Button } from '../../button';
+import {Button} from '../../button';
 
 const ButtonFlavours = () => (
     <div>
         <Button text="Button text" />
-        <Button text="Button text" isDanger={true} />
-        <Button text="Button text" isSecondary={true} />
-        <Button text="Button text" hasArrowIcon={true} />
-        <Button text="Button text" url="http://myurl.com" />
-        <Button text="Button text" disabled />
+        <Button isDanger={true}
+            text="Button text"
+        />
+        <Button isSecondary={true}
+            text="Button text"
+        />
+        <Button hasArrowIcon={true}
+            text="Button text"
+        />
+        <Button disabled={true}
+            text="Button text"
+        />
+        <Button text="Button text"
+            url="http://myurl.com"
+        />
     </div>
 );
 
-export { ButtonFlavours };
+export {ButtonFlavours};

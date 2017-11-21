@@ -2,7 +2,7 @@
     "name": "@cmds/{{Name}}",
     "version": "1.0.0",
     "description": "",
-    "main": "dist/bundle.js",
+    "main": "./src/index.js",
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
         "prepublish": "cd ../.. && npm run prepub @cmds/{{Name}}",
@@ -13,6 +13,7 @@
     "cmds:component": "{{Name}}",
     "webpack:entry": "src/index.js",
     "publishConfig": {
+        "access": "public",
         "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
     },
     "private": false,
@@ -23,7 +24,5 @@
     "peerDependencies": {
         "react": "^16.0.0"
     },
-    "devDependencies": {
-        "@storybook/react": "^3.2.15"
-    }
+    "devDependencies": {}
 }
