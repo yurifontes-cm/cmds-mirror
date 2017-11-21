@@ -1,0 +1,32 @@
+@import '~@cmds/tokens/index.scss';
+
+@import '~@cmds/utils/index.scss';
+
+.c-icon {
+    pointer-events: none;
+}
+
+.c-icon--size-8 {
+    height: pxtorem(8);
+    width: pxtorem(8);
+}
+
+.c-icon--size-16 {
+    height: pxtorem(16);
+    width: pxtorem(16);
+}
+
+.c-icon--size-24 {
+    height: pxtorem(24);
+    width: pxtorem(24);
+}
+
+.c-icon--size-32 {
+    height: pxtorem(32);
+    width: pxtorem(32);
+}
+
+.c-icon--size-64 {
+    height: pxtorem(64);
+    width: pxtorem(64);
+}

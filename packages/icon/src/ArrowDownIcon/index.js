@@ -3,14 +3,20 @@ import classNames from 'classnames';
 import './ArrowDownIcon.scss';
 
 /* eslint-disable max-len */
-export const ArrowDownIcon = ({className}) => (
-    <svg aria-hidden="true"
-        className={classNames('c-icon', className)}
+export const ArrowDownIcon = ({size = '8', color = 'currentColor', className}) => (
+    <svg
+        aria-hidden="true"
+        className={classNames(
+            'c-icon',
+            {
+                [`c-icon--size-${size}`]: true,
+            },
+            className
+        )}
         viewBox="0 0 8 4"
-        xmlns="http://www.w3.org/2000/svg"
     >
         <path d="M0 0l4 4 4-4"
-            fill="currentColor"
+            fill={color}
             fillRule="evenodd"
         />
     </svg>
