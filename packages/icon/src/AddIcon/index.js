@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 
 /* eslint-disable max-len */
-export const AddIcon = ({size = '8', color = 'currentColor', className}) => (
+export const AddIcon = ({size = '16', color = 'currentColor', className}) => (
     <svg
         aria-hidden="true"
         className={classNames(
