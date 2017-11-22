@@ -40,7 +40,12 @@ module.exports = function(env = 'dev') {
                         ExtractTextWebpackPlugin.extract({
                             fallback: 'style-loader',
                             use: [
-                                'css-loader',
+                                {
+                                    loader: 'css-loader',
+                                    options: {
+                                        minimize: true || {/* CSSNano Options */}
+                                    }
+                                },
                                 {
                                     loader: 'postcss-loader',
                                     options: {
