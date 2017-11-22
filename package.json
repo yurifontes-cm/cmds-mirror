@@ -21,6 +21,7 @@
     ]
   },
   "dependencies": {
+    "@cmds/icon": "^1.0.1",
     "@cmds/tokens": "^1.0.0",
     "@cmds/utils": "^1.0.0",
     "@storybook/addon-actions": "^3.2.16",
