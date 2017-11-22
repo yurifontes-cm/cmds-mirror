@@ -1,6 +1,6 @@
 {
     "name": "@cmds/icon",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "description": "",
     "main": "dist/bundle.js",
     "scripts": {
@@ -8,7 +8,9 @@
         "storybook": "cd ../../ && npm run storybook icon",
         "build-storybook": "build-storybook"
     },
-    "files": ["dist"],
+    "files": [
+        "dist"
+    ],
     "cmds:component": "icon",
     "webpack:entry": "src/index.js",
     "publishConfig": {
