@@ -76,7 +76,7 @@ module.exports = function(env = 'dev') {
         },
 
         output: {
-            filename: 'bundle.js',
+            filename: 'index.js',
             libraryTarget: 'umd',
             path: paths.dist,
         },
