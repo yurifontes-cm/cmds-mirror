@@ -4,7 +4,6 @@
     "description": "",
     "main": "dist/bundle.js",
     "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1",
         "prepublish": "cd ../.. && npm run prepub @cmds/icon",
         "storybook": "cd ../../ && npm run storybook icon",
         "build-storybook": "build-storybook"
