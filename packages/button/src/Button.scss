@@ -1,68 +1,68 @@
-@import '../../tokens/index';
-@import '../../css-mixins/index';
+@import '~@cmds/tokens/index';
+@import '~@cmds/css-mixins/index';
 
 /**
  * Tokens.
  */
 
 // Primary colours
-$c-button-foreground-color: $cmds-g-color-white;
-$c-button-background-color: $cmds-g-legacy-color-green-700;
-$c-button-background-color-hover: $cmds-g-legacy-color-green-400;
-$c-button-gradient-top-color: $cmds-g-legacy-color-green-500;
-$c-button-gradient-top-color-hover: $c-button-gradient-top-color;
-$c-button-gradient-bottom-color: $c-button-background-color;
-$c-button-gradient-bottom-color-hover: $c-button-background-color-hover;
-$c-button-border-color: $c-button-background-color;
-$c-button-border-bottom-color: $cmds-g-legacy-color-green-900;
-$c-button-box-shadow-color: $c-button-background-color-hover;
-$c-button-box-shadow-color-active: $cmds-g-color-black;
-$c-button-text-shadow-color: $cmds-g-legacy-color-green-800;
+$cmds-button-foreground-color: $cmds-g-color-white;
+$cmds-button-background-color: $cmds-g-legacy-color-green-700;
+$cmds-button-background-color-hover: $cmds-g-legacy-color-green-400;
+$cmds-button-gradient-top-color: $cmds-g-legacy-color-green-500;
+$cmds-button-gradient-top-color-hover: $cmds-button-gradient-top-color;
+$cmds-button-gradient-bottom-color: $cmds-button-background-color;
+$cmds-button-gradient-bottom-color-hover: $cmds-button-background-color-hover;
+$cmds-button-border-color: $cmds-button-background-color;
+$cmds-button-border-bottom-color: $cmds-g-legacy-color-green-900;
+$cmds-button-box-shadow-color: $cmds-button-background-color-hover;
+$cmds-button-box-shadow-color-active: $cmds-g-color-black;
+$cmds-button-text-shadow-color: $cmds-g-legacy-color-green-800;
 
 // Secondary colours
-$c-button-secondary-foreground-color: $cmds-g-color-text-supplementary;
-$c-button-secondary-background-color: $cmds-g-color-grey-50;
-$c-button-secondary-gradient-top-color: $c-button-secondary-background-color;
-$c-button-secondary-gradient-bottom-color: $cmds-g-color-grey-100;
-$c-button-secondary-border-color: $cmds-g-color-grey-300;
-$c-button-secondary-box-shadow-color: $cmds-g-color-white;
+$cmds-button-secondary-foreground-color: $cmds-g-color-text-supplementary;
+$cmds-button-secondary-background-color: $cmds-g-color-grey-50;
+$cmds-button-secondary-gradient-top-color: $cmds-button-secondary-background-color;
+$cmds-button-secondary-gradient-bottom-color: $cmds-g-color-grey-100;
+$cmds-button-secondary-border-color: $cmds-g-color-grey-300;
+$cmds-button-secondary-box-shadow-color: $cmds-g-color-white;
 
 // Danger colours
-$c-button-danger-background-color: $cmds-g-color-red-700;
-$c-button-danger-background-color-hover: $cmds-g-color-red-400;
-$c-button-danger-gradient-top-color: $cmds-g-color-red-500;
-$c-button-danger-gradient-top-color-hover: $c-button-danger-gradient-top-color;
-$c-button-danger-gradient-bottom-color: $c-button-danger-background-color;
+$cmds-button-danger-background-color: $cmds-g-color-red-700;
+$cmds-button-danger-background-color-hover: $cmds-g-color-red-400;
+$cmds-button-danger-gradient-top-color: $cmds-g-color-red-500;
+$cmds-button-danger-gradient-top-color-hover: $cmds-button-danger-gradient-top-color;
+$cmds-button-danger-gradient-bottom-color: $cmds-button-danger-background-color;
 
 // stylelint-disable-next-line max-line-length
-$c-button-danger-gradient-bottom-color-hover: $c-button-danger-background-color-hover;
-$c-button-danger-border-color: $c-button-danger-background-color;
-$c-button-danger-border-bottom-color: $cmds-g-color-red-900;
-$c-button-danger-box-shadow-color: $c-button-danger-background-color-hover;
-$c-button-danger-text-shadow-color: $cmds-g-color-red-800;
+$cmds-button-danger-gradient-bottom-color-hover: $cmds-button-danger-background-color-hover;
+$cmds-button-danger-border-color: $cmds-button-danger-background-color;
+$cmds-button-danger-border-bottom-color: $cmds-g-color-red-900;
+$cmds-button-danger-box-shadow-color: $cmds-button-danger-background-color-hover;
+$cmds-button-danger-text-shadow-color: $cmds-g-color-red-800;
 
 // Disabled state colours
-$c-button-disabled-foreground-color: $cmds-g-color-disabled;
-$c-button-disabled-background-color: $cmds-g-color-grey-100;
-$c-button-disabled-box-shadow-color: $cmds-g-color-white;
-$c-button-disabled-box-shadow-color-inset: $c-button-disabled-foreground-color;
-$c-button-disabled-text-shadow-color: $c-button-disabled-box-shadow-color;
+$cmds-button-disabled-foreground-color: $cmds-g-color-disabled;
+$cmds-button-disabled-background-color: $cmds-g-color-grey-100;
+$cmds-button-disabled-box-shadow-color: $cmds-g-color-white;
+$cmds-button-disabled-box-shadow-color-inset: $cmds-button-disabled-foreground-color;
+$cmds-button-disabled-text-shadow-color: $cmds-button-disabled-box-shadow-color;
 
 // Paddings
-$c-button-padding-ends: $cmds-g-spacing-small;
-$c-button-padding-sides: $cmds-g-spacing-large;
-$c-button-small-padding-ends: $cmds-g-spacing-x-small;
-$c-button-small-padding-sides: $cmds-g-spacing-small;
+$cmds-button-padding-ends: $cmds-g-spacing-small;
+$cmds-button-padding-sides: $cmds-g-spacing-large;
+$cmds-button-small-padding-ends: $cmds-g-spacing-x-small;
+$cmds-button-small-padding-sides: $cmds-g-spacing-small;
 
 // Box and text shadow props
-$c-button-box-shadow-props: 0 1px 0 0;
-$c-button-text-shadow-props: 0 1px 1px;
-$c-button-text-shadow-props-active: 0 -1px 1px;
-$c-button-transform-pressed: translateY(rem(1));
+$cmds-button-box-shadow-props: 0 1px 0 0;
+$cmds-button-text-shadow-props: 0 1px 1px;
+$cmds-button-text-shadow-props-active: 0 -1px 1px;
+$cmds-button-transform-pressed: translateY(rem(1));
 
 // Icon
-$c-button-icon-left-margin: $c-button-padding-ends;
-$c-button-icon-dimensions: 16;
+$cmds-button-icon-left-margin: $cmds-button-padding-ends;
+$cmds-button-icon-dimensions: 16;
 
 /**
  * Primary.
@@ -74,39 +74,39 @@ $c-button-icon-dimensions: 16;
  *    base link color style.
  */
 
-.c-button {
-    background-color: $c-button-background-color;
+.cmds-button {
+    background-color: $cmds-button-background-color;
     background-image: linear-gradient(
         to bottom,
-        $c-button-gradient-top-color,
-        $c-button-gradient-bottom-color
+        $cmds-button-gradient-top-color,
+        $cmds-button-gradient-bottom-color
     );
-    border: 1px solid $c-button-border-color;
-    border-bottom-color: $c-button-border-bottom-color;
+    border: 1px solid $cmds-button-border-color;
+    border-bottom-color: $cmds-button-border-bottom-color;
     // border-radius: $cmds-g-border-radius;
     border-radius: 2px;
-    box-shadow: inset $c-button-box-shadow-props $c-button-box-shadow-color;
-    color: $c-button-foreground-color;
+    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-box-shadow-color;
+    color: $cmds-button-foreground-color;
     display: inline-block;
     font-weight: $cmds-g-font-weight-bold;
     line-height: 1; // [1]
     outline: 0; // [2]
-    padding: rem($c-button-padding-ends) rem($c-button-padding-sides);
+    padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
     text-decoration: none;
-    text-shadow: $c-button-text-shadow-props $c-button-text-shadow-color;
+    text-shadow: $cmds-button-text-shadow-props $cmds-button-text-shadow-color;
     transition: background-color $cmds-g-transition-fast
             $cmds-g-transition-ease-in,
         box-shadow $cmds-g-transition-fast $cmds-g-transition-ease-in;
 
     &:hover,
     &:focus {
-        background-color: $c-button-background-color-hover;
+        background-color: $cmds-button-background-color-hover;
         background-image: linear-gradient(
             to bottom,
-            $c-button-gradient-top-color-hover,
-            $c-button-gradient-bottom-color-hover
+            $cmds-button-gradient-top-color-hover,
+            $cmds-button-gradient-bottom-color-hover
         );
-        color: $c-button-foreground-color; // [3]
+        color: $cmds-button-foreground-color; // [3]
     }
 
     &:focus {
@@ -115,12 +115,12 @@ $c-button-icon-dimensions: 16;
 
     &:active {
         /* stylelint-disable max-line-length */
-        box-shadow: inset 0 1px 0 rgba($c-button-box-shadow-color-active, 0.08),
-            inset -2px 0 0 rgba($c-button-box-shadow-color-active, 0.03);
-        text-shadow: $c-button-text-shadow-props-active
-            $c-button-text-shadow-color;
+        box-shadow: inset 0 1px 0 rgba($cmds-button-box-shadow-color-active, 0.08),
+            inset -2px 0 0 rgba($cmds-button-box-shadow-color-active, 0.03);
+        text-shadow: $cmds-button-text-shadow-props-active
+            $cmds-button-text-shadow-color;
         /* stylelint-enable max-line-length */
-        transform: $c-button-transform-pressed;
+        transform: $cmds-button-transform-pressed;
     }
 }
 
@@ -128,23 +128,23 @@ $c-button-icon-dimensions: 16;
  * Secondary, this modifier does not have any hover/focus state changes.
  */
 
-.c-button--secondary {
-    border-color: $c-button-secondary-border-color;
+.cmds-button--secondary {
+    border-color: $cmds-button-secondary-border-color;
     // stylelint-disable-next-line max-line-length
-    box-shadow: inset $c-button-box-shadow-props
-        $c-button-secondary-box-shadow-color;
+    box-shadow: inset $cmds-button-box-shadow-props
+        $cmds-button-secondary-box-shadow-color;
     text-shadow: none;
 
     &,
     &:hover,
     &:focus {
-        background-color: $c-button-secondary-background-color;
+        background-color: $cmds-button-secondary-background-color;
         background-image: linear-gradient(
             to bottom,
-            $c-button-secondary-gradient-top-color,
-            $c-button-secondary-gradient-bottom-color
+            $cmds-button-secondary-gradient-top-color,
+            $cmds-button-secondary-gradient-bottom-color
         );
-        color: $c-button-secondary-foreground-color;
+        color: $cmds-button-secondary-foreground-color;
     }
 
     &:active {
@@ -156,34 +156,34 @@ $c-button-icon-dimensions: 16;
  * Danger.
  */
 
-.c-button--danger {
-    background-color: $c-button-danger-background-color;
+.cmds-button--danger {
+    background-color: $cmds-button-danger-background-color;
     background-image: linear-gradient(
         to bottom,
-        $c-button-danger-gradient-top-color,
-        $c-button-danger-gradient-bottom-color
+        $cmds-button-danger-gradient-top-color,
+        $cmds-button-danger-gradient-bottom-color
     );
-    border-color: $c-button-danger-border-color;
+    border-color: $cmds-button-danger-border-color;
     // stylelint-disable-next-line declaration-block-properties-order
-    border-bottom-color: $c-button-danger-border-bottom-color;
+    border-bottom-color: $cmds-button-danger-border-bottom-color;
     // stylelint-disable-next-line max-line-length
-    box-shadow: inset $c-button-box-shadow-props
-        $c-button-danger-box-shadow-color;
-    text-shadow: $c-button-text-shadow-props $c-button-danger-text-shadow-color;
+    box-shadow: inset $cmds-button-box-shadow-props
+        $cmds-button-danger-box-shadow-color;
+    text-shadow: $cmds-button-text-shadow-props $cmds-button-danger-text-shadow-color;
 
     &:hover,
     &:focus {
-        background-color: $c-button-danger-background-color-hover;
+        background-color: $cmds-button-danger-background-color-hover;
         background-image: linear-gradient(
             to bottom,
-            $c-button-danger-gradient-top-color-hover,
-            $c-button-danger-gradient-bottom-color-hover
+            $cmds-button-danger-gradient-top-color-hover,
+            $cmds-button-danger-gradient-bottom-color-hover
         );
     }
 
     &:active {
-        text-shadow: $c-button-text-shadow-props-active
-            $c-button-danger-text-shadow-color;
+        text-shadow: $cmds-button-text-shadow-props-active
+            $cmds-button-danger-text-shadow-color;
     }
 }
 
@@ -191,11 +191,11 @@ $c-button-icon-dimensions: 16;
  * Small button.
  */
 
-.c-button--small {
+.cmds-button--small {
     font-size: rem($cmds-g-font-size-x-small);
     // stylelint-disable-next-line max-line-length
-    padding: rem($c-button-small-padding-ends)
-        rem($c-button-small-padding-sides);
+    padding: rem($cmds-button-small-padding-ends)
+        rem($cmds-button-small-padding-sides);
 }
 
 /**
@@ -205,18 +205,19 @@ $c-button-icon-dimensions: 16;
  *    attribute.
  */
 
-.c-button:disabled,
-.c-button.is-disabled {
-    background-color: $c-button-disabled-background-color;
+.cmds-button:disabled,
+.cmds-button.is-disabled {
+    background-color: $cmds-button-disabled-background-color;
     background-image: none;
     border-color: currentColor;
     /* stylelint-disable max-line-length */
-    box-shadow: $c-button-box-shadow-props $c-button-disabled-box-shadow-color,
-        inset 0 3px 0 0 rgba($c-button-disabled-box-shadow-color-inset, 0.3);
+    box-shadow: $cmds-button-box-shadow-props $cmds-button-disabled-box-shadow-color,
+        inset 0 3px 0 0 rgba($cmds-button-disabled-box-shadow-color-inset, 0.3);
     /* stylelint-enable max-line-length */
-    color: $c-button-disabled-foreground-color;
+    color: $cmds-button-disabled-foreground-color;
+    cursor: not-allowed;
     pointer-events: none; // [1]
-    text-shadow: 0 1px 0 $c-button-disabled-text-shadow-color;
+    text-shadow: 0 1px 0 $cmds-button-disabled-text-shadow-color;
 }
 
 /**
@@ -229,7 +230,7 @@ $c-button-icon-dimensions: 16;
  * 1. Ensure JavaScript events fire on parent element.
  */
 
-.c-button__inner {
+.cmds-button__inner {
     align-items: center;
     display: inline-flex;
     pointer-events: none; // [1]
@@ -239,9 +240,9 @@ $c-button-icon-dimensions: 16;
  * Icon.
  */
 
-.c-button__icon {
+.cmds-button__icon {
     color: currentColor;
-    height: rem($c-button-icon-dimensions);
-    margin-left: rem($c-button-icon-left-margin);
-    width: rem($c-button-icon-dimensions);
+    height: rem($cmds-button-icon-dimensions);
+    margin-left: rem($cmds-button-icon-left-margin);
+    width: rem($cmds-button-icon-dimensions);
 }

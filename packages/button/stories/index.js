@@ -4,17 +4,52 @@ import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
-import {Button, Welcome} from '../src/Button';
+import {Button} from '../src/Button';
+import {AddIcon} from '@cmds/icon';
 
 storiesOf('Button', module)
-    .add('Default', () => <Button text="Hello Button" />)
-    .add('with some emoji', () => <Button text="😀 😎 👍 💯" />)
-    .add('Danger', () => (<Button isDanger={true}
-        text="Hello Button"
-                          />))
-    .add('Secondary', () => (<Button isSecondary={true}
-        text="Hello Button"
-                             />))
-    .add('disabled', () => (<Button disabled={true}
-        text="Hello Button"
-                            />));
+    .add('Default', () => <Button>Hello Button</Button>)
+    .add('With some emoji', () => <Button>😀 😎 👍 💯</Button>)
+    .add('Danger', () =>
+        <Button appearance="danger">
+            Hello Button
+        </Button>
+    )
+    .add('Secondary', () =>
+        <Button appearance="secondary">
+            Hello Button
+        </Button>
+    )
+    .add('disabled', () =>
+        <Button isDisabled={true}>
+            Hello Button
+        </Button>
+    )
+    .add('Button link', () =>
+        <Button href="http://campaignmonitor.com">
+            Hello Button
+        </Button>
+    )
+    .add('Button link (_blank)', () =>
+        <Button href="http://campaignmonitor.com"
+                target="_blank">
+            Hello Button
+        </Button>
+    )
+    .add('Button Link disabled', () =>
+        <Button href="http://campaignmonitor.com"
+                isDisabled={true}>
+            Hello Button
+        </Button>
+    )
+    .add('Button additional classes', () =>
+        <Button className="qa-button-hook myclass">
+            Hello Button
+        </Button>
+    )
+    .add('Button with icon', () =>
+        <Button>
+            Hello Button
+            <AddIcon />
+        </Button>
+    );

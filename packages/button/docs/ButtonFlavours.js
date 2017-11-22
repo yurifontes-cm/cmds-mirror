@@ -1,6 +1,8 @@
 import React from 'react';
 import {Button} from '../../button/src';
 
+import '../src/Button.scss';
+
 const ButtonFlavours = () => (
     <div>
         <Button text="Button text" />

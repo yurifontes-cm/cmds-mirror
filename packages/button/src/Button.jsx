@@ -1,128 +1,76 @@
+import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
-import React from 'react';
 import classNames from 'classnames';
 import './Button.scss';
-
-const STATE_HOOKS = Object.freeze({
-    hasCustomPositioningContext: 'has-custom-positioning-context',
-    hasLoaded: 'has-loaded',
-    isActive: 'is-active',
-    isCollapsed: 'is-collapsed',
-    isDialogBlankSlateOpen: 'is-dialog-blank-slate-open',
-    isDialogOpen: 'is-dialog-open',
-    isDirty: 'is-dirty',
-    isDisabled: 'is-disabled',
-    isExpanded: 'is-expanded',
-    isFixed: 'is-fixed',
-    isInvalid: 'is-invalid',
-    isLoading: 'is-loading',
-    isMouseOver: 'is-mouseover',
-    isSorted: 'is-sorted',
-    isVisible: 'is-visible',
-});
 
 /**
  * The main button that is used as Call to Actions (CTAs) or [form submit buttons](/buttons/form-submit).
  */
-const Button = ({
-    className,
-    children,
-    // eslint-disable-next-line react/prop-types
-    disabled,
-    isDanger,
-    isSecondary,
-    qaHook,
-    size,
-    text,
-    url,
-    ...props
-}) => {
-    const classList = classNames(
-        {
-            'c-button': true,
-            'c-button--danger': isDanger,
-            'c-button--secondary': isSecondary,
-            [STATE_HOOKS.isDisabled]: disabled && url,
-            [`qa-button-${qaHook}`]: qaHook,
-            [`c-button--${size}`]: size,
-        },
-        className
-    );
-    const classNameButtonTextNode = 'c-button__text';
-    // Tag needs to be uppercase to work
-    const Tag = url ? 'a' : 'button';
+class Button extends PureComponent {
+    static propTypes = {
+        /** Adds a base styling to the button */
+        appearance: PropTypes.oneOf(['danger', 'secondary']),
+        /** The size of the button. */
+        size: PropTypes.oneOf(['small', 'large']),
+        /** Makes a button a link and the provided string should be a URL. */
+        href: PropTypes.string,
+        /** Add target attribute to a link within the button component, if a href prop is provided. */
+        target: PropTypes.string,
+        /** Disable the button. */
+        isDisabled: PropTypes.bool,
+        /** Allows you to extend the classes of the icon */
+        className: PropTypes.string,
+    };
 
-    return (
-        <Tag className={classList}
-            disabled={disabled && !url}
-            href={url}
-            tabIndex={url && disabled ? '-1' : null}
-        >
-            {
-                <span className="c-button__inner">
-                    <span className={classNameButtonTextNode}>{text}</span>
-                    {children}
+    static defaultProps = {
+        isDisabled: false
+    }
+
+    render() {
+        const {
+            appearance,
+            size,
+            href,
+            target,
+            isDisabled,
+            className,
+            children,
+            ...props
+        } = this.props;
+
+        // Tag needs to be uppercase to work
+        const Tag = href ? 'a' : 'button';
+
+        const classList = classNames({
+            'cmds-button': true,
+            [`cmds-button--${appearance}`]: true,
+            [`cmds-button--${size}`]: size,
+            'is-disabled': isDisabled && href,
+        }, className);
+
+        const childrenArray = React.Children.toArray(this.props.children);
+
+        return (
+            <Tag {...props}
+                aria-disabled={isDisabled && href ? true : null}
+                className={classList}
+                disabled={isDisabled && !href}
+                href={href && !isDisabled ? href : null}
+                tabIndex={href && isDisabled ? '-1' : null}
+                target={href && target ? target : null}
+            >
+                <span className="cmds-button__inner">
+                    {childrenArray.map(element => {
+                        if(typeof element === 'string') {
+                            return <span className="cmds-button__text">{element}</span>
+                        }
+
+                        return element;
+                    })}
                 </span>
-            }
-        </Tag>
-    );
+            </Tag>
+        );
+    }
 };
-
-Button.propTypes = {
-    /**
-     * Colors a button red to indicate a high risk action.
-     */
-    isDanger: PropTypes.bool,
-    /**
-     * Colors a button grey for less important actions.
-     */
-    isSecondary: PropTypes.bool,
-    /**
-     * Adds a unique hook for automated tests.
-     */
-    qaHook: PropTypes.string,
-    /**
-     * The size of the button.
-     */
-    size: PropTypes.oneOf(['small', 'large']),
-    /**
-     * The button text, which clearly describes the action.
-     */
-    text: PropTypes.string.isRequired,
-    /**
-     * Makes a button a link and the provided string should be a URL.
-     */
-    url: PropTypes.string,
-};
-
-/**
- * ☟☟☟
- * @docs-further-props-allowed-values
- * _`url` not applied:_
- * * [`autoFocus`](http://www.wufoo.com/html5/attributes/02-autofocus.html)
- * * [`name`](http://www.wufoo.com/html5/attributes/32-name.html)
- * * [`value`](http://www.wufoo.com/html5/attributes/29-value.html)
- *
- * _`url` applied:_
- * * [`target`](https://html.spec.whatwg.org/multipage/semantics.html#attr-hyperlink-target)
- *
- * _both:_
- * * [`disabled`](http://www.wufoo.com/html5/attributes/30-disabled.html)
- * ☝☝☝
- */
-
-/**
- * ☟☟☟
- * @docs-further-props-desc
- * **Examples:**
- * ```
- * <Button onClick={someFunc} />
- * <Button autoFocus />
- * <Button name="someName" />
- * <Button target="_blank" url="someUrl" />
- * <Button disabled />
- * ```
- * ☝☝☝
- */
 
 export {Button};
