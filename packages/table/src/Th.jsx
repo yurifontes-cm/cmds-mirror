@@ -8,26 +8,47 @@ class Th extends PureComponent {
          * Child elements.
          */
         children: PropTypes.node.isRequired,
+        /**
+         * Alignment of text in a table header cell. The default is **center**.
+         */
+        textAlign: PropTypes.bool,
+        /**
+         * Vertical alignment of text in a table header cell. The default is **top**.
+         */
+        verticalAlign: PropTypes.bool,
     }
 
     render() {
         const {
             children,
             className,
+            textAlign = 'center',
+            verticalAlign = 'top',
             ...props
         } = this.props;
 
         const classList = classNames({
             'cmds-th': true,
+            [`cmds-th--text-align-${textAlign}`]: true,
+            [`cmds-th--vertical-align-${verticalAlign}`]: true,
+        }, className);
+
+        const classListInner = classNames({
+            'cmds-th__inner': true,
         }, className);
 
         return (
-            <td
+            <th
                 className={classList}
+                scope="col"
                 {...props}
             >
-                {children}
-            </td>
+                <div
+                    className={classListInner}
+                >
+                    {children}
+                </div>
+            </th>
         );
     }
 }

@@ -9,11 +9,11 @@ class Td extends PureComponent {
          */
         children: PropTypes.node.isRequired,
         /**
-         * Alignment of text in a cell. The default is **left**.
+         * Alignment of text in a table data cell. The default is **left**.
          */
         textAlign: PropTypes.bool,
         /**
-         * Vertical alignment of text in a cell. The default is **top**.
+         * Vertical alignment of text in a table data cell. The default is **top**.
          */
         verticalAlign: PropTypes.bool,
     };
@@ -22,7 +22,7 @@ class Td extends PureComponent {
         const {
             children,
             className,
-            textAlign = 'top',
+            textAlign = 'left',
             verticalAlign = 'top',
             ...props
         } = this.props;

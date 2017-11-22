@@ -1,4 +1,5 @@
 @import '~@cmds/tokens/index';
+@import '~@cmds/utils/imports/functions';
 
 /**
  *  Table
@@ -8,38 +9,106 @@
  * 1. Reset UA styles.
  */
 
-.c-table {
+.cmds-table {
     border-collapse: collapse;
     table-layout: fixed;
-    width: 100%; // [1]
+    width: 100%;
 }
 
 /**
  * Table: Th.
  */
 
-.c-th {
+.cmds-th {
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-2x-small);
     padding-bottom: rem($cmds-g-spacing-large);
-    text-align: left; // [1]
     text-transform: uppercase;
     vertical-align: top;
 }
 
-.c-th:not(:first-child) {
+.cmds-th:not(:first-child) {
     padding-left: rem($cmds-g-spacing-2x-large);
 }
 
-// .c-th--align-center {
-//     text-align: center;
-// }
+.cmds-th--text-align-center {
+    text-align: center;
+}
 
-// .c-th--align-right {
-//     text-align: right;
-// }
+.cmds-th--text-align-left {
+    text-align: left;
+}
+
+.cmds-th--text-align-right {
+    padding-left: 0;
+    text-align: right;
+}
+
+.cmds-th--vertical-align-bottom {
+    vertical-align: bottom;
+}
+
+.cmds-th--vertical-align-middle {
+    vertical-align: middle;
+}
+
+.cmds-th--vertical-align-top {
+    vertical-align: top;
+}
 
 
 /**
  * Table: Td.
  */
+
+/**
+ * 1. Break words and hyphenate when needed to avoid long words from breaking
+ *    out of table cells.
+ * 2. Padding between data cells. Don’t apply to first column as this should sit
+ *    flush to the edge. Right aligned cells don’t need it as the `<th>` takes
+ *    care of it.
+ */
+
+.cmds-td {
+    border-bottom: 1px solid $cmds-g-color-grey-200;
+    color: $cmds-g-color-grey-900;
+    font-size: rem($cmds-g-font-size-small);
+    hyphens: auto; // [1]
+    overflow-wrap: break-word; // [1]
+    padding-bottom: rem($cmds-g-spacing-small);
+    padding-top: rem($cmds-g-spacing-small);
+    vertical-align: top;
+    word-wrap: break-word; // [1]
+}
+
+.cmds-tbody .cmds-tr:last-child .cmds-td {
+    border-bottom: 0;
+}
+
+.cmds-td:not(:first-child):not(.cmds-td--text-align-right) {
+    padding-left: rem($cmds-g-spacing-2x-large); // [2]
+}
+
+.cmds-td--text-align-center {
+    text-align: center;
+}
+
+.cmds-td--text-align-left {
+    text-align: left;
+}
+
+.cmds-td--text-align-right {
+    text-align: right;
+}
+
+.cmds-td--vertical-align-bottom {
+    vertical-align: bottom;
+}
+
+.cmds-td--vertical-align-middle {
+    vertical-align: middle;
+}
+
+.cmds-td--vertical-align-top {
+    vertical-align: top;
+}
