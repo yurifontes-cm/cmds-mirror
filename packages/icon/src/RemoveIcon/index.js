@@ -21,7 +21,7 @@ class RemoveIcon extends PureComponent {
                 className={classNames(
                     'cmds-icon',
                     {
-                        [`c-icon--size-${size}`]: true,
+                        [`cmds-icon--size-${size}`]: true,
                     },
                     className
                 )}
