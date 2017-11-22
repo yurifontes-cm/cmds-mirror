@@ -1,0 +1,45 @@
+@import '~@cmds/tokens/index';
+
+/**
+ *  Table
+ */
+
+/**
+ * 1. Reset UA styles.
+ */
+
+.c-table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%; // [1]
+}
+
+/**
+ * Table: Th.
+ */
+
+.c-th {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-2x-small);
+    padding-bottom: rem($cmds-g-spacing-large);
+    text-align: left; // [1]
+    text-transform: uppercase;
+    vertical-align: top;
+}
+
+.c-th:not(:first-child) {
+    padding-left: rem($cmds-g-spacing-2x-large);
+}
+
+// .c-th--align-center {
+//     text-align: center;
+// }
+
+// .c-th--align-right {
+//     text-align: right;
+// }
+
+
+/**
+ * Table: Td.
+ */
