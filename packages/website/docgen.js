@@ -20,20 +20,19 @@ const packages = fs.readdirSync('..').map(key => {
     const docPath = path.resolve(__dirname, '../../packages/', key, 'docs');
     const sources = path.join(docPath, 'sources.js');
     const exampleFile = path.join(docPath, 'examples.js');
-    const example =
-        fs.existsSync(exampleFile) && fs.statSync(exampleFile).isFile();
+    const example = fs.existsSync(exampleFile) && fs.statSync(exampleFile).isFile();
 
     const docs = require(sources).map(src => {
-        const { file, name } = src;
+        const {file, name} = src;
         const code = fs.readFileSync(file).toString();
         const transformed = babel.transform(code, {
             babelrc: false,
             parserOpts: makeBabelOptions({
-                stage: 3,
+                stage: 0,
                 plugins: ['jsx'],
             }),
         }).code;
-        return Object.assign(docGen.parse(transformed), { name }, { example });
+        return Object.assign(docGen.parse(transformed), {name}, {example});
     });
     return docs;
 });
@@ -55,11 +54,5 @@ const flattenedPackages = [].concat
     .filter(Boolean)
     .sort(sortByName);
 
-fs.writeFileSync(
-    path.resolve('src', 'docs.js'),
-    `const docs = ${JSON.stringify(
-        flattenedPackages
-    )}; module.exports = { docs };`,
-    'utf8'
-);
+fs.writeFileSync(path.resolve('src', 'docs.js'), `const docs = ${JSON.stringify(flattenedPackages)}; module.exports = { docs };`, 'utf8');
 console.log('Docs generated!');

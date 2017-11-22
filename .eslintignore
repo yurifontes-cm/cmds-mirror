@@ -3,3 +3,7 @@ templates/
 webpack/
 node_modules/
 test/
+docgen.js
+webpack.config.js
+docs.js
+bundle.js
