@@ -1,6 +1,10 @@
 {
     "extends": ["prettier", "eslint-config-cm"],
     "rules": {
-        "immutable/no-mutation": 0
+        "immutable/no-mutation": 0,
+        "react/prefer-stateless-function": [2, {
+                "ignorePureComponents": true
+            }
+        ]
     }
 }

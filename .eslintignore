@@ -3,3 +3,12 @@ templates/
 webpack/
 node_modules/
 test/
+docgen.js
+webpack.config.js
+docs.js
+bundle.js
+packages/**/docs/
+packages/**/node_modules/
+packages/**/dist/
+packages/**/stories/
+packages/**/.storybook/
