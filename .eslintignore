@@ -7,3 +7,8 @@ docgen.js
 webpack.config.js
 docs.js
 bundle.js
+packages/**/docs/
+packages/**/node_modules/
+packages/**/dist/
+packages/**/stories/
+packages/**/.storybook/
