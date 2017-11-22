@@ -8,12 +8,11 @@
         "storybook": "cd ../../ && npm run storybook icon",
         "build-storybook": "build-storybook"
     },
-    "files": [
-        "dist"
-    ],
+    "files": ["dist"],
     "cmds:component": "icon",
     "webpack:entry": "src/index.js",
     "publishConfig": {
+        "access": "public",
         "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
     },
     "private": false,
