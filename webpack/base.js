@@ -65,7 +65,7 @@ module.exports = function(env = 'dev') {
                             ],
                         })
                     ),
-                    test: /\.scss$/,
+                    test: /\.s?css$/,
                 },
             ],
         },
