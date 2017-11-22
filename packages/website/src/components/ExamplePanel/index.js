@@ -1,3 +1,3 @@
-import { ExamplePanel } from './ExamplePanel.jsx';
+import {ExamplePanel} from './ExamplePanel.jsx';
 
-export { ExamplePanel };
+export {ExamplePanel};

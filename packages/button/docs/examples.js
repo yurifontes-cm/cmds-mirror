@@ -1,5 +1,5 @@
 import React from 'react';
-import { ButtonFlavours } from './ButtonFlavours';
+import {ButtonFlavours} from './ButtonFlavours';
 import buttonFlavoursSrc from '!raw-loader!./ButtonFlavours.js';
 
 export const examples = [
