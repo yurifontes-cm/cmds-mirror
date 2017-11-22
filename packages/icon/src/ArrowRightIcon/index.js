@@ -6,9 +6,9 @@ export const ArrowRightIcon = ({size = '16', color = 'currentColor', className})
     <svg
         aria-hidden="true"
         className={classNames(
-            'c-icon',
+            'cmds-icon',
             {
-                [`c-icon--size-${size}`]: true,
+                [`cmds-icon--size-${size}`]: true,
             },
             className
         )}
