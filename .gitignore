@@ -7,6 +7,9 @@ logs
 npm-debug.log*
 lerna_debug.log*
 
+# Packages specific
+packages/website/src/docs.js
+
 # Runtime data
 pids
 *.pid
