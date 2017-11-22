@@ -9,26 +9,28 @@ class Td extends PureComponent {
          */
         children: PropTypes.node.isRequired,
         /**
-         * Align a cell's content to the right, only applicable to **numerical** content.
+         * Alignment of text in a cell. The default is **left**.
          */
-        isAlignedRight: PropTypes.bool,
+        textAlign: PropTypes.bool,
         /**
-         * Used to denote that a cell belongs to a sortable column.
+         * Vertical alignment of text in a cell. The default is **top**.
          */
-        isSortable: PropTypes.bool,
+        verticalAlign: PropTypes.bool,
     };
 
     render() {
         const {
             children,
             className,
+            textAlign = 'top',
+            verticalAlign = 'top',
             ...props
         } = this.props;
 
         const classList = classNames({
-            'c-td': true,
-            // ['c-td--align-right']: isAlignedRight,
-            // 'c-td--sortable': isSortable,
+            'cmds-td': true,
+            [`cmds-td--text-align-${textAlign}`]: true,
+            [`cmds-td--vertical-align-${verticalAlign}`]: true,
         }, className);
 
         return (
