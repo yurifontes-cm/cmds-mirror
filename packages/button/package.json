@@ -9,7 +9,9 @@
         "storybook": "cd ../../ && npm run storybook button",
         "build-storybook": "build-storybook"
     },
-    "files": ["dist"],
+    "files": [
+        "dist"
+    ],
     "cmds:component": "Button",
     "webpack:entry": "src/index.js",
     "publishConfig": {
@@ -28,6 +30,5 @@
     },
     "peerDependencies": {
         "react": "^15.3.2 || ^16.0.0"
-    },
-    "devDependencies": {}
+    }
 }
