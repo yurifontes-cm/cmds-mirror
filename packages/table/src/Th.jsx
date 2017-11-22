@@ -33,21 +33,13 @@ class Th extends PureComponent {
             [`cmds-th--vertical-align-${verticalAlign}`]: true,
         }, className);
 
-        const classListInner = classNames({
-            'cmds-th__inner': true,
-        }, className);
-
         return (
             <th
                 className={classList}
                 scope="col"
                 {...props}
             >
-                <div
-                    className={classListInner}
-                >
-                    {children}
-                </div>
+                {children}
             </th>
         );
     }

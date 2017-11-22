@@ -81,12 +81,12 @@
     word-wrap: break-word; // [1]
 }
 
-.cmds-tbody .cmds-tr:last-child .cmds-td {
-    border-bottom: 0;
-}
-
 .cmds-td:not(:first-child):not(.cmds-td--text-align-right) {
     padding-left: rem($cmds-g-spacing-2x-large); // [2]
+}
+
+.cmds-table tr:last-child .cmds-td {
+    border-bottom: 0;
 }
 
 .cmds-td--text-align-center {
