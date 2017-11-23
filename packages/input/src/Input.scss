@@ -4,3 +4,9 @@
 /**
  *  Input
  */
+
+.cmds-label {
+    display: block;
+    font-weight: $shell-g-font-weight-bold;
+    margin-bottom: rem($g-form-spacing-x-small);
+}

@@ -1,16 +1,41 @@
-import {PureComponent} from 'react';
+import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import uuid from 'uuid';
 import './Input.scss';
 
 class Input extends PureComponent {
     static propTypes = {
-        /**  Colors a button red to indicate a high risk action. */
-        isDanger: PropTypes.bool,
+        /** Allows you to override the id */
+        id: PropTypes.string,
+        /**  Provides a label for the input. */
+        label: PropTypes.string,
+    };
+
+    static defaultProps = {
+        id: uuid.v4(),
+        maxLength: '255',
     };
 
     render() {
-        return <div />;
+        const {
+            id,
+            label,
+            maxLength,
+        } = this.props;
+
+        return (
+            <div>
+                <label className="label class"
+                    htmlFor={id}
+                >
+                    {label}
+                </label>
+                <input
+                    className="input class"
+                    maxLength={maxLength}
+                />
+            </div>
+        );
     }
 }
 
