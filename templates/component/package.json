@@ -2,7 +2,7 @@
     "name": "@cmds/{{Name}}",
     "version": "1.0.0",
     "description": "",
-    "main": "./dist/bundle.js",
+    "main": "dist",
     "scripts": {
         "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
         "prepublish": "cd ../.. && npm run prepub @cmds/{{Name}}",
@@ -19,7 +19,8 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "cmds-tokens": "^1.0.1"
+        "@cmds/tokens": "^1.0.1",
+        "@cmds/css-mixins": "^1.0.0"
     },
     "peerDependencies": {
         "react": "^16.0.0"
