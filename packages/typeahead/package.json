@@ -20,7 +20,7 @@
     "license": "ISC",
     "dependencies": {
         "@cmds/tokens": "^1.0.1",
-        // "@cmds/css-mixins": "^1.0.0",
+        "@cmds/css-mixins": "^1.0.0",
         "downshift": "^1.18.0",
         "prop-types": "^15.6.0"
     },

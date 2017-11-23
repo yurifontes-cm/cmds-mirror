@@ -41,7 +41,7 @@ const srcFiles = [
 
 const docFiles = ['examples.js', 'sources.js'];
 
-const setupFiles = ['package.json'];
+const setupFiles = ['package.json', '.npmrc'];
 
 const transformFunc = (data, stringCase) => {
     const dataString = data.toString('utf8');

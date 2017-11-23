@@ -1,9 +1,5 @@
-// @import '~@cmds/tokens/index';
-
-// @import '~@cmds/utils/index';
-
-@import '../../tokens/index';
-@import '../../css-mixins/index';
+@import '~@cmds/tokens/index';
+@import '~@cmds/css-mixins/index';
 
 /**
  *  Typeahead
@@ -17,7 +13,6 @@ $g-box-shadow-shared-length-1: 0 0 0 1px;
 $g-box-shadow-shared-length-2: 0 3px 0 0;
 $g-box-shadow-shared-length-3: 0 2px 0 0;
 $g-box-shadow-shared-color-1: rgba($cmds-g-color-grey-700, 0.1);
-// $g-box-shadow-shared-3: $g-box-shadow-shared-length-1 $cmds-g-color-grey-300;
 
 $g-box-shadow-text-input: inset $g-box-shadow-shared-length-3
         $g-box-shadow-shared-color-1,
@@ -40,11 +35,6 @@ $g-box-shadow-text-input: inset $g-box-shadow-shared-length-3
     &:focus {
         box-shadow: inset 0 0 0 0 rgba($cmds-g-color-white, 0),
             $g-box-shadow-active;
-        // box-shadow: $g-box-shadow-text-input-select-focus;
-        // box-shadow: box-shadow $cmds-g-transition-fast ease;
-        // box-shadow: inset 0 0 0 0 rgba($cmds-g-color-white, 0) inset 0 0 0 1px
-        // $cmds-g-color-blue-500,
-        // 0 0 0 2px rgba($cmds-g-color-blue-500, 0.25);
     }
 
     &:disabled {
@@ -61,25 +51,20 @@ $g-animation-slight-fade: slightFade 0.15s forwards;
 
 $g-box-shadow-shared-1: $g-box-shadow-shared-length-2
     $g-box-shadow-shared-color-1;
-
 $g-box-shadow-shared-3: $g-box-shadow-shared-length-1 $cmds-g-color-grey-300;
-
 $g-box-shadow-shared-4: inset $g-box-shadow-shared-length-3 $cmds-g-color-white,
     $g-box-shadow-shared-3;
 
 $g-box-shadow-styled-container: $g-box-shadow-shared-4, $g-box-shadow-shared-1;
 .c-dropdown__overlay {
-    // opacity: 0;
     margin-top: 0.5rem;
     animation: $g-animation-slight-fade;
     background-color: $cmds-g-color-grey-50;
     border-radius: 3px;
     box-shadow: $g-box-shadow-styled-container;
-    // font-size: rem($g-form-font-size);
     font-size: rem($cmds-g-font-size-small);
-    padding: rem($cmds-g-spacing-large);
+    padding: rem($cmds-g-spacing-small);
     position: absolute;
-    // z-index: z(component-elements, dropdown-overlay);
     z-index: 2;
     transform: translateY(0.15rem);
     width: 100%;
@@ -96,10 +81,7 @@ $g-box-shadow-styled-container: $g-box-shadow-shared-4, $g-box-shadow-shared-1;
 .c-typeahead-option {
     cursor: pointer;
 
-    // font-size: 0.875rem;
-
-    // font-size: rem($c-multi-select-typeahead-font-size);
-    padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-2x-small);
+    padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-small);
 
     position: relative;
 

@@ -4,7 +4,7 @@ import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
-import {Typeahead} from '../src/index.js';
+import {Typeahead} from '../src/Typeahead';
 
 storiesOf('Typeahead', module).add('with text', () => (
     <div>
