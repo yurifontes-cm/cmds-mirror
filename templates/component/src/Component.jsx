@@ -1,13 +1,25 @@
-import React from 'react';
+import React, {PureCompnoent} from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
 import './{{Name}}.scss';
 
-export const {{Name}} = ({
-    children
-}) => {
-   
-    return (
-        <div>
-            {children}
-        </div>
-    );
+class {{Name}} extends PureComponent {
+    static propTypes = {
+        /** Some prop you should define and write about for documentation */
+        someProp: PropTypes.string
+    };
+
+    static defaultProps = {
+        someProp: 'yep'
+    }
+
+    render() {
+        return (
+            <div>
+                {children}
+            </div>
+        )
+    }
 };
+
+export { {{Name}} };

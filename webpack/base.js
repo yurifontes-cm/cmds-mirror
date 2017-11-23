@@ -39,6 +39,9 @@ module.exports = function(env = 'dev') {
                     
                             use: [
                                 {
+                                    loader: 'style-loader',
+                                },
+                                {
                                     loader: 'css-loader',
                                     options: {
                                         minimize:
