@@ -18,12 +18,17 @@ class Td extends PureComponent {
         verticalAlign: PropTypes.bool,
     };
 
+    static defaultProps = {
+        textAlign: 'left',
+        verticalAlign: 'top',
+    }
+
     render() {
         const {
             children,
             className,
-            textAlign = 'left',
-            verticalAlign = 'top',
+            textAlign,
+            verticalAlign,
             ...props
         } = this.props;
 

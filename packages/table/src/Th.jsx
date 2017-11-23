@@ -16,14 +16,19 @@ class Th extends PureComponent {
          * Vertical alignment of text in a table header cell. The default is **top**.
          */
         verticalAlign: PropTypes.bool,
+    };
+
+    static defaultProps = {
+        textAlign: 'center',
+        verticalAlign: 'top',
     }
 
     render() {
         const {
             children,
             className,
-            textAlign = 'center',
-            verticalAlign = 'top',
+            textAlign,
+            verticalAlign,
             ...props
         } = this.props;
 
