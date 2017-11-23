@@ -40,7 +40,7 @@ describe('Button component', () => {
         const wrapper = shallow(
             <Button isDisabled={true}>Button</Button>
         );
-        console.log(wrapper.props());
+
         expect(wrapper.prop('disabled')).toMatchSnapshot();
     });
 
