@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import '../Icon.scss';
 
 /* eslint-disable max-len */
 class SearchIcon extends PureComponent {
