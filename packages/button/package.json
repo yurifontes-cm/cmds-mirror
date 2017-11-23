@@ -1,8 +1,8 @@
 {
     "name": "@cmds/button",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "description": "",
-    "main": "./dist/bundle.js",
+    "main": "dist",
     "scripts": {
         "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
         "prepublish": "cd ../.. && npm run prepub @cmds/button",
@@ -25,7 +25,10 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "cmds-tokens": "^1.0.1",
+        "@cmds/tokens": "^1.0.1",
+        "@cmds/css-mixins": "^1.0.1"
+    },
+    "devDependency": {
         "prop-types": "^15.6.0"
     },
     "peerDependencies": {
