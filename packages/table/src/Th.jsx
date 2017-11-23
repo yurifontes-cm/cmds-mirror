@@ -2,6 +2,10 @@ import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import React, {PureComponent} from 'react';
 
+/**
+ * A table header cell element (`<th>`) that is used to clearly describe a column within a table header element (`<thead>`).
+ */
+
 class Th extends PureComponent {
     static propTypes = {
         /**

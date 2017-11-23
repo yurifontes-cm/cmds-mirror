@@ -2,7 +2,7 @@
   "name": "@cmds/table",
   "version": "1.0.0",
   "description": "",
-  "main": "dist/bundle.js",
+  "main": "dist",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "prepublish": "cd ../.. && npm run prepub @cmds/table",

@@ -2,6 +2,11 @@ import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import React, {PureComponent} from 'react';
 
+/**
+ * A table data cell element (`<td>`) that is used to contain all table data within a table body (`<tbody>`) element. Rows of cells are
+ * wrapped with the table row element (`<tr>`).
+ */
+
 class Td extends PureComponent {
     static propTypes = {
         /**
