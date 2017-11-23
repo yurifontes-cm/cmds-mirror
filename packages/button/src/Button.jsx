@@ -23,7 +23,8 @@ class Button extends PureComponent {
     };
 
     static defaultProps = {
-        isDisabled: false
+        appearance: 'primary',
+        isDisabled: false,
     }
 
     render() {
@@ -35,7 +36,7 @@ class Button extends PureComponent {
             isDisabled,
             className,
             children,
-            ...props
+            ...props,
         } = this.props;
 
         // Tag needs to be uppercase to work
