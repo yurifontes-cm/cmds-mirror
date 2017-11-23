@@ -16,6 +16,7 @@ class Table extends PureComponent {
             children,
             className,
         } = this.props;
+
         const classList = classNames({
             'cmds-table': true,
         }, className);
