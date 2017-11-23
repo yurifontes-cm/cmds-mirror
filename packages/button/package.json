@@ -2,7 +2,7 @@
     "name": "@cmds/button",
     "version": "1.0.6",
     "description": "",
-    "main": "./dist/bundle.js",
+    "main": "dist",
     "scripts": {
         "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
         "prepublish": "cd ../.. && npm run prepub @cmds/button",
