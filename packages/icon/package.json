@@ -1,8 +1,8 @@
 {
     "name": "@cmds/icon",
-    "version": "1.0.1",
+    "version": "1.1.8",
     "description": "",
-    "main": "dist/bundle.js",
+    "main": "dist",
     "scripts": {
         "prepublish": "cd ../.. && npm run prepub @cmds/icon",
         "storybook": "cd ../../ && npm run storybook icon",
@@ -14,6 +14,7 @@
     "cmds:component": "icon",
     "webpack:entry": "src/index.js",
     "publishConfig": {
+        "access": "public",
         "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
     },
     "private": false,
