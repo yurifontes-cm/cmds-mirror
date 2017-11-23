@@ -2,7 +2,7 @@ const webpack = require('webpack');
 const path = require('path');
 const package = require(path.join(process.cwd(), 'package.json'));
 const ExtractTextWebpackPlugin = require('extract-text-webpack-plugin');
-const { getIfUtils, removeEmpty } = require('webpack-config-utils');
+const {getIfUtils, removeEmpty} = require('webpack-config-utils');
 const autoprefixer = require('autoprefixer');
 
 const paths = {
@@ -10,7 +10,7 @@ const paths = {
 };
 
 module.exports = function(env = 'dev') {
-    const { ifProd, ifNotProd, ifDev } = getIfUtils(env);
+    const {ifProd, ifNotProd, ifDev} = getIfUtils(env);
     const fileHash = function(type = 'chunkhash', ext = 'js') {
         return ifNotProd() ? `[name].${ext}` : `[name]-[${type}:8].${ext}`;
     };
@@ -34,6 +34,7 @@ module.exports = function(env = 'dev') {
                             },
                         },
                     ],
+                    exclude: [/node_modules/, paths.dist],
                 },
                 {
                     // loader: ['css-hot-loader'].concat(
@@ -77,8 +78,8 @@ module.exports = function(env = 'dev') {
         },
 
         resolve: {
-            extensions: ['.js', '.jsx'],
-            mainFields: ['webpack:entry'],
+            extensions: ['.js', '.jsx', '.scss', '.css'],
+            mainFields: ['main', 'webpack:entry'],
         },
 
         output: {
