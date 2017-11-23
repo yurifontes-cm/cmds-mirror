@@ -25,13 +25,18 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
+        "@cmds/css-mixins": "^1.0.1",
         "@cmds/tokens": "^1.0.1",
-        "@cmds/css-mixins": "^1.0.1"
+        "enzyme": "^3.2.0",
+        "enzyme-adapter-react-16": "^1.1.0"
     },
     "devDependency": {
         "prop-types": "^15.6.0"
     },
     "peerDependencies": {
         "react": "^15.3.2 || ^16.0.0"
+    },
+    "devDependencies": {
+        "react-test-renderer": "^16.1.1"
     }
 }

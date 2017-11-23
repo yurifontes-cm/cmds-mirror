@@ -1,129 +1,101 @@
-import expect from 'expect';
-import {
+import React from 'react';
+import Enzyme, {
     mount,
     shallow
 } from 'enzyme';
-import React from 'react';
-import {Button} from './../';
-import {
-    ICONS,
-    STATE_HOOKS
-} from './../../../constants';
-import {
-    ASSERTIONS,
-    STRINGS
-} from './../../../constants/test';
+import Adapter from 'enzyme-adapter-react-16';
+Enzyme.configure({ adapter: new Adapter() });
 
-const {buttonText} = STRINGS;
-const className = '.c-button';
+import {Button} from './Button';
+import {AddIcon} from '@cmds/icon';
+
+const className = '.cmds-button';
 
 describe('Button component', () => {
-    it(ASSERTIONS.render, () => {
+    it('should render `cmds-button--primary` class', () => {
         const wrapper = shallow(
-            <Button text={buttonText} />
+            <Button>Button</Button>
         );
 
-        expect(wrapper.find(className).length).toEqual(1);
+        expect(wrapper.prop('className')).toMatchSnapshot();
     });
 
-    it('should render arrow icon', () => {
-        const wrapper = mount(
-            <Button
-                hasArrowIcon={true}
-                text={buttonText}
-            />
+    it('should render `cmds-button--secondary` class', () => {
+        const wrapper = shallow(
+            <Button appearance="secondary">Button</Button>
         );
 
-        expect(wrapper.find('svg').length).toEqual(1);
-        expect(wrapper.find('svg').find('use').props().xlinkHref).toBe(`#${ICONS.arrowLineRight}`);
+        expect(wrapper.prop('className')).toMatchSnapshot();
+    });
+
+    it('should render `cmds-button--danger` class', () => {
+        const wrapper = shallow(
+            <Button appearance="danger">Button</Button>
+        );
+
+        expect(wrapper.prop('className')).toMatchSnapshot();
     });
 
     it('should render `disabled` attribute when a `<button>` element', () => {
         const wrapper = shallow(
-            <Button
-                disabled={true}
-                text={buttonText}
-            />
+            <Button isDisabled={true}>Button</Button>
         );
-
-        expect(wrapper.find(`${className}[disabled]`).length).toEqual(1);
+        console.log(wrapper.props());
+        expect(wrapper.prop('disabled')).toMatchSnapshot();
     });
 
-    it('should render `is-disabled` class and no `disabled` attribute when button is a link', () => {
+    it('should render `href` attribute when a `<button>` element', () => {
         const wrapper = shallow(
-            <Button
-                disabled={true}
-                text={buttonText}
-                url="http://someurl.com"
-            />
+            <Button href="http://campaignmonitor.com">Button</Button>
         );
 
-        expect(wrapper.find(`${className}[disabled="false"]`).length).toEqual(0);
-        expect(wrapper.find(`${className}.${STATE_HOOKS.isDisabled}`).length).toEqual(1);
+        expect(wrapper.prop('href')).toMatchSnapshot();
     });
 
-    it('should not focus a disabled button link', () => {
+    it('should render `target` attribute and `href` must be provided', () => {
         const wrapper = shallow(
-            <Button
-                disabled={true}
-                text={buttonText}
-                url="http://someurl.com"
-            />
+            <Button href="http://campaignmonitor.com"
+                    target="_blank">
+                Hello Button
+            </Button>
         );
 
-        expect(wrapper.find(`${className}[tabIndex="-1"]`).length).toEqual(1);
+        const {href, target} = wrapper.props();
+
+        expect({href, target}).toMatchSnapshot();
     });
 
-    it(`${ASSERTIONS.modifierClass} \`danger\``, () => {
+    it('should render `disabled` attribute but no `href` attribute', () => {
         const wrapper = shallow(
-            <Button
-                isDanger={true}
-                text={buttonText}
-            />
+            <Button href="http://campaignmonitor.com"
+                    isDisabled={true}>
+                Hello Button
+            </Button>
         );
 
-        expect(wrapper.find(`${className}--danger`).length).toEqual(1);
+        const {href, className} = wrapper.props();
+
+        expect({href, className}).toMatchSnapshot();
     });
 
-    it(`${ASSERTIONS.modifierClass} \`secondary\``, () => {
+    it('should render additional classes', () => {
         const wrapper = shallow(
-            <Button
-                isSecondary={true}
-                text={buttonText}
-            />
+            <Button appearance="danger" className="qa-button-hook myclass">
+                Hello Button
+            </Button>
         );
 
-        expect(wrapper.find(`${className}--secondary`).length).toEqual(1);
+        expect(wrapper.prop('className')).toMatchSnapshot();
     });
 
-    it(ASSERTIONS.qaHook, () => {
+    it('should render children when passed in', () => {
         const wrapper = shallow(
-            <Button
-                qaHook="qahook"
-                text={buttonText}
-            />
+            <Button>
+                Hello Button
+                <AddIcon />
+            </Button>
         );
 
-        expect(wrapper.find('.qa-button-qahook').length).toEqual(1);
-    });
-
-    it(ASSERTIONS.buttonText, () => {
-        const wrapper = shallow(
-            <Button text={buttonText} />
-        );
-
-        expect(wrapper.find(className).text()).toEqual(buttonText);
-    });
-
-    it('should render as a link', () => {
-        const wrapper = shallow(
-            <Button
-                text={buttonText}
-                url="http://someurl.com"
-            />
-        );
-
-        expect(wrapper.find('a[href]').length).toEqual(1);
-        expect(wrapper.find('button').length).toEqual(0);
+        expect(wrapper.contains(<AddIcon />)).toMatchSnapshot();
     });
 });
