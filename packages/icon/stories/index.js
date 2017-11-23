@@ -1,0 +1,333 @@
+import React from 'react';
+
+import {storiesOf} from '@storybook/react';
+
+import {
+    AddIcon,
+    ArrowRightIcon,
+    ArrowDownIcon,
+    CaretIcon,
+    CloseCircleIcon,
+    CloseIcon,
+    RemoveIcon,
+    ResetIcon,
+    SearchIcon
+} from '../src/index.js';
+
+const sizeStyle = {fontFamily: 'Helvetica Neue, Arial, Helvetica, sans-serif', marginBottom: '0.5rem', textAlign: 'center'};
+const iconContainerStyle = {display: 'flex', justifyContent: 'space-between', maxWidth: '300px'};
+
+storiesOf('AddIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <AddIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <AddIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <AddIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <AddIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <AddIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
+storiesOf('ArrowDownIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <ArrowDownIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <ArrowDownIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <ArrowDownIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <ArrowDownIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <ArrowDownIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
+storiesOf('ArrowRightIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <ArrowRightIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <ArrowRightIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <ArrowRightIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <ArrowRightIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <ArrowRightIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
+storiesOf('CaretIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <CaretIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <CaretIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <CaretIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <CaretIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <CaretIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
+storiesOf('CloseIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <CloseIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <CloseIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <CloseIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <CloseIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <CloseIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
+storiesOf('CloseCircleIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <CloseCircleIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <CloseCircleIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <CloseCircleIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <CloseCircleIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <CloseCircleIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
+storiesOf('RemoveIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <RemoveIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <RemoveIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <RemoveIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <RemoveIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <RemoveIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
+storiesOf('ResetIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <ResetIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <ResetIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <ResetIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <ResetIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <ResetIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
+storiesOf('SearchIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <SearchIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <SearchIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <SearchIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <SearchIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <SearchIcon size="64" />
+            </div>
+        </div>
+    </div>
+));

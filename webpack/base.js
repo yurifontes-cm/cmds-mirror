@@ -36,37 +36,36 @@ module.exports = function(env = 'dev') {
                     ],
                 },
                 {
-                    // loader: ['css-hot-loader'].concat(
-                    //     ExtractTextWebpackPlugin.extract({
-                    //         fallback: 'style-loader',
-                    //         use: [
-                    //             'css-loader',
-                    //             {
-                    //                 loader: 'postcss-loader',
-                    //                 options: {
-                    //                     plugins() {
-                    //                         return [
-                    //                             autoprefixer({
-                    //                                 flexbox: 'no-2009',
-                    //                                 grid: false,
-                    //                             }),
-                    //                         ];
-                    //                     },
-                    //                 },
-                    //             },
-                    //             {
-                    //                 loader: 'sass-loader',
-                    //             },
-                    //         ],
-                    //     })
-                    // ),
-                    use: [
-                        'css-hot-loader',
-                        'css-loader',
-                        // 'postcss-loader',
-                        'sass-loader',
-                    ],
-                    test: /\.scss$/,
+                    loader: ['css-hot-loader'].concat(
+                        ExtractTextWebpackPlugin.extract({
+                            fallback: 'style-loader',
+                            use: [
+                                {
+                                    loader: 'css-loader',
+                                    options: {
+                                        minimize: true || {/* CSSNano Options */}
+                                    }
+                                },
+                                {
+                                    loader: 'postcss-loader',
+                                    options: {
+                                        plugins() {
+                                            return [
+                                                autoprefixer({
+                                                    flexbox: 'no-2009',
+                                                    grid: false,
+                                                }),
+                                            ];
+                                        },
+                                    },
+                                },
+                                {
+                                    loader: 'sass-loader',
+                                },
+                            ],
+                        })
+                    ),
+                    test: /\.s?css$/,
                 },
             ],
         },
@@ -82,13 +81,13 @@ module.exports = function(env = 'dev') {
         },
 
         output: {
-            filename: 'bundle.js',
+            filename: 'index.js',
             libraryTarget: 'umd',
             path: paths.dist,
         },
 
         plugins: [
-            // new ExtractTextWebpackPlugin(fileHash('contenthash', 'css')),
+            new ExtractTextWebpackPlugin(fileHash('contenthash', 'css')),
 
             new webpack.DefinePlugin({
                 'process.env': {
