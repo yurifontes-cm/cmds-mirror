@@ -10,13 +10,18 @@ import {AddIcon} from '@cmds/icon';
 storiesOf('Button', module)
     .add('Default', () => <Button>Hello Button</Button>)
     .add('With some emoji', () => <Button>😀 😎 👍 💯</Button>)
-    .add('Danger', () =>
-        <Button appearance="danger">
+    .add('Primary', () =>
+        <Button appearance="primary">
             Hello Button
         </Button>
     )
     .add('Secondary', () =>
         <Button appearance="secondary">
+            Hello Button
+        </Button>
+    )
+    .add('Danger', () =>
+        <Button appearance="danger">
             Hello Button
         </Button>
     )
@@ -26,12 +31,12 @@ storiesOf('Button', module)
         </Button>
     )
     .add('Button link', () =>
-        <Button href="http://campaignmonitor.com">
+        <Button appearance="primary" href="http://campaignmonitor.com">
             Hello Button
         </Button>
     )
     .add('Button link (_blank)', () =>
-        <Button href="http://campaignmonitor.com"
+        <Button appearance="secondary" href="http://campaignmonitor.com"
                 target="_blank">
             Hello Button
         </Button>
@@ -43,12 +48,12 @@ storiesOf('Button', module)
         </Button>
     )
     .add('Button additional classes', () =>
-        <Button className="qa-button-hook myclass">
+        <Button appearance="danger" className="qa-button-hook myclass">
             Hello Button
         </Button>
     )
     .add('Button with icon', () =>
-        <Button>
+        <Button appearance="primary">
             Hello Button
             <AddIcon />
         </Button>

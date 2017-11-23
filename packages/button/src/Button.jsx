@@ -9,7 +9,7 @@ import './Button.scss';
 class Button extends PureComponent {
     static propTypes = {
         /** Adds a base styling to the button */
-        appearance: PropTypes.oneOf(['danger', 'secondary']),
+        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger']),
         /** The size of the button. */
         size: PropTypes.oneOf(['small', 'large']),
         /** Makes a button a link and the provided string should be a URL. */

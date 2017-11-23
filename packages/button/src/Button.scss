@@ -6,18 +6,18 @@
  */
 
 // Primary colours
-$cmds-button-foreground-color: $cmds-g-color-white;
-$cmds-button-background-color: $cmds-g-legacy-color-green-700;
-$cmds-button-background-color-hover: $cmds-g-legacy-color-green-400;
-$cmds-button-gradient-top-color: $cmds-g-legacy-color-green-500;
-$cmds-button-gradient-top-color-hover: $cmds-button-gradient-top-color;
-$cmds-button-gradient-bottom-color: $cmds-button-background-color;
-$cmds-button-gradient-bottom-color-hover: $cmds-button-background-color-hover;
-$cmds-button-border-color: $cmds-button-background-color;
-$cmds-button-border-bottom-color: $cmds-g-legacy-color-green-900;
-$cmds-button-box-shadow-color: $cmds-button-background-color-hover;
-$cmds-button-box-shadow-color-active: $cmds-g-color-black;
-$cmds-button-text-shadow-color: $cmds-g-legacy-color-green-800;
+$cmds-button-primary-foreground-color: $cmds-g-color-white;
+$cmds-button-primary-background-color: $cmds-g-legacy-color-green-700;
+$cmds-button-primary-background-color-hover: $cmds-g-legacy-color-green-400;
+$cmds-button-primary-gradient-top-color: $cmds-g-legacy-color-green-500;
+$cmds-button-primary-gradient-top-color-hover: $cmds-button-primary-gradient-top-color;
+$cmds-button-primary-gradient-bottom-color: $cmds-button-primary-background-color;
+$cmds-button-primary-gradient-bottom-color-hover: $cmds-button-primary-background-color-hover;
+$cmds-button-primary-border-color: $cmds-button-primary-background-color;
+$cmds-button-primary-border-bottom-color: $cmds-g-legacy-color-green-900;
+$cmds-button-primary-box-shadow-color: $cmds-button-primary-background-color-hover;
+$cmds-button-primary-box-shadow-color-active: $cmds-g-color-black;
+$cmds-button-primary-text-shadow-color: $cmds-g-legacy-color-green-800;
 
 // Secondary colours
 $cmds-button-secondary-foreground-color: $cmds-g-color-text-supplementary;
@@ -28,6 +28,7 @@ $cmds-button-secondary-border-color: $cmds-g-color-grey-300;
 $cmds-button-secondary-box-shadow-color: $cmds-g-color-white;
 
 // Danger colours
+$cmds-button-danger-foreground-color: $cmds-g-color-white;
 $cmds-button-danger-background-color: $cmds-g-color-red-700;
 $cmds-button-danger-background-color-hover: $cmds-g-color-red-400;
 $cmds-button-danger-gradient-top-color: $cmds-g-color-red-500;
@@ -65,62 +66,67 @@ $cmds-button-icon-left-margin: $cmds-button-padding-ends;
 $cmds-button-icon-dimensions: 16;
 
 /**
- * Primary.
+ * Skeleton of the button.
  *
  * 1. Set to be the exact height of the text so we can get a more accurate
  *    top and bottom padding.
  * 2. Remove `outline` as we provide a strong custom `:focus`.
- * 3. Declare the default color for the hover and focus states to override the
- *    base link color style.
  */
 
 .cmds-button {
-    background-color: $cmds-button-background-color;
-    background-image: linear-gradient(
-        to bottom,
-        $cmds-button-gradient-top-color,
-        $cmds-button-gradient-bottom-color
-    );
-    border: 1px solid $cmds-button-border-color;
-    border-bottom-color: $cmds-button-border-bottom-color;
-    // border-radius: $cmds-g-border-radius;
+    border: 1px solid transparent;
     border-radius: 2px;
-    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-box-shadow-color;
-    color: $cmds-button-foreground-color;
     display: inline-block;
     font-weight: $cmds-g-font-weight-bold;
     line-height: 1; // [1]
     outline: 0; // [2]
     padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
     text-decoration: none;
-    text-shadow: $cmds-button-text-shadow-props $cmds-button-text-shadow-color;
-    transition: background-color $cmds-g-transition-fast
-            $cmds-g-transition-ease-in,
-        box-shadow $cmds-g-transition-fast $cmds-g-transition-ease-in;
+    // stylelint-disable-next-line max-line-length
+    transition: background-color $cmds-g-transition-fast $cmds-g-transition-ease-in,
+                box-shadow $cmds-g-transition-fast $cmds-g-transition-ease-in;
+
+    &:active {
+        transform: $cmds-button-transform-pressed;
+    }
+}
+
+/**
+ * Primary.
+ */
+
+.cmds-button--primary {
+    background-color: $cmds-button-primary-background-color;
+    background-image: linear-gradient(
+        to bottom,
+        $cmds-button-primary-gradient-top-color,
+        $cmds-button-primary-gradient-bottom-color
+    );
+    border-color: $cmds-button-primary-border-color;
+    border-bottom-color: $cmds-button-primary-border-bottom-color;
+    // stylelint-disable-next-line max-line-length
+    box-shadow: inset $cmds-button-box-shadow-props $cmds-button-primary-box-shadow-color;
+    color: $cmds-button-primary-foreground-color;
+    // stylelint-disable-next-line max-line-length
+    text-shadow: $cmds-button-text-shadow-props $cmds-button-primary-text-shadow-color;
 
     &:hover,
     &:focus {
-        background-color: $cmds-button-background-color-hover;
+        background-color: $cmds-button-primary-background-color-hover;
         background-image: linear-gradient(
             to bottom,
-            $cmds-button-gradient-top-color-hover,
-            $cmds-button-gradient-bottom-color-hover
+            $cmds-button-primary-gradient-top-color-hover,
+            $cmds-button-primary-gradient-bottom-color-hover
         );
-        color: $cmds-button-foreground-color; // [3]
-    }
-
-    &:focus {
-        // box-shadow: $g-box-shadow-active;
+        color: $cmds-button-primary-foreground-color; // [3]
     }
 
     &:active {
-        /* stylelint-disable max-line-length */
-        box-shadow: inset 0 1px 0 rgba($cmds-button-box-shadow-color-active, 0.08),
-            inset -2px 0 0 rgba($cmds-button-box-shadow-color-active, 0.03);
+        // stylelint-disable-next-line max-line-length
+        box-shadow: inset 0 1px 0 rgba($cmds-button-primary-box-shadow-color-active, 0.08),
+                    inset -2px 0 0 rgba($cmds-button-primary-box-shadow-color-active, 0.03);
         text-shadow: $cmds-button-text-shadow-props-active
-            $cmds-button-text-shadow-color;
-        /* stylelint-enable max-line-length */
-        transform: $cmds-button-transform-pressed;
+                     $cmds-button-primary-text-shadow-color;
     }
 }
 
@@ -169,6 +175,7 @@ $cmds-button-icon-dimensions: 16;
     // stylelint-disable-next-line max-line-length
     box-shadow: inset $cmds-button-box-shadow-props
         $cmds-button-danger-box-shadow-color;
+    color: $cmds-button-danger-foreground-color;
     text-shadow: $cmds-button-text-shadow-props $cmds-button-danger-text-shadow-color;
 
     &:hover,
