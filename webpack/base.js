@@ -2,7 +2,7 @@ const webpack = require('webpack');
 const path = require('path');
 const package = require(path.join(process.cwd(), 'package.json'));
 const ExtractTextWebpackPlugin = require('extract-text-webpack-plugin');
-const { getIfUtils, removeEmpty } = require('webpack-config-utils');
+const {getIfUtils, removeEmpty} = require('webpack-config-utils');
 const autoprefixer = require('autoprefixer');
 
 const paths = {
@@ -10,7 +10,7 @@ const paths = {
 };
 
 module.exports = function(env = 'dev') {
-    const { ifProd, ifNotProd, ifDev } = getIfUtils(env);
+    const {ifProd, ifNotProd, ifDev} = getIfUtils(env);
     const fileHash = function(type = 'chunkhash', ext = 'js') {
         return ifNotProd() ? `[name].${ext}` : `[name]-[${type}:8].${ext}`;
     };
@@ -20,7 +20,7 @@ module.exports = function(env = 'dev') {
             // Based on the cwd
         },
 
-        devtool: 'source-map',
+        devtool: false,
 
         module: {
             rules: [
@@ -36,15 +36,17 @@ module.exports = function(env = 'dev') {
                     ],
                 },
                 {
-                    loader: ['css-hot-loader'].concat(
-                        ExtractTextWebpackPlugin.extract({
-                            fallback: 'style-loader',
+                    
                             use: [
                                 {
                                     loader: 'css-loader',
                                     options: {
-                                        minimize: true || {/* CSSNano Options */}
-                                    }
+                                        minimize:
+                                            true ||
+                                            {
+                                                /* CSSNano Options */
+                                            },
+                                    },
                                 },
                                 {
                                     loader: 'postcss-loader',
@@ -63,8 +65,6 @@ module.exports = function(env = 'dev') {
                                     loader: 'sass-loader',
                                 },
                             ],
-                        })
-                    ),
                     test: /\.s?css$/,
                 },
             ],
