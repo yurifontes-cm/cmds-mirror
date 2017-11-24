@@ -7,12 +7,110 @@ import {linkTo} from '@storybook/addon-links';
 import {Select} from '../src/index.js';
 import './stories.scss';
 
-storiesOf('Select', module).add('with text', () => (
-<div className="example">
-    <Select>
-        <option disabled>Select...</option>
-        <option>wat</option>
-        <option>hokay</option>
-    </Select>
-</div>
+storiesOf('Select', module).add('Basic', () => (
+    <div className="example">
+        <Select>
+            <option>wat</option>
+            <option>hokay</option>
+            <option>yeaaay</option>
+        </Select>
+    </div>
+));
+
+storiesOf('Select', module).add('with a disabled option', () => (
+    <div className="example">
+        <Select>
+            <option disabled={true}>Select...</option>
+            <option>wat</option>
+            <option>hokay</option>
+        </Select>
+    </div>
+));
+
+storiesOf('Select', module).add('disabled select box', () => (
+    <div className="example">
+        <Select disabled={true}>
+            <option disabled={true}>Select...</option>
+            <option selected={true}>wat</option>
+            <option>hokay</option>
+        </Select>
+    </div>
+));
+
+const optionList = [
+    {
+        value: 'wat',
+        selected: false,
+    },
+    {
+        value: 'hokay',
+        selected: true,
+    },
+    {
+        value: 'yeeah',
+        selected: false,
+    },
+];
+
+storiesOf('Select', module).add('with a defaultValue', () => (
+    <div className="example">
+        <Select>
+            {optionList.map(v => {
+                return <option selected={v.selected}>{v.value}</option>;
+            })}
+        </Select>
+    </div>
+));
+
+storiesOf('Select', module).add('with a hidden label', () => (
+    <div className="example">
+        <Select hideLabel={true}>
+            <option disabled={true}>Select...</option>
+            <option selected={true}>wat</option>
+            <option>hokay</option>
+        </Select>
+    </div>
+));
+
+storiesOf('Select', module).add('with a description', () => (
+    <div className="example">
+        <Select description="help meeeee">
+            <option disabled={true}>Select...</option>
+            <option selected={true}>wat</option>
+            <option>hokay</option>
+        </Select>
+    </div>
+));
+
+storiesOf('Select', module).add('with a validation error', () => (
+    <div className="example">
+        <Select errorMessage="this is really invalid"
+            isInvalid={true}
+        >
+            <option disabled={true}>Select...</option>
+            <option selected={true}>wat</option>
+            <option>hokay</option>
+        </Select>
+    </div>
+));
+
+storiesOf('Select', module).add('with optGroup', () => (
+    <div className="example">
+        <Select>
+            <optgroup label="Group 1">
+                <option>Option 1.1</option>
+            </optgroup>
+            <optgroup label="Group 2">
+                <option>Option 2.1</option>
+                <option>Option 2.2</option>
+            </optgroup>
+            <optgroup disabled={true}
+                label="Group 3"
+            >
+                <option>Option 3.1</option>
+                <option>Option 3.2</option>
+                <option>Option 3.3</option>
+            </optgroup>
+        </Select>
+    </div>
 ));

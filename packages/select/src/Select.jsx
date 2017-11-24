@@ -41,7 +41,10 @@ class Select extends PureComponent {
                 </label>
                 <span className={classNames('cmds-select')}>
                     <select {...props}
-                        className={classNames('cmds-select__control')}
+                        className={classNames({
+                            'cmds-select__control': true,
+                            'is-invalid': isInvalid,
+                        })}
                         disabled={disabled}
                         id={id}
                     >

@@ -11,6 +11,16 @@
     margin-bottom: rem($cmds-g-spacing-x-small);
 }
 
+.cmds-label--hidden {
+    clip: rect(1px, 1px, 1px, 1px) !important;
+    clip-path: polygon(0 0, 0 0, 0 0, 0 0) !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    white-space: nowrap !important;
+    width: 1px !important;
+}
+
 
 $cmds-input-min-height: 45;
 $cmds-opacity-disabled: 0.6;
