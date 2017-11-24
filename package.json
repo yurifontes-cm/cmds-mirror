@@ -13,10 +13,6 @@
     "lint:watch": "npm run lint -- --watch",
     "lint:fix": "npm run lint -- --fix"
   },
-  "devDependencies": {
-    "enzyme": "^3.2.0",
-    "enzyme-adapter-react-16": "^1.1.0"
-  },
   "lint-staged": {
     "*.{js, jsx}": [
       "prettier-eslint --trailing-comma es5 --tab-width 4 --single-quote --write",
