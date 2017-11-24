@@ -4,7 +4,6 @@
   "description": "",
   "main": "dist",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "prepublish": "cd ../.. && npm run prepub @cmds/table",
     "storybook": "start-storybook -p 9091",
     "build-storybook": "build-storybook"
