@@ -30,4 +30,10 @@ exports[`Button component should render children when passed in 1`] = `true`;
 
 exports[`Button component should render children when passed in 2`] = `true`;
 
-exports[`Button component should render children when passed in 3`] = `"cmds-button cmds-button--danger cmds-button--icon-only"`;
+exports[`Button component should render children when passed in 3`] = `
+Object {
+  "className": "cmds-button cmds-button--danger cmds-button--icon-only",
+  "iconTitle": undefined,
+  "isIconOnly": undefined,
+}
+`;

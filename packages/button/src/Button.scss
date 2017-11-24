@@ -267,3 +267,7 @@ $cmds-button-icon-margin: 12;
 .cmds-button--icon-only {
     padding: rem($cmds-button-padding-ends);
 }
+
+.cmds-button__svg-title {
+    @extend %screen-hide;
+}
