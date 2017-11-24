@@ -1,6 +1,6 @@
 {
     "name": "@cmds/button",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "description": "",
     "main": "dist",
     "scripts": {
@@ -19,18 +19,16 @@
         "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
     },
     "author": {
-        "name": "Kenley Bastari",
-        "url": "https://git.campmon.com/kenleyb"
+        "name": "Ryan Yu",
+        "url": "https://github.com/iamryanyu"
     },
     "private": false,
     "license": "ISC",
-    "devDependency": {
-        "prop-types": "^15.6.0"
-    },
     "peerDependencies": {
         "react": "^15.3.2 || ^16.0.0"
     },
     "devDependencies": {
-        "@cmds/icon": "^1.1.8"
+        "@cmds/icon": "^1.1.8",
+        "prop-types": "^15.6.0"
     }
 }

@@ -1,14 +1,16 @@
 {
     "name": "@cmds/css-mixins",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "",
     "main": "index.js",
-    "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1"
-    },
+    "scripts": {},
     "publishConfig": {
         "access": "public",
         "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "author": {
+        "name": "Ryan Yu",
+        "url": "https://github.com/iamryanyu"
     },
     "private": false,
     "license": "ISC"
