@@ -14,6 +14,8 @@ class {{Name}} extends PureComponent {
     }
 
     render() {
+        const {children} = this.props;
+        
         return (
             <div>
                 {children}
