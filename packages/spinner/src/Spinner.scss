@@ -4,3 +4,122 @@
 /**
  *  Spinner
  */
+
+$cmds-spinner-background-color: #fff;
+
+$cmds-spinner-box-shadow-size: 2px;
+
+$cmds-spinner-box-shadow-props: inset 0 0 0;
+
+$cmds-spinner-skew-deg: 80deg;
+
+// stylelint-disable-next-line max-line-length
+$cmds-spinner-shape-shift-animation-properties: 1066.4ms cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+
+$cmds-spinner-shape-shift-animation-skew-deg: 45deg;
+
+
+/**
+ * Center align the spinner.
+ */
+
+.cmds-spinner--centered {
+    text-align: center;
+}
+
+.u-visually-hidden {
+    clip: rect(1px, 1px, 1px, 1px) !important;
+    clip-path: polygon(0 0, 0 0, 0 0, 0 0) !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    white-space: nowrap !important;
+    width: 1px !important;
+}
+
+
+/**
+ * 1. Shrink wrap the spinner and make it easier to align it within its
+ *    container via `text-align`.
+ * 2. Ensures the spinner's innards behave when center aligned.
+ */
+
+.cmds-spinner__indicator {
+    animation: spin 2666ms linear infinite;
+    background-color: $cmds-spinner-background-color;
+    border-radius: 50%;
+    box-shadow: $cmds-spinner-box-shadow-props
+                $cmds-spinner-box-shadow-size;
+    clip-path: circle(rem(12) at center); // TODO: wat
+    color: $cmds-g-color-grey-700;
+    display: inline-block; // [1]
+    font-size: rem($cmds-g-font-size);
+    height: rem(24);
+    overflow: hidden;
+    position: relative;
+    text-align: left; // [2]
+    width: rem(24);
+    will-change: transform;
+
+    &::before,
+    &::after {
+        background-color: $cmds-spinner-background-color;
+        content: '';
+        height: rem(24 + 4);
+        position: absolute;
+        width: rem(24 * 4.7);
+    }
+
+    &::before {
+        // stylelint-disable-next-line max-line-length
+        animation: shapeShiftBefore $cmds-spinner-shape-shift-animation-properties;
+        transform: skewX($cmds-spinner-skew-deg)
+            translate(rem(12), -(rem(12)));
+    }
+
+    &::after {
+        // stylelint-disable-next-line max-line-length
+        animation: shapeShiftAfter $cmds-spinner-shape-shift-animation-properties;
+        transform: skewX(-$cmds-spinner-skew-deg)
+            translate(rem(12), rem(12));
+    }
+}
+
+/**
+ * Sizes.
+ */
+
+.cmds-spinner--large .cmds-spinner__indicator {
+    box-shadow: $cmds-spinner-box-shadow-props
+                $cmds-spinner-box-shadow-size + 3;
+    font-size: rem($cmds-g-font-size-4x-large); // was em before
+}
+
+.cmds-spinner--small .c-spinner__indicator {
+    font-size: rem($cmds-g-font-size-x-small); // was em before
+}
+
+
+/**
+ * Animations.
+ */
+
+@keyframes spin {
+    to {
+        transform: rotate(1080deg);
+    }
+}
+
+@keyframes shapeShiftBefore {
+    to {
+        transform: skewX(-$cmds-spinner-shape-shift-animation-skew-deg)
+            translate(rem(12), -(rem(12)));
+    }
+}
+
+@keyframes shapeShiftAfter {
+    to {
+        transform: skewX($cmds-spinner-shape-shift-animation-skew-deg)
+            translate(rem(12), rem(12));
+    }
+}

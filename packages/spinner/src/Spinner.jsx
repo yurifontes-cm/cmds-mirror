@@ -5,21 +5,42 @@ import './Spinner.scss';
 
 class Spinner extends PureComponent {
     static propTypes = {
-        /** Some prop you should define and write about for documentation */
-        someProp: PropTypes.string
+        className: PropTypes.string,
+        /**
+         * The size of the spinner.
+         */
+        size: PropTypes.oneOf(['small', 'large']),
     };
 
     static defaultProps = {
-        someProp: 'yep'
-    }
-
+        size: 'small',
+    };
     render() {
-        return (
-            <div>
-                {children}
-            </div>
-        )
-    }
-};
+        const {className, size, isAlignedCenter} = this.props;
 
-export { Spinner };
+        return (
+            <div
+                className={classNames(
+                    {
+                        'cmds-spinner': true,
+                        [`cmds-spinner--${size}`]: size,
+                        'cmds-spinner--centered': isAlignedCenter,
+                    },
+                    className
+                )}
+            >
+                <div aria-live="polite"
+                    className="u-visually-hidden"
+                    role="status"
+                >
+                    Loading, please wait
+                </div>
+                <div aria-hidden={true}
+                    className="cmds-spinner__indicator"
+                />
+            </div>
+        );
+    }
+}
+
+export {Spinner};
