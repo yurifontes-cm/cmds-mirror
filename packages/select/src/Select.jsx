@@ -3,30 +3,37 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Select.scss';
 import {CaretIcon} from '@cmds/icon';
+import uuid from 'uuid';
 
 class Select extends PureComponent {
     static propTypes = {
-        /** Some prop you should define and write about for documentation */
+        /** Disable the select box */
         disabled: PropTypes.bool,
+        /** Override the default id */
+        id: PropTypes.string,
     };
 
     static defaultProps = {
-        someProp: 'yep',
+        disabled: false,
+        id: uuid.v4(),
     };
 
     render() {
-        const {children, disabled, ...props} = this.props;
+        const {id, children, disabled, ...props} = this.props;
 
         return (
-            <span className={classNames('c-form-control-select')}>
+            <div className={classNames('cmds-select')}>
                 <select {...props}
-                    className={classListControl}
+                    className={classNames('cmds-select__control')}
                     disabled={disabled}
+                    id={id}
                 >
                     {children}
                 </select>
-                <CaretIcon size="16" />
-            </span>
+                <CaretIcon className={classNames('cmds-select__icon')}
+                    size="16"
+                />
+            </div>
         );
     }
 }

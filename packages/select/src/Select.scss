@@ -5,82 +5,13 @@
  *  Select
  */
 
-/**
- * Styled container used on many components.
- */
-
-@mixin styled-container {
-    background-color: $g-color-grey-50;
-    border-radius: $g-border-radius;
+.cmds-select {
+    background-color: $cmds-g-color-grey-50;
+    border-radius: rem(3);
     box-shadow: $g-box-shadow-styled-container;
-}
-
-
-/** 
-* Shared styles for a 'Form control select' and a 'Form control select
-* button' component.
-*
-* N.B. multiple mixins are necessary because each component's DOM is
-* different.
-*/
-
-/**
-* 1. To position the SVG icon.
-*/
-
-@mixin c-form-control-select-control-1 {
-    @include styled-container;
     position: relative; // [1]
-}
-
-/**
-* 1. Select lists don't use `cursor: pointer` as a default.
-* 2. Remove `outline` as we provide a strong custom `:focus`.
-* 3. Make room for the caret icon.
-*/
-
-@mixin c-form-control-select-control-2 {
-    color: $shell-g-color-text;
-    cursor: pointer; // [1]
-    font-size: rem($g-form-font-size);
-    outline: 0; // [2]
-    padding-right: rem($shell-g-spacing-2x-large); // [3]
-    text-align: left;
-    transition: $g-transition-box-shadow;
-
-    &:disabled {
-        opacity: $g-opacity-disabled;
-    }
-}
-
-/**
-* 1. Ensure click events work on the parent element.
-* 2. Vertically align the icon to the right edge.
-*/
-
-@mixin c-form-control-select-icon {
-    color: $g-color-grey-700;
-    height: rem(7);
-    pointer-events: none; // [1]
-    position: absolute; // [2]
-    top: 50%; // [2]
-    transform: translateY(-50%); // [2]
-    width: rem(16);
-}
-
-
-/**
- * The container `<span>` element used to apply the visual `<select>` element
- * styles too.
- *
- * 1. From the 'Shared' section in 'CMDS settings'.
- */
-
-.c-form-control-select {
-    @include c-form-control-select-control-1; // [1]
     display: block;
 }
-
 
 /**
  * The `<select>` element.
@@ -93,17 +24,27 @@
  * 6. Hide the arrow in IE 10.
  */
 
-.c-form-control-select__control {
-    @include c-form-control-select-control-2; // [1]
+.cmds-select__control {
     appearance: none; // [2]
     background: none; // [2]
     border: 0; // [2]
+    color: $shell-g-color-text;
+    cursor: pointer; // [1]
     display: block; // [3]
+    font-size: rem($g-form-font-size);
     min-height: rem($g-form-text-input-select-height); // [4]
+    outline: 0; // [2]
     padding-bottom: rem($g-form-text-input-select-padding-ends);
     padding-left: rem($g-form-text-input-select-padding-sides);
+    padding-right: rem($shell-g-spacing-2x-large); // [3]
     padding-top: rem($g-form-text-input-select-padding-ends);
+    text-align: left;
+    transition: $g-transition-box-shadow;
     width: 100%; // [5]
+
+    &:disabled {
+        opacity: $g-opacity-disabled;
+    }
 
     // [6]
     &::-ms-expand {
@@ -124,18 +65,17 @@
     }
 }
 
-
-/**
- * The caret icon.
- *
- * 1. From the 'Shared' section in 'CMDS settings'.
- */
-
-.c-form-control-select__icon {
-    @include c-form-control-select-icon; // [1]
+.cmds-select__icon {
+    color: $g-color-grey-700;
+    height: rem(16);
+    pointer-events: none; // [1]
+    position: absolute; // [2]
+    top: 50%; // [2]
+    transform: translateY(-50%); // [2]
+    width: rem(16);
     right: rem($g-form-text-input-select-padding-sides);
 }
 
-.c-form-control-select.is-disabled .c-form-control-select__icon {
+.cmds-select.is-disabled .cmds-select__icon {
     opacity: $g-opacity-disabled;
 }
