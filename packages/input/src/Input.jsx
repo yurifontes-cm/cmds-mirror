@@ -8,26 +8,35 @@ class Input extends PureComponent {
     static propTypes = {
         /** Allows the user to extend the classes of the input */
         className: PropTypes.string,
+        /** Allows you to set a descriptive text below the input */
+        description: PropTypes.string,
+        /**  Sets the error message, dependant on isInvalid */
+        errorMessage: PropTypes.string,
         /** Visually hides the label */
         hideLabel: PropTypes.bool,
         /** Allows you to override the id */
         id: PropTypes.string,
         /** Allows the input to become focused */
         isFocused: PropTypes.bool,
+        /** Signals that the input is in an on valid state */
+        isInvalid: PropTypes.bool,
         /**  Provides a label for the input. */
         label: PropTypes.string,
+        /** Signals that the input is required */
+        required: PropTypes.bool,
         /** Allows setting the type */
         type: PropTypes.string,
     };
 
     static defaultProps = {
         id: uuid.v4(),
+        label: 'label',
         maxLength: '255',
         type: 'text',
     };
 
     render() {
-        const {hideLabel, id, isFocused, type, label, maxLength, ...props} = this.props;
+        const {description, required, hideLabel, id, isInvalid, isFocused, type, label, maxLength, ...props} = this.props;
 
         const ref = {
             ref: isFocused ?
@@ -51,8 +60,12 @@ class Input extends PureComponent {
                     {label}
                 </label>
                 <input
+                    aria-describedby={description || isInvalid ? `${id}-helper` : null}
+                    aria-invalid={isInvalid || null}
+                    aria-required={required}
                     className={classNames({
                         'cmds-input': true,
+                        'is-invalid': isInvalid,
                     })}
                     id={id}
                     maxLength={maxLength}
@@ -60,6 +73,17 @@ class Input extends PureComponent {
                     {...ref}
                     {...props}
                 />
+                {Boolean(description || isInvalid) && (
+                    <div
+                        className={classNames({
+                            'cmds-input-help-text': true,
+                            'cmds-input-help-text--error': isInvalid,
+                        })}
+                        id={`${id}-helper`}
+                    >
+                        {isInvalid ? 'error text' : description}
+                    </div>
+                )}
             </div>
         );
     }
