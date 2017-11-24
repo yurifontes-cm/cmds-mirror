@@ -7,10 +7,11 @@ import './Typeahead.scss';
 
 /**
  * A typeahead component that is used to filter a particular data set where multiple options can be selected.
- *
  */
 class Typeahead extends React.PureComponent {
     static propTypes = {
+        /** Sets whether the select is selectable. Keeps hover state. */
+        isDisabled: PropTypes.bool,
         /** Set this to true to notify invalid input. */
         isInvalid: PropTypes.bool,
         /** All the available typeahead options. */
@@ -55,7 +56,7 @@ class Typeahead extends React.PureComponent {
     };
 
     render() {
-        const {onChange, onSelect, isInvalid, validationError, className, placeholder} = this.props;
+        const {onChange, onSelect, isDisabled, isInvalid, validationError, className, placeholder} = this.props;
 
         const inputClass = classNames(
             {
@@ -72,7 +73,7 @@ class Typeahead extends React.PureComponent {
             >
                 {({getInputProps, getItemProps, isOpen, inputValue, highlightedIndex}) => (
                     <div className="cmds-typeahead">
-                        <input {...getInputProps({className: inputClass, placeholder})} />
+                        <input {...getInputProps({className: inputClass, disabled: isDisabled, placeholder})} />
                         {isOpen ? (
                             <div className="cmds-typeahead-droplist">
                                 {this.renderOptions({getItemProps, highlightedIndex, inputValue})}
