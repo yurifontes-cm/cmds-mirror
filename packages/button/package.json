@@ -29,5 +29,8 @@
     },
     "peerDependencies": {
         "react": "^15.3.2 || ^16.0.0"
+    },
+    "devDependencies": {
+        "@cmds/icon": "^1.1.8"
     }
 }
