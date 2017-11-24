@@ -98,4 +98,25 @@ describe('Button component', () => {
 
         expect(wrapper.contains(<AddIcon />)).toMatchSnapshot();
     });
+
+    it('should render children when passed in', () => {
+        const wrapper = shallow(
+            <Button>
+                <AddIcon />
+                Hello Button
+            </Button>
+        );
+
+        expect(wrapper.contains(<AddIcon />)).toMatchSnapshot();
+    });
+
+    it('should render children when passed in', () => {
+        const wrapper = shallow(
+            <Button appearance="danger" isIconOnly="true">
+                <AddIcon />
+            </Button>
+        );
+
+        expect(wrapper.prop('className')).toMatchSnapshot();
+    });
 });

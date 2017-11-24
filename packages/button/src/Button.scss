@@ -64,6 +64,7 @@ $cmds-button-transform-pressed: translateY(rem(1));
 // Icon
 $cmds-button-icon-left-margin: $cmds-button-padding-ends;
 $cmds-button-icon-dimensions: 16;
+$cmds-button-icon-margin: 12;
 
 /**
  * Skeleton of the button.
@@ -252,4 +253,17 @@ $cmds-button-icon-dimensions: 16;
     height: rem($cmds-button-icon-dimensions);
     margin-left: rem($cmds-button-icon-left-margin);
     width: rem($cmds-button-icon-dimensions);
+}
+
+// Provide margin if there is svg icon
+.cmds-icon + .cmds-button__text {
+    margin-left: rem($cmds-button-icon-margin);
+}
+
+.cmds-button__text + .cmds-icon {
+    margin-left: rem($cmds-button-icon-margin);
+}
+
+.cmds-button--icon-only {
+    padding: rem($cmds-button-padding-ends);
 }
