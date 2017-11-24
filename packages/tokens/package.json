@@ -10,6 +10,10 @@
         "access": "public",
         "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
     },
+    "author": {
+        "name": "Ryan Yu",
+        "url": "https://github.com/iamryanyu"
+    },
     "private": false,
     "license": "ISC"
 }
