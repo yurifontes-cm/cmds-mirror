@@ -37,4 +37,4 @@ const TableStyles = () => (
     </div>
 );
 
-export {Table};
+export {TableStyles};
