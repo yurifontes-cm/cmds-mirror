@@ -37,7 +37,7 @@ $cmds-opacity-disabled: 0.6;
     color: $cmds-g-color-text;
     font-size: rem($cmds-g-font-size);
     min-height: rem($cmds-input-min-height);
-    outline: 0; // [1]
+    outline: 0;
     padding: rem($cmds-input-padding-vertical)
              rem($cmds-input-padding-horizontal);
     transition: $cmds-input-transition;

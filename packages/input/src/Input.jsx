@@ -36,7 +36,7 @@ class Input extends PureComponent {
     };
 
     render() {
-        const {description, required, hideLabel, id, isInvalid, isFocused, type, label, maxLength, ...props} = this.props;
+        const {description, errorMessage, required, hideLabel, id, isInvalid, isFocused, type, label, maxLength, ...props} = this.props;
 
         const ref = {
             ref: isFocused ?
@@ -81,7 +81,7 @@ class Input extends PureComponent {
                         })}
                         id={`${id}-helper`}
                     >
-                        {isInvalid ? 'error text' : description}
+                        {isInvalid ? errorMessage : description}
                     </div>
                 )}
             </div>
