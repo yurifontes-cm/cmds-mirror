@@ -115,6 +115,9 @@ shell.mv(`${DEST_DIR}/${componentName.toLowerCase()}/config`, `${DEST_DIR}/${com
 
 copyStories();
 
+// Copy npm RC
+shell.cp('-R', './templates/npmrc/npmrc.txt', `${DEST_DIR}/${componentName.toLowerCase()}/.npmrc`);
+
 console.log(chalk.blue('Storybook setup complete. Installing packages...'));
 
 // install npm modules

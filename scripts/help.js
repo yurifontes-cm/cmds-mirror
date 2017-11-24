@@ -15,4 +15,4 @@ console.log(
 );
 console.log('\n');
 console.log('# Publishing');
-console.log(chalk.green(`Command: lerna publish`));
+console.log(chalk.green(`Use np (check NPM for the module) `));
