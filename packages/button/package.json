@@ -24,10 +24,6 @@
     },
     "private": false,
     "license": "ISC",
-    "dependencies": {
-        "@cmds/tokens": "^1.0.1",
-        "@cmds/css-mixins": "^1.0.1"
-    },
     "devDependency": {
         "prop-types": "^15.6.0"
     },
