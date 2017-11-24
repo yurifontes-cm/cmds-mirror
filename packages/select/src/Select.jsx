@@ -22,7 +22,7 @@ class Select extends PureComponent {
         const {id, children, disabled, ...props} = this.props;
 
         return (
-            <div className={classNames('cmds-select')}>
+            <span className={classNames('cmds-select')}>
                 <select {...props}
                     className={classNames('cmds-select__control')}
                     disabled={disabled}
@@ -33,7 +33,7 @@ class Select extends PureComponent {
                 <CaretIcon className={classNames('cmds-select__icon')}
                     size="16"
                 />
-            </div>
+            </span>
         );
     }
 }
