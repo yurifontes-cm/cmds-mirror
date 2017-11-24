@@ -14,11 +14,11 @@ class Input extends PureComponent {
         errorMessage: PropTypes.string,
         /** Visually hides the label */
         hideLabel: PropTypes.bool,
-        /** Allows you to override the id */
+        /** Allows you to specify an id (will override the default) */
         id: PropTypes.string,
         /** Allows the input to become focused */
         isFocused: PropTypes.bool,
-        /** Signals that the input is in an on valid state */
+        /** Signals that the input is in an invalid state */
         isInvalid: PropTypes.bool,
         /**  Provides a label for the input. */
         label: PropTypes.string,
