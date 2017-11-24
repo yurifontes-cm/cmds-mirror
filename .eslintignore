@@ -12,3 +12,4 @@ packages/**/node_modules/
 packages/**/dist/
 packages/**/stories/
 packages/**/.storybook/
+packages/**/src/*.spec.js

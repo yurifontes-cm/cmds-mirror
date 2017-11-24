@@ -31,7 +31,7 @@ storiesOf('Button', module)
         </Button>
     )
     .add('Button link', () =>
-        <Button appearance="primary" href="http://campaignmonitor.com">
+        <Button href="http://campaignmonitor.com">
             Hello Button
         </Button>
     )
