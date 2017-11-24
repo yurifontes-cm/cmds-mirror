@@ -71,6 +71,12 @@ $g-box-shadow-styled-container: $g-box-shadow-shared-4, $g-box-shadow-shared-1;
     box-sizing: inherit;
 }
 
+.cmds-label {
+    display: block;
+    font-weight: $cmds-g-font-weight-bold;
+    margin-bottom: rem($cmds-g-spacing-x-small);
+}
+
 .cmds-typeahead {
     position: relative;
     box-sizing: border-box; // should be core

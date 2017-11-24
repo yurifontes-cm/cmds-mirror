@@ -18,6 +18,8 @@ class Typeahead extends React.PureComponent {
         items: PropTypes.arrayOf.string,
         /** Used to determine the string value for the selected item (which is used to compute the selectedInput). **/
         itemToString: PropTypes.func,
+        /** Text to be displayed above typeahead */
+        label: PropTypes.string,
         /** Handler that is called with an object when the item has changed. */
         onChange: PropTypes.func,
         /** Handler that is called with an object when the item has been selected regardless of the previous selectedItem. */
@@ -56,7 +58,7 @@ class Typeahead extends React.PureComponent {
     };
 
     render() {
-        const {onChange, onSelect, isDisabled, isInvalid, validationError, className, placeholder} = this.props;
+        const {onChange, onSelect, isDisabled, isInvalid, label, validationError, className, placeholder} = this.props;
 
         const inputClass = classNames(
             {
@@ -73,6 +75,7 @@ class Typeahead extends React.PureComponent {
             >
                 {({getInputProps, getItemProps, isOpen, inputValue, highlightedIndex}) => (
                     <p className="cmds-typeahead">
+                        <label className="cmds-label">{label}</label>
                         <input {...getInputProps({className: inputClass, disabled: isDisabled, placeholder})} />
                         {isOpen ? (
                             <p className="cmds-typeahead-droplist">{this.renderOptions({getItemProps, highlightedIndex, inputValue})}</p>

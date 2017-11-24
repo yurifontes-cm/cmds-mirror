@@ -8,6 +8,12 @@ const BasicUsage = () => (
             onChange={() => {}}
             onSelect={() => {}}
         />
+        <p>Typeahead with label</p>
+        <Typeahead items={['jimmy', 'bob', 'john']}
+            label="Choose your mate"
+            onChange={() => {}}
+            onSelect={() => {}}
+        />
         <p>Typeahead with placeholder</p>
         <Typeahead items={['jimmy', 'bob', 'john']}
             placeholder="Enter some text please..."
