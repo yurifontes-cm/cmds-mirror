@@ -65,7 +65,7 @@ storiesOf('Button', module)
         </Button>
     )
     .add('Button with icon only', () =>
-        <Button appearance="danger" isIconOnly="true">
+        <Button appearance="danger" isIconOnly="true" iconTitle="Add icon">
             <AddIcon />
         </Button>
     );
