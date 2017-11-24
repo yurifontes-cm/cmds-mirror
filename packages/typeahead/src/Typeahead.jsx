@@ -10,7 +10,7 @@ import './Typeahead.scss';
  */
 class Typeahead extends React.PureComponent {
     static propTypes = {
-        /** Sets whether the select is selectable. Keeps hover state. */
+        /** Sets whether the typeahead is selectable. Keeps hover state. */
         isDisabled: PropTypes.bool,
         /** Set this to true to notify invalid input. */
         isInvalid: PropTypes.bool,
@@ -39,19 +39,19 @@ class Typeahead extends React.PureComponent {
             classNames({'cmds-typeahead-option': true, 'cmds-typeahead-option__highlighted': isHighlighted});
 
         return filteredItems.length === 0 ? (
-            <div className={optionClass(false)}>
+            <p className={optionClass(false)}>
                 No results for <strong>&ldquo;{inputValue}&rdquo;</strong>
-            </div>
+            </p>
         ) : (
-            <div>
+            <p>
                 {filteredItems.map((item, index) => (
-                    <div {...getItemProps({className: optionClass(index === highlightedIndex), item})}
+                    <p {...getItemProps({className: optionClass(index === highlightedIndex), item})}
                         key={item}
                     >
                         {item}
-                    </div>
+                    </p>
                 ))}
-            </div>
+            </p>
         );
     };
 
@@ -72,15 +72,13 @@ class Typeahead extends React.PureComponent {
                 onSelect={onSelect}
             >
                 {({getInputProps, getItemProps, isOpen, inputValue, highlightedIndex}) => (
-                    <div className="cmds-typeahead">
+                    <p className="cmds-typeahead">
                         <input {...getInputProps({className: inputClass, disabled: isDisabled, placeholder})} />
                         {isOpen ? (
-                            <div className="cmds-typeahead-droplist">
-                                {this.renderOptions({getItemProps, highlightedIndex, inputValue})}
-                            </div>
+                            <p className="cmds-typeahead-droplist">{this.renderOptions({getItemProps, highlightedIndex, inputValue})}</p>
                         ) : null}
-                        <div className="cmds-typeahead-validation-error">{validationError}</div>
-                    </div>
+                        <p className="cmds-typeahead-validation-error">{validationError}</p>
+                    </p>
                 )}
             </Downshift>
         );
