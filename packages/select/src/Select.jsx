@@ -8,10 +8,13 @@ import uuid from 'uuid';
 class Select extends PureComponent {
     static propTypes = {
         /** Disable the select box */
+        description: PropTypes.string,
         disabled: PropTypes.bool,
+        errorMessage: PropTypes.string,
         hideLabel: PropTypes.bool,
         /** Override the default id */
         id: PropTypes.string,
+        isInvalid: PropTypes.bool,
         label: PropTypes.string,
     };
 
@@ -23,7 +26,7 @@ class Select extends PureComponent {
     };
 
     render() {
-        const {hideLabel, label, id, children, disabled, ...props} = this.props;
+        const {errorMessage, description, isInvalid, hideLabel, label, id, children, disabled, ...props} = this.props;
 
         return (
             <div>
@@ -48,6 +51,17 @@ class Select extends PureComponent {
                         size="16"
                     />
                 </span>
+                {Boolean(description || isInvalid) && (
+                    <div
+                        className={classNames({
+                            'cmds-input-help-text': true,
+                            'cmds-input-help-text--error': isInvalid,
+                        })}
+                        id={`${id}-helper`}
+                    >
+                        {isInvalid ? errorMessage : description}
+                    </div>
+                )}
             </div>
         );
     }
