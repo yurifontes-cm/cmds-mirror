@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@cmds/css-mixins": "^1.0.2",
-    "@cmds/tokens": "^1.0.0",
+    "@cmds/tokens": "^1.0.2",
     "@storybook/addon-actions": "^3.2.16",
     "@storybook/addon-links": "^3.2.16",
     "@storybook/react": "^3.2.16",
