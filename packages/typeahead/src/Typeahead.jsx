@@ -41,19 +41,19 @@ class Typeahead extends React.PureComponent {
             classNames({'cmds-typeahead-option': true, 'cmds-typeahead-option__highlighted': isHighlighted});
 
         return filteredItems.length === 0 ? (
-            <p className={optionClass(false)}>
+            <div className={optionClass(false)}>
                 No results for <strong>&ldquo;{inputValue}&rdquo;</strong>
-            </p>
+            </div>
         ) : (
-            <p>
+            <div>
                 {filteredItems.map((item, index) => (
-                    <p {...getItemProps({className: optionClass(index === highlightedIndex), item})}
+                    <div {...getItemProps({className: optionClass(index === highlightedIndex), item})}
                         key={item}
                     >
                         {item}
-                    </p>
+                    </div>
                 ))}
-            </p>
+            </div>
         );
     };
 
@@ -74,14 +74,16 @@ class Typeahead extends React.PureComponent {
                 onSelect={onSelect}
             >
                 {({getInputProps, getItemProps, isOpen, inputValue, highlightedIndex}) => (
-                    <p className="cmds-typeahead">
+                    <div className="cmds-typeahead">
                         <label className="cmds-label">{label}</label>
                         <input {...getInputProps({className: inputClass, disabled: isDisabled, placeholder})} />
                         {isOpen ? (
-                            <p className="cmds-typeahead-droplist">{this.renderOptions({getItemProps, highlightedIndex, inputValue})}</p>
+                            <div className="cmds-typeahead-droplist">
+                                {this.renderOptions({getItemProps, highlightedIndex, inputValue})}
+                            </div>
                         ) : null}
-                        <p className="cmds-typeahead-validation-error">{validationError}</p>
-                    </p>
+                        <div className="cmds-typeahead-validation-error">{validationError}</div>
+                    </div>
                 )}
             </Downshift>
         );
