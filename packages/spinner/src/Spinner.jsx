@@ -5,6 +5,7 @@ import './Spinner.scss';
 
 class Spinner extends PureComponent {
     static propTypes = {
+        align: PropTypes.string,
         className: PropTypes.string,
         /**
          * The size of the spinner.
@@ -16,7 +17,7 @@ class Spinner extends PureComponent {
         size: 'small',
     };
     render() {
-        const {className, size, isAlignedCenter} = this.props;
+        const {className, size, align} = this.props;
 
         return (
             <div
@@ -24,7 +25,7 @@ class Spinner extends PureComponent {
                     {
                         'cmds-spinner': true,
                         [`cmds-spinner--${size}`]: size,
-                        'cmds-spinner--centered': isAlignedCenter,
+                        [`cmds-spinner--${align}`]: align,
                     },
                     className
                 )}

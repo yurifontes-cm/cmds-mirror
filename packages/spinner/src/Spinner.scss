@@ -5,6 +5,10 @@
  *  Spinner
  */
 
+@function em($pixel) {
+    @return $pixel / $cmds-g-base-number * 1em;
+}
+
 $cmds-spinner-background-color: #fff;
 
 $cmds-spinner-box-shadow-size: 2px;
@@ -50,38 +54,38 @@ $cmds-spinner-shape-shift-animation-skew-deg: 45deg;
     border-radius: 50%;
     box-shadow: $cmds-spinner-box-shadow-props
                 $cmds-spinner-box-shadow-size;
-    clip-path: circle(rem(12) at center); // TODO: wat
+    clip-path: circle(em(12) at center);
     color: $cmds-g-color-grey-700;
     display: inline-block; // [1]
     font-size: rem($cmds-g-font-size);
-    height: rem(24);
+    height: em(24);
     overflow: hidden;
     position: relative;
     text-align: left; // [2]
-    width: rem(24);
+    width: em(24);
     will-change: transform;
 
     &::before,
     &::after {
         background-color: $cmds-spinner-background-color;
         content: '';
-        height: rem(24 + 4);
+        height: em(24 + 4);
         position: absolute;
-        width: rem(24 * 4.7);
+        width: em(24 * 4.7);
     }
 
     &::before {
         // stylelint-disable-next-line max-line-length
         animation: shapeShiftBefore $cmds-spinner-shape-shift-animation-properties;
         transform: skewX($cmds-spinner-skew-deg)
-            translate(rem(12), -(rem(12)));
+            translate(em(12), -(em(12)));
     }
 
     &::after {
         // stylelint-disable-next-line max-line-length
         animation: shapeShiftAfter $cmds-spinner-shape-shift-animation-properties;
         transform: skewX(-$cmds-spinner-skew-deg)
-            translate(rem(12), rem(12));
+            translate(em(12), em(12));
     }
 }
 
@@ -113,13 +117,13 @@ $cmds-spinner-shape-shift-animation-skew-deg: 45deg;
 @keyframes shapeShiftBefore {
     to {
         transform: skewX(-$cmds-spinner-shape-shift-animation-skew-deg)
-            translate(rem(12), -(rem(12)));
+            translate(em(12), -(em(12)));
     }
 }
 
 @keyframes shapeShiftAfter {
     to {
         transform: skewX($cmds-spinner-shape-shift-animation-skew-deg)
-            translate(rem(12), rem(12));
+            translate(em(12), em(12));
     }
 }

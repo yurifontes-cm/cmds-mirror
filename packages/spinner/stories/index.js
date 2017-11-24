@@ -11,3 +11,5 @@ storiesOf('Spinner', module).add('basic', () => <Spinner />);
 storiesOf('Spinner', module).add('small', () => <Spinner size="small" />);
 
 storiesOf('Spinner', module).add('large', () => <Spinner size="large" />);
+
+storiesOf('Spinner', module).add('aligned center', () => <Spinner size="large" align="center"  />);
