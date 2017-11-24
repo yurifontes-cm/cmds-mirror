@@ -14,6 +14,8 @@ class Button extends PureComponent {
         className: PropTypes.string,
         /** Makes a button a link and the provided string should be a URL. */
         href: PropTypes.string,
+        /** Add icon title and, if isIconOnly prop is set to true */
+        iconTitle: PropTypes.string,
         /** Disable the button. */
         isDisabled: PropTypes.bool,
         /** Display an icon only */
@@ -36,6 +38,7 @@ class Button extends PureComponent {
             children,
             className,
             href,
+            iconTitle,
             isDisabled,
             isIconOnly,
             size,
@@ -66,6 +69,12 @@ class Button extends PureComponent {
                 target={href && target ? target : null}
             >
                 <span className="cmds-button__inner">
+                    {isIconOnly &&
+                        <span className="cmds-button__svg-title">
+                            {iconTitle}
+                        </span>
+                    }
+
                     {childrenArray.map(element => {
                         if(typeof element === 'string') {
                             return <span className="cmds-button__text">{element}</span>

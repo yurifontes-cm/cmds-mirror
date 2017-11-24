@@ -112,11 +112,13 @@ describe('Button component', () => {
 
     it('should render children when passed in', () => {
         const wrapper = shallow(
-            <Button appearance="danger" isIconOnly="true">
+            <Button appearance="danger" isIconOnly="true" iconTitle="Add icon">
                 <AddIcon />
             </Button>
         );
 
-        expect(wrapper.prop('className')).toMatchSnapshot();
+        const {isIconOnly, iconTitle, className} = wrapper.props();
+
+        expect({isIconOnly, iconTitle, className}).toMatchSnapshot();
     });
 });
