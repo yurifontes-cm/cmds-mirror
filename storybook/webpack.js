@@ -1,4 +1,5 @@
 const path = require('path');
+const autoprefixer = require('autoprefixer');
 
 module.exports = {
     extendRule: {
@@ -6,7 +7,30 @@ module.exports = {
             rules: [
                 {
                     test: /\.scss$/,
-                    loaders: ['style-loader', 'css-loader', 'sass-loader'],
+                    use: [
+                        {
+                            loader: 'style-loader',
+                        },
+                        {
+                            loader: 'css-loader',
+                        },
+                        {
+                            loader: 'postcss-loader',
+                            options: {
+                                plugins() {
+                                    return [
+                                        autoprefixer({
+                                            flexbox: 'no-2009',
+                                            grid: false,
+                                        }),
+                                    ];
+                                },
+                            },
+                        },
+                        {
+                            loader: 'sass-loader',
+                        },
+                    ],
                     include: path.resolve(__dirname, '../'),
                 },
             ],

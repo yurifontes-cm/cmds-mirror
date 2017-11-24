@@ -31,8 +31,6 @@ $cmds-opacity-disabled: 0.6;
  */
 
 .cmds-select__control {
-    -webkit-appearance: none;
-    -moz-appearance: none;
     appearance: none; // [2]
     background: none; // [2]
     border: 0; // [2]
