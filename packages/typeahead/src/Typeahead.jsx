@@ -5,16 +5,18 @@ import classNames from 'classnames';
 
 import './Typeahead.scss';
 
-// export const Typeahead = ({children}) => {
-//     return <div>{children}</div>;
-// };
-
+/**
+ * A typeahead component that is used to filter a particular data set where multiple options can be selected.
+ *
+ */
 class Typeahead extends React.PureComponent {
     static propTypes = {
         /** Set this to true to notify invalid input. */
         isInvalid: PropTypes.bool,
         /** All the available typeahead options. */
         items: PropTypes.arrayOf.string,
+        /** Used to determine the string value for the selected item (which is used to compute the selectedInput). **/
+        itemToString: PropTypes.func,
         /** Handler that is called with an object when the item has changed. */
         onChange: PropTypes.func,
         /** Handler that is called with an object when the item has been selected regardless of the previous selectedItem. */
@@ -23,6 +25,10 @@ class Typeahead extends React.PureComponent {
         placeholder: PropTypes.string,
         /** Adds validation error text, which is shown under a text input control. Only shown if isInvalid is true. */
         validationError: PropTypes.string,
+    };
+
+    static defaultProps = {
+        itemToString: i => (i === null || i === undefined ? '' : String(i)),
     };
 
     renderOptions = ({getItemProps, highlightedIndex, inputValue}) => {
@@ -72,6 +78,7 @@ class Typeahead extends React.PureComponent {
                                 {this.renderOptions({getItemProps, highlightedIndex, inputValue})}
                             </div>
                         ) : null}
+                        <div className="cmds-typeahead-validation-error">{validationError}</div>
                     </div>
                 )}
             </Downshift>

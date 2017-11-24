@@ -73,8 +73,8 @@ $g-box-shadow-styled-container: $g-box-shadow-shared-4, $g-box-shadow-shared-1;
 
 .cmds-typeahead {
     position: relative;
-    box-sizing: border-box;
-    font-family: $cmds-g-font-family;
+    box-sizing: border-box; // should be core
+    font-family: $cmds-g-font-family; //should be core
     color: $cmds-g-color-text;
 }
 
@@ -94,4 +94,10 @@ $g-box-shadow-styled-container: $g-box-shadow-shared-4, $g-box-shadow-shared-1;
 .cmds-typeahead-option__highlighted {
     background-color: $cmds-g-color-blue-500;
     color: $cmds-g-color-white;
+}
+
+.cmds-typeahead-validation-error {
+    color: $cmds-g-color-form-validation-error;
+    font-size: rem($cmds-g-font-size-small);
+    margin-top: rem($cmds-g-spacing-x-small);
 }

@@ -6,39 +6,34 @@ import {linkTo} from '@storybook/addon-links';
 
 import {Typeahead} from '../src/Typeahead';
 
-const normalTypeahead = () => {
-    const items = ['jimmy', 'bob', 'john'];
-
-    return (
+storiesOf('Typeahead', module)
+    .add('Normal Typeahead', () => (
         <div>
             <Typeahead
-                items={items}
+                items={['jimmy', 'bob', 'john']}
                 onChange={() => {}}
                 onClick={action('clicked')}
                 onSelect={selected => {
                     action('selected: ' + selected);
                 }}
-                placeholder="Enter some text please..."
             />
             <br />
         </div>
-    );
-};
-
-storiesOf('Typeahead', module)
-    .add('Normal Typeahead', normalTypeahead)
-    .add('Error Typeahead', () => (
+    ))
+    .add('with Placeholder', () => (
+        <div>
+            <Typeahead items={['jimmy', 'bob', 'john']}
+                onClick={action('clicked')}
+                placeholder="Enter some text please..."
+            />
+        </div>
+    ))
+    .add('with Error', () => (
         <div>
             <Typeahead
                 isInvalid={true}
                 items={['jimmy', 'bob', 'john']}
-                onChange={x => {
-                    console.log('change' + x);
-                }}
                 onClick={action('clicked')}
-                onSelect={x => {
-                    console.log(x);
-                }}
                 validationError="I am invalid please help"
             />
         </div>
