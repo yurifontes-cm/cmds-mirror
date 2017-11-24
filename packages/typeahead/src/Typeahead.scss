@@ -19,7 +19,7 @@ $g-box-shadow-text-input: inset $g-box-shadow-shared-length-3
     inset $g-box-shadow-shared-length-1 $cmds-g-color-grey-300,
     0 1px 0 0 $cmds-g-color-white;
 
-.c-typeahead {
+.cmds-typeahead-input {
     background-color: $cmds-g-color-white;
     border: 0;
     border-radius: 3px;
@@ -56,7 +56,7 @@ $g-box-shadow-shared-4: inset $g-box-shadow-shared-length-3 $cmds-g-color-white,
     $g-box-shadow-shared-3;
 
 $g-box-shadow-styled-container: $g-box-shadow-shared-4, $g-box-shadow-shared-1;
-.c-dropdown__overlay {
+.cmds-typeahead-droplist {
     margin-top: 0.5rem;
     animation: $g-animation-slight-fade;
     background-color: $cmds-g-color-grey-50;
@@ -71,14 +71,14 @@ $g-box-shadow-styled-container: $g-box-shadow-shared-4, $g-box-shadow-shared-1;
     box-sizing: inherit;
 }
 
-.c-typeahead-container {
+.cmds-typeahead {
     position: relative;
     box-sizing: border-box;
     font-family: $cmds-g-font-family;
     color: $cmds-g-color-text;
 }
 
-.c-typeahead-option {
+.cmds-typeahead-option {
     cursor: pointer;
 
     padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-small);
@@ -87,11 +87,11 @@ $g-box-shadow-styled-container: $g-box-shadow-shared-4, $g-box-shadow-shared-1;
 
     &:hover,
     &.is-active {
-        @extend .c-typeahead-option__highlighted;
+        @extend .cmds-typeahead-option__highlighted;
     }
 }
 
-.c-typeahead-option__highlighted {
+.cmds-typeahead-option__highlighted {
     background-color: $cmds-g-color-blue-500;
     color: $cmds-g-color-white;
 }

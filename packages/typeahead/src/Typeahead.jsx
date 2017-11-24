@@ -13,6 +13,8 @@ class Typeahead extends React.PureComponent {
     static propTypes = {
         /** Set this to true to notify invalid input. */
         isInvalid: PropTypes.bool,
+        /** All the available typeahead options. */
+        items: PropTypes.arrayOf.string,
         /** Handler that is called with an object when the item has changed. */
         onChange: PropTypes.func,
         /** Handler that is called with an object when the item has been selected regardless of the previous selectedItem. */
@@ -26,7 +28,8 @@ class Typeahead extends React.PureComponent {
     renderOptions = ({getItemProps, highlightedIndex, inputValue}) => {
         const {items} = this.props;
         const filteredItems = items.filter(i => !inputValue || i.toLowerCase().includes(inputValue.toLowerCase()));
-        const optionClass = isHighlighted => classNames({'c-typeahead-option': true, 'c-typeahead-option__highlighted': isHighlighted});
+        const optionClass = isHighlighted =>
+            classNames({'cmds-typeahead-option': true, 'cmds-typeahead-option__highlighted': isHighlighted});
 
         return filteredItems.length === 0 ? (
             <div className={optionClass(false)}>
@@ -48,9 +51,9 @@ class Typeahead extends React.PureComponent {
     render() {
         const {onChange, onSelect, isInvalid, validationError, className, placeholder} = this.props;
 
-        const classList = classNames(
+        const inputClass = classNames(
             {
-                'c-typeahead': true,
+                'cmds-typeahead-input': true,
                 'is-invalid': isInvalid,
             },
             className
@@ -62,10 +65,12 @@ class Typeahead extends React.PureComponent {
                 onSelect={onSelect}
             >
                 {({getInputProps, getItemProps, isOpen, inputValue, highlightedIndex}) => (
-                    <div className="c-typeahead-container">
-                        <input {...getInputProps({className: classList, placeholder})} />
+                    <div className="cmds-typeahead">
+                        <input {...getInputProps({className: inputClass, placeholder})} />
                         {isOpen ? (
-                            <div className="c-dropdown__overlay">{this.renderOptions({getItemProps, highlightedIndex, inputValue})}</div>
+                            <div className="cmds-typeahead-droplist">
+                                {this.renderOptions({getItemProps, highlightedIndex, inputValue})}
+                            </div>
                         ) : null}
                     </div>
                 )}
