@@ -16,15 +16,18 @@ class Input extends PureComponent {
         isFocused: PropTypes.bool,
         /**  Provides a label for the input. */
         label: PropTypes.string,
+        /** Allows setting the type */
+        type: PropTypes.string,
     };
 
     static defaultProps = {
         id: uuid.v4(),
         maxLength: '255',
+        type: 'text',
     };
 
     render() {
-        const {hideLabel, id, isFocused, label, maxLength, ...props} = this.props;
+        const {hideLabel, id, isFocused, type, label, maxLength, ...props} = this.props;
 
         const ref = {
             ref: isFocused ?
@@ -53,6 +56,7 @@ class Input extends PureComponent {
                     })}
                     id={id}
                     maxLength={maxLength}
+                    type={type}
                     {...ref}
                     {...props}
                 />
