@@ -5,123 +5,16 @@
  *  Select
  */
 
-/**
- * Shared shadow colours.
- */
-
-$g-box-shadow-shared-color-1: rgba($g-color-grey-700, 0.1);
-
-/**
- * Shared shadow lengths.
- */
-
-$g-box-shadow-shared-length-1: 0 0 0 1px;
-
-$g-box-shadow-shared-length-2: 0 3px 0 0;
-
-$g-box-shadow-shared-length-3: 0 2px 0 0;
-
-/**
- * Shared shadows.
- */
-
-$g-box-shadow-shared-1:
-    $g-box-shadow-shared-length-2 $g-box-shadow-shared-color-1;
-
-$g-box-shadow-shared-2:
-    inset $g-box-shadow-shared-length-3 rgba($g-color-grey-600, 0.4);
-
-$g-box-shadow-shared-3: $g-box-shadow-shared-length-1 $g-color-grey-300;
-
-$g-box-shadow-shared-4:
-    inset $g-box-shadow-shared-length-3 $shell-g-color-white,
-    $g-box-shadow-shared-3;
-
-
-/**
- * Active.
- */
-
-$g-box-shadow-active: inset $g-box-shadow-shared-length-1 $g-color-blue-500,
-                      0 0 0 2px rgba($g-color-blue-500, 0.25);
-
-
-/**
- * Styled container.
- */
-
-$g-box-shadow-styled-container: $g-box-shadow-shared-4,
-                                $g-box-shadow-shared-1;
-
-$g-box-shadow-styled-container-pressed:
-    inset $g-box-shadow-shared-length-3 $g-box-shadow-shared-color-1,
-    $g-box-shadow-shared-3,
-    $g-box-shadow-shared-length-2 $shell-g-color-white;
-
-
-/**
- * Text inputs and select lists.
- */
-
-/**
- * Focus.
- */
-
-$g-box-shadow-text-input-select-focus:
-    inset 0 0 0 0 rgba($shell-g-color-white, 0),
-    $g-box-shadow-active;
-
-/**
- * Text inputs.
- */
-
-$g-box-shadow-text-input:
-    inset $g-box-shadow-shared-length-3 $g-box-shadow-shared-color-1,
-    inset $g-box-shadow-shared-length-1 $g-color-grey-300,
-    0 1px 0 0 $shell-g-color-white;
-
-/**
- * Select lists.
- */
-
-// Grouped version (with text input)
-$g-box-shadow-grouped-select:
-    $g-box-shadow-shared-4,
-    $g-box-shadow-shared-length-3 $shell-g-color-white;
-
-/**
- * Validation error.
- */
-
-$g-box-shadow-text-input-select-validation-error:
-    $g-box-shadow-shared-length-1 $g-color-form-validation-error;
-
-
-/**
- * Dropdown open active button.
- */
-
-$g-box-shadow-dropdown-open-active-button:
-    $g-box-shadow-shared-2,
-    $g-box-shadow-shared-length-1 $g-color-grey-600,
-    $g-box-shadow-shared-1;
-
-
-/**
- * Popup.
- */
-
-$g-box-shadow-popup: 0 2px 4px 0 rgba($g-color-grey-900, 0.2);
-
-/* TODO: Remove box shadow vars */
-
 
 $cmds-input-min-height: 45;
+$cmds-opacity-disabled: 0.6;
 
 .cmds-select {
     background-color: $cmds-g-color-grey-50;
     border-radius: rem(3);
-    box-shadow: $g-box-shadow-styled-container; // TODO: replace
+    box-shadow: inset 0 2px 0 0 $cmds-g-color-white,
+                0 0 0 1px $cmds-g-color-grey-300,
+                0 3px 0 0 rgba($cmds-g-color-grey-700, 0.1);
     position: relative; // [1]
     display: block;
 }
@@ -147,25 +40,27 @@ $cmds-input-min-height: 45;
     font-size: rem($cmds-g-font-size-small);
     min-height: rem($cmds-input-min-height); // [4]
     outline: 0; // [2]
-    padding-bottom: rem($shell-g-spacing-small);
-    padding-left: rem($shell-g-spacing);
-    padding-right: rem($shell-g-spacing-2x-large); // [3]
-    padding-top: rem($shell-g-spacing-small);
+    padding-bottom: rem($cmds-g-spacing-x-small);
+    padding-left: rem($cmds-g-spacing);
+    padding-right: rem($cmds-g-spacing-2x-large); // [3]
+    padding-top: rem($cmds-g-spacing-x-small);
     text-align: left;
     transition: box-shadow $cmds-g-transition-instant ease;
     width: 100%; // [5]
-
-    &:disabled {
-        opacity: $g-opacity-disabled;
-    }
 
     // [6]
     &::-ms-expand {
         display: none;
     }
 
+    &:disabled {
+        opacity: $cmds-opacity-disabled;
+    }
+
     &:focus {
-        box-shadow: $g-box-shadow-text-input-select-focus;
+        box-shadow: inset 0 0 0 0 rgba($cmds-g-color-white, 0),
+                    inset 0 0 0 1px $cmds-g-color-blue-500,
+                    0 0 0 2px rgba($cmds-g-color-blue-500, 0.25);
     }
 
     /**
@@ -174,21 +69,21 @@ $cmds-input-min-height: 45;
 
     &.is-invalid,
     &.is-invalid:focus {
-        box-shadow: $g-box-shadow-text-input-select-validation-error;
+        box-shadow: 0 0 0 1px $cmds-g-color-form-validation-error;
     }
 }
 
 .cmds-select__icon {
-    color: $g-color-grey-700;
+    color: $cmds-g-color-grey-700;
     height: rem(16);
     pointer-events: none; // [1]
     position: absolute; // [2]
     top: 50%; // [2]
     transform: translateY(-50%); // [2]
     width: rem(16);
-    right: rem($g-form-text-input-select-padding-sides);
+    right: rem($cmds-g-spacing);
 }
 
 .cmds-select.is-disabled .cmds-select__icon {
-    opacity: $g-opacity-disabled;
+    opacity: $cmds-opacity-disabled;
 }
