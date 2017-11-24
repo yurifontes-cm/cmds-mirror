@@ -30,6 +30,12 @@ $cmds-opacity-disabled: 0.6;
  * 6. Hide the arrow in IE 10.
  */
 
+.cmds-label {
+    display: block;
+    font-weight: $cmds-g-font-weight-bold;
+    margin-bottom: rem($cmds-g-spacing-x-small);
+}
+
 .cmds-select__control {
     appearance: none; // [2]
     background: none; // [2]

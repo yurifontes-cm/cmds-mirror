@@ -6,6 +6,7 @@ module.exports = {
         module: {
             rules: [
                 {
+                    include: path.resolve(__dirname, '../'),
                     test: /\.scss$/,
                     use: [
                         {
@@ -31,7 +32,6 @@ module.exports = {
                             loader: 'sass-loader',
                         },
                     ],
-                    include: path.resolve(__dirname, '../'),
                 },
             ],
         },
