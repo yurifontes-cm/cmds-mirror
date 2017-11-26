@@ -1,0 +1,97 @@
+@import '~@cmds/tokens/index';
+@import '~@cmds/css-mixins/index';
+
+/**
+ *  EditInline
+ */
+
+/**
+ * Tokens.
+ */
+
+$c-inline-edit-spacing: $shell-g-spacing-small;
+
+$c-edit-text-inline-underline-weight: 1px;
+
+
+.c-edit-text-inline {
+    display: inline-block;
+}
+
+.c-edit-text-inline__pseudo-fieldset {
+    display: inline-block;
+    margin-right: rem($shell-g-spacing-x-small);
+    position: relative;
+}
+
+.c-edit-text-inline__value {
+    display: inline-block;
+    margin-right: rem($c-inline-edit-spacing);
+    vertical-align: top;
+}
+
+.c-edit-text-inline__content:hover {
+    cursor: pointer;
+}
+
+.c-edit-text-inline__content:hover .c-edit-text-inline__value {
+    border-bottom: 1px dotted #d2d7df;
+}
+
+.c-edit-text-inline__button {
+    color: #8e9aad;
+    display: inline-block;
+    font-size: rem($shell-g-font-size-2x-small);
+}
+
+.c-edit-text-inline__underline {
+    bottom: 0;
+    display: block;
+    height: $c-edit-text-inline-underline-weight;
+    left: 0;
+    position: absolute;
+    right: 0;
+    transform: scale(0);
+    transform-origin: left;
+    transition: all 0.3s linear;
+}
+
+.c-edit-text-inline__input {
+    border: 0;
+    border-bottom: $c-edit-text-inline-underline-weight solid #d2d7df;
+    box-shadow: 0 1px 0 rgba(#d2d7df, 0.3);
+    color: currentColor;
+    font-size: inherit;
+    outline: 0;
+    width: 100%;
+
+    &:focus {
+        box-shadow: 0;
+    }
+
+    &:focus + .c-edit-text-inline__underline {
+        background-color: #19a9e5;
+        box-shadow: 0 1px 0 rgba(#19a9e5, 0.3);
+        transform: scale(1);
+    }
+
+    // [1][2]
+    &.is-invalid + .c-edit-text-inline__underline,
+    &.is-invalid:focus + .c-edit-text-inline__underline {
+        background-color: #e85244;
+        box-shadow: 0 1px 0 rgba(#e85244, 0.3);
+        transform: scale(1);
+    }
+}
+
+.c-cancel-inline {
+    color: #8e9aad;
+    display: inline-block;
+    font-size: rem($shell-g-font-size-x-small);
+    margin-left: rem($c-inline-edit-spacing);
+}
+
+.c-cancel-inline .c-button-link {
+    color: #8e9aad;
+    margin-left: rem($shell-g-spacing-2x-small);
+}
