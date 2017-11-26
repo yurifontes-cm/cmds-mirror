@@ -1,27 +1,13 @@
 @import '~@cmds/tokens/index';
 @import '~@cmds/css-mixins/index';
 
-/**
- *  Spinner
- */
-
-@function em($pixel) {
-    @return $pixel / $cmds-g-base-number * 1em;
-}
-
 $cmds-spinner-background-color: #fff;
-
 $cmds-spinner-box-shadow-size: 2px;
-
 $cmds-spinner-box-shadow-props: inset 0 0 0;
-
 $cmds-spinner-skew-deg: 80deg;
-
 // stylelint-disable-next-line max-line-length
 $cmds-spinner-shape-shift-animation-properties: 1066.4ms cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
-
 $cmds-spinner-shape-shift-animation-skew-deg: 45deg;
-
 
 /**
  * Center align the spinner.
@@ -31,6 +17,7 @@ $cmds-spinner-shape-shift-animation-skew-deg: 45deg;
     text-align: center;
 }
 
+// TODO: Remove this when we get @cmds/core up and running
 .u-visually-hidden {
     clip: rect(1px, 1px, 1px, 1px) !important;
     clip-path: polygon(0 0, 0 0, 0 0, 0 0) !important;
@@ -40,7 +27,6 @@ $cmds-spinner-shape-shift-animation-skew-deg: 45deg;
     white-space: nowrap !important;
     width: 1px !important;
 }
-
 
 /**
  * 1. Shrink wrap the spinner and make it easier to align it within its
