@@ -4,6 +4,12 @@ import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import './EditInline.scss';
 
+// TODO: Replace i18n refs
+// TODO: Replace formroot component
+// TODO: Create Clickoutside component
+// TODO: Escape key close component?
+// TODO: What to replace button link?
+
 const getButtonText = isSaving => {
     return !isSaving ? i18n('en-US')('buttonText')('formSubmit') : i18n('en-US')('buttonText')('formSubmitInProgress');
 };
