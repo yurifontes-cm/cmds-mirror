@@ -9,57 +9,57 @@
  * Tokens.
  */
 
-$c-inline-edit-spacing: $shell-g-spacing-small;
+$cmds-edit-inline-spacing: $cmds-g-spacing-small;
 
-$c-edit-text-inline-underline-weight: 1px;
+$cmds-edit-inline-underline-weight: 1px;
 
 
-.c-edit-text-inline {
+.cmds-edit-inline {
     display: inline-block;
 }
 
-.c-edit-text-inline__pseudo-fieldset {
+.cmds-edit-inline__pseudo-fieldset {
     display: inline-block;
-    margin-right: rem($shell-g-spacing-x-small);
+    margin-right: rem($cmds-g-spacing-x-small);
     position: relative;
 }
 
-.c-edit-text-inline__value {
+.cmds-edit-inline__value {
     display: inline-block;
-    margin-right: rem($c-inline-edit-spacing);
+    margin-right: rem($cmds-edit-inline-spacing);
     vertical-align: top;
 }
 
-.c-edit-text-inline__content:hover {
+.cmds-edit-inline__content:hover {
     cursor: pointer;
 }
 
-.c-edit-text-inline__content:hover .c-edit-text-inline__value {
-    border-bottom: 1px dotted #d2d7df;
+.cmds-edit-inline__content:hover .cmds-edit-inline__value {
+    border-bottom: 1px dotted #d2d7df; // TODO: look up colour
 }
 
-.c-edit-text-inline__button {
-    color: #8e9aad;
+.cmds-edit-inline__button {
+    color: #8e9aad; // TODO: look up colour
     display: inline-block;
-    font-size: rem($shell-g-font-size-2x-small);
+    font-size: rem($cmds-g-font-size-2x-small);
 }
 
-.c-edit-text-inline__underline {
+.cmds-edit-inline__underline {
     bottom: 0;
     display: block;
-    height: $c-edit-text-inline-underline-weight;
+    height: $cmds-edit-inline-underline-weight;
     left: 0;
     position: absolute;
     right: 0;
     transform: scale(0);
     transform-origin: left;
-    transition: all 0.3s linear;
+    transition: all 0.3s linear; // TODO: transition speed
 }
 
 .c-edit-text-inline__input {
     border: 0;
-    border-bottom: $c-edit-text-inline-underline-weight solid #d2d7df;
-    box-shadow: 0 1px 0 rgba(#d2d7df, 0.3);
+    border-bottom: $cmds-edit-inline-underline-weight solid #d2d7df; // TODO: colour
+    box-shadow: 0 1px 0 rgba(#d2d7df, 0.3); // TODO: colour
     color: currentColor;
     font-size: inherit;
     outline: 0;
@@ -69,29 +69,28 @@ $c-edit-text-inline-underline-weight: 1px;
         box-shadow: 0;
     }
 
-    &:focus + .c-edit-text-inline__underline {
-        background-color: #19a9e5;
-        box-shadow: 0 1px 0 rgba(#19a9e5, 0.3);
+    &:focus + .cmds-edit-inline__underline {
+        background-color: #19a9e5; // todo: colour
+        box-shadow: 0 1px 0 rgba(#19a9e5, 0.3); // todo: colour
         transform: scale(1);
     }
 
-    // [1][2]
-    &.is-invalid + .c-edit-text-inline__underline,
-    &.is-invalid:focus + .c-edit-text-inline__underline {
-        background-color: #e85244;
-        box-shadow: 0 1px 0 rgba(#e85244, 0.3);
+    &.is-invalid + .cmds-edit-inline__underline,
+    &.is-invalid:focus + .cmds-edit-inline__underline {
+        background-color: #e85244; // tODO colour
+        box-shadow: 0 1px 0 rgba(#e85244, 0.3); // todo colour
         transform: scale(1);
     }
 }
 
-.c-cancel-inline {
-    color: #8e9aad;
+.cmds-cancel-inline {
+    color: #8e9aad; // TODO colour
     display: inline-block;
-    font-size: rem($shell-g-font-size-x-small);
-    margin-left: rem($c-inline-edit-spacing);
+    font-size: rem($cmds-g-font-size-x-small);
+    margin-left: rem($cmds-edit-inline-spacing);
 }
 
-.c-cancel-inline .c-button-link {
+.cmds-cancel-inline .c-button-link {
     color: #8e9aad;
     margin-left: rem($shell-g-spacing-2x-small);
 }
