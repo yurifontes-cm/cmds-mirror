@@ -21,8 +21,9 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/tokens": "^1.0.1",
-        "@cmds/css-mixins": "^1.0.0"
+        "@cmds/button": "^1.0.8",
+        "@cmds/css-mixins": "^1.0.0",
+        "@cmds/tokens": "^1.0.1"
     },
     "peerDependencies": {
         "react": "^16.0.0"
