@@ -12,7 +12,7 @@ storiesOf('Button', module)
     .add('With some emoji', () => <Button>😀 😎 👍 💯</Button>)
     .add('Primary', () =>
         <Button appearance="primary">
-            Hello Button
+            Hello Button1
         </Button>
     )
     .add('Secondary', () =>
@@ -31,7 +31,7 @@ storiesOf('Button', module)
         </Button>
     )
     .add('Button link', () =>
-        <Button appearance="primary" href="http://campaignmonitor.com">
+        <Button href="http://campaignmonitor.com">
             Hello Button
         </Button>
     )
@@ -52,9 +52,20 @@ storiesOf('Button', module)
             Hello Button
         </Button>
     )
-    .add('Button with icon', () =>
-        <Button appearance="primary">
+    .add('Button with icon (left)', () =>
+        <Button>
+            <AddIcon />
             Hello Button
+        </Button>
+    )
+    .add('Button with icon (right)', () =>
+        <Button>
+            Hello Button
+            <AddIcon />
+        </Button>
+    )
+    .add('Button with icon only', () =>
+        <Button appearance="danger" isIconOnly="true" iconTitle="Add icon">
             <AddIcon />
         </Button>
     );

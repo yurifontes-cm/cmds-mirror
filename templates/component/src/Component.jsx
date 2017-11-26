@@ -1,4 +1,4 @@
-import React, {PureCompnoent} from 'react';
+import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './{{Name}}.scss';
@@ -14,6 +14,8 @@ class {{Name}} extends PureComponent {
     }
 
     render() {
+        const {children} = this.props;
+        
         return (
             <div>
                 {children}
