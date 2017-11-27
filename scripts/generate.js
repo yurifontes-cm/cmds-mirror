@@ -115,6 +115,9 @@ shell.mv(`${DEST_DIR}/${componentName.toLowerCase()}/config`, `${DEST_DIR}/${com
 
 copyStories();
 
+// copy story scss file
+shell.cp('-R', './templates/storybook/stories/stories.scss', `${DEST_DIR}/${componentName.toLowerCase()}/stories/stories.scss`);
+
 // Copy npm RC
 shell.cp('-R', './templates/npmrc/npmrc.txt', `${DEST_DIR}/${componentName.toLowerCase()}/.npmrc`);
 
