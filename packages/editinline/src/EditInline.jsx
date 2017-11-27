@@ -122,7 +122,9 @@ class EditInline extends PureComponent {
             Escape: this.cancelEdit(),
         };
 
-        keyMap[key || 'default']();
+        return;
+
+        // keyMap[key || 'default']();
     };
 
     onSubmit = () => {
@@ -142,6 +144,7 @@ class EditInline extends PureComponent {
     };
 
     clickOutside = () => {
+        console.log('you clicked outside');
         this.onSubmit();
     };
 
@@ -196,7 +199,7 @@ class EditInline extends PureComponent {
                     </div>
                 ) : (
                     <ClickOutside callback={this.clickOutside}>
-                        <div onKeyDown={this.keyControls}>
+                        <div>
                             <form {...props}
                                 className="cmds-edit-inline__form"
                                 noValidate={true}
