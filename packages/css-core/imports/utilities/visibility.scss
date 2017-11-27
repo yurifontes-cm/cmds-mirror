@@ -1,0 +1,29 @@
+/* ============================================================================
+   VISIBILITY (CORE)
+   ========================================================================= */
+
+
+// Screen Hidden Content
+.visuallyhidden {
+    @extend %screen-hide;
+}
+
+// When screen hidden content is focused restore it to view
+.visuallyhidden.focusable:active,
+.visuallyhidden.focusable:focus {
+    @extend %screen-show;
+}
+
+// Hide from both screenreaders and browsers: h5bp.com/u
+.hidden {
+    @extend %hidden;
+}
+
+// Hide visually and from screenreaders, but maintain layout
+.invisible {
+    visibility: hidden;
+}
+
+.clearfix {
+    @extend %clearfix;
+}

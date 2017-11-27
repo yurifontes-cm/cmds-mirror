@@ -10,32 +10,39 @@ class Button extends PureComponent {
     static propTypes = {
         /** Adds a base styling to the button */
         appearance: PropTypes.oneOf(['primary', 'secondary', 'danger']),
-        /** The size of the button. */
-        size: PropTypes.oneOf(['small', 'large']),
-        /** Makes a button a link and the provided string should be a URL. */
-        href: PropTypes.string,
-        /** Add target attribute to a link within the button component, if a href prop is provided. */
-        target: PropTypes.string,
-        /** Disable the button. */
-        isDisabled: PropTypes.bool,
         /** Allows you to extend the classes of the icon */
         className: PropTypes.string,
+        /** Makes a button a link and the provided string should be a URL. */
+        href: PropTypes.string,
+        /** Add icon title and, if isIconOnly prop is set to true */
+        iconTitle: PropTypes.string,
+        /** Disable the button. */
+        isDisabled: PropTypes.bool,
+        /** Display an icon only */
+        isIconOnly: PropTypes.bool,
+        /** Add a size of the button. */
+        size: PropTypes.oneOf(['small', 'large']),
+        /** Add target attribute to a link within the button component, if a href prop is provided. */
+        target: PropTypes.string,
     };
 
     static defaultProps = {
         appearance: 'primary',
         isDisabled: false,
+        isIconOnly: false,
     }
 
     render() {
         const {
             appearance,
-            size,
-            href,
-            target,
-            isDisabled,
-            className,
             children,
+            className,
+            href,
+            iconTitle,
+            isDisabled,
+            isIconOnly,
+            size,
+            target,
             ...props,
         } = this.props;
 
@@ -47,6 +54,7 @@ class Button extends PureComponent {
             [`cmds-button--${appearance}`]: true,
             [`cmds-button--${size}`]: size,
             'is-disabled': isDisabled && href,
+            'cmds-button--icon-only': isIconOnly,
         }, className);
 
         const childrenArray = React.Children.toArray(this.props.children);
@@ -61,6 +69,12 @@ class Button extends PureComponent {
                 target={href && target ? target : null}
             >
                 <span className="cmds-button__inner">
+                    {isIconOnly &&
+                        <span className="cmds-button__svg-title">
+                            {iconTitle}
+                        </span>
+                    }
+
                     {childrenArray.map(element => {
                         if(typeof element === 'string') {
                             return <span className="cmds-button__text">{element}</span>

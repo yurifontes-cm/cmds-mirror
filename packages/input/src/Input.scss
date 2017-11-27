@@ -1,0 +1,80 @@
+@import '~@cmds/tokens/index';
+@import '~@cmds/css-mixins/index';
+
+
+$cmds-input-padding-vertical: $cmds-g-spacing-small;
+$cmds-input-padding-horizontal: $cmds-g-spacing;
+$cmds-input-min-height: 45;
+$cmds-input-box-shadow:
+    inset 0 2px 0 0 rgba($cmds-g-color-grey-700, 0.1),
+    inset 0 0 0 1px $cmds-g-color-grey-300,
+    0 1px 0 0 $cmds-g-color-white;
+$cmds-input-border-radius: 3;
+$cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
+$cmds-opacity-disabled: 0.6;
+
+.cmds-label {
+    display: block;
+    font-weight: $cmds-g-font-weight-bold;
+    margin-bottom: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-label--hidden {
+    clip: rect(1px, 1px, 1px, 1px) !important;
+    clip-path: polygon(0 0, 0 0, 0 0, 0 0) !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    white-space: nowrap !important;
+    width: 1px !important;
+}
+
+.cmds-input {
+    background-color: $cmds-g-color-white;
+    border: 0;
+    border-radius: rem($cmds-input-border-radius);
+    box-shadow: $cmds-input-box-shadow;
+    color: $cmds-g-color-text;
+    font-size: rem($cmds-g-font-size);
+    min-height: rem($cmds-input-min-height);
+    outline: 0;
+    padding: rem($cmds-input-padding-vertical)
+             rem($cmds-input-padding-horizontal);
+    transition: $cmds-input-transition;
+    width: 100%;
+
+    &:focus {
+        box-shadow: inset 0 0 0 0 rgba($cmds-g-color-white, 0),
+                    inset 0 0 0 1px $cmds-g-color-blue-500,
+                    0 0 0 2px rgba($cmds-g-color-blue-500, 0.25);
+    }
+
+    &:disabled {
+        opacity: $cmds-opacity-disabled;
+    }
+
+    &.is-invalid,
+    &.is-invalid:focus {
+        box-shadow: 0 0 0 1px $cmds-g-color-status-error;
+    }
+}
+
+.cmds-input-description {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
+    font-style: italic;
+    margin-top: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-input-help-text {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
+    font-style: italic;
+    margin-top: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-input-help-text--error {
+    color: $cmds-g-color-form-validation-error;
+    font-style: normal;
+}
+

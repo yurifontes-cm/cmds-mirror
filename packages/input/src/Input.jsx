@@ -1,0 +1,92 @@
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
+import uuid from 'uuid';
+import classNames from 'classnames';
+import './Input.scss';
+
+class Input extends PureComponent {
+    static propTypes = {
+        /** Allows the user to extend the classes of the input */
+        className: PropTypes.string,
+        /** Allows you to set a descriptive text below the input */
+        description: PropTypes.string,
+        /**  Sets the error message, dependant on isInvalid */
+        errorMessage: PropTypes.string,
+        /** Visually hides the label */
+        hideLabel: PropTypes.bool,
+        /** Allows you to specify an id (will override the default) */
+        id: PropTypes.string,
+        /** Allows the input to become focused */
+        isFocused: PropTypes.bool,
+        /** Signals that the input is in an invalid state */
+        isInvalid: PropTypes.bool,
+        /**  Provides a label for the input. */
+        label: PropTypes.string,
+        /** Signals that the input is required */
+        required: PropTypes.bool,
+        /** Allows setting the type */
+        type: PropTypes.string,
+    };
+
+    static defaultProps = {
+        id: uuid.v4(),
+        label: 'label',
+        maxLength: '255',
+        type: 'text',
+    };
+
+    render() {
+        const {description, errorMessage, required, hideLabel, id, isInvalid, isFocused, type, label, maxLength, ...props} = this.props;
+
+        const ref = {
+            ref: isFocused ?
+                input => {
+                    if (isFocused && input) {
+                        input.focus();
+                    }
+                } :
+                null,
+        };
+
+        return (
+            <div>
+                <label
+                    className={classNames({
+                        'cmds-label': true,
+                        'cmds-label--hidden': hideLabel,
+                    })}
+                    htmlFor={id}
+                >
+                    {label}
+                </label>
+                <input
+                    aria-describedby={description || isInvalid ? `${id}-helper` : null}
+                    aria-invalid={isInvalid || null}
+                    aria-required={required}
+                    className={classNames({
+                        'cmds-input': true,
+                        'is-invalid': isInvalid,
+                    })}
+                    id={id}
+                    maxLength={maxLength}
+                    type={type}
+                    {...ref}
+                    {...props}
+                />
+                {Boolean(description || isInvalid) && (
+                    <div
+                        className={classNames({
+                            'cmds-input-help-text': true,
+                            'cmds-input-help-text--error': isInvalid,
+                        })}
+                        id={`${id}-helper`}
+                    >
+                        {isInvalid ? errorMessage : description}
+                    </div>
+                )}
+            </div>
+        );
+    }
+}
+
+export {Input};
