@@ -244,7 +244,8 @@ class EditInline extends PureComponent {
                                 {!isSaving && (
                                     <div className="cmds-cancel-inline">
                                         {showSaveButton && <span>{i18n['en-us'].or}</span>}
-                                        <Button className="cmds-button-link"
+
+                                        <Button appearance="link"
                                             onClick={this.cancelEdit}
                                             type="button"
                                         >

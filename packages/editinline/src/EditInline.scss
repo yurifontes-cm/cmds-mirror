@@ -82,7 +82,8 @@ $cmds-edit-inline-underline-weight: 1px;
     margin-left: rem($cmds-edit-inline-spacing);
 }
 
-.cmds-cancel-inline .c-button-link {
+.cmds-cancel-inline .cmds-button--link {
     color: $cmds-g-color-grey-700;
     margin-left: rem($cmds-g-spacing-2x-small);
+    text-decoration: underline;
 }
