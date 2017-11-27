@@ -19,10 +19,10 @@
  * Vendors.
  *
  * 3rd party vendors including normalize/reset.
- * This is the first layer which generates actuall CSS.
+ * This is the first layer which generates actual CSS.
  */
 
-@import '~normalize.css/normalize';
+@import 'imports/vendors/normalise-reset';
 
 /**
  * Utilities.
