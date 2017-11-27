@@ -28,6 +28,6 @@
         "react": "^16.0.0"
     },
     "devDependencies": {
-        "@cmds/css-core": "*"
+        "@cmds/css-core": "^1.1.0"
     }
 }

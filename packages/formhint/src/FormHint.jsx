@@ -11,12 +11,8 @@ class FormHint extends PureComponent {
         errorMessage: PropTypes.string,
         /** Allows you to specify an id (will override the default) */
         id: PropTypes.string,
-        /** Signals that the input is in an invalid state */
+        /** Flags whether or not to show desription or error text */
         isInvalid: PropTypes.bool,
-    };
-
-    static defaultProps = {
-        someProp: 'yep',
     };
 
     render() {
