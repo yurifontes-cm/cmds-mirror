@@ -7,14 +7,19 @@ import uuid from 'uuid';
 
 class Select extends PureComponent {
     static propTypes = {
-        /** Disable the select box */
+        /** Description helper text */
         description: PropTypes.string,
+        /** Disable the select box */
         disabled: PropTypes.bool,
+        /** Error message */
         errorMessage: PropTypes.string,
+        /** Hide the label */
         hideLabel: PropTypes.bool,
         /** Override the default id */
         id: PropTypes.string,
+        /** Signals that the input is in an invalid state */
         isInvalid: PropTypes.bool,
+        /** label text */
         label: PropTypes.string,
     };
 
@@ -40,7 +45,8 @@ class Select extends PureComponent {
                     {label}
                 </label>
                 <span className={classNames('cmds-select')}>
-                    <select {...props}
+                    <select
+                        {...props}
                         className={classNames({
                             'cmds-select__control': true,
                             'is-invalid': isInvalid,
