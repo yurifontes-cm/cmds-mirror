@@ -1,8 +1,8 @@
-@import '~@cmds/tokens/index';
+@import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
 
+// TODO: remove when added as global
 $cmds-input-min-height: 45;
-$cmds-opacity-disabled: 0.6;
 
 .cmds-label {
     display: block;

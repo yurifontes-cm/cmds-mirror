@@ -28,5 +28,7 @@
     "peerDependencies": {
         "react": "^16.0.0"
     },
-    "devDependencies": {}
+    "devDependencies": {
+        "@cmds/css-tokens": "^1.1.1"
+    }
 }
