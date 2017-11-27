@@ -31,7 +31,7 @@ class Spinner extends PureComponent {
                 )}
             >
                 <div aria-live="polite"
-                    className="u-visually-hidden"
+                    className="cmds-g-visuallyhidden"
                     role="status"
                 >
                     Loading, please wait

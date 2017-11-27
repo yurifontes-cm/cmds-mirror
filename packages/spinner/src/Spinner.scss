@@ -1,7 +1,7 @@
-@import '~@cmds/tokens/index';
+@import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
 
-$cmds-spinner-background-color: #fff;
+$cmds-spinner-background-color: $cmds-g-color-white;
 $cmds-spinner-box-shadow-size: 2px;
 $cmds-spinner-box-shadow-props: inset 0 0 0;
 $cmds-spinner-skew-deg: 80deg;
@@ -15,17 +15,6 @@ $cmds-spinner-shape-shift-animation-skew-deg: 45deg;
 
 .cmds-spinner--centered {
     text-align: center;
-}
-
-// TODO: Remove this when we get @cmds/core up and running
-.u-visually-hidden {
-    clip: rect(1px, 1px, 1px, 1px) !important;
-    clip-path: polygon(0 0, 0 0, 0 0, 0 0) !important;
-    height: 1px !important;
-    overflow: hidden !important;
-    position: absolute !important;
-    white-space: nowrap !important;
-    width: 1px !important;
 }
 
 /**
@@ -63,15 +52,13 @@ $cmds-spinner-shape-shift-animation-skew-deg: 45deg;
     &::before {
         // stylelint-disable-next-line max-line-length
         animation: shapeShiftBefore $cmds-spinner-shape-shift-animation-properties;
-        transform: skewX($cmds-spinner-skew-deg)
-            translate(em(12), -(em(12)));
+        transform: skewX($cmds-spinner-skew-deg) translate(em(12), -(em(12)));
     }
 
     &::after {
         // stylelint-disable-next-line max-line-length
         animation: shapeShiftAfter $cmds-spinner-shape-shift-animation-properties;
-        transform: skewX(-$cmds-spinner-skew-deg)
-            translate(em(12), em(12));
+        transform: skewX(-$cmds-spinner-skew-deg) translate(em(12), em(12));
     }
 }
 
@@ -82,11 +69,11 @@ $cmds-spinner-shape-shift-animation-skew-deg: 45deg;
 .cmds-spinner--large .cmds-spinner__indicator {
     box-shadow: $cmds-spinner-box-shadow-props
                 $cmds-spinner-box-shadow-size + 3;
-    font-size: rem($cmds-g-font-size-4x-large); // was em before
+    font-size: em($cmds-g-font-size-4x-large);
 }
 
 .cmds-spinner--small .c-spinner__indicator {
-    font-size: rem($cmds-g-font-size-x-small); // was em before
+    font-size: em($cmds-g-font-size-x-small);
 }
 
 
@@ -102,14 +89,12 @@ $cmds-spinner-shape-shift-animation-skew-deg: 45deg;
 
 @keyframes shapeShiftBefore {
     to {
-        transform: skewX(-$cmds-spinner-shape-shift-animation-skew-deg)
-            translate(em(12), -(em(12)));
+        transform: skewX(-$cmds-spinner-shape-shift-animation-skew-deg) translate(em(12), -(em(12)));
     }
 }
 
 @keyframes shapeShiftAfter {
     to {
-        transform: skewX($cmds-spinner-shape-shift-animation-skew-deg)
-            translate(em(12), em(12));
+        transform: skewX($cmds-spinner-shape-shift-animation-skew-deg) translate(em(12), em(12));
     }
 }
