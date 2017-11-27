@@ -37,8 +37,8 @@ class Select extends PureComponent {
             <div>
                 <label
                     className={classNames({
+                        'cmds-g-visually-hidden': hideLabel,
                         'cmds-label': true,
-                        'cmds-label--hidden': hideLabel,
                     })}
                     htmlFor={id}
                 >
