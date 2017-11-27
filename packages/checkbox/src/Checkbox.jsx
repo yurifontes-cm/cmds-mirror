@@ -6,10 +6,16 @@ import './Checkbox.scss';
 class Checkbox extends PureComponent {
     static propTypes = {
         /**
+         * Allows the user to extend the classes of the input.
+         */
+        className: PropTypes.string,
+        /**
          * Adds text under a checkbox control to further explain its purpose.
          */
         description: PropTypes.string,
-
+        /**
+         * Signals that the checkbox is disabled.
+         */
         disabled: PropTypes.bool,
         /**
          * Sets the error message, dependent on `isInvalid`.
@@ -28,6 +34,10 @@ class Checkbox extends PureComponent {
          */
         isChecked: PropTypes.bool,
         /**
+         * Allows the input to become focused.
+         */
+        isFocused: PropTypes.bool,
+        /**
          * Signals that the input is in an invalid state.
          */
         isInvalid: PropTypes.bool,
@@ -35,6 +45,10 @@ class Checkbox extends PureComponent {
          * A label that clearly describes a checkbox control.
          */
         label: PropTypes.string.isRequired,
+        /**
+         * Signals that the checkbox is required.
+         */
+        required: PropTypes.string,
     };
 
     static defaultProps = {
@@ -45,16 +59,20 @@ class Checkbox extends PureComponent {
     render() {
         const {
             description,
+            disabled,
             errorMessage,
             hideLabel,
             id,
             isChecked,
+            isInvalid,
             label,
+            required,
             type,
+            ...props
         } = this.props;
 
         return (
-            <div>
+            <div className="cmds-checkbox">
                 <label
                     className={classNames({
                         'cmds-checkbox-label': true,
@@ -65,12 +83,16 @@ class Checkbox extends PureComponent {
                     {label}
                 </label>
                 <input
-                    aria-describedby={description}
+                    aria-describedby={description || isInvalid ? `${id}-helper` : null}
+                    aria-invalid={isInvalid || null}
+                    aria-required={required}
                     className={classNames({
-                        'cmds-checkbox': true,
+                        'cmds-checkbox-control': true,
                     })}
+                    disabled={disabled}
                     id={id}
                     type={type}
+                    {...props}
                 />
             </div>
         );

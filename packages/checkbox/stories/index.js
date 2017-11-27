@@ -1,10 +1,35 @@
-    import React from 'react';
+import React from 'react';
 
 import {storiesOf} from '@storybook/react';
-import {action} from '@storybook/addon-actions';
-import {linkTo} from '@storybook/addon-links';
 
-import { Checkbox } from '../src/index.js';
+import {Checkbox} from '../src/index.js';
 
 storiesOf('Checkbox', module)
-  .add('with text', () => <Checkbox />)
+    .add('default', () => (
+        <Checkbox
+            id="book-copy"
+            label="Please send me a copy of the book"
+        />
+    ))
+    .add('disabled', () => (
+        <Checkbox
+            disabled={true}
+            id="disabled"
+            label="Disabled checkbox"
+        />
+    ))
+    .add('pre-checked', () => (
+        <Checkbox
+            checked={true}
+            id="checked"
+            label="Pre-checked checkbox"
+        />
+    ))
+    .add('pre-checked and disabled', () => (
+        <Checkbox
+            checked={true}
+            disabled={true}
+            id="checked"
+            label="Bring me tacos"
+        />
+    ));

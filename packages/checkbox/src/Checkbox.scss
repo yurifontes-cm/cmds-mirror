@@ -1,5 +1,14 @@
-@import '~@cmds/tokens/index';
+@import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
+
+.cmds-checkbox {
+    display: flex;
+    margin-bottom: rem($cmds-g-spacing-x-small);
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
 
 /**
  * Checkbox
@@ -14,19 +23,22 @@
  *    `margin` so we don’t have any non-interactive gaps.
  */
 
-.cmds-checkbox {
+.cmds-checkbox-control {
     align-self: flex-start; // [1]
     order: -1; // [2]
     position: relative; // [3]
     top: rem(3); // [3]
 
     &:disabled {
-        opacity: 0.6;
+        opacity: $cmds-g-opacity-disabled;
     }
 }
 
 .cmds-checkbox-label {
+    display: block;
     flex: 1; // [4]
     font-size: rem($cmds-g-font-size-small);
+    font-weight: $cmds-g-font-weight-bold;
+    margin-bottom: rem($cmds-g-spacing-small);
     padding-left: rem($cmds-g-spacing-x-small); // [5]
 }
