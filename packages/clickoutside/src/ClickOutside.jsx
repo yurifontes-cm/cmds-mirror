@@ -14,6 +14,7 @@ class ClickOutside extends Component {
         children: PropTypes.node.isRequired,
         /**
          * Exclude an element from firing the callback by passing in its id.
+         * Useful if you have something else that you don't want to immediately close the element
          */
         excludeId: PropTypes.string,
     };
