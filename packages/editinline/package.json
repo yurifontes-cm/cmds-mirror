@@ -22,12 +22,14 @@
     "license": "ISC",
     "dependencies": {
         "@cmds/button": "^1.0.8",
-        "@cmds/clickoutside": "^1.0.0",
-        "@cmds/css-mixins": "^1.0.0",
-        "@cmds/tokens": "^1.0.1"
+        "@cmds/clickoutside": "^1.0.0"
     },
     "peerDependencies": {
         "react": "^16.0.0"
     },
-    "devDependencies": {}
+    "devDependencies": {
+        "@cmds/css-core": "^1.0.1",
+        "@cmds/css-mixins": "^1.2.0",
+        "@cmds/css-tokens": "^1.1.1"
+    }
 }
