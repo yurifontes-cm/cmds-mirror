@@ -13,5 +13,6 @@ storiesOf('EditInline', module).add('basic', () => (
         editableTextTitle="Edit"
         onSave={() => {}}
         showSaveButton={true}
+        textValue="Save"
     />
 ));

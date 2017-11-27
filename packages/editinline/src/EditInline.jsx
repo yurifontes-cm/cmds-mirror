@@ -232,13 +232,14 @@ class EditInline extends PureComponent {
                                 </div>
                                 {showSaveButton && (
                                     <Button
+                                        appearance="secondary"
                                         className="cmds-button"
                                         disabled={(emptyInput && isRequired) || isSaving || disabledCondition}
-                                        isSecondary={true}
                                         size="small"
-                                        text={getButtonText(isSaving)}
                                         type="submit"
-                                    />
+                                    >
+                                        {getButtonText(isSaving)}
+                                    </Button>
                                 )}
                                 {!isSaving && (
                                     <div className="cmds-cancel-inline">
