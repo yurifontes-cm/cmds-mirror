@@ -4,14 +4,17 @@ import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import './EditInline.scss';
 
-// TODO: Replace i18n refs
-// TODO: Replace formroot component
-// TODO: Create Clickoutside component
-// TODO: Escape key close component?
-// TODO: What to replace button link?
+const i18n = {
+    'en-us': {
+        cancel: 'cancel',
+        or: 'or',
+        save: 'Save',
+        saving: 'Saving…',
+    },
+};
 
 const getButtonText = isSaving => {
-    return !isSaving ? i18n('en-US')('buttonText')('formSubmit') : i18n('en-US')('buttonText')('formSubmitInProgress');
+    return !isSaving ? i18n['en-us'].save : i18n['en-us'].saving;
 };
 
 const getInputText = (localText, editableText) => {
@@ -169,23 +172,18 @@ class EditInline extends PureComponent {
 
         const emptyInput = !editableText;
 
-        const classList = classNames({
-            'c-edit-text-inline__input': true,
-            'is-invalid': (isRequired && emptyInput) || error,
-        });
-
         const Tag = editableTextElement;
 
         return (
-            <div className="c-edit-text-inline">
+            <div className="cmds-edit-inline">
                 {!inEditMode ? (
-                    <div className="c-edit-text-inline__content">
-                        <Tag className="c-edit-text-inline__value"
+                    <div className="cmds-edit-inline__content">
+                        <Tag className="cmds-edit-inline__value"
                             onClick={this.onClick}
                         >
                             {getInputText(localText, editableText)}
                         </Tag>
-                        <button className="c-edit-text-inline__button"
+                        <button className="cmds-edit-inline__button"
                             onClick={this.onClick}
                             type="button"
                         >
@@ -197,21 +195,22 @@ class EditInline extends PureComponent {
                     <ClickOutside callback={this.clickOutside}>
                         <div onKeyDown={this.keyControls}>
                             <form {...props}
-                                className="c-edit-text-inline__form"
+                                className="cmds-edit-inline__form"
                                 noValidate={true}
                                 onSubmit={this.onSubmit}
                             >
-                                <div className="c-edit-text-inline__pseudo-fieldset">
+                                <div className="cmds-edit-inline__pseudo-fieldset">
                                     <fieldset>
-                                        <legend className="c-edit-text-inline__legend h-hide-visually">
-                                            {i18n('en-US')('assistiveText')('inlineEditFormLegend')}
-                                        </legend>
+                                        <legend className="cmds-edit-inline__legend h-hide-visually">Edit name</legend>
 
                                         <input
                                             {...props}
                                             aria-invalid={error ? true : null}
                                             autoFocus={true}
-                                            className={classList}
+                                            className={classNames({
+                                                'cmds-edit-inline__input': true,
+                                                'is-invalid': (isRequired && emptyInput) || error,
+                                            })}
                                             id={id}
                                             maxLength={maxLength}
                                             onChange={this.onChange}
@@ -221,13 +220,13 @@ class EditInline extends PureComponent {
                                             value={getInputText(localText, editableText)}
                                         />
                                         <span aria-hidden="true"
-                                            className="c-edit-text-inline__underline"
+                                            className="cmds-edit-inline__underline"
                                         />
                                     </fieldset>
                                 </div>
                                 {showSaveButton && (
                                     <Button
-                                        className="c-button"
+                                        className="cmds-button"
                                         disabled={(emptyInput && isRequired) || isSaving || disabledCondition}
                                         isSecondary={true}
                                         size="small"
@@ -236,14 +235,14 @@ class EditInline extends PureComponent {
                                     />
                                 )}
                                 {!isSaving && (
-                                    <div className="c-cancel-inline">
-                                        {showSaveButton && <span>or</span>}
-                                        <ButtonLink
-                                            className="c-button-link"
+                                    <div className="cmds-cancel-inline">
+                                        {showSaveButton && <span>{i18n['en-us'].or}</span>}
+                                        <Button className="cmds-button-link"
                                             onClick={this.cancelEdit}
-                                            text={i18n('en-US')('buttonText')('secondaryCancel')}
                                             type="button"
-                                        />
+                                        >
+                                            {i18n['en-us'].cancel}
+                                        </Button>
                                     </div>
                                 )}
                             </form>
