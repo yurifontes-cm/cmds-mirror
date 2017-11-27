@@ -9,7 +9,9 @@
         "storybook": "cd ../../ && npm run storybook spinner",
         "build-storybook": "build-storybook"
     },
-    "files": ["dist"],
+    "files": [
+        "dist"
+    ],
     "cmds:component": "spinner",
     "webpack:entry": "src/index.js",
     "publishConfig": {
@@ -18,12 +20,14 @@
     },
     "private": false,
     "license": "ISC",
-    "dependencies": {},
+    "dependencies": {
+        "@cmds/css-core": "^1.0.2"
+    },
     "peerDependencies": {
         "react": "^16.0.0"
     },
     "devDependencies": {
-        "@cmds/css-tokens": "^1.1.1",
-        "@cmds/css-mixins": "^1.0.0"
+        "@cmds/css-mixins": "^1.2.0",
+        "@cmds/css-tokens": "^1.1.1"
     }
 }

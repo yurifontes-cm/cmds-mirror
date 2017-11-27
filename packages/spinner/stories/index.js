@@ -4,6 +4,8 @@ import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
+import './stories.scss';
+
 import {Spinner} from '../src/index.js';
 
 storiesOf('Spinner', module).add('basic', () => <Spinner />);
