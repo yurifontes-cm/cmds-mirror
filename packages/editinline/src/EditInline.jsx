@@ -207,7 +207,7 @@ class EditInline extends PureComponent {
                             >
                                 <div className="cmds-edit-inline__pseudo-fieldset">
                                     <fieldset>
-                                        <legend className="cmds-edit-inline__legend h-hide-visually">Edit name</legend>
+                                        <legend className="cmds-edit-inline__legend visuallyhidden">Edit name</legend>
 
                                         <input
                                             {...props}

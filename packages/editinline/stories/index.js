@@ -9,10 +9,12 @@ import './stories.scss';
 import {EditInline} from '../src/index.js';
 
 storiesOf('EditInline', module).add('basic', () => (
+    <div style={{padding: '2rem'}}>
     <EditInline editableText="My new Segment"
         editableTextTitle="Edit"
         onSave={() => {}}
         showSaveButton={true}
         textValue="Save"
     />
+    </div>
 ));
