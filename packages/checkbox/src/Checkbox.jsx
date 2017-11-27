@@ -30,10 +30,6 @@ class Checkbox extends PureComponent {
          */
         id: PropTypes.string,
         /**
-         * Signals that the checkbox is checked.
-         */
-        isChecked: PropTypes.bool,
-        /**
          * Allows the input to become focused.
          */
         isFocused: PropTypes.bool,
@@ -73,27 +69,41 @@ class Checkbox extends PureComponent {
 
         return (
             <div className="cmds-checkbox">
-                <label
-                    className={classNames({
-                        'cmds-checkbox-label': true,
-                        'cmds-checkbox-label--hidden': hideLabel,
-                    })}
-                    htmlFor={id}
-                >
-                    {label}
-                </label>
-                <input
-                    aria-describedby={description || isInvalid ? `${id}-helper` : null}
-                    aria-invalid={isInvalid || null}
-                    aria-required={required}
-                    className={classNames({
-                        'cmds-checkbox-control': true,
-                    })}
-                    disabled={disabled}
-                    id={id}
-                    type={type}
-                    {...props}
-                />
+                <div className="cmds-checkbox__inner">
+                    <label
+                        className={classNames({
+                            'cmds-checkbox-label': true,
+                            'cmds-checkbox-label--hidden': hideLabel,
+                        })}
+                        htmlFor={id}
+                    >
+                        {label}
+                    </label>
+                    <input
+                        aria-describedby={description || isInvalid ? `${id}-helper` : null}
+                        aria-invalid={isInvalid || null}
+                        aria-required={required}
+                        className={classNames({
+                            'cmds-checkbox-control': true,
+                            'is-invalid': isInvalid,
+                        })}
+                        disabled={disabled}
+                        id={id}
+                        type={type}
+                        {...props}
+                    />
+                </div>
+                {Boolean(description || isInvalid) && (
+                    <div
+                        className={classNames({
+                            'cmds-checkbox-help-text': true,
+                            'cmds-checkbox-help-text--error': isInvalid,
+                        })}
+                        id={`${id}-helper`}
+                    >
+                        {isInvalid ? errorMessage : description}
+                    </div>
+                )}
             </div>
         );
     }

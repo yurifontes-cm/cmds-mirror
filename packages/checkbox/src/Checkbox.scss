@@ -1,13 +1,18 @@
 @import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
+@import '~@cmds/css-core/index';
 
 .cmds-checkbox {
-    display: flex;
-    margin-bottom: rem($cmds-g-spacing-x-small);
+
 
     &:last-child {
         margin-bottom: 0;
     }
+}
+
+.cmds-checkbox__inner {
+    display: flex;
+    margin-bottom: rem($cmds-g-spacing-x-small);
 }
 
 /**
@@ -32,6 +37,11 @@
     &:disabled {
         opacity: $cmds-g-opacity-disabled;
     }
+
+    &.is-invalid,
+    &.is-invalid:focus {
+        box-shadow: 0 0 0 1px $cmds-g-color-status-error;
+    }
 }
 
 .cmds-checkbox-label {
@@ -41,4 +51,11 @@
     font-weight: $cmds-g-font-weight-bold;
     margin-bottom: rem($cmds-g-spacing-small);
     padding-left: rem($cmds-g-spacing-x-small); // [5]
+}
+
+.cmds-checkbox-help-text {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
+    font-style: italic;
+    margin-top: rem($cmds-g-spacing-x-small);
 }

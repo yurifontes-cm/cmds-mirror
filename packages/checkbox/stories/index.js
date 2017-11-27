@@ -4,6 +4,8 @@ import {storiesOf} from '@storybook/react';
 
 import {Checkbox} from '../src/index.js';
 
+import './stories.scss';
+
 storiesOf('Checkbox', module)
     .add('default', () => (
         <Checkbox
