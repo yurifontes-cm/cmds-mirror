@@ -1,0 +1,29 @@
+/* ============================================================================
+   VISIBILITY (CORE)
+   ========================================================================= */
+
+
+// Screen Hidden Content
+.cmds-g-visuallyhidden {
+    @extend %screen-hide;
+}
+
+// When screen hidden content is focused restore it to view
+.cmds-g-visuallyhidden.focusable:active,
+.cmds-g-visuallyhidden.focusable:focus {
+    @extend %screen-show;
+}
+
+// Hide from both screenreaders and browsers: h5bp.com/u
+.cmds-g-hidden {
+    @extend %hidden;
+}
+
+// Hide visually and from screenreaders, but maintain layout
+.cmds-g-invisible {
+    visibility: hidden;
+}
+
+.cmds-g-clearfix {
+    @extend %clearfix;
+}
