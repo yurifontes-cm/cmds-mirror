@@ -55,7 +55,7 @@ $cmds-input-min-height: 45;
     }
 
     &:disabled {
-        opacity: $cmds-opacity-disabled;
+        opacity: $cmds-g-opacity-disabled;
     }
 
     &:focus {
@@ -83,7 +83,7 @@ $cmds-input-min-height: 45;
 }
 
 .cmds-select.is-disabled .cmds-select__icon {
-    opacity: $cmds-opacity-disabled;
+    opacity: $cmds-g-opacity-disabled;
 }
 
 // TODO: Move help text to its own component
