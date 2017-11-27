@@ -1,0 +1,51 @@
+/* ============================================================================
+   CSS CORE
+   ========================================================================= */
+
+
+/**
+ * CMDS core styles.
+ *
+ * The structure is based on ITCSS and modified:
+ * https://www.xfive.co/blog/itcss-scalable-maintainable-css-architecture/
+ *
+ * This helps the CSS specificity:
+ * https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity
+ *
+ * Normally @cmds/tokens and @cmds/css-mixins should be installed above css-core.
+ */
+
+/**
+ * Vendors.
+ *
+ * 3rd party vendors including normalize/reset.
+ * This is the first layer which generates actual CSS.
+ */
+
+@import 'imports/vendors/normalise-reset';
+
+/**
+ * Utilities.
+ *
+ * Core helpers.
+ */
+
+@import 'imports/utilities/visibility';
+
+/**
+ * Objects.
+ *
+ * Class-based selectors which define undecorated design patterns,
+ * for example, media object.
+ */
+
+//@import 'imports/objects/container';
+
+/**
+ * Elements.
+ *
+ * Styling for bare HTML elements (like H1, a, etc).
+ * These come with default styling from the browser so we can redefine them here.
+ */
+
+//@import 'imports/elements/typography';

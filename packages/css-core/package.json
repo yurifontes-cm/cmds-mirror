@@ -1,0 +1,20 @@
+{
+    "name": "@cmds/css-core",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {},
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "author": {
+        "name": "Ryan Yu",
+        "url": "https://github.com/iamryanyu"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "normalize.css": "^7.0.0"
+    }
+}
