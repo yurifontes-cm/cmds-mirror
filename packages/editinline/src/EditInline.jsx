@@ -2,6 +2,8 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {Button} from '@cmds/button';
+import {ClickOutside} from '@cmds/clickoutside';
+
 import './EditInline.scss';
 
 const i18n = {
