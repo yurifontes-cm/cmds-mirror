@@ -119,9 +119,7 @@ caption,
 cite,
 code,
 dd,
-del,
 details,
-dfn,
 dialog,
 div,
 dl,
@@ -143,8 +141,6 @@ html,
 i,
 iframe,
 img,
-ins,
-kbd,
 label,
 legend,
 li,
@@ -155,9 +151,6 @@ object,
 ol,
 p,
 pre,
-q,
-s,
-samp,
 section,
 small,
 span,
@@ -174,8 +167,7 @@ thead,
 time,
 tr,
 u,
-ul,
-var {
+ul {
     border: 0;
     margin: 0;
     padding: 0;
@@ -329,15 +321,6 @@ strong {
 
 
 /**
- * Add the correct font style in Android 4.3-.
- */
-
-dfn {
-    font-style: italic;
-}
-
-
-/**
  * Address inconsistent and variable font size in all browsers.
  */
 
@@ -348,24 +331,20 @@ small {
 
 
 /**
- * Prevent `<sub>` and `<sup>` affecting line height in all browsers.
+ * Prevent `<sup>` affecting line height in all browsers.
  */
 
-sub,
 sup {
     /* stylelint-disable-next-line declaration-property-unit-whitelist */
     font-size: 75%;
     line-height: 0;
     position: relative;
+    top: -0.5em;
     vertical-align: baseline;
 }
 
 sub {
     bottom: -0.25em;
-}
-
-sup {
-    top: -0.5em;
 }
 
 
@@ -374,11 +353,10 @@ sup {
  * 2. Correct the odd `em` font sizing in all browsers.
  */
 
-code,
 kbd,
 pre,
 samp {
-    font-family: monospace, monospace; // [1]
+    font-family: monospace; // [1]
     font-size: 1em; // [2]
 }
 
@@ -585,18 +563,6 @@ progress {
 :disabled {
     cursor: not-allowed;
     pointer-events: none;
-}
-
-
-/**
- * 1. Add the correct box sizing in IE 10-.
- * 2. Remove the padding in IE 10-.
- */
-
-[type='checkbox'],
-[type='radio'] {
-    box-sizing: border-box; // [1]
-    padding: 0; // [2]
 }
 
 
