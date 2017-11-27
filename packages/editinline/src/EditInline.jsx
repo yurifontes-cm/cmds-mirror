@@ -7,6 +7,7 @@ import './EditInline.scss';
 const i18n = {
     'en-us': {
         cancel: 'cancel',
+        edit: 'Edit',
         or: 'or',
         save: 'Save',
         saving: 'Saving…',
@@ -57,7 +58,7 @@ class EditInline extends PureComponent {
     static defaultProps = {
         disabledCondition: false,
         editableTextElement: 'span',
-        editableTextTitle: i18n('en-US')('assistiveText')('inlineEdit'),
+        editableTextTitle: i18n['en-us'].edit,
         editCallback: () => {},
         maxLength: 50,
         showSaveButton: false,
