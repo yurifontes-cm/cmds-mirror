@@ -21,7 +21,7 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/button": "^1.0.8",
+        "@cmds/button": "^1.1.0",
         "@cmds/clickoutside": "^1.0.0"
     },
     "peerDependencies": {
