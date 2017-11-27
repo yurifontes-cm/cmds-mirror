@@ -121,4 +121,27 @@ describe('Button component', () => {
 
         expect({isIconOnly, iconTitle, className}).toMatchSnapshot();
     });
+
+    it('should render link class', () => {
+        const wrapper = shallow(
+            <Button appearance="link">
+                Hello Button
+            </Button>
+        );
+
+        expect(wrapper.prop('className')).toMatchSnapshot();
+    });
+
+    it('should render link class and `disabled` attribut', () => {
+        const wrapper = shallow(
+            <Button appearance="link"
+                    isDisabled={true}>
+                Hello Button
+            </Button>
+        );
+
+        const {disabled, className} = wrapper.props();
+
+        expect({disabled, className}).toMatchSnapshot();
+    });
 });
