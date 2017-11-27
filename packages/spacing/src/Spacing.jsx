@@ -5,19 +5,26 @@ import './Spacing.scss';
 
 class Spacing extends PureComponent {
     static propTypes = {
-        /** Some prop you should define and write about for documentation */
-        someProp: PropTypes.string,
+        /** Automatically applies margin to all direct child components */
+        auto: PropTypes.bool,
+        /** Applies padding within the spacing component: Accepts: small, large, x-large, 2x-large, 3x-large, 4x-large, 5x-large */
+        inner: PropTypes.string,
+        /** Applies marign bottom below the spacing component. Accepts: small, large, x-large, 2x-large, 3x-large, 4x-large, 5x-large */
+        outer: PropTypes.string,
     };
 
-    static defaultProps = {
-        someProp: 'yep',
-    }
-
     render() {
-        const {children} = this.props;
+        const {children, inner, outer, auto} = this.props;
 
         return (
-            <div>
+            <div
+                className={classNames({
+                    'cmds-spacing': true,
+                    [`cmds-spacing--inner-${inner}`]: inner,
+                    [`cmds-spacing--outer-${outer}`]: outer,
+                    ['cmds-spacing--auto']: auto,
+                })}
+            >
                 {children}
             </div>
         );
