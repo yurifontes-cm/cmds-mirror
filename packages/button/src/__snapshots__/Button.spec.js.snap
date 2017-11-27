@@ -37,3 +37,12 @@ Object {
   "isIconOnly": undefined,
 }
 `;
+
+exports[`Button component should render link class 1`] = `"cmds-button cmds-button--link"`;
+
+exports[`Button component should render link class and \`disabled\` attribut 1`] = `
+Object {
+  "className": "cmds-button cmds-button--link",
+  "disabled": true,
+}
+`;
