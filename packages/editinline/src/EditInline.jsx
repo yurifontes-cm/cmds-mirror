@@ -92,11 +92,11 @@ class EditInline extends PureComponent {
         this.setState({
             localText: value,
         });
-    }
+    };
 
     onFocus = e => {
         e.target.select();
-    }
+    };
 
     cancelEdit = () => {
         const {editableText, editCallback} = this.props;
@@ -107,7 +107,17 @@ class EditInline extends PureComponent {
             inEditMode: false,
             localText: editableText,
         });
-    }
+    };
+
+    keyControls = event => {
+        const {key} = event;
+        const keyMap = {
+            default: () => {},
+            Escape: this.cancelEdit(),
+        };
+
+        keyMap[key || 'default']();
+    };
 
     onSubmit = () => {
         const {editableText, editCallback, onSave} = this.props;
@@ -123,11 +133,11 @@ class EditInline extends PureComponent {
         if (localText !== '') {
             onSave(localText);
         }
-    }
+    };
 
     clickOutside = () => {
         this.onSubmit();
-    }
+    };
 
     render() {
         const {
@@ -185,9 +195,11 @@ class EditInline extends PureComponent {
                     </div>
                 ) : (
                     <ClickOutside callback={this.clickOutside}>
-                        <EscapeKeyClose callback={this.cancelEdit}>
-                            <FormRoot className="c-edit-text-inline__form"
-                                handleSubmit={this.onSubmit}
+                        <div onKeyDown={this.keyControls}>
+                            <form {...props}
+                                className="c-edit-text-inline__form"
+                                noValidate={true}
+                                onSubmit={this.onSubmit}
                             >
                                 <div className="c-edit-text-inline__pseudo-fieldset">
                                     <fieldset>
@@ -234,8 +246,8 @@ class EditInline extends PureComponent {
                                         />
                                     </div>
                                 )}
-                            </FormRoot>
-                        </EscapeKeyClose>
+                            </form>
+                        </div>
                     </ClickOutside>
                 )}
             </div>
