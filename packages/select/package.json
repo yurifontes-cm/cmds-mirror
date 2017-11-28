@@ -21,11 +21,10 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/icon": "^1.1.9"
+        "@cmds/icon": "^1.1.10"
     },
     "peerDependencies": {
         "react": "^16.0.0"
     },
-    "devDependencies": {
-    }
+    "devDependencies": {}
 }
