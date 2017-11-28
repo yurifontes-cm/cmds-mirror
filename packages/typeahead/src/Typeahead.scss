@@ -26,7 +26,6 @@ $cmds-droplist-shadow-styled-container: inset 0 2px 0 0 $cmds-g-color-white,
     box-sizing: inherit;
     font-size: rem($cmds-g-font-size-small);
     margin-top: 0.5rem;
-    opacity: 0;
     padding: rem($cmds-g-spacing-small);
     position: absolute;
     transform: translateY(0.15rem);
@@ -55,6 +54,9 @@ $cmds-droplist-shadow-styled-container: inset 0 2px 0 0 $cmds-g-color-white,
 }
 
 @keyframes slightFade {
+    0% {
+        opacity: 0;
+    }
     100% {
         opacity: 1;
     }
