@@ -20,10 +20,6 @@
     },
     "private": false,
     "license": "ISC",
-    "dependencies": {
-        "@cmds/css-mixins": "^1.0.0",
-        "@cmds/css-tokens": "^1.1.1"
-    },
     "peerDependencies": {
         "react": "^16.0.0"
     },

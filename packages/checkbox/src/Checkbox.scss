@@ -34,11 +34,6 @@
     &:disabled {
         opacity: $cmds-g-opacity-disabled;
     }
-
-    &.is-invalid,
-    &.is-invalid:focus {
-        box-shadow: 0 0 0 1px $cmds-g-color-status-error;
-    }
 }
 
 .cmds-checkbox-label {
@@ -52,4 +47,9 @@
     font-size: rem($cmds-g-font-size-small);
     font-style: italic;
     margin-top: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-checkbox-help-text--error {
+    color: $cmds-g-color-form-validation-error;
+    font-style: normal;
 }

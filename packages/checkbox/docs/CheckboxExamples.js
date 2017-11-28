@@ -29,8 +29,9 @@ const CheckboxExamples = () => (
             id="checked"
             label="Bring me tacos"
         />
-        <h2>Invalid</h2>
+        <h2>Invalid with error message</h2>
         <Checkbox
+            errorMessage="Sorry, but that is not a valid move in Chess"
             id="invalid"
             isInvalid={true}
             label="You cannot do that"

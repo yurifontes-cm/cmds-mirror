@@ -35,8 +35,9 @@ storiesOf('Checkbox', module)
             label="Bring me tacos"
         />
     ))
-    .add('invalid', () => (
+    .add('invalid with error message', () => (
         <Checkbox
+            errorMessage="Sorry, but that is not a valid move in Chess"
             id="invalid"
             isInvalid={true}
             label="You cannot do that"
