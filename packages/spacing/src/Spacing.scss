@@ -5,6 +5,10 @@
  * Inner spacing, applies padding
  */
 
+.cmds-spacing--inner-x-small {
+    padding: rem($cmds-g-spacing-x-small);
+}
+
 .cmds-spacing--inner-small {
     padding: rem($cmds-g-spacing-small);
 }
