@@ -36,33 +36,32 @@ module.exports = function(env = 'dev') {
                     ],
                 },
                 {
-        test: /\.s?css$/,
-        loader: ['css-hot-loader'].concat(
-            ExtractTextPlugin.extract({
-                fallback: 'style-loader',
-                use: [
-                    'css-loader',
-                    {
-                        loader: 'postcss-loader',
-                        options: {
-                            plugins() {
-                                return [
-                                    autoprefixer({
-                                        // Do not change without first speaking to HTML/CSS crew
-                                        flexbox: 'no-2009',
-                                        grid: false,
-                                    }),
-                                ];
-                            },
-                        },
-                    },
-                    {
-                        loader: 'sass-loader',
-                    },
-                ],
-            })
-        ),
-    },
+                    test: /\.s?css$/,
+                    loader: ['css-hot-loader'].concat(
+                        ExtractTextPlugin.extract({
+                            fallback: 'style-loader',
+                            use: [
+                                'css-loader',
+                                {
+                                    loader: 'postcss-loader',
+                                    options: {
+                                        plugins() {
+                                            return [
+                                                autoprefixer({
+                                                    flexbox: 'no-2009',
+                                                    grid: false,
+                                                }),
+                                            ];
+                                        },
+                                    },
+                                },
+                                {
+                                    loader: 'sass-loader',
+                                },
+                            ],
+                        })
+                    ),
+        },
 
         externals: {
             react: 'react',
