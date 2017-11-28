@@ -1,0 +1,15 @@
+/* ============================================================================
+   ANIMATION (CORE)
+   ========================================================================= */
+
+$cmds-g-animation-slight-fade: slightfade $cmds-g-transition-instant forwards;
+
+@keyframes slightfade {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
