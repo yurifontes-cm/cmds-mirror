@@ -23,6 +23,7 @@
     "@cmds/css-core": "*",
     "@cmds/css-mixins": "*",
     "@cmds/css-tokens": "*",
+    "@cmds/icon": "^1.1.10",
     "@storybook/addon-actions": "^3.2.16",
     "@storybook/addon-links": "^3.2.16",
     "@storybook/react": "^3.2.16",
