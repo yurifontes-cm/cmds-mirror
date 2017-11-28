@@ -18,9 +18,7 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {
-    "cmds-tokens": "^1.0.1"
-  },
+  "dependencies": {},
   "peerDependencies": {
     "react": "^16.0.0"
   },
