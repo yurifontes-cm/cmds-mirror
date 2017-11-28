@@ -11,9 +11,6 @@ const paths = {
 
 module.exports = function(env = 'dev') {
     const {ifProd, ifNotProd, ifDev} = getIfUtils(env);
-    const fileHash = function(type = 'chunkhash', ext = 'js') {
-        return ifNotProd() ? `[name].${ext}` : `[name]-[${type}:8].${ext}`;
-    };
 
     return {
         entry: {
@@ -90,7 +87,11 @@ module.exports = function(env = 'dev') {
         },
 
         plugins: [
-            new ExtractTextWebpackPlugin(fileHash('contenthash', 'css')),
+            new ExtractTextWebpackPlugin({
+                filename: 'cmds.css',
+                disable: false,
+                allChunks: true,
+            }),
 
             new webpack.DefinePlugin({
                 'process.env': {
