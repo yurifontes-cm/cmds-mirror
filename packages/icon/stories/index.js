@@ -2,7 +2,7 @@ import React from 'react';
 
 import {storiesOf} from '@storybook/react';
 
-import './stories.scss';
+import '../../../storybook/common.scss';
 
 import {
     AddIcon,

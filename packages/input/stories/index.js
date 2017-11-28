@@ -5,7 +5,7 @@ import {action} from '@storybook/addon-actions';
 
 import {Input} from '../src/index.js';
 
-import './stories.scss';
+import '../../../storybook/common.scss';
 
 storiesOf('Input', module).add('Standard', () => <Input label="Standard input" />);
 
@@ -24,6 +24,7 @@ storiesOf('Input', module).add('Error', () => (<Input errorMessage="Uh oh! Spagh
 
 storiesOf('Input', module).add('Disabled', () => (<Input disabled={true}
     label="Disabled"
-                                                  />));
-storiesOf('Input', module).add('Label hidden', () => (<Input label="Hide me!" hideLabel
-                                                  />));
+/>));
+storiesOf('Input', module).add('Label hidden', () => (<Input hideLabel={true}
+    label="Hide me!"
+                                                      />));

@@ -4,8 +4,9 @@ import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
+import '../../../storybook/common.scss';
+
 import {Select} from '../src/index.js';
-import './stories.scss';
 
 storiesOf('Select', module).add('Basic', () => (
     <div className="example">

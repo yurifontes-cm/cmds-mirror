@@ -4,17 +4,17 @@ import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
-import './stories.scss';
+import '../../../storybook/common.scss';
 
 import {EditInline} from '../src/index.js';
 
 storiesOf('EditInline', module).add('basic', () => (
     <div style={{padding: '2rem'}}>
-    <EditInline editableText="My new Segment"
-        editableTextTitle="Edit"
-        onSave={() => {}}
-        showSaveButton={true}
-        textValue="Save"
-    />
+        <EditInline editableText="My new Segment"
+            editableTextTitle="Edit"
+            onSave={() => {}}
+            showSaveButton={true}
+            textValue="Save"
+        />
     </div>
 ));
