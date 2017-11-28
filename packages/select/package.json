@@ -1,0 +1,31 @@
+{
+    "name": "@cmds/select",
+    "version": "0.1.0",
+    "description": "",
+    "main": "dist",
+    "scripts": {
+        "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "prepublish": "cd ../.. && npm run prepub @cmds/select",
+        "storybook": "cd ../../ && npm run storybook select",
+        "build-storybook": "build-storybook"
+    },
+    "files": [
+        "dist"
+    ],
+    "cmds:component": "select",
+    "webpack:entry": "src/index.js",
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "@cmds/icon": "^1.1.9"
+    },
+    "peerDependencies": {
+        "react": "^16.0.0"
+    },
+    "devDependencies": {
+    }
+}
