@@ -20,7 +20,7 @@
     ]
   },
   "dependencies": {
-    "@cmds/css-core": "*",
+    "@cmds/css-core": "^1.1.0",
     "@cmds/css-mixins": "*",
     "@cmds/css-tokens": "*",
     "@storybook/addon-actions": "^3.2.16",

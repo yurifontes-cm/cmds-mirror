@@ -22,7 +22,7 @@ storiesOf('Checkbox', module)
     ))
     .add('pre-checked', () => (
         <Checkbox
-            checked={true}
+            defaultChecked={true}
             id="checked"
             label="Pre-checked checkbox"
         />
@@ -33,5 +33,19 @@ storiesOf('Checkbox', module)
             disabled={true}
             id="checked"
             label="Bring me tacos"
+        />
+    ))
+    .add('invalid', () => (
+        <Checkbox
+            id="invalid"
+            isInvalid={true}
+            label="You cannot do that"
+        />
+    ))
+    .add('with description', () => (
+        <Checkbox
+            description="A hauntingly beautiful flavour that will melt in your mouth"
+            id="description"
+            label="Chocolate"
         />
     ));

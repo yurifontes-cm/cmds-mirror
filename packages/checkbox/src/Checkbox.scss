@@ -1,6 +1,5 @@
 @import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
-@import '~@cmds/css-core/index';
 
 .cmds-checkbox {
 
@@ -45,11 +44,8 @@
 }
 
 .cmds-checkbox-label {
-    display: block;
     flex: 1; // [4]
     font-size: rem($cmds-g-font-size-small);
-    font-weight: $cmds-g-font-weight-bold;
-    margin-bottom: rem($cmds-g-spacing-small);
     padding-left: rem($cmds-g-spacing-x-small); // [5]
 }
 
