@@ -21,7 +21,7 @@
     ]
   },
   "dependencies": {
-    "@cmds/css-core": "^1.3.2",
+    "@cmds/css-core": "^1.4.0",
     "@cmds/css-mixins": "^1.2.0",
     "@cmds/css-tokens": "^1.2.0",
     "@storybook/addon-actions": "^3.2.16",
