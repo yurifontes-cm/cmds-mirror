@@ -1,0 +1,52 @@
+import React from 'react';
+
+import {storiesOf} from '@storybook/react';
+
+import {Checkbox} from '../src/index.js';
+
+import './stories.scss';
+
+storiesOf('Checkbox', module)
+    .add('default', () => (
+        <Checkbox
+            id="book-copy"
+            label="Please send me a copy of the book"
+        />
+    ))
+    .add('disabled', () => (
+        <Checkbox
+            disabled={true}
+            id="disabled"
+            label="Disabled checkbox"
+        />
+    ))
+    .add('pre-checked', () => (
+        <Checkbox
+            defaultChecked={true}
+            id="checked"
+            label="Pre-checked checkbox"
+        />
+    ))
+    .add('pre-checked and disabled', () => (
+        <Checkbox
+            checked={true}
+            disabled={true}
+            id="checked"
+            label="Bring me tacos"
+        />
+    ))
+    .add('invalid with error message', () => (
+        <Checkbox
+            errorMessage="Sorry, but that is not a valid move in Chess"
+            id="invalid"
+            isInvalid={true}
+            label="You cannot do that"
+        />
+    ))
+    .add('with description', () => (
+        <Checkbox
+            description="A hauntingly beautiful flavour that will melt in your mouth"
+            id="description"
+            label="Chocolate"
+        />
+    ));

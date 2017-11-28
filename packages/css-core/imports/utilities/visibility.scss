@@ -4,26 +4,26 @@
 
 
 // Screen Hidden Content
-.visuallyhidden {
+.cmds-g-visuallyhidden {
     @extend %screen-hide;
 }
 
 // When screen hidden content is focused restore it to view
-.visuallyhidden.focusable:active,
-.visuallyhidden.focusable:focus {
+.cmds-g-visuallyhidden.focusable:active,
+.cmds-g-visuallyhidden.focusable:focus {
     @extend %screen-show;
 }
 
 // Hide from both screenreaders and browsers: h5bp.com/u
-.hidden {
+.cmds-g-hidden {
     @extend %hidden;
 }
 
 // Hide visually and from screenreaders, but maintain layout
-.invisible {
+.cmds-g-invisible {
     visibility: hidden;
 }
 
-.clearfix {
+.cmds-g-clearfix {
     @extend %clearfix;
 }

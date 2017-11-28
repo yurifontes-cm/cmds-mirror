@@ -20,11 +20,13 @@
     "license": "ISC",
     "dependencies": {
         "prop-types": "^15.6.0",
-        "@cmds/tokens": "^1.0.1",
-        "@cmds/css-mixins": "^1.0.0"
+        "@cmds/css-tokens": "*",
+        "@cmds/css-mixins": "*"
     },
     "peerDependencies": {
         "react": "^16.0.0"
     },
-    "devDependencies": {}
+    "devDependencies": {
+        "@cmds/css-core": "*"
+    }
 }
