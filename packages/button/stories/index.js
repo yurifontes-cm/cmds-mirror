@@ -4,6 +4,8 @@ import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
+import './stories.scss';
+
 import {Button} from '../src/Button';
 import {AddIcon} from '@cmds/icon';
 
@@ -67,5 +69,15 @@ storiesOf('Button', module)
     .add('Button with icon only', () =>
         <Button appearance="danger" isIconOnly="true" iconTitle="Add icon">
             <AddIcon />
+        </Button>
+    )
+    .add('Button with link style', () =>
+        <Button appearance="link">
+            I look like a link but actually button.
+        </Button>
+    )
+    .add('Button with link style but disabled', () =>
+        <Button appearance="link" isDisabled="true">
+            I look like a link but actually button.
         </Button>
     );
