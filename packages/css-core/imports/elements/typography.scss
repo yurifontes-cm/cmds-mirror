@@ -1,0 +1,64 @@
+/* ============================================================================
+   TYPOGRAPHY (CORE)
+   ========================================================================= */
+
+
+/* Root element
+   ========================================================================= */
+
+html {
+    color: $cmds-g-color-text;
+    font-family: $cmds-g-font-family;
+    font-size: $cmds-g-font-size / 16 * 1em;
+    font-weight: $cmds-g-font-weight-normal;
+    line-height: $cmds-g-line-height;
+}
+
+
+/* Headings
+   ========================================================================= */
+
+/**
+ * Here we scope our Base Heading styles to classes instead of the `<hx>`
+ * element selector so our styles are not tied to the semantics of the heading
+ * element, i.e. if you want a `<h4>` to look like a `<h2>` you can easily do
+ * this.
+ */
+
+/**
+ * Neutralise all the heading elements in favour of applying styles via the
+ * `.cmds-heading-` class and its variants. We make all the heading elements use the
+ * default typography styles and we may as well apply the default text colour.
+ *
+ * N.B. Resetting `margin` and `padding` are taken care of in
+ * "Normalise/Reset".
+ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: $cmds-g-color-text;
+    font-size: rem($cmds-g-font-size);
+    font-weight: $cmds-g-font-weight-normal;
+    line-height: $cmds-g-line-height;
+}
+
+.cmds-heading-headline {
+    font-size: rem($cmds-g-font-size-x-large);
+    font-weight: $cmds-g-font-weight-bold;
+}
+
+.cmds-heading-headline--large {
+    font-size: rem($cmds-g-font-size-2x-large);
+}
+
+.cmds-heading-title {
+    font-size: rem($cmds-g-font-size-large);
+}
+
+.cmds-heading-sub-title {
+    font-weight: $cmds-g-font-weight-bold;
+}
