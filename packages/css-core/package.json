@@ -2,8 +2,14 @@
     "name": "@cmds/css-core",
     "version": "1.3.2",
     "description": "",
-    "main": "index.js",
-    "scripts": {},
+    "main": "cmds.css",
+    "webpack:entry": "src/index.js",
+    "files": [
+        "cmds.css"
+    ],
+    "scripts": {
+        "prepublish": "cd ../.. && npm run prepub:css @cmds/css-core"
+    },
     "publishConfig": {
         "access": "public",
         "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
@@ -15,6 +21,7 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "normalize.css": "^7.0.0"
+        "@cmds/css-mixins": "^1.2.0",
+        "@cmds/css-tokens": "^1.2.0"
     }
 }
