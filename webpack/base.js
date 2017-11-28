@@ -80,7 +80,7 @@ module.exports = function(env = 'dev') {
 
         resolve: {
             extensions: ['.js', '.jsx'],
-            mainFields: ['webpack:entry'],
+            mainFields: ['main', 'webpack:entry'],
         },
 
         output: {
