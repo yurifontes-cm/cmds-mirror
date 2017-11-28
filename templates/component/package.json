@@ -19,6 +19,7 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
+        "prop-types": "^15.6.0",
         "@cmds/css-tokens": "*",
         "@cmds/css-mixins": "*"
     },

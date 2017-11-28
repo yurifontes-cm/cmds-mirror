@@ -34,8 +34,9 @@ $c-nav-size: 15rem;
 .c-tag {
     display: flex;
     justify-content: space-between;
-    max-width: 15rem;
+    max-width: 25rem;
     margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
 }
 .c-tag-label {
     color: $primary-light;
