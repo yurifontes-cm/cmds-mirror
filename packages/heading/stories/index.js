@@ -20,6 +20,5 @@ storiesOf('Heading', module)
             supplementaryText="Jeremy Neale"
             type="title"
         >In Stranger Times</Heading>
-    ))
-;
+    ));
 

@@ -3,6 +3,17 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Heading.scss';
 
+/**
+ * A HTML heading element (`<hx>`) that has four types of headings to choose from:
+ *
+ * - Headline
+ * - Headline large
+ * - Sub title _(the default)_
+ * - Title
+ *
+ * An optional supplementary line of text can render underneath a heading.
+ */
+
 class Heading extends PureComponent {
     static propTypes = {
         /**
@@ -55,7 +66,7 @@ class Heading extends PureComponent {
         } = this.props;
 
         const classList = classNames({
-
+            [`cmds-heading-${type}`]: type,
         }, className);
 
         const Tag = rank > 6 ? 'h6' : `h${rank}`;
