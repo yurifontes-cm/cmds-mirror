@@ -2,9 +2,25 @@
    ANIMATION (CORE)
    ========================================================================= */
 
-$cmds-g-animation-slight-fade: slightfade $cmds-g-transition-instant forwards;
 
-@keyframes slightfade {
+/* Variables
+   ========================================================================= */
+
+$cmds-g-animation-slight-fade: cmds-slightfade $cmds-g-transition-instant forwards;
+
+
+/* Mixins
+   ========================================================================= */
+
+@mixin cmds-g-animation-slight-fade() {
+    animation: $cmds-g-animation-slight-fade;
+}
+
+
+/* Styles
+   ========================================================================= */
+
+@keyframes cmds-slightfade {
     0% {
         opacity: 0;
     }
