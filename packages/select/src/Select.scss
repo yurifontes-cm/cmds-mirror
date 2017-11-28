@@ -1,9 +1,6 @@
 @import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
 
-// TODO: remove when added as global
-$cmds-input-min-height: 45;
-
 .cmds-label {
     display: block;
     font-weight: $cmds-g-font-weight-bold;
@@ -39,7 +36,7 @@ $cmds-input-min-height: 45;
     cursor: pointer; // [1]
     display: block; // [3]
     font-size: rem($cmds-g-font-size-small);
-    min-height: rem($cmds-input-min-height); // [4]
+    min-height: rem($cmds-g-input-min-height); // [4]
     outline: 0; // [2]
     padding-bottom: rem($cmds-g-spacing-small);
     padding-left: rem($cmds-g-spacing);
