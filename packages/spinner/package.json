@@ -21,13 +21,10 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/css-core": "^1.0.2"
     },
     "peerDependencies": {
         "react": "^16.0.0"
     },
     "devDependencies": {
-        "@cmds/css-mixins": "^1.2.0",
-        "@cmds/css-tokens": "^1.1.1"
     }
 }

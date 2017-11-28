@@ -1,0 +1,14 @@
+/* ============================================================================
+   FORM (CORE)
+   ========================================================================= */
+
+
+.cmds-label {
+    display: block;
+    font-weight: $cmds-g-font-weight-bold;
+    margin-bottom: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-label--hidden {
+    @extend %screen-hide;
+}
