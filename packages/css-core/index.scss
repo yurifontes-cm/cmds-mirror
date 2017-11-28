@@ -48,5 +48,12 @@
  * These come with default styling from the browser so we can redefine them here.
  */
 
-//@import 'imports/elements/typography';
+@import 'imports/elements/base';
+@import 'imports/elements/typography';
 @import 'imports/elements/form';
+
+/**
+ * Print.
+ */
+
+@import 'imports/print/print.scss';
