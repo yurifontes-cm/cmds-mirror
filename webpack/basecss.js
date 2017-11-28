@@ -37,11 +37,16 @@ module.exports = function(env = 'dev') {
                 },
                 {
                     test: /\.s?css$/,
-                    loader: ['css-hot-loader'].concat(
-                        ExtractTextPlugin.extract({
+                    loader: ExtractTextWebpackPlugin.extract({
                             fallback: 'style-loader',
                             use: [
-                                'css-loader',
+                                {
+                                    loader: 'css-loader',
+                                    options: {
+                                        minimize: true || {/* CSSNano Options */}
+                                    }
+                                },
+                                
                                 {
                                     loader: 'postcss-loader',
                                     options: {
@@ -60,7 +65,8 @@ module.exports = function(env = 'dev') {
                                 },
                             ],
                         })
-                    ),
+                },
+            ],
         },
 
         externals: {
