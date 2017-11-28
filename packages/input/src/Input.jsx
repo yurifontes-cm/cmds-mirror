@@ -52,8 +52,8 @@ class Input extends PureComponent {
             <div>
                 <label
                     className={classNames({
+                        'cmds-g-visuallyhidden': hideLabel,
                         'cmds-label': true,
-                        'cmds-label--hidden': hideLabel,
                     })}
                     htmlFor={id}
                 >

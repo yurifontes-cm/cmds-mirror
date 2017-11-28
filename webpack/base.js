@@ -34,40 +34,40 @@ module.exports = function(env = 'dev') {
                             },
                         },
                     ],
+                    exclude: [/node_modules/],
                 },
                 {
-                    
-                            use: [
-                                {
-                                    loader: 'style-loader',
-                                },
-                                {
-                                    loader: 'css-loader',
-                                    options: {
-                                        minimize:
-                                            true ||
-                                            {
-                                                /* CSSNano Options */
-                                            },
+                    use: [
+                        {
+                            loader: 'style-loader',
+                        },
+                        {
+                            loader: 'css-loader',
+                            options: {
+                                minimize:
+                                    true ||
+                                    {
+                                        /* CSSNano Options */
                                     },
+                            },
+                        },
+                        {
+                            loader: 'postcss-loader',
+                            options: {
+                                plugins() {
+                                    return [
+                                        autoprefixer({
+                                            flexbox: 'no-2009',
+                                            grid: false,
+                                        }),
+                                    ];
                                 },
-                                {
-                                    loader: 'postcss-loader',
-                                    options: {
-                                        plugins() {
-                                            return [
-                                                autoprefixer({
-                                                    flexbox: 'no-2009',
-                                                    grid: false,
-                                                }),
-                                            ];
-                                        },
-                                    },
-                                },
-                                {
-                                    loader: 'sass-loader',
-                                },
-                            ],
+                            },
+                        },
+                        {
+                            loader: 'sass-loader',
+                        },
+                    ],
                     test: /\.s?css$/,
                 },
             ],
