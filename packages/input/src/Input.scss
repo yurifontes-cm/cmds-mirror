@@ -1,4 +1,4 @@
-@import '~@cmds/tokens/index';
+@import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
 
 
@@ -17,16 +17,6 @@ $cmds-opacity-disabled: 0.6;
     display: block;
     font-weight: $cmds-g-font-weight-bold;
     margin-bottom: rem($cmds-g-spacing-x-small);
-}
-
-.cmds-label--hidden {
-    clip: rect(1px, 1px, 1px, 1px) !important;
-    clip-path: polygon(0 0, 0 0, 0 0, 0 0) !important;
-    height: 1px !important;
-    overflow: hidden !important;
-    position: absolute !important;
-    white-space: nowrap !important;
-    width: 1px !important;
 }
 
 .cmds-input {

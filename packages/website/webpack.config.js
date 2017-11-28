@@ -41,6 +41,9 @@ module.exports = function (env = 'dev') {
                 })
             ),
         ]),
+        resolve: {
+            extensions: ['.js', '.jsx'],
+        },
         module: {
             loaders: [
                 {

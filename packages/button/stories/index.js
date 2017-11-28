@@ -4,68 +4,66 @@ import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
+import '../../../storybook/common.scss';
+
 import {Button} from '../src/Button';
 import {AddIcon} from '@cmds/icon';
 
 storiesOf('Button', module)
     .add('Default', () => <Button>Hello Button</Button>)
     .add('With some emoji', () => <Button>😀 😎 👍 💯</Button>)
-    .add('Primary', () =>
-        <Button appearance="primary">
-            Hello Button1
-        </Button>
-    )
-    .add('Secondary', () =>
-        <Button appearance="secondary">
+    .add('Primary', () => <Button appearance="primary">Hello Button1</Button>)
+    .add('Secondary', () => <Button appearance="secondary">Hello Button</Button>)
+    .add('Danger', () => <Button appearance="danger">Hello Button</Button>)
+    .add('disabled', () => <Button isDisabled={true}>Hello Button</Button>)
+    .add('Button link', () => <Button href="http://campaignmonitor.com">Hello Button</Button>)
+    .add('Button link (_blank)', () => (
+        <Button appearance="secondary"
+            href="http://campaignmonitor.com"
+            target="_blank"
+        >
             Hello Button
         </Button>
-    )
-    .add('Danger', () =>
-        <Button appearance="danger">
-            Hello Button
-        </Button>
-    )
-    .add('disabled', () =>
-        <Button isDisabled={true}>
-            Hello Button
-        </Button>
-    )
-    .add('Button link', () =>
-        <Button href="http://campaignmonitor.com">
-            Hello Button
-        </Button>
-    )
-    .add('Button link (_blank)', () =>
-        <Button appearance="secondary" href="http://campaignmonitor.com"
-                target="_blank">
-            Hello Button
-        </Button>
-    )
-    .add('Button Link disabled', () =>
+    ))
+    .add('Button Link disabled', () => (
         <Button href="http://campaignmonitor.com"
-                isDisabled={true}>
+            isDisabled={true}
+        >
             Hello Button
         </Button>
-    )
-    .add('Button additional classes', () =>
-        <Button appearance="danger" className="qa-button-hook myclass">
+    ))
+    .add('Button additional classes', () => (
+        <Button appearance="danger"
+            className="qa-button-hook myclass"
+        >
             Hello Button
         </Button>
-    )
-    .add('Button with icon (left)', () =>
+    ))
+    .add('Button with icon (left)', () => (
         <Button>
             <AddIcon />
             Hello Button
         </Button>
-    )
-    .add('Button with icon (right)', () =>
+    ))
+    .add('Button with icon (right)', () => (
         <Button>
             Hello Button
             <AddIcon />
         </Button>
-    )
-    .add('Button with icon only', () =>
-        <Button appearance="danger" isIconOnly="true" iconTitle="Add icon">
+    ))
+    .add('Button with icon only', () => (
+        <Button appearance="danger"
+            iconTitle="Add icon"
+            isIconOnly="true"
+        >
             <AddIcon />
         </Button>
-    );
+    ))
+    .add('Button with link style', () => <Button appearance="link">I look like a link but actually button.</Button>)
+    .add('Button with link style but disabled', () => (
+        <Button appearance="link"
+            isDisabled="true"
+        >
+            I look like a link but actually button.
+        </Button>
+    ));

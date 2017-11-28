@@ -1,0 +1,11 @@
+@import '~@cmds/css-tokens/index';
+@import '~@cmds/css-mixins/index';
+
+/**
+ *  Heading
+ */
+
+.heading__supplementary {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
+}

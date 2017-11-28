@@ -42,3 +42,5 @@ $cmds-g-transition-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
 $cmds-g-transition-ease-out: cubic-bezier(0, 0, 0.58, 1);
 $cmds-g-transition-ease-in: cubic-bezier(0.42, 0, 1, 1);
 $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);
+
+$cmds-g-animation-slight-fade: cmds-slightfade $cmds-g-transition-instant forwards;

@@ -1,0 +1,89 @@
+@import '~@cmds/css-tokens/index';
+@import '~@cmds/css-mixins/index';
+
+$cmds-edit-inline-spacing: $cmds-g-spacing-small;
+
+$cmds-edit-inline-underline-weight: 1px;
+
+
+.cmds-edit-inline {
+    display: inline-block;
+}
+
+.cmds-edit-inline__pseudo-fieldset {
+    display: inline-block;
+    margin-right: rem($cmds-g-spacing-x-small);
+    position: relative;
+}
+
+.cmds-edit-inline__value {
+    display: inline-block;
+    margin-right: rem($cmds-edit-inline-spacing);
+    vertical-align: top;
+}
+
+.cmds-edit-inline__content:hover {
+    cursor: pointer;
+}
+
+.cmds-edit-inline__content:hover .cmds-edit-inline__value {
+    border-bottom: 1px dotted $cmds-g-color-grey-300;
+}
+
+.cmds-edit-inline__button {
+    color: $cmds-g-color-grey-700;
+    display: inline-block;
+    font-size: rem($cmds-g-font-size-2x-small);
+}
+
+.cmds-edit-inline__underline {
+    bottom: 0;
+    display: block;
+    height: $cmds-edit-inline-underline-weight;
+    left: 0;
+    position: absolute;
+    right: 0;
+    transform: scale(0);
+    transform-origin: left;
+    transition: all $cmds-g-transition-fast linear;
+}
+
+.cmds-edit-inline__input {
+    border: 0;
+    border-bottom: $cmds-edit-inline-underline-weight solid $cmds-g-color-grey-300;
+    box-shadow: 0 1px 0 rgba($cmds-g-color-grey-700, 0.3);
+    color: currentColor;
+    font-size: inherit;
+    outline: 0;
+    width: 100%;
+
+    &:focus {
+        box-shadow: 0;
+    }
+
+    &:focus + .cmds-edit-inline__underline {
+        background-color: $cmds-g-color-sky-blue-500;
+        box-shadow: 0 1px 0 rgba($cmds-g-color-sky-blue-500, 0.3);
+        transform: scale(1);
+    }
+
+    &.is-invalid + .cmds-edit-inline__underline,
+    &.is-invalid:focus + .cmds-edit-inline__underline {
+        background-color: $cmds-g-color-red-500;
+        box-shadow: 0 1px 0 rgba($cmds-g-color-red-500, 0.3);
+        transform: scale(1);
+    }
+}
+
+.cmds-cancel-inline {
+    color: $cmds-g-color-grey-700;
+    display: inline-block;
+    font-size: rem($cmds-g-font-size-x-small);
+    margin-left: rem($cmds-edit-inline-spacing);
+}
+
+.cmds-cancel-inline .cmds-button--link {
+    color: $cmds-g-color-grey-700;
+    margin-left: rem($cmds-g-spacing-2x-small);
+    text-decoration: underline;
+}

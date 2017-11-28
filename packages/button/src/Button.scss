@@ -1,6 +1,5 @@
 @import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
-@import '~@cmds/css-core/index';
 
 /**
  * Tokens.
@@ -35,6 +34,9 @@ $cmds-button-danger-background-color-hover: $cmds-g-color-red-400;
 $cmds-button-danger-gradient-top-color: $cmds-g-color-red-500;
 $cmds-button-danger-gradient-top-color-hover: $cmds-button-danger-gradient-top-color;
 $cmds-button-danger-gradient-bottom-color: $cmds-button-danger-background-color;
+
+// Link colours
+$cmds-button-link-foreground-color: $cmds-g-color-blue-500;
 
 // stylelint-disable-next-line max-line-length
 $cmds-button-danger-gradient-bottom-color-hover: $cmds-button-danger-background-color-hover;
@@ -227,6 +229,32 @@ $cmds-button-icon-margin: 12;
     cursor: not-allowed;
     pointer-events: none; // [1]
     text-shadow: 0 1px 0 $cmds-button-disabled-text-shadow-color;
+}
+
+/**
+ * Link.
+ */
+
+.cmds-button--link {
+    color: $cmds-button-link-foreground-color;
+    font-weight: $cmds-g-font-weight-normal;
+    padding: 0;
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+// Disabled.
+.cmds-button--link:disabled {
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    text-decoration: none;
 }
 
 /**

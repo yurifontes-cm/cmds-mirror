@@ -1,0 +1,112 @@
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import './Checkbox.scss';
+
+class Checkbox extends PureComponent {
+    static propTypes = {
+        /**
+         * Allows the user to extend the classes of the input.
+         */
+        className: PropTypes.string,
+        /**
+         * Adds text under a checkbox control to further explain its purpose.
+         */
+        description: PropTypes.string,
+        /**
+         * Signals that the checkbox is disabled.
+         */
+        disabled: PropTypes.bool,
+        /**
+         * Sets the error message, dependent on `isInvalid`.
+         */
+        errorMessage: PropTypes.string,
+        /**
+         * Visually hides the label.
+         */
+        hideLabel: PropTypes.bool,
+        /**
+         * Allows you to specify an id (will override the default).
+         */
+        id: PropTypes.string,
+        /**
+         * Allows the input to become focused.
+         */
+        isFocused: PropTypes.bool,
+        /**
+         * Signals that the input is in an invalid state.
+         */
+        isInvalid: PropTypes.bool,
+        /**
+         * A label that clearly describes a checkbox control.
+         */
+        label: PropTypes.string.isRequired,
+        /**
+         * Signals that the checkbox is required.
+         */
+        required: PropTypes.string,
+    };
+
+    static defaultProps = {
+        label: 'label',
+        type: 'checkbox',
+    }
+
+    render() {
+        const {
+            description,
+            disabled,
+            errorMessage,
+            hideLabel,
+            id,
+            isChecked,
+            isInvalid,
+            label,
+            required,
+            type,
+            ...props
+        } = this.props;
+
+        return (
+            <div className="cmds-checkbox">
+                <div className="cmds-checkbox__inner">
+                    <label
+                        className={classNames({
+                            'cmds-checkbox-label': true,
+                            'cmds-checkbox-label--hidden': hideLabel,
+                        })}
+                        htmlFor={id}
+                    >
+                        {label}
+                    </label>
+                    <input
+                        aria-describedby={description || isInvalid ? `${id}-helper` : null}
+                        aria-invalid={isInvalid || null}
+                        aria-required={required}
+                        className={classNames({
+                            'cmds-checkbox-control': true,
+                            'is-invalid': isInvalid,
+                        })}
+                        disabled={disabled}
+                        id={id}
+                        type={type}
+                        {...props}
+                    />
+                </div>
+                {Boolean(description || isInvalid) && (
+                    <div
+                        className={classNames({
+                            'cmds-checkbox-help-text': true,
+                            'cmds-checkbox-help-text--error': isInvalid,
+                        })}
+                        id={`${id}-helper`}
+                    >
+                        {isInvalid ? errorMessage : description}
+                    </div>
+                )}
+            </div>
+        );
+    }
+}
+
+export {Checkbox};

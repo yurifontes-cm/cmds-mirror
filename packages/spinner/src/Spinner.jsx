@@ -1,0 +1,47 @@
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import './Spinner.scss';
+
+class Spinner extends PureComponent {
+    static propTypes = {
+        align: PropTypes.string,
+        className: PropTypes.string,
+        /**
+         * The size of the spinner.
+         */
+        size: PropTypes.oneOf(['small', 'large']),
+    };
+
+    static defaultProps = {
+        size: 'small',
+    };
+    render() {
+        const {className, size, align} = this.props;
+
+        return (
+            <div
+                className={classNames(
+                    {
+                        'cmds-spinner': true,
+                        [`cmds-spinner--${size}`]: size,
+                        [`cmds-spinner--${align}`]: align,
+                    },
+                    className
+                )}
+            >
+                <div aria-live="polite"
+                    className="cmds-g-visuallyhidden"
+                    role="status"
+                >
+                    Loading, please wait
+                </div>
+                <div aria-hidden={true}
+                    className="cmds-spinner__indicator"
+                />
+            </div>
+        );
+    }
+}
+
+export {Spinner};
