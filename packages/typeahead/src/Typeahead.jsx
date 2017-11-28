@@ -3,6 +3,8 @@ import Downshift from 'downshift';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
+import {Input} from '@cmds/input';
+
 import './Typeahead.scss';
 
 /**
@@ -10,6 +12,8 @@ import './Typeahead.scss';
  */
 class Typeahead extends React.PureComponent {
     static propTypes = {
+        /** Visually hides the label */
+        hideLabel: PropTypes.bool,
         /** Sets whether the typeahead is selectable. Keeps hover state. */
         isDisabled: PropTypes.bool,
         /** Set this to true to notify invalid input. */
@@ -58,15 +62,7 @@ class Typeahead extends React.PureComponent {
     };
 
     render() {
-        const {onChange, onSelect, isDisabled, isInvalid, label, validationError, className, placeholder} = this.props;
-
-        const inputClass = classNames(
-            {
-                'cmds-typeahead-input': true,
-                'is-invalid': isInvalid,
-            },
-            className
-        );
+        const {onChange, onSelect, isDisabled, isInvalid, hideLabel, label, validationError, placeholder} = this.props;
 
         return (
             <Downshift defaultHighlightedIndex={0}
@@ -75,14 +71,12 @@ class Typeahead extends React.PureComponent {
             >
                 {({getInputProps, getItemProps, isOpen, inputValue, highlightedIndex}) => (
                     <div className="cmds-typeahead">
-                        <label className="cmds-label">{label}</label>
-                        <input {...getInputProps({className: inputClass, disabled: isDisabled, placeholder})} />
+                        <Input {...getInputProps({disabled: isDisabled, hideLabel, isInvalid, label, placeholder, validationError})} />
                         {isOpen ? (
                             <div className="cmds-typeahead-droplist">
                                 {this.renderOptions({getItemProps, highlightedIndex, inputValue})}
                             </div>
                         ) : null}
-                        <div className="cmds-typeahead-validation-error">{validationError}</div>
                     </div>
                 )}
             </Downshift>

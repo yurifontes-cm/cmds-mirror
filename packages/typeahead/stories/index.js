@@ -5,11 +5,13 @@ import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
 import {Typeahead} from '../src/Typeahead';
+import '../../../storybook/common.scss';
 
 storiesOf('Typeahead', module)
     .add('Normal Typeahead', () => (
         <div>
             <Typeahead
+                hideLabel={true}
                 items={['jimmy', 'bob', 'john']}
                 onChange={() => {}}
                 onClick={action('clicked')}
@@ -22,7 +24,9 @@ storiesOf('Typeahead', module)
     ))
     .add('with Placeholder', () => (
         <div>
-            <Typeahead items={['jimmy', 'bob', 'john']}
+            <Typeahead
+                hideLabel={true}
+                items={['jimmy', 'bob', 'john']}
                 onClick={action('clicked')}
                 placeholder="Enter some text please..."
             />
@@ -31,6 +35,7 @@ storiesOf('Typeahead', module)
     .add('with Error', () => (
         <div>
             <Typeahead
+                hideLabel={true}
                 isInvalid={true}
                 items={['jimmy', 'bob', 'john']}
                 onClick={action('clicked')}
