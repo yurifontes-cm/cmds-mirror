@@ -1,3 +1,3 @@
-import { FormHint } from './FormHint';
+import {FormHint} from './FormHint';
 
-export { FormHint };
+export {FormHint};
