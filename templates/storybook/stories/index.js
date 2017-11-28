@@ -8,4 +8,4 @@ import { {{Name}} } from '../src/index.js';
 import '../../../storybook/common.scss';
 
 storiesOf('{{Name}}', module)
-  .add('with text', () => <{{Name}} onClick={action('clicked')}>New component</{{Name}}>)
+  .add('default', () => <{{Name}} onClick={action('clicked')}>New component</{{Name}}>)
