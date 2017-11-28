@@ -15,7 +15,7 @@ $cmds-droplist-shadow-styled-container: inset 0 2px 0 0 $cmds-g-color-white,
 }
 
 .cmds-typeahead-droplist {
-    @extend %cmds-g-animation-slight-fade;
+    animation: $cmds-g-animation-slight-fade;
     background-color: $cmds-g-color-grey-50;
     border-radius: 3px;
     box-shadow: $cmds-droplist-shadow-styled-container;
