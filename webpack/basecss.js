@@ -38,33 +38,37 @@ module.exports = function(env = 'dev') {
                 {
                     test: /\.s?css$/,
                     loader: ExtractTextWebpackPlugin.extract({
-                            fallback: 'style-loader',
-                            use: [
-                                {
-                                    loader: 'css-loader',
-                                    options: {
-                                        minimize: true || {/* CSSNano Options */}
-                                    }
-                                },
-                                
-                                {
-                                    loader: 'postcss-loader',
-                                    options: {
-                                        plugins() {
-                                            return [
-                                                autoprefixer({
-                                                    flexbox: 'no-2009',
-                                                    grid: false,
-                                                }),
-                                            ];
+                        fallback: 'style-loader',
+                        use: [
+                            {
+                                loader: 'css-loader',
+                                options: {
+                                    minimize:
+                                        true ||
+                                        {
+                                            /* CSSNano Options */
                                         },
+                                },
+                            },
+
+                            {
+                                loader: 'postcss-loader',
+                                options: {
+                                    plugins() {
+                                        return [
+                                            autoprefixer({
+                                                flexbox: 'no-2009',
+                                                grid: false,
+                                            }),
+                                        ];
                                     },
                                 },
-                                {
-                                    loader: 'sass-loader',
-                                },
-                            ],
-                        })
+                            },
+                            {
+                                loader: 'sass-loader',
+                            },
+                        ],
+                    }),
                 },
             ],
         },

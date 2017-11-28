@@ -3,6 +3,7 @@
     "version": "1.3.2",
     "description": "",
     "main": "index.js",
+    "webpack:entry": "src/index.js",
     "scripts": {
         "prepublish": "cd ../.. && npm run prepub:css @cmds/css-core"
     },
