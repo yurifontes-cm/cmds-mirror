@@ -30,8 +30,5 @@
     "devDependencies": {
         "@cmds/icon": "^1.1.8",
         "prop-types": "^15.6.0"
-    },
-    "dependencies": {
-        "@cmds/css-core": "^1.0.2"
     }
 }
