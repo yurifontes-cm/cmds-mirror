@@ -1,0 +1,97 @@
+@import '~@cmds/css-tokens/index';
+@import '~@cmds/css-mixins/index';
+
+.cmds-label {
+    display: block;
+    font-weight: $cmds-g-font-weight-bold;
+    margin-bottom: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-select {
+    background-color: $cmds-g-color-grey-50;
+    border-radius: rem(3);
+    box-shadow: inset 0 2px 0 0 $cmds-g-color-white,
+                0 0 0 1px $cmds-g-color-grey-300,
+                0 3px 0 0 rgba($cmds-g-color-grey-700, 0.1);
+    position: relative;
+    display: block;
+}
+
+/**
+ * The `<select>` element.
+ *
+ * 1. From the 'Shared' section in 'CMDS settings'.
+ * 2. Remove the visual user-agent styles.
+ * 3. Always want it to be the full width of its parent `<span>` element.
+ * 4. Have text inputs and select lists be the same height.
+ * 5. Be the full width of the parent `<span>` element.
+ * 6. Hide the arrow in IE 10.
+ */
+
+.cmds-select__control {
+    appearance: none; // [2]
+    background: none; // [2]
+    border: 0; // [2]
+    color: $cmds-g-color-text;
+    cursor: pointer; // [1]
+    display: block; // [3]
+    font-size: rem($cmds-g-font-size-small);
+    min-height: rem($cmds-g-input-min-height); // [4]
+    outline: 0; // [2]
+    padding-bottom: rem($cmds-g-spacing-small);
+    padding-left: rem($cmds-g-spacing);
+    padding-right: rem($cmds-g-spacing-2x-large); // [3]
+    padding-top: rem($cmds-g-spacing-small);
+    text-align: left;
+    transition: box-shadow $cmds-g-transition-instant ease;
+    width: 100%; // [5]
+
+    // [6]
+    &::-ms-expand {
+        display: none;
+    }
+
+    &:disabled {
+        opacity: $cmds-g-opacity-disabled;
+    }
+
+    &:focus {
+        box-shadow: inset 0 0 0 0 rgba($cmds-g-color-white, 0),
+                    inset 0 0 0 1px $cmds-g-color-blue-500,
+                    0 0 0 2px rgba($cmds-g-color-blue-500, 0.25);
+    }
+
+    /**
+     * When a control is in an error validation state.
+     */
+
+    &.is-invalid,
+    &.is-invalid:focus {
+        box-shadow: 0 0 0 1px $cmds-g-color-form-validation-error;
+    }
+}
+
+.cmds-select__icon {
+    color: $cmds-g-color-grey-700;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: rem($cmds-g-spacing);
+}
+
+.cmds-select.is-disabled .cmds-select__icon {
+    opacity: $cmds-g-opacity-disabled;
+}
+
+// TODO: Move help text to its own component
+.cmds-input-help-text {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
+    font-style: italic;
+    margin-top: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-input-help-text--error {
+    color: $cmds-g-color-form-validation-error;
+    font-style: normal;
+}
