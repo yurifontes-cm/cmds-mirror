@@ -3,7 +3,9 @@
     "version": "1.2.0",
     "description": "",
     "main": "index.js",
-    "scripts": {},
+    "scripts": {
+        "prepublish": "cd ../.. && npm run prepub:css @cmds/css-core"
+    },
     "publishConfig": {
         "access": "public",
         "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
