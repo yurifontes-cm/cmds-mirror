@@ -9,10 +9,10 @@
 $cmds-g-animation-slight-fade: cmds-slightfade $cmds-g-transition-instant forwards;
 
 
-/* Mixins
+/* Placeholders
    ========================================================================= */
 
-@mixin cmds-g-animation-slight-fade() {
+%cmds-g-animation-slight-fade {
     animation: $cmds-g-animation-slight-fade;
 }
 
