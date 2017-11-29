@@ -1,3 +1,3 @@
-import { EditInline } from './EditInline';
+import {EditInline} from './EditInline';
 
-export { EditInline };
+export {EditInline};
