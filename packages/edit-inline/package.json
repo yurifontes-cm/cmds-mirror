@@ -1,21 +1,10 @@
 {
     "name": "@cmds/edit-inline",
-<<<<<<< HEAD:packages/edit-inline/package.json
-    "version": "1.0.0",
-=======
     "version": "1.1.0",
->>>>>>> 9bdfc7512cdacaa38826dfeec806f15fab81c8a7:packages/edit-inline/package.json
     "description": "",
     "main": "dist",
     "scripts": {
         "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
-<<<<<<< HEAD:packages/edit-inline/package.json
-        "prepublish": "cd ../.. && npm run prepub @cmds/editinline",
-        "storybook": "cd ../../ && npm run storybook edit-inline",
-        "build-storybook": "build-storybook"
-    },
-    "files": ["dist"],
-=======
         "prepublish": "cd ../.. && npm run prepub @cmds/edit-inline",
         "storybook": "cd ../../ && npm run storybook edit-inline",
         "build-storybook": "build-storybook"
@@ -23,7 +12,6 @@
     "files": [
         "dist"
     ],
->>>>>>> 9bdfc7512cdacaa38826dfeec806f15fab81c8a7:packages/edit-inline/package.json
     "cmds:component": "edit-inline",
     "webpack:entry": "src/index.js",
     "publishConfig": {
@@ -34,11 +22,7 @@
     "license": "ISC",
     "dependencies": {
         "@cmds/button": "^1.1.0",
-<<<<<<< HEAD:packages/edit-inline/package.json
-        "@cmds/click-outside": "^1.0.0"
-=======
         "@cmds/click-outside": "^1.1.0"
->>>>>>> 9bdfc7512cdacaa38826dfeec806f15fab81c8a7:packages/edit-inline/package.json
     },
     "peerDependencies": {
         "react": "^16.0.0"
