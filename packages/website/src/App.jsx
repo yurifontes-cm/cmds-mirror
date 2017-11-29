@@ -3,6 +3,7 @@ import {BrowserRouter as Router, Route, Link} from 'react-router-dom';
 import {docs} from './docs';
 import {ExamplePanel} from './components/ExamplePanel';
 import './App.scss';
+import {Table, Th, Td} from '@cmds/table';
 
 const defaultText =
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
@@ -10,14 +11,30 @@ const renderProps = props => {
     return (
         <div>
             <h1>Props</h1>
-            {Object.keys(props).map((key, index) => {
-                return (
-                    <div key={`props-${index}`}>
-                        {key}
-                        <p>{props[key].description}</p>
-                    </div>
-                );
-            })}
+            <div>
+                <Table>
+                    <thead>
+                        <Th>Name</Th>
+                        <Th>Type</Th>
+                        <Th>Default</Th>
+                        <Th>Description</Th>
+                    </thead>
+                    <tbody>
+                        {Object.keys(props).map((key, index) => {
+                            const {description, defaultValue, type} = props[key];
+
+                            return (
+                                <tr>
+                                    <Td>{key}</Td>
+                                    <Td>{type && type.name}</Td>
+                                    <Td>{defaultValue && defaultValue.value}</Td>
+                                    <Td>{description}</Td>
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                </Table>
+            </div>
         </div>
     );
 };

@@ -7,15 +7,24 @@ module.exports = function (env = 'dev') {
     const {ifProd} = getIfUtils(env);
 
     return {
-        devtool: 'source-map',
-        entry: {
-            index: './src/index.js',
-        },
+        devtool: 'cheap-source-map',
+        entry: ['react-hot-loader/patch', './src/index.js'],
         devServer: {
             // Fallback to '/index.html' for SPA's
             historyApiFallback: true,
             // Error overlay for console errors
             overlay: true,
+            watchOptions: {
+                ignored: /node_modules/,
+            },
+            stats: {
+                assets: true,
+                version: false,
+                hash: false,
+                timings: false,
+                chunks: false,
+                chunkModules: true,
+            },
         },
         output: {
             path: path.resolve(__dirname, 'dist'),
@@ -43,16 +52,14 @@ module.exports = function (env = 'dev') {
         ]),
         resolve: {
             extensions: ['.js', '.jsx'],
+            mainFields: ['cmds:components', 'module', 'main'],
         },
         module: {
             loaders: [
                 {
                     test: /\.jsx?$/,
                     loader: 'babel-loader',
-                    query: {
-                        cacheDirectory: true,
-                    },
-                    exclude: [/node_modules/],
+                    exclude: /node_modules/,
                 },
                 {
                     use: ['style-loader', 'css-loader', 'sass-loader'],
