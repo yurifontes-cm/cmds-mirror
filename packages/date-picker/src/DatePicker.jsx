@@ -6,22 +6,22 @@ import './DatePicker.scss';
 class DatePicker extends PureComponent {
     static propTypes = {
         /** Some prop you should define and write about for documentation */
-        someProp: PropTypes.string
+        someProp: PropTypes.string,
     };
 
     static defaultProps = {
-        someProp: 'yep'
+        someProp: 'yep',
     }
 
     render() {
         const {children} = this.props;
-        
+
         return (
             <div>
                 {children}
             </div>
-        )
+        );
     }
-};
+}
 
-export { DatePicker };
+export {DatePicker};
