@@ -1,29 +1,29 @@
-// We import the scss to the main icon index rather than each individual to reduce duplication on import.
-import './Icon.scss';
-
-import {AddIcon} from './addicon';
+import {AddIcon} from './AddIcon';
 export {AddIcon};
 
-import {ArrowDownIcon} from './arrowdownicon';
+import {ArrowDownIcon} from './ArrowDownIcon';
 export {ArrowDownIcon};
 
-import {ArrowRightIcon} from './arrowrighticon';
+import {ArrowRightIcon} from './ArrowRightIcon';
 export {ArrowRightIcon};
 
-import {CaretIcon} from './careticon';
+import {CaretIcon} from './CaretIcon';
 export {CaretIcon};
 
-import {CloseCircleIcon} from './closecircleicon';
+import {CloseCircleIcon} from './CloseCircleIcon';
 export {CloseCircleIcon};
 
-import {CloseIcon} from './closeicon';
+import {CloseIcon} from './CloseIcon';
 export {CloseIcon};
 
-import {RemoveIcon} from './removeicon';
+import {Icon} from './Icon';
+export {Icon};
+
+import {RemoveIcon} from './RemoveIcon';
 export {RemoveIcon};
 
-import {ResetIcon} from './reseticon';
+import {ResetIcon} from './ResetIcon';
 export {ResetIcon};
 
-import {SearchIcon} from './searchicon';
+import {SearchIcon} from './SearchIcon';
 export {SearchIcon};
