@@ -1,12 +1,12 @@
 {
-    "name": "@cmds/formhint",
-    "version": "1.0.1",
+    "name": "@cmds/form-hint",
+    "version": "1.0.2",
     "description": "",
     "main": "dist",
     "scripts": {
         "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublish": "cd ../.. && npm run prepub @cmds/formhint",
-        "storybook": "cd ../../ && npm run storybook formhint",
+        "prepublish": "cd ../.. && npm run prepub @cmds/form-hint",
+        "storybook": "cd ../../ && npm run storybook form-hint",
         "build-storybook": "build-storybook"
     },
     "files": [
