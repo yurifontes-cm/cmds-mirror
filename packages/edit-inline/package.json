@@ -1,18 +1,18 @@
 {
-    "name": "@cmds/editinline",
+    "name": "@cmds/edit-inline",
     "version": "1.0.0",
     "description": "",
     "main": "dist",
     "scripts": {
         "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublish": "cd ../.. && npm run prepub @cmds/editinline",
-        "storybook": "cd ../../ && npm run storybook editinline",
+        "prepublish": "cd ../.. && npm run prepub @cmds/edit-inline",
+        "storybook": "cd ../../ && npm run storybook edit-inline",
         "build-storybook": "build-storybook"
     },
     "files": [
         "dist"
     ],
-    "cmds:component": "editinline",
+    "cmds:component": "edit-inline",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",
