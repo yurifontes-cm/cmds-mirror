@@ -21,7 +21,13 @@ const argv = minimist(process.argv.slice(2), {
 
 const {componentName} = argv;
 
-const formattedComponentName = `${componentName.charAt(0).toUpperCase()}${componentName.slice(1)}`;
+const convertCase = str =>
+    str
+        .split('-')
+        .map(word => `${word.charAt(0).toUpperCase()}${word.slice(1)}`)
+        .join('');
+
+const formattedComponentName = convertCase(componentName);
 
 const srcFiles = [
     {
@@ -56,7 +62,7 @@ const transformFunc = (data, stringCase) => {
 const copyStories = () => {
     const input = fs.readFileSync('./templates/storybook/stories/index.js', 'utf8');
     const parsed = transformFunc(input);
-    const destination = `${DEST_DIR}/${formattedComponentName.toLowerCase()}/stories`;
+    const destination = `${DEST_DIR}/${componentName.toLowerCase()}/stories`;
 
     fse.ensureDirSync(destination);
     const outFile = `${process.cwd()}/${destination}/index.js`;
@@ -71,7 +77,7 @@ srcFiles.forEach(inputFile => {
 
     const extension = inputFile.extension || path.extname(inputFile.file);
 
-    const destination = `${DEST_DIR}/${formattedComponentName.toLowerCase()}/src`;
+    const destination = `${DEST_DIR}/${componentName.toLowerCase()}/src`;
 
     fse.ensureDirSync(destination);
 
@@ -84,12 +90,12 @@ srcFiles.forEach(inputFile => {
 });
 
 // // create docs directory
-fse.ensureDirSync(`${DEST_DIR}/${formattedComponentName.toLowerCase()}/docs`);
+fse.ensureDirSync(`${DEST_DIR}/${componentName.toLowerCase()}/docs`);
 docFiles.forEach(file => {
     const input = fs.readFileSync(`${DOCS_DIR}/${file}`, 'utf8');
     const parsed = transformFunc(input);
 
-    const outFile = `${process.cwd()}/packages/${formattedComponentName.toLowerCase()}/docs/${file}`;
+    const outFile = `${process.cwd()}/packages/${componentName.toLowerCase()}/docs/${file}`;
 
     fs.writeFileSync(outFile, parsed);
 });
@@ -98,7 +104,7 @@ docFiles.forEach(file => {
 setupFiles.forEach(inputFile => {
     const input = fs.readFileSync(`./templates/component/${inputFile}`, 'utf8');
     const parsed = transformFunc(input, 'lowercase');
-    const destination = `${DEST_DIR}/${formattedComponentName.toLowerCase()}`;
+    const destination = `${DEST_DIR}/${componentName.toLowerCase()}`;
 
     fse.ensureDirSync(destination);
     const outFile = `${process.cwd()}/${destination}/${inputFile}`;
