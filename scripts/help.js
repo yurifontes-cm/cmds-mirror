@@ -3,7 +3,7 @@ const chalk = require('chalk');
 console.log('# Creating components');
 console.log(
     chalk.green(
-        `Command: npm run generate -- -c myComponent`
+        `Command: npm run generate -- -c my-component`
     )
 );
 console.log('\n');
