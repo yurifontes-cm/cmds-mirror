@@ -1,18 +1,17 @@
 {
-    "name": "@cmds/editinline",
-    "version": "1.0.0",
+    "name": "@cmds/form-hint",
+    "version": "1.0.3",
     "description": "",
     "main": "dist",
     "scripts": {
         "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublish": "cd ../.. && npm run prepub @cmds/editinline",
-        "storybook": "cd ../../ && npm run storybook editinline",
+        "prepublish": "cd ../.. && npm run prepub @cmds/form-hint",
+        "storybook": "cd ../../ && npm run storybook form-hint",
         "build-storybook": "build-storybook"
     },
     "files": [
         "dist"
     ],
-    "cmds:component": "editinline",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",
@@ -21,11 +20,13 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/button": "^1.1.0",
-        "@cmds/clickoutside": "^1.0.0"
+        "@cmds/css-tokens": "*",
+        "@cmds/css-mixins": "*"
     },
     "peerDependencies": {
         "react": "^16.0.0"
     },
-    "devDependencies": {}
+    "devDependencies": {
+        "@cmds/css-core": "^1.1.0"
+    }
 }

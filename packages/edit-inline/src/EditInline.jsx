@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {Button} from '@cmds/button';
-import {ClickOutside} from '@cmds/clickoutside';
+import {ClickOutside} from '@cmds/click-outside';
 
 import './EditInline.scss';
 
