@@ -1,5 +1,5 @@
-@import '~@cmds/css-tokens/index';
-@import '~@cmds/css-mixins/index';
+
+
 
 /**
  * Inner spacing, applies padding
@@ -41,6 +41,10 @@
  * Outer spacing - applies margin bottom to the component
  */
 
+.cmds-spacing--outer-x-small {
+    margin-bottom: rem($cmds-g-spacing-x-small);
+}
+
 .cmds-spacing--outer-small {
     margin-bottom: rem($cmds-g-spacing-small);
 }
@@ -71,8 +75,13 @@
 
 /**
  * Auto spacing - Applies a margin to all children
+ * Currently this only supports two sizes.
  */
 
 .cmds-spacing--auto > * + * {
+    margin-top: rem($cmds-g-spacing);
+}
+
+.cmds-spacing--auto-large > * + * {
     margin-top: rem($cmds-g-spacing-large);
 }
