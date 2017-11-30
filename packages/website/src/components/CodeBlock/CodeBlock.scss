@@ -2,9 +2,10 @@
 
 .c-codeblock {
     background-color: #282c34;
-    color: #ffffff;
-    border-radius: 1rem;
-    padding: 0.5rem;
+    border-radius: 0.5rem;
+    color: $cmds-g-color-white;
+    line-height: 1.5;
+    padding: 1.5rem;
 
     > pre {
         white-space: pre-wrap;

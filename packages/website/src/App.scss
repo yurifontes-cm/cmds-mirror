@@ -10,6 +10,7 @@ html {
     height: 100%;
     box-sizing: border-box;
 }
+
 *,
 :after,
 :before {
@@ -29,9 +30,11 @@ body {
 .c-main {
     display: flex;
 }
+
 .c-nav-logo {
     padding: 2rem;
 }
+
 .c-nav-sub {
     color: $primary-light;
     font-size: $cmds-g-font-size-2x-small * 1px;
@@ -39,14 +42,17 @@ body {
 }
 
 $c-nav-size: 15rem;
+
 .c-content {
     margin-left: $c-nav-size;
     width: calc(100% - #{$c-nav-size});
     padding: 1rem;
 }
+
 .c-section {
     margin-bottom: 2rem;
 }
+
 .c-tag {
     display: flex;
     justify-content: space-between;
@@ -54,18 +60,16 @@ $c-nav-size: 15rem;
     margin-bottom: 0.5rem;
     margin-top: 0.5rem;
 }
+
 .c-tag-label {
     color: $primary-light;
 }
+
 .c-details {
     width: 55rem;
     margin: 0 auto;
 }
-.c-props--required {
-    color: $cmds-g-color-red-600;
-    background-color: $cmds-g-color-red-100;
-    padding: 0 6px;
-}
+
 .c-nav {
     padding-top: 1rem;
     background-color: $cmds-g-color-grey-200;
