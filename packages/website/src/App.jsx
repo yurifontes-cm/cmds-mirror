@@ -30,8 +30,8 @@ const renderProps = props => {
                             return (
                                 <tr key={`tr-${index}`}>
                                     <Td>
-                                        {key}
-                                        <span className="c-props--required">{required && 'required'}</span>
+                                        {`${key} `}
+                                        {required && <span className="c-props--required">required</span>}
                                     </Td>
                                     <Td>{type && type.name}</Td>
                                     <Td>{(defaultValue && defaultValue.value) || '-'}</Td>
@@ -56,25 +56,31 @@ const Content = data => {
     return (
         <div className="c-content">
             <div className="c-details">
-                <h1>{name}</h1>
-                <h4>
-                    <ReactMarkdown source={`${description || defaultText}`} />
-                </h4>
-                <div className="c-tag">
-                    <label className="c-tag-label">Install: </label>
-                    <code>yarn add @cmds/{name.toLowerCase()}</code>
+                <div className="c-section">
+                    <h1>{name}</h1>
+                    <h4>
+                        <ReactMarkdown source={`${description || defaultText}`} />
+                    </h4>
                 </div>
-                <div className="c-tag">
-                    <label className="c-tag-label">Source: </label>
-                    <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>Github</a>
+                <div className="c-section">
+                    <div className="c-tag">
+                        <label className="c-tag-label">Install: </label>
+                        <code>yarn add @cmds/{name.toLowerCase()}</code>
+                    </div>
+                    <div className="c-tag">
+                        <label className="c-tag-label">Source: </label>
+                        <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>Github</a>
+                    </div>
                 </div>
-                <h1>Examples</h1>
-                {examples.map((example, index) => {
-                    return (<ExamplePanel {...example}
-                        key={`example-${index}`}
-                    />);
-                })}
-                {props && renderProps(props)}
+                <div className="c-section">
+                    <h1>Examples</h1>
+                    {examples.map((example, index) => {
+                        return (<ExamplePanel {...example}
+                            key={`example-${index}`}
+                        />);
+                    })}
+                </div>
+                <div className="c-section">{props && renderProps(props)}</div>
             </div>
         </div>
     );
