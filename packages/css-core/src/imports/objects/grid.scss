@@ -1,0 +1,146 @@
+/* ============================================================================
+   GRID (CORE - WIP)
+   @author: Ryan Yu <ryany@campaignmonitor.com>
+   ========================================================================= */
+
+
+/**
+ * The grid system is based on the 12 grid.
+ *
+ * Classes:
+ * - `.cmds-grid`: used for the grid container.
+ * - `.cmds-grid-#`: used for the grid items. It ranges from 1 to 12.
+ *
+ * Modifiers:
+ * - `.cmds-grid--wrap`: wrap the grid items. It is good for like the card grid.
+ * - `.cmds-grid--split`: allowing the grid items pushing to right.
+ *
+ * Debug:
+ * To see the grid guideline, set `$cmds-grid: {debug: true}`.
+ *
+ * Todo:
+ * - Implement fluid grid.
+ * - Implement CSS Grid as base grid and flexbox as fallback.
+ */
+
+
+/* =Variables
+----------------------------------------------------------------------------- */
+$cmds-grid: (
+    columns: 12,
+    column-width: 97px, // 7.23881%
+    gutter-width: 16px,
+    max-width: 1344px,
+    debug: true,
+);
+
+
+/* =Mixins
+----------------------------------------------------------------------------- */
+@mixin cmds-grid-children($nth) {
+    .cmds-grid--wrap &:nth-child(#{$nth}n) {
+        margin-right: 0;
+    }
+
+    .cmds-grid--wrap &:nth-child(-n + #{$nth}) {
+        margin-top: 0;
+    }
+}
+
+@mixin cmds-grid-columns {
+    $i: map-get($cmds-grid, columns);
+
+    /* stylelint-disable */
+    @while $i > 0 {
+        .cmds-grid-#{$i} {
+            width: map-get($cmds-grid, column-width) * $i + (map-get($cmds-grid, gutter-width) * ($i - 1));
+
+            /**
+             * Cannot do
+             * $r: (12 / $i);
+             * @include cmds-grid-children($r);
+             * so manually need to specify nth num.
+             */
+            @if $i == 1 {
+                @include cmds-grid-children(6);
+            } @else if $i == 2 {
+                @include cmds-grid-children(6);
+            } @else if $i == 3 {
+                @include cmds-grid-children(4);
+            } @else if $i == 4 {
+                @include cmds-grid-children(3);
+            } @else if $i == 5 {
+                @include cmds-grid-children(2);
+            } @else if $i == 6 {
+                @include cmds-grid-children(2);
+            } @else if $i == 12 {
+                .cmds-grid--wrap & {
+                    margin-right: 0;
+
+                    &:first-of-type {
+                        margin-top: 0;
+                    }
+                }
+            }
+        }
+
+        $i: $i - 1;
+    }
+    /* stylelint-enable */
+}
+
+
+/* =Styles
+----------------------------------------------------------------------------- */
+.cmds-grid {
+    /* stylelint-disable */
+    @if (map-get($cmds-grid, debug)) {
+        background-clip: content-box;
+        background-image: linear-gradient(
+                              to right,
+                              rgba(102, 102, 255, 0.25),
+                              rgba(179, 179, 255, 0.25) 85.84071%,
+                              rgba(0, 0, 0, 0) 85.84071%
+                          );
+        background-origin: content-box;
+        background-position: left top;
+        background-size: 8.43284%;
+
+        &::after {
+            content: ' ';
+            display: block;
+            clear: both;
+        }
+
+        &:not(.cmds-grid--wrap) > div {
+            margin-top: 0;
+        }
+    }
+    /* stylelint-enable */
+    display: flex;
+    max-width: map-get($cmds-grid, max-width);
+    margin-left: auto;
+    margin-right: auto;
+
+    > div {
+        margin-right: map-get($cmds-grid, gutter-width);
+        margin-top: map-get($cmds-grid, gutter-width);
+
+        &:last-of-type {
+            margin-right: 0;
+        }
+    }
+}
+
+@include cmds-grid-columns;
+
+
+/* =Styles - Modifiers
+----------------------------------------------------------------------------- */
+.cmds-grid--wrap {
+    flex-wrap: wrap;
+}
+
+.cmds-grid--split {
+    margin-left: auto;
+}
