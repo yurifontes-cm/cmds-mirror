@@ -8,9 +8,11 @@ const TableStyles = () => (
         <h2>Default</h2>
         <Table>
             <thead>
-                <Th>Table heading</Th>
-                <Th>Table heading</Th>
-                <Th>Table heading</Th>
+                <tr>
+                    <Th>Table heading</Th>
+                    <Th>Table heading</Th>
+                    <Th>Table heading</Th>
+                </tr>
             </thead>
             <tbody>
                 <tr>
@@ -33,9 +35,11 @@ const TableStyles = () => (
         <h2>Left-aligned headers</h2>
         <Table>
             <thead>
-                <Th textAlign="left">Table heading</Th>
-                <Th textAlign="left">Table heading</Th>
-                <Th textAlign="left">Table heading</Th>
+                <tr>
+                    <Th textAlign="left">Table heading</Th>
+                    <Th textAlign="left">Table heading</Th>
+                    <Th textAlign="left">Table heading</Th>
+                </tr>
             </thead>
             <tbody>
                 <tr>
@@ -58,9 +62,11 @@ const TableStyles = () => (
         <h2>All text centred</h2>
         <Table>
             <thead>
-                <Th textAlign="center">Table heading</Th>
-                <Th textAlign="center">Table heading</Th>
-                <Th textAlign="center">Table heading</Th>
+                <tr>
+                    <Th textAlign="center">Table heading</Th>
+                    <Th textAlign="center">Table heading</Th>
+                    <Th textAlign="center">Table heading</Th>
+                </tr>
             </thead>
             <tbody>
                 <tr>
@@ -83,9 +89,11 @@ const TableStyles = () => (
         <h2>Symmetrical appearance</h2>
         <Table>
             <thead>
-                <Th textAlign="left">Table heading</Th>
-                <Th textAlign="center">Table heading</Th>
-                <Th textAlign="right">Table heading</Th>
+                <tr>
+                    <Th textAlign="left">Table heading</Th>
+                    <Th textAlign="center">Table heading</Th>
+                    <Th textAlign="right">Table heading</Th>
+                </tr>
             </thead>
             <tbody>
                 <tr>
@@ -108,9 +116,11 @@ const TableStyles = () => (
         <h2>Large amount of text</h2>
         <Table>
             <thead>
-                <Th>Table heading</Th>
-                <Th>Table heading</Th>
-                <Th>Table heading</Th>
+                <tr>
+                    <Th>Table heading</Th>
+                    <Th>Table heading</Th>
+                    <Th>Table heading</Th>
+                </tr>
             </thead>
             <tbody>
                 <tr>
@@ -138,9 +148,11 @@ const TableStyles = () => (
         <h2>Vertical alignment in middle</h2>
         <Table>
             <thead>
-                <Th>Table heading</Th>
-                <Th>Table heading</Th>
-                <Th>Table heading</Th>
+                <tr>
+                    <Th>Table heading</Th>
+                    <Th>Table heading</Th>
+                    <Th>Table heading</Th>
+                </tr>
             </thead>
             <tbody>
                 <tr>
