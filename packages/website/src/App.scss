@@ -100,3 +100,14 @@ a:focus,
 a:hover {
     color: $cmds-g-color-blue-600;
 }
+
+.c-props--required {
+    background-color: $cmds-g-color-red-400;
+    border-radius: 5px;
+    color: $cmds-g-color-white;
+    display: inline-block;
+    font-size: 0.7rem;
+    margin-left: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    text-transform: uppercase;
+}
