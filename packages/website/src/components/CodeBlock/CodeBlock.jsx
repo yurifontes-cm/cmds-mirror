@@ -5,7 +5,7 @@ import 'prismjs/components/prism-jsx';
 import 'prismjs/themes/prism-tomorrow.css';
 import './CodeBlock.scss';
 
-const CodeBlock = ({ children }) => {
+const CodeBlock = ({children}) => {
     return (
         <div className="c-codeblock">
             <pre>
@@ -26,4 +26,4 @@ CodeBlock.propTypes = {
     children: PropTypes.string.isRequired,
 };
 
-export { CodeBlock };
+export {CodeBlock};

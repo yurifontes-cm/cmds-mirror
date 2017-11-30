@@ -1,7 +1,9 @@
-import React, {Component} from 'react';
+import React from 'react';
 import {BrowserRouter as Router, Route, Link} from 'react-router-dom';
 import {docs} from './docs';
 import {ExamplePanel} from './components/ExamplePanel';
+import {ContentErrorBoundary} from './components/ContentErrorBoundary';
+import ReactMarkdown from 'react-markdown';
 import './App.scss';
 import {Table, Th, Td} from '@cmds/table';
 
@@ -14,21 +16,28 @@ const renderProps = props => {
             <div>
                 <Table>
                     <thead>
-                        <Th>Name</Th>
-                        <Th>Type</Th>
-                        <Th>Default</Th>
-                        <Th>Description</Th>
+                        <tr>
+                            <Th>Name</Th>
+                            <Th>Type</Th>
+                            <Th>Default</Th>
+                            <Th>Description</Th>
+                        </tr>
                     </thead>
                     <tbody>
                         {Object.keys(props).map((key, index) => {
-                            const {description, defaultValue, type} = props[key];
+                            const {description, defaultValue, required, type} = props[key];
 
                             return (
-                                <tr>
-                                    <Td>{key}</Td>
+                                <tr key={`tr-${index}`}>
+                                    <Td>
+                                        {key}
+                                        <span className="c-props--required">{required && 'required'}</span>
+                                    </Td>
                                     <Td>{type && type.name}</Td>
-                                    <Td>{defaultValue && defaultValue.value}</Td>
-                                    <Td>{description}</Td>
+                                    <Td>{(defaultValue && defaultValue.value) || '-'}</Td>
+                                    <Td>
+                                        <ReactMarkdown source={description} />
+                                    </Td>
                                 </tr>
                             );
                         })}
@@ -38,6 +47,7 @@ const renderProps = props => {
         </div>
     );
 };
+
 const Content = data => {
     // Set placeholder docs here later instead of empty array
     const {description, name, props} = data;
@@ -47,7 +57,9 @@ const Content = data => {
         <div className="c-content">
             <div className="c-details">
                 <h1>{name}</h1>
-                <h3>{description || defaultText}</h3>
+                <h4>
+                    <ReactMarkdown source={`${description || defaultText}`} />
+                </h4>
                 <div className="c-tag">
                     <label className="c-tag-label">Install: </label>
                     <code>yarn add @cmds/{name.toLowerCase()}</code>
@@ -67,6 +79,21 @@ const Content = data => {
         </div>
     );
 };
+
+const HomeContent = () => {
+    return (
+        <div className="c-content">
+            <div className="c-details">
+                <h1>CMDS</h1>
+                <p>CMDS stands for Campaign Monitor Design Systems. CMDS is also the name of Campaign Monitor's React component library.</p>
+                <p>Join our slack channel #cmds-engineers</p>
+                <h1>Getting Started</h1>
+                <p />
+            </div>
+        </div>
+    );
+};
+
 const App = () => (
     <Router>
         <div className="c-main">
@@ -88,15 +115,20 @@ const App = () => (
 
             <Route exact={true}
                 path="/"
+                render={() => <HomeContent />}
             />
             {docs.map((x, index) => {
                 return (
                     <Route
                         key={`route-${index}`}
                         path={`/${x.name.toLowerCase()}`}
-                        render={routeProps => (<Content {...routeProps}
-                            {...x}
-                        />)}
+                        render={routeProps => (
+                            <ContentErrorBoundary>
+                                <Content {...routeProps}
+                                    {...x}
+                                />
+                            </ContentErrorBoundary>
+                        )}
                     />
                 );
             })}

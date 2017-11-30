@@ -1,8 +1,8 @@
 import React from 'react';
-import { CodeBlock } from '../CodeBlock';
+import {CodeBlock} from '../CodeBlock';
 import './ExamplePanel.scss';
 
-const ExamplePanel = ({ title, render: ExampleRender, source }) => {
+const ExamplePanel = ({title, render: ExampleRender, source}) => {
     return (
         <div>
             <div className="c-title"> {title}</div>
@@ -14,4 +14,4 @@ const ExamplePanel = ({ title, render: ExampleRender, source }) => {
     );
 };
 
-export { ExamplePanel };
+export {ExamplePanel};

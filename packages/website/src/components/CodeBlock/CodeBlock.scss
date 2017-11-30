@@ -1,7 +1,9 @@
 @import '~cmds-tokens/index.scss';
 
 .c-codeblock {
-    background-color: $cmds-g-color-grey-100;
+    background-color: #282c34;
+    color: #ffffff;
+    border-radius: 1rem;
     padding: 0.5rem;
 
     > pre {
