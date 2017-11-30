@@ -58,9 +58,9 @@ const Content = data => {
             <div className="c-details">
                 <div className="c-section">
                     <h1>{name}</h1>
-                    <h4>
+                    <div>
                         <ReactMarkdown source={`${description || defaultText}`} />
-                    </h4>
+                    </div>
                 </div>
                 <div className="c-section">
                     <div className="c-tag">
