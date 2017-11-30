@@ -2,24 +2,6 @@
    ANIMATION (CORE)
    ========================================================================= */
 
-
-/* Variables
-   ========================================================================= */
-
-$cmds-g-animation-slight-fade: cmds-slightfade $cmds-g-transition-instant forwards;
-
-
-/* Placeholders
-   ========================================================================= */
-
-%cmds-g-animation-slight-fade {
-    animation: $cmds-g-animation-slight-fade;
-}
-
-
-/* Styles
-   ========================================================================= */
-
 @keyframes cmds-slightfade {
     0% {
         opacity: 0;
