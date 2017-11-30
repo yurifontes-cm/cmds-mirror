@@ -30,7 +30,7 @@ const renderProps = props => {
                             return (
                                 <tr key={`tr-${index}`}>
                                     <Td>
-                                        {`${key} `}
+                                        <code>{`${key} `}</code>
                                         {required && <span className="c-props--required">required</span>}
                                     </Td>
                                     <Td>{type && type.name}</Td>

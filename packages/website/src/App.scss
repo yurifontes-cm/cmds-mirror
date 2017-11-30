@@ -27,6 +27,14 @@ body {
     overflow: auto;
 }
 
+hr {
+    border: 0;
+    border-bottom: 1px dashed $cmds-g-color-grey-100;
+    background: $cmds-g-color-grey-400;
+    margin-bottom: 2rem;
+    margin-top: 2rem;
+}
+
 .c-main {
     display: flex;
 }
