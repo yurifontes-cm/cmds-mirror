@@ -4,33 +4,34 @@ import {Typeahead} from '../../typeahead/src';
 const names = ['jimmy', 'bob', 'john'];
 const BasicUsage = () => (
     <div>
-        <p>Normal Typeahead</p>
+        <h2>Normal Typeahead</h2>
         <Typeahead hideLabel={true}
             items={names}
             onChange={() => {}}
             onSelect={() => {}}
         />
-        <p>Typeahead with label</p>
+
+        <h2>Typeahead with label</h2>
         <Typeahead items={names}
             label="Choose your mate"
             onChange={() => {}}
             onSelect={() => {}}
         />
-        <p>Typeahead with placeholder</p>
 
+        <h2>Typeahead with placeholder</h2>
         <Typeahead hideLabel={true}
             items={names}
             placeholder="Enter some text please..."
         />
-        <p>Error Typeahead</p>
 
+        <h2>Error Typeahead</h2>
         <Typeahead hideLabel={true}
             items={names}
             items={['jimmy', 'bob', 'john']}
             validationError="I am invalid please help"
         />
-        <p>Disabled</p>
 
+        <h2>Disabled</h2>
         <Typeahead hideLabel={true}
             items={names}
             items={['jimmy', 'bob', 'john']}
