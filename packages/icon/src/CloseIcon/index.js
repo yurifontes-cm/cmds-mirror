@@ -9,8 +9,6 @@ class CloseIcon extends PureComponent {
         color: PropTypes.string,
         /** String to describe the Icon */
         label: PropTypes.string,
-        /** onClick handler for the icon element */
-        onClick: PropTypes.func,
         /** Allows you to choose one of the sizes: 8, 16, 24, 32, 64 for the Icon. */
         size: PropTypes.oneOf(['8', '16', '24', '32', '64']),
     };
@@ -29,10 +27,10 @@ class CloseIcon extends PureComponent {
     };
 
     render() {
-        const {size, color, label, onClick} = this.props;
+        const {size, color, label} = this.props;
 
         return (<Icon svgContent={this.renderContent}
-            {...{color, label, onClick, size}}
+            {...{color, label, size}}
         />);
     }
 }

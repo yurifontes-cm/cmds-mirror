@@ -9,8 +9,6 @@ class Icon extends PureComponent {
         color: PropTypes.string,
         /** String to describe the Icon */
         label: PropTypes.string,
-        /** onClick handler for the icon element */
-        onClick: PropTypes.func,
         /** Allows you to choose one of the sizes: 8, 16, 24, 32, 64 for the Icon. */
         size: PropTypes.oneOf(['8', '16', '24', '32', '64']),
         /** Custom SVG content for icon, optional. */
@@ -19,12 +17,11 @@ class Icon extends PureComponent {
 
     static defaultProps = {
         color: 'currentColor',
-        onClick: () => {},
         size: '16',
     };
 
     render() {
-        const {color, label, onClick, svgContent: SvgContent, size} = this.props;
+        const {color, label, svgContent: SvgContent, size} = this.props;
 
         return (
             <span
@@ -32,9 +29,8 @@ class Icon extends PureComponent {
                 className={classNames('cmds-icon', {
                     [`cmds-icon--size-${size}`]: true,
                 })}
-                onClick={onClick}
                 role="img"
-                style={{fill: color, display: 'inline-block', lineHeight: 0}}
+                style={{fill: color}}
             >
                 <SvgContent />
             </span>

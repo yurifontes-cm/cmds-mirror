@@ -1,7 +1,6 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import {Icon} from '../Icon';
-import classNames from 'classnames';
 
 /* eslint-disable max-len */
 class SearchIcon extends PureComponent {
@@ -10,8 +9,6 @@ class SearchIcon extends PureComponent {
         color: PropTypes.string,
         /** String to describe the Icon */
         label: PropTypes.string,
-        /** onClick handler for the icon element */
-        onClick: PropTypes.func,
         /** Allows you to choose one of the sizes: 8, 16, 24, 32, 64 for the Icon. */
         size: PropTypes.oneOf(['8', '16', '24', '32', '64']),
     };
