@@ -112,7 +112,7 @@ const App = () => (
                             <li className="c-nav-item"
                                 key={`nav-menu-${index}`}
                             >
-                                <Link to={`/${x.name.toLowerCase()}`}>> {x.name}</Link>
+                                <Link to={`/${x.name.toLowerCase()}`}>{x.name}</Link>
                             </li>
                         );
                     })}
