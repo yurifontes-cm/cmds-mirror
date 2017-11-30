@@ -10,7 +10,7 @@
         "build-storybook": "build-storybook"
     },
     "files": ["dist"],
-    "component": "form-hint",
+    "cmds:component": "form-hint",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",
