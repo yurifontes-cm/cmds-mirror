@@ -1,30 +1,39 @@
 import React from 'react';
 import {Typeahead} from '../../typeahead/src';
 
+const names = ['jimmy', 'bob', 'john'];
 const BasicUsage = () => (
     <div>
-        <p>Normal Typeahead</p>
-        <Typeahead items={['jimmy', 'bob', 'john']}
+        <h2>Normal Typeahead</h2>
+        <Typeahead hideLabel={true}
+            items={names}
             onChange={() => {}}
             onSelect={() => {}}
         />
-        <p>Typeahead with label</p>
-        <Typeahead items={['jimmy', 'bob', 'john']}
+
+        <h2>Typeahead with label</h2>
+        <Typeahead items={names}
             label="Choose your mate"
             onChange={() => {}}
             onSelect={() => {}}
         />
-        <p>Typeahead with placeholder</p>
-        <Typeahead items={['jimmy', 'bob', 'john']}
+
+        <h2>Typeahead with placeholder</h2>
+        <Typeahead hideLabel={true}
+            items={names}
             placeholder="Enter some text please..."
         />
-        <p>Error Typeahead</p>
-        <Typeahead isInvalid={true}
+
+        <h2>Error Typeahead</h2>
+        <Typeahead hideLabel={true}
+            items={names}
             items={['jimmy', 'bob', 'john']}
             validationError="I am invalid please help"
         />
-        <p>Disabled</p>
-        <Typeahead isDisabled={true}
+
+        <h2>Disabled</h2>
+        <Typeahead hideLabel={true}
+            items={names}
             items={['jimmy', 'bob', 'john']}
         />
     </div>

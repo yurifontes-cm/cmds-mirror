@@ -4,12 +4,15 @@ import classNames from 'classnames';
 import './Heading.scss';
 
 /**
- * A HTML heading element (`<hx>`) that has four types of headings to choose from:
+ * A HTML heading element (typically `<h1>`, `<h2>`, etc. through to `<h6>`) that has four types of headings to choose from:
  *
  * - Headline
  * - Headline large
  * - Sub title _(the default)_
  * - Title
+ *
+ * The purpose of the heading type is to alter the visual appearance of a heading without changing its semantic value. The `rank` property
+ * should be used if the document hierarchy is known.
  *
  * An optional supplementary line of text can render underneath a heading.
  */
