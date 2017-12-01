@@ -15,11 +15,11 @@ class Th extends PureComponent {
         /**
          * Alignment of text in a table header cell. The default is **center**.
          */
-        textAlign: PropTypes.bool,
+        textAlign: PropTypes.string,
         /**
          * Vertical alignment of text in a table header cell. The default is **top**.
          */
-        verticalAlign: PropTypes.bool,
+        verticalAlign: PropTypes.string,
     };
 
     static defaultProps = {

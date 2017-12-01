@@ -9,8 +9,8 @@ import './Table.scss';
  * Only the table header element (`<thead>`) and the table body element (`<tbody>`) can be a direct child of this component. The table
  * body element is required, but the table header is optional.
  *
- * A table row (`<tr>`) must wrap each row of table cells (**Td**) in the table body. In the table header, the cells are represented by
- * **Th**.
+ * A table row (`<tr>`) must wrap each row of table cells (**Td**) in both the table header and table body. In the table header, the cells
+ * are represented by **Th**.
  *
  * The **Th** and **Td** components both accept `textAlign` and `verticalAlign` as props. It can take one of the following values:
  * * left
