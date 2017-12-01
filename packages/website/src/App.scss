@@ -39,12 +39,20 @@ hr {
     display: flex;
 }
 
+.c-anchor-link {
+    color: $primary;
+    text-decoration: none;
+}
+
 .c-nav-logo {
     padding: 2rem;
+    font-size: 1rem;
+    font-weight: bold;
 }
 
 .c-nav-sub {
     color: $primary-light;
+    font-weight: bold;
     font-size: $cmds-g-font-size-2x-small * 1px;
     padding-bottom: 1rem;
 }
@@ -79,7 +87,6 @@ $c-nav-size: 15rem;
 }
 
 .c-nav {
-    padding-top: 1rem;
     background-color: $cmds-g-color-grey-200;
     height: 100vh;
     position: fixed;
@@ -97,7 +104,7 @@ $c-nav-size: 15rem;
     }
 
     li {
-        padding-bottom: 0.5rem;
+        padding: 0.5rem;
     }
 
     a:focus,

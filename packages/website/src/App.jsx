@@ -12,7 +12,13 @@ const defaultText =
 const renderProps = props => {
     return (
         <div>
-            <h1>Props</h1>
+            <h1 id="props">
+                <a className="c-anchor-link"
+                    href="#props"
+                >
+                    Props
+                </a>
+            </h1>
             <div>
                 <Table>
                     <thead>
@@ -73,7 +79,13 @@ const Content = data => {
                     </div>
                 </div>
                 <div className="c-section">
-                    <h1>Examples</h1>
+                    <h1 id="examples">
+                        <a className="c-anchor-link"
+                            href="#examples"
+                        >
+                            Examples
+                        </a>
+                    </h1>
                     {examples.map((example, index) => {
                         return (<ExamplePanel {...example}
                             key={`example-${index}`}
@@ -104,12 +116,14 @@ const App = () => (
     <Router>
         <div className="c-main">
             <div className="c-nav">
-                <div className="c-nav-logo">✳ CMDS</div>
+                <div className="c-nav-logo">
+                    <Link to="/">CMDS</Link>
+                </div>
                 <ul>
                     <div className="c-nav-sub">COMPONENTS</div>
                     {docs.map((x, index) => {
                         return (
-                            <li className="c-nav-item"
+                            <li className="c-nav-item target"
                                 key={`nav-menu-${index}`}
                             >
                                 <Link to={`/${x.name.toLowerCase()}`}>{x.name}</Link>
