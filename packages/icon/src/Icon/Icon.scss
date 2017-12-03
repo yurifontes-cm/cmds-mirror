@@ -9,41 +9,31 @@
 }
 
 .cmds-icon--size-8 {
-    > svg {
-        height: rem(8);
-        width: rem(8);
-        @extend .cmds-icon;
-    }
+    height: rem(8);
+    width: rem(8);
+    @extend .cmds-icon;
 }
 
 .cmds-icon--size-16 {
-    > svg {
-        height: rem(16);
-        width: rem(16);
-        @extend .cmds-icon;
-    }
+    height: rem(16);
+    width: rem(16);
+    @extend .cmds-icon;
 }
 
 .cmds-icon--size-24 {
-    > svg {
-        height: rem(24);
-        width: rem(24);
-        @extend .cmds-icon;
-    }
+    height: rem(24);
+    width: rem(24);
+    @extend .cmds-icon;
 }
 
 .cmds-icon--size-32 {
-    > svg {
-        height: rem(32);
-        width: rem(32);
-        @extend .cmds-icon;
-    }
+    height: rem(32);
+    width: rem(32);
+    @extend .cmds-icon;
 }
 
 .cmds-icon--size-64 {
-    > svg {
-        height: rem(64);
-        width: rem(64);
-        @extend .cmds-icon;
-    }
+    height: rem(64);
+    width: rem(64);
+    @extend .cmds-icon;
 }

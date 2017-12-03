@@ -1,24 +1,14 @@
 import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
 import {Icon} from '../Icon';
 
 /* eslint-disable max-len */
 class CloseCircleIcon extends PureComponent {
-    static propTypes = {
-        /** Allows you to override the existing behaviour of currentColor */
-        color: PropTypes.string,
-        /** String to describe the Icon */
-        label: PropTypes.string,
-        /** Allows you to choose one of the sizes: 8, 16, 24, 32, 64 for the Icon. */
-        size: PropTypes.oneOf(['8', '16', '24', '32', '64']),
-    };
-
-    renderContent = () => {
+    render() {
         const {color = 'currentColor'} = this.props;
 
         return (
-            <svg aria-hidden="true"
-                viewBox="4 4 34 34"
+            <Icon viewBox="4 4 34 34"
+                {...this.props}
             >
                 <g fillRule="nonzero"
                     transform="translate(1 1)"
@@ -34,16 +24,8 @@ class CloseCircleIcon extends PureComponent {
                         fillRule="nonzero"
                     />
                 </g>
-            </svg>
+            </Icon>
         );
-    };
-
-    render() {
-        const {size, color, label} = this.props;
-
-        return (<Icon svgContent={this.renderContent}
-            {...{color, label, size}}
-        />);
     }
 }
 
