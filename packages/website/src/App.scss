@@ -1,3 +1,4 @@
+@import '~@cmds/css-core';
 @import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
 
@@ -5,24 +6,10 @@ $primary: $cmds-g-color-grey-900;
 $primary-light: $cmds-g-color-grey-800;
 $secondary: $cmds-g-color-green-400;
 
-html {
-    overflow: hidden;
-    height: 100%;
-    box-sizing: border-box;
-}
-
-*,
-:after,
-:before {
-    -webkit-box-sizing: inherit;
-    box-sizing: inherit;
-}
-
 body {
     color: $primary;
     font-family: $cmds-g-font-family;
     margin: 0;
-    font-size: $cmds-g-font-size-small * 1px;
     height: 100%;
     overflow: auto;
 }
@@ -112,12 +99,6 @@ $c-nav-size: 15rem;
     a.is-active {
         color: $secondary;
     }
-}
-
-a,
-a:focus,
-a:hover {
-    color: $cmds-g-color-blue-600;
 }
 
 .c-props--required {
