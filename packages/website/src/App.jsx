@@ -39,8 +39,12 @@ const renderProps = props => {
                                         <code>{`${key} `}</code>
                                         {required && <span className="c-props--required">required</span>}
                                     </Td>
-                                    <Td>{type && type.name}</Td>
-                                    <Td>{(defaultValue && defaultValue.value) || '-'}</Td>
+                                    <Td>
+                                        <code>{type && type.name}</code>
+                                    </Td>
+                                    <Td>
+                                        <code>{(defaultValue && defaultValue.value) || '-'}</code>
+                                    </Td>
                                     <Td>
                                         <ReactMarkdown source={description} />
                                     </Td>
