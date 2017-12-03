@@ -3,6 +3,14 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Checkbox.scss';
 
+/**
+ * A single checkbox form control.
+ *
+ * A mandatory label is bound to a checkbox control. This means when a control has focus, screen readers will read out its label name. The
+ * control will also toggle when its label is clicked.
+ *
+ */
+
 class Checkbox extends PureComponent {
     static propTypes = {
         /**

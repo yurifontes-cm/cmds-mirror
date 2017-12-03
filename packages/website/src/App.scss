@@ -1,34 +1,72 @@
 @import '~@cmds/css-tokens/index';
+@import '~@cmds/css-mixins/index';
 
 $primary: $cmds-g-color-grey-900;
 $primary-light: $cmds-g-color-grey-800;
 $secondary: $cmds-g-color-green-400;
+
+html {
+    overflow: hidden;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+*,
+:after,
+:before {
+    -webkit-box-sizing: inherit;
+    box-sizing: inherit;
+}
 
 body {
     color: $primary;
     font-family: $cmds-g-font-family;
     margin: 0;
     font-size: $cmds-g-font-size-small * 1px;
+    height: 100%;
+    overflow: auto;
+}
+
+hr {
+    border: 0;
+    border-bottom: 1px dashed $cmds-g-color-grey-100;
+    background: $cmds-g-color-grey-400;
+    margin-bottom: 2rem;
+    margin-top: 2rem;
 }
 
 .c-main {
     display: flex;
 }
 
+.c-anchor-link {
+    color: $primary;
+    text-decoration: none;
+}
+
 .c-nav-logo {
     padding: 2rem;
+    font-size: 1rem;
+    font-weight: bold;
 }
 
 .c-nav-sub {
     color: $primary-light;
+    font-weight: bold;
     font-size: $cmds-g-font-size-2x-small * 1px;
     padding-bottom: 1rem;
 }
 
 $c-nav-size: 15rem;
+
 .c-content {
     margin-left: $c-nav-size;
+    width: calc(100% - #{$c-nav-size});
     padding: 1rem;
+}
+
+.c-section {
+    margin-bottom: 2rem;
 }
 
 .c-tag {
@@ -38,22 +76,17 @@ $c-nav-size: 15rem;
     margin-bottom: 0.5rem;
     margin-top: 0.5rem;
 }
+
 .c-tag-label {
     color: $primary-light;
 }
 
 .c-details {
-    width: 50rem;
-}
-
-h1,
-h2,
-h3 {
-    font-weight: 400;
+    width: 55rem;
+    margin: 0 auto;
 }
 
 .c-nav {
-    padding-top: 1rem;
     background-color: $cmds-g-color-grey-200;
     height: 100vh;
     position: fixed;
@@ -71,7 +104,7 @@ h3 {
     }
 
     li {
-        padding-bottom: 0.5rem;
+        padding: 0.5rem;
     }
 
     a:focus,
@@ -85,4 +118,15 @@ a,
 a:focus,
 a:hover {
     color: $cmds-g-color-blue-600;
+}
+
+.c-props--required {
+    background-color: $cmds-g-color-red-400;
+    border-radius: 5px;
+    color: $cmds-g-color-white;
+    display: inline-block;
+    font-size: 0.7rem;
+    margin-left: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    text-transform: uppercase;
 }

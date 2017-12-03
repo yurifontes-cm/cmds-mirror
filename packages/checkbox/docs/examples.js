@@ -9,5 +9,3 @@ export const examples = [
         source: checkboxExamplesSrc,
     },
 ];
-
-export const description = () => <div>Checkbox Examples</div>;
