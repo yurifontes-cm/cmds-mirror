@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import './Button.scss';
 
 /**
- * The main button that is used as Call to Actions (CTAs) or [form submit buttons](/buttons/form-submit).
+ * The main button that is used as Call to Actions (CTAs) or form submit buttons.
  */
 class Button extends PureComponent {
     static propTypes = {

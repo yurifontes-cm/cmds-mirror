@@ -10,4 +10,4 @@ export const examples = [
     },
 ];
 
-export const description = () => <div>Basic Usage</div>;
+export const description = () => <p>Basic Usage</p>;

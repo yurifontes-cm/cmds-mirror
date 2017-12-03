@@ -5,16 +5,18 @@ import 'prismjs/components/prism-jsx';
 import 'prismjs/themes/prism-tomorrow.css';
 import './CodeBlock.scss';
 
-const CodeBlock = ({ children }) => {
+const CodeBlock = ({children}) => {
     return (
-        <div className="c-codeblock">
-            <pre>
-                <code
-                    dangerouslySetInnerHTML={{
-                        __html: Prism.highlight(children, Prism.languages.jsx),
-                    }}
-                />
-            </pre>
+        <div>
+            <div className="c-codeblock">
+                <pre>
+                    <code
+                        dangerouslySetInnerHTML={{
+                            __html: Prism.highlight(children, Prism.languages.jsx),
+                        }}
+                    />
+                </pre>
+            </div>
         </div>
     );
 };
@@ -26,4 +28,4 @@ CodeBlock.propTypes = {
     children: PropTypes.string.isRequired,
 };
 
-export { CodeBlock };
+export {CodeBlock};

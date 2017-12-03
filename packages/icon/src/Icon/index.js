@@ -12,7 +12,7 @@ class Icon extends PureComponent {
         /** Allows you to choose one of the sizes: 8, 16, 24, 32, 64 for the Icon. */
         size: PropTypes.oneOf(['8', '16', '24', '32', '64']),
         /** Custom SVG content for icon, optional. */
-        svgContent: PropTypes.func,
+        // svgContent: PropTypes.func,
     };
 
     static defaultProps = {
@@ -21,19 +21,19 @@ class Icon extends PureComponent {
     };
 
     render() {
-        const {color, label, svgContent: SvgContent, size} = this.props;
+        const {color, label, size, children} = this.props;
 
         return (
-            <span
+            <svg
                 aria-label={label}
                 className={classNames('cmds-icon', {
                     [`cmds-icon--size-${size}`]: true,
                 })}
+                fill={color}
                 role="img"
-                style={{fill: color}}
             >
-                <SvgContent />
-            </span>
+                {children}
+            </svg>
         );
     }
 }

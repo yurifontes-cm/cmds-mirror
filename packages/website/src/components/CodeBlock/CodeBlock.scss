@@ -1,10 +1,13 @@
 @import '~cmds-tokens/index.scss';
 
 .c-codeblock {
-    background-color: $cmds-g-color-grey-100;
-    padding: 0.5rem;
+    background-color: #282c34;
+    border-radius: 0.5rem;
+    color: $cmds-g-color-white;
+    line-height: 1.5;
+    padding: 1.5rem;
 
     > pre {
-        white-space: word-wrap;
+        white-space: pre-wrap;
     }
 }

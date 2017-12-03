@@ -16,11 +16,11 @@ class Td extends PureComponent {
         /**
          * Alignment of text in a table data cell. The default is **left**.
          */
-        textAlign: PropTypes.bool,
+        textAlign: PropTypes.string,
         /**
          * Vertical alignment of text in a table data cell. The default is **top**.
          */
-        verticalAlign: PropTypes.bool,
+        verticalAlign: PropTypes.string,
     };
 
     static defaultProps = {
