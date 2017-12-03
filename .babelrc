@@ -1,14 +1,7 @@
 {
     "env": {
         "development": {
-            "ignore": [
-                "/_templates/",
-                "/css/",
-                "/constants/test.js",
-                "/utils/test/",
-                "/test/",
-                "**/**/*.spec.{js,jsx}"
-            ]
+            "ignore": ["/_templates/", "/css/", "/constants/test.js", "/utils/test/", "/test/", "**/**/*.spec.{js,jsx}"]
         },
         "test": {
             "plugins": ["transform-class-properties"],
@@ -29,13 +22,7 @@
                 "useBuiltIns": true,
                 "targets": {
                     "uglify": true,
-                    "browsers": [
-                        "Chrome >= 60",
-                        "Safari >= 10",
-                        "iOS >= 10",
-                        "Firefox >= 54",
-                        "Edge >= 15"
-                    ]
+                    "browsers": ["Chrome >= 60", "Safari >= 10", "iOS >= 10", "Firefox >= 54", "Edge >= 15"]
                 }
             }
         ],
@@ -43,6 +30,6 @@
         "flow",
         "stage-3"
     ],
-    "plugins": ["transform-class-properties"],
+    "plugins": ["react-hot-loader/babel", "transform-class-properties"],
     "ignore": ["node_modules/**/*"]
 }

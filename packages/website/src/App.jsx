@@ -1,26 +1,59 @@
-import React, {Component} from 'react';
+import React from 'react';
 import {BrowserRouter as Router, Route, Link} from 'react-router-dom';
 import {docs} from './docs';
 import {ExamplePanel} from './components/ExamplePanel';
+import {ContentErrorBoundary} from './components/ContentErrorBoundary';
+import ReactMarkdown from 'react-markdown';
 import './App.scss';
+import {Table, Th, Td} from '@cmds/table';
 
 const defaultText =
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
 const renderProps = props => {
     return (
         <div>
-            <h1>Props</h1>
-            {Object.keys(props).map((key, index) => {
-                return (
-                    <div key={`props-${index}`}>
-                        {key}
-                        <p>{props[key].description}</p>
-                    </div>
-                );
-            })}
+            <h1 id="props">
+                <a className="c-anchor-link"
+                    href="#props"
+                >
+                    Props
+                </a>
+            </h1>
+            <div>
+                <Table>
+                    <thead>
+                        <tr>
+                            <Th>Name</Th>
+                            <Th>Type</Th>
+                            <Th>Default</Th>
+                            <Th>Description</Th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {Object.keys(props).map((key, index) => {
+                            const {description, defaultValue, required, type} = props[key];
+
+                            return (
+                                <tr key={`tr-${index}`}>
+                                    <Td>
+                                        <code>{`${key} `}</code>
+                                        {required && <span className="c-props--required">required</span>}
+                                    </Td>
+                                    <Td>{type && type.name}</Td>
+                                    <Td>{(defaultValue && defaultValue.value) || '-'}</Td>
+                                    <Td>
+                                        <ReactMarkdown source={description} />
+                                    </Td>
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                </Table>
+            </div>
         </div>
     );
 };
+
 const Content = data => {
     // Set placeholder docs here later instead of empty array
     const {description, name, props} = data;
@@ -29,40 +62,71 @@ const Content = data => {
     return (
         <div className="c-content">
             <div className="c-details">
-                <h1>{name}</h1>
-                <h3>{description || defaultText}</h3>
-                <div className="c-tag">
-                    <label className="c-tag-label">Install: </label>
-                    <code>yarn add @cmds/{name.toLowerCase()}</code>
+                <div className="c-section">
+                    <h1>{name}</h1>
+                    <div>
+                        <ReactMarkdown source={`${description || defaultText}`} />
+                    </div>
                 </div>
-                <div className="c-tag">
-                    <label className="c-tag-label">Source: </label>
-                    <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>Github</a>
+                <div className="c-section">
+                    <div className="c-tag">
+                        <label className="c-tag-label">Install: </label>
+                        <code>yarn add @cmds/{name.toLowerCase()}</code>
+                    </div>
+                    <div className="c-tag">
+                        <label className="c-tag-label">Source: </label>
+                        <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>Github</a>
+                    </div>
                 </div>
-                <h1>Examples</h1>
-                {examples.map((example, index) => {
-                    return (<ExamplePanel {...example}
-                        key={`example-${index}`}
-                    />);
-                })}
-                {props && renderProps(props)}
+                <div className="c-section">
+                    <h1 id="examples">
+                        <a className="c-anchor-link"
+                            href="#examples"
+                        >
+                            Examples
+                        </a>
+                    </h1>
+                    {examples.map((example, index) => {
+                        return (<ExamplePanel {...example}
+                            key={`example-${index}`}
+                                />);
+                    })}
+                </div>
+                <div className="c-section">{props && renderProps(props)}</div>
             </div>
         </div>
     );
 };
+
+const HomeContent = () => {
+    return (
+        <div className="c-content">
+            <div className="c-details">
+                <h1>CMDS</h1>
+                <p>CMDS stands for Campaign Monitor Design Systems. CMDS is also the name of Campaign Monitor's React component library.</p>
+                <p>Join our slack channel #cmds-engineers</p>
+                <h1>Getting Started</h1>
+                <p />
+            </div>
+        </div>
+    );
+};
+
 const App = () => (
     <Router>
         <div className="c-main">
             <div className="c-nav">
-                <div className="c-nav-logo">✳ CMDS</div>
+                <div className="c-nav-logo">
+                    <Link to="/">CMDS</Link>
+                </div>
                 <ul>
                     <div className="c-nav-sub">COMPONENTS</div>
                     {docs.map((x, index) => {
                         return (
-                            <li className="c-nav-item"
+                            <li className="c-nav-item target"
                                 key={`nav-menu-${index}`}
                             >
-                                <Link to={`/${x.name.toLowerCase()}`}>> {x.name}</Link>
+                                <Link to={`/${x.name.toLowerCase()}`}>{x.name}</Link>
                             </li>
                         );
                     })}
@@ -71,15 +135,20 @@ const App = () => (
 
             <Route exact={true}
                 path="/"
+                render={() => <HomeContent />}
             />
             {docs.map((x, index) => {
                 return (
                     <Route
                         key={`route-${index}`}
                         path={`/${x.name.toLowerCase()}`}
-                        render={routeProps => (<Content {...routeProps}
-                            {...x}
-                        />)}
+                        render={routeProps => (
+                            <ContentErrorBoundary>
+                                <Content {...routeProps}
+                                    {...x}
+                                />
+                            </ContentErrorBoundary>
+                        )}
                     />
                 );
             })}

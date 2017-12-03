@@ -1,10 +1,12 @@
 {
     "name": "@cmds/css-core",
-    "version": "1.4.1",
+    "version": "1.5.0",
     "description": "",
     "main": "cmds.css",
     "webpack:entry": "src/index.js",
-    "files": ["cmds.css"],
+    "files": [
+        "cmds.css"
+    ],
     "scripts": {
         "prepublish": "cd ../.. && npm run prepub:css @cmds/css-core",
         "storybook": "cd ../../ && npm run storybook css-core",
