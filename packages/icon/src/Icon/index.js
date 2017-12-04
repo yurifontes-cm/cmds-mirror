@@ -8,6 +8,8 @@ import './Icon.scss';
  */
 class Icon extends PureComponent {
     static propTypes = {
+        /** Allows extension of classnames */
+        className: PropTypes.string,
         /** Allows you to override the existing behaviour of currentColor */
         color: PropTypes.string,
         /** String to describe the Icon */
@@ -26,7 +28,7 @@ class Icon extends PureComponent {
     };
 
     render() {
-        const {color, label, size, viewBox, children} = this.props;
+        const {className, color, label, size, viewBox, children} = this.props;
 
         return (
             <svg
@@ -34,9 +36,8 @@ class Icon extends PureComponent {
                 aria-label={label}
                 className={classNames('cmds-icon', {
                     [`cmds-icon--size-${size}`]: true,
-                })}
+                }, className)}
                 fill={color}
-                role="img"
                 viewBox={viewBox}
             >
                 {children}
