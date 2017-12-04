@@ -203,6 +203,13 @@ $cmds-g-box-shadow-text-input:
     border: 1px double #509cf6;
 }
 
+.CalendarDay--hovered-span {
+    background: #b0d2fb;
+    border: 1px double #509cf6;
+    color: #509cf6;
+}
+
+
 /**
  * Calendar.
  * 1. Needs opacity 0 because the animation fill mode is forwards.
