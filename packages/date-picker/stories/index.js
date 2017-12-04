@@ -60,12 +60,16 @@ function isInclusivelyBeforeDay(a, b) {
 const isOutsideRange = day => !isInclusivelyBeforeDay(day, moment()) || isInclusivelyBeforeDay(day, moment().subtract(2, 'months'));
 const blockFridays = day => moment.weekdays(day.weekday()) === 'Friday';
 
+const today = moment();
+
+const nextWeek = today.add(1, 'week');
+
 storiesOf('RangeDatePicker', module).add('default', () => <RangeDatePicker />);
 
 storiesOf('RangeDatePicker', module).add('set range', () => (
     <RangeDatePicker displayFormat="DD MM YY"
-        initialEndDate={endDate}
-        initialStartDate={startDate}
+        initialEndDate={today}
+        initialStartDate={nextWeek}
         onClose={() => {}}
     />
 ));
