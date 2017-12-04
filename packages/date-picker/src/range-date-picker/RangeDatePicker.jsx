@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import defaultPhrases from 'react-dates/lib/defaultPhrases';
 import momentPropTypes from 'react-moment-proptypes';
-import {DateRangePicker} from 'react-dates';
+import DateRangePicker from 'react-dates/lib/components/DateRangePicker';
 import PropTypes from 'prop-types';
 import {ArrowRightIcon} from '@cmds/icon';
 
@@ -20,9 +20,10 @@ const phraseOverrides = {
     focusStartDate: i18n.datepickerRangeFocusStartDate,
 };
 
-const PrevNextCalendarNavIcon = () => (<ArrowRightIcon className="DayPickerNavigation__icon"
-    size="8"
-                                       />);
+const PrevNextCalendarNavIcon = () => (
+    <ArrowRightIcon className="DayPickerNavigation__icon"
+        size="16"
+    />);
 
 class RangeDatePicker extends Component {
     static propTypes = {

@@ -1,6 +1,10 @@
 @import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
 
+@import '~react-dates/css/variables.scss';
+
+@import '~react-dates/css/styles.scss';
+
 
 /**
  * React dates variables
@@ -102,6 +106,12 @@ $cmds-g-box-shadow-text-input:
     border: 0 !important;
 }
 
+.DateInput__display-text--focused {
+    background: none;
+    border-radius: rem(3);
+    color: $cmds-g-color-blue-500;
+}
+
 .DateInput--with-caret::before,
 .DateInput--with-caret::after,
 .DateRangePickerInput__arrow {
@@ -182,6 +192,16 @@ $cmds-g-box-shadow-text-input:
     cursor: default; // [1]
 }
 
+.CalendarDay--selected-span {
+    background: #cae1fc;
+    border: 1px double #b0d2fb;
+}
+
+.CalendarDay--selected-span.CalendarDay--hovered,
+.CalendarDay--selected-span:active {
+    background: #b0d2fb;
+    border: 1px double #509cf6;
+}
 
 /**
  * Calendar.
@@ -214,6 +234,7 @@ $cmds-g-box-shadow-text-input:
 }
 
 .CalendarDay--hovered {
+    background-color: #b0d2fb;
     transition: 0.2s background linear;
 }
 
@@ -222,12 +243,14 @@ $cmds-g-box-shadow-text-input:
  */
 
 .CalendarDay--selected-span {
-    color: $react-dates-color-primary;
+    color: $cmds-g-color-blue-500;
 }
 
 .CalendarDay--selected-start,
 .CalendarDay--selected-end,
 .CalendarDay--selected {
+    background: $cmds-g-color-blue-500;
+    border: 1px double #509cf6;
     color: $react-dates-color-white;
     font-weight: $cmds-g-font-weight-bold;
 }
@@ -236,8 +259,9 @@ $cmds-g-box-shadow-text-input:
 .CalendarDay--selected-start:active,
 .CalendarDay--selected-end:hover,
 .CalendarDay--selected-end:active {
-    background: $react-dates-color-primary;
+    background: $cmds-g-color-blue-500;
 }
+
 
 /**
  * Blocked dates.

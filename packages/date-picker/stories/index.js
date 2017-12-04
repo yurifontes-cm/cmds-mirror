@@ -8,8 +8,15 @@ import moment from 'moment';
 import {RangeDatePicker} from '../src/index.js';
 import '../../../storybook/common.scss';
 
+const startDate = moment('2017-05-01');
+const endDate = moment('2017-11-01');
+
 storiesOf('RangeDatePicker', module).add('default', () => (
-    <RangeDatePicker displayFormat="DD MM YY"
-        initialStartDate={moment('2017-05-01')}
+    <RangeDatePicker
+        displayFormat="DD MM YY"
+        initialEndDate={endDate}
+        initialStartDate={startDate}
+        isOutsideRange={() => false}
+        onClose={() => {}}
     />
 ));
