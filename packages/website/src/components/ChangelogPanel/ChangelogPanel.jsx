@@ -17,8 +17,6 @@ class ChangelogPanel extends PureComponent {
     componentDidMount() {
         const height = this.divElement.clientHeight;
 
-        console.log(height);
-
         this.setState({height});
     }
 
