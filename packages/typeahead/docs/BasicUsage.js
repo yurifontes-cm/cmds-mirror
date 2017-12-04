@@ -25,10 +25,11 @@ const BasicUsage = () => (
         />
 
         <h2>Error Typeahead</h2>
-        <Typeahead hideLabel={true}
+        <Typeahead errorMessage="I am invalid"
+            hideLabel={true}
+            isInvalid={true}
             items={names}
             items={['jimmy', 'bob', 'john']}
-            validationError="I am invalid please help"
         />
 
         <h2>Disabled</h2>

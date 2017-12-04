@@ -9,6 +9,3 @@ export const examples = [
         source: headingStylesSrc,
     },
 ];
-
-export const description = () => <div>Heading Styles</div>;
-

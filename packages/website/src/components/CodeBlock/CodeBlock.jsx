@@ -8,7 +8,6 @@ import './CodeBlock.scss';
 const CodeBlock = ({children}) => {
     return (
         <div>
-            <h1>Source code</h1>
             <div className="c-codeblock">
                 <pre>
                     <code

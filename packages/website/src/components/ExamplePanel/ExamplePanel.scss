@@ -1,5 +1,14 @@
-.c-title {
-}
+@import '~@cmds/css-tokens/index';
 .c-example {
-    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.c-example-title {
+    border-bottom: 1px solid $cmds-g-color-grey-400;
+    margin-bottom: 1rem;
+}
+
+.c-example-content {
+    padding-bottom: 2rem;
+    padding-top: 0.5rem;
 }
