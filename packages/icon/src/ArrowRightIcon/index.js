@@ -1,5 +1,4 @@
 import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
 import {Icon} from '../Icon';
 
 /* eslint-disable max-len */

@@ -9,5 +9,3 @@ export const examples = [
         source: basicUsageSrc,
     },
 ];
-
-export const description = () => <p>Basic Usage</p>;

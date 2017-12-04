@@ -9,5 +9,3 @@ export const examples = [
         source: tableStylesSrc,
     },
 ];
-
-export const description = () => <div>Table Styles</div>;

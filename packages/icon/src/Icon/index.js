@@ -3,6 +3,9 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Icon.scss';
 
+/**
+ * Icon package which contains base 'Icon' component and other importable premade icon components.
+ */
 class Icon extends PureComponent {
     static propTypes = {
         /** Allows you to override the existing behaviour of currentColor */
