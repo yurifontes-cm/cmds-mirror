@@ -2,6 +2,7 @@ import React from 'react';
 import {BrowserRouter as Router, Route, Link} from 'react-router-dom';
 import {docs} from './docs';
 import {ExamplePanel} from './components/ExamplePanel';
+import {ChangelogPanel} from './components/ChangelogPanel';
 import {ContentErrorBoundary} from './components/ContentErrorBoundary';
 import ReactMarkdown from 'react-markdown';
 import './App.scss';
@@ -62,6 +63,9 @@ const Content = data => {
     // Set placeholder docs here later instead of empty array
     const {description, name, props} = data;
     const examples = data.example ? require(`../../${name.toLowerCase()}/docs/examples.js`).examples : [];
+    const changelog = data.changelog ?
+        require(`!raw-loader!../../${name.toLowerCase()}/docs/CHANGELOG.md`) :
+        'No changelog found. Please add `CHANGELOG.md` into the docs folder.';
 
     return (
         <div className="c-content">
@@ -87,6 +91,16 @@ const Content = data => {
                         <label className="c-tag-label">Source: </label>
                         <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>Github</a>
                     </div>
+                </div>
+                <div className="c-section">
+                    <h1 id="changelog">
+                        <a className="c-anchor-link"
+                            href="#changelog"
+                        >
+                            Changelog
+                        </a>
+                    </h1>
+                    {data.changelog && <ChangelogPanel source={changelog} />}
                 </div>
                 <div className="c-section">
                     <h1 id="examples">

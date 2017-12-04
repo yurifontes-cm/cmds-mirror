@@ -17,6 +17,7 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/css-core": "^1.5.0",
+    "@cmds/css-internal": "^0.1.1",
     "@cmds/table": "^1.0.1",
     "babel-core": "^6.26.0",
     "babel-preset-env": "^1.6.1",
