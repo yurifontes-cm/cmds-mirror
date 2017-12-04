@@ -3,6 +3,10 @@
    ========================================================================= */
 
 
+/**
+ * Screen visuality.
+ */
+
 // Prevent an element from being displayed.
 %screen-hide {
     border: 0;
@@ -31,7 +35,11 @@
     visibility: hidden;
 }
 
-// Clear fix for containers of floated elements
+/**
+ * Clear-fix.
+ * For containers of floated elements.
+ */
+
 %clearfix {
     *zoom: 1;
 
@@ -47,7 +55,10 @@
     }
 }
 
-// Animation
+/**
+ * Animation.
+ */
+
 %cmds-g-animation-slight-fade {
     animation: $cmds-g-animation-slight-fade;
 }

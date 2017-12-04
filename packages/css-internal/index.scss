@@ -2,7 +2,7 @@
 
 
 /* ============================================================================
-   SETTINGS
+   CSS INTERNAL
    ========================================================================= */
 
 
@@ -25,22 +25,22 @@
  * Tokens should be imported eailer than utils.
  */
 
-@import 'imports/base';
+@import 'imports/tokens/base';
+@import 'imports/tokens/color';
+@import 'imports/tokens/typography';
+@import 'imports/tokens/spacing';
+@import 'imports/tokens/breakpoints';
+@import 'imports/tokens/hidpi';
+@import 'imports/tokens/grid';
+@import 'imports/tokens/animation';
+@import 'imports/tokens/opacity';
+@import 'imports/tokens/form';
 
-@import 'imports/color';
 
-@import 'imports/typography';
+/**
+ * CMDS global utilities (mixins, functions and placeholders).
+ */
 
-@import 'imports/spacing';
-
-@import 'imports/breakpoints';
-
-@import 'imports/hidpi';
-
-@import 'imports/grid';
-
-@import 'imports/animation';
-
-@import 'imports/opacity';
-
-@import 'imports/form';
+@import 'imports/utilities/functions';
+@import 'imports/utilities/mixins';
+@import 'imports/utilities/placeholders';
