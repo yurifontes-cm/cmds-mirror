@@ -1,6 +1,3 @@
-// We import the scss to the main icon index rather than each individual to reduce duplication on import.
-import './Icon.scss';
-
 import {AddIcon} from './AddIcon';
 export {AddIcon};
 
@@ -18,6 +15,9 @@ export {CloseCircleIcon};
 
 import {CloseIcon} from './CloseIcon';
 export {CloseIcon};
+
+import {Icon} from './Icon';
+export {Icon};
 
 import {RemoveIcon} from './RemoveIcon';
 export {RemoveIcon};

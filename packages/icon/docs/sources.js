@@ -1,6 +1,3 @@
 const path = require('path');
 
-module.exports = [
-    { name: 'AddIcon', file: path.join(__dirname, '../src/AddIcon/index.js') },
-    { name: 'ArrowDownIcon', file: path.join(__dirname, '../src/ArrowDownIcon/index.js') },
-];
+module.exports = [{name: 'Icon', file: path.join(__dirname, '../src/Icon/index.js')}];

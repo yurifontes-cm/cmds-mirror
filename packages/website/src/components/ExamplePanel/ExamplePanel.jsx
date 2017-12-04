@@ -4,11 +4,12 @@ import './ExamplePanel.scss';
 
 const ExamplePanel = ({title, render: ExampleRender, source}) => {
     return (
-        <div>
-            <div className="c-example">
+        <div className="c-example">
+            <h2 className="c-example-title">{title}</h2>
+            <div className="c-example-content">
                 <ExampleRender />
             </div>
-            <CodeBlock>{source}</CodeBlock>
+            {source && <CodeBlock>{source}</CodeBlock>}
         </div>
     );
 };
