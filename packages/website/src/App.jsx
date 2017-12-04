@@ -89,7 +89,7 @@ const Content = data => {
                     {examples.map((example, index) => {
                         return (<ExamplePanel {...example}
                             key={`example-${index}`}
-                        />);
+                                />);
                     })}
                 </div>
                 <div className="c-section">{props && renderProps(props)}</div>

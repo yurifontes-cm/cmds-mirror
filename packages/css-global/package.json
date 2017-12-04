@@ -1,6 +1,6 @@
 {
-    "name": "@cmds/css-core",
-    "version": "1.5.0",
+    "name": "@cmds/css-global",
+    "version": "1.6.0",
     "description": "",
     "main": "cmds.css",
     "webpack:entry": "src/index.js",
@@ -8,8 +8,8 @@
         "cmds.css"
     ],
     "scripts": {
-        "prepublish": "cd ../.. && npm run prepub:css @cmds/css-core",
-        "storybook": "cd ../../ && npm run storybook css-core",
+        "prepublish": "cd ../.. && npm run prepub:css @cmds/css-global",
+        "storybook": "cd ../../ && npm run storybook css-global",
         "build-storybook": "build-storybook"
     },
     "publishConfig": {

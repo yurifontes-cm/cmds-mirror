@@ -1,0 +1,84 @@
+/**
+ * Inner spacing, applies padding
+ */
+
+.cmds-spacing--inner-x-small {
+    padding: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-spacing--inner-small {
+    padding: rem($cmds-g-spacing-small);
+}
+
+.cmds-spacing--inner-large {
+    padding: rem($cmds-g-spacing-large);
+}
+
+.cmds-spacing--inner-x-large {
+    padding: rem($cmds-g-spacing-x-large);
+}
+
+.cmds-spacing--inner-2x-large {
+    padding: rem($cmds-g-spacing-2x-large);
+}
+
+.cmds-spacing--inner-3x-large {
+    padding: rem($cmds-g-spacing-3x-large);
+}
+
+.cmds-spacing--inner-4x-large {
+    padding: rem($cmds-g-spacing-4x-large);
+}
+
+.cmds-spacing--inner-5x-large {
+    padding: rem($cmds-g-spacing-5x-large);
+}
+
+/**
+ * Outer spacing - applies margin bottom to the component
+ */
+
+.cmds-spacing--outer-x-small {
+    margin-bottom: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-spacing--outer-small {
+    margin-bottom: rem($cmds-g-spacing-small);
+}
+
+.cmds-spacing--outer-large {
+    margin-bottom: rem($cmds-g-spacing-large);
+}
+
+.cmds-spacing--outer-x-large {
+    margin-bottom: rem($cmds-g-spacing-x-large);
+}
+
+.cmds-spacing--outer-2x-large {
+    margin-bottom: rem($cmds-g-spacing-2x-large);
+}
+
+.cmds-spacing--outer-3x-large {
+    margin-bottom: rem($cmds-g-spacing-3x-large);
+}
+
+.cmds-spacing--outer-4x-large {
+    margin-bottom: rem($cmds-g-spacing-4x-large);
+}
+
+.cmds-spacing--outer-5x-large {
+    margin-bottom: rem($cmds-g-spacing-5x-large);
+}
+
+/**
+ * Auto spacing - Applies a margin to all children
+ * Currently this only supports two sizes.
+ */
+
+.cmds-spacing--auto > * + * {
+    margin-top: rem($cmds-g-spacing);
+}
+
+.cmds-spacing--auto-large > * + * {
+    margin-top: rem($cmds-g-spacing-large);
+}

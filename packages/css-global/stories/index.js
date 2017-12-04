@@ -1,0 +1,213 @@
+import React from 'react';
+
+import {storiesOf} from '@storybook/react';
+import {action} from '@storybook/addon-actions';
+import {linkTo} from '@storybook/addon-links';
+
+import '../src/index.scss';
+
+const BackgroundElement = ({bgcolor = '#666', color = '#fff', children}) => <div style={{backgroundColor: bgcolor, color}}>{children}</div>;
+
+const BorderElement = ({color = '#666', children}) => (
+    <div style={{border: `1px solid ${color}`, backgroundColor: '#fff', color}}>{children}</div>
+);
+
+storiesOf('Spacing', module).add('Inner x-small', () => (
+    <BackgroundElement>
+        <div className="cmds-spacing--inner-x-small">
+            <BorderElement>Inner x-small</BorderElement>
+        </div>
+    </BackgroundElement>
+));
+
+storiesOf('Spacing', module).add('Inner small', () => (
+    <BackgroundElement>
+        <div className="cmds-spacing--inner-small">
+            <BorderElement>Inner small</BorderElement>
+        </div>
+    </BackgroundElement>
+));
+
+storiesOf('Spacing', module).add('Inner large', () => (
+    <BackgroundElement>
+        <div className="cmds-spacing--inner-large">
+            <BorderElement>Inner large</BorderElement>
+        </div>
+    </BackgroundElement>
+));
+
+storiesOf('Spacing', module).add('Inner x-large', () => (
+    <BackgroundElement>
+        <div className="cmds-spacing--inner-x-large">
+            <BorderElement>Inner x-large</BorderElement>
+        </div>
+    </BackgroundElement>
+));
+
+storiesOf('Spacing', module).add('Inner 2x-large', () => (
+    <BackgroundElement>
+        <div className="cmds-spacing--inner-2x-large">
+            <BorderElement>Inner 2x-large</BorderElement>
+        </div>
+    </BackgroundElement>
+));
+
+storiesOf('Spacing', module).add('Inner 3x-large', () => (
+    <BackgroundElement>
+        <div className="cmds-spacing--inner-3x-large">
+            <BorderElement>Inner 3x-large</BorderElement>
+        </div>
+    </BackgroundElement>
+));
+
+storiesOf('Spacing', module).add('Inner 4x-large', () => (
+    <BackgroundElement>
+        <div className="cmds-spacing--inner-4x-large">
+            <BorderElement>Inner 4x-large</BorderElement>
+        </div>
+    </BackgroundElement>
+));
+
+storiesOf('Spacing', module).add('Inner 5x-large', () => (
+    <BackgroundElement>
+        <div className="cmds-spacing--inner-5x-large">
+            <BorderElement>Inner 5x-large</BorderElement>
+        </div>
+    </BackgroundElement>
+));
+
+storiesOf('Spacing', module).add('Outer x-small', () => (
+    <div>
+        <div className="cmds-spacing--outer-x-small">
+            <BackgroundElement>Outer Spacing x small</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-x-small">
+            <BackgroundElement>Outer Spacing x small</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-x-small">
+            <BackgroundElement>Outer Spacing x small</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Spacing', module).add('Outer small', () => (
+    <div>
+        <div className="cmds-spacing--outer-small">
+            <BackgroundElement>Outer Spacing small</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-small">
+            <BackgroundElement>Outer Spacing small</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-small">
+            <BackgroundElement>Outer Spacing small</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Spacing', module).add('Outer large', () => (
+    <div>
+        <div className="cmds-spacing--outer-large">
+            <BackgroundElement>Outer Spacing large</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-large">
+            <BackgroundElement>Outer Spacing large</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-large">
+            <BackgroundElement>Outer Spacing large</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Spacing', module).add('Outer x-large', () => (
+    <div>
+        <div className="cmds-spacing--outer-x-large">
+            <BackgroundElement>Outer Spacing x-large</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-x-large">
+            <BackgroundElement>Outer Spacing x-large</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-x-large">
+            <BackgroundElement>Outer Spacing x-large</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Spacing', module).add('Outer 2x-large', () => (
+    <div>
+        <div className="cmds-spacing--outer-2x-large">
+            <BackgroundElement>Outer Spacing 2x-large</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-2x-large">
+            <BackgroundElement>Outer Spacing 2x-large</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-2x-large">
+            <BackgroundElement>Outer Spacing 2x-large</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Spacing', module).add('Outer 3x-large', () => (
+    <div>
+        <div className="cmds-spacing--outer-3x-large">
+            <BackgroundElement>Outer Spacing 3x-large</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-3x-large">
+            <BackgroundElement>Outer Spacing 3x-large</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-3x-large">
+            <BackgroundElement>Outer Spacing 3x-large</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Spacing', module).add('Outer 4x-large', () => (
+    <div>
+        <div className="cmds-spacing--outer-4x-large">
+            <BackgroundElement>Outer Spacing 4x-large</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-4x-large">
+            <BackgroundElement>Outer Spacing 4x-large</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-4x-large">
+            <BackgroundElement>Outer Spacing 4x-large</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Spacing', module).add('Outer 5x-large', () => (
+    <div>
+        <div className="cmds-spacing--outer-5x-large">
+            <BackgroundElement>Outer Spacing 5x-large</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-5x-large">
+            <BackgroundElement>Outer Spacing 5x-large</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer-5x-large">
+            <BackgroundElement>Outer Spacing 5x-large</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Spacing', module).add('Spacing auto', () => (
+    <div className="cmds-spacing--auto">
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+    </div>
+));
+
+storiesOf('Spacing', module).add('Spacing auto large', () => (
+    <div className="cmds-spacing--auto-large">
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+        <BackgroundElement>Spacing Auto</BackgroundElement>
+    </div>
+));
