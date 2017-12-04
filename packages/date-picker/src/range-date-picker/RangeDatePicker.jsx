@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {PureComponent} from 'react';
 import defaultPhrases from 'react-dates/lib/defaultPhrases';
 import momentPropTypes from 'react-moment-proptypes';
 import DateRangePicker from 'react-dates/lib/components/DateRangePicker';
@@ -25,7 +25,7 @@ const PrevNextCalendarNavIcon = () => (
         size="16"
     />);
 
-class RangeDatePicker extends Component {
+class RangeDatePicker extends PureComponent {
     static propTypes = {
         /**
          * The format of the start and end date's inputs, the value must match the tokens found
