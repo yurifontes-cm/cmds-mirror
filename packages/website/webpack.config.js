@@ -55,7 +55,7 @@ module.exports = function (env = 'dev') {
             mainFields: ['cmds:components', 'module', 'main'],
         },
         module: {
-            loaders: [
+            rules: [
                 {
                     test: /\.jsx?$/,
                     loader: 'babel-loader',
