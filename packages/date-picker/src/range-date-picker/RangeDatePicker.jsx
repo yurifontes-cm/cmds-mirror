@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './DatePicker.scss';
 
-class DatePicker extends PureComponent {
+class RangeDatePicker extends PureComponent {
     static propTypes = {
         /** Some prop you should define and write about for documentation */
         someProp: PropTypes.string,
@@ -24,4 +24,4 @@ class DatePicker extends PureComponent {
     }
 }
 
-export {DatePicker};
+export {RangeDatePicker};

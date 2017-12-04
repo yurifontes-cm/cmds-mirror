@@ -1,10 +1,10 @@
 import expect from 'expect';
 import {mount, shallow} from 'enzyme';
 import React from 'react';
-import { DatePicker } from './DatePicker';
+import {RangeDatePicker} from './RangeDatePicker';
 
-describe('DatePicker', () => {
+describe('RangeDatePicker', () => {
     it('should work', () => {
         expect(true).toBe(true);
-    })
+    });
 });
