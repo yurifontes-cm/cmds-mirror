@@ -1,22 +1,133 @@
 import React, {PureComponent} from 'react';
+import defaultPhrases from 'react-dates/lib/defaultPhrases';
+import momentPropTypes from 'react-moment-proptypes';
+import {DateRangePicker} from 'react-dates';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import {ArrowRightIcon} from '@cmds/icon';
 import '../DatePicker.scss';
+
+const i18n = {
+    datepickerRangeEndDate: ({date}) => `Choose ${date} as your end date.`,
+    datepickerRangeEndDatePlaceholderText: 'End date',
+    datepickerRangeFocusStartDate: 'Interact with the calendar and add the start date for your filter.',
+    datepickerRangeStartDate: ({date}) => `Choose ${date} as your start date.`,
+    datepickerRangeStartDatePlaceholderText: 'Start date',
+};
+
+const phraseOverrides = {
+    ...defaultPhrases,
+    chooseAvailableEndDate: i18n.datepickerRangeEndDate,
+    chooseAvailableStartDate: i18n.datepickerRangeStartDate,
+    focusStartDate: i18n.datepickerRangeFocusStartDate,
+};
+
+const PrevNextCalendarNavIcon = () => <ArrowRightIcon size="8"
+className="DayPickerNavigation__icon" />;
 
 class RangeDatePicker extends PureComponent {
     static propTypes = {
-        /** Some prop you should define and write about for documentation */
-        someProp: PropTypes.string,
+        /**
+         * The format of the start and end date's inputs, the value must match the tokens found
+         * [here](http://momentjs.com/docs/#/parsing/string-format).
+         */
+        displayFormat: PropTypes.oneOfType([PropTypes.string, PropTypes.func]),
+        /**
+         * The initial start date, the value must be a valid [Moment.js](http://momentjs.com/) construct. Use this when you need to set a
+         * default range.
+         */
+        initialEndDate: momentPropTypes.momentObj,
+        /**
+         * The initial end date, the value must be a valid [Moment.js](http://momentjs.com/) construct. Use this when you need to set a default
+         * range.
+         */
+        initialStartDate: momentPropTypes.momentObj,
     };
 
     static defaultProps = {
-        someProp: 'yep',
+        displayFormat: 'D MMM YYYY',
+    };
+
+    static defaultProps;
+
+    constructor(props) {
+        super(props);
+
+        const {initialStartDate, initialEndDate} = this.props;
+
+        this.onDatesChange = this.onDatesChange.bind(this);
+        this.onFocusChange = this.onFocusChange.bind(this);
+        this.state = {
+            endDate: initialEndDate,
+            focusedInput: null,
+            startDate: initialStartDate,
+        };
+    }
+
+    onDatesChange({endDate, startDate}) {
+        this.setState({
+            endDate,
+            startDate,
+        });
+    }
+
+    onFocusChange(focusedInput) {
+        this.setState({
+            focusedInput,
+        });
     }
 
     render() {
+        const {endDate, focusedInput, startDate} = this.state;
+        const {
+            displayFormat,
+            initialStartDate,
+            initialEndDate,
+            // Block consumer from using the following props…
+            /* eslint-disable react/prop-types */
+            anchorDirection,
+            customCloseIcon,
+            customInputIcon,
+            enableOutsideDays,
+            endDatePlaceholderText,
+            keepOpenOnDateSelect,
+            horizontalMargin,
+            isRTL,
+            monthFormat,
+            numberOfMonths,
+            orientation,
+            phrases,
+            reopenPickerOnClearDates,
+            renderCalendarInfo,
+            renderDay,
+            screenReaderInputMessage,
+            showClearDates,
+            showDefaultInputIcon,
+            startDatePlaceholderText,
+            withPortal,
+            withFullScreenPortal,
+            /* eslint-enable react/prop-types */
+            ...props
+        } = this.props;
 
         return (
-            <div>Wat</div>
+            <DateRangePicker
+                {...props}
+                customArrowIcon={null}
+                displayFormat={displayFormat}
+                endDate={endDate}
+                endDatePlaceholderText={i18n.datepickerRangeEndDatePlaceholderText}
+                focusedInput={focusedInput}
+                hideKeyboardShortcutsPanel={true}
+                minimumNights={props.minimumNights || 0}
+                navNext={<PrevNextCalendarNavIcon />}
+                navPrev={<PrevNextCalendarNavIcon />}
+                onDatesChange={this.onDatesChange}
+                onFocusChange={this.onFocusChange}
+                phrases={phraseOverrides}
+                readOnly={true}
+                startDate={startDate}
+                startDatePlaceholderText={i18n.datepickerRangeStartDatePlaceholderText}
+            />
         );
     }
 }
