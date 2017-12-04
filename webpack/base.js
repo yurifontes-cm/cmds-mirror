@@ -91,12 +91,14 @@ module.exports = function(env = 'dev') {
         },
 
         plugins: [
-            new BundleAnalyzerPlugin({
-                analyzerMode: 'static',
-                logLevel: 'silent',
-                openAnalyzer: ifDev,
-                reportFilename: 'js-bundle.html',
-            }),
+            ifDev(
+                new BundleAnalyzerPlugin({
+                    analyzerMode: 'static',
+                    logLevel: 'silent',
+                    openAnalyzer: false,
+                    reportFilename: 'js-bundle.html',
+                })
+            ),
             new ExtractTextWebpackPlugin(fileHash('contenthash', 'css')),
 
             new webpack.DefinePlugin({
