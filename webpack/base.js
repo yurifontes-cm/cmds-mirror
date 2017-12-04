@@ -4,6 +4,7 @@ const package = require(path.join(process.cwd(), 'package.json'));
 const ExtractTextWebpackPlugin = require('extract-text-webpack-plugin');
 const {getIfUtils, removeEmpty} = require('webpack-config-utils');
 const autoprefixer = require('autoprefixer');
+const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
@@ -76,6 +77,7 @@ module.exports = function(env = 'dev') {
         externals: {
             react: 'react',
             'react-dom': 'react-dom',
+            moment: 'moment'
         },
 
         resolve: {
@@ -90,6 +92,12 @@ module.exports = function(env = 'dev') {
         },
 
         plugins: [
+            new BundleAnalyzerPlugin({
+                analyzerMode: 'static',
+                logLevel: 'silent',
+                openAnalyzer: true,
+                reportFilename: 'js-bundle.html',
+            }),
             new ExtractTextWebpackPlugin(fileHash('contenthash', 'css')),
 
             new webpack.DefinePlugin({
