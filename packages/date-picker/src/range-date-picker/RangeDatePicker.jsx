@@ -4,7 +4,6 @@ import momentPropTypes from 'react-moment-proptypes';
 import {DateRangePicker} from 'react-dates';
 import PropTypes from 'prop-types';
 import {ArrowRightIcon} from '@cmds/icon';
-import '../DatePicker.scss';
 
 const i18n = {
     datepickerRangeEndDate: ({date}) => `Choose ${date} as your end date.`,
@@ -21,8 +20,8 @@ const phraseOverrides = {
     focusStartDate: i18n.datepickerRangeFocusStartDate,
 };
 
-const PrevNextCalendarNavIcon = () => <ArrowRightIcon size="8"
-className="DayPickerNavigation__icon" />;
+const PrevNextCalendarNavIcon = () => (<ArrowRightIcon size="8"
+className="DayPickerNavigation__icon" />);
 
 class RangeDatePicker extends PureComponent {
     static propTypes = {
