@@ -23,9 +23,7 @@
         "react": "^16.0.0"
     },
     "devDependencies": {
-        "@cmds/css-tokens": "*",
-        "@cmds/css-mixins": "*",
-        "@cmds/css-core": "*",
+        "@cmds/css-internal": "*",
         "prop-types": "^15.6.0"
     }
 }
