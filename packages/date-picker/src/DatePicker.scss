@@ -1,9 +1,8 @@
 @import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
-
+@import '~react-dates/css/styles.scss';
 @import '~react-dates/css/variables.scss';
 
-@import '~react-dates/css/styles.scss';
 
 
 /**
@@ -26,6 +25,10 @@ $react-dates-color-secondary: $react-dates-color-primary;
 
 // Generic white
 $react-dates-color-white: $cmds-g-color-white;
+
+$react-dates-day-hovered-background: #f2f3f5;
+
+$react-dates-day-hovered-border-color: #e0e3e9;
 
 // Generic greys 
 $react-dates-color-gray: $cmds-g-color-text;
@@ -86,6 +89,19 @@ $cmds-g-box-shadow-text-input:
     inset 0 2px 0 0 rgba($cmds-g-color-grey-700, 0.1),
     inset 0 0 0 1px $cmds-g-color-grey-300,
     0 1px 0 0 $cmds-g-color-white;
+
+
+.CalendarDay--hovered-span {
+    background: $cmds-g-color-blue-200;
+    border: 1px double $cmds-g-color-blue-500;
+    color: $cmds-g-color-blue-500;
+}
+
+.CalendarDay--selected-span {
+    background: $cmds-g-color-blue-100;
+    border: 1px double $cmds-g-color-blue-200;
+    color: $cmds-g-color-blue-500;
+}
 
 /**
  * Resets.
@@ -192,21 +208,10 @@ $cmds-g-box-shadow-text-input:
     cursor: default; // [1]
 }
 
-.CalendarDay--selected-span {
-    background: #cae1fc;
-    border: 1px double #b0d2fb;
-}
-
 .CalendarDay--selected-span.CalendarDay--hovered,
 .CalendarDay--selected-span:active {
-    background: #b0d2fb;
-    border: 1px double #509cf6;
-}
-
-.CalendarDay--hovered-span {
-    background: #b0d2fb;
-    border: 1px double #509cf6;
-    color: #509cf6;
+    background: $cmds-g-color-blue-200;
+    border: 1px double $cmds-g-color-blue-500;
 }
 
 
@@ -241,7 +246,9 @@ $cmds-g-box-shadow-text-input:
 }
 
 .CalendarDay--hovered {
-    background-color: #b0d2fb;
+    background: $react-dates-day-hovered-background;
+    border: 1px double $react-dates-day-hovered-border-color;
+    color: inherit;
     transition: 0.2s background linear;
 }
 
@@ -249,15 +256,11 @@ $cmds-g-box-shadow-text-input:
  * Selected dates.
  */
 
-.CalendarDay--selected-span {
-    color: $cmds-g-color-blue-500;
-}
-
 .CalendarDay--selected-start,
 .CalendarDay--selected-end,
 .CalendarDay--selected {
     background: $cmds-g-color-blue-500;
-    border: 1px double #509cf6;
+    border: 1px double $cmds-g-color-blue-500;
     color: $react-dates-color-white;
     font-weight: $cmds-g-font-weight-bold;
 }
