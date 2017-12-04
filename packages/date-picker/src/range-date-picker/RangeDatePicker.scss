@@ -1,16 +1,6 @@
 @import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
 
-/**
- *  DatePicker
- */
-
- /**
- * Tokens.
- *
- * Vendor tokens can be found here: `styles/tokens/_vendor.scss`.
- */
-
 $c-datepicker-range-font-size: $cmds-g-font-size-small;
 
 $c-datepicker-range-font-size-large: $cmds-g-font-size;
@@ -64,20 +54,34 @@ $c-datepicker-range-prev-next-icon-dimensions: 16;
  * Date inputs.
  */
 
+$cmds-g-box-shadow-active: inset 0 0 0 1px $cmds-g-color-blue-500,
+                      0 0 0 2px rgba($cmds-g-color-blue-500, 0.25);
+
+
+$cmds-g-box-shadow-text-input-select-focus:
+    inset 0 0 0 0 rgba($cmds-g-color-white, 0),
+    $g-box-shadow-active;
+
+$cmds-g-box-shadow-text-input:
+    inset 0 2px 0 0 rgba($cmds-g-color-grey-700, 0.1),
+    inset 0 0 0 1px $cmds-g-color-grey-300,
+    0 1px 0 0 $cmds-g-color-white;
+
+
 .DateRangePickerInput {
     background-color: $cmds-g-color-white;
     border: 0;
     border-radius: rem(3);
-    box-shadow: $g-box-shadow-text-input;
+    box-shadow: $cmds-g-box-shadow-text-input;
     color: $cmds-g-color-text;
-    font-size: rem($g-form-font-size);
+    font-size: rem($g-form-font-size);  // TODO: replace
     min-height: rem($g-form-text-input-select-height); // [1]
     outline: 0; // [2]
-    padding: rem($g-form-text-input-select-padding-ends)
-             rem($g-form-text-input-select-padding-sides);
+    padding: rem($g-form-text-input-select-padding-ends)  // TODO: replace
+             rem($g-form-text-input-select-padding-sides);  // TODO: replace
 
     &:focus-within {
-        box-shadow: $g-box-shadow-text-input-select-focus; // TODO: replace
+        box-shadow: $cmds-g-box-shadow-text-input-select-focus;
     }
 }
 
@@ -129,17 +133,17 @@ $c-datepicker-range-prev-next-icon-dimensions: 16;
  */
 
 .DateRangePicker__picker {
-    @include animation-slight-fade-start-props;
-    animation: $g-animation-slight-fade;
+    @include animation-slight-fade-start-props;  // TODO: replace
+    animation: $g-animation-slight-fade;  // TODO: replace
     font-size: rem($c-datepicker-range-font-size);
-    margin-top: rem($g-shared-dropdown-overlay-gutter);
+    margin-top: rem($g-shared-dropdown-overlay-gutter);  // TODO: replace
     top: 100%;
 }
 
 @include animation-slight-fade-keyframes;
 
 .DayPicker--horizontal {
-    @include styled-container;
+    @include styled-container;  // TODO: replace
 }
 
 .DayPicker__week-header {
@@ -199,7 +203,7 @@ $c-datepicker-range-prev-next-icon-dimensions: 16;
 .DayPickerNavigation--horizontal .DayPickerNavigation__prev,
 .DayPickerNavigation--horizontal .DayPickerNavigation__next {
     color: $react-dates-color-gray-light;
-    padding: rem($g-a11y-tap-target); // [1]
+    padding: rem($g-a11y-tap-target); // [1]  // TODO: replace
     top: 9px;
 }
 

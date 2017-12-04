@@ -1,3 +1,3 @@
-import {DatePicker} from './DatePicker';
+import {RangeDatePicker} from './range-date-picker/RangeDatePicker';
 
-export {DatePicker};
+export {RangeDatePicker};
