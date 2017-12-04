@@ -1,0 +1,46 @@
+@charset 'UTF-8';
+
+
+/* ============================================================================
+   CSS INTERNAL
+   ========================================================================= */
+
+
+/**
+ * CMDS global settings (SASS variables).
+ *
+ * All settings start with a global namespace: `$cmds` followed by one hyphen,
+ * like this:
+ *
+ * $cmds-
+ *
+ * "Global" settings include a letter "g" to easily identify them, like so:
+ *
+ * $cmds-g-
+ *
+ * The `$cmds` namespace prevents your project settings and CMDS's settings
+ * from clashing with each other, and allows you to easily see what is coming
+ * from CMDS and what isn't.
+ *
+ * Tokens should be imported eailer than utils.
+ */
+
+@import 'imports/tokens/base';
+@import 'imports/tokens/color';
+@import 'imports/tokens/typography';
+@import 'imports/tokens/spacing';
+@import 'imports/tokens/breakpoints';
+@import 'imports/tokens/hidpi';
+@import 'imports/tokens/grid';
+@import 'imports/tokens/animation';
+@import 'imports/tokens/opacity';
+@import 'imports/tokens/form';
+
+
+/**
+ * CMDS global utilities (mixins, functions and placeholders).
+ */
+
+@import 'imports/utilities/functions';
+@import 'imports/utilities/mixins';
+@import 'imports/utilities/placeholders';

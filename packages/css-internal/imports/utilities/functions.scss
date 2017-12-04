@@ -1,0 +1,26 @@
+/* ============================================================================
+   FUNCTIONS (GLOBAL)
+   ========================================================================= */
+
+
+/**
+ * Convert a pixel value to REM units.
+ *
+ * Usage:
+ * font-size: rem(18);
+ */
+
+@function rem($pixel) {
+    @return $pixel / $cmds-g-base-number * 1rem;
+}
+
+/**
+ * Convert a pixel value to EM units.
+ *
+ * Usage:
+ * font-size: em(18);
+ */
+
+@function em($pixel) {
+    @return $pixel / $cmds-g-base-number * 1em;
+}

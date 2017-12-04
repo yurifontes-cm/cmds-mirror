@@ -1,0 +1,30 @@
+{
+    "name": "@cmds/css-internal",
+    "version": "0.1.0",
+    "description": "",
+    "main": "dist",
+    "scripts": {
+        "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "prepublish": "cd ../.. && npm run prepub @cmds/css-internal",
+        "storybook": "cd ../../ && npm run storybook css-internal",
+        "build-storybook": "build-storybook"
+    },
+    "files": [
+        "dist"
+    ],
+    "cmds:component": "css-internal",
+    "webpack:entry": "src/index.js",
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {},
+    "peerDependencies": {
+        "react": "^16.0.0"
+    },
+    "devDependencies": {
+        "prop-types": "^15.6.0"
+    }
+}
