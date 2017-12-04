@@ -1,7 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import './DatePicker.scss';
+import '../DatePicker.scss';
 
 class RangeDatePicker extends PureComponent {
     static propTypes = {
@@ -14,12 +14,9 @@ class RangeDatePicker extends PureComponent {
     }
 
     render() {
-        const {children} = this.props;
 
         return (
-            <div>
-                {children}
-            </div>
+            <div>Wat</div>
         );
     }
 }

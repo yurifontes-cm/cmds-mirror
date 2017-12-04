@@ -1,18 +1,87 @@
 @import '~@cmds/css-tokens/index';
 @import '~@cmds/css-mixins/index';
 
-$c-datepicker-range-font-size: $cmds-g-font-size-small;
 
-$c-datepicker-range-font-size-large: $cmds-g-font-size;
+/**
+ * React dates variables
+ */
 
-$c-datepicker-range-input-seperator-spacing: 2;
+// Selected date colours
+$react-dates-color-primary: $cmds-g-color-blue-500;
 
-$c-datepicker-range-prev-next-offset: 14px;
+$react-dates-color-primary-shade-1: $cmds-g-color-blue-200;
 
-$c-datepicker-range-prev-next-icon-dimensions: 16;
+$react-dates-color-primary-shade-2: $cmds-g-color-blue-100;
+
+$react-dates-color-primary-shade-3: $react-dates-color-primary-shade-1;
+
+$react-dates-color-primary-shade-4: $react-dates-color-primary-shade-1;
+
+// Highlighted dates `:active` colour and text colour of a hovered cell
+$react-dates-color-secondary: $react-dates-color-primary;
+
+// Generic white
+$react-dates-color-white: $cmds-g-color-white;
+
+// Generic greys 
+$react-dates-color-gray: $cmds-g-color-text;
+
+$react-dates-color-gray-dark: $react-dates-color-gray;
+
+$react-dates-color-gray-light: $cmds-g-color-grey-700;
+
+$react-dates-color-gray-lighter: $cmds-g-color-grey-400;
+
+$react-dates-color-gray-lightest: $react-dates-color-gray-light;
+
+// Cell highlighted colour
+$react-dates-color-highlighted: $cmds-g-color-green-100;
+
+// Cell border colours
+$react-dates-color-border: $cmds-g-color-grey-200;
+
+$react-dates-color-border-light: $react-dates-color-border;
+
+$react-dates-color-border-medium: $react-dates-color-border;
+
+// Input placeholder text colour
+$react-dates-color-placeholder-text: $react-dates-color-gray-light;
+
+// Input text colour
+$react-dates-color-text: $react-dates-color-gray;
+
+// Input focus colours
+$react-dates-color-text-focus: $react-dates-color-primary;
+
+$react-dates-color-focus: transparent;
+
+/**
+ *  Date picker variables
+ */
 
 
+$cmds-datepicker-range-font-size: $cmds-g-font-size-small;
 
+$cmds-datepicker-range-font-size-large: $cmds-g-font-size;
+
+$cmds-datepicker-range-input-seperator-spacing: 2;
+
+$cmds-datepicker-range-prev-next-offset: 14px;
+
+$cmds-datepicker-range-prev-next-icon-dimensions: 16;
+
+$cmds-g-box-shadow-active: inset 0 0 0 1px $cmds-g-color-blue-500,
+                           0 0 0 2px rgba($cmds-g-color-blue-500, 0.25);
+
+
+$cmds-g-box-shadow-text-input-select-focus:
+    inset 0 0 0 0 rgba($cmds-g-color-white, 0),
+    $cmds-g-box-shadow-active;
+
+$cmds-g-box-shadow-text-input:
+    inset 0 2px 0 0 rgba($cmds-g-color-grey-700, 0.1),
+    inset 0 0 0 1px $cmds-g-color-grey-300,
+    0 1px 0 0 $cmds-g-color-white;
 
 /**
  * Resets.
@@ -54,31 +123,17 @@ $c-datepicker-range-prev-next-icon-dimensions: 16;
  * Date inputs.
  */
 
-$cmds-g-box-shadow-active: inset 0 0 0 1px $cmds-g-color-blue-500,
-                      0 0 0 2px rgba($cmds-g-color-blue-500, 0.25);
-
-
-$cmds-g-box-shadow-text-input-select-focus:
-    inset 0 0 0 0 rgba($cmds-g-color-white, 0),
-    $g-box-shadow-active;
-
-$cmds-g-box-shadow-text-input:
-    inset 0 2px 0 0 rgba($cmds-g-color-grey-700, 0.1),
-    inset 0 0 0 1px $cmds-g-color-grey-300,
-    0 1px 0 0 $cmds-g-color-white;
-
-
 .DateRangePickerInput {
     background-color: $cmds-g-color-white;
     border: 0;
     border-radius: rem(3);
     box-shadow: $cmds-g-box-shadow-text-input;
     color: $cmds-g-color-text;
-    font-size: rem($g-form-font-size);  // TODO: replace
-    min-height: rem($g-form-text-input-select-height); // [1]
+    font-size: rem($cmds-g-font-size-small);
+    min-height: rem($cmds-g-input-min-height); // [1]
     outline: 0; // [2]
-    padding: rem($g-form-text-input-select-padding-ends)  // TODO: replace
-             rem($g-form-text-input-select-padding-sides);  // TODO: replace
+    padding: rem($cmds-g-spacing-small)
+             rem($cmds-g-spacing);
 
     &:focus-within {
         box-shadow: $cmds-g-box-shadow-text-input-select-focus;
@@ -101,8 +156,8 @@ $cmds-g-box-shadow-text-input:
     color: $react-dates-color-gray-light;
     content: '—';
     display: inline-block;
-    margin-left: rem($c-datepicker-range-input-seperator-spacing);
-    margin-right: rem($c-datepicker-range-input-seperator-spacing);
+    margin-left: rem($cmds-datepicker-range-input-seperator-spacing);
+    margin-right: rem($cmds-datepicker-range-input-seperator-spacing);
     speak: none;
 }
 
@@ -111,7 +166,7 @@ $cmds-g-box-shadow-text-input:
 }
 
 .DateInput__display-text--disabled {
-    color: $g-color-disabled;
+    color: $cmds-g-color-disabled;
     cursor: not-allowed;
     pointer-events: none;
     text-decoration: none;
@@ -130,20 +185,23 @@ $cmds-g-box-shadow-text-input:
 
 /**
  * Calendar.
+ * 1. Needs opacity 0 because the animation fill mode is forwards.
  */
 
 .DateRangePicker__picker {
-    @include animation-slight-fade-start-props;  // TODO: replace
-    animation: $g-animation-slight-fade;  // TODO: replace
-    font-size: rem($c-datepicker-range-font-size);
-    margin-top: rem($g-shared-dropdown-overlay-gutter);  // TODO: replace
+    animation: $cmds-g-animation-slight-fade;
+    font-size: rem($cmds-datepicker-range-font-size);
+    margin-top: rem($cmds-g-spacing-x-small);
+    opacity: 0; // [1]
     top: 100%;
 }
 
-@include animation-slight-fade-keyframes;
-
 .DayPicker--horizontal {
-    @include styled-container;  // TODO: replace
+    background-color: $cmds-g-color-grey-50;
+    border-radius: rem(3);
+    box-shadow: inset 0 2px 0 0 $cmds-g-color-white,
+                0 0 0 1px $cmds-g-color-grey-300,
+                0 3px 0 0 rgba($cmds-g-color-grey-700, 0.1);
 }
 
 .DayPicker__week-header {
@@ -151,7 +209,7 @@ $cmds-g-box-shadow-text-input:
 }
 
 .CalendarMonth__caption {
-    font-size: rem($c-datepicker-range-font-size-large);
+    font-size: rem($cmds-datepicker-range-font-size-large);
     margin-bottom: rem($cmds-g-spacing-x-small);
 }
 
@@ -203,12 +261,12 @@ $cmds-g-box-shadow-text-input:
 .DayPickerNavigation--horizontal .DayPickerNavigation__prev,
 .DayPickerNavigation--horizontal .DayPickerNavigation__next {
     color: $react-dates-color-gray-light;
-    padding: rem($g-a11y-tap-target); // [1]  // TODO: replace
+    padding: rem($cmds-g-spacing);
     top: 9px;
 }
 
 .DayPickerNavigation--horizontal .DayPickerNavigation__next {
-    right: $c-datepicker-range-prev-next-offset;
+    right: $cmds-datepicker-range-prev-next-offset;
 }
 
 /**
@@ -216,11 +274,11 @@ $cmds-g-box-shadow-text-input:
  */
 
 .DayPickerNavigation--horizontal .DayPickerNavigation__prev {
-    left: $c-datepicker-range-prev-next-offset;
+    left: $cmds-datepicker-range-prev-next-offset;
     transform: rotate(180deg); // [1]
 }
 
 .DayPickerNavigation__icon {
-    height: rem($c-datepicker-range-prev-next-icon-dimensions);
-    width: rem($c-datepicker-range-prev-next-icon-dimensions);
+    height: rem($cmds-datepicker-range-prev-next-icon-dimensions);
+    width: rem($cmds-datepicker-range-prev-next-icon-dimensions);
 }
