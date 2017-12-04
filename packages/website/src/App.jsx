@@ -2,6 +2,7 @@ import React from 'react';
 import {BrowserRouter as Router, Route, Link} from 'react-router-dom';
 import {docs} from './docs';
 import {ExamplePanel} from './components/ExamplePanel';
+import {ChangelogPanel} from './components/ChangelogPanel';
 import {ContentErrorBoundary} from './components/ContentErrorBoundary';
 import ReactMarkdown from 'react-markdown';
 import './App.scss';
@@ -39,8 +40,12 @@ const renderProps = props => {
                                         <code>{`${key} `}</code>
                                         {required && <span className="c-props--required">required</span>}
                                     </Td>
-                                    <Td>{type && type.name}</Td>
-                                    <Td>{(defaultValue && defaultValue.value) || '-'}</Td>
+                                    <Td>
+                                        <code>{type && type.name}</code>
+                                    </Td>
+                                    <Td>
+                                        <code>{(defaultValue && defaultValue.value) || '-'}</code>
+                                    </Td>
                                     <Td>
                                         <ReactMarkdown source={description} />
                                     </Td>
@@ -58,12 +63,21 @@ const Content = data => {
     // Set placeholder docs here later instead of empty array
     const {description, name, props} = data;
     const examples = data.example ? require(`../../${name.toLowerCase()}/docs/examples.js`).examples : [];
+    const changelog = data.changelog ?
+        require(`!raw-loader!../../${name.toLowerCase()}/docs/CHANGELOG.md`) :
+        'No changelog found. Please add `CHANGELOG.md` into the docs folder.';
 
     return (
         <div className="c-content">
             <div className="c-details">
                 <div className="c-section">
-                    <h1>{name}</h1>
+                    <h1>
+                        <a className="c-anchor-link"
+                            href={`/${name.toLowerCase()}`}
+                        >
+                            {name}
+                        </a>
+                    </h1>
                     <div>
                         <ReactMarkdown source={`${description || defaultText}`} />
                     </div>
@@ -79,6 +93,16 @@ const Content = data => {
                     </div>
                 </div>
                 <div className="c-section">
+                    <h1 id="changelog">
+                        <a className="c-anchor-link"
+                            href="#changelog"
+                        >
+                            Changelog
+                        </a>
+                    </h1>
+                    {<ChangelogPanel source={changelog} />}
+                </div>
+                <div className="c-section">
                     <h1 id="examples">
                         <a className="c-anchor-link"
                             href="#examples"
@@ -89,7 +113,7 @@ const Content = data => {
                     {examples.map((example, index) => {
                         return (<ExamplePanel {...example}
                             key={`example-${index}`}
-                                />);
+                        />);
                     })}
                 </div>
                 <div className="c-section">{props && renderProps(props)}</div>
@@ -102,7 +126,7 @@ const HomeContent = () => {
     return (
         <div className="c-content">
             <div className="c-details">
-                <h1>CMDS</h1>
+                <h1 className="c-heading">CMDS</h1>
                 <p>CMDS stands for Campaign Monitor Design Systems. CMDS is also the name of Campaign Monitor's React component library.</p>
                 <p>Join our slack channel #cmds-engineers</p>
                 <h1>Getting Started</h1>

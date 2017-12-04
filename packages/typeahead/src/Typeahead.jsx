@@ -12,6 +12,8 @@ import './Typeahead.scss';
  */
 class Typeahead extends React.PureComponent {
     static propTypes = {
+        /** Adds validation error text, which is shown under a text input control. Only shown if isInvalid is true. */
+        errorMessage: PropTypes.string,
         /** Visually hides the label */
         hideLabel: PropTypes.bool,
         /** Sets whether the typeahead is selectable. Keeps hover state. */
@@ -30,8 +32,6 @@ class Typeahead extends React.PureComponent {
         onSelect: PropTypes.func,
         /** Placeholder text when the input is empty. */
         placeholder: PropTypes.string,
-        /** Adds validation error text, which is shown under a text input control. Only shown if isInvalid is true. */
-        validationError: PropTypes.string,
     };
 
     static defaultProps = {
@@ -62,7 +62,7 @@ class Typeahead extends React.PureComponent {
     };
 
     render() {
-        const {onChange, onSelect, isDisabled, isInvalid, hideLabel, label, validationError, placeholder} = this.props;
+        const {onChange, onSelect, isDisabled, isInvalid, hideLabel, label, errorMessage, placeholder} = this.props;
 
         return (
             <Downshift defaultHighlightedIndex={0}
@@ -71,7 +71,7 @@ class Typeahead extends React.PureComponent {
             >
                 {({getInputProps, getItemProps, isOpen, inputValue, highlightedIndex}) => (
                     <div className="cmds-typeahead">
-                        <Input {...getInputProps({disabled: isDisabled, hideLabel, isInvalid, label, placeholder, validationError})} />
+                        <Input {...getInputProps({disabled: isDisabled, errorMessage, hideLabel, isInvalid, label, placeholder})} />
                         {isOpen ? (
                             <div className="cmds-typeahead-droplist">
                                 {this.renderOptions({getItemProps, highlightedIndex, inputValue})}

@@ -9,9 +9,8 @@
         "storybook": "cd ../../ && npm run storybook form-hint",
         "build-storybook": "build-storybook"
     },
-    "files": [
-        "dist"
-    ],
+    "files": ["dist"],
+    "cmds:component": "form-hint",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",

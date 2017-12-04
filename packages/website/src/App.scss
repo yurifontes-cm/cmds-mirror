@@ -26,11 +26,6 @@ hr {
     display: flex;
 }
 
-.c-anchor-link {
-    color: $primary;
-    text-decoration: none;
-}
-
 .c-nav-logo {
     padding: 2rem;
     font-size: 1rem;
@@ -40,7 +35,7 @@ hr {
 .c-nav-sub {
     color: $primary-light;
     font-weight: bold;
-    font-size: $cmds-g-font-size-2x-small * 1px;
+    font-size: rem($cmds-g-font-size-2x-small);
     padding-bottom: 1rem;
 }
 
@@ -50,6 +45,47 @@ $c-nav-size: 15rem;
     margin-left: $c-nav-size;
     width: calc(100% - #{$c-nav-size});
     padding: 1rem;
+    font-size: rem($cmds-g-font-size-small);
+    line-height: 1.7;
+
+    a {
+        color: $secondary;
+        text-decoration: none;
+    }
+
+    .c-anchor-link {
+        color: $primary;
+        text-decoration: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+        font-weight: bold;
+    }
+
+    h1 {
+        font-size: 2em;
+        margin-bottom: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    h2 {
+        font-size: 1.5em;
+        margin-bottom: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    p {
+        margin-bottom: 1rem;
+    }
+
+    ul {
+        list-style-type: disc;
+        margin-left: 1rem;
+    }
 }
 
 .c-section {
@@ -77,6 +113,7 @@ $c-nav-size: 15rem;
     background-color: $cmds-g-color-grey-200;
     height: 100vh;
     position: fixed;
+    font-size: rem($cmds-g-font-size-small);
     width: $c-nav-size;
 
     a {

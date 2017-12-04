@@ -45,7 +45,7 @@ const srcFiles = [
     },
 ];
 
-const docFiles = ['examples.js', 'sources.js'];
+const docFiles = ['examples.js', 'sources.js', 'CHANGELOG.md'];
 
 const setupFiles = ['package.json'];
 
