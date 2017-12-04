@@ -123,6 +123,7 @@ $cmds-grid: (
     max-width: map-get($cmds-grid, max-width);
 
     > div {
+        background-color: rgba($cmds-g-color-blue-200, 0.85);
         margin-right: map-get($cmds-grid, gutter-width);
         margin-top: map-get($cmds-grid, gutter-width);
 
