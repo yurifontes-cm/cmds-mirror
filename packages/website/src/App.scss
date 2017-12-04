@@ -9,7 +9,6 @@ $secondary: $cmds-g-color-green-400;
 body {
     color: $primary;
     font-family: $cmds-g-font-family;
-    font-size: 14px;
     margin: 0;
     height: 100%;
     overflow: auto;
@@ -36,7 +35,7 @@ hr {
 .c-nav-sub {
     color: $primary-light;
     font-weight: bold;
-    font-size: $cmds-g-font-size-2x-small * 1px;
+    font-size: rem($cmds-g-font-size-2x-small);
     padding-bottom: 1rem;
 }
 
@@ -46,6 +45,7 @@ $c-nav-size: 15rem;
     margin-left: $c-nav-size;
     width: calc(100% - #{$c-nav-size});
     padding: 1rem;
+    font-size: rem($cmds-g-font-size-small);
     line-height: 1.7;
 
     a {
@@ -107,6 +107,7 @@ $c-nav-size: 15rem;
     background-color: $cmds-g-color-grey-200;
     height: 100vh;
     position: fixed;
+    font-size: rem($cmds-g-font-size-small);
     width: $c-nav-size;
 
     a {
