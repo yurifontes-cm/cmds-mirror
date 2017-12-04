@@ -9,5 +9,3 @@ export const examples = [
         source: buttonFlavoursSrc,
     },
 ];
-
-export const description = () => <div>Button Flavours</div>;

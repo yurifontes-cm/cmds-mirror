@@ -95,7 +95,7 @@ module.exports = function(env = 'dev') {
             new BundleAnalyzerPlugin({
                 analyzerMode: 'static',
                 logLevel: 'silent',
-                openAnalyzer: true,
+                openAnalyzer: ifDev,
                 reportFilename: 'js-bundle.html',
             }),
             new ExtractTextWebpackPlugin(fileHash('contenthash', 'css')),

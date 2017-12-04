@@ -35,11 +35,11 @@ storiesOf('Typeahead', module)
     .add('with Error', () => (
         <div>
             <Typeahead
+                errorMessage="I am invalid"
                 hideLabel={true}
                 isInvalid={true}
                 items={['jimmy', 'bob', 'john']}
                 onClick={action('clicked')}
-                validationError="I am invalid please help"
             />
         </div>
     ));

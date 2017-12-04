@@ -1,6 +1,6 @@
 {
-    "name": "@cmds/css-tokens",
-    "version": "1.2.1",
+    "name": "@cmds/css-internal",
+    "version": "0.1.1",
     "description": "",
     "main": "index.js",
     "publishConfig": {

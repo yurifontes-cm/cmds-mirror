@@ -3,6 +3,9 @@
 
 .cmds-icon {
     pointer-events: none;
+    max-height: 100%;
+    max-width: 100%;
+    line-height: 0;
 }
 
 .cmds-icon--size-8 {
