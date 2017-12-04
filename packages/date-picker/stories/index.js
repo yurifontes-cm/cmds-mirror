@@ -12,6 +12,10 @@ const startDate = moment('2017-05-01');
 const endDate = moment('2017-11-01');
 
 storiesOf('RangeDatePicker', module).add('default', () => (
+    <RangeDatePicker />
+));
+
+storiesOf('RangeDatePicker', module).add('set range', () => (
     <RangeDatePicker
         displayFormat="DD MM YY"
         initialEndDate={endDate}
