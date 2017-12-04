@@ -67,7 +67,13 @@ const Content = data => {
         <div className="c-content">
             <div className="c-details">
                 <div className="c-section">
-                    <h1>{name}</h1>
+                    <h1>
+                        <a className="c-anchor-link"
+                            href={`/${name.toLowerCase()}`}
+                        >
+                            {name}
+                        </a>
+                    </h1>
                     <div>
                         <ReactMarkdown source={`${description || defaultText}`} />
                     </div>
@@ -93,7 +99,7 @@ const Content = data => {
                     {examples.map((example, index) => {
                         return (<ExamplePanel {...example}
                             key={`example-${index}`}
-                                />);
+                        />);
                     })}
                 </div>
                 <div className="c-section">{props && renderProps(props)}</div>
@@ -106,7 +112,7 @@ const HomeContent = () => {
     return (
         <div className="c-content">
             <div className="c-details">
-                <h1>CMDS</h1>
+                <h1 className="c-heading">CMDS</h1>
                 <p>CMDS stands for Campaign Monitor Design Systems. CMDS is also the name of Campaign Monitor's React component library.</p>
                 <p>Join our slack channel #cmds-engineers</p>
                 <h1>Getting Started</h1>
