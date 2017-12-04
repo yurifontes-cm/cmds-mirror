@@ -100,7 +100,7 @@ const Content = data => {
                             Changelog
                         </a>
                     </h1>
-                    {data.changelog && <ChangelogPanel source={changelog} />}
+                    {<ChangelogPanel source={changelog} />}
                 </div>
                 <div className="c-section">
                     <h1 id="examples">
