@@ -8,6 +8,8 @@ import uuid from 'uuid';
 
 class Select extends PureComponent {
     static propTypes = {
+        /** Extension for classes of the select element itself */
+        className: PropTypes.string,
         /** Description helper text */
         description: PropTypes.string,
         /** Disable the select box */
@@ -41,6 +43,7 @@ class Select extends PureComponent {
 
     render() {
         const {
+            className = '',
             hasPlaceholder,
             placeholderText,
             errorMessage,
@@ -72,7 +75,7 @@ class Select extends PureComponent {
                         className={classNames({
                             'cmds-select__control': true,
                             'is-invalid': isInvalid,
-                        })}
+                        }, className)}
                         disabled={disabled}
                         id={id}
                     >
