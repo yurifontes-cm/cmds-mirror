@@ -13,6 +13,8 @@ class Select extends PureComponent {
         disabled: PropTypes.bool,
         /** Error message */
         errorMessage: PropTypes.string,
+        /** Allows you to set a disabled placeholder  */
+        hasPlaceholder: PropTypes.bool,
         /** Hide the label */
         hideLabel: PropTypes.bool,
         /** Override the default id */
@@ -21,17 +23,33 @@ class Select extends PureComponent {
         isInvalid: PropTypes.bool,
         /** label text */
         label: PropTypes.string,
+        /** Allows you to set the text of the placeholder */
+        placeholderText: PropTypes.string,
     };
 
     static defaultProps = {
         disabled: false,
+        hasPlaceholder: true,
         hideLabel: false,
         id: uuid.v4(),
         label: 'label',
+        placeholderText: 'Select...',
     };
 
     render() {
-        const {errorMessage, description, isInvalid, hideLabel, label, id, children, disabled, ...props} = this.props;
+        const {
+            hasPlaceholder,
+            placeholderText,
+            errorMessage,
+            description,
+            isInvalid,
+            hideLabel,
+            label,
+            id,
+            children,
+            disabled,
+            ...props
+        } = this.props;
 
         return (
             <div>
@@ -54,6 +72,11 @@ class Select extends PureComponent {
                         disabled={disabled}
                         id={id}
                     >
+                        {Boolean(hasPlaceholder) &&
+                    <option disabled={true}
+                        value=""
+                    >{placeholderText}</option>}
+
                         {children}
                     </select>
                     <CaretIcon className={classNames('cmds-select__icon')}
