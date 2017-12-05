@@ -12,3 +12,8 @@
     color: $cmds-g-color-form-validation-error;
     font-style: normal;
 }
+
+.cmds-form-hint--error-absolute {
+    margin-top: rem(3);
+    position: absolute;
+}

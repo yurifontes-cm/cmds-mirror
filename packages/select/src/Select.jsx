@@ -13,6 +13,8 @@ class Select extends PureComponent {
         disabled: PropTypes.bool,
         /** Error message */
         errorMessage: PropTypes.string,
+        /** Allows you to apply error modifiers based on placement */
+        errorPlacement: PropTypes.string,
         /** Allows you to set a disabled placeholder  */
         hasPlaceholder: PropTypes.bool,
         /** Hide the label */
@@ -48,6 +50,7 @@ class Select extends PureComponent {
             id,
             children,
             disabled,
+            errorPlacement,
             ...props
         } = this.props;
 
@@ -88,6 +91,7 @@ class Select extends PureComponent {
                         className={classNames({
                             'cmds-input-help-text': true,
                             'cmds-input-help-text--error': isInvalid,
+                            [`cmds-input-help-text--error-${errorPlacement}`]: errorPlacement,
                         })}
                         id={`${id}-helper`}
                     >
