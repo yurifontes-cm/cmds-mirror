@@ -5,12 +5,12 @@ import './FormHint.scss';
 
 class FormHint extends PureComponent {
     static propTypes = {
+        /** Allows you to extend the class */
+        className: PropTypes.string,
         /** Allows you to set a descriptive text below the input */
         description: PropTypes.string,
         /**  Sets the error message, dependant on isInvalid */
         errorMessage: PropTypes.string,
-        /** Allows you to add modify the placement of the error */
-        errorPlacement: PropTypes.string,
         /** Allows you to specify an id (will override the default) */
         id: PropTypes.string,
         /** Flags whether or not to show desription or error text */
@@ -18,15 +18,17 @@ class FormHint extends PureComponent {
     };
 
     render() {
-        const {id, errorPlacement, isInvalid, errorMessage, description} = this.props;
+        const {id, className, isInvalid, errorMessage, description} = this.props;
 
         return (
             <div
-                className={classNames({
-                    'cmds-form-hint': true,
-                    'cmds-form-hint--error': isInvalid,
-                    [`cmds-form-hint--error-${errorPlacement}`]: errorPlacement,
-                })}
+                className={classNames(
+                    {
+                        'cmds-form-hint': true,
+                        'cmds-form-hint--error': isInvalid,
+                    },
+                    className
+                )}
                 id={`${id}-hint`}
             >
                 {isInvalid ? errorMessage : description}
