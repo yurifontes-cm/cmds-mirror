@@ -2,6 +2,7 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import uuid from 'uuid';
 import classNames from 'classnames';
+import {FormHint} from '@cmds/form-hint';
 import './Input.scss';
 
 class Input extends PureComponent {
@@ -12,6 +13,8 @@ class Input extends PureComponent {
         description: PropTypes.string,
         /**  Sets the error message, dependant on isInvalid */
         errorMessage: PropTypes.string,
+        /** Allows the form hint class to be extended */
+        formHintClass: PropTypes.string,
         /** Visually hides the label */
         hideLabel: PropTypes.bool,
         /** Allows you to specify an id (will override the default) */
@@ -36,7 +39,20 @@ class Input extends PureComponent {
     };
 
     render() {
-        const {description, errorMessage, required, hideLabel, id, isInvalid, isFocused, type, label, maxLength, ...props} = this.props;
+        const {
+            description,
+            errorMessage,
+            formHintClass,
+            required,
+            hideLabel,
+            id,
+            isInvalid,
+            isFocused,
+            type,
+            label,
+            maxLength,
+            ...props
+        } = this.props;
 
         const ref = {
             ref: isFocused ?
@@ -74,15 +90,13 @@ class Input extends PureComponent {
                     {...props}
                 />
                 {Boolean(description || isInvalid) && (
-                    <div
-                        className={classNames({
-                            'cmds-input-help-text': true,
-                            'cmds-input-help-text--error': isInvalid,
-                        })}
+                    <FormHint
+                        className={formHintClass}
+                        description={description}
+                        errorMessage={errorMessage}
                         id={`${id}-helper`}
-                    >
-                        {isInvalid ? errorMessage : description}
-                    </div>
+                        isInvalid={isInvalid}
+                    />
                 )}
             </div>
         );

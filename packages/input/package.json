@@ -20,7 +20,9 @@
     },
     "private": false,
     "license": "ISC",
-    "dependencies": {},
+    "dependencies": {
+        "@cmds/form-hint": "^1.0.6"
+    },
     "peerDependencies": {
         "react": "^16.0.0"
     },
