@@ -15,6 +15,7 @@ storiesOf('Button', module)
     .add('Primary', () => <Button appearance="primary">Hello Button1</Button>)
     .add('Secondary', () => <Button appearance="secondary">Hello Button</Button>)
     .add('Danger', () => <Button appearance="danger">Hello Button</Button>)
+    .add('None', () => <Button appearance="none">Good for icon only button</Button>)
     .add('disabled', () => <Button isDisabled={true}>Hello Button</Button>)
     .add('Button link', () => <Button href="http://campaignmonitor.com">Hello Button</Button>)
     .add('Button link (_blank)', () => (
