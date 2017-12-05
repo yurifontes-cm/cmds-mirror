@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Select.scss';
 import {CaretIcon} from '@cmds/icon';
+import {FormHint} from '@cmds/form-hint';
 import uuid from 'uuid';
 
 class Select extends PureComponent {
@@ -87,16 +88,12 @@ class Select extends PureComponent {
                     />
                 </span>
                 {Boolean(description || isInvalid) && (
-                    <div
-                        className={classNames({
-                            'cmds-input-help-text': true,
-                            'cmds-input-help-text--error': isInvalid,
-                            [`cmds-input-help-text--error-${errorPlacement}`]: errorPlacement,
-                        })}
+                    <FormHint description={description}
+                        errorMessage={errorMessage}
+                        errorPlacement={errorPlacement}
                         id={`${id}-helper`}
-                    >
-                        {isInvalid ? errorMessage : description}
-                    </div>
+                        isInvalid={isInvalid}
+                    />
                 )}
             </div>
         );
