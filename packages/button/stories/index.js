@@ -7,7 +7,7 @@ import {linkTo} from '@storybook/addon-links';
 import '../../../storybook/common.scss';
 
 import {Button} from '../src/Button';
-import {AddIcon} from '@cmds/icon';
+import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 
 storiesOf('Button', module)
     .add('Default', () => <Button>Hello Button</Button>)
@@ -15,6 +15,7 @@ storiesOf('Button', module)
     .add('Primary', () => <Button appearance="primary">Hello Button1</Button>)
     .add('Secondary', () => <Button appearance="secondary">Hello Button</Button>)
     .add('Danger', () => <Button appearance="danger">Hello Button</Button>)
+    .add('None', () => <Button appearance="none">Good for icon only button</Button>)
     .add('disabled', () => <Button isDisabled={true}>Hello Button</Button>)
     .add('Button link', () => <Button href="http://campaignmonitor.com">Hello Button</Button>)
     .add('Button link (_blank)', () => (
@@ -52,11 +53,11 @@ storiesOf('Button', module)
         </Button>
     ))
     .add('Button with icon only', () => (
-        <Button appearance="danger"
+        <Button appearance="none"
             iconTitle="Add icon"
             isIconOnly="true"
         >
-            <AddIcon />
+            <CloseCircleIcon size="32" />
         </Button>
     ))
     .add('Button with link style', () => <Button appearance="link">I look like a link but actually button.</Button>)

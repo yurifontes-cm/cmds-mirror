@@ -2,6 +2,8 @@
 
 exports[`Button component should render \`cmds-button--danger\` class 1`] = `"cmds-button cmds-button--danger"`;
 
+exports[`Button component should render \`cmds-button--none\` class 1`] = `"cmds-button cmds-button--none"`;
+
 exports[`Button component should render \`cmds-button--primary\` class 1`] = `"cmds-button cmds-button--primary"`;
 
 exports[`Button component should render \`cmds-button--secondary\` class 1`] = `"cmds-button cmds-button--secondary"`;
