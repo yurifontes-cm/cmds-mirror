@@ -9,7 +9,7 @@ import './Button.scss';
 class Button extends PureComponent {
     static propTypes = {
         /** Adds a base styling to the button */
-        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link']),
+        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'none']),
         /** Allows you to extend the classes of the icon */
         className: PropTypes.string,
         /** Makes a button a link and the provided string should be a URL. */
@@ -75,9 +75,9 @@ class Button extends PureComponent {
                         </span>
                     }
 
-                    {childrenArray.map(element => {
+                    {childrenArray.map((element, index) => {
                         if(typeof element === 'string') {
-                            return <span className="cmds-button__text">{element}</span>
+                            return <span key={index} className="cmds-button__text">{element}</span>
                         }
 
                         return element;
