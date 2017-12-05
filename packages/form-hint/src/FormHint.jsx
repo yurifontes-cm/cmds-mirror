@@ -25,7 +25,7 @@ class FormHint extends PureComponent {
                 className={classNames({
                     'cmds-form-hint': true,
                     'cmds-form-hint--error': isInvalid,
-                    [`cmds-input-help-text--error-${errorPlacement}`]: errorPlacement,
+                    [`cmds-form-hint--error-${errorPlacement}`]: errorPlacement,
                 })}
                 id={`${id}-hint`}
             >
