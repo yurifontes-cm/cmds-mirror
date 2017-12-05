@@ -40,6 +40,7 @@ class Input extends PureComponent {
 
     render() {
         const {
+            className = '',
             description,
             errorMessage,
             formHintClass,
@@ -82,7 +83,7 @@ class Input extends PureComponent {
                     className={classNames({
                         'cmds-input': true,
                         'is-invalid': isInvalid,
-                    })}
+                    }, className)}
                     id={id}
                     maxLength={maxLength}
                     type={type}
