@@ -14,8 +14,8 @@ class Select extends PureComponent {
         disabled: PropTypes.bool,
         /** Error message */
         errorMessage: PropTypes.string,
-        /** Allows you to apply error modifiers based on placement */
-        errorPlacement: PropTypes.string,
+        /** Allows you to extend the formHint classes */
+        formHintClass: PropTypes.string,
         /** Allows you to set a disabled placeholder  */
         hasPlaceholder: PropTypes.bool,
         /** Hide the label */
@@ -44,6 +44,7 @@ class Select extends PureComponent {
             hasPlaceholder,
             placeholderText,
             errorMessage,
+            formHintClass,
             description,
             isInvalid,
             hideLabel,
@@ -51,7 +52,6 @@ class Select extends PureComponent {
             id,
             children,
             disabled,
-            errorPlacement,
             ...props
         } = this.props;
 
@@ -76,10 +76,13 @@ class Select extends PureComponent {
                         disabled={disabled}
                         id={id}
                     >
-                        {Boolean(hasPlaceholder) &&
-                    <option disabled={true}
-                        value=""
-                    >{placeholderText}</option>}
+                        {Boolean(hasPlaceholder) && (
+                            <option disabled={true}
+                                value=""
+                            >
+                                {placeholderText}
+                            </option>
+                        )}
 
                         {children}
                     </select>
@@ -88,9 +91,10 @@ class Select extends PureComponent {
                     />
                 </span>
                 {Boolean(description || isInvalid) && (
-                    <FormHint description={description}
+                    <FormHint
+                        className={formHintClass}
+                        description={description}
                         errorMessage={errorMessage}
-                        errorPlacement={errorPlacement}
                         id={`${id}-helper`}
                         isInvalid={isInvalid}
                     />
