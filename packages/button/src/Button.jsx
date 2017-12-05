@@ -9,7 +9,7 @@ import './Button.scss';
 class Button extends PureComponent {
     static propTypes = {
         /** Adds a base styling to the button */
-        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link']),
+        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'none']),
         /** Allows you to extend the classes of the icon */
         className: PropTypes.string,
         /** Makes a button a link and the provided string should be a URL. */

@@ -7,7 +7,7 @@ import {linkTo} from '@storybook/addon-links';
 import '../../../storybook/common.scss';
 
 import {Button} from '../src/Button';
-import {AddIcon} from '@cmds/icon';
+import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 
 storiesOf('Button', module)
     .add('Default', () => <Button>Hello Button</Button>)
@@ -52,11 +52,11 @@ storiesOf('Button', module)
         </Button>
     ))
     .add('Button with icon only', () => (
-        <Button appearance="danger"
+        <Button appearance="none"
             iconTitle="Add icon"
             isIconOnly="true"
         >
-            <AddIcon />
+            <CloseCircleIcon size="32" />
         </Button>
     ))
     .add('Button with link style', () => <Button appearance="link">I look like a link but actually button.</Button>)
