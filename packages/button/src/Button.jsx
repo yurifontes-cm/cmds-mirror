@@ -75,9 +75,9 @@ class Button extends PureComponent {
                         </span>
                     }
 
-                    {childrenArray.map(element => {
+                    {childrenArray.map((element, index) => {
                         if(typeof element === 'string') {
-                            return <span className="cmds-button__text">{element}</span>
+                            return <span key={index} className="cmds-button__text">{element}</span>
                         }
 
                         return element;
