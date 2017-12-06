@@ -84,34 +84,62 @@ class RangeDatePicker extends PureComponent {
             initialEndDate,
             // Block consumer from using the following props…
             /* eslint-disable react/prop-types */
+            autoFocus,
+            autoFocusEndDate,
             anchorDirection,
+            block,
+            customArrowIcon,
             customCloseIcon,
             customInputIcon,
+            daySize,
+            disabled,
             enableOutsideDays,
             endDatePlaceholderText,
+            firstDayOfWeek,
             keepOpenOnDateSelect,
             horizontalMargin,
             isRTL,
+            hideKeyboardShortcutsPanel,
+            initialVisibleMonth,
             monthFormat,
             numberOfMonths,
             orientation,
+            onClose,
+            openDirection,
+            noBorder,
             phrases,
+            required,
+            readOnly,
+            inputIconPosition,
             reopenPickerOnClearDates,
             renderCalendarInfo,
             renderDay,
+            renderMonth,
             screenReaderInputMessage,
             showClearDates,
-            showDefaultInputIcon,
+            startDateId,
             startDatePlaceholderText,
+            showDefaultInputIcon,
+            endDateId,
             withPortal,
+            verticalHeight,
+            transitionDuration,
             withFullScreenPortal,
+            navPrev,
+            navNext,
+            onPrevMonthClick,
+            onNextMonthClick,
+            minimumNights,
+            isDayBlocked,
+            isOutsideRange,
+            isDayHighlighted,
+            weekDayFormat,
             /* eslint-enable react/prop-types */
             ...props
         } = this.props;
 
         return (
             <DateRangePicker
-                {...props}
                 customArrowIcon={null}
                 displayFormat={displayFormat}
                 endDate={endDate}
