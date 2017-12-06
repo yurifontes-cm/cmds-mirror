@@ -154,8 +154,8 @@ $cmds-g-box-shadow-text-input:
     box-shadow: $cmds-g-box-shadow-text-input;
     color: $cmds-g-color-text;
     font-size: rem($cmds-g-font-size-small);
-    min-height: rem($cmds-g-input-min-height); // [1]
-    outline: 0; // [2]
+    min-height: rem($cmds-g-input-min-height);
+    outline: 0;
     padding: rem($cmds-g-spacing-small)
              rem($cmds-g-spacing);
 
