@@ -1,0 +1,38 @@
+{
+    "name": "@cmds/date-picker",
+    "version": "0.2.0",
+    "description": "",
+    "main": "dist",
+    "scripts": {
+        "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "prepublish": "cd ../.. && npm run prepub @cmds/date-picker",
+        "storybook": "cd ../../ && npm run storybook date-picker",
+        "build-storybook": "build-storybook"
+    },
+    "files": [
+        "dist"
+    ],
+    "cmds:component": "date-picker",
+    "webpack:entry": "src/index.js",
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "@cmds/icon": "^1.1.10",
+        "react-addons-shallow-compare": "^15.6.0",
+        "react-dates": "^12.5.1"
+    },
+    "peerDependencies": {
+        "react": "^16.0.0",
+        "moment": "^2.19.3"
+    },
+    "devDependencies": {
+        "@cmds/css-internal": "*",
+        "@cmds/css-global": "*",
+        "prop-types": "^15.6.0",
+        "moment": "^2.19.3"
+    }
+}

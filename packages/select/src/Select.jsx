@@ -8,14 +8,16 @@ import uuid from 'uuid';
 
 class Select extends PureComponent {
     static propTypes = {
+        /** Extension for classes of the select element itself */
+        className: PropTypes.string,
         /** Description helper text */
         description: PropTypes.string,
         /** Disable the select box */
         disabled: PropTypes.bool,
+        /** Sets the form hint to be a block or be positioned absolutely */
+        errorBlock: PropTypes.bool,
         /** Error message */
         errorMessage: PropTypes.string,
-        /** Allows you to extend the formHint classes */
-        formHintClass: PropTypes.string,
         /** Allows you to set a disabled placeholder  */
         hasPlaceholder: PropTypes.bool,
         /** Hide the label */
@@ -32,6 +34,7 @@ class Select extends PureComponent {
 
     static defaultProps = {
         disabled: false,
+        errorBlock: true,
         hasPlaceholder: true,
         hideLabel: false,
         id: uuid.v4(),
@@ -41,10 +44,11 @@ class Select extends PureComponent {
 
     render() {
         const {
+            className = '',
             hasPlaceholder,
             placeholderText,
+            errorBlock,
             errorMessage,
-            formHintClass,
             description,
             isInvalid,
             hideLabel,
@@ -72,7 +76,7 @@ class Select extends PureComponent {
                         className={classNames({
                             'cmds-select__control': true,
                             'is-invalid': isInvalid,
-                        })}
+                        }, className)}
                         disabled={disabled}
                         id={id}
                     >
@@ -92,7 +96,7 @@ class Select extends PureComponent {
                 </span>
                 {Boolean(description || isInvalid) && (
                     <FormHint
-                        className={formHintClass}
+                        block={errorBlock}
                         description={description}
                         errorMessage={errorMessage}
                         id={`${id}-helper`}

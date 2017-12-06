@@ -142,6 +142,11 @@ $cmds-grid: (
     flex-wrap: wrap;
 }
 
+.cmds-grid--center {
+    justify-content: center;
+}
+
+// Add it in the grid item, NOT grid container
 .cmds-grid--split {
     margin-left: auto;
 }

@@ -77,6 +77,7 @@ module.exports = function(env = 'dev') {
         externals: {
             react: 'react',
             'react-dom': 'react-dom',
+            moment: 'moment'
         },
 
         resolve: {

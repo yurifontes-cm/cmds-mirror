@@ -11,10 +11,10 @@ class Input extends PureComponent {
         className: PropTypes.string,
         /** Allows you to set a descriptive text below the input */
         description: PropTypes.string,
+        /** Sets the form hint to be a block or be positioned absolutely */
+        errorBlock: PropTypes.bool,
         /**  Sets the error message, dependant on isInvalid */
         errorMessage: PropTypes.string,
-        /** Allows the form hint class to be extended */
-        formHintClass: PropTypes.string,
         /** Visually hides the label */
         hideLabel: PropTypes.bool,
         /** Allows you to specify an id (will override the default) */
@@ -32,6 +32,7 @@ class Input extends PureComponent {
     };
 
     static defaultProps = {
+        errorBlock: true,
         id: uuid.v4(),
         label: 'label',
         maxLength: '255',
@@ -40,7 +41,9 @@ class Input extends PureComponent {
 
     render() {
         const {
+            className = '',
             description,
+            errorBlock,
             errorMessage,
             formHintClass,
             required,
@@ -79,10 +82,13 @@ class Input extends PureComponent {
                     aria-describedby={description || isInvalid ? `${id}-helper` : null}
                     aria-invalid={isInvalid || null}
                     aria-required={required}
-                    className={classNames({
-                        'cmds-input': true,
-                        'is-invalid': isInvalid,
-                    })}
+                    className={classNames(
+                        {
+                            'cmds-input': true,
+                            'is-invalid': isInvalid,
+                        },
+                        className
+                    )}
                     id={id}
                     maxLength={maxLength}
                     type={type}
@@ -91,7 +97,7 @@ class Input extends PureComponent {
                 />
                 {Boolean(description || isInvalid) && (
                     <FormHint
-                        className={formHintClass}
+                        block={errorBlock}
                         description={description}
                         errorMessage={errorMessage}
                         id={`${id}-helper`}
