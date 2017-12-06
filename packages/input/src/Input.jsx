@@ -2,6 +2,7 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import uuid from 'uuid';
 import classNames from 'classnames';
+import {FormHint} from '@cmds/form-hint';
 import './Input.scss';
 
 class Input extends PureComponent {
@@ -10,6 +11,8 @@ class Input extends PureComponent {
         className: PropTypes.string,
         /** Allows you to set a descriptive text below the input */
         description: PropTypes.string,
+        /** Sets the form hint to be a block or be positioned absolutely */
+        errorBlock: PropTypes.bool,
         /**  Sets the error message, dependant on isInvalid */
         errorMessage: PropTypes.string,
         /** Visually hides the label */
@@ -29,6 +32,7 @@ class Input extends PureComponent {
     };
 
     static defaultProps = {
+        errorBlock: true,
         id: uuid.v4(),
         label: 'label',
         maxLength: '255',
@@ -36,7 +40,22 @@ class Input extends PureComponent {
     };
 
     render() {
-        const {description, errorMessage, required, hideLabel, id, isInvalid, isFocused, type, label, maxLength, ...props} = this.props;
+        const {
+            className = '',
+            description,
+            errorBlock,
+            errorMessage,
+            formHintClass,
+            required,
+            hideLabel,
+            id,
+            isInvalid,
+            isFocused,
+            type,
+            label,
+            maxLength,
+            ...props
+        } = this.props;
 
         const ref = {
             ref: isFocused ?
@@ -63,10 +82,13 @@ class Input extends PureComponent {
                     aria-describedby={description || isInvalid ? `${id}-helper` : null}
                     aria-invalid={isInvalid || null}
                     aria-required={required}
-                    className={classNames({
-                        'cmds-input': true,
-                        'is-invalid': isInvalid,
-                    })}
+                    className={classNames(
+                        {
+                            'cmds-input': true,
+                            'is-invalid': isInvalid,
+                        },
+                        className
+                    )}
                     id={id}
                     maxLength={maxLength}
                     type={type}
@@ -74,15 +96,13 @@ class Input extends PureComponent {
                     {...props}
                 />
                 {Boolean(description || isInvalid) && (
-                    <div
-                        className={classNames({
-                            'cmds-input-help-text': true,
-                            'cmds-input-help-text--error': isInvalid,
-                        })}
+                    <FormHint
+                        block={errorBlock}
+                        description={description}
+                        errorMessage={errorMessage}
                         id={`${id}-helper`}
-                    >
-                        {isInvalid ? errorMessage : description}
-                    </div>
+                        isInvalid={isInvalid}
+                    />
                 )}
             </div>
         );

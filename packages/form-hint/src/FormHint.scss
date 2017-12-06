@@ -3,12 +3,16 @@
 
 .cmds-form-hint {
     color: $cmds-g-color-grey-700;
-    font-size: rem($cmds-g-font-size-small);
+    font-size: rem($cmds-g-font-size-2x-small);
     font-style: italic;
-    margin-top: rem($cmds-g-spacing-x-small);
+    margin-top: rem($cmds-g-spacing-2x-small);
 }
 
-.cmds-form-hint--error {
+.cmds-form-hint.is-invalid {
     color: $cmds-g-color-form-validation-error;
     font-style: normal;
+}
+
+.cmds-form-hint--no-block {
+    position: absolute;
 }

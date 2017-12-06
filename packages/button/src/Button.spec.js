@@ -36,6 +36,14 @@ describe('Button component', () => {
         expect(wrapper.prop('className')).toMatchSnapshot();
     });
 
+    it('should render `cmds-button--none` class', () => {
+        const wrapper = shallow(
+            <Button appearance="none">Button</Button>
+        );
+
+        expect(wrapper.prop('className')).toMatchSnapshot();
+    });
+
     it('should render `disabled` attribute when a `<button>` element', () => {
         const wrapper = shallow(
             <Button isDisabled={true}>Button</Button>

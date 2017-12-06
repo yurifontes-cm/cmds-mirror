@@ -26,8 +26,6 @@
     "@cmds/css-internal": "^0.1.1",
     "@cmds/css-mixins": "^1.2.0",
     "@cmds/css-tokens": "^1.2.1",
-    "@cmds/input": "^1.1.0",
-    "@cmds/typeahead": "^1.0.0",
     "@storybook/addon-actions": "^3.2.16",
     "@storybook/addon-info": "^3.2.16",
     "@storybook/addon-links": "^3.2.16",

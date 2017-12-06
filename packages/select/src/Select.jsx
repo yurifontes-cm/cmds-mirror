@@ -3,16 +3,23 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Select.scss';
 import {CaretIcon} from '@cmds/icon';
+import {FormHint} from '@cmds/form-hint';
 import uuid from 'uuid';
 
 class Select extends PureComponent {
     static propTypes = {
+        /** Extension for classes of the select element itself */
+        className: PropTypes.string,
         /** Description helper text */
         description: PropTypes.string,
         /** Disable the select box */
         disabled: PropTypes.bool,
+        /** Sets the form hint to be a block or be positioned absolutely */
+        errorBlock: PropTypes.bool,
         /** Error message */
         errorMessage: PropTypes.string,
+        /** Allows you to set a disabled placeholder  */
+        hasPlaceholder: PropTypes.bool,
         /** Hide the label */
         hideLabel: PropTypes.bool,
         /** Override the default id */
@@ -21,23 +28,42 @@ class Select extends PureComponent {
         isInvalid: PropTypes.bool,
         /** label text */
         label: PropTypes.string,
+        /** Allows you to set the text of the placeholder */
+        placeholderText: PropTypes.string,
     };
 
     static defaultProps = {
         disabled: false,
+        errorBlock: true,
+        hasPlaceholder: true,
         hideLabel: false,
         id: uuid.v4(),
         label: 'label',
+        placeholderText: 'Select...',
     };
 
     render() {
-        const {errorMessage, description, isInvalid, hideLabel, label, id, children, disabled, ...props} = this.props;
+        const {
+            className = '',
+            hasPlaceholder,
+            placeholderText,
+            errorBlock,
+            errorMessage,
+            description,
+            isInvalid,
+            hideLabel,
+            label,
+            id,
+            children,
+            disabled,
+            ...props
+        } = this.props;
 
         return (
             <div>
                 <label
                     className={classNames({
-                        'cmds-g-visually-hidden': hideLabel,
+                        'cmds-g-visuallyhidden': hideLabel,
                         'cmds-label': true,
                     })}
                     htmlFor={id}
@@ -50,10 +76,18 @@ class Select extends PureComponent {
                         className={classNames({
                             'cmds-select__control': true,
                             'is-invalid': isInvalid,
-                        })}
+                        }, className)}
                         disabled={disabled}
                         id={id}
                     >
+                        {Boolean(hasPlaceholder) && (
+                            <option disabled={true}
+                                value=""
+                            >
+                                {placeholderText}
+                            </option>
+                        )}
+
                         {children}
                     </select>
                     <CaretIcon className={classNames('cmds-select__icon')}
@@ -61,15 +95,13 @@ class Select extends PureComponent {
                     />
                 </span>
                 {Boolean(description || isInvalid) && (
-                    <div
-                        className={classNames({
-                            'cmds-input-help-text': true,
-                            'cmds-input-help-text--error': isInvalid,
-                        })}
+                    <FormHint
+                        block={errorBlock}
+                        description={description}
+                        errorMessage={errorMessage}
                         id={`${id}-helper`}
-                    >
-                        {isInvalid ? errorMessage : description}
-                    </div>
+                        isInvalid={isInvalid}
+                    />
                 )}
             </div>
         );

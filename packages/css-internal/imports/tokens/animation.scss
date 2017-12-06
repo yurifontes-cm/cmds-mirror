@@ -38,6 +38,7 @@ $cmds-g-transition-slow: 0.6s;
  * - linear: opacity or colour changes
  */
 
+$cmds-g-transition-ease: cubic-bezier(0.17, 0.67, 0.83, 0.67);
 $cmds-g-transition-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
 $cmds-g-transition-ease-out: cubic-bezier(0, 0, 0.58, 1);
 $cmds-g-transition-ease-in: cubic-bezier(0.42, 0, 1, 1);

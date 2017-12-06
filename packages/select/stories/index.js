@@ -95,6 +95,18 @@ storiesOf('Select', module).add('with a validation error', () => (
     </div>
 ));
 
+storiesOf('Select', module).add('with errorplacement absolute', () => (
+    <div className="example">
+        <Select errorPlacement="absolute" errorMessage="this is really invalid"
+            isInvalid={true}
+        >
+            <option disabled={true}>Select...</option>
+            <option selected={true}>wat</option>
+            <option>hokay</option>
+        </Select>
+    </div>
+));
+
 storiesOf('Select', module).add('with optGroup', () => (
     <div className="example">
         <Select>

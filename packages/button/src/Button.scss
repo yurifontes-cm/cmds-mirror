@@ -1,5 +1,4 @@
-@import '~@cmds/css-tokens/index';
-@import '~@cmds/css-mixins/index';
+@import '~@cmds/css-internal/index';
 
 /**
  * Tokens.
@@ -299,4 +298,18 @@ $cmds-button-icon-margin: 12;
 
 .cmds-button__svg-title {
     @extend %screen-hide;
+}
+
+/**
+ * None.
+ */
+
+.cmds-button--none {
+    color: $cmds-g-color-grey-700;
+    padding: 0;
+    transition: color $cmds-g-transition-fast;
+
+    &:hover {
+        color: $cmds-g-color-grey-900;
+    }
 }
