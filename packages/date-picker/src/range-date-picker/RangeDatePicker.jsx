@@ -55,8 +55,6 @@ class RangeDatePicker extends PureComponent {
 
         const {initialStartDate, initialEndDate} = this.props;
 
-        this.onDatesChange = this.onDatesChange.bind(this);
-        this.onFocusChange = this.onFocusChange.bind(this);
         this.state = {
             endDate: initialEndDate,
             focusedInput: null,
@@ -64,14 +62,14 @@ class RangeDatePicker extends PureComponent {
         };
     }
 
-    onDatesChange({endDate, startDate}) {
+    onDatesChange = () => ({endDate, startDate}) => {
         this.setState({
             endDate,
             startDate,
         });
     }
 
-    onFocusChange(focusedInput) {
+    onFocusChange = () => focusedInput => {
         this.setState({
             focusedInput,
         });
