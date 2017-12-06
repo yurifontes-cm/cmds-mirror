@@ -3,9 +3,9 @@
 
 .cmds-form-hint {
     color: $cmds-g-color-grey-700;
-    font-size: rem(12);
+    font-size: rem($cmds-g-font-size-2x-small);
     font-style: italic;
-    margin-top: rem(3);
+    margin-top: rem($cmds-g-spacing-2x-small);
 }
 
 .cmds-form-hint.is-invalid {
