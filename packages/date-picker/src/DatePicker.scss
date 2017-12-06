@@ -1,0 +1,316 @@
+@import '~@cmds/css-internal/index';
+@import '~react-dates/css/styles.scss';
+@import '~react-dates/css/variables.scss';
+
+
+
+/**
+ * React dates variables
+ */
+
+// Selected date colours
+$react-dates-color-primary: $cmds-g-color-blue-500;
+
+$react-dates-color-primary-shade-1: $cmds-g-color-blue-200;
+
+$react-dates-color-primary-shade-2: $cmds-g-color-blue-100;
+
+$react-dates-color-primary-shade-3: $react-dates-color-primary-shade-1;
+
+$react-dates-color-primary-shade-4: $react-dates-color-primary-shade-1;
+
+// Highlighted dates `:active` colour and text colour of a hovered cell
+$react-dates-color-secondary: $react-dates-color-primary;
+
+// Generic white
+$react-dates-color-white: $cmds-g-color-white;
+
+$react-dates-day-hovered-background: $cmds-g-color-grey-200;
+
+$react-dates-day-hovered-border-color: #e0e3e9;
+
+// Generic greys 
+$react-dates-color-gray: $cmds-g-color-text;
+
+$react-dates-color-gray-dark: $react-dates-color-gray;
+
+$react-dates-color-gray-light: $cmds-g-color-grey-700;
+
+$react-dates-color-gray-lighter: $cmds-g-color-grey-400;
+
+$react-dates-color-gray-lightest: $react-dates-color-gray-light;
+
+// Cell highlighted colour
+$react-dates-color-highlighted: $cmds-g-color-green-100;
+
+// Cell border colours
+$react-dates-color-border: $cmds-g-color-grey-200;
+
+$react-dates-color-border-light: $react-dates-color-border;
+
+$react-dates-color-border-medium: $react-dates-color-border;
+
+// Input placeholder text colour
+$react-dates-color-placeholder-text: $react-dates-color-gray-light;
+
+// Input text colour
+$react-dates-color-text: $react-dates-color-gray;
+
+// Input focus colours
+$react-dates-color-text-focus: $react-dates-color-primary;
+
+$react-dates-color-focus: transparent;
+
+/**
+ *  Date picker variables
+ */
+
+$cmds-datepicker-range-font-size: $cmds-g-font-size-small;
+
+$cmds-datepicker-range-font-size-large: $cmds-g-font-size;
+
+$cmds-datepicker-range-input-seperator-spacing: 2;
+
+$cmds-datepicker-range-prev-next-offset: 14px;
+
+$cmds-datepicker-range-prev-next-icon-dimensions: 16;
+
+$cmds-g-box-shadow-active: inset 0 0 0 1px $cmds-g-color-blue-500,
+                           0 0 0 2px rgba($cmds-g-color-blue-500, 0.25);
+
+
+$cmds-g-box-shadow-text-input-select-focus:
+    inset 0 0 0 0 rgba($cmds-g-color-white, 0),
+    $cmds-g-box-shadow-active;
+
+$cmds-g-box-shadow-text-input:
+    inset 0 2px 0 0 rgba($cmds-g-color-grey-700, 0.1),
+    inset 0 0 0 1px $cmds-g-color-grey-300,
+    0 1px 0 0 $cmds-g-color-white;
+
+
+.CalendarDay--hovered-span {
+    background: $cmds-g-color-blue-200;
+    border: 1px double $cmds-g-color-blue-500;
+    color: $cmds-g-color-blue-500;
+}
+
+.CalendarDay--selected-span {
+    background: $cmds-g-color-blue-100;
+    border: 1px double $cmds-g-color-blue-200;
+    color: $cmds-g-color-blue-500;
+}
+
+/**
+ * Resets.
+ */
+
+.DateInput,
+.DayPicker--horizontal,
+.CalendarMonthGrid,
+.CalendarDay--hovered-span:active,
+.CalendarDay--after-hovered-start:active,
+.CalendarDay--blocked-out-of-range,
+.CalendarDay--blocked-out-of-range:active {
+    background: transparent;
+}
+
+.DateInput__display-text,
+.CalendarDay {
+    border: 0 !important;
+}
+
+.DateInput__display-text--focused {
+    background: none;
+    border-radius: rem(3);
+    color: $cmds-g-color-blue-500;
+}
+
+.DateInput--with-caret::before,
+.DateInput--with-caret::after,
+.DateRangePickerInput__arrow {
+    display: none;
+}
+
+.CalendarDay--blocked-calendar .CalendarDay__button,
+.CalendarDay--blocked-out-of-range .CalendarDay__button {
+    cursor: not-allowed;
+}
+
+.CalendarMonthGrid--animating,
+.transition-container--horizontal {
+    transition-duration: 0.1s;
+}
+
+
+/**
+ * Date inputs.
+ */
+
+.DateRangePickerInput {
+    background-color: $cmds-g-color-white;
+    border: 0;
+    border-radius: rem(3);
+    box-shadow: $cmds-g-box-shadow-text-input;
+    color: $cmds-g-color-text;
+    font-size: rem($cmds-g-font-size-small);
+    min-height: rem($cmds-g-input-min-height);
+    outline: 0;
+    padding: rem($cmds-g-spacing-small)
+             rem($cmds-g-spacing);
+
+    &:focus-within {
+        box-shadow: $cmds-g-box-shadow-text-input-select-focus;
+    }
+}
+
+.DateInput {
+    font-size: inherit;
+    font-weight: normal;
+    line-height: normal;
+    padding: 0;
+    width: auto;
+}
+
+.DateInput__display-text {
+    padding: rem($cmds-g-spacing-2x-small) 0;
+}
+
+.DateInput:first-child .DateInput__display-text::after {
+    color: $react-dates-color-gray-light;
+    content: '—';
+    display: inline-block;
+    margin-left: rem($cmds-datepicker-range-input-seperator-spacing);
+    margin-right: rem($cmds-datepicker-range-input-seperator-spacing);
+    speak: none;
+}
+
+.DateInput:first-child .DateInput__display-text--has-input::after {
+    color: $react-dates-color-gray;
+}
+
+.DateInput__display-text--disabled {
+    color: $cmds-g-color-disabled;
+    cursor: not-allowed;
+    pointer-events: none;
+    text-decoration: none;
+    font-style: normal;
+}
+
+/**
+ * 1. This fixes a weird case where a `readonly` input without a `value` uses
+ *    the text selection cursor.
+ */
+
+.DateInput__input[readonly] {
+    cursor: default; // [1]
+}
+
+.CalendarDay--selected-span.CalendarDay--hovered,
+.CalendarDay--selected-span:active {
+    background: $cmds-g-color-blue-200;
+    border: 1px double $cmds-g-color-blue-500;
+}
+
+
+/**
+ * Calendar.
+ * 1. Needs opacity 0 because the animation fill mode is forwards.
+ */
+
+.DateRangePicker__picker {
+    animation: $cmds-g-animation-slight-fade;
+    font-size: rem($cmds-datepicker-range-font-size);
+    margin-top: rem($cmds-g-spacing-x-small);
+    opacity: 0; // [1]
+    top: 100%;
+}
+
+.DayPicker--horizontal {
+    background-color: $cmds-g-color-grey-50;
+    border-radius: rem(3);
+    box-shadow: inset 0 2px 0 0 $cmds-g-color-white,
+                0 0 0 1px $cmds-g-color-grey-300,
+                0 3px 0 0 rgba($cmds-g-color-grey-700, 0.1);
+}
+
+.DayPicker__week-header {
+    color: $react-dates-color-gray-light;
+}
+
+.CalendarMonth__caption {
+    font-size: rem($cmds-datepicker-range-font-size-large);
+    margin-bottom: rem($cmds-g-spacing-x-small);
+}
+
+.CalendarDay--hovered {
+    background: $react-dates-day-hovered-background;
+    border: 1px double $react-dates-day-hovered-border-color;
+    color: inherit;
+    transition: 0.2s background linear;
+}
+
+/**
+ * Selected dates.
+ */
+
+.CalendarDay--selected-start,
+.CalendarDay--selected-end,
+.CalendarDay--selected {
+    background: $cmds-g-color-blue-500;
+    border: 1px double $cmds-g-color-blue-500;
+    color: $react-dates-color-white;
+    font-weight: $cmds-g-font-weight-bold;
+}
+
+.CalendarDay--selected-start:hover,
+.CalendarDay--selected-start:active,
+.CalendarDay--selected-end:hover,
+.CalendarDay--selected-end:active {
+    background: $cmds-g-color-blue-500;
+}
+
+
+/**
+ * Blocked dates.
+ */
+
+.CalendarDay--blocked-calendar,
+.CalendarDay--blocked-calendar:active,
+.CalendarDay--blocked-calendar:hover {
+    background: $react-dates-color-gray-lighter;
+    color: $cmds-g-color-grey-200;
+}
+
+/**
+ * Prev/next navigation.
+ */
+
+/**
+ * 1. Increase the tap target of the button to cater for non-fine pointers.
+ */
+
+.DayPickerNavigation--horizontal .DayPickerNavigation__prev,
+.DayPickerNavigation--horizontal .DayPickerNavigation__next {
+    color: $react-dates-color-gray-light;
+    padding: rem($cmds-g-spacing);
+    top: 9px;
+}
+
+.DayPickerNavigation--horizontal .DayPickerNavigation__next {
+    right: $cmds-datepicker-range-prev-next-offset;
+}
+
+/**
+ * 1. Makes the right pointing arrow be a left pointing arrow.
+ */
+
+.DayPickerNavigation--horizontal .DayPickerNavigation__prev {
+    left: $cmds-datepicker-range-prev-next-offset;
+    transform: rotate(180deg); // [1]
+}
+
+.DayPickerNavigation__icon {
+    height: rem($cmds-datepicker-range-prev-next-icon-dimensions);
+    width: rem($cmds-datepicker-range-prev-next-icon-dimensions);
+}
