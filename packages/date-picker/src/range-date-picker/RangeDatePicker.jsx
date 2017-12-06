@@ -20,9 +20,10 @@ const phraseOverrides = {
     focusStartDate: i18n.datepickerRangeFocusStartDate,
 };
 
-const PrevNextCalendarNavIcon = () => (<ArrowRightIcon className="DayPickerNavigation__icon"
-    size="16"
-/>);
+const PrevNextCalendarNavIcon = () => (
+    <ArrowRightIcon className="DayPickerNavigation__icon"
+        size="16"
+    />);
 
 class RangeDatePicker extends PureComponent {
     static propTypes = {
@@ -42,6 +43,18 @@ class RangeDatePicker extends PureComponent {
          * range.
          */
         initialStartDate: momentPropTypes.momentObj,
+        /**
+         * Function to determine what days should be allowed.
+         */
+        isOutsideRange: PropTypes.func,
+        /**
+         * Minimum number of nights.
+         */
+        minimumNights: PropTypes.number,
+        /**
+         * On close callback
+         */
+        onClose: PropTypes.func,
     };
 
     static defaultProps = {
