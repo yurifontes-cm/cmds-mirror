@@ -81,7 +81,7 @@ const Content = data => {
                 <div className="c-section">
                     <div className="c-tag">
                         <label className="c-tag-label">Install: </label>
-                        <code>yarn add @cmds/{name.toLowerCase()}</code>
+                        <code>npm install @cmds/{name.toLowerCase()}</code>
                     </div>
                     <div className="c-tag">
                         <label className="c-tag-label">Source: </label>

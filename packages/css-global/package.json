@@ -22,8 +22,5 @@
     },
     "private": false,
     "license": "ISC",
-    "dependencies": {
-        "@cmds/css-mixins": "^1.2.0",
-        "@cmds/css-tokens": "^1.2.0"
-    }
+    "dependencies": {}
 }
