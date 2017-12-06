@@ -38,7 +38,8 @@ class RangeDatePicker extends PureComponent {
          */
         initialEndDate: momentPropTypes.momentObj,
         /**
-         * The initial end date, the value must be a valid [Moment.js](http://momentjs.com/) construct. Use this when you need to set a default
+         * The initial end date, the value must be a valid [Moment.js](http://momentjs.com/)
+         * construct. Use this when you need to set a default
          * range.
          */
         initialStartDate: momentPropTypes.momentObj,
@@ -62,14 +63,14 @@ class RangeDatePicker extends PureComponent {
         };
     }
 
-    onDatesChange = () => ({endDate, startDate}) => {
+    onDatesChange = ({endDate, startDate}) => {
         this.setState({
             endDate,
             startDate,
         });
     }
 
-    onFocusChange = () => focusedInput => {
+    onFocusChange = focusedInput => {
         this.setState({
             focusedInput,
         });
