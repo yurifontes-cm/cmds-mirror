@@ -30,8 +30,7 @@
         "moment": "^2.19.3"
     },
     "devDependencies": {
-        "@cmds/css-tokens": "*",
-        "@cmds/css-mixins": "*",
+        "@cmds/css-internal": "*",
         "@cmds/css-global": "*",
         "prop-types": "^15.6.0",
         "moment": "^2.19.3"
