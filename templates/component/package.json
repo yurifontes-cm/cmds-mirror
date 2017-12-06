@@ -18,12 +18,11 @@
     },
     "private": false,
     "license": "ISC",
-    "dependencies": {},
-    "peerDependencies": {
-        "react": "^16.0.0"
-    },
-    "devDependencies": {
+    "dependencies": {
         "@cmds/css-internal": "*",
         "prop-types": "^15.6.0"
+    },
+    "peerDependencies": {
+        "react": "^16.0.0"
     }
 }

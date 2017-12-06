@@ -19,7 +19,10 @@
     },
     "private": false,
     "license": "ISC",
-    "dependencies": {},
+    "dependencies": {
+        "@cmds/css-internal": "^0.1.2",
+        "prop-types": "^15.6.0"
+    },
     "peerDependencies": {
         "react": "^16.0.0"
     },
