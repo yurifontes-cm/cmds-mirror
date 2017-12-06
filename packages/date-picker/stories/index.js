@@ -77,8 +77,6 @@ storiesOf('RangeDatePicker', module).add('set range', () => (
 storiesOf('RangeDatePicker', module).add('allow past dates', () => (
     <RangeDatePicker
         displayFormat="DD MM YY"
-        initialEndDate={endDate}
-        initialStartDate={startDate}
         isOutsideRange={() => false}
         onClose={() => {}}
     />

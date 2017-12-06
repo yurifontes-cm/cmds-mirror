@@ -20,10 +20,9 @@ const phraseOverrides = {
     focusStartDate: i18n.datepickerRangeFocusStartDate,
 };
 
-const PrevNextCalendarNavIcon = () => (
-    <ArrowRightIcon className="DayPickerNavigation__icon"
-        size="16"
-    />);
+const PrevNextCalendarNavIcon = () => (<ArrowRightIcon className="DayPickerNavigation__icon"
+    size="16"
+/>);
 
 class RangeDatePicker extends PureComponent {
     static propTypes = {
@@ -68,13 +67,13 @@ class RangeDatePicker extends PureComponent {
             endDate,
             startDate,
         });
-    }
+    };
 
     onFocusChange = focusedInput => {
         this.setState({
             focusedInput,
         });
-    }
+    };
 
     render() {
         const {endDate, focusedInput, startDate} = this.state;
@@ -82,8 +81,11 @@ class RangeDatePicker extends PureComponent {
             displayFormat,
             initialStartDate,
             initialEndDate,
-            // Block consumer from using the following props…
-            /* eslint-disable react/prop-types */
+            isOutsideRange,
+            minimumNights,
+            onClose,
+            // Disallow the following props…
+            /* eslint-disable no-unused-vars */
             autoFocus,
             autoFocusEndDate,
             anchorDirection,
@@ -104,7 +106,6 @@ class RangeDatePicker extends PureComponent {
             monthFormat,
             numberOfMonths,
             orientation,
-            onClose,
             openDirection,
             noBorder,
             phrases,
@@ -129,13 +130,10 @@ class RangeDatePicker extends PureComponent {
             navNext,
             onPrevMonthClick,
             onNextMonthClick,
-            minimumNights,
             isDayBlocked,
-            isOutsideRange,
             isDayHighlighted,
             weekDayFormat,
-            /* eslint-enable react/prop-types */
-            ...props
+            /* eslint-enable no-unused-vars */
         } = this.props;
 
         return (
@@ -146,9 +144,13 @@ class RangeDatePicker extends PureComponent {
                 endDatePlaceholderText={i18n.datepickerRangeEndDatePlaceholderText}
                 focusedInput={focusedInput}
                 hideKeyboardShortcutsPanel={true}
-                minimumNights={props.minimumNights || 0}
+                initialEndDate={initialEndDate}
+                initialStartDate={initialStartDate}
+                isOutsideRange={isOutsideRange}
+                minimumNights={minimumNights || 0}
                 navNext={<PrevNextCalendarNavIcon />}
                 navPrev={<PrevNextCalendarNavIcon />}
+                onClose={onClose}
                 onDatesChange={this.onDatesChange}
                 onFocusChange={this.onFocusChange}
                 phrases={phraseOverrides}
