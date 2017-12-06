@@ -5,6 +5,8 @@ import './FormHint.scss';
 
 class FormHint extends PureComponent {
     static propTypes = {
+        /** Sets the form hint to be a block or be positioned absolutely */
+        block: PropTypes.bool,
         /** Allows you to extend the class */
         className: PropTypes.string,
         /** Allows you to set a descriptive text below the input */
@@ -17,17 +19,21 @@ class FormHint extends PureComponent {
         isInvalid: PropTypes.bool,
     };
 
+    static defaultProps = {
+        block: true,
+    }
+
     render() {
-        const {id, className, isInvalid, errorMessage, description} = this.props;
+        const {block, id, isInvalid, errorMessage, description} = this.props;
 
         return (
             <div
                 className={classNames(
                     {
                         'cmds-form-hint': true,
-                        'cmds-form-hint--error': isInvalid,
-                    },
-                    className
+                        'cmds-form-hint--no-block': !block,
+                        'is-invalid': isInvalid,
+                    }
                 )}
                 id={`${id}-hint`}
             >
