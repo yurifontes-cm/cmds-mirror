@@ -1,6 +1,6 @@
 {
     "name": "@cmds/spinner",
-    "version": "0.2.0",
+    "version": "1.0.0",
     "description": "",
     "main": "dist",
     "scripts": {
@@ -20,11 +20,9 @@
     },
     "private": false,
     "license": "ISC",
-    "dependencies": {
-    },
+    "dependencies": {},
     "peerDependencies": {
         "react": "^16.0.0"
     },
-    "devDependencies": {
-    }
+    "devDependencies": {}
 }
