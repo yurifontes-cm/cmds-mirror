@@ -72,6 +72,20 @@ storiesOf('Grid Layout', module).add('Card grid', () => (
   </div>
 ));
 
+storiesOf('Grid Layout', module).add('Card grid for Segment', () => (
+  <div class="cmds-grid cmds-grid--center">
+    <div class="cmds-grid-4">
+      4 columns
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+    <div class="cmds-grid-4">
+      4 columns
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+  </div>
+));
+
 storiesOf('Spacing', module).add('Inner x-small', () => (
     <BackgroundElement>
         <div className="cmds-spacing--inner-x-small">
