@@ -21,7 +21,7 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/form-hint": "^1.0.6"
+        "@cmds/form-hint": "^1.1.0"
     },
     "peerDependencies": {
         "react": "^16.0.0"
