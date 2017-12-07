@@ -23,5 +23,8 @@
     "peerDependencies": {
         "react": "^16.0.0"
     },
-    "devDependencies": {}
+    "devDependencies": {},
+    "dependencies": {
+        "@cmds/css-internal": "^0.1.2"
+    }
 }
