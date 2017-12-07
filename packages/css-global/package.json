@@ -2,11 +2,12 @@
     "name": "@cmds/css-global",
     "version": "1.6.3",
     "description": "",
-    "main": "cmds.css",
+    "main": "dist",
     "webpack:entry": "src/index.js",
     "files": [
         "cmds.css"
     ],
+    "cmds:component": "CSS Global",
     "scripts": {
         "prepublish": "cd ../.. && npm run prepub:css @cmds/css-global",
         "storybook": "cd ../../ && npm run storybook css-global",
@@ -22,5 +23,7 @@
     },
     "private": false,
     "license": "ISC",
-    "dependencies": {}
+    "dependencies": {
+        "@cmds/css-internal": "^0.1.2"
+    }
 }

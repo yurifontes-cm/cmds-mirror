@@ -1,13 +1,10 @@
 import React, {PureComponent} from 'react';
 
-// Only documentation purposes
-
-/*
- * ## Heading
- * blabl abla bla __blablabla__
- * my component jimmy bla bla bla **blabla** 
+/**
+ * The global styles containing class based components.
  */
-class CssGlobal extends PureComponent {}
+class CssGlobal extends PureComponent {
+    render() {}
+}
 
-
-export {CssGlobal}
+export {CssGlobal};

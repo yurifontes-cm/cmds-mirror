@@ -1,39 +1,191 @@
 import React from 'react';
+import '../src/index.scss';
 
 const GridLayout = () => (
     <div>
-        <h2>Default</h2>
-        <Button>Hello Button</Button>
-        <h2>Primary button</h2>
-        <Button appearance="primary">Primary button</Button>
-        <h2>Secondary button</h2>
-        <Button appearance="secondary">This is another button</Button>
-        <h2>Danger button</h2>
-        <Button appearance="danger">Adequate warning</Button>
-        <h2>Disabled button</h2>
-        <Button href="http://campaignmonitor.com"
-            isDisabled={true}
-        >
-            Disabled button
-        </Button>
-        <h2>Button with link</h2>
-        <Button appearance="primary"
-            href="http://campaignmonitor.com"
-        >
-            Campaign Monitor
-        </Button>
-        <h2>Button with link target</h2>
-        <Button appearance="primary"
-            href="http://campaignmonitor.com"
-            target="_blank"
-        >
-            Campaign Monitor
-        </Button>
-        <h2>Button with icon after text</h2>
-        <Button appearance="primary">
-            Hello Button
-            <AddIcon />
-        </Button>
+        <h3>2 Columns - main and sidebar</h3>
+        <div className="cmds-grid">
+            <div className="cmds-grid-8">
+                Main
+            </div>
+            <aside className="cmds-grid-4">
+                Sidebar
+            </aside>
+        </div>
+
+        <h3>2 Columns - split</h3>
+        <div className="cmds-grid">
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-3 cmds-grid--split">
+                3 Columns
+            </div>
+        </div>
+
+        <h3>4 Columns - split</h3>
+        <div className="cmds-grid">
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-3 cmds-grid--split">
+                3 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+        </div>
+
+        <h3>Card Grid - 6 columns</h3>
+        <div className="cmds-grid cmds-grid--wrap">
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+        </div>
+
+        <h3>Card Grid - 4 columns</h3>
+        <div className="cmds-grid cmds-grid--wrap">
+            <div className="cmds-grid-3">
+                3 Columns
+            </div>
+            <div className="cmds-grid-3">
+                3 Columns
+            </div>
+            <div className="cmds-grid-3">
+                3 Columns
+            </div>
+            <div className="cmds-grid-3">
+                3 Columns
+            </div>
+            <div className="cmds-grid-3">
+                3 Columns
+            </div>
+            <div className="cmds-grid-3">
+                3 Columns
+            </div>
+            <div className="cmds-grid-3">
+                3 Columns
+            </div>
+            <div className="cmds-grid-3">
+                3 Columns
+            </div>
+            <div className="cmds-grid-3">
+                3 Columns
+            </div>
+            <div className="cmds-grid-3">
+                3 Columns
+            </div>
+            <div className="cmds-grid-3">
+                3 Columns
+            </div>
+        </div>
+
+        <h3>Card Grid - 3 columns</h3>
+        <div className="cmds-grid cmds-grid--wrap">
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+        </div>
+
+        <h3>Card Grid - 2 columns</h3>
+        <div className="cmds-grid cmds-grid--wrap">
+            <div className="cmds-grid-6">
+                6 Columns
+            </div>
+            <div className="cmds-grid-6">
+                6 Columns
+            </div>
+            <div className="cmds-grid-6">
+                6 Columns
+            </div>
+            <div className="cmds-grid-6">
+                6 Columns
+            </div>
+            <div className="cmds-grid-6">
+                6 Columns
+            </div>
+            <div className="cmds-grid-6">
+                6 Columns
+            </div>
+            <div className="cmds-grid-6">
+                6 Columns
+            </div>
+            <div className="cmds-grid-6">
+                6 Columns
+            </div>
+            <div className="cmds-grid-6">
+                6 Columns
+            </div>
+            <div className="cmds-grid-6">
+                6 Columns
+            </div>
+            <div className="cmds-grid-6">
+                6 Columns
+            </div>
+        </div>
     </div>
 );
 

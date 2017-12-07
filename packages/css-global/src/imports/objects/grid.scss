@@ -77,7 +77,7 @@ $cmds-grid: (
                 .cmds-grid--wrap & {
                     margin-right: 0;
 
-                    &:first-of-type {
+                    &:first-child {
                         margin-top: 0;
                     }
                 }
@@ -112,7 +112,8 @@ $cmds-grid: (
             clear: both;
         }
 
-        &:not(.cmds-grid--wrap) > div {
+        &:not(.cmds-grid--wrap) > div,
+        &:not(.cmds-grid--wrap) > aside {
             margin-top: 0;
         }
     }
@@ -122,12 +123,13 @@ $cmds-grid: (
     margin-right: auto;
     max-width: map-get($cmds-grid, max-width);
 
-    > div {
+    > div,
+    > aside {
         background-color: rgba($cmds-g-color-blue-200, 0.85);
         margin-right: map-get($cmds-grid, gutter-width);
         margin-top: map-get($cmds-grid, gutter-width);
 
-        &:last-of-type {
+        &:last-child {
             margin-right: 0;
         }
     }
