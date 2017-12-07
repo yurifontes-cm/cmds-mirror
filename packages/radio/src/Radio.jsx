@@ -6,6 +6,10 @@ import './Radio.scss';
 class Radio extends PureComponent {
     static propTypes = {
         /**
+         * Signals that the radio button is checked.
+         */
+        checked: PropTypes.bool,
+        /**
          * Allows the user to extend the classes of the input.
          */
         className: PropTypes.string,
@@ -30,6 +34,10 @@ class Radio extends PureComponent {
          */
         label: PropTypes.string.isRequired,
         /**
+         * Identifier for a radio button. Radio buttons in the same group must have the same name.
+         */
+        name: PropTypes.string,
+        /**
          * Signals that the radio button is required.
          */
         required: PropTypes.string,
@@ -40,8 +48,13 @@ class Radio extends PureComponent {
         type: 'radio',
     }
 
+    constructor(props) {
+        super(props);
+    }
+
     render() {
         const {
+            checked,
             description,
             disabled,
             errorMessage,
@@ -66,12 +79,14 @@ class Radio extends PureComponent {
                     aria-describedby={description || isInvalid ? `${id}-helper` : null}
                     aria-invalid={isInvalid || null}
                     aria-required={required}
+                    checked={checked}
                     className={classNames({
                         'cmds-radio-control': true,
                         'is-invalid': isInvalid,
                     })}
                     disabled={disabled}
                     id={id}
+                    name={this.props.name}
                     required={required}
                     type={type}
                 />
