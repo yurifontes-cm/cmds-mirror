@@ -1,18 +1,19 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
+import uuid from 'uuid';
 import classNames from 'classnames';
 import './Radio.scss';
 
 class Radio extends PureComponent {
     static propTypes = {
         /**
-         * Signals that the radio button is checked.
-         */
-        checked: PropTypes.bool,
-        /**
          * Allows the user to extend the classes of the input.
          */
         className: PropTypes.string,
+        /**
+         * Signals that a radio button is checked by default.
+         */
+        defaultChecked: PropTypes.bool,
         /**
          * Adds text under a radio button to further explain its purpose.
          */
@@ -22,7 +23,11 @@ class Radio extends PureComponent {
          */
         disabled: PropTypes.bool,
         /**
-         * Allows you to specify an id (will override the default).
+         * Sets the error message, dependent on `isInvalid`.
+         */
+        errorMessage: PropTypes.string,
+        /**
+         * Allows you to specify an ID (will override the default) that associates the radio button with its label.
          */
         id: PropTypes.string,
         /**
@@ -34,16 +39,19 @@ class Radio extends PureComponent {
          */
         label: PropTypes.string.isRequired,
         /**
-         * Identifier for a radio button. Radio buttons in the same group must have the same name.
+         * Identifier for a group of radio buttons. All radio buttons in the same group must have the same `name` value, and each different
+         * group of radio buttons must have a different `name`.
          */
         name: PropTypes.string,
         /**
-         * Signals that the radio button is required.
+         * Signals that the radio button is required. In a group of radio buttons, you can add the `required` flag to all options, but only
+         * one is actually needed, so long as they all share the same `name` value.
          */
-        required: PropTypes.string,
+        required: PropTypes.bool,
     };
 
     static defaultProps = {
+        id: uuid.v4(),
         label: 'label',
         type: 'radio',
     }
@@ -54,13 +62,14 @@ class Radio extends PureComponent {
 
     render() {
         const {
-            checked,
+            defaultChecked,
             description,
             disabled,
             errorMessage,
             id,
             isInvalid,
             label,
+            name,
             required,
             type,
         } = this.props;
@@ -79,15 +88,14 @@ class Radio extends PureComponent {
                     aria-describedby={description || isInvalid ? `${id}-helper` : null}
                     aria-invalid={isInvalid || null}
                     aria-required={required}
-                    checked={checked}
                     className={classNames({
                         'cmds-radio-control': true,
                         'is-invalid': isInvalid,
                     })}
+                    defaultChecked={defaultChecked}
                     disabled={disabled}
                     id={id}
-                    name={this.props.name}
-                    required={required}
+                    name={name}
                     type={type}
                 />
                 {Boolean(description || isInvalid) && (
