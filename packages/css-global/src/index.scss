@@ -42,6 +42,7 @@
  */
 
 @import 'imports/objects/grid';
+@import 'imports/objects/fixed-header';
 
 /**
  * Elements.
@@ -55,7 +56,6 @@
 @import 'imports/elements/typography';
 @import 'imports/elements/form';
 @import 'imports/elements/header';
-@import 'imports/elements/fixed-header';
 
 /**
  * Print.
