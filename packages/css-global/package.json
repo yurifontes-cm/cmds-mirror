@@ -2,7 +2,7 @@
     "name": "@cmds/css-global",
     "version": "1.7.0",
     "description": "",
-    "main": "dist",
+    "main": "dist/cmds.css",
     "webpack:entry": "src/index.js",
     "files": [
         "cmds.css"
