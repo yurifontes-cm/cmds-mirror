@@ -61,8 +61,8 @@ const renderProps = props => {
 
 const Content = data => {
     // Set placeholder docs here later instead of empty array
-    const {description, name, props} = data;
-    const examples = data.example ? require(`../../${name.toLowerCase()}/docs/examples.js`).examples : [];
+    const {description, folderName, name, props} = data;
+    const examples = data.example ? require(`../../${folderName}/docs/examples.js`).examples : [];
     const changelog = data.changelog ?
         require(`!raw-loader!../../${name.toLowerCase()}/docs/CHANGELOG.md`) :
         'No changelog found. Please add `CHANGELOG.md` into the docs folder.';
@@ -73,7 +73,7 @@ const Content = data => {
                 <div className="c-section">
                     <h1>
                         <a className="c-anchor-link"
-                            href={`/${name.toLowerCase()}`}
+                            href={`/${folderName}`}
                         >
                             {name}
                         </a>
@@ -85,7 +85,7 @@ const Content = data => {
                 <div className="c-section">
                     <div className="c-tag">
                         <label className="c-tag-label">Install: </label>
-                        <code>yarn add @cmds/{name.toLowerCase()}</code>
+                        <code>npm install @cmds/{folderName}</code>
                     </div>
                     <div className="c-tag">
                         <label className="c-tag-label">Source: </label>
@@ -150,7 +150,7 @@ const App = () => (
                             <li className="c-nav-item target"
                                 key={`nav-menu-${index}`}
                             >
-                                <Link to={`/${x.name.toLowerCase()}`}>{x.name}</Link>
+                                <Link to={`/${x.folderName}`}>{x.name}</Link>
                             </li>
                         );
                     })}
@@ -165,7 +165,7 @@ const App = () => (
                 return (
                     <Route
                         key={`route-${index}`}
-                        path={`/${x.name.toLowerCase()}`}
+                        path={`/${x.folderName}`}
                         render={routeProps => (
                             <ContentErrorBoundary>
                                 <Content {...routeProps}
