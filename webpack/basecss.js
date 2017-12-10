@@ -88,7 +88,7 @@ module.exports = function(env = 'dev') {
 
         plugins: [
             new ExtractTextWebpackPlugin({
-                filename: '../cmds.css',
+                filename: 'cmds.css',
                 disable: false,
                 allChunks: true,
             }),
