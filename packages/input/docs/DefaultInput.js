@@ -1,10 +1,10 @@
 import React from 'react';
 import {Input} from '../../input/src';
 
-const InputTypes = () => (
+const DefaultInput = () => (
     <div>
-        <Input label="Standard input" />
+        <Input label="Default input" />
     </div>
 );
 
-export {InputTypes};
+export {DefaultInput};

@@ -5,6 +5,7 @@ import {ExamplePanel} from './components/ExamplePanel';
 import {ChangelogPanel} from './components/ChangelogPanel';
 import {ContentErrorBoundary} from './components/ContentErrorBoundary';
 import ReactMarkdown from 'react-markdown';
+import '@cmds/css-global';
 import './App.scss';
 import {Table, Th, Td} from '@cmds/table';
 
