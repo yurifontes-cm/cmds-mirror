@@ -85,7 +85,7 @@ class Heading extends PureComponent {
                             >
                                 {children}
                             </Tag>
-                            <p className="heading__supplementary">
+                            <p className="cmds-heading-supplementary">
                                 {supplementaryText}
                             </p>
                         </header> :
