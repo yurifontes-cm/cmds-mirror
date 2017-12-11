@@ -3,7 +3,7 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
-
+import 'cm-polyfill';
 import '../../../storybook/common.scss';
 
 import {Select} from '../src/index.js';
@@ -97,7 +97,8 @@ storiesOf('Select', module).add('with a validation error', () => (
 
 storiesOf('Select', module).add('with errorplacement absolute', () => (
     <div className="example">
-        <Select errorPlacement="absolute" errorMessage="this is really invalid"
+        <Select errorMessage="this is really invalid"
+            errorPlacement="absolute"
             isInvalid={true}
         >
             <option disabled={true}>Select...</option>
