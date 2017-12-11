@@ -12,7 +12,7 @@
     "files": [
         "dist"
     ],
-    "cmds:component": "form-hint",
+    "component": "form-hint",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",
