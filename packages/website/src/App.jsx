@@ -90,7 +90,8 @@ const Content = data => {
                     </div>
                     <div className="c-tag">
                         <label className="c-tag-label">Source: </label>
-                        <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>Github</a>
+                        <a className="c-tag-link"
+href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>Github</a>
                     </div>
                 </div>
                 <div className="c-section">
@@ -114,7 +115,7 @@ const Content = data => {
                     {examples.map((example, index) => {
                         return (<ExamplePanel {...example}
                             key={`example-${index}`}
-                        />);
+                                />);
                     })}
                 </div>
                 <div className="c-section">{props && renderProps(props)}</div>

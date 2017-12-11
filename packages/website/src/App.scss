@@ -40,17 +40,16 @@ hr {
 
 $c-nav-size: 15rem;
 
+.c-tag-link {
+    color: $secondary;
+    text-decoration: none;
+}
 .c-content {
     margin-left: $c-nav-size;
     width: calc(100% - #{$c-nav-size});
     padding: 1rem 2rem;
     font-size: rem($cmds-g-font-size-small);
     line-height: 1.7;
-
-    a {
-        color: $secondary;
-        text-decoration: none;
-    }
 
     .c-anchor-link {
         color: $primary;
