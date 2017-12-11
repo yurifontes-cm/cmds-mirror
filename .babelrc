@@ -10,7 +10,7 @@
                         "useBuiltIns": true,
                         "targets": {
                             "uglify": true,
-                            "browsers": ["> 1%", "last 2 versions", "ie11"]
+                            "browsers": ["> 1%", "last 2 versions"]
                         }
                     }
                 ],
