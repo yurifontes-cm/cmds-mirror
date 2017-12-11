@@ -5,6 +5,8 @@ import {FormHint} from './FormHint';
 
 describe('FormHint', () => {
     it('should work', () => {
-        expect(true).toBe(true);
-    })
+        const wrapper = mount(<FormHint id="yep" description="this would be under an input" />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
 });
