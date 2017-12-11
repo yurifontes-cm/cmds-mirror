@@ -1,7 +1,24 @@
 {
     "env": {
         "development": {
-            "ignore": ["/_templates/", "/css/", "/constants/test.js", "/utils/test/", "/test/", "**/**/*.spec.{js,jsx}"]
+            "ignore": ["/_templates/", "/css/", "/constants/test.js", "/utils/test/", "/test/", "**/**/*.spec.{js,jsx}"],
+            "presets": [
+                [
+                    "env",
+                    {
+                        "modules": false,
+                        "useBuiltIns": true,
+                        "targets": {
+                            "uglify": true,
+                            "browsers": ["> 1%", "last 2 versions", "ie11"]
+                        }
+                    }
+                ],
+                "react",
+                "flow",
+                "stage-3"
+            ],
+            "plugins": ["react-hot-loader/babel", "transform-class-properties"]
         },
         "test": {
             "plugins": ["transform-class-properties"],

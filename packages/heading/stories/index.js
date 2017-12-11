@@ -1,7 +1,7 @@
 import React from 'react';
 
 import {storiesOf} from '@storybook/react';
-
+import 'cm-polyfill';
 import '../../../storybook/common.scss';
 import {Heading} from '../src/index.js';
 

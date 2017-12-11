@@ -1,7 +1,7 @@
 import React from 'react';
 
 import {storiesOf} from '@storybook/react';
-
+import 'cm-polyfill';
 import {Checkbox} from '../src/index.js';
 
 import '../../../storybook/common.scss';
