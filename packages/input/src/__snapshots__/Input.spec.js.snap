@@ -1,0 +1,28 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Input should render correctly 1`] = `
+<Input
+  errorBlock={true}
+  id="yep"
+  label="Standard input"
+  maxLength="255"
+  type="text"
+>
+  <div>
+    <label
+      className="cmds-label"
+      htmlFor="yep"
+    >
+      Standard input
+    </label>
+    <input
+      aria-describedby={null}
+      aria-invalid={null}
+      className="cmds-input"
+      id="yep"
+      maxLength="255"
+      type="text"
+    />
+  </div>
+</Input>
+`;
