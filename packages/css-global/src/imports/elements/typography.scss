@@ -62,3 +62,13 @@ h6 {
 .cmds-heading-sub-title {
     font-weight: $cmds-g-font-weight-bold;
 }
+
+/**
+ * Supplementary text.
+ * This is optional text that appears below a heading.
+ */
+
+.cmds-heading-supplementary {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
+}

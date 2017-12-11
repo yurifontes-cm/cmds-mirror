@@ -13,6 +13,16 @@ const GridLayout = () => (
             </aside>
         </div>
 
+        <h3>2 Columns - center</h3>
+        <div className="cmds-grid cmds-grid--center">
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+        </div>
+
         <h3>2 Columns - split</h3>
         <div className="cmds-grid">
             <div className="cmds-grid-4">
@@ -36,6 +46,19 @@ const GridLayout = () => (
             </div>
             <div className="cmds-grid-4">
                 4 Columns
+            </div>
+        </div>
+
+        <h3>3 Columns - flexible</h3>
+        <div className="cmds-grid cmds-grid--fluid">
+            <div>
+                Auto width
+            </div>
+            <div className="cmds-grid-2">
+                2 Columns
+            </div>
+            <div className="cmds-grid--split">
+                Auto width with split modifier
             </div>
         </div>
 
@@ -184,6 +207,43 @@ const GridLayout = () => (
             </div>
             <div className="cmds-grid-6">
                 6 Columns
+            </div>
+        </div>
+
+        <h3>Card Grid Fluid- 3 columns</h3>
+        <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
+            </div>
+            <div className="cmds-grid-4">
+                4 Columns
             </div>
         </div>
     </div>

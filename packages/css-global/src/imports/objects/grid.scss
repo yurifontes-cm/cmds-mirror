@@ -31,7 +31,7 @@ $cmds-grid: (
     column-width: 97px, // 7.23881%
     gutter-width: 16px,
     max-width: 1344px,
-    debug: true,
+    debug: false,
 );
 
 
@@ -45,6 +45,12 @@ $cmds-grid: (
     .cmds-grid--wrap &:nth-child(-n + #{$nth}) {
         margin-top: 0;
     }
+}
+
+@mixin cmds-grid-fluid-children($i) {
+    $a: (12 / #{$i});
+
+    width: calc((100% - (#{map-get($cmds-grid, gutter-width)} * (#{$a} - 1))) / #{$a});
 }
 
 @mixin cmds-grid-columns {
@@ -81,6 +87,11 @@ $cmds-grid: (
                         margin-top: 0;
                     }
                 }
+            }
+
+            // For fluid grid
+            .cmds-grid--fluid.cmds-grid--wrap > & {
+                @include cmds-grid-fluid-children($i);
             }
         }
 
@@ -140,6 +151,11 @@ $cmds-grid: (
 
 /* =Styles - Modifiers
 ----------------------------------------------------------------------------- */
+.cmds-grid--fluid {
+    max-width: none;
+    width: 100%;
+}
+
 .cmds-grid--wrap {
     flex-wrap: wrap;
 }
