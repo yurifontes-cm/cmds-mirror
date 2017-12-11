@@ -2,6 +2,7 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require('path');
 const webpack = require('webpack');
 const {getIfUtils, removeEmpty} = require('webpack-config-utils');
+const autoprefixer = require('autoprefixer');
 
 module.exports = function (env = 'dev') {
     const {ifProd} = getIfUtils(env);
@@ -62,7 +63,24 @@ module.exports = function (env = 'dev') {
                     exclude: /node_modules/,
                 },
                 {
-                    use: ['style-loader', 'css-loader', 'sass-loader'],
+                    use: [
+                        'style-loader',
+                        'css-loader',
+                        {
+                            loader: 'postcss-loader',
+                            options: {
+                                plugins() {
+                                    return [
+                                        autoprefixer({
+                                            flexbox: 'no-2009',
+                                            grid: false,
+                                        }),
+                                    ];
+                                },
+                            },
+                        },
+                        'sass-loader',
+                    ],
                     test: /\.scss$/,
                 },
                 {
