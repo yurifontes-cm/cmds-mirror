@@ -1,10 +1,8 @@
 import React from 'react';
-import Enzyme, {
+import {
     mount,
     shallow
 } from 'enzyme';
-import Adapter from 'enzyme-adapter-react-16';
-Enzyme.configure({ adapter: new Adapter() });
 
 import {Button} from './Button';
 import {AddIcon} from '@cmds/icon';
