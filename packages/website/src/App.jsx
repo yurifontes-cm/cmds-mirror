@@ -90,8 +90,7 @@ const Content = data => {
                     </div>
                     <div className="c-tag">
                         <label className="c-tag-label">Source: </label>
-                        <a className="c-tag-link"
-href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>Github</a>
+                        <a className="c-tag-link" href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>Github</a>
                     </div>
                 </div>
                 <div className="c-section">
