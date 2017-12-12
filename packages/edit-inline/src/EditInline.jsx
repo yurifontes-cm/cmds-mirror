@@ -16,11 +16,11 @@ const i18n = {
     },
 };
 
-const getButtonText = isSaving => {
+export const getButtonText = isSaving => {
     return !isSaving ? i18n['en-us'].save : i18n['en-us'].saving;
 };
 
-const getInputText = (localText, editableText) => {
+export const getInputText = (localText, editableText) => {
     return localText !== null ? localText : editableText;
 };
 
