@@ -1,0 +1,145 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Table should render 1`] = `
+<Table>
+  <table
+    className="cmds-table"
+  >
+    <thead>
+      <tr>
+        <Th
+          textAlign="center"
+          verticalAlign="top"
+        >
+          <th
+            className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
+            scope="col"
+          >
+            Table heading
+          </th>
+        </Th>
+        <Th
+          textAlign="center"
+          verticalAlign="top"
+        >
+          <th
+            className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
+            scope="col"
+          >
+            Table heading
+          </th>
+        </Th>
+        <Th
+          textAlign="center"
+          verticalAlign="top"
+        >
+          <th
+            className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
+            scope="col"
+          >
+            Table heading
+          </th>
+        </Th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+      </tr>
+      <tr>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+      </tr>
+      <tr>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+      </tr>
+    </tbody>
+  </table>
+</Table>
+`;

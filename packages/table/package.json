@@ -4,6 +4,7 @@
   "description": "",
   "main": "dist",
   "scripts": {
+    "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/table",
     "storybook": "start-storybook -p 9091",
     "build-storybook": "build-storybook"
