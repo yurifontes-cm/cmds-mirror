@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CSS Global should correctly apply large inner spacing 1`] = `
+<div
+  className="cmds-spacing--inner-x-large"
+>
+  Yep
+</div>
+`;
