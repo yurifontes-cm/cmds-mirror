@@ -4,6 +4,7 @@
   "description": "",
   "main": "dist/bundle.js",
   "scripts": {
+    "coverage": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "test": "echo \"Error: no test specified\" && exit 1",
     "prepub": "./scripts/prepub.sh",
     "prepub:css": "./scripts/prepubcss.sh",
@@ -13,6 +14,43 @@
     "lint": "esw packages --color",
     "lint:watch": "npm run lint -- --watch",
     "lint:fix": "npm run lint -- --fix"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "packages/**/src/*.{jsx}",
+      "!packages/website/**/**/*.{js, jsx}",
+      "!packages/css-global/**",
+      "!**/templates/**"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "functions": 15
+      }
+    },
+    "coveragePathIgnorePatterns": [
+      "/node_modules/",
+      "/templates/",
+      "/packages/website/"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/templates/",
+      "/packages/website/"
+    ],
+    "globals": {
+      "window": true
+    },
+    "moduleNameMapper": {
+      "^.+\\.(css|less|scss)$": "identity-obj-proxy"
+    },
+    "setupFiles": [
+      "./test/testSetup.js",
+      "./test/raf.js"
+    ],
+    "testResultsProcessor": "jest-teamcity-reporter",
+    "snapshotSerializers": [
+      "enzyme-to-json/serializer"
+    ]
   },
   "lint-staged": {
     "*.{js, jsx}": [
@@ -41,6 +79,7 @@
     "chalk": "^2.3.0",
     "classnames": "^2.2.5",
     "cm-polyfill": "^1.0.0",
+    "cross-env": "^5.1.1",
     "css-hot-loader": "^1.3.4",
     "css-loader": "^0.28.7",
     "enzyme": "^3.2.0",
@@ -62,6 +101,8 @@
     "husky": "^0.14.3",
     "identity-obj-proxy": "^3.0.0",
     "jest": "^21.2.1",
+    "jest-cli": "^21.2.1",
+    "jest-teamcity-reporter": "^0.7.0",
     "lerna": "^2.5.1",
     "lint-staged": "^5.0.0",
     "minimist": "^1.2.0",
