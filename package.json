@@ -18,24 +18,27 @@
   "jest": {
     "collectCoverageFrom": [
       "packages/**/src/*.{jsx}",
+      "packages/icon/src/**/*.{js}",
       "!packages/website/**/**/*.{js, jsx}",
       "!packages/css-global/**",
       "!**/templates/**"
     ],
     "coverageThreshold": {
       "global": {
-        "functions": 15
+        "functions": 40
       }
     },
     "coveragePathIgnorePatterns": [
       "/node_modules/",
       "/templates/",
-      "/packages/website/"
+      "/packages/website/",
+      "/packages/heading/"
     ],
     "testPathIgnorePatterns": [
       "/node_modules/",
       "/templates/",
-      "/packages/website/"
+      "/packages/website/",
+      "/packages/heading/"
     ],
     "globals": {
       "window": true
