@@ -7,6 +7,8 @@ import {SpacingOuter} from './SpacingOuter';
 import SpacingOuterSrc from '!raw-loader!./SpacingOuter.js';
 import {SpacingAuto} from './SpacingAuto';
 import SpacingAutoSrc from '!raw-loader!./SpacingAuto.js';
+import {Heading} from './Heading';
+import HeadingSrc from '!raw-loader!./Heading.js';
 
 export const examples = [
     {
@@ -28,5 +30,10 @@ export const examples = [
         title: 'Spacing Auto',
         render: SpacingAuto,
         source: SpacingAutoSrc,
+    },
+    {
+        title: 'Heading',
+        render: Heading,
+        source: HeadingSrc,
     },
 ];

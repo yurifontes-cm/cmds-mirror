@@ -39,11 +39,11 @@ exports[`Select should display a description 1`] = `
           hokay
         </option>
       </select>
-      <CaretIcon
+      <t
         className="cmds-select__icon"
         size="16"
       >
-        <Icon
+        <t
           className="cmds-select__icon"
           color="currentColor"
           size="16"
@@ -61,10 +61,10 @@ exports[`Select should display a description 1`] = `
               transform="translate(0 4)"
             />
           </svg>
-        </Icon>
-      </CaretIcon>
+        </t>
+      </t>
     </span>
-    <FormHint
+    <t
       block={true}
       description="help meeeee"
       id="yep-helper"
@@ -75,7 +75,7 @@ exports[`Select should display a description 1`] = `
       >
         help meeeee
       </div>
-    </FormHint>
+    </t>
   </div>
 </Select>
 `;
@@ -120,11 +120,11 @@ exports[`Select should display an error 1`] = `
           hokay
         </option>
       </select>
-      <CaretIcon
+      <t
         className="cmds-select__icon"
         size="16"
       >
-        <Icon
+        <t
           className="cmds-select__icon"
           color="currentColor"
           size="16"
@@ -142,10 +142,10 @@ exports[`Select should display an error 1`] = `
               transform="translate(0 4)"
             />
           </svg>
-        </Icon>
-      </CaretIcon>
+        </t>
+      </t>
     </span>
-    <FormHint
+    <t
       block={true}
       errorMessage="this is really invalid"
       id="yep-helper"
@@ -157,7 +157,7 @@ exports[`Select should display an error 1`] = `
       >
         this is really invalid
       </div>
-    </FormHint>
+    </t>
   </div>
 </Select>
 `;
@@ -200,11 +200,11 @@ exports[`Select should render a hidden label 1`] = `
           hokay
         </option>
       </select>
-      <CaretIcon
+      <t
         className="cmds-select__icon"
         size="16"
       >
-        <Icon
+        <t
           className="cmds-select__icon"
           color="currentColor"
           size="16"
@@ -222,8 +222,8 @@ exports[`Select should render a hidden label 1`] = `
               transform="translate(0 4)"
             />
           </svg>
-        </Icon>
-      </CaretIcon>
+        </t>
+      </t>
     </span>
   </div>
 </Select>
@@ -270,11 +270,11 @@ exports[`Select should render correctly 1`] = `
           yeaaay
         </option>
       </select>
-      <CaretIcon
+      <t
         className="cmds-select__icon"
         size="16"
       >
-        <Icon
+        <t
           className="cmds-select__icon"
           color="currentColor"
           size="16"
@@ -292,8 +292,8 @@ exports[`Select should render correctly 1`] = `
               transform="translate(0 4)"
             />
           </svg>
-        </Icon>
-      </CaretIcon>
+        </t>
+      </t>
     </span>
   </div>
 </Select>
@@ -331,11 +331,11 @@ exports[`Select should render without the placeholder 1`] = `
           hokay
         </option>
       </select>
-      <CaretIcon
+      <t
         className="cmds-select__icon"
         size="16"
       >
-        <Icon
+        <t
           className="cmds-select__icon"
           color="currentColor"
           size="16"
@@ -353,8 +353,8 @@ exports[`Select should render without the placeholder 1`] = `
               transform="translate(0 4)"
             />
           </svg>
-        </Icon>
-      </CaretIcon>
+        </t>
+      </t>
     </span>
   </div>
 </Select>
@@ -423,11 +423,11 @@ exports[`Select should work with an optGroup 1`] = `
           </option>
         </optgroup>
       </select>
-      <CaretIcon
+      <t
         className="cmds-select__icon"
         size="16"
       >
-        <Icon
+        <t
           className="cmds-select__icon"
           color="currentColor"
           size="16"
@@ -445,8 +445,8 @@ exports[`Select should work with an optGroup 1`] = `
               transform="translate(0 4)"
             />
           </svg>
-        </Icon>
-      </CaretIcon>
+        </t>
+      </t>
     </span>
   </div>
 </Select>

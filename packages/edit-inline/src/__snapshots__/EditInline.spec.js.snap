@@ -39,7 +39,7 @@ exports[`EditInline should hide the save button 1`] = `
 </EditInline>
 `;
 
-exports[`EditInline should set the max width 1`] = `
+exports[`EditInline should set the min width 1`] = `
 <EditInline
   disabledCondition={false}
   editCallback={[Function]}
