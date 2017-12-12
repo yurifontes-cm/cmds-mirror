@@ -1,10 +1,14 @@
 import expect from 'expect';
 import {mount, shallow} from 'enzyme';
 import React from 'react';
-import { Checkbox } from './Checkbox';
+import {Checkbox} from './Checkbox';
 
 describe('Checkbox', () => {
-    it('should work', () => {
-        expect(true).toBe(true);
-    })
+    it('should render', () => {
+        const wrapper = mount(<Checkbox id="book-copy"
+            label="Please send me a copy of the book"
+                              />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
 });

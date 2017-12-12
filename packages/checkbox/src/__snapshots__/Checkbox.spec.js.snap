@@ -1,0 +1,31 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Checkbox should render 1`] = `
+<Checkbox
+  id="book-copy"
+  label="Please send me a copy of the book"
+  type="checkbox"
+>
+  <div
+    className="cmds-checkbox"
+  >
+    <div
+      className="cmds-checkbox__inner"
+    >
+      <label
+        className="cmds-checkbox-label"
+        htmlFor="book-copy"
+      >
+        Please send me a copy of the book
+      </label>
+      <input
+        aria-describedby={null}
+        aria-invalid={null}
+        className="cmds-checkbox-control"
+        id="book-copy"
+        type="checkbox"
+      />
+    </div>
+  </div>
+</Checkbox>
+`;
