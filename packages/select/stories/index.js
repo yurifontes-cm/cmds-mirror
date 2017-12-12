@@ -21,7 +21,6 @@ storiesOf('Select', module).add('Basic', () => (
 storiesOf('Select', module).add('with a disabled option', () => (
     <div className="example">
         <Select>
-            <option disabled={true}>Select...</option>
             <option>wat</option>
             <option>hokay</option>
         </Select>
@@ -31,7 +30,6 @@ storiesOf('Select', module).add('with a disabled option', () => (
 storiesOf('Select', module).add('disabled select box', () => (
     <div className="example">
         <Select disabled={true}>
-            <option disabled={true}>Select...</option>
             <option selected={true}>wat</option>
             <option>hokay</option>
         </Select>
@@ -66,7 +64,6 @@ storiesOf('Select', module).add('with a defaultValue', () => (
 storiesOf('Select', module).add('with a hidden label', () => (
     <div className="example">
         <Select hideLabel={true}>
-            <option disabled={true}>Select...</option>
             <option selected={true}>wat</option>
             <option>hokay</option>
         </Select>
@@ -88,7 +85,6 @@ storiesOf('Select', module).add('with a validation error', () => (
         <Select errorMessage="this is really invalid"
             isInvalid={true}
         >
-            <option disabled={true}>Select...</option>
             <option selected={true}>wat</option>
             <option>hokay</option>
         </Select>
@@ -101,7 +97,6 @@ storiesOf('Select', module).add('with errorplacement absolute', () => (
             errorPlacement="absolute"
             isInvalid={true}
         >
-            <option disabled={true}>Select...</option>
             <option selected={true}>wat</option>
             <option>hokay</option>
         </Select>

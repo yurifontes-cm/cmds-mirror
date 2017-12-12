@@ -1,5 +1,234 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Select should display a description 1`] = `
+<Select
+  description="help meeeee"
+  disabled={false}
+  errorBlock={true}
+  hasPlaceholder={true}
+  hideLabel={false}
+  id="yep"
+  label="label"
+  placeholderText="Select..."
+>
+  <div>
+    <label
+      className="cmds-label"
+      htmlFor="yep"
+    >
+      label
+    </label>
+    <span
+      className="cmds-select"
+    >
+      <select
+        className="cmds-select__control"
+        disabled={false}
+        id="yep"
+      >
+        <option
+          disabled={true}
+          value=""
+        >
+          Select...
+        </option>
+        <option>
+          wat
+        </option>
+        <option>
+          hokay
+        </option>
+      </select>
+      <CaretIcon
+        className="cmds-select__icon"
+        size="16"
+      >
+        <Icon
+          className="cmds-select__icon"
+          color="currentColor"
+          size="16"
+          viewBox="0 0 10 14"
+        >
+          <svg
+            aria-hidden="true"
+            className="cmds-icon cmds-icon--size-16 cmds-select__icon"
+            fill="currentColor"
+            viewBox="0 0 10 14"
+          >
+            <path
+              d="M4.95 4.07L2.12 1.244c-.39-.39-1.023-.39-1.413 0-.39.39-.39 1.024 0 1.414L3.95 5.9c.187.187.44.292.707.292h.585c.266 0 .52-.105.708-.292l3.242-3.243c.39-.39.39-1.024 0-1.414-.39-.39-1.024-.39-1.414 0L4.95 4.07z"
+              fillRule="evenodd"
+              transform="translate(0 4)"
+            />
+          </svg>
+        </Icon>
+      </CaretIcon>
+    </span>
+    <FormHint
+      block={true}
+      description="help meeeee"
+      id="yep-helper"
+    >
+      <div
+        className="cmds-form-hint"
+        id="yep-helper-hint"
+      >
+        help meeeee
+      </div>
+    </FormHint>
+  </div>
+</Select>
+`;
+
+exports[`Select should display an error 1`] = `
+<Select
+  disabled={false}
+  errorBlock={true}
+  errorMessage="this is really invalid"
+  hasPlaceholder={true}
+  hideLabel={false}
+  id="yep"
+  isInvalid={true}
+  label="label"
+  placeholderText="Select..."
+>
+  <div>
+    <label
+      className="cmds-label"
+      htmlFor="yep"
+    >
+      label
+    </label>
+    <span
+      className="cmds-select"
+    >
+      <select
+        className="cmds-select__control is-invalid"
+        disabled={false}
+        id="yep"
+      >
+        <option
+          disabled={true}
+          value=""
+        >
+          Select...
+        </option>
+        <option>
+          wat
+        </option>
+        <option>
+          hokay
+        </option>
+      </select>
+      <CaretIcon
+        className="cmds-select__icon"
+        size="16"
+      >
+        <Icon
+          className="cmds-select__icon"
+          color="currentColor"
+          size="16"
+          viewBox="0 0 10 14"
+        >
+          <svg
+            aria-hidden="true"
+            className="cmds-icon cmds-icon--size-16 cmds-select__icon"
+            fill="currentColor"
+            viewBox="0 0 10 14"
+          >
+            <path
+              d="M4.95 4.07L2.12 1.244c-.39-.39-1.023-.39-1.413 0-.39.39-.39 1.024 0 1.414L3.95 5.9c.187.187.44.292.707.292h.585c.266 0 .52-.105.708-.292l3.242-3.243c.39-.39.39-1.024 0-1.414-.39-.39-1.024-.39-1.414 0L4.95 4.07z"
+              fillRule="evenodd"
+              transform="translate(0 4)"
+            />
+          </svg>
+        </Icon>
+      </CaretIcon>
+    </span>
+    <FormHint
+      block={true}
+      errorMessage="this is really invalid"
+      id="yep-helper"
+      isInvalid={true}
+    >
+      <div
+        className="cmds-form-hint is-invalid"
+        id="yep-helper-hint"
+      >
+        this is really invalid
+      </div>
+    </FormHint>
+  </div>
+</Select>
+`;
+
+exports[`Select should render a hidden label 1`] = `
+<Select
+  disabled={false}
+  errorBlock={true}
+  hasPlaceholder={true}
+  hideLabel={true}
+  id="yep"
+  label="label"
+  placeholderText="Select..."
+>
+  <div>
+    <label
+      className="cmds-g-visuallyhidden cmds-label"
+      htmlFor="yep"
+    >
+      label
+    </label>
+    <span
+      className="cmds-select"
+    >
+      <select
+        className="cmds-select__control"
+        disabled={false}
+        id="yep"
+      >
+        <option
+          disabled={true}
+          value=""
+        >
+          Select...
+        </option>
+        <option>
+          wat
+        </option>
+        <option>
+          hokay
+        </option>
+      </select>
+      <CaretIcon
+        className="cmds-select__icon"
+        size="16"
+      >
+        <Icon
+          className="cmds-select__icon"
+          color="currentColor"
+          size="16"
+          viewBox="0 0 10 14"
+        >
+          <svg
+            aria-hidden="true"
+            className="cmds-icon cmds-icon--size-16 cmds-select__icon"
+            fill="currentColor"
+            viewBox="0 0 10 14"
+          >
+            <path
+              d="M4.95 4.07L2.12 1.244c-.39-.39-1.023-.39-1.413 0-.39.39-.39 1.024 0 1.414L3.95 5.9c.187.187.44.292.707.292h.585c.266 0 .52-.105.708-.292l3.242-3.243c.39-.39.39-1.024 0-1.414-.39-.39-1.024-.39-1.414 0L4.95 4.07z"
+              fillRule="evenodd"
+              transform="translate(0 4)"
+            />
+          </svg>
+        </Icon>
+      </CaretIcon>
+    </span>
+  </div>
+</Select>
+`;
+
 exports[`Select should render correctly 1`] = `
 <Select
   disabled={false}
@@ -40,6 +269,159 @@ exports[`Select should render correctly 1`] = `
         <option>
           yeaaay
         </option>
+      </select>
+      <CaretIcon
+        className="cmds-select__icon"
+        size="16"
+      >
+        <Icon
+          className="cmds-select__icon"
+          color="currentColor"
+          size="16"
+          viewBox="0 0 10 14"
+        >
+          <svg
+            aria-hidden="true"
+            className="cmds-icon cmds-icon--size-16 cmds-select__icon"
+            fill="currentColor"
+            viewBox="0 0 10 14"
+          >
+            <path
+              d="M4.95 4.07L2.12 1.244c-.39-.39-1.023-.39-1.413 0-.39.39-.39 1.024 0 1.414L3.95 5.9c.187.187.44.292.707.292h.585c.266 0 .52-.105.708-.292l3.242-3.243c.39-.39.39-1.024 0-1.414-.39-.39-1.024-.39-1.414 0L4.95 4.07z"
+              fillRule="evenodd"
+              transform="translate(0 4)"
+            />
+          </svg>
+        </Icon>
+      </CaretIcon>
+    </span>
+  </div>
+</Select>
+`;
+
+exports[`Select should render without the placeholder 1`] = `
+<Select
+  disabled={false}
+  errorBlock={true}
+  hasPlaceholder={false}
+  hideLabel={false}
+  id="yep"
+  label="label"
+  placeholderText="Select..."
+>
+  <div>
+    <label
+      className="cmds-label"
+      htmlFor="yep"
+    >
+      label
+    </label>
+    <span
+      className="cmds-select"
+    >
+      <select
+        className="cmds-select__control"
+        disabled={false}
+        id="yep"
+      >
+        <option>
+          wat
+        </option>
+        <option>
+          hokay
+        </option>
+      </select>
+      <CaretIcon
+        className="cmds-select__icon"
+        size="16"
+      >
+        <Icon
+          className="cmds-select__icon"
+          color="currentColor"
+          size="16"
+          viewBox="0 0 10 14"
+        >
+          <svg
+            aria-hidden="true"
+            className="cmds-icon cmds-icon--size-16 cmds-select__icon"
+            fill="currentColor"
+            viewBox="0 0 10 14"
+          >
+            <path
+              d="M4.95 4.07L2.12 1.244c-.39-.39-1.023-.39-1.413 0-.39.39-.39 1.024 0 1.414L3.95 5.9c.187.187.44.292.707.292h.585c.266 0 .52-.105.708-.292l3.242-3.243c.39-.39.39-1.024 0-1.414-.39-.39-1.024-.39-1.414 0L4.95 4.07z"
+              fillRule="evenodd"
+              transform="translate(0 4)"
+            />
+          </svg>
+        </Icon>
+      </CaretIcon>
+    </span>
+  </div>
+</Select>
+`;
+
+exports[`Select should work with an optGroup 1`] = `
+<Select
+  disabled={false}
+  errorBlock={true}
+  hasPlaceholder={true}
+  hideLabel={false}
+  id="yep"
+  label="label"
+  placeholderText="Select..."
+>
+  <div>
+    <label
+      className="cmds-label"
+      htmlFor="yep"
+    >
+      label
+    </label>
+    <span
+      className="cmds-select"
+    >
+      <select
+        className="cmds-select__control"
+        disabled={false}
+        id="yep"
+      >
+        <option
+          disabled={true}
+          value=""
+        >
+          Select...
+        </option>
+        <optgroup
+          label="Group 1"
+        >
+          <option>
+            Option 1.1
+          </option>
+        </optgroup>
+        <optgroup
+          label="Group 2"
+        >
+          <option>
+            Option 2.1
+          </option>
+          <option>
+            Option 2.2
+          </option>
+        </optgroup>
+        <optgroup
+          disabled={true}
+          label="Group 3"
+        >
+          <option>
+            Option 3.1
+          </option>
+          <option>
+            Option 3.2
+          </option>
+          <option>
+            Option 3.3
+          </option>
+        </optgroup>
       </select>
       <CaretIcon
         className="cmds-select__icon"

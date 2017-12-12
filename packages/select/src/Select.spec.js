@@ -15,4 +15,81 @@ describe('Select', () => {
 
         expect(wrapper).toMatchSnapshot();
     });
+
+    it('should display an error', () => {
+        const wrapper = mount(
+            <Select errorMessage="this is really invalid"
+                id="yep"
+                isInvalid={true}
+            >
+                <option>wat</option>
+                <option>hokay</option>
+            </Select>
+        );
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
+    it('should display a description', () => {
+        const wrapper = mount(
+            <Select description="help meeeee"
+                id="yep"
+            >
+                <option>wat</option>
+                <option>hokay</option>
+            </Select>
+        );
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
+    it('should work with an optGroup', () => {
+        const wrapper = mount(
+            <Select id="yep">
+                <optgroup label="Group 1">
+                    <option>Option 1.1</option>
+                </optgroup>
+                <optgroup label="Group 2">
+                    <option>Option 2.1</option>
+                    <option>Option 2.2</option>
+                </optgroup>
+                <optgroup disabled={true}
+                    label="Group 3"
+                >
+                    <option>Option 3.1</option>
+                    <option>Option 3.2</option>
+                    <option>Option 3.3</option>
+                </optgroup>
+            </Select>
+        );
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
+    it('should render a hidden label', () => {
+        const wrapper = mount(
+            <Select hideLabel={true}
+                id="yep"
+            >
+                <option>wat</option>
+                <option>hokay</option>
+            </Select>
+        );
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
+    it('should render without the placeholder', () => {
+        const wrapper = mount(
+            <Select
+                id="yep"
+                hasPlaceholder={false}
+            >
+                <option>wat</option>
+                <option>hokay</option>
+            </Select>
+        );
+
+        expect(wrapper).toMatchSnapshot();
+    });
 });

@@ -1,5 +1,21 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`FormHint should display an error if its invalid 1`] = `
+<FormHint
+  block={true}
+  errorMessage="noooo"
+  id="yep"
+  isInvalid={true}
+>
+  <div
+    className="cmds-form-hint is-invalid"
+    id="yep-hint"
+  >
+    noooo
+  </div>
+</FormHint>
+`;
+
 exports[`FormHint should work 1`] = `
 <FormHint
   block={true}
