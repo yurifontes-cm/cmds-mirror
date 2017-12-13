@@ -14,11 +14,11 @@ const BorderElement = ({color = '#666', children}) => (
 
 storiesOf('Grid Layout', module).add('2 Columns', () => (
   <div class="cmds-grid">
-    <div class="cmds-grid-2">
+    <div class="cmds-grid__item cmds-grid-2">
       2 columns
     </div>
-    <div class="cmds-grid-3">
-      3 columns
+    <div class="cmds-grid__item cmds-grid-3">
+        3 columns
     </div>
   </div>
 ));
