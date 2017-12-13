@@ -1,0 +1,22 @@
+ld Folders (you can keep bin if you'd like, to store dlls and pdbs)
+[Bb]in/
+
+.vs/
+.vscode/
+.idea/
+.git/
+
+.DS_Store
+*.log*
+node_modules/
+
+packages/*/node_modules
+packages/*/dist
+
+npm-debug.log
+dist/
+coverage/
+
+.tmp/
+.nyc_output/
+
