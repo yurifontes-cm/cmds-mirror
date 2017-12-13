@@ -31,7 +31,7 @@ $cmds-grid: (
     column-width: 97px, // 7.23881%
     gutter-width: 16px,
     max-width: 1344px,
-    debug: false,
+    debug: true,
 );
 
 
@@ -133,16 +133,19 @@ $cmds-grid: (
     margin-left: auto;
     margin-right: auto;
     max-width: map-get($cmds-grid, max-width);
+}
 
-    > div,
-    > aside {
-        background-color: rgba($cmds-g-color-blue-200, 0.85);
-        margin-right: map-get($cmds-grid, gutter-width);
-        margin-top: map-get($cmds-grid, gutter-width);
+.cmds-grid__item {
+    /* stylelint-disable */
+    @if (map-get($cmds-grid, debug)) {
+        background-color: rgba($cmds-g-color-red-200, 0.85);
+    }
+    /* stylelint-enable */
+    margin-right: map-get($cmds-grid, gutter-width);
+    margin-top: map-get($cmds-grid, gutter-width);
 
-        &:last-child {
-            margin-right: 0;
-        }
+    &:last-child {
+        margin-right: 0;
     }
 }
 
