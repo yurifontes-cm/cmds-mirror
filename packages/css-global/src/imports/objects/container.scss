@@ -4,6 +4,12 @@
    ========================================================================= */
 
 
+/**
+ * The `.cmds-l-container` class (also `%cmds-l-container`) is to lock
+ * the content container into min/max width.
+ * At the moment, the max width is set to 1344px and min width to 320px.
+ */
+
 /* =Variables
 ----------------------------------------------------------------------------- */
 $cmds-container: (
