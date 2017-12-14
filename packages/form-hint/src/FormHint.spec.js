@@ -1,4 +1,3 @@
-import expect from 'expect';
 import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {FormHint} from './FormHint';
@@ -7,7 +6,7 @@ describe('FormHint', () => {
     it('should work', () => {
         const wrapper = mount(<FormHint description="this would be under an input"
             id="yep"
-        />);
+                              />);
 
         expect(wrapper).toMatchSnapshot();
     });
@@ -16,7 +15,7 @@ describe('FormHint', () => {
         const wrapper = mount(<FormHint errorMessage="noooo"
             id="yep"
             isInvalid={true}
-        />);
+                              />);
 
         expect(wrapper).toMatchSnapshot();
     });
@@ -26,7 +25,7 @@ describe('FormHint', () => {
             errorMessage="noooo"
             id="yep"
             isInvalid={true}
-        />);
+                              />);
 
         expect(wrapper).toMatchSnapshot();
     });

@@ -1,4 +1,3 @@
-import expect from 'expect';
 import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Input} from './Input';
@@ -50,9 +49,10 @@ describe('Input', () => {
     });
 
     it('should render with a hidden label', () => {
-        const wrapper = mount(<Input id="hide" hideLabel={true}
+        const wrapper = mount(<Input hideLabel={true}
+            id="hide"
             label="Hide me!"
-                              />);
+        />);
 
         expect(wrapper).toMatchSnapshot();
     });

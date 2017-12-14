@@ -1,4 +1,3 @@
-import expect from 'expect';
 import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Select} from './Select';
@@ -81,9 +80,8 @@ describe('Select', () => {
 
     it('should render without the placeholder', () => {
         const wrapper = mount(
-            <Select
+            <Select hasPlaceholder={false}
                 id="yep"
-                hasPlaceholder={false}
             >
                 <option>wat</option>
                 <option>hokay</option>

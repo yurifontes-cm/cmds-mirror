@@ -21,7 +21,7 @@ class Typeahead extends React.PureComponent {
         /** Set this to true to notify invalid input. */
         isInvalid: PropTypes.bool,
         /** All the available typeahead options. */
-        items: PropTypes.arrayOf.string,
+        items: PropTypes.arrayOf(PropTypes.oneOfType([PropTypes.object, PropTypes.string])).isRequired,
         /** Used to determine the string value for the selected item (which is used to compute the selectedInput). **/
         itemToString: PropTypes.func,
         /** Text to be displayed above typeahead */
@@ -36,10 +36,12 @@ class Typeahead extends React.PureComponent {
 
     static defaultProps = {
         itemToString: i => (i === null || i === undefined ? '' : String(i)),
+        onChange: () => {},
+        onSelect: () => {},
     };
 
     renderOptions = ({getItemProps, highlightedIndex, inputValue}) => {
-        const {items} = this.props;
+        const {items, itemToString} = this.props;
         const filteredItems = items.filter(i => !inputValue || i.toLowerCase().includes(inputValue.toLowerCase()));
         const optionClass = isHighlighted =>
             classNames({'cmds-typeahead-option': true, 'cmds-typeahead-option__highlighted': isHighlighted});
@@ -50,13 +52,17 @@ class Typeahead extends React.PureComponent {
             </div>
         ) : (
             <div>
-                {filteredItems.map((item, index) => (
-                    <div {...getItemProps({className: optionClass(index === highlightedIndex), item})}
-                        key={item}
-                    >
-                        {item}
-                    </div>
-                ))}
+                {filteredItems.map((option, index) => {
+                    const item = itemToString(option);
+
+                    return (
+                        <div {...getItemProps({className: optionClass(index === highlightedIndex), item})}
+                            key={`items-${index}`}
+                        >
+                            {item}
+                        </div>
+                    );
+                })}
             </div>
         );
     };
