@@ -1,4 +1,3 @@
-import expect from 'expect';
 import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Table} from './Table';
@@ -37,7 +36,6 @@ describe('Table', () => {
         );
 
         expect(wrapper).toMatchSnapshot();
-
     });
 
     it('should render table headers left aligned if `textAlign` value on `Th` is `left`', () => {
