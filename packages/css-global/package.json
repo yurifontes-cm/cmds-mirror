@@ -1,11 +1,14 @@
 {
     "name": "@cmds/css-global",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "",
     "main": "dist/cmds.css",
     "webpack:entry": "src/index.js",
     "cmds:component": "CSS Global",
-    "files": ["dist", "node_modules"],
+    "files": [
+        "dist",
+        "node_modules"
+    ],
     "scripts": {
         "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
         "prepublish": "cd ../.. && npm run prepub:css @cmds/css-global",
