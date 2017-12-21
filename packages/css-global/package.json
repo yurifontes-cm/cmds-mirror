@@ -4,9 +4,6 @@
     "description": "",
     "main": "dist/cmds.css",
     "webpack:entry": "src/index.js",
-    "files": [
-        "cmds.css"
-    ],
     "cmds:component": "CSS Global",
     "scripts": {
         "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",

@@ -4,6 +4,7 @@ const package = require(path.join(process.cwd(), 'package.json'));
 const ExtractTextWebpackPlugin = require('extract-text-webpack-plugin');
 const {getIfUtils, removeEmpty} = require('webpack-config-utils');
 const autoprefixer = require('autoprefixer');
+const CopyWebpackPlugin = require('copy-webpack-plugin');
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
@@ -87,6 +88,15 @@ module.exports = function(env = 'dev') {
         },
 
         plugins: [
+            new CopyWebpackPlugin([
+                {
+                    from: {
+                        glob: `${process.cwd()}/**/**/**/*.scss`,
+                        dot: true,
+                    },
+                    to: path.join(process.cwd(), 'dist'),
+                },
+            ]),
             new ExtractTextWebpackPlugin({
                 filename: 'cmds.css',
                 disable: false,
