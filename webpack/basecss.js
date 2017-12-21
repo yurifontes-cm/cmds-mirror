@@ -91,7 +91,7 @@ module.exports = function(env = 'dev') {
             new CopyWebpackPlugin([
                 {
                     from: {
-                        glob: `${process.cwd()}/**/*.scss`,
+                        glob: `${process.cwd()}/**/**/**/*.scss`,
                         dot: true,
                     },
                     to: path.join(process.cwd(), 'dist'),
