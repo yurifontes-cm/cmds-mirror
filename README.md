@@ -45,3 +45,10 @@ a dist on the subpackage folder.
 ## Documentation
 There is a package `website` in this repo which has a script that uses react-docgen to traverse through all the packages directory to find all the doc files under `packages/{mypackage}/docs/`. This will output a `docs.js` json data which is then used to populate the cmds doc website.
 
+``` 
+cd/packages/website
+npm start
+```
+
+if you have any packages that you haven't installed in the repo, this will throw an error - go to the appropriate package and npm install (or lerna bootstrap should do the same for all packages)
+
