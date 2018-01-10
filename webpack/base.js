@@ -112,7 +112,7 @@ module.exports = function(env = 'dev') {
                 dead_code: true,
                 mangle: false,
                 beautify: true,
-                comments: true,
+                comments: false,
                 compress: {
                     warnings: false,
                 },
