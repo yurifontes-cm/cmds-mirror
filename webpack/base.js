@@ -38,38 +38,35 @@ module.exports = function(env = 'dev') {
                     exclude: [/node_modules/],
                 },
                 {
-                    use: [
-                        {
-                            loader: 'style-loader',
-                        },
-                        {
-                            loader: 'css-loader',
-                            options: {
-                                minimize:
-                                    true ||
-                                    {
-                                        /* CSSNano Options */
-                                    },
-                            },
-                        },
-                        {
-                            loader: 'postcss-loader',
-                            options: {
-                                plugins() {
-                                    return [
-                                        autoprefixer({
-                                            flexbox: 'no-2009',
-                                            grid: false,
-                                        }),
-                                    ];
+                    test: /\.s?css$/,
+                    loader: ExtractTextWebpackPlugin.extract({
+                        fallback: 'style-loader',
+                        use: [
+                            {
+                                loader: 'css-loader',
+                                options: {
+                                    minimize: true,
                                 },
                             },
-                        },
-                        {
-                            loader: 'sass-loader',
-                        },
-                    ],
-                    test: /\.s?css$/,
+
+                            {
+                                loader: 'postcss-loader',
+                                options: {
+                                    plugins() {
+                                        return [
+                                            autoprefixer({
+                                                flexbox: 'no-2009',
+                                                grid: false,
+                                            }),
+                                        ];
+                                    },
+                                },
+                            },
+                            {
+                                loader: 'sass-loader',
+                            },
+                        ],
+                    }),
                 },
             ],
         },
@@ -77,7 +74,7 @@ module.exports = function(env = 'dev') {
         externals: {
             react: 'react',
             'react-dom': 'react-dom',
-            moment: 'moment'
+            moment: 'moment',
         },
 
         resolve: {
@@ -100,8 +97,11 @@ module.exports = function(env = 'dev') {
                     reportFilename: 'js-bundle.html',
                 })
             ),
-            new ExtractTextWebpackPlugin(fileHash('contenthash', 'css')),
-
+            new ExtractTextWebpackPlugin({
+                filename: 'component.css',
+                disable: false,
+                allChunks: true,
+            }),
             new webpack.DefinePlugin({
                 'process.env': {
                     NODE_ENV: '"production"',
@@ -112,7 +112,7 @@ module.exports = function(env = 'dev') {
                 dead_code: true,
                 mangle: false,
                 beautify: true,
-                comments: true,
+                comments: false,
                 compress: {
                     warnings: false,
                 },
