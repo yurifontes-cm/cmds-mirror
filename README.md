@@ -46,7 +46,7 @@ a dist on the subpackage folder.
 There is a package `website` in this repo which has a script that uses react-docgen to traverse through all the packages directory to find all the doc files under `packages/{mypackage}/docs/`. This will output a `docs.js` json data which is then used to populate the cmds doc website.
 
 ``` 
-cd/packages/website
+cd packages/website
 npm start
 ```
 
