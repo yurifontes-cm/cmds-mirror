@@ -80,7 +80,7 @@ exports[`Input should render with a description 1`] = `
       maxLength="255"
       type="text"
     />
-    <t
+    <FormHint
       block={true}
       description="Write in the input"
       id="wat-helper"
@@ -91,7 +91,7 @@ exports[`Input should render with a description 1`] = `
       >
         Write in the input
       </div>
-    </t>
+    </FormHint>
   </div>
 </Input>
 `;
@@ -178,7 +178,7 @@ exports[`Input should show an error 1`] = `
       maxLength="255"
       type="text"
     />
-    <t
+    <FormHint
       block={true}
       errorMessage="Uh oh! Spaghettio"
       id="wat-helper"
@@ -190,7 +190,7 @@ exports[`Input should show an error 1`] = `
       >
         Uh oh! Spaghettio
       </div>
-    </t>
+    </FormHint>
   </div>
 </Input>
 `;
