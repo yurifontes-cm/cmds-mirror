@@ -58,6 +58,8 @@ $cmds-grid: (
     /* stylelint-disable */
     @while $i > 0 {
         .cmds-grid-#{$i} {
+            margin-right: map-get($cmds-grid, gutter-width);
+            margin-top: map-get($cmds-grid, gutter-width);
             width: map-get($cmds-grid, column-width) * $i + (map-get($cmds-grid, gutter-width) * ($i - 1));
 
             /**
@@ -139,8 +141,6 @@ $cmds-grid: (
         background-color: rgba($cmds-g-color-red-200, 0.85);
     }
     /* stylelint-enable */
-    margin-right: map-get($cmds-grid, gutter-width);
-    margin-top: map-get($cmds-grid, gutter-width);
 
     &:last-child {
         margin-right: 0;
