@@ -109,11 +109,11 @@ $cmds-grid: (
     @if (map-get($cmds-grid, debug)) {
         background-clip: content-box;
         background-image: linear-gradient(
-                              to right,
-                              rgba(102, 102, 255, 0.25),
-                              rgba(179, 179, 255, 0.25) 85.84071%,
-                              rgba(0, 0, 0, 0) 85.84071%
-                          );
+                            to right,
+                            rgba(102, 102, 255, 0.25),
+                            rgba(179, 179, 255, 0.25) 85.84071%,
+                            rgba(0, 0, 0, 0) 85.84071%
+                        );
         background-origin: content-box;
         background-position: left top;
         background-size: 8.43284%;
@@ -163,6 +163,10 @@ $cmds-grid: (
 
 .cmds-grid--center {
     justify-content: center;
+}
+
+.cmds-grid--space-between {
+    justify-content: space-between;
 }
 
 // Add it in the grid item, NOT grid container
