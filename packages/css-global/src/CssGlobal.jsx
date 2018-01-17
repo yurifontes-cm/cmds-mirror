@@ -18,7 +18,7 @@ import React, {PureComponent} from 'react';
  * - `.cmds-grid--wrap`: allow the grid items flowed into multiple lines.
  * - `.cmds-grid--center`: center the grid items.
  * - `.cmds-grid--split`: **should be used in the grid item.** The positive free space will be taken up to the left dimension and the last flex item(s) will be pushed to the right.
- *
+ * - `.cmds-grid--gutter-<size>: applies a fixed gutter to grid items
  * ### Debug
  * To display the grid guideline, locate to `@cmds/css-global/src/imports/grid.scss` and change to:
  * ```
@@ -26,7 +26,6 @@ import React, {PureComponent} from 'react';
  *     debug: true,
  * );
  * ```
- *
  *
  * ## 🍯 Fixed Header Layout
  *
@@ -36,7 +35,9 @@ import React, {PureComponent} from 'react';
  * main content areas of the layout, respectively.
  * - To add the base visual styles to the header, use the class `cmds-header` in conjunction with `.cmds-l-fixed-header__main`.
  *
+ *
  */
+
 class CssGlobal extends PureComponent {
     render() {}
 }
