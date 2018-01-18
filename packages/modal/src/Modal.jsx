@@ -16,12 +16,25 @@ class Modal extends Component {
         heading: PropTypes.string,
         /** Toggle the modal dialog */
         isActive: PropTypes.bool.isRequired,
+        toggleActive: PropTypes.func,
     };
 
     static defaultProps = {
         appearance: 'primary',
         isActive: false,
     };
+
+    componentDidMount() {
+        if (this.props.isActive) {
+            this.show();
+        }
+
+        document.addEventListener('keyup', e => {
+            if (e.keyCode === 27) {
+                this.hide();
+            }
+        });
+    }
 
     componentDidUpdate() {
         if (this.props.isActive) {
@@ -31,6 +44,10 @@ class Modal extends Component {
 
     show() {
         this.dialog.showModal();
+    }
+
+    hide() {
+        this.props.toggleActive();
     }
 
     render() {

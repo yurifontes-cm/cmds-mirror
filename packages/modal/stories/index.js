@@ -37,7 +37,7 @@ storiesOf('Modal', module).add('Default', () => (
         {({isActive, toggleActive}) => (
             <div>
                 <Button onClick={toggleActive}>Open modal dialog</Button>
-                <Modal appearance="link" heading="This is heading" isActive={isActive}>
+                <Modal appearance="link" heading="This is heading" isActive={isActive} toggleActive={toggleActive}>
                     This is modal
                 </Modal>
             </div>
