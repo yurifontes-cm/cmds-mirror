@@ -1,0 +1,35 @@
+@import '~@cmds/css-internal/index';
+
+/**
+ *  Modal
+ */
+
+dialog {
+    animation: show-up $cmds-g-transition-base $cmds-g-transition-ease-in-out,
+               slide-up $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+}
+
+dialog::backdrop {
+    animation: show-up $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+    background-color: rgba(196, 56, 177, 0.4);
+}
+
+@keyframes slide-up {
+    0% {
+        transform: translateY(15px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes show-up {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
