@@ -6,84 +6,82 @@ import {linkTo} from '@storybook/addon-links';
 
 import '../src/index.scss';
 
-const BackgroundElement = ({bgcolor = '#666', color = '#fff', children}) => <div style={{backgroundColor: bgcolor, color}}>{children}</div>;
+const BackgroundElement = ({width = '100%', bgcolor = '#666', color = '#fff', children}) => (
+    <div style={{backgroundColor: bgcolor, color, width}}>{children}</div>
+);
 
 const BorderElement = ({color = '#666', children}) => (
     <div style={{border: `1px solid ${color}`, backgroundColor: '#fff', color}}>{children}</div>
 );
 
 storiesOf('Grid Layout', module).add('2 Columns', () => (
-  <div class="cmds-grid">
-    <div class="cmds-grid__item cmds-grid-2">
-      2 columns
+    <div className="cmds-grid">
+        <div className="cmds-grid__item cmds-grid-2">2 columns</div>
+        <div className="cmds-grid__item cmds-grid-3">3 columns</div>
     </div>
-    <div class="cmds-grid__item cmds-grid-3">
-        3 columns
-    </div>
-  </div>
 ));
 
 storiesOf('Grid Layout', module).add('2 Columns - split', () => (
-  <div class="cmds-grid">
-    <div class="cmds-grid-2">
-      2 columns
+    <div className="cmds-grid">
+        <div className="cmds-grid-2">2 columns</div>
+        <div className="cmds-grid-3 cmds-grid--split">3 columns</div>
     </div>
-    <div class="cmds-grid-3 cmds-grid--split">
-      3 columns
-    </div>
-  </div>
 ));
 
 storiesOf('Grid Layout', module).add('Card grid', () => (
-  <div class="cmds-grid cmds-grid--wrap">
-    <div class="cmds-grid-3">
-      3 columns
-      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    <div className="cmds-grid cmds-grid--wrap">
+        <div className="cmds-grid-3">
+            3 columns
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
+                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+                proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            </p>
+        </div>
+        <div className="cmds-grid-3">3 columns</div>
+        <div className="cmds-grid-3">3 columns</div>
+        <div className="cmds-grid-3">3 columns</div>
+        <div className="cmds-grid-3">3 columns</div>
+        <div className="cmds-grid-3">3 columns</div>
+        <div className="cmds-grid-3">
+            3 columns
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            </p>
+        </div>
+        <div className="cmds-grid-3">3 columns</div>
+        <div className="cmds-grid-3">
+            3 columns
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
+                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+            </p>
+        </div>
+        <div className="cmds-grid-3">3 columns</div>
     </div>
-    <div class="cmds-grid-3">
-      3 columns
-    </div>
-    <div class="cmds-grid-3">
-      3 columns
-    </div>
-    <div class="cmds-grid-3">
-      3 columns
-    </div>
-    <div class="cmds-grid-3">
-      3 columns
-    </div>
-    <div class="cmds-grid-3">
-      3 columns
-    </div>
-    <div class="cmds-grid-3">
-      3 columns
-      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-    </div>
-    <div class="cmds-grid-3">
-      3 columns
-    </div>
-    <div class="cmds-grid-3">
-      3 columns
-      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-    </div>
-    <div class="cmds-grid-3">
-      3 columns
-    </div>
-  </div>
 ));
 
 storiesOf('Grid Layout', module).add('Card grid for Segment', () => (
-  <div class="cmds-grid cmds-grid--center">
-    <div class="cmds-grid-4">
-      4 columns
-      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <div className="cmds-grid cmds-grid--center">
+        <div className="cmds-grid-4">
+            4 columns
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </p>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </p>
+        </div>
+        <div className="cmds-grid-4">
+            4 columns
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </p>
+        </div>
     </div>
-    <div class="cmds-grid-4">
-      4 columns
-      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-    </div>
-  </div>
 ));
 
 storiesOf('Spacing', module).add('Inner x-small', () => (
@@ -283,6 +281,132 @@ storiesOf('Spacing', module).add('Spacing auto large', () => (
         <BackgroundElement>Spacing Auto</BackgroundElement>
         <BackgroundElement>Spacing Auto</BackgroundElement>
         <BackgroundElement>Spacing Auto</BackgroundElement>
+    </div>
+));
+
+storiesOf('Grid', module).add('Gutter x small', () => (
+    <div className="cmds-grid cmds-grid--gutter-x-small">
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter x-small</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter x-small</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter x-small</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Grid', module).add('Gutter small', () => (
+    <div className="cmds-grid cmds-grid--gutter-small">
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter small</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter small</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter small</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Grid', module).add('Gutter', () => (
+    <div className="cmds-grid cmds-grid--gutter">
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Grid', module).add('Gutter large', () => (
+    <div className="cmds-grid cmds-grid--gutter-large">
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter large</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter large</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter large</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Grid', module).add('Gutter x-large', () => (
+    <div className="cmds-grid cmds-grid--gutter-x-large">
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter x-large</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter x-large</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter x-large</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Grid', module).add('Gutter 2x-large', () => (
+    <div className="cmds-grid cmds-grid--gutter-2x-large">
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter 2x-large</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter 2x-large</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter 2x-large</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Grid', module).add('Gutter 3x-large', () => (
+    <div className="cmds-grid cmds-grid--gutter-3x-large">
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter 3x-large</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter 3x-large</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter 3x-large</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Grid', module).add('Gutter 4x-large', () => (
+    <div className="cmds-grid cmds-grid--gutter-4x-large">
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter 4x-large</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter 4x-large</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter 4x-large</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Grid', module).add('Gutter 5x-large', () => (
+    <div className="cmds-grid cmds-grid--gutter-5x-large">
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter 5x-large</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter 5x-large</BackgroundElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BackgroundElement width="200px">Gutter 5x-large</BackgroundElement>
+        </div>
     </div>
 ));
 
