@@ -70,6 +70,31 @@
     margin-bottom: rem($cmds-g-spacing-5x-large);
 }
 
+/*
+ * Applies margin-left to an element that comes after a cmds-spacing element in the DOM
+ */
+
+.cmds-spacing + .cmds-spacing--outer-horizontal-x-small {
+    margin-left: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-spacing + .cmds-spacing--outer-horizontal-small {
+    margin-left: rem($cmds-g-spacing-small);
+}
+
+.cmds-spacing + .cmds-spacing--outer-horizontal {
+    margin-left: rem($cmds-g-spacing);
+}
+
+.cmds-spacing + .cmds-spacing--outer-horizontal-large {
+    margin-left: rem($cmds-g-spacing-large);
+}
+
+.cmds-spacing + .cmds-spacing--outer-horizontal-x-large {
+    margin-left: rem($cmds-g-spacing-x-large);
+}
+
+
 /**
  * Auto spacing - Applies a margin to all children
  * Currently this only supports two sizes.
