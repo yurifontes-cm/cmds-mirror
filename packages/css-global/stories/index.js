@@ -14,6 +14,8 @@ const BorderElement = ({color = '#666', children}) => (
     <div style={{border: `1px solid ${color}`, backgroundColor: '#fff', color}}>{children}</div>
 );
 
+const MaxWidthContainer = ({maxWidth = '300px', children}) => <div style={{maxWidth}}>{children}</div>;
+
 storiesOf('Grid Layout', module).add('2 Columns', () => (
     <div className="cmds-grid">
         <div className="cmds-grid__item cmds-grid-2">2 columns</div>
@@ -284,130 +286,384 @@ storiesOf('Spacing', module).add('Spacing auto large', () => (
     </div>
 ));
 
-storiesOf('Grid', module).add('Gutter x small', () => (
-    <div className="cmds-grid cmds-grid--gutter-x-small">
+storiesOf('Grid', module).add('Gutter horizontal x small', () => (
+    <div className="cmds-grid cmds-grid--gutter-h-x-small">
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter x-small</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-x-small</div>
+            </BorderElement>
         </div>
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter x-small</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-x-small</div>
+            </BorderElement>
         </div>
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter x-small</BackgroundElement>
-        </div>
-    </div>
-));
-
-storiesOf('Grid', module).add('Gutter small', () => (
-    <div className="cmds-grid cmds-grid--gutter-small">
-        <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter small</BackgroundElement>
-        </div>
-        <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter small</BackgroundElement>
-        </div>
-        <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter small</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-x-small</div>
+            </BorderElement>
         </div>
     </div>
 ));
 
-storiesOf('Grid', module).add('Gutter', () => (
-    <div className="cmds-grid cmds-grid--gutter">
+storiesOf('Grid', module).add('Gutter horizontal small', () => (
+    <div className="cmds-grid cmds-grid--gutter-h-small">
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-small</div>
+            </BorderElement>
         </div>
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-small</div>
+            </BorderElement>
         </div>
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter</BackgroundElement>
-        </div>
-    </div>
-));
-
-storiesOf('Grid', module).add('Gutter large', () => (
-    <div className="cmds-grid cmds-grid--gutter-large">
-        <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter large</BackgroundElement>
-        </div>
-        <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter large</BackgroundElement>
-        </div>
-        <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter large</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-small</div>
+            </BorderElement>
         </div>
     </div>
 ));
 
-storiesOf('Grid', module).add('Gutter x-large', () => (
-    <div className="cmds-grid cmds-grid--gutter-x-large">
+storiesOf('Grid', module).add('Gutter horizontal', () => (
+    <div className="cmds-grid cmds-grid--gutter-h">
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter x-large</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h</div>
+            </BorderElement>
         </div>
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter x-large</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h</div>
+            </BorderElement>
         </div>
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter x-large</BackgroundElement>
-        </div>
-    </div>
-));
-
-storiesOf('Grid', module).add('Gutter 2x-large', () => (
-    <div className="cmds-grid cmds-grid--gutter-2x-large">
-        <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter 2x-large</BackgroundElement>
-        </div>
-        <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter 2x-large</BackgroundElement>
-        </div>
-        <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter 2x-large</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h</div>
+            </BorderElement>
         </div>
     </div>
 ));
 
-storiesOf('Grid', module).add('Gutter 3x-large', () => (
-    <div className="cmds-grid cmds-grid--gutter-3x-large">
+storiesOf('Grid', module).add('Gutter horizontal large', () => (
+    <div className="cmds-grid cmds-grid--gutter-h-large">
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter 3x-large</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-large</div>
+            </BorderElement>
         </div>
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter 3x-large</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-large</div>
+            </BorderElement>
         </div>
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter 3x-large</BackgroundElement>
-        </div>
-    </div>
-));
-
-storiesOf('Grid', module).add('Gutter 4x-large', () => (
-    <div className="cmds-grid cmds-grid--gutter-4x-large">
-        <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter 4x-large</BackgroundElement>
-        </div>
-        <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter 4x-large</BackgroundElement>
-        </div>
-        <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter 4x-large</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-large</div>
+            </BorderElement>
         </div>
     </div>
 ));
 
-storiesOf('Grid', module).add('Gutter 5x-large', () => (
-    <div className="cmds-grid cmds-grid--gutter-5x-large">
+storiesOf('Grid', module).add('Gutter horizontal x-large', () => (
+    <div className="cmds-grid cmds-grid--gutter-h-x-large">
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter 5x-large</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-x-large</div>
+            </BorderElement>
         </div>
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter 5x-large</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-x-large</div>
+            </BorderElement>
         </div>
         <div className="cmds-grid__item">
-            <BackgroundElement width="200px">Gutter 5x-large</BackgroundElement>
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-x-large</div>
+            </BorderElement>
         </div>
     </div>
+));
+
+storiesOf('Grid', module).add('Gutter horizontal 2x-large', () => (
+    <div className="cmds-grid cmds-grid--gutter-h-2x-large">
+        <div className="cmds-grid__item">
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-2x-large</div>
+            </BorderElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-2x-large</div>
+            </BorderElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-2x-large</div>
+            </BorderElement>
+        </div>
+    </div>
+));
+
+storiesOf('Grid', module).add('Gutter horizontal 3x-large', () => (
+    <div className="cmds-grid cmds-grid--gutter-h-3x-large">
+        <div className="cmds-grid__item">
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-3x-large</div>
+            </BorderElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-3x-large</div>
+            </BorderElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-3x-large</div>
+            </BorderElement>
+        </div>
+    </div>
+));
+
+storiesOf('Grid', module).add('Gutter horizontal 4x-large', () => (
+    <div className="cmds-grid cmds-grid--gutter-h-4x-large">
+        <div className="cmds-grid__item">
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-4x-large</div>
+            </BorderElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-4x-large</div>
+            </BorderElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-4x-large</div>
+            </BorderElement>
+        </div>
+    </div>
+));
+
+storiesOf('Grid', module).add('Gutter horizontal 5x-large', () => (
+    <div className="cmds-grid cmds-grid--gutter-h-5x-large">
+        <div className="cmds-grid__item">
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-5x-large</div>
+            </BorderElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-5x-large</div>
+            </BorderElement>
+        </div>
+        <div className="cmds-grid__item">
+            <BorderElement width="200px">
+                <div className="cmds-spacing--inner-large">cmds-grid--gutter-h-5x-large</div>
+            </BorderElement>
+        </div>
+    </div>
+));
+
+// vertical
+
+storiesOf('Grid', module).add('Gutter vertical x small', () => (
+    <MaxWidthContainer>
+        <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-x-small">
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-x-small</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-x-small</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-x-small</div>
+                </BorderElement>
+            </div>
+        </div>
+    </MaxWidthContainer>
+));
+
+storiesOf('Grid', module).add('Gutter vertical small', () => (
+    <MaxWidthContainer>
+        <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-small">
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-small</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-small</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-small</div>
+                </BorderElement>
+            </div>
+        </div>
+    </MaxWidthContainer>
+));
+
+storiesOf('Grid', module).add('Gutter vertical', () => (
+    <MaxWidthContainer>
+        <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v">
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v</div>
+                </BorderElement>
+            </div>
+        </div>
+    </MaxWidthContainer>
+));
+
+storiesOf('Grid', module).add('Gutter vertical large', () => (
+    <MaxWidthContainer>
+        <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-large">
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-large</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-large</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-large</div>
+                </BorderElement>
+            </div>
+        </div>
+    </MaxWidthContainer>
+));
+
+storiesOf('Grid', module).add('Gutter vertical x-large', () => (
+    <MaxWidthContainer>
+        <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-x-large">
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-x-large</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-x-large</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-x-large</div>
+                </BorderElement>
+            </div>
+        </div>
+    </MaxWidthContainer>
+));
+
+storiesOf('Grid', module).add('Gutter vertical 2x-large', () => (
+    <MaxWidthContainer>
+        <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-2x-large">
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-2x-large</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-2x-large</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-2x-large</div>
+                </BorderElement>
+            </div>
+        </div>
+    </MaxWidthContainer>
+));
+
+storiesOf('Grid', module).add('Gutter vertical 3x-large', () => (
+    <MaxWidthContainer>
+        <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-3x-large">
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-3x-large</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-3x-large</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-3x-large</div>
+                </BorderElement>
+            </div>
+        </div>
+    </MaxWidthContainer>
+));
+
+storiesOf('Grid', module).add('Gutter vertical 4x-large', () => (
+    <MaxWidthContainer>
+        <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-4x-large">
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-4x-large</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-4x-large</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-4x-large</div>
+                </BorderElement>
+            </div>
+        </div>
+    </MaxWidthContainer>
+));
+
+storiesOf('Grid', module).add('Gutter vertical 5x-large', () => (
+    <MaxWidthContainer>
+        <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-5x-large">
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-5x-large</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-5x-large</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement width="200px">
+                    <div className="cmds-spacing--inner-2x-large">cmds-grid--gutter-v-5x-large</div>
+                </BorderElement>
+            </div>
+        </div>
+    </MaxWidthContainer>
 ));
 
 storiesOf('Heading', module).add('Headings 1-6', () => (

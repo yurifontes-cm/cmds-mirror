@@ -18,7 +18,10 @@ import React, {PureComponent} from 'react';
  * - `.cmds-grid--wrap`: allow the grid items flowed into multiple lines.
  * - `.cmds-grid--center`: center the grid items.
  * - `.cmds-grid--split`: **should be used in the grid item.** The positive free space will be taken up to the left dimension and the last flex item(s) will be pushed to the right.
- * - `.cmds-grid--gutter-<size>`: applies a fixed gutter to grid items
+ * - `.cmds-grid--gutter-v-<size>`: applies a fixed vertical gutter to grid items
+ * - `.cmds-grid--gutter-h-<size>`: applies a fixed vertical gutter to grid items
+ * - where <size> is specified our standard sizes apply (x-small, xsmall, large, x-large, 2x-large, 3x-large, 4x-large) for the standard sizes we simply don't add a size
+ * - so it is applied as `.cmds-grid--gutter-h` etc.
  * ### Debug
  * To display the grid guideline, locate to `@cmds/css-global/src/imports/grid.scss` and change to:
  * ```
