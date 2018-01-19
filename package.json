@@ -62,7 +62,7 @@
     ]
   },
   "dependencies": {
-    "@cmds/css-global": "^1.7.1",
+    "@cmds/css-global": "^5.0.1",
     "@storybook/addon-actions": "^3.2.16",
     "@storybook/addon-info": "^3.2.16",
     "@storybook/addon-links": "^3.2.16",
@@ -104,9 +104,9 @@
     "handlebars": "^4.0.11",
     "husky": "^0.14.3",
     "identity-obj-proxy": "^3.0.0",
-    "jest": "^21.2.1",
-    "jest-cli": "^21.2.1",
-    "jest-teamcity-reporter": "^0.7.0",
+    "jest": "^22.0.0",
+    "jest-cli": "^22.0.0",
+    "jest-teamcity-reporter": "^0.8.1",
     "lerna": "^2.5.1",
     "lint-staged": "^5.0.0",
     "minimist": "^1.2.0",
