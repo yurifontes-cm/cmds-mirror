@@ -62,7 +62,7 @@
     ]
   },
   "dependencies": {
-    "@cmds/css-global": "^1.7.1",
+    "@cmds/css-global": "^5.0.1",
     "@storybook/addon-actions": "^3.2.16",
     "@storybook/addon-info": "^3.2.16",
     "@storybook/addon-links": "^3.2.16",
