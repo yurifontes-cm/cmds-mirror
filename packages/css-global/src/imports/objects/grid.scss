@@ -16,7 +16,7 @@
  * - `.cmds-grid--split`: allowing the grid items pushing to right.
  *
  * Debug:
- * To see the grid guideline, set `$cmds-grid: {debug: true}`.
+ * To see the grid guideline, set `$becacmds-grid: {debug: true}`.
  *
  * Todo:
  * - Implement fluid grid.
@@ -58,8 +58,6 @@ $cmds-grid: (
     /* stylelint-disable */
     @while $i > 0 {
         .cmds-grid-#{$i} {
-            margin-right: map-get($cmds-grid, gutter-width);
-            margin-top: map-get($cmds-grid, gutter-width);
             width: map-get($cmds-grid, column-width) * $i + (map-get($cmds-grid, gutter-width) * ($i - 1));
 
             /**
@@ -175,77 +173,169 @@ $cmds-grid: (
 }
 
 /**
-    Grid gutters
+    Grid gutters vertical:
+    gutter-v-x-small,
+    gutter-v-small,
+    gutter-v,
+    gutter-v-large,
+    gutter-v-2x-large,
+    gutter-v-3x-large,
+    gutter-v-4x-large,
+    gutter-v-5x-large
 */
 
-.cmds-grid--gutter-x-small {
+.cmds-grid--gutter-v-x-small {
+    margin-top: rem(-$cmds-g-spacing-x-small);
+}
+
+.cmds-grid--gutter-v-x-small > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-grid--gutter-v-small {
+    margin-top: rem(-$cmds-g-spacing-small);
+}
+
+.cmds-grid--gutter-v-small > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-small);
+}
+
+.cmds-grid--gutter-v {
+    margin-top: rem(-$cmds-g-spacing);
+}
+
+.cmds-grid--gutter-v > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing);
+}
+
+.cmds-grid--gutter-v-large {
+    margin-top: rem(-$cmds-g-spacing-large);
+}
+
+.cmds-grid--gutter-v-large > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-large);
+}
+
+.cmds-grid--gutter-v-x-large {
+    margin-top: rem(-$cmds-g-spacing-x-large);
+}
+
+.cmds-grid--gutter-v-x-large > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-x-large);
+}
+
+.cmds-grid--gutter-v-2x-large {
+    margin-top: rem(-$cmds-g-spacing-2x-large);
+}
+
+.cmds-grid--gutter-v-2x-large > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-2x-large);
+}
+
+.cmds-grid--gutter-v-3x-large {
+    margin-top: rem(-$cmds-g-spacing-3x-large);
+}
+
+.cmds-grid--gutter-v-3x-large > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-3x-large);
+}
+
+.cmds-grid--gutter-v-4x-large {
+    margin-top: rem(-$cmds-g-spacing-4x-large);
+}
+
+.cmds-grid--gutter-v-4x-large > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-4x-large);
+}
+
+.cmds-grid--gutter-v-5x-large {
+    margin-top: rem(-$cmds-g-spacing-5x-large);
+}
+
+.cmds-grid--gutter-v-5x-large > .cmds-grid__item {
+    padding-top: rem($cmds-g-spacing-5x-large);
+}
+
+/**
+    Grid gutters horizontal:
+    gutter-h-x-small,
+    gutter-h-small,
+    gutter-h,
+    gutter-h-large,
+    gutter-h-2x-large,
+    gutter-h-3x-large,
+    gutter-h-4x-large,
+    gutter-h-5x-large
+*/
+
+.cmds-grid--gutter-h-x-small {
     margin-left: rem(-$cmds-g-spacing-x-small);
 }
 
-.cmds-grid--gutter-x-small > .cmds-grid__item {
+.cmds-grid--gutter-h-x-small > .cmds-grid__item {
     padding-left: rem($cmds-g-spacing-x-small);
 }
 
-.cmds-grid--gutter-small {
+.cmds-grid--gutter-h-small {
     margin-left: rem(-$cmds-g-spacing-small);
 }
 
-.cmds-grid--gutter-small > .cmds-grid__item {
+.cmds-grid--gutter-h-small > .cmds-grid__item {
     padding-left: rem($cmds-g-spacing-small);
 }
 
-.cmds-grid--gutter {
+.cmds-grid--gutter-h {
     margin-left: rem(-$cmds-g-spacing);
 }
 
-.cmds-grid--gutter > .cmds-grid__item {
+.cmds-grid--gutter-h > .cmds-grid__item {
     padding-left: rem($cmds-g-spacing);
 }
 
-.cmds-grid--gutter-large {
+.cmds-grid--gutter-h-large {
     margin-left: rem(-$cmds-g-spacing-large);
 }
 
-.cmds-grid--gutter-large > .cmds-grid__item {
+.cmds-grid--gutter-h-large > .cmds-grid__item {
     padding-left: rem($cmds-g-spacing-large);
 }
 
-.cmds-grid--gutter-x-large {
+.cmds-grid--gutter-h-x-large {
     margin-left: rem(-$cmds-g-spacing-x-large);
 }
 
-.cmds-grid--gutter-x-large > .cmds-grid__item {
+.cmds-grid--gutter-h-x-large > .cmds-grid__item {
     padding-left: rem($cmds-g-spacing-x-large);
 }
 
-.cmds-grid--gutter-2x-large {
+.cmds-grid--gutter-h-2x-large {
     margin-left: rem(-$cmds-g-spacing-2x-large);
 }
 
-.cmds-grid--gutter-2x-large > .cmds-grid__item {
+.cmds-grid--gutter-h-2x-large > .cmds-grid__item {
     padding-left: rem($cmds-g-spacing-2x-large);
 }
 
-.cmds-grid--gutter-3x-large {
+.cmds-grid--gutter-h-3x-large {
     margin-left: rem(-$cmds-g-spacing-3x-large);
 }
 
-.cmds-grid--gutter-3x-large > .cmds-grid__item {
+.cmds-grid--gutter-h-3x-large > .cmds-grid__item {
     padding-left: rem($cmds-g-spacing-3x-large);
 }
 
-.cmds-grid--gutter-4x-large {
+.cmds-grid--gutter-h-4x-large {
     margin-left: rem(-$cmds-g-spacing-4x-large);
 }
 
-.cmds-grid--gutter-4x-large > .cmds-grid__item {
+.cmds-grid--gutter-h-4x-large > .cmds-grid__item {
     padding-left: rem($cmds-g-spacing-4x-large);
 }
 
-.cmds-grid--gutter-5x-large {
+.cmds-grid--gutter-h-5x-large {
     margin-left: rem(-$cmds-g-spacing-5x-large);
 }
 
-.cmds-grid--gutter-5x-large > .cmds-grid__item {
+.cmds-grid--gutter-h-5x-large > .cmds-grid__item {
     padding-left: rem($cmds-g-spacing-5x-large);
 }
