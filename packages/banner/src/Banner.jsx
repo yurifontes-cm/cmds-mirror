@@ -30,6 +30,7 @@ class Banner extends PureComponent {
         return (
             <div
                 className={classList}
+                role="alert"
             >
                 {children}
             </div>
