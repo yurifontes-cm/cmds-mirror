@@ -16,10 +16,12 @@ import React, {PureComponent} from 'react';
  * ### Grid modifiers
  * - `.cmds-grid--fluid`: set the grid container to 100% width with no max-width. The width can be set in the component level.
  * - `.cmds-grid--wrap`: allow the grid items flowed into multiple lines.
- * - `.cmds-grid--center`: center the grid items.
+ * - `.cmds-grid--v-center`: center the grid items vertically.
+ * - `.cmds-grid--h-space-between`: space the grid items equally, horizontally.
+ * - `.cmds-grid--h-center`: center the grid items horizontally.
  * - `.cmds-grid--split`: **should be used in the grid item.** The positive free space will be taken up to the left dimension and the last flex item(s) will be pushed to the right.
  * - `.cmds-grid--gutter-v-<size>`: applies a fixed vertical gutter to grid items
- * - `.cmds-grid--gutter-h-<size>`: applies a fixed vertical gutter to grid items
+ * - `.cmds-grid--gutter-h-<size>`: applies a fixed horizontal gutter to grid items
  * - where <size> is specified our standard sizes apply (x-small, xsmall, large, x-large, 2x-large, 3x-large, 4x-large) for the standard sizes we simply don't add a size
  * - so it is applied as `.cmds-grid--gutter-h` etc.
  * ### Debug
