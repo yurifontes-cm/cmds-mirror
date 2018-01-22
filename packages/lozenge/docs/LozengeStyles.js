@@ -1,6 +1,6 @@
 import React from 'react';
 import {Lozenge} from '../../lozenge/src';
-
+import '../../css-global/src/index.scss';
 import '../src/Lozenge.scss';
 
 const LozengeStyles = () => (
