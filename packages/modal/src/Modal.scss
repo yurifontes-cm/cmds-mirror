@@ -4,32 +4,31 @@
  *  Modal
  */
 
-dialog {
-    animation: show-up $cmds-g-transition-base $cmds-g-transition-ease-in-out,
-               slide-up $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+.cmds-modal {
+    align-items: stretch;
+    background-color: $cmds-g-color-white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    left: 50%;
+    position: fixed;
+    top: rem(100);
+    transform: translateX(-50%);
 }
 
-dialog::backdrop {
-    animation: show-up $cmds-g-transition-base $cmds-g-transition-ease-in-out;
-    background-color: rgba(196, 56, 177, 0.4);
+.cmds-modal__overlay {
+    background-color: rgba($cmds-g-color-black, 0.5);
+    height: 100vh;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100vw;
 }
 
-@keyframes slide-up {
-    0% {
-        transform: translateY(15px);
-    }
-
-    100% {
-        transform: translateY(0);
-    }
+.cmds-modal__header {
+    
 }
 
-@keyframes show-up {
-    0% {
-        opacity: 0;
-    }
-
-    100% {
-        opacity: 1;
-    }
+.cmds-modal__content {
+    overflow-y: auto;
 }

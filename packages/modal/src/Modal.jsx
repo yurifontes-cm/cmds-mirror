@@ -14,78 +14,70 @@ class Modal extends PureComponent {
         /** Adds a modal heading. If not provided, no heading will appear. */
         heading: PropTypes.string,
         /**
-         * Sets the height of the modal. If not provided, will be as tall as the content within.
+         * Sets the height of the modal. Provide a pixel value and it will be converted to rem value automatically.
+         * If not provided, it will be as tall as the content within.
          * If the modal dialog gets taller than the window size, the content area will be scrollable.
          */
-        height: PropTypes.number,
-        /** Toggles the modal dialog. */
-        isActive: PropTypes.bool.isRequired,
+        height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
         /** Requires to set this function in the parent component. */
         toggleActive: PropTypes.func.isRequired,
-        /** Sets the height of the modal. If not provided, will be as wide as the content within. */
-        width: PropTypes.number,
+        /**
+         * Sets the width of the modal. Provide a pixel value and it will be converted to rem value automatically.
+         * If not provided, will be as wide as the content within.
+         * */
+        width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
     };
 
     static defaultProps = {
         actions: [],
-        isActive: false,
     };
 
-    componentDidMount() {
-        if (this.props.isActive) {
-            this.show();
-        }
-
-        document.addEventListener('keyup', e => {
-            if (e.keyCode === 27) {
-                this.hide();
-            }
-        });
-    }
-
-    componentDidUpdate() {
-        if (this.props.isActive) {
-            this.show();
-        }
-    }
-
-    show() {
-        this.dialog.showModal();
-    }
-
-    hide() {
-        this.props.toggleActive();
+    convertPxToRem(px) {
+        return `${Math.floor(px) / 16}rem`;
     }
 
     render() {
-        const {actions, children, className, heading, isActive, ...props} = this.props;
+        const {actions, children, className, heading, height, toggleActive, width, ...props} = this.props;
 
-        const classList = classNames({}, className);
+        const classList = classNames(
+            {
+                'cmds-modal': true,
+            },
+            className
+        );
+
+        const modalStyle = {
+            height: height ? this.convertPxToRem(height) : 'auto',
+            width: width ? this.convertPxToRem(width) : 'auto',
+        };
 
         return (
-            <dialog {...props}
-                className={classList}
-                ref={ref => (this.dialog = ref)}
-            >
-                {heading && (
-                    <header>
-                        <h1>{heading}</h1>
-                    </header>
-                )}
+            <React.Fragment>
+                <div className="cmds-modal__overlay" />
+                <div {...props}
+                    className={classList}
+                    style={modalStyle}
+                >
+                    {heading && (
+                        <header className="cmds-modal__header">
+                            <h1>{heading}</h1>
+                        </header>
+                    )}
 
-                <div>{children}</div>
+                    <div className="cmds-modal__content">{children}</div>
 
-                <footer>
-                    {actions.map((action, index) => (
-                        <Button appearance={action.appearance}
-                            key={index}
-                            onClick={action.onClick}
-                        >
-                            {action.text}
-                        </Button>
-                    ))}
-                </footer>
-            </dialog>
+                    <footer className="cmds-modal__footer">
+                        {actions.map((action, index) => (
+                            <Button appearance={action.appearance}
+                                key={index}
+                                onClick={action.onClick}
+                            >
+                                {action.text}
+                            </Button>
+                        ))}
+                    </footer>
+                </div>
+            </React.Fragment>
         );
     }
 }
