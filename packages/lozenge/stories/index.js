@@ -2,6 +2,8 @@ import React from 'react';
 
 import {storiesOf} from '@storybook/react';
 
+import '../../css-global/src/index.scss';
+
 import {Lozenge} from '../src/index.js';
 import 'cm-polyfill';
 import '../../../storybook/common.scss';
@@ -11,7 +13,7 @@ storiesOf('Lozenge', module)
         <Lozenge>Default lozenge appearance</Lozenge>
     ))
     .add('Lozenge next to text', () => (
-        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small">
+        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
             <div className="cmds-grid__item">
                 Authenticate your sending domain
             </div>
@@ -21,7 +23,7 @@ storiesOf('Lozenge', module)
         </div>
     ))
     .add('Lozenge next to heading', () => (
-        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-large">
+        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-large cmds-grid--v-center">
             <div className="cmds-grid__item">
                 <h1 className="cmds-heading-headline--large">Authenticate your sending domain</h1>
             </div>
