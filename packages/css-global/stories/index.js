@@ -666,6 +666,54 @@ storiesOf('Grid', module).add('Gutter vertical 5x-large', () => (
     </MaxWidthContainer>
 ));
 
+storiesOf('Grid', module).add('Vertically aligned', () => (
+    <div>
+        <div className="cmds-grid cmds-grid--gutter-h-small cmds-grid--v-center">
+            <div className="cmds-grid__item">
+                <BorderElement>
+                    <div className="cmds-spacing--inner-2x-large">Veggies es bonus vobis, proinde vos postulo essum magis kohlrabi welsh onion daikon amaranth tatsoi tomatillo melon azuki bean garlic. Gumbo beet greens corn soko endive gumbo gourd. Parsley shallot courgette tatsoi pea sprouts fava bean collard greens dandelion okra wakame tomato. Dandelion cucumber earthnut pea peanut soko zucchini.</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement>
+                    <div className="cmds-spacing--inner-2x-large">Eat food</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement>
+                    <div className="cmds-spacing--inner-2x-large">Jerky prosciutto picanha buffalo. Bresaola ground round strip steak pork capicola. Capicola rump pork chop pancetta sausage, ball tip fatback boudin sirloin chuck burgdoggen. Bresaola capicola pig shankle, chicken turkey corned beef. Chicken ham pancetta capicola spare ribs prosciutto. Chuck frankfurter ribeye, shoulder picanha turducken biltong burgdoggen shankle doner. Tenderloin pork loin short loin bresaola boudin pork. Biltong kevin bresaola capicola beef ribs leberkas sirloin landjaeger tri-tip short loin strip steak picanha pig meatloaf corned beef. Beef ribs bacon short ribs salami pork. Shankle prosciutto capicola, drumstick spare ribs turducken jowl ham bresaola cow. Short ribs pork loin leberkas shoulder ball tip venison meatloaf shank biltong hamburger jerky cupim bacon. Pancetta biltong turducken prosciutto, beef ribs jowl beef pastrami spare ribs.
+                    </div>
+                </BorderElement>
+            </div>
+        </div>
+    </div>
+));
+
+
+storiesOf('Grid', module).add('Horizontally aligned', () => (
+    <div>
+        <div className="cmds-grid cmds-grid--h-center">
+            <div className="cmds-grid__item">
+                <BorderElement>
+                    <div className="cmds-spacing--inner-2x-large">Veggies es bonus vobis, proinde vos postulo essum magis kohlrabi welsh onion daikon amaranth tatsoi tomatillo melon azuki bean garlic. Gumbo beet greens corn soko endive gumbo gourd. Parsley shallot courgette tatsoi pea sprouts fava bean collard greens dandelion okra wakame tomato. Dandelion cucumber earthnut pea peanut soko zucchini.</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement>
+                    <div className="cmds-spacing--inner-2x-large">Eat food</div>
+                </BorderElement>
+            </div>
+            <div className="cmds-grid__item">
+                <BorderElement>
+                    <div className="cmds-spacing--inner-2x-large">Jerky prosciutto picanha buffalo. Bresaola ground round strip steak pork capicola. Capicola rump pork chop pancetta sausage, ball tip fatback boudin sirloin chuck burgdoggen. Bresaola capicola pig shankle, chicken turkey corned beef. Chicken ham pancetta capicola spare ribs prosciutto. Chuck frankfurter ribeye, shoulder picanha turducken biltong burgdoggen shankle doner. Tenderloin pork loin short loin bresaola boudin pork. Biltong kevin bresaola capicola beef ribs leberkas sirloin landjaeger tri-tip short loin strip steak picanha pig meatloaf corned beef. Beef ribs bacon short ribs salami pork. Shankle prosciutto capicola, drumstick spare ribs turducken jowl ham bresaola cow. Short ribs pork loin leberkas shoulder ball tip venison meatloaf shank biltong hamburger jerky cupim bacon. Pancetta biltong turducken prosciutto, beef ribs jowl beef pastrami spare ribs.
+                    </div>
+                </BorderElement>
+            </div>
+        </div>
+    </div>
+));
+
+
 storiesOf('Heading', module).add('Headings 1-6', () => (
     <div>
         <h1>Heading 1</h1>

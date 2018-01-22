@@ -159,11 +159,15 @@ $cmds-grid: (
     flex-wrap: wrap;
 }
 
-.cmds-grid--center {
+.cmds-grid--v-center {
+    align-items: center;
+}
+
+.cmds-grid--h-center {
     justify-content: center;
 }
 
-.cmds-grid--space-between {
+.cmds-grid--h-space-between {
     justify-content: space-between;
 }
 
