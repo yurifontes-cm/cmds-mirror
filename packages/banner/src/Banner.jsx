@@ -29,6 +29,7 @@ class Banner extends PureComponent {
 
         return (
             <div
+                aria-live="polite"
                 className={classList}
                 role="alert"
             >
