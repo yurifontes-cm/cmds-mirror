@@ -19,13 +19,21 @@ class ModalContainer extends React.PureComponent {
 
     toggleActive() {
         this.setState((state, props) => ({isActive: !state.isActive}));
+        if (this.state.isActive) {
+            this.dialog.close();
+        }
     }
 
     render() {
         const {isActive} = this.state;
         const {children: render} = this.props;
+        const actions = [
+            {appearance: 'primary', text: 'Close', onClick: this.toggleActive},
+            {appearance: 'link', text: 'Secondary Action', onClick: this.secondaryAction},
+        ];
 
         return render({
+            actions,
             isActive,
             toggleActive: this.toggleActive,
         });
@@ -34,10 +42,14 @@ class ModalContainer extends React.PureComponent {
 
 storiesOf('Modal', module).add('Default', () => (
     <ModalContainer>
-        {({isActive, toggleActive}) => (
+        {({actions, isActive, toggleActive}) => (
             <div>
                 <Button onClick={toggleActive}>Open modal dialog</Button>
-                <Modal appearance="link" heading="This is heading" isActive={isActive} toggleActive={toggleActive}>
+                <Modal actions={actions}
+                    heading="This is heading"
+                    isActive={isActive}
+                    toggleActive={toggleActive}
+                >
                     This is modal
                 </Modal>
             </div>

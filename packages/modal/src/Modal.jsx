@@ -1,26 +1,33 @@
-import React, {Component} from 'react';
+import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Modal.scss';
 
 import {Button} from '../../button/src/Button';
 
-class Modal extends Component {
+class Modal extends PureComponent {
     static propTypes = {
-        action: PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string])),
-        /** Adds a base styling to the button */
-        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'none']),
-        /** Allows you to extend the classes */
+        /** Adds button or text in the footer with its func. */
+        actions: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
+        /** Allows you to extend the classes. */
         className: PropTypes.string,
-        /** Adds a modal heading */
+        /** Adds a modal heading. If not provided, no heading will appear. */
         heading: PropTypes.string,
-        /** Toggle the modal dialog */
+        /**
+         * Sets the height of the modal. If not provided, will be as tall as the content within.
+         * If the modal dialog gets taller than the window size, the content area will be scrollable.
+         */
+        height: PropTypes.number,
+        /** Toggles the modal dialog. */
         isActive: PropTypes.bool.isRequired,
-        toggleActive: PropTypes.func,
+        /** Requires to set this function in the parent component. */
+        toggleActive: PropTypes.func.isRequired,
+        /** Sets the height of the modal. If not provided, will be as wide as the content within. */
+        width: PropTypes.number,
     };
 
     static defaultProps = {
-        appearance: 'primary',
+        actions: [],
         isActive: false,
     };
 
@@ -51,7 +58,7 @@ class Modal extends Component {
     }
 
     render() {
-        const {action, appearance, children, className, heading, isActive, ...props} = this.props;
+        const {actions, children, className, heading, isActive, ...props} = this.props;
 
         const classList = classNames({}, className);
 
@@ -60,15 +67,24 @@ class Modal extends Component {
                 className={classList}
                 ref={ref => (this.dialog = ref)}
             >
-                <div>
-                    {heading && <h1>{heading}</h1>}
-                    {children}
-                </div>
-                {action && (
-                    <div>
-                        <Button appearance={appearance}>Close</Button>
-                    </div>
+                {heading && (
+                    <header>
+                        <h1>{heading}</h1>
+                    </header>
                 )}
+
+                <div>{children}</div>
+
+                <footer>
+                    {actions.map((action, index) => (
+                        <Button appearance={action.appearance}
+                            key={index}
+                            onClick={action.onClick}
+                        >
+                            {action.text}
+                        </Button>
+                    ))}
+                </footer>
             </dialog>
         );
     }
