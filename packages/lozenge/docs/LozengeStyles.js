@@ -8,17 +8,30 @@ const LozengeStyles = () => (
         <h3>Default styling</h3>
         <Lozenge>Developer</Lozenge>
         <h3>Alongside text</h3>
-        <p>This is the history of CMDS <Lozenge>Editor</Lozenge></p>
-        <h3>Lozenges side by side (using CMDS grid)</h3>
-        <div className="cmds-grid cmds-grid--gutter-small">
+        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--gutter-v-small">
             <div className="cmds-grid__item">
-                <Lozenge>Pez</Lozenge>
+                This is the history of CMDS
             </div>
             <div className="cmds-grid__item">
-                <Lozenge>Lifesavers</Lozenge>
+                <Lozenge>Editor</Lozenge>
+            </div>
+        </div>
+        <h3>Lozenges in a row</h3>
+        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-large">
+            <div className="cmds-grid__item">
+                <Lozenge>Developer setting</Lozenge>
             </div>
             <div className="cmds-grid__item">
-                <Lozenge>Carmello Koala</Lozenge>
+                <Lozenge>Campaign Monitor</Lozenge>
+            </div>
+            <div className="cmds-grid__item">
+                <Lozenge>Email is not dead</Lozenge>
+            </div>
+            <div className="cmds-grid__item">
+                <Lozenge>Eat your greens</Lozenge>
+            </div>
+            <div className="cmds-grid__item">
+                <Lozenge>Australia Day</Lozenge>
             </div>
         </div>
     </div>

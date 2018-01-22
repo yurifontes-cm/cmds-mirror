@@ -11,12 +11,41 @@ storiesOf('Lozenge', module)
         <Lozenge>Default lozenge appearance</Lozenge>
     ))
     .add('Lozenge next to text', () => (
-        <div>
-            Authenticate your sending domain <Lozenge>Developer setting</Lozenge>
+        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small">
+            <div className="cmds-grid__item">
+                Authenticate your sending domain
+            </div>
+            <div className="cmds-grid__item">
+                <Lozenge>Developer setting</Lozenge>
+            </div>
         </div>
     ))
     .add('Lozenge next to heading', () => (
-        <h1 className="cmds-heading-headline--large">
-            Authenticate your sending domain <Lozenge>Developer setting</Lozenge>
-        </h1>
+        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-large">
+            <div className="cmds-grid__item">
+                <h1 className="cmds-heading-headline--large">Authenticate your sending domain</h1>
+            </div>
+            <div className="cmds-grid__item">
+                <Lozenge>Developer setting</Lozenge>
+            </div>
+        </div>
+    ))
+    .add('Lozenges in a row', () => (
+        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-large">
+            <div className="cmds-grid__item">
+                <Lozenge>Developer setting</Lozenge>
+            </div>
+            <div className="cmds-grid__item">
+                <Lozenge>Campaign Monitor</Lozenge>
+            </div>
+            <div className="cmds-grid__item">
+                <Lozenge>Email is not dead</Lozenge>
+            </div>
+            <div className="cmds-grid__item">
+                <Lozenge>Eat your greens</Lozenge>
+            </div>
+            <div className="cmds-grid__item">
+                <Lozenge>Australia Day</Lozenge>
+            </div>
+        </div>
     ));
