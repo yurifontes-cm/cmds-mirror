@@ -3,7 +3,7 @@
 exports[`Box should render 1`] = `
 <Box>
   <div
-    className="cmds-box cmds-box--undefined"
+    className="cmds-box"
   >
     <p>
       Campaign Monitor
