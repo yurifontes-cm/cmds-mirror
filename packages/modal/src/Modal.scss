@@ -4,20 +4,33 @@
  *  Modal
  */
 
+/* =Placeholders
+----------------------------------------------------------------------------- */
+%cmds-modal-padding-side {
+    padding: 0 rem($cmds-g-spacing-3x-large);
+}
+
+/* =Styles
+----------------------------------------------------------------------------- */
 .cmds-modal {
     align-items: stretch;
+    animation: modal-animation $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     background-color: $cmds-g-color-white;
+    border: rem(1) solid $cmds-g-color-grey-300;
+    border-radius: rem(4);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     left: 50%;
+    padding: rem($cmds-g-spacing-3x-large) 0;
     position: fixed;
     top: rem(100);
     transform: translateX(-50%);
 }
 
 .cmds-modal__overlay {
-    background-color: rgba($cmds-g-color-black, 0.5);
+    animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+    background-color: rgba($cmds-g-color-white, 0.85);
     height: 100vh;
     left: 0;
     position: fixed;
@@ -26,9 +39,78 @@
 }
 
 .cmds-modal__header {
-    
+    @extend %cmds-modal-padding-side;
+    padding-bottom: rem($cmds-g-spacing-x-large);
+}
+
+.cmds-modal__heading {
+    font-size: rem($cmds-g-font-size-2x-large);
+    font-weight: $cmds-g-font-weight-semi-bold;
+    margin: 0;
 }
 
 .cmds-modal__content {
+    @extend %cmds-modal-padding-side;
+    color: $cmds-g-color-grey-700;
     overflow-y: auto;
+
+    > p:first-child {
+        margin-top: 0;
+    }
+
+    > p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.cmds-modal__btn:not(.cmds-button--link) {
+    font-weight: $cmds-g-font-weight-normal;
+    letter-spacing: rem(1);
+}
+
+.cmds-modal__or {
+    display: inline-block;
+    margin: 0 rem(5) 0 rem(20);
+}
+
+.cmds-modal__footer {
+    @extend %cmds-modal-padding-side;
+    padding-top: rem($cmds-g-spacing-x-large);
+
+    // overwrite button component
+    .cmds-button--link {
+        color: $cmds-g-color-grey-700;
+        font-size: rem($cmds-g-font-size-small);
+        text-decoration: underline;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}
+
+@keyframes modal-animation {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -1.25rem);
+        visibility: hidden;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        visibility: visible;
+    }
+}
+
+@keyframes modal-fadeIn {
+    0% {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    100% {
+        opacity: 1;
+        visibility: visible;
+    }
 }

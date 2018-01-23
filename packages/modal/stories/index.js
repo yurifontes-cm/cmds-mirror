@@ -7,6 +7,7 @@ import 'cm-polyfill';
 
 import {Button} from '../../button/src/Button';
 import {Modal} from '../src/index.js';
+import '../../css-global/src/index.scss';
 
 class ModalContainer extends React.PureComponent {
     constructor() {
@@ -26,8 +27,8 @@ class ModalContainer extends React.PureComponent {
         const {children: render} = this.props;
 
         const actions = [
-            {appearance: 'primary', text: 'Close', onClick: this.toggleActive},
-            {appearance: 'link', text: 'Secondary Action', onClick: this.secondaryAction},
+            {appearance: 'primary', text: 'Take me back', onClick: this.toggleActive},
+            {appearance: 'link', text: 'skip', onClick: this.secondaryAction},
         ];
 
         return render({
@@ -45,22 +46,11 @@ storiesOf('Modal', module).add('Default', () => (
                 <Button onClick={toggleActive}>Open modal dialog</Button>
                 {isActive && (
                     <Modal actions={actions}
-                        heading="This is heading"
-                        height="300"
+                        heading="Are you sure you want to skip?"
                         toggleActive={toggleActive}
-                        width="400"
+                        width="665"
                     >
-                        <p>This is modal</p>
-                        <p>This is modal</p>
-                        <p>This is modal</p>
-                        <p>This is modal</p>
-                        <p>This is modal</p>
-                        <p>This is modal</p>
-                        <p>This is modal</p>
-                        <p>This is modal</p>
-                        <p>This is modal</p>
-                        <p>This is modal</p>
-                        <p>This is modal</p>
+                        <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
                     </Modal>
                 )}
             </div>

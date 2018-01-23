@@ -32,9 +32,36 @@ class Modal extends PureComponent {
         actions: [],
     };
 
-    convertPxToRem(px) {
-        return `${Math.floor(px) / 16}rem`;
+    constructor(props, context) {
+        super(props, context);
+
+        this.state = {
+            isActive: false,
+        };
     }
+
+    componentDidMount() {
+        this.setState(state => ({isActive: !state.isActive}));
+
+        document.addEventListener('keydown', this.escModal, false);
+    }
+
+    componentWillUnmount() {
+        document.removeEventListener('keydown', this.escModal, false);
+    }
+
+    escModal = e => {
+        const {toggleActive} = this.props;
+
+        if (e.keyCode === 27) {
+            toggleActive();
+        }
+    };
+
+    convertPxToRem = px => {
+        // Sometimes the border of modal dialog gets unclear so rounded up the number to get the crispy border.
+        return `${Math.ceil(Math.floor(px) / 16)}rem`;
+    };
 
     render() {
         const {actions, children, className, heading, height, toggleActive, width, ...props} = this.props;
@@ -42,6 +69,7 @@ class Modal extends PureComponent {
         const classList = classNames(
             {
                 'cmds-modal': true,
+                'is-active': this.state.isActive,
             },
             className
         );
@@ -60,7 +88,7 @@ class Modal extends PureComponent {
                 >
                     {heading && (
                         <header className="cmds-modal__header">
-                            <h1>{heading}</h1>
+                            <h1 className="cmds-modal__heading">{heading}</h1>
                         </header>
                     )}
 
@@ -68,12 +96,16 @@ class Modal extends PureComponent {
 
                     <footer className="cmds-modal__footer">
                         {actions.map((action, index) => (
-                            <Button appearance={action.appearance}
-                                key={index}
-                                onClick={action.onClick}
-                            >
-                                {action.text}
-                            </Button>
+                            <React.Fragment>
+                                {Boolean(index) && <span className="cmds-modal__or">or</span>}
+                                <Button appearance={action.appearance}
+                                    className="cmds-modal__btn"
+                                    key={index}
+                                    onClick={action.onClick}
+                                >
+                                    {action.text}
+                                </Button>
+                            </React.Fragment>
                         ))}
                     </footer>
                 </div>
