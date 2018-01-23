@@ -24,7 +24,7 @@ class Banner extends PureComponent {
 
         const classList = classNames({
             'cmds-banner': true,
-            [`cmds-banner--${appearance}`]: true,
+            [`cmds-banner--${appearance}`]: appearance,
         }, className);
 
         return (
