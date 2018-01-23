@@ -69,6 +69,8 @@
 }
 
 .cmds-modal__or {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
     display: inline-block;
     margin: 0 rem(5) 0 rem(20);
 }

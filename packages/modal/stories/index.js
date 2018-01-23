@@ -15,13 +15,15 @@ class ModalContainer extends React.PureComponent {
         this.state = {
             isActive: false,
         };
-
-        this.toggleActive = this.toggleActive.bind(this);
     }
 
-    toggleActive() {
+    toggleActive = () => {
         this.setState((state, props) => ({isActive: !state.isActive}));
-    }
+    };
+
+    secondaryAction = () => {
+        alert('You clicked secondary action');
+    };
 
     render() {
         const {children: render} = this.props;
