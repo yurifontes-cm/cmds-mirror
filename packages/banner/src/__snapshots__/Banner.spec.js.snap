@@ -1,0 +1,15 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Banner should render 1`] = `
+<Banner>
+  <div
+    aria-live="polite"
+    className="cmds-banner"
+    role="alert"
+  >
+    <p>
+      Campaign Monitor
+    </p>
+  </div>
+</Banner>
+`;

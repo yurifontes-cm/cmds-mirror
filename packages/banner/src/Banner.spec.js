@@ -1,9 +1,15 @@
-import {mount, shallow} from 'enzyme';
+import {mount} from 'enzyme';
 import React from 'react';
-import { Banner } from './Banner';
+import {Banner} from './Banner';
 
 describe('Banner', () => {
-    it('should work', () => {
-        expect(true).toBe(true);
-    })
+    it('should render', () => {
+        const wrapper = mount(
+            <Banner>
+                <p>Campaign Monitor</p>
+            </Banner>
+        );
+
+        expect(wrapper).toMatchSnapshot();
+    });
 });
