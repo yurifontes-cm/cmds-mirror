@@ -24,7 +24,7 @@ class Box extends PureComponent {
 
         const classList = classNames({
             'cmds-box': true,
-            [`cmds-box--${appearance}`]: true,
+            [`cmds-box--${appearance}`]: appearance,
         }, className);
 
         return (
