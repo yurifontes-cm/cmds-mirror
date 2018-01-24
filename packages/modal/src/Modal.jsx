@@ -43,6 +43,7 @@ class Modal extends PureComponent {
     componentDidMount() {
         this.setState(state => ({isActive: !state.isActive}));
 
+        //
         document.addEventListener('keydown', this.escModal, false);
     }
 
@@ -53,14 +54,16 @@ class Modal extends PureComponent {
     escModal = e => {
         const {toggleActive} = this.props;
 
-        if (e.keyCode === 27) {
+        e.stopPropagation();
+
+        if (e.key === 'Esc' || e.key === 'Escape') {
             toggleActive();
         }
     };
 
-    convertPxToRem = px => {
+    convertPxToRem = pxVal => {
         // Sometimes the border of modal dialog gets unclear so rounded up the number to get the crispy border.
-        return `${Math.ceil(Math.floor(px) / 16)}rem`;
+        return `${(Math.floor(pxVal) / 16).toFixed(2)}rem`;
     };
 
     render() {
@@ -83,6 +86,7 @@ class Modal extends PureComponent {
             <React.Fragment>
                 <div className="cmds-modal__overlay" />
                 <div {...props}
+                    aria-modal="true"
                     className={classList}
                     style={modalStyle}
                 >
