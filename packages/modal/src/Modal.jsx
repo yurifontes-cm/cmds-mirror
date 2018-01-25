@@ -30,6 +30,7 @@ class Modal extends PureComponent {
 
     static defaultProps = {
         actions: [],
+        toggleActive: () => {},
     };
 
     constructor(props, context) {
