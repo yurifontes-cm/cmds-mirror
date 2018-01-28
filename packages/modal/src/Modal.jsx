@@ -1,0 +1,137 @@
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import './Modal.scss';
+
+import {Button} from '../../button/src/Button';
+
+class Modal extends PureComponent {
+    static propTypes = {
+        /** Adds button or text in the footer with its func. */
+        actions: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
+        /** Allows you to extend the classes. */
+        className: PropTypes.string,
+        /** Adds a modal heading. If not provided, no heading will appear. */
+        heading: PropTypes.string,
+        /**
+         * Sets the height of the modal. Provide a pixel value and it will be converted to rem value automatically.
+         * If not provided, it will be as tall as the content within.
+         * If the modal dialog gets taller than the window size, the content area will be scrollable.
+         */
+        height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+        /** Requires to set this function in the parent component. */
+        toggleActive: PropTypes.func.isRequired,
+        /**
+         * Sets the width of the modal. Provide a pixel value and it will be converted to rem value automatically.
+         * If not provided, will be as wide as the content within.
+         * */
+        width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    };
+
+    static defaultProps = {
+        actions: [],
+        toggleActive: () => {},
+    };
+
+    constructor(props, context) {
+        super(props, context);
+
+        this.state = {
+            isActive: false,
+        };
+    }
+
+    componentDidMount() {
+        this.setState(state => ({isActive: !state.isActive}));
+
+        //
+        document.addEventListener('keydown', this.escModal, false);
+    }
+
+    componentWillUnmount() {
+        document.removeEventListener('keydown', this.escModal, false);
+    }
+
+    escModal = e => {
+        const {toggleActive} = this.props;
+
+        e.stopPropagation();
+
+        if (e.key === 'Esc' || e.key === 'Escape') {
+            toggleActive();
+        }
+    };
+
+    convertPxToRem = pxVal => {
+        // Sometimes the border of modal dialog gets unclear so rounded up the number to get the crispy border.
+        return `${(Math.floor(pxVal) / 16).toFixed(2)}rem`;
+    };
+
+    render() {
+        const {actions, children, className, heading, height, toggleActive, width, ...props} = this.props;
+
+        const classList = classNames(
+            {
+                'cmds-modal': true,
+                'is-active': this.state.isActive,
+            },
+            className
+        );
+
+        const modalStyle = {
+            height: height ? this.convertPxToRem(height) : 'auto',
+            width: width ? this.convertPxToRem(width) : 'auto',
+        };
+
+        return (
+            <React.Fragment>
+                <div className="cmds-modal__overlay" />
+                <div {...props}
+                    aria-modal="true"
+                    className={classList}
+                    style={modalStyle}
+                >
+                    {heading && (
+                        <header className="cmds-modal__header">
+                            <h1 className="cmds-modal__heading">{heading}</h1>
+                            <button className="cmds-modal__close"
+                                onClick={toggleActive}
+                            >
+                                <svg focusable="false"
+                                    height="24"
+                                    role="presentation"
+                                    viewBox="0 0 24 24"
+                                    width="24"
+                                >
+                                    <path
+                                        d="M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </button>
+                        </header>
+                    )}
+
+                    <div className="cmds-modal__content">{children}</div>
+
+                    <footer className="cmds-modal__footer">
+                        {actions.map((action, index) => (
+                            <React.Fragment>
+                                {Boolean(index) && <span className="cmds-modal__or">or</span>}
+                                <Button appearance={action.appearance}
+                                    className="cmds-modal__btn"
+                                    key={index}
+                                    onClick={action.onClick}
+                                >
+                                    {action.text}
+                                </Button>
+                            </React.Fragment>
+                        ))}
+                    </footer>
+                </div>
+            </React.Fragment>
+        );
+    }
+}
+
+export {Modal};
