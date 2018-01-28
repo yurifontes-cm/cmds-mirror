@@ -1,0 +1,61 @@
+import React from 'react';
+
+import {storiesOf} from '@storybook/react';
+import {action} from '@storybook/addon-actions';
+import {linkTo} from '@storybook/addon-links';
+import 'cm-polyfill';
+
+import {Button} from '../../button/src/Button';
+import {Modal} from '../src/index.js';
+import '../../css-global/src/index.scss';
+
+class ModalContainer extends React.PureComponent {
+    constructor() {
+        super();
+        this.state = {
+            isActive: false,
+        };
+    }
+
+    toggleActive = () => {
+        this.setState((state, props) => ({isActive: !state.isActive}));
+    };
+
+    secondaryAction = () => {
+        alert('You clicked secondary action');
+    };
+
+    render() {
+        const {children: render} = this.props;
+
+        const actions = [
+            {appearance: 'primary', text: 'Take me back', onClick: this.toggleActive},
+            {appearance: 'link', text: 'skip', onClick: this.secondaryAction},
+        ];
+
+        return render({
+            actions,
+            isActive: this.state.isActive,
+            toggleActive: this.toggleActive,
+        });
+    }
+}
+
+storiesOf('Modal', module).add('Default', () => (
+    <ModalContainer>
+        {({actions, isActive, toggleActive}) => (
+            <div>
+                <Button onClick={toggleActive}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal actions={actions}
+                        heading="Are you sure you want to skip?"
+                        toggleActive={toggleActive}
+                        width="665"
+                    >
+                        <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+));
