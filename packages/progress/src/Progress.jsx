@@ -31,7 +31,7 @@ class Progress extends PureComponent {
     };
 
     render() {
-        const {appearance, className, color, percent, text, ...props} = this.props;
+        const {appearance, children, className, color, percent, text, ...props} = this.props;
 
         const classList = classNames(
             {
@@ -42,16 +42,9 @@ class Progress extends PureComponent {
             className
         );
 
-        let svgPath;
-
-        switch (appearance) {
-            case 'line':
-                svgPath = 'M 0,2 L 100,2';
-                break;
-            default:
-                // same as line
-                svgPath = 'M 0,2 L 100,2';
-        }
+        const svgPath = {
+            line: 'M 0,2 L 100,2',
+        };
 
         const progressStyle = {
             strokeDashoffset: this.reversePercent(percent),
@@ -61,17 +54,17 @@ class Progress extends PureComponent {
             <div {...props}
                 className={classList}
             >
-                {text && <div className="cmds-progress__heading">{text}</div>}
+                {children && <div className="cmds-progress__heading">{children}</div>}
                 <div className="cmds-progress__bar">
                     <svg className="cmds-progress__svg"
                         preserveAspectRatio="none"
                         viewBox="0 0 100 4"
                     >
                         <path className="cmds-progress__path cmds-progress__bg"
-                            d={svgPath}
+                            d={svgPath.line}
                         />
                         <path className="cmds-progress__path cmds-progress__fg"
-                            d={svgPath}
+                            d={svgPath.line}
                             style={progressStyle}
                         />
                     </svg>

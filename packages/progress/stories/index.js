@@ -82,9 +82,7 @@ storiesOf('Progress', module).add('default', () => (
     <ProgressContainer>
         {({percent, text, updateProgress}) => (
             <ProgressInner>
-                <Progress percent={percent}
-                    text={text}
-                />
+                <Progress percent={percent}>{text}</Progress>
                 <ProgressButton>
                     <button onClick={() => updateProgress(false)}>-5</button>
                     <button onClick={() => updateProgress(true)}>+5</button>
