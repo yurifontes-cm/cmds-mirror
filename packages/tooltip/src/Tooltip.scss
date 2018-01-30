@@ -1,0 +1,224 @@
+@import '~@cmds/css-internal/index';
+
+/**
+ *  Tooltip
+ */
+
+.cmds-tooltip-wrapper {
+    position: relative;
+}
+
+.cmds-tooltip {
+    display: none;
+    position: absolute;
+}
+
+.cmds-tooltip-wrapper *:first-child:hover + .cmds-tooltip {
+    display: block;
+}
+
+.cmds-tooltip__box {
+    background-color: $cmds-g-color-white;
+    border: 1px solid $cmds-g-color-grey-300;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
+    font-weight: normal;
+    max-width: rem($cmds-g-spacing * 19);
+    padding: rem($cmds-g-spacing);
+    position: relative;
+    text-align: left; // [1]
+    text-transform: none;
+    z-index: 3;
+}
+
+
+/**
+ * Arrow for tooltip.
+ */
+
+.cmds-tooltip__arrow {
+    height: rem(14);
+    pointer-events: none;
+    position: absolute;
+    width: rem(28);
+
+    .cmds-tooltip[class*='bottom-'] &::before {
+        box-shadow: none;
+    }
+}
+
+.cmds-tooltip__arrow::before,
+.cmds-tooltip__arrow::after {
+    background-color: $cmds-g-color-white;
+    content: '';
+    position: absolute;
+}
+
+.cmds-tooltip__arrow::before {
+    border: 1px solid $cmds-g-color-grey-300;
+    box-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
+    height: rem(14);
+    left: 50%;
+    transform: rotate(45deg) translateX(-50%);
+    transform-origin: center left;
+    width: rem(14);
+}
+
+.cmds-tooltip__arrow::after {
+    height: rem(10);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+}
+
+
+/**
+ * An area that covers up the part of the tooltip arrow that should not be visible.
+ */
+
+.cmds-tooltip--left-middle .cmds-tooltip__arrow::after,
+.cmds-tooltip--right-middle .cmds-tooltip__arrow::after {
+    height: rem(28);
+    top: 50%;
+    transform: translateY(-50%);
+    width: rem(14);
+}
+
+
+/**
+ * Position of tooltip.
+ */
+
+.cmds-tooltip--bottom-center,
+.cmds-tooltip--top-center {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.cmds-tooltip--bottom-right,
+.cmds-tooltip--top-right {
+    left: auto;
+    right: 0;
+}
+
+.cmds-tooltip--bottom-left,
+.cmds-tooltip--top-left {
+    left: 0;
+    right: auto;
+}
+
+.cmds-tooltip[class*='bottom-'] {
+    margin-top: rem($cmds-g-spacing);
+    top: 100%;
+}
+
+.cmds-tooltip[class*='top-'] {
+    bottom: 100%;
+    margin-bottom: rem($cmds-g-spacing);
+}
+
+.cmds-tooltip--right-middle,
+.cmds-tooltip--left-middle {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.cmds-tooltip--right-middle {
+    left: 100%;
+    margin-left: rem($cmds-g-spacing);
+}
+
+.cmds-tooltip--left-middle {
+    margin-right: rem($cmds-g-spacing);
+    right: 100%;
+}
+
+
+/**
+ * Position of tooltip arrow.
+ */
+
+.cmds-tooltip--bottom-center .cmds-tooltip__arrow,
+.cmds-tooltip--top-center .cmds-tooltip__arrow {
+    left: 50%;
+}
+
+.cmds-tooltip--bottom-center .cmds-tooltip__arrow {
+    transform: translate(-50%, 50%);
+}
+
+.cmds-tooltip--bottom-left .cmds-tooltip__arrow,
+.cmds-tooltip--top-left .cmds-tooltip__arrow {
+    left: 0;
+    margin-left: rem(4);
+}
+
+.cmds-tooltip--bottom-right .cmds-tooltip__arrow,
+.cmds-tooltip--top-right .cmds-tooltip__arrow {
+    margin-right: rem(4);
+    right: 0;
+}
+
+.cmds-tooltip--bottom-right .cmds-tooltip__arrow,
+.cmds-tooltip--bottom-left .cmds-tooltip__arrow {
+    transform: translateY(50%);
+}
+
+.cmds-tooltip--top-center .cmds-tooltip__arrow {
+    transform: translate(-50%, -50%);
+}
+
+.cmds-tooltip--top-right .cmds-tooltip__arrow,
+.cmds-tooltip--top-left .cmds-tooltip__arrow {
+    transform: translateY(-50%);
+}
+
+.cmds-tooltip--right-middle .cmds-tooltip__arrow,
+.cmds-tooltip--left-middle .cmds-tooltip__arrow {
+    bottom: 50%;
+}
+
+.cmds-tooltip--right-middle .cmds-tooltip__arrow {
+    left: 0;
+    transform: translate(-50%, 50%);
+}
+
+.cmds-tooltip--right-middle .cmds-tooltip__arrow::after {
+    left: auto;
+    right: 0;
+}
+
+.cmds-tooltip--left-middle .cmds-tooltip__arrow {
+    right: 0;
+    transform: translate(50%, 50%);
+}
+
+.cmds-tooltip--left-middle .cmds-tooltip__arrow::after {
+    left: 0;
+}
+
+.cmds-tooltip[class*='bottom-'] .cmds-tooltip__arrow {
+    bottom: 100%;
+}
+
+.cmds-tooltip[class*='bottom-'] .cmds-tooltip__arrow::after {
+    bottom: -(rem(3));
+}
+
+.cmds-tooltip[class*='top-'] .cmds-tooltip__arrow {
+    top: 100%;
+}
+
+.cmds-tooltip[class*='top-'] .cmds-tooltip__arrow::after {
+    top: -(rem(3));
+}
+
+/**
+ * Spacing between tooltip popup paragraphs.
+ */
+
+.cmds-tooltip__box p:not(:last-child) {
+    margin-bottom: rem($cmds-g-spacing);
+}
