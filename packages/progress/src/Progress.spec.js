@@ -1,0 +1,11 @@
+import {mount, shallow} from 'enzyme';
+import React from 'react';
+import {Progress} from './Progress';
+
+describe('Progress', () => {
+    it('should render `cmds-progress` class', () => {
+        const wrapper = shallow(<Progress />);
+
+        expect(wrapper.prop('className')).toMatchSnapshot();
+    });
+});
