@@ -13,8 +13,11 @@ import {
     CloseIcon,
     RemoveIcon,
     ResetIcon,
-    SearchIcon
+    SearchIcon,
+    TickIcon
 } from '../src/index.js';
+
+import {Button} from '../../button/src/Button';
 
 const sizeStyle = {fontFamily: 'Helvetica Neue, Arial, Helvetica, sans-serif', marginBottom: '0.5rem', textAlign: 'center'};
 const iconContainerStyle = {display: 'flex', justifyContent: 'space-between', maxWidth: '300px'};
@@ -332,4 +335,46 @@ storiesOf('SearchIcon', module).add('All sizes', () => (
             </div>
         </div>
     </div>
+));
+
+class TickContainer extends React.PureComponent {
+    constructor() {
+        super();
+        this.state = {
+            isActive: false,
+        };
+    }
+
+    toggleActive = () => {
+        this.setState(state => ({isActive: !state.isActive}));
+    };
+
+    render() {
+        const {children: render} = this.props;
+
+        return render({
+            isActive: this.state.isActive,
+            toggleActive: this.toggleActive,
+        });
+    }
+}
+
+storiesOf('TickIcon', module).add('All sizes', () => (
+    <TickContainer>
+        {({isActive, toggleActive}) => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div style={{color: '#70a438'}}>
+                        <TickIcon isActive={isActive}
+                            size="32"
+                        />
+                        <div>
+                            <Button onClick={toggleActive}>Activate</Button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        )}
+    </TickContainer>
 ));
