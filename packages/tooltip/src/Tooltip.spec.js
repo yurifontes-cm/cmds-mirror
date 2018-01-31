@@ -5,7 +5,15 @@ import {Tooltip} from './Tooltip';
 describe('Tooltip', () => {
     it('should render', () => {
         const wrapper = mount(
-            <Tooltip>Hey I’m just a little tooltip! 👋</Tooltip>
+            <Tooltip id="test-1-tip">Hey I’m just a little tooltip! 👋</Tooltip>
+        );
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
+    it('should show id', () => {
+        const wrapper = mount(
+            <Tooltip id="test-2-tip">Hey I’m just a little tooltip! 👋</Tooltip>
         );
 
         expect(wrapper).toMatchSnapshot();
@@ -13,7 +21,12 @@ describe('Tooltip', () => {
 
     it('should not show when `cssControlled` property is set to `false`', () => {
         const wrapper = mount(
-            <Tooltip cssControlled={false}>Hey I’m just a little tooltip! 👋</Tooltip>
+            <Tooltip
+                cssControlled={false}
+                id="test-3-tip"
+            >
+                Hey I’m just a little tooltip! 👋
+            </Tooltip>
         );
 
         expect(wrapper).toMatchSnapshot();
@@ -23,6 +36,7 @@ describe('Tooltip', () => {
         const wrapper = mount(
             <Tooltip
                 cssControlled={false}
+                id="test-4-tip"
                 isActive={false}
             >
                 Hey I’m just a little tooltip! 👋
@@ -36,6 +50,7 @@ describe('Tooltip', () => {
         const wrapper = mount(
             <Tooltip
                 cssControlled={false}
+                id="test-5-tip"
                 isActive={true}
             >
                 Hey I’m just a little tooltip! 👋
@@ -47,7 +62,10 @@ describe('Tooltip', () => {
 
     it('should show at bottom-center position when `position` property is set to `bottom-center`', () => {
         const wrapper = mount(
-            <Tooltip position="bottom-center">
+            <Tooltip
+                id="test-6-tip"
+                position="bottom-center"
+            >
                 Hey I’m just a little tooltip! 👋
             </Tooltip>
         );
@@ -57,7 +75,10 @@ describe('Tooltip', () => {
 
     it('should show at bottom-left position when `position` property is set to `bottom-left`', () => {
         const wrapper = mount(
-            <Tooltip position="bottom-left">
+            <Tooltip
+                id="test-4-tip"
+                position="bottom-left"
+            >
                 Hey I’m just a little tooltip! 👋
             </Tooltip>
         );
@@ -67,7 +88,10 @@ describe('Tooltip', () => {
 
     it('should show at bottom-right position when `position` property is set to `bottom-right`', () => {
         const wrapper = mount(
-            <Tooltip position="bottom-right">
+            <Tooltip
+                id="test-5-tip"
+                position="bottom-right"
+            >
                 Hey I’m just a little tooltip! 👋
             </Tooltip>
         );
@@ -77,7 +101,10 @@ describe('Tooltip', () => {
 
     it('should show at left-middle position when `position` property is set to `left-middle`', () => {
         const wrapper = mount(
-            <Tooltip position="left-middle">
+            <Tooltip
+                id="test-6-tip"
+                position="left-middle"
+            >
                 Hey I’m just a little tooltip! 👋
             </Tooltip>
         );
@@ -87,7 +114,10 @@ describe('Tooltip', () => {
 
     it('should show at right-middle position when `position` property is set to `right-middle`', () => {
         const wrapper = mount(
-            <Tooltip position="right-middle">
+            <Tooltip
+                id="test-7-tip"
+                position="right-middle"
+            >
                 Hey I’m just a little tooltip! 👋
             </Tooltip>
         );
@@ -97,7 +127,10 @@ describe('Tooltip', () => {
 
     it('should show at top-center position when `position` property is set to `top-center`', () => {
         const wrapper = mount(
-            <Tooltip position="top-center">
+            <Tooltip
+                id="test-8-tip"
+                position="top-center"
+            >
                 Hey I’m just a little tooltip! 👋
             </Tooltip>
         );
@@ -107,7 +140,10 @@ describe('Tooltip', () => {
 
     it('should show at top-left position when `position` property is set to `top-left`', () => {
         const wrapper = mount(
-            <Tooltip position="top-left">
+            <Tooltip
+                id="test-9-tip"
+                position="top-left"
+            >
                 Hey I’m just a little tooltip! 👋
             </Tooltip>
         );
@@ -117,7 +153,10 @@ describe('Tooltip', () => {
 
     it('should show at top-right position when `position` property is set to `top-right`', () => {
         const wrapper = mount(
-            <Tooltip position="top-right">
+            <Tooltip
+                id="test-10-tip"
+                position="top-right"
+            >
                 Hey I’m just a little tooltip! 👋
             </Tooltip>
         );
@@ -127,7 +166,10 @@ describe('Tooltip', () => {
 
     it('should have width of 100 pixels when `width` property is set to `100`', () => {
         const wrapper = mount(
-            <Tooltip width="100">
+            <Tooltip
+                id="test-11-tip"
+                width="100"
+            >
                 Hey I’m just a little tooltip! 👋
             </Tooltip>
         );

@@ -12,12 +12,15 @@ import './Tooltip.scss';
  * ## 💭 Using a tooltip
  *
  * To use this component, you need to use the class `cmds-tooltip-wrapper` to wrap both the tooltip component and the target element.
- * The target element must be the first child of the wrapper, immediately followed by the Tooltip:
+ * The target element must be the first child of the wrapper, immediately followed by the Tooltip.
+ *
+ * For accessibility purposes, a unique `id` must always be specified and this same id should be used for an `aria-describedby` attribute on
+ * the target element:
  *
  * ```html
  * <div class="cmds-tooltip-wrapper">
- *     <span>Hover over me</span>
- *     <Tooltip>Hey I’m just a little tooltip! 👋</Tooltip>
+ *     <span aria-describedby="help-tip">Hover over me</span>
+ *     <Tooltip id="help-tip">Hey I’m just a little tooltip! 👋</Tooltip>
  * </div>
  * ```
  *
@@ -26,8 +29,8 @@ import './Tooltip.scss';
  *
  * ```html
  * <p>The lead singer of <div class="cmds-tooltip-wrapper">
- *     <span>Weezer</span>
- *     <Tooltip>An American rock band formed in Los Angeles in 1992 🎸</Tooltip>
+ *     <span aria-describedby="weezer-tip">Weezer</span>
+ *     <Tooltip id="weezer-tip">An American rock band formed in Los Angeles in 1992 🎸</Tooltip>
  * </div> is Rivers Cuomo.</p>
  * ```
  *
@@ -46,6 +49,11 @@ class Tooltip extends PureComponent {
          * class `cmds-tooltip-wrapper` must be used to wrap both the Tooltip component and the element.
          */
         cssControlled: PropTypes.bool,
+        /**
+         * A unique identifier for the tooltip, to assist with ARIA attributes. The string used for this id needs to also be added to the
+         * target element as an `aria-describedby` attribute.
+         */
+        id: PropTypes.string.isRequired,
         /**
          * Signals if the tooltip is active and always visible. The class `cmds-tooltip-wrapper` must be used to wrap both the Tooltip
          * component and the target element.
@@ -88,6 +96,7 @@ class Tooltip extends PureComponent {
             children,
             className,
             cssControlled,
+            id,
             isActive,
             position,
             width,
@@ -108,6 +117,7 @@ class Tooltip extends PureComponent {
                     <div className={classList}>
                         <div
                             className="cmds-tooltip__box"
+                            id={id}
                             role="tooltip"
                             style={tooltipStyle}
                         >
@@ -126,6 +136,7 @@ class Tooltip extends PureComponent {
                     >
                         <div
                             className="cmds-tooltip__box"
+                            id={id}
                             role="tooltip"
                             style={tooltipStyle}
                         >

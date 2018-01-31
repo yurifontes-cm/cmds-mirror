@@ -3,6 +3,7 @@
 exports[`Tooltip should have width of 100 pixels when \`width\` property is set to \`100\` 1`] = `
 <Tooltip
   cssControlled={true}
+  id="test-11-tip"
   position="bottom-center"
   width="100"
 >
@@ -11,6 +12,7 @@ exports[`Tooltip should have width of 100 pixels when \`width\` property is set 
   >
     <div
       className="cmds-tooltip__box"
+      id="test-11-tip"
       role="tooltip"
       style={
         Object {
@@ -31,6 +33,7 @@ exports[`Tooltip should have width of 100 pixels when \`width\` property is set 
 exports[`Tooltip should not show when \`cssControlled\` property and \`isActive\` property is set to \`false\` 1`] = `
 <Tooltip
   cssControlled={false}
+  id="test-4-tip"
   isActive={false}
   position="bottom-center"
 />
@@ -39,6 +42,7 @@ exports[`Tooltip should not show when \`cssControlled\` property and \`isActive\
 exports[`Tooltip should not show when \`cssControlled\` property is set to \`false\` 1`] = `
 <Tooltip
   cssControlled={false}
+  id="test-3-tip"
   position="bottom-center"
 />
 `;
@@ -46,6 +50,7 @@ exports[`Tooltip should not show when \`cssControlled\` property is set to \`fal
 exports[`Tooltip should render 1`] = `
 <Tooltip
   cssControlled={true}
+  id="test-1-tip"
   position="bottom-center"
 >
   <div
@@ -53,6 +58,7 @@ exports[`Tooltip should render 1`] = `
   >
     <div
       className="cmds-tooltip__box"
+      id="test-1-tip"
       role="tooltip"
       style={
         Object {
@@ -73,6 +79,7 @@ exports[`Tooltip should render 1`] = `
 exports[`Tooltip should show at bottom-center position when \`position\` property is set to \`bottom-center\` 1`] = `
 <Tooltip
   cssControlled={true}
+  id="test-6-tip"
   position="bottom-center"
 >
   <div
@@ -80,6 +87,7 @@ exports[`Tooltip should show at bottom-center position when \`position\` propert
   >
     <div
       className="cmds-tooltip__box"
+      id="test-6-tip"
       role="tooltip"
       style={
         Object {
@@ -100,6 +108,7 @@ exports[`Tooltip should show at bottom-center position when \`position\` propert
 exports[`Tooltip should show at bottom-left position when \`position\` property is set to \`bottom-left\` 1`] = `
 <Tooltip
   cssControlled={true}
+  id="test-4-tip"
   position="bottom-left"
 >
   <div
@@ -107,6 +116,7 @@ exports[`Tooltip should show at bottom-left position when \`position\` property 
   >
     <div
       className="cmds-tooltip__box"
+      id="test-4-tip"
       role="tooltip"
       style={
         Object {
@@ -127,6 +137,7 @@ exports[`Tooltip should show at bottom-left position when \`position\` property 
 exports[`Tooltip should show at bottom-right position when \`position\` property is set to \`bottom-right\` 1`] = `
 <Tooltip
   cssControlled={true}
+  id="test-5-tip"
   position="bottom-right"
 >
   <div
@@ -134,6 +145,7 @@ exports[`Tooltip should show at bottom-right position when \`position\` property
   >
     <div
       className="cmds-tooltip__box"
+      id="test-5-tip"
       role="tooltip"
       style={
         Object {
@@ -154,6 +166,7 @@ exports[`Tooltip should show at bottom-right position when \`position\` property
 exports[`Tooltip should show at left-middle position when \`position\` property is set to \`left-middle\` 1`] = `
 <Tooltip
   cssControlled={true}
+  id="test-6-tip"
   position="left-middle"
 >
   <div
@@ -161,6 +174,7 @@ exports[`Tooltip should show at left-middle position when \`position\` property 
   >
     <div
       className="cmds-tooltip__box"
+      id="test-6-tip"
       role="tooltip"
       style={
         Object {
@@ -181,6 +195,7 @@ exports[`Tooltip should show at left-middle position when \`position\` property 
 exports[`Tooltip should show at right-middle position when \`position\` property is set to \`right-middle\` 1`] = `
 <Tooltip
   cssControlled={true}
+  id="test-7-tip"
   position="right-middle"
 >
   <div
@@ -188,6 +203,7 @@ exports[`Tooltip should show at right-middle position when \`position\` property
   >
     <div
       className="cmds-tooltip__box"
+      id="test-7-tip"
       role="tooltip"
       style={
         Object {
@@ -208,6 +224,7 @@ exports[`Tooltip should show at right-middle position when \`position\` property
 exports[`Tooltip should show at top-center position when \`position\` property is set to \`top-center\` 1`] = `
 <Tooltip
   cssControlled={true}
+  id="test-8-tip"
   position="top-center"
 >
   <div
@@ -215,6 +232,7 @@ exports[`Tooltip should show at top-center position when \`position\` property i
   >
     <div
       className="cmds-tooltip__box"
+      id="test-8-tip"
       role="tooltip"
       style={
         Object {
@@ -235,6 +253,7 @@ exports[`Tooltip should show at top-center position when \`position\` property i
 exports[`Tooltip should show at top-left position when \`position\` property is set to \`top-left\` 1`] = `
 <Tooltip
   cssControlled={true}
+  id="test-9-tip"
   position="top-left"
 >
   <div
@@ -242,6 +261,7 @@ exports[`Tooltip should show at top-left position when \`position\` property is 
   >
     <div
       className="cmds-tooltip__box"
+      id="test-9-tip"
       role="tooltip"
       style={
         Object {
@@ -262,6 +282,7 @@ exports[`Tooltip should show at top-left position when \`position\` property is 
 exports[`Tooltip should show at top-right position when \`position\` property is set to \`top-right\` 1`] = `
 <Tooltip
   cssControlled={true}
+  id="test-10-tip"
   position="top-right"
 >
   <div
@@ -269,6 +290,36 @@ exports[`Tooltip should show at top-right position when \`position\` property is
   >
     <div
       className="cmds-tooltip__box"
+      id="test-10-tip"
+      role="tooltip"
+      style={
+        Object {
+          "width": "NaNrem",
+        }
+      }
+    >
+      <span
+        aria-hidden={true}
+        className="cmds-tooltip__arrow"
+      />
+      Hey I’m just a little tooltip! 👋
+    </div>
+  </div>
+</Tooltip>
+`;
+
+exports[`Tooltip should show id 1`] = `
+<Tooltip
+  cssControlled={true}
+  id="test-2-tip"
+  position="bottom-center"
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--bottom-center"
+  >
+    <div
+      className="cmds-tooltip__box"
+      id="test-2-tip"
       role="tooltip"
       style={
         Object {
@@ -289,6 +340,7 @@ exports[`Tooltip should show at top-right position when \`position\` property is
 exports[`Tooltip should show when \`cssControlled\` property is set to \`false\` and \`isActive\` property is set to \`true\` 1`] = `
 <Tooltip
   cssControlled={false}
+  id="test-5-tip"
   isActive={true}
   position="bottom-center"
 >
@@ -302,6 +354,7 @@ exports[`Tooltip should show when \`cssControlled\` property is set to \`false\`
   >
     <div
       className="cmds-tooltip__box"
+      id="test-5-tip"
       role="tooltip"
       style={
         Object {
