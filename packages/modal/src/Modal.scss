@@ -50,10 +50,10 @@
     position: absolute;
     right: rem(15);
     top: rem(15);
-    transition: transform $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
+    transition: color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
 
     &:hover {
-        transform: rotate(90deg);
+        color: $cmds-g-color-grey-500;
     }
 }
 
