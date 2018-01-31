@@ -50,6 +50,11 @@
     position: absolute;
     right: rem(15);
     top: rem(15);
+    transition: color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
+
+    &:hover {
+        color: $cmds-g-color-grey-500;
+    }
 }
 
 .cmds-modal__heading {
