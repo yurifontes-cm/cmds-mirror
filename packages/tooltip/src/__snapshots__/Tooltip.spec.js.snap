@@ -1,0 +1,320 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tooltip should have width of 100 pixels when \`width\` property is set to \`100\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  position="bottom-center"
+  width="100"
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--bottom-center"
+  >
+    <div
+      className="cmds-tooltip__box"
+      role="tooltip"
+      style={
+        Object {
+          "width": "6.25rem",
+        }
+      }
+    >
+      <span
+        aria-hidden={true}
+        className="cmds-tooltip__arrow"
+      />
+      Hey I’m just a little tooltip! 👋
+    </div>
+  </div>
+</Tooltip>
+`;
+
+exports[`Tooltip should not show when \`cssControlled\` property and \`isActive\` property is set to \`false\` 1`] = `
+<Tooltip
+  cssControlled={false}
+  isActive={false}
+  position="bottom-center"
+/>
+`;
+
+exports[`Tooltip should not show when \`cssControlled\` property is set to \`false\` 1`] = `
+<Tooltip
+  cssControlled={false}
+  position="bottom-center"
+/>
+`;
+
+exports[`Tooltip should render 1`] = `
+<Tooltip
+  cssControlled={true}
+  position="bottom-center"
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--bottom-center"
+  >
+    <div
+      className="cmds-tooltip__box"
+      role="tooltip"
+      style={
+        Object {
+          "width": "NaNrem",
+        }
+      }
+    >
+      <span
+        aria-hidden={true}
+        className="cmds-tooltip__arrow"
+      />
+      Hey I’m just a little tooltip! 👋
+    </div>
+  </div>
+</Tooltip>
+`;
+
+exports[`Tooltip should show at bottom-center position when \`position\` property is set to \`bottom-center\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  position="bottom-center"
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--bottom-center"
+  >
+    <div
+      className="cmds-tooltip__box"
+      role="tooltip"
+      style={
+        Object {
+          "width": "NaNrem",
+        }
+      }
+    >
+      <span
+        aria-hidden={true}
+        className="cmds-tooltip__arrow"
+      />
+      Hey I’m just a little tooltip! 👋
+    </div>
+  </div>
+</Tooltip>
+`;
+
+exports[`Tooltip should show at bottom-left position when \`position\` property is set to \`bottom-left\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  position="bottom-left"
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--bottom-left"
+  >
+    <div
+      className="cmds-tooltip__box"
+      role="tooltip"
+      style={
+        Object {
+          "width": "NaNrem",
+        }
+      }
+    >
+      <span
+        aria-hidden={true}
+        className="cmds-tooltip__arrow"
+      />
+      Hey I’m just a little tooltip! 👋
+    </div>
+  </div>
+</Tooltip>
+`;
+
+exports[`Tooltip should show at bottom-right position when \`position\` property is set to \`bottom-right\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  position="bottom-right"
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--bottom-right"
+  >
+    <div
+      className="cmds-tooltip__box"
+      role="tooltip"
+      style={
+        Object {
+          "width": "NaNrem",
+        }
+      }
+    >
+      <span
+        aria-hidden={true}
+        className="cmds-tooltip__arrow"
+      />
+      Hey I’m just a little tooltip! 👋
+    </div>
+  </div>
+</Tooltip>
+`;
+
+exports[`Tooltip should show at left-middle position when \`position\` property is set to \`left-middle\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  position="left-middle"
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--left-middle"
+  >
+    <div
+      className="cmds-tooltip__box"
+      role="tooltip"
+      style={
+        Object {
+          "width": "NaNrem",
+        }
+      }
+    >
+      <span
+        aria-hidden={true}
+        className="cmds-tooltip__arrow"
+      />
+      Hey I’m just a little tooltip! 👋
+    </div>
+  </div>
+</Tooltip>
+`;
+
+exports[`Tooltip should show at right-middle position when \`position\` property is set to \`right-middle\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  position="right-middle"
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--right-middle"
+  >
+    <div
+      className="cmds-tooltip__box"
+      role="tooltip"
+      style={
+        Object {
+          "width": "NaNrem",
+        }
+      }
+    >
+      <span
+        aria-hidden={true}
+        className="cmds-tooltip__arrow"
+      />
+      Hey I’m just a little tooltip! 👋
+    </div>
+  </div>
+</Tooltip>
+`;
+
+exports[`Tooltip should show at top-center position when \`position\` property is set to \`top-center\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  position="top-center"
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--top-center"
+  >
+    <div
+      className="cmds-tooltip__box"
+      role="tooltip"
+      style={
+        Object {
+          "width": "NaNrem",
+        }
+      }
+    >
+      <span
+        aria-hidden={true}
+        className="cmds-tooltip__arrow"
+      />
+      Hey I’m just a little tooltip! 👋
+    </div>
+  </div>
+</Tooltip>
+`;
+
+exports[`Tooltip should show at top-left position when \`position\` property is set to \`top-left\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  position="top-left"
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--top-left"
+  >
+    <div
+      className="cmds-tooltip__box"
+      role="tooltip"
+      style={
+        Object {
+          "width": "NaNrem",
+        }
+      }
+    >
+      <span
+        aria-hidden={true}
+        className="cmds-tooltip__arrow"
+      />
+      Hey I’m just a little tooltip! 👋
+    </div>
+  </div>
+</Tooltip>
+`;
+
+exports[`Tooltip should show at top-right position when \`position\` property is set to \`top-right\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  position="top-right"
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--top-right"
+  >
+    <div
+      className="cmds-tooltip__box"
+      role="tooltip"
+      style={
+        Object {
+          "width": "NaNrem",
+        }
+      }
+    >
+      <span
+        aria-hidden={true}
+        className="cmds-tooltip__arrow"
+      />
+      Hey I’m just a little tooltip! 👋
+    </div>
+  </div>
+</Tooltip>
+`;
+
+exports[`Tooltip should show when \`cssControlled\` property is set to \`false\` and \`isActive\` property is set to \`true\` 1`] = `
+<Tooltip
+  cssControlled={false}
+  isActive={true}
+  position="bottom-center"
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--bottom-center"
+    style={
+      Object {
+        "display": "block",
+      }
+    }
+  >
+    <div
+      className="cmds-tooltip__box"
+      role="tooltip"
+      style={
+        Object {
+          "width": "NaNrem",
+        }
+      }
+    >
+      <span
+        aria-hidden={true}
+        className="cmds-tooltip__arrow"
+      />
+      Hey I’m just a little tooltip! 👋
+    </div>
+  </div>
+</Tooltip>
+`;
