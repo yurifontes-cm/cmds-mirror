@@ -27,3 +27,6 @@ export {ResetIcon};
 
 import {SearchIcon} from './SearchIcon';
 export {SearchIcon};
+
+import {TickIcon} from './TickIcon';
+export {TickIcon};

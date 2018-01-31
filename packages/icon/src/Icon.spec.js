@@ -86,4 +86,12 @@ describe('Icon', () => {
 
         expect(wrapper).toMatchSnapshot();
     });
+
+    it('should render TickIcon', () => {
+        const wrapper = mount(<TickIcon color="red"
+            size="16"
+                              />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
 });
