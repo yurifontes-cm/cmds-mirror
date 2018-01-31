@@ -13,7 +13,7 @@ storiesOf('Tooltip', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '2rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -34,7 +34,7 @@ storiesOf('Tooltip', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '2rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -54,7 +54,7 @@ storiesOf('Tooltip', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '2rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -77,7 +77,7 @@ storiesOf('Tooltip', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '2rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -100,7 +100,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '2rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -121,7 +121,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '2rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -142,7 +142,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '2rem 10rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -163,7 +163,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '2rem 10rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -184,7 +184,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '2rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -205,7 +205,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '6rem 2rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -226,7 +226,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '6rem 2rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -247,7 +247,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '6rem 2rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -271,7 +271,7 @@ storiesOf('text amount', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '2rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -292,7 +292,7 @@ storiesOf('text amount', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '2rem',
+                    margin: '5rem 10rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -306,6 +306,82 @@ storiesOf('text amount', module)
                 <Tooltip>
                     <p>Good morning hello! 😸</p>
                     <p>Good evening goodbye! 😽</p>
+                </Tooltip>
+            </div>
+        </div>
+    ));
+
+
+storiesOf('width specified', module)
+    .add('50 pixels', () => (
+        <div
+            style={
+                {
+                    backgroundColor: 'teal',
+                    color: 'white',
+                    margin: '5rem 10rem',
+                    padding: '1rem',
+                    width: '350px',
+                }
+            }
+        >
+            <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
+            <div
+                className="cmds-tooltip-wrapper"
+            >
+                <p><strong>Hover over me</strong></p>
+                <Tooltip width="50">Hi. 😸</Tooltip>
+            </div>
+        </div>
+    ))
+    .add('400 pixels', () => (
+        <div
+            style={
+                {
+                    backgroundColor: 'teal',
+                    color: 'white',
+                    margin: '5rem 10rem',
+                    padding: '1rem',
+                    width: '350px',
+                }
+            }
+        >
+            <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
+            <div
+                className="cmds-tooltip-wrapper"
+            >
+                <p><strong>Hover over me</strong></p>
+                <Tooltip width="400">
+                    <p>Coraline discovered the door a little while after they moved into the house.</p>
+                    <p>It was a very old house -- it had an attic under the roof and a cellar under the ground and an overgrown garden with huge old trees in it.</p>
+                    <p>Coraline’s family didn’t own all of the house, it was too big for that. Instead they owned part of it.</p>
+                    <p>There were other people who lived in the old house.</p>
+                </Tooltip>
+            </div>
+        </div>
+    ))
+    .add('just being an idiot', () => (
+        <div
+            style={
+                {
+                    backgroundColor: 'teal',
+                    color: 'white',
+                    margin: '5rem 10rem',
+                    padding: '1rem',
+                    width: '350px',
+                }
+            }
+        >
+            <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
+            <div
+                className="cmds-tooltip-wrapper"
+            >
+                <p><strong>Hover over me</strong></p>
+                <Tooltip
+                    position="bottom-left"
+                    width="1000"
+                >
+                    <p style={{fontSize: '10rem', textAlign: 'center'}}>PRO TIP</p>
                 </Tooltip>
             </div>
         </div>

@@ -64,12 +64,24 @@ class Tooltip extends PureComponent {
             'top-left',
             'top-right',
         ]),
+        /**
+         * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default value is 268
+         * pixels.
+         */
+        width: PropTypes.oneOfType([
+            PropTypes.string,
+            PropTypes.number,
+        ]),
     };
 
     static defaultProps = {
         cssControlled: true,
         position: 'bottom-center',
     }
+
+    convertPxToRem = pxVal => {
+        return `${(Math.floor(pxVal) / 16).toFixed(2)}rem`;
+    };
 
     render() {
         const {
@@ -78,12 +90,17 @@ class Tooltip extends PureComponent {
             cssControlled,
             isActive,
             position,
+            width,
         } = this.props;
 
         const classList = classNames({
             'cmds-tooltip': true,
             [`cmds-tooltip--${position}`]: position,
         }, className);
+
+        const tooltipStyle = {
+            width: this.convertPxToRem(width),
+        };
 
         return (
             <React.Fragment>
@@ -92,6 +109,7 @@ class Tooltip extends PureComponent {
                         <div
                             className="cmds-tooltip__box"
                             role="tooltip"
+                            style={tooltipStyle}
                         >
                             <span
                                 aria-hidden={true}
@@ -109,6 +127,7 @@ class Tooltip extends PureComponent {
                         <div
                             className="cmds-tooltip__box"
                             role="tooltip"
+                            style={tooltipStyle}
                         >
                             <span
                                 aria-hidden={true}

@@ -19,11 +19,6 @@
     display: block;
 }
 
-/**
- * 1. This `min-width` is required to stop the tooltip from becoming too narrow
- *    in the case of more text.
- */
-
 .cmds-tooltip__box {
     background-color: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-grey-300;
@@ -32,8 +27,7 @@
     color: $cmds-g-color-grey-900;
     font-size: rem($cmds-g-font-size-small);
     font-weight: normal;
-    min-width: rem(200); // [1]
-    max-width: rem($cmds-g-spacing * 19);
+    width: rem(268);
     padding: rem($cmds-g-spacing);
     position: relative;
     text-align: left;

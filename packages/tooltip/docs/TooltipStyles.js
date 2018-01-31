@@ -14,7 +14,7 @@ const tooltipExample = {
 
 const TooltipStyles = () => (
     <div>
-        Hover over the bold text in each area to show the tooltip.
+        <p>Hover over the bold text in each area to show the tooltip.</p>
 
         <h2>Default</h2>
         <div style={tooltipExample}>
@@ -62,6 +62,38 @@ const TooltipStyles = () => (
             </div> is Rivers Cuomo.</p>
         </div>
 
+        <h2>Tooltip width</h2>
+        <h3>Default (268px)</h3>
+        <div style={tooltipExample}>
+            <div className="cmds-tooltip-wrapper">
+                <strong>Weezer</strong>
+                <Tooltip>An American rock band formed in Los Angeles in 1992 🎸</Tooltip>
+            </div>
+        </div>
+
+        <h3>50px</h3>
+        <div style={tooltipExample}>
+            <div className="cmds-tooltip-wrapper">
+                <p><strong>naughty</strong></p>
+                <Tooltip width="50">
+                    Hi! 🍬🍭🍫
+                </Tooltip>
+            </div>
+        </div>
+
+        <h3>450px</h3>
+        <div style={tooltipExample}>
+            <div className="cmds-tooltip-wrapper">
+                <p><strong>Neil Gaiman</strong></p>
+                <Tooltip width="450">
+                    <p>Coraline discovered the door a little while after they moved into the house.</p>
+                    <p>It was a very old house -- it had an attic under the roof and a cellar under the ground and an overgrown garden with huge old trees in it.</p>
+                    <p>Coraline’s family didn’t own all of the house, it was too big for that. Instead they owned part of it.</p>
+                    <p>There were other people who lived in the old house.</p>
+                </Tooltip>
+            </div>
+        </div>
+
         <h2>Tooltip position</h2>
         <h3>default (bottom-center)</h3>
         <div style={tooltipExample}>
@@ -91,7 +123,7 @@ const TooltipStyles = () => (
         <div style={tooltipExample}>
             <div className="cmds-tooltip-wrapper">
                 <strong>left-middle</strong>
-                <Tooltip position="left-middle">Do you remember? 💭</Tooltip>
+                <Tooltip position="left-middle">Do you remember the other half of 23? 💭</Tooltip>
             </div>
         </div>
 
@@ -99,7 +131,7 @@ const TooltipStyles = () => (
         <div style={tooltipExample}>
             <div className="cmds-tooltip-wrapper">
                 <strong>right-middle</strong>
-                <Tooltip position="right-middle">Happy new year 🎉</Tooltip>
+                <Tooltip position="right-middle">Happy new year 2018! 🎉 🎉 🎉</Tooltip>
             </div>
         </div>
 
