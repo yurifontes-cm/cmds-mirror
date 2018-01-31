@@ -3,6 +3,38 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Tooltip.scss';
 
+/**
+ * A tooltip is a type of popup that provides descriptive or advisory text, for example, a “hint” or “tip”, to a piece of text or a button.
+ *
+ * By default, the tooltip is controlled by CSS on hover. This can be turned off. For the tooltip to always show, the property `isActive`
+ * needs to be set to `true`.
+ *
+ * ## 💭 Using a tooltip
+ *
+ * To use this component, you need to use the class `cmds-tooltip-wrapper` to wrap both the tooltip component and the target element.
+ * The target element must be the first child of the wrapper, immediately followed by the Tooltip:
+ *
+ * ```html
+ * <div class="cmds-tooltip-wrapper">
+ *     <span>Hover over me</span>
+ *     <Tooltip>Hey I’m just a little tooltip! 👋</Tooltip>
+ * </div>
+ * ```
+ *
+ * **N.B.:** When the target element is part of a sentence, avoid using a new line to insert the tooltip wrapper, as this will remove the
+ * surrounding whitespace. Make sure the opening bracket and closing bracket of the block are on the same line:
+ *
+ * ```html
+ * <p>The lead singer of <div class="cmds-tooltip-wrapper">
+ *     <span>Weezer</span>
+ *     <Tooltip>An American rock band formed in Los Angeles in 1992 🎸</Tooltip>
+ * </div> is Rivers Cuomo.</p>
+ * ```
+ *
+ * The default position of a tooltip is `bottom-center`. The value of the position describes the position relative to the target element.
+ *
+ */
+
 class Tooltip extends PureComponent {
     static propTypes = {
         /**
@@ -61,11 +93,11 @@ class Tooltip extends PureComponent {
                             className="cmds-tooltip__box"
                             role="tooltip"
                         >
-                            {children}
                             <span
                                 aria-hidden={true}
                                 className="cmds-tooltip__arrow"
                             />
+                            {children}
                         </div>
                     </div>
                 )}
@@ -78,11 +110,11 @@ class Tooltip extends PureComponent {
                             className="cmds-tooltip__box"
                             role="tooltip"
                         >
-                            {children}
                             <span
                                 aria-hidden={true}
                                 className="cmds-tooltip__arrow"
                             />
+                            {children}
                         </div>
                     </div>
                 )}

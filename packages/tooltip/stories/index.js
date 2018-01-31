@@ -13,10 +13,9 @@ storiesOf('Tooltip', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    height: '100px',
                     margin: '2rem',
                     padding: '1rem',
-                    width: '200px',
+                    width: '350px',
                 }
             }
         >
@@ -29,16 +28,35 @@ storiesOf('Tooltip', module)
             </div>
         </div>
     ))
+    .add('inline text', () => (
+        <div
+            style={
+                {
+                    backgroundColor: 'teal',
+                    color: 'white',
+                    margin: '2rem',
+                    padding: '1rem',
+                    width: '350px',
+                }
+            }
+        >
+            <h2 style={{color: 'white'}}>
+                Hover over <div className="cmds-tooltip-wrapper">
+                    <strong>this text here</strong>
+                    <Tooltip>Hey I’m just a little tooltip! 👋</Tooltip>
+                </div> please
+            </h2>
+        </div>
+    ))
     .add('always visible', () => (
         <div
             style={
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    height: '100px',
                     margin: '2rem',
                     padding: '1rem',
-                    width: '200px',
+                    width: '350px',
                 }
             }
         >
@@ -59,10 +77,9 @@ storiesOf('Tooltip', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    height: '100px',
                     margin: '2rem',
                     padding: '1rem',
-                    width: '200px',
+                    width: '350px',
                 }
             }
         >
@@ -76,17 +93,16 @@ storiesOf('Tooltip', module)
         </div>
     ));
 
-storiesOf('Tooltip positions', module)
+storiesOf('tooltip positions', module)
     .add('default (bottom-center)', () => (
         <div
             style={
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    height: '100px',
                     margin: '2rem',
                     padding: '1rem',
-                    width: '200px',
+                    width: '350px',
                 }
             }
         >
@@ -105,10 +121,9 @@ storiesOf('Tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    height: '100px',
                     margin: '2rem',
                     padding: '1rem',
-                    width: '200px',
+                    width: '350px',
                 }
             }
         >
@@ -127,10 +142,9 @@ storiesOf('Tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    height: '100px',
-                    margin: '2rem',
+                    margin: '2rem 10rem',
                     padding: '1rem',
-                    width: '200px',
+                    width: '350px',
                 }
             }
         >
@@ -149,10 +163,9 @@ storiesOf('Tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    height: '100px',
                     margin: '2rem 10rem',
                     padding: '1rem',
-                    width: '200px',
+                    width: '350px',
                 }
             }
         >
@@ -171,10 +184,9 @@ storiesOf('Tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    height: '100px',
                     margin: '2rem',
                     padding: '1rem',
-                    width: '200px',
+                    width: '350px',
                 }
             }
         >
@@ -193,10 +205,9 @@ storiesOf('Tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    height: '100px',
                     margin: '6rem 2rem',
                     padding: '1rem',
-                    width: '200px',
+                    width: '350px',
                 }
             }
         >
@@ -215,10 +226,9 @@ storiesOf('Tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    height: '100px',
                     margin: '6rem 2rem',
                     padding: '1rem',
-                    width: '200px',
+                    width: '350px',
                 }
             }
         >
@@ -237,10 +247,9 @@ storiesOf('Tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    height: '100px',
                     margin: '6rem 2rem',
                     padding: '1rem',
-                    width: '200px',
+                    width: '350px',
                 }
             }
         >
@@ -252,5 +261,52 @@ storiesOf('Tooltip positions', module)
                 <Tooltip position="top-right">here comes the sun dudududu ⛅️</Tooltip>
             </div>
         </div>
+    ));
+
+
+storiesOf('text amount', module)
+    .add('one string', () => (
+        <div
+            style={
+                {
+                    backgroundColor: 'teal',
+                    color: 'white',
+                    margin: '2rem',
+                    padding: '1rem',
+                    width: '350px',
+                }
+            }
+        >
+            <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
+            <div
+                className="cmds-tooltip-wrapper"
+            >
+                <p><strong>Hover over me</strong></p>
+                <Tooltip>Good morning hello! 😸</Tooltip>
+            </div>
+        </div>
     ))
-    ;
+    .add('two paragraphs', () => (
+        <div
+            style={
+                {
+                    backgroundColor: 'teal',
+                    color: 'white',
+                    margin: '2rem',
+                    padding: '1rem',
+                    width: '350px',
+                }
+            }
+        >
+            <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
+            <div
+                className="cmds-tooltip-wrapper"
+            >
+                <p><strong>Hover over me</strong></p>
+                <Tooltip>
+                    <p>Good morning hello! 😸</p>
+                    <p>Good evening goodbye! 😽</p>
+                </Tooltip>
+            </div>
+        </div>
+    ));

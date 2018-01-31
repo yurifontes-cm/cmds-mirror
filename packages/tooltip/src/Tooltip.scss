@@ -5,32 +5,39 @@
  */
 
 .cmds-tooltip-wrapper {
+    display: inline-block;
     position: relative;
 }
 
 .cmds-tooltip {
     display: none;
     position: absolute;
+    z-index: 3;
 }
 
 .cmds-tooltip-wrapper *:first-child:hover + .cmds-tooltip {
     display: block;
 }
 
+/**
+ * 1. This `min-width` is required to stop the tooltip from becoming too narrow
+ *    in the case of more text.
+ */
+
 .cmds-tooltip__box {
     background-color: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-grey-300;
     border-radius: 4px;
     box-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
-    color: $cmds-g-color-grey-700;
+    color: $cmds-g-color-grey-900;
     font-size: rem($cmds-g-font-size-small);
     font-weight: normal;
+    min-width: rem(200); // [1]
     max-width: rem($cmds-g-spacing * 19);
     padding: rem($cmds-g-spacing);
     position: relative;
-    text-align: left; // [1]
+    text-align: left;
     text-transform: none;
-    z-index: 3;
 }
 
 
@@ -43,10 +50,6 @@
     pointer-events: none;
     position: absolute;
     width: rem(28);
-
-    .cmds-tooltip[class*='bottom-'] &::before {
-        box-shadow: none;
-    }
 }
 
 .cmds-tooltip__arrow::before,
@@ -109,7 +112,7 @@
     right: auto;
 }
 
-.cmds-tooltip[class*='bottom-'] {
+.cmds-tooltip[class*='bottom-'] .cmds-tooltip__box {
     margin-top: rem($cmds-g-spacing);
     top: 100%;
 }
@@ -133,6 +136,10 @@
 .cmds-tooltip--left-middle {
     margin-right: rem($cmds-g-spacing);
     right: 100%;
+}
+
+.cmds-tooltip[class*='bottom-'] .cmds-tooltip__arrow::before {
+    box-shadow: none;
 }
 
 
@@ -214,6 +221,7 @@
 .cmds-tooltip[class*='top-'] .cmds-tooltip__arrow::after {
     top: -(rem(3));
 }
+
 
 /**
  * Spacing between tooltip popup paragraphs.
