@@ -14,7 +14,7 @@ import {
     RemoveIcon,
     ResetIcon,
     SearchIcon,
-    TickIcon
+    TickIcon,
 } from '../src/index.js';
 
 import {Button} from '../../button/src/Button';
@@ -359,16 +359,16 @@ class TickContainer extends React.PureComponent {
     }
 }
 
-storiesOf('TickIcon', module).add('All sizes', () => (
+storiesOf('TickIcon', module).add('Default', () => <TickIcon isActive={true} size="32" />);
+
+storiesOf('TickIcon', module).add('Interactive', () => (
     <TickContainer>
         {({isActive, toggleActive}) => (
             <div style={iconContainerStyle}>
                 <div>
                     <div style={sizeStyle}>32</div>
                     <div style={{color: '#70a438'}}>
-                        <TickIcon isActive={isActive}
-                            size="32"
-                        />
+                        <TickIcon isActive={isActive} size="32" />
                         <div>
                             <Button onClick={toggleActive}>Activate</Button>
                         </div>
