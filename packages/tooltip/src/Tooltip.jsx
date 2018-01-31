@@ -34,7 +34,8 @@ import './Tooltip.scss';
  * </div> is Rivers Cuomo.</p>
  * ```
  *
- * The default position of a tooltip is `bottom-center`. The value of the position describes the position relative to the target element.
+ * The value of the `position` property describes the position of the tooltip relative to the target element. The default value is
+ * `bottom-center`.
  *
  */
 
@@ -60,7 +61,7 @@ class Tooltip extends PureComponent {
          */
         isActive: PropTypes.bool,
         /**
-         * Specifies the position of the tooltip relative to the target element. The default position is `bottom-center`.
+         * Specifies the position of the tooltip relative to the target element.
          */
         position: PropTypes.oneOf([
             'bottom-center',
@@ -73,7 +74,7 @@ class Tooltip extends PureComponent {
             'top-right',
         ]),
         /**
-         * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default value is 268
+         * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default size is 268
          * pixels.
          */
         width: PropTypes.oneOfType([
