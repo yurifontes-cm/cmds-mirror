@@ -4,6 +4,7 @@ import {docs} from './docs';
 import {ExamplePanel} from './components/ExamplePanel';
 import {ChangelogPanel} from './components/ChangelogPanel';
 import {ContentErrorBoundary} from './components/ContentErrorBoundary';
+import {Color} from './components/Color';
 import ReactMarkdown from 'react-markdown';
 import '@cmds/css-global';
 import './App.scss';
@@ -90,7 +91,11 @@ const Content = data => {
                     </div>
                     <div className="c-tag">
                         <label className="c-tag-label">Source: </label>
-                        <a className="c-tag-link" href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>Github</a>
+                        <a className="c-tag-link"
+                            href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}
+                        >
+                            Github
+                        </a>
                     </div>
                 </div>
                 <div className="c-section">
@@ -114,7 +119,7 @@ const Content = data => {
                     {examples.map((example, index) => {
                         return (<ExamplePanel {...example}
                             key={`example-${index}`}
-                                />);
+                        />);
                     })}
                 </div>
                 <div className="c-section">{props && renderProps(props)}</div>
@@ -156,11 +161,22 @@ const App = () => (
                         );
                     })}
                 </ul>
+                <br />
+                <ul>
+                    <div className="c-nav-sub">DESIGN</div>
+                    <li className="c-nav-item target">
+                        <Link to="/color">Color</Link>
+                    </li>
+                </ul>
             </div>
 
             <Route exact={true}
                 path="/"
                 render={() => <HomeContent />}
+            />
+            <Route exact={true}
+                path="/color"
+                render={() => <Color />}
             />
             {docs.map((x, index) => {
                 return (
