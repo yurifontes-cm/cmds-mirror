@@ -1,6 +1,6 @@
 import React, {PureComponent} from 'react';
 import {Button} from '../../button/src';
-import {TickIcon} from '../../Icon/src';
+import {TickIcon} from '../src';
 
 class TickIconDoc extends React.PureComponent {
     constructor() {
@@ -21,9 +21,7 @@ class TickIconDoc extends React.PureComponent {
                     <div>
                         <div>32</div>
                         <div style={{color: '#70a438'}}>
-                            <TickIcon isActive={this.state.isActive}
-                                size="32"
-                            />
+                            <TickIcon isActive={this.state.isActive} size="32" />
                             <div>
                                 <Button onClick={this.toggleActive}>Activate</Button>
                             </div>
