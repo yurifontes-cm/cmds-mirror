@@ -4,18 +4,18 @@
  *  Tooltip
  */
 
-.cmds-tooltip-wrapper {
-    display: inline-block;
+.cmds-tooltip {
+    // display: inline-block;
     position: relative;
 }
 
-.cmds-tooltip {
+.cmds-tooltip__inner {
     display: none;
     position: absolute;
     z-index: 3;
 }
 
-.cmds-tooltip-wrapper *:first-child:hover + .cmds-tooltip {
+.cmds-tooltip *:first-child:hover + .cmds-tooltip__inner {
     display: block;
 }
 
@@ -88,52 +88,48 @@
  * Position of tooltip.
  */
 
-.cmds-tooltip--bottom-center,
-.cmds-tooltip--top-center {
+.cmds-tooltip--bottom-center .cmds-tooltip__inner,
+.cmds-tooltip--top-center .cmds-tooltip__inner {
     left: 50%;
     transform: translateX(-50%);
 }
 
-.cmds-tooltip--bottom-right,
-.cmds-tooltip--top-right {
+.cmds-tooltip--bottom-right .cmds-tooltip__inner,
+.cmds-tooltip--top-right .cmds-tooltip__inner {
     left: auto;
     right: 0;
 }
 
-.cmds-tooltip--bottom-left,
-.cmds-tooltip--top-left {
+.cmds-tooltip--bottom-left .cmds-tooltip__inner,
+.cmds-tooltip--top-left .cmds-tooltip__inner {
     left: 0;
     right: auto;
 }
 
-.cmds-tooltip[class*='bottom-'] .cmds-tooltip__box {
+.cmds-tooltip[class*='bottom-'] .cmds-tooltip__inner {
     margin-top: rem($cmds-g-spacing);
     top: 100%;
 }
 
-.cmds-tooltip[class*='top-'] {
+.cmds-tooltip[class*='top-'] .cmds-tooltip__inner {
     bottom: 100%;
     margin-bottom: rem($cmds-g-spacing);
 }
 
-.cmds-tooltip--right-middle,
-.cmds-tooltip--left-middle {
+.cmds-tooltip--right-middle .cmds-tooltip__inner,
+.cmds-tooltip--left-middle .cmds-tooltip__inner {
     top: 50%;
     transform: translateY(-50%);
 }
 
-.cmds-tooltip--right-middle {
+.cmds-tooltip--right-middle .cmds-tooltip__inner {
     left: 100%;
     margin-left: rem($cmds-g-spacing);
 }
 
-.cmds-tooltip--left-middle {
+.cmds-tooltip--left-middle .cmds-tooltip__inner {
     margin-right: rem($cmds-g-spacing);
     right: 100%;
-}
-
-.cmds-tooltip[class*='bottom-'] .cmds-tooltip__arrow::before {
-    box-shadow: none;
 }
 
 
@@ -214,6 +210,10 @@
 
 .cmds-tooltip[class*='top-'] .cmds-tooltip__arrow::after {
     top: -(rem(3));
+}
+
+.cmds-tooltip[class*='bottom-'] .cmds-tooltip__arrow::before {
+    box-shadow: none;
 }
 
 

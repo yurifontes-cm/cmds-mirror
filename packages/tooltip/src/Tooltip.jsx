@@ -103,6 +103,7 @@ class Tooltip extends PureComponent {
             className,
             cssControlled,
             id,
+            inline,
             isActive,
             position,
             width,
@@ -115,42 +116,61 @@ class Tooltip extends PureComponent {
             [`cmds-tooltip--${position}`]: position,
         }, className);
 
+        const isInline = () => {
+            return (inline) ? (
+                {display: 'inline-block'}
+            ) : null;
+        };
+
         const tooltipStyle = {
             width: this.convertPxToRem(width),
         };
 
         const tooltipVisible = () => {
-            return (!cssControlled && isActive) ? (
-                {display: 'block'}
-            ) : null;
+            if (!cssControlled && isActive) {
+                return (
+                    {display: 'block'}
+                );
+            }
+            if (!cssControlled && !isActive) {
+                return (
+                    {display: 'none'}
+                );
+            }
+            return null;
         };
 
         return (
             <div
                 className={classList}
-                style={tooltipVisible()}
+                style={isInline()}
             >
                 {React.Children.map(children, (child, i) => {
                     if (i === 0) {
                         return (
-                            <span aria-describedby={id}>
+                            <div aria-describedby={id}>
                                 {child}
-                            </span>
+                            </div>
                         );
                     }
                     if (i === childrenArray.length - 1) {
                         return (
                             <div
-                                className="cmds-tooltip__box"
-                                id={id}
-                                role="tooltip"
-                                style={tooltipStyle}
+                                className="cmds-tooltip__inner"
+                                style={tooltipVisible()}
                             >
-                                <span
-                                    aria-hidden={true}
-                                    className="cmds-tooltip__arrow"
-                                />
-                                {child}
+                                <div
+                                    className="cmds-tooltip__box"
+                                    id={id}
+                                    role="tooltip"
+                                    style={tooltipStyle}
+                                >
+                                    <span
+                                        aria-hidden={true}
+                                        className="cmds-tooltip__arrow"
+                                    />
+                                    {child}
+                                </div>
                             </div>
                         );
                     }
