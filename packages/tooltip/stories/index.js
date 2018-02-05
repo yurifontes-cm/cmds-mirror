@@ -13,7 +13,7 @@ storiesOf('Tooltip', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -32,7 +32,7 @@ storiesOf('Tooltip', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -52,7 +52,7 @@ storiesOf('Tooltip', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -74,7 +74,7 @@ storiesOf('Tooltip', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -98,7 +98,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -117,7 +117,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -139,7 +139,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -161,7 +161,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -183,7 +183,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -205,7 +205,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -227,7 +227,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -249,7 +249,7 @@ storiesOf('tooltip positions', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -274,7 +274,7 @@ storiesOf('text amount', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -293,7 +293,7 @@ storiesOf('text amount', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -318,7 +318,7 @@ storiesOf('width specified', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -340,7 +340,7 @@ storiesOf('width specified', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
@@ -367,7 +367,7 @@ storiesOf('width specified', module)
                 {
                     backgroundColor: 'teal',
                     color: 'white',
-                    margin: '5rem 10rem',
+                    margin: '5rem 18rem',
                     padding: '1rem',
                     width: '350px',
                 }
