@@ -11,27 +11,26 @@ import './Tooltip.scss';
  *
  * ## 💭 Using a tooltip
  *
- * To use this component, you need to use the class `cmds-tooltip-wrapper` to wrap both the tooltip component and the target element.
- * The target element must be the first child of the wrapper, immediately followed by the Tooltip.
+ * To use this component, you need to include a target element and a `div` containing the tooltip content. The target element must be the
+ * first child of the component, immediately followed by the tooltip content.
  *
- * For accessibility purposes, a unique `id` must always be specified and this same id should be used for an `aria-describedby` attribute on
- * the target element:
+ * For accessibility purposes, a unique `id` must always be specified.
  *
  * ```html
- * <div class="cmds-tooltip-wrapper">
- *     <span aria-describedby="help-tip">Hover over me</span>
- *     <Tooltip id="help-tip">Hey I’m just a little tooltip! 👋</Tooltip>
- * </div>
+ * <Tooltip id="help-tip">
+ *     <span>Hover over me</span>
+ *     <div>Hey I’m just a little tooltip! 👋</div>
+ * </Tooltip>
  * ```
  *
- * **N.B.:** When the target element is part of a sentence, avoid using a new line to insert the tooltip wrapper, as this will remove the
- * surrounding whitespace. Make sure the opening bracket and closing bracket of the block are on the same line:
+ * **N.B.:** When the target element is part of a sentence, avoid using a new line to insert the `Tooltip` component, as this will remove
+ * the surrounding whitespace. Make sure the opening bracket and closing bracket of the block are on the same line:
  *
  * ```html
- * <p>The lead singer of <div class="cmds-tooltip-wrapper">
- *     <span aria-describedby="weezer-tip">Weezer</span>
- *     <Tooltip id="weezer-tip">An American rock band formed in Los Angeles in 1992 🎸</Tooltip>
- * </div> is Rivers Cuomo.</p>
+ * <p>The lead singer of <Tooltip id="weezer-tip">
+ *     <span>Weezer</span>
+ *     <div>An American rock band formed in Los Angeles in 1992 🎸</div>
+ * </Tooltip> is Rivers Cuomo.</p>
  * ```
  *
  * The value of the `position` property describes the position of the tooltip relative to the target element. The default value is
@@ -46,18 +45,16 @@ class Tooltip extends PureComponent {
          */
         children: PropTypes.node.isRequired,
         /**
-         * Determines if the tooltip is controlled by CSS on hover. If `true`, a target element must be used to action the tooltip and the
-         * class `cmds-tooltip-wrapper` must be used to wrap both the Tooltip component and the element.
+         * Determines if the tooltip is controlled by CSS on hover. Set to `{false}` and use the `isActive` prop to make the tooltip either
+         * always visible, or always hidden.
          */
         cssControlled: PropTypes.bool,
         /**
-         * A unique identifier for the tooltip, to assist with ARIA attributes. The string used for this id needs to also be added to the
-         * target element as an `aria-describedby` attribute.
+         * A unique identifier for the tooltip, to assist with ARIA attributes. It is recommended to suffix the `id` with `-tip`.
          */
         id: PropTypes.string.isRequired,
         /**
-         * Signals if the tooltip is active and always visible. The class `cmds-tooltip-wrapper` must be used to wrap both the Tooltip
-         * component and the target element.
+         * Signals if the tooltip is active and always visible.
          */
         isActive: PropTypes.bool,
         /**
