@@ -56,10 +56,6 @@ class Tooltip extends PureComponent {
          */
         id: PropTypes.string.isRequired,
         /**
-         * Signals if the target component is inline.
-         */
-        inline: PropTypes.bool,
-        /**
          * Signals if the tooltip is active and always visible. The class `cmds-tooltip-wrapper` must be used to wrap both the Tooltip
          * component and the target element.
          */
@@ -89,7 +85,6 @@ class Tooltip extends PureComponent {
 
     static defaultProps = {
         cssControlled: true,
-        inline: false,
         position: 'bottom-center',
     }
 
@@ -103,7 +98,6 @@ class Tooltip extends PureComponent {
             className,
             cssControlled,
             id,
-            inline,
             isActive,
             position,
             width,
@@ -115,12 +109,6 @@ class Tooltip extends PureComponent {
             'cmds-tooltip': true,
             [`cmds-tooltip--${position}`]: position,
         }, className);
-
-        const isInline = () => {
-            return (inline) ? (
-                {display: 'inline-block'}
-            ) : null;
-        };
 
         const tooltipStyle = {
             width: this.convertPxToRem(width),
@@ -141,10 +129,7 @@ class Tooltip extends PureComponent {
         };
 
         return (
-            <div
-                className={classList}
-                style={isInline()}
-            >
+            <div className={classList}>
                 {React.Children.map(children, (child, i) => {
                     if (i === 0) {
                         return (

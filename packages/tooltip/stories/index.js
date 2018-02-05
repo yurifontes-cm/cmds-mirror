@@ -39,7 +39,7 @@ storiesOf('Tooltip', module)
             }
         >
             <h2 style={{color: 'white'}}>
-                Hover over <Tooltip id="inline-tip" inline={true}>
+                Hover over <Tooltip id="inline-tip">
                     <strong>this text here</strong>
                     <div>Hey I’m just a little tooltip! 👋</div>
                 </Tooltip> please
