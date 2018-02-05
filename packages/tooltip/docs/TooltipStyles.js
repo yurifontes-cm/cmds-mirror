@@ -18,30 +18,31 @@ const TooltipStyles = () => (
 
         <h2>Default</h2>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip id="default-tip">
                 <strong>Island in the Sun</strong>
-                <Tooltip>
+                <div>
                     🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝
-                </Tooltip>
-            </div>
+                </div>
+            </Tooltip>
         </div>
 
         <h2>Always active</h2>
         <div style={tooltipExample}>
-            <p>The lead singer of <div className="cmds-tooltip-wrapper">
-                <strong>Weezer</strong>
-                <Tooltip
+            <p>The lead singer of <Tooltip
                     cssControlled={false}
+                    id="active-tip"
                     isActive={true}
-                >An American rock band formed in Los Angeles in 1992 🎸</Tooltip>
-            </div> is Rivers Cuomo.</p>
+                >
+                <strong>Weezer</strong>
+                <div>An American rock band formed in Los Angeles in 1992 🎸</div>
+            </Tooltip> is Rivers Cuomo.</p>
         </div>
 
         <h2>More than one paragraph</h2>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip id="paragraphs-tip">
                 <strong>Island in the Sun</strong>
-                <Tooltip>
+                <div>
                     <p>On an island in the sun<br />
                     We’ll be playing and having fun<br />
                     And it makes me feel so fine<br />
@@ -50,113 +51,140 @@ const TooltipStyles = () => (
                     You don’t need no memory<br />
                     Just a place to call your own<br />
                     As we drift into the zone</p>
-                </Tooltip>
-            </div>
+                </div>
+            </Tooltip>
         </div>
 
         <h2>Inline text</h2>
         <div style={tooltipExample}>
-            <p>The lead singer of <div className="cmds-tooltip-wrapper">
+            <p>The lead singer of <Tooltip id="inline-tip">
                 <strong>Weezer</strong>
-                <Tooltip>An American rock band formed in Los Angeles in 1992 🎸</Tooltip>
-            </div> is Rivers Cuomo.</p>
+                <div>An American rock band formed in Los Angeles in 1992 🎸</div>
+            </Tooltip> is Rivers Cuomo.</p>
         </div>
 
         <h2>Tooltip position</h2>
         <h3>default (bottom-center)</h3>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip id="bottom-center-tip">
                 <strong>bottom-center</strong>
-                <Tooltip>Good morning hello! 😸</Tooltip>
-            </div>
+                <div>Good morning hello! 😸</div>
+            </Tooltip>
         </div>
 
         <h3>bottom-left</h3>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip
+                id="bottom-left-tip"
+                position="bottom-left"
+            >
                 <strong>bottom-left</strong>
-                <Tooltip position="bottom-left">Woah, can you see me? 😅</Tooltip>
-            </div>
+                <div>Woah, can you see me? 😅</div>
+            </Tooltip>
         </div>
 
         <h3>bottom-right</h3>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip
+                id="bottom-right-tip"
+                position="bottom-right"
+            >
                 <strong>bottom-right</strong>
-                <Tooltip position="bottom-right">IS SOMEONE GETTING THE BEST THE BEST THE BEST 🤘</Tooltip>
-            </div>
+                <div>IS SOMEONE GETTING THE BEST THE BEST THE BEST 🤘</div>
+            </Tooltip>
         </div>
 
         <h3>left-middle</h3>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip
+                id="left-middle-tip"
+                position="left-middle"
+            >
                 <strong>left-middle</strong>
-                <Tooltip position="left-middle">Do you remember the other half of 23? 💭</Tooltip>
-            </div>
+                <div>Do you remember the other half of 23? 💭</div>
+            </Tooltip>
         </div>
 
         <h3>right-middle</h3>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip
+                id="right-middle-tip"
+                position="right-middle"
+            >
                 <strong>right-middle</strong>
-                <Tooltip position="right-middle">Happy new year 2018! 🎉 🎉 🎉</Tooltip>
-            </div>
+                <div>Happy new year 2018! 🎉 🎉 🎉</div>
+            </Tooltip>
         </div>
 
         <h3>top-center</h3>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip
+                id="top-center-tip"
+                position="top-center"
+            >
                 <strong>top-center</strong>
-                <Tooltip position="top-center">You are the dancing queen / king 👑</Tooltip>
-            </div>
+                <div>You are the dancing queen / king 👑</div>
+            </Tooltip>
         </div>
 
         <h3>top-left</h3>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip
+                id="top-left-tip"
+                position="top-left"
+            >
                 <strong>top-left</strong>
-                <Tooltip position="top-left">wake me up before you go-go 🌞</Tooltip>
-            </div>
+                <div>wake me up before you go-go 🌞</div>
+            </Tooltip>
         </div>
 
         <h3>top-right</h3>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip
+                id="top-right-tip"
+                position="top-right"
+            >
                 <strong>top-right</strong>
-                <Tooltip position="top-right">here comes the sun dudududu ⛅️</Tooltip>
-            </div>
+                <div>here comes the sun dudududu ⛅️</div>
+            </Tooltip>
         </div>
 
         <h2>Tooltip width</h2>
         <h3>Default (268px)</h3>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip id="width-default-tip">
                 <strong>Weezer</strong>
-                <Tooltip>An American rock band formed in Los Angeles in 1992 🎸</Tooltip>
-            </div>
+                <div>An American rock band formed in Los Angeles in 1992 🎸</div>
+            </Tooltip>
         </div>
 
         <h3>50px</h3>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip
+                id="width-50-tip"
+                width="50"
+            >
                 <p><strong>naughty</strong></p>
-                <Tooltip width="50">
+                <div>
                     Hi! 🍬🍭🍫
-                </Tooltip>
-            </div>
+                </div>
+            </Tooltip>
         </div>
 
         <h3>450px</h3>
         <div style={tooltipExample}>
-            <div className="cmds-tooltip-wrapper">
+            <Tooltip
+                id="width-450-tip"
+                width="450"
+            >
                 <p><strong>Neil Gaiman</strong></p>
-                <Tooltip width="450">
+                <div>
                     <p>Coraline discovered the door a little while after they moved into the house.</p>
                     <p>It was a very old house -- it had an attic under the roof and a cellar under the ground and an overgrown garden with huge old trees in it.</p>
                     <p>Coraline’s family didn’t own all of the house, it was too big for that. Instead they owned part of it.</p>
                     <p>There were other people who lived in the old house.</p>
-                </Tooltip>
-            </div>
+                </div>
+            </Tooltip>
         </div>
     </div>
 );
