@@ -89,6 +89,7 @@ class Tooltip extends PureComponent {
 
     static defaultProps = {
         cssControlled: true,
+        inline: false,
         position: 'bottom-center',
     }
 
@@ -107,6 +108,8 @@ class Tooltip extends PureComponent {
             width,
         } = this.props;
 
+        const childrenArray = React.Children.toArray(this.props.children);
+
         const classList = classNames({
             'cmds-tooltip': true,
             [`cmds-tooltip--${position}`]: position,
@@ -123,25 +126,37 @@ class Tooltip extends PureComponent {
         };
 
         return (
-            <React.Fragment>
-                <div
-                    className={classList}
-                    style={tooltipVisible()}
-                >
-                    <div
-                        className="cmds-tooltip__box"
-                        id={id}
-                        role="tooltip"
-                        style={tooltipStyle}
-                    >
-                        <span
-                            aria-hidden={true}
-                            className="cmds-tooltip__arrow"
-                        />
-                        {children}
-                    </div>
-                </div>
-            </React.Fragment>
+            <div
+                className={classList}
+                style={tooltipVisible()}
+            >
+                {React.Children.map(children, (child, i) => {
+                    if (i === 0) {
+                        return (
+                            <span aria-describedby={id}>
+                                {child}
+                            </span>
+                        );
+                    }
+                    if (i === childrenArray.length - 1) {
+                        return (
+                            <div
+                                className="cmds-tooltip__box"
+                                id={id}
+                                role="tooltip"
+                                style={tooltipStyle}
+                            >
+                                <span
+                                    aria-hidden={true}
+                                    className="cmds-tooltip__arrow"
+                                />
+                                {child}
+                            </div>
+                        );
+                    }
+                    return child;
+                })}
+            </div>
         );
     }
 }
