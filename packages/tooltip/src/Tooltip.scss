@@ -22,16 +22,16 @@
 .cmds-tooltip__box {
     background-color: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-grey-300;
-    border-radius: 4px;
+    border-radius: rem(4);
     box-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
     color: $cmds-g-color-grey-900;
     font-size: rem($cmds-g-font-size-small);
     font-weight: normal;
-    width: rem(268);
     padding: rem($cmds-g-spacing);
     position: relative;
     text-align: left;
     text-transform: none;
+    width: rem(268);
 }
 
 

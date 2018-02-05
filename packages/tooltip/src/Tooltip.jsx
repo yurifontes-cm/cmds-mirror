@@ -56,6 +56,10 @@ class Tooltip extends PureComponent {
          */
         id: PropTypes.string.isRequired,
         /**
+         * Signals if the target component is inline.
+         */
+        inline: PropTypes.bool,
+        /**
          * Signals if the tooltip is active and always visible. The class `cmds-tooltip-wrapper` must be used to wrap both the Tooltip
          * component and the target element.
          */
@@ -112,43 +116,31 @@ class Tooltip extends PureComponent {
             width: this.convertPxToRem(width),
         };
 
+        const tooltipVisible = () => {
+            return (!cssControlled && isActive) ? (
+                {display: 'block'}
+            ) : null;
+        };
+
         return (
             <React.Fragment>
-                {cssControlled && (
-                    <div className={classList}>
-                        <div
-                            className="cmds-tooltip__box"
-                            id={id}
-                            role="tooltip"
-                            style={tooltipStyle}
-                        >
-                            <span
-                                aria-hidden={true}
-                                className="cmds-tooltip__arrow"
-                            />
-                            {children}
-                        </div>
-                    </div>
-                )}
-                {(!cssControlled && isActive) && (
+                <div
+                    className={classList}
+                    style={tooltipVisible()}
+                >
                     <div
-                        className={classList}
-                        style={{display: 'block'}}
+                        className="cmds-tooltip__box"
+                        id={id}
+                        role="tooltip"
+                        style={tooltipStyle}
                     >
-                        <div
-                            className="cmds-tooltip__box"
-                            id={id}
-                            role="tooltip"
-                            style={tooltipStyle}
-                        >
-                            <span
-                                aria-hidden={true}
-                                className="cmds-tooltip__arrow"
-                            />
-                            {children}
-                        </div>
+                        <span
+                            aria-hidden={true}
+                            className="cmds-tooltip__arrow"
+                        />
+                        {children}
                     </div>
-                )}
+                </div>
             </React.Fragment>
         );
     }
