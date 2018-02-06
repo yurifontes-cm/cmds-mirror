@@ -1,3 +1,3 @@
-import { ElementFilter } from './ElementFilter';
+import {ElementFilter} from './ElementFilter';
 
-export { ElementFilter };
+export {ElementFilter};

@@ -12,9 +12,7 @@ class ElementFilter extends PureComponent {
     };
 
     static defaultProps = {
-        className: '',
         filterProp: 'enabled',
-        id: '',
         Tag: 'div',
     };
 
