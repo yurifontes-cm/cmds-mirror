@@ -5,7 +5,10 @@ import {Tooltip} from './Tooltip';
 describe('Tooltip', () => {
     it('should render', () => {
         const wrapper = mount(
-            <Tooltip id="test-1-tip">Hey I’m just a little tooltip! 👋</Tooltip>
+            <Tooltip id="test-1-tip">
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
+            </Tooltip>
         );
 
         expect(wrapper).toMatchSnapshot();
@@ -13,7 +16,10 @@ describe('Tooltip', () => {
 
     it('should show id', () => {
         const wrapper = mount(
-            <Tooltip id="test-2-tip">Hey I’m just a little tooltip! 👋</Tooltip>
+            <Tooltip id="test-2-tip">
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
+            </Tooltip>
         );
 
         expect(wrapper).toMatchSnapshot();
@@ -25,7 +31,8 @@ describe('Tooltip', () => {
                 cssControlled={false}
                 id="test-3-tip"
             >
-                Hey I’m just a little tooltip! 👋
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
             </Tooltip>
         );
 
@@ -39,7 +46,8 @@ describe('Tooltip', () => {
                 id="test-4-tip"
                 isActive={false}
             >
-                Hey I’m just a little tooltip! 👋
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
             </Tooltip>
         );
 
@@ -53,7 +61,8 @@ describe('Tooltip', () => {
                 id="test-5-tip"
                 isActive={true}
             >
-                Hey I’m just a little tooltip! 👋
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
             </Tooltip>
         );
 
@@ -66,7 +75,8 @@ describe('Tooltip', () => {
                 id="test-6-tip"
                 position="bottom-center"
             >
-                Hey I’m just a little tooltip! 👋
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
             </Tooltip>
         );
 
@@ -79,7 +89,8 @@ describe('Tooltip', () => {
                 id="test-4-tip"
                 position="bottom-left"
             >
-                Hey I’m just a little tooltip! 👋
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
             </Tooltip>
         );
 
@@ -92,7 +103,8 @@ describe('Tooltip', () => {
                 id="test-5-tip"
                 position="bottom-right"
             >
-                Hey I’m just a little tooltip! 👋
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
             </Tooltip>
         );
 
@@ -105,7 +117,8 @@ describe('Tooltip', () => {
                 id="test-6-tip"
                 position="left-middle"
             >
-                Hey I’m just a little tooltip! 👋
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
             </Tooltip>
         );
 
@@ -118,7 +131,8 @@ describe('Tooltip', () => {
                 id="test-7-tip"
                 position="right-middle"
             >
-                Hey I’m just a little tooltip! 👋
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
             </Tooltip>
         );
 
@@ -131,7 +145,8 @@ describe('Tooltip', () => {
                 id="test-8-tip"
                 position="top-center"
             >
-                Hey I’m just a little tooltip! 👋
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
             </Tooltip>
         );
 
@@ -144,7 +159,8 @@ describe('Tooltip', () => {
                 id="test-9-tip"
                 position="top-left"
             >
-                Hey I’m just a little tooltip! 👋
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
             </Tooltip>
         );
 
@@ -157,7 +173,8 @@ describe('Tooltip', () => {
                 id="test-10-tip"
                 position="top-right"
             >
-                Hey I’m just a little tooltip! 👋
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
             </Tooltip>
         );
 
@@ -170,7 +187,8 @@ describe('Tooltip', () => {
                 id="test-11-tip"
                 width="100"
             >
-                Hey I’m just a little tooltip! 👋
+                <p>Target</p>
+                <div>Hey I’m just a little tooltip! 👋</div>
             </Tooltip>
         );
 

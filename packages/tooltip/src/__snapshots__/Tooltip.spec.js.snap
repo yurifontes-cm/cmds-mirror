@@ -11,20 +11,36 @@ exports[`Tooltip should have width of 100 pixels when \`width\` property is set 
     className="cmds-tooltip cmds-tooltip--bottom-center"
   >
     <div
-      className="cmds-tooltip__box"
-      id="test-11-tip"
-      role="tooltip"
-      style={
-        Object {
-          "width": "6.25rem",
-        }
-      }
+      aria-describedby="test-11-tip"
+      key=".0"
     >
-      <span
-        aria-hidden={true}
-        className="cmds-tooltip__arrow"
-      />
-      Hey I’m just a little tooltip! 👋
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-11-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "6.25rem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
     </div>
   </div>
 </Tooltip>
@@ -36,7 +52,48 @@ exports[`Tooltip should not show when \`cssControlled\` property and \`isActive\
   id="test-4-tip"
   isActive={false}
   position="bottom-center"
-/>
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--bottom-center"
+  >
+    <div
+      aria-describedby="test-4-tip"
+      key=".0"
+    >
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={
+        Object {
+          "display": "none",
+        }
+      }
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-4-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
+    </div>
+  </div>
+</Tooltip>
 `;
 
 exports[`Tooltip should not show when \`cssControlled\` property is set to \`false\` 1`] = `
@@ -44,7 +101,48 @@ exports[`Tooltip should not show when \`cssControlled\` property is set to \`fal
   cssControlled={false}
   id="test-3-tip"
   position="bottom-center"
-/>
+>
+  <div
+    className="cmds-tooltip cmds-tooltip--bottom-center"
+  >
+    <div
+      aria-describedby="test-3-tip"
+      key=".0"
+    >
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={
+        Object {
+          "display": "none",
+        }
+      }
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-3-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
+    </div>
+  </div>
+</Tooltip>
 `;
 
 exports[`Tooltip should render 1`] = `
@@ -57,20 +155,36 @@ exports[`Tooltip should render 1`] = `
     className="cmds-tooltip cmds-tooltip--bottom-center"
   >
     <div
-      className="cmds-tooltip__box"
-      id="test-1-tip"
-      role="tooltip"
-      style={
-        Object {
-          "width": "NaNrem",
-        }
-      }
+      aria-describedby="test-1-tip"
+      key=".0"
     >
-      <span
-        aria-hidden={true}
-        className="cmds-tooltip__arrow"
-      />
-      Hey I’m just a little tooltip! 👋
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-1-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
     </div>
   </div>
 </Tooltip>
@@ -86,20 +200,36 @@ exports[`Tooltip should show at bottom-center position when \`position\` propert
     className="cmds-tooltip cmds-tooltip--bottom-center"
   >
     <div
-      className="cmds-tooltip__box"
-      id="test-6-tip"
-      role="tooltip"
-      style={
-        Object {
-          "width": "NaNrem",
-        }
-      }
+      aria-describedby="test-6-tip"
+      key=".0"
     >
-      <span
-        aria-hidden={true}
-        className="cmds-tooltip__arrow"
-      />
-      Hey I’m just a little tooltip! 👋
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-6-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
     </div>
   </div>
 </Tooltip>
@@ -115,20 +245,36 @@ exports[`Tooltip should show at bottom-left position when \`position\` property 
     className="cmds-tooltip cmds-tooltip--bottom-left"
   >
     <div
-      className="cmds-tooltip__box"
-      id="test-4-tip"
-      role="tooltip"
-      style={
-        Object {
-          "width": "NaNrem",
-        }
-      }
+      aria-describedby="test-4-tip"
+      key=".0"
     >
-      <span
-        aria-hidden={true}
-        className="cmds-tooltip__arrow"
-      />
-      Hey I’m just a little tooltip! 👋
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-4-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
     </div>
   </div>
 </Tooltip>
@@ -144,20 +290,36 @@ exports[`Tooltip should show at bottom-right position when \`position\` property
     className="cmds-tooltip cmds-tooltip--bottom-right"
   >
     <div
-      className="cmds-tooltip__box"
-      id="test-5-tip"
-      role="tooltip"
-      style={
-        Object {
-          "width": "NaNrem",
-        }
-      }
+      aria-describedby="test-5-tip"
+      key=".0"
     >
-      <span
-        aria-hidden={true}
-        className="cmds-tooltip__arrow"
-      />
-      Hey I’m just a little tooltip! 👋
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-5-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
     </div>
   </div>
 </Tooltip>
@@ -173,20 +335,36 @@ exports[`Tooltip should show at left-middle position when \`position\` property 
     className="cmds-tooltip cmds-tooltip--left-middle"
   >
     <div
-      className="cmds-tooltip__box"
-      id="test-6-tip"
-      role="tooltip"
-      style={
-        Object {
-          "width": "NaNrem",
-        }
-      }
+      aria-describedby="test-6-tip"
+      key=".0"
     >
-      <span
-        aria-hidden={true}
-        className="cmds-tooltip__arrow"
-      />
-      Hey I’m just a little tooltip! 👋
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-6-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
     </div>
   </div>
 </Tooltip>
@@ -202,20 +380,36 @@ exports[`Tooltip should show at right-middle position when \`position\` property
     className="cmds-tooltip cmds-tooltip--right-middle"
   >
     <div
-      className="cmds-tooltip__box"
-      id="test-7-tip"
-      role="tooltip"
-      style={
-        Object {
-          "width": "NaNrem",
-        }
-      }
+      aria-describedby="test-7-tip"
+      key=".0"
     >
-      <span
-        aria-hidden={true}
-        className="cmds-tooltip__arrow"
-      />
-      Hey I’m just a little tooltip! 👋
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-7-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
     </div>
   </div>
 </Tooltip>
@@ -231,20 +425,36 @@ exports[`Tooltip should show at top-center position when \`position\` property i
     className="cmds-tooltip cmds-tooltip--top-center"
   >
     <div
-      className="cmds-tooltip__box"
-      id="test-8-tip"
-      role="tooltip"
-      style={
-        Object {
-          "width": "NaNrem",
-        }
-      }
+      aria-describedby="test-8-tip"
+      key=".0"
     >
-      <span
-        aria-hidden={true}
-        className="cmds-tooltip__arrow"
-      />
-      Hey I’m just a little tooltip! 👋
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-8-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
     </div>
   </div>
 </Tooltip>
@@ -260,20 +470,36 @@ exports[`Tooltip should show at top-left position when \`position\` property is 
     className="cmds-tooltip cmds-tooltip--top-left"
   >
     <div
-      className="cmds-tooltip__box"
-      id="test-9-tip"
-      role="tooltip"
-      style={
-        Object {
-          "width": "NaNrem",
-        }
-      }
+      aria-describedby="test-9-tip"
+      key=".0"
     >
-      <span
-        aria-hidden={true}
-        className="cmds-tooltip__arrow"
-      />
-      Hey I’m just a little tooltip! 👋
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-9-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
     </div>
   </div>
 </Tooltip>
@@ -289,20 +515,36 @@ exports[`Tooltip should show at top-right position when \`position\` property is
     className="cmds-tooltip cmds-tooltip--top-right"
   >
     <div
-      className="cmds-tooltip__box"
-      id="test-10-tip"
-      role="tooltip"
-      style={
-        Object {
-          "width": "NaNrem",
-        }
-      }
+      aria-describedby="test-10-tip"
+      key=".0"
     >
-      <span
-        aria-hidden={true}
-        className="cmds-tooltip__arrow"
-      />
-      Hey I’m just a little tooltip! 👋
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-10-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
     </div>
   </div>
 </Tooltip>
@@ -318,20 +560,36 @@ exports[`Tooltip should show id 1`] = `
     className="cmds-tooltip cmds-tooltip--bottom-center"
   >
     <div
-      className="cmds-tooltip__box"
-      id="test-2-tip"
-      role="tooltip"
-      style={
-        Object {
-          "width": "NaNrem",
-        }
-      }
+      aria-describedby="test-2-tip"
+      key=".0"
     >
-      <span
-        aria-hidden={true}
-        className="cmds-tooltip__arrow"
-      />
-      Hey I’m just a little tooltip! 👋
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-2-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
     </div>
   </div>
 </Tooltip>
@@ -346,27 +604,42 @@ exports[`Tooltip should show when \`cssControlled\` property is set to \`false\`
 >
   <div
     className="cmds-tooltip cmds-tooltip--bottom-center"
-    style={
-      Object {
-        "display": "block",
-      }
-    }
   >
     <div
-      className="cmds-tooltip__box"
-      id="test-5-tip"
-      role="tooltip"
+      aria-describedby="test-5-tip"
+      key=".0"
+    >
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
       style={
         Object {
-          "width": "NaNrem",
+          "display": "block",
         }
       }
     >
-      <span
-        aria-hidden={true}
-        className="cmds-tooltip__arrow"
-      />
-      Hey I’m just a little tooltip! 👋
+      <div
+        className="cmds-tooltip__box"
+        id="test-5-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </div>
     </div>
   </div>
 </Tooltip>
