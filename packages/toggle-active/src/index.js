@@ -1,3 +1,3 @@
-import { ToggleActive } from './ToggleActive';
+import {ToggleActive} from './ToggleActive';
 
-export { ToggleActive };
+export {ToggleActive};

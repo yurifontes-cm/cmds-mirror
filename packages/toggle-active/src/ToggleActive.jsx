@@ -1,27 +1,36 @@
-import React, {PureComponent} from 'react';
+import {PureComponent} from 'react';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
-import './ToggleActive.scss';
 
 class ToggleActive extends PureComponent {
     static propTypes = {
-        /** Some prop you should define and write about for documentation */
-        someProp: PropTypes.string
+        /** Takes a child component to provide state
+         * and the function to.
+         */
+        children: PropTypes.node,
     };
 
-    static defaultProps = {
-        someProp: 'yep'
+    constructor() {
+        super();
+        this.state = {
+            isActive: false,
+        };
     }
+
+    toggleActive = () => {
+        this.setState(currentState => ({
+            isActive: !currentState.isActive,
+        }));
+    };
 
     render() {
-        const {children} = this.props;
-        
-        return (
-            <div>
-                {children}
-            </div>
-        )
-    }
-};
+        const {children: render} = this.props;
+        const {isActive} = this.state;
 
-export { ToggleActive };
+        return render({
+            isActive,
+            toggleActive: this.toggleActive,
+        });
+    }
+}
+
+export {ToggleActive};
