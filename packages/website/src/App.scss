@@ -2,12 +2,14 @@
 
 $primary: $cmds-g-color-grey-900;
 $primary-light: $cmds-g-color-grey-800;
-$secondary: $cmds-g-color-green-400;
+$secondary: $cmds-g-color-green-600;
+
+$c-nav-size: 12vw;
 
 body {
     color: $primary;
     font-family: $cmds-g-font-family;
-    font-size: 16px;
+    font-size: rem($cmds-g-font-size);
     margin: 0;
     height: 100%;
     overflow: auto;
@@ -21,68 +23,113 @@ hr {
     margin-top: 2rem;
 }
 
+pre[class*='language-'] {
+    margin-bottom: 2rem;
+    margin-top: 2rem;
+}
+
 .c-main {
     display: flex;
 }
 
-.c-nav-logo {
-    padding: 2rem;
-    font-size: 1rem;
-    font-weight: bold;
+.c-sidebar {
+    background-color: $cmds-g-color-grey-100;
+    flex-grow: 1;
+    flex-shrink: 0;
+    font-size: rem($cmds-g-font-size-small);
+    height: 100vh;
+    min-width: 12rem;
+    overflow: auto;
+    padding: 1rem 2rem;
+    position: fixed;
+    width: $c-nav-size;
 }
 
-.c-nav-sub {
+.c-navigation {
+    list-style: none;
+}
+
+.c-navigation__logo {
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+.c-navigation__logo a {
+    border-radius: rem(3);
+    color: $cmds-g-color-grey-900;
+    font-size: rem($cmds-g-font-size-large);
+    padding: 0.25rem 0.5rem;
+    text-decoration: none;
+    transition: background-color 0.1s, color 0.1s;
+}
+
+.c-navigation__heading {
     color: $primary-light;
     font-weight: bold;
     font-size: rem($cmds-g-font-size-2x-small);
-    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    margin-top: 1.5rem;
+    text-transform: uppercase;
 }
 
-$c-nav-size: 15rem;
+.c-navigation__item {
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.c-navigation__item a {
+    border-radius: rem(3);
+    color: $cmds-g-color-grey-800;
+    padding: 0.25rem 0.5rem;
+    text-decoration: none;
+    transition: background-color 0.1s, color 0.1s;
+}
+
+.c-navigation__logo a:hover,
+.c-navigation__item a:hover {
+    background-color: $cmds-g-color-grey-600;
+    color: $cmds-g-color-white;
+}
+
+.c-navigation__item a:focus {
+    background-color: $cmds-g-color-grey-500;
+    color: $cmds-g-color-white;
+}
 
 .c-tag-link {
     color: $secondary;
     text-decoration: none;
 }
+
 .c-content {
-    margin-left: $c-nav-size;
-    width: calc(100% - #{$c-nav-size});
-    padding: 1rem 2rem;
-    font-size: rem($cmds-g-font-size-small);
+    background-color: $cmds-g-color-white;
+    font-size: rem($cmds-g-font-size);
+    height: 100vh;
     line-height: 1.7;
+    margin-left: $c-nav-size;
+    padding: 1rem 2rem;
 
     .c-anchor-link {
         color: $primary;
         text-decoration: none;
     }
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5 {
-        font-weight: bold;
-    }
-
     h1 {
-        font-size: 2em;
-        margin-bottom: 0.5rem;
+        font-size: rem($cmds-g-font-size-2x-large);
+        margin-bottom: 1.25rem;
         margin-top: 0.5rem;
     }
 
     h2 {
-        font-size: 1.5em;
-        margin-bottom: 0.5rem;
-        margin-top: 0.5rem;
+        font-size: rem($cmds-g-font-size-x-large);
+        margin-bottom: 1.25rem;
+        margin-top: 2rem;
     }
 
     h3 {
+        font-size: rem($cmds-g-font-size-large);
         margin-bottom: 1.5rem;
         margin-top: 1.5rem;
-    }
-
-    p {
-        margin-bottom: 1rem;
     }
 
     ul {
@@ -93,6 +140,19 @@ $c-nav-size: 15rem;
 
 .c-section {
     margin-bottom: 2rem;
+}
+
+.c-section--description p {
+    margin-bottom: 1rem;
+}
+
+.c-section--description code,
+.c-section--properties code {
+    font-size: 1.2em;
+}
+
+.c-section--properties td {
+    font-size: rem($cmds-g-font-size);
 }
 
 .c-tag {
@@ -109,35 +169,6 @@ $c-nav-size: 15rem;
 
 .c-details {
     margin: 0 auto;
-}
-
-.c-nav {
-    background-color: $cmds-g-color-grey-200;
-    height: 100vh;
-    position: fixed;
-    font-size: rem($cmds-g-font-size-small);
-    width: $c-nav-size;
-
-    a {
-        text-decoration: none;
-        color: $cmds-g-color-grey-800;
-    }
-
-    ul {
-        list-style: none;
-        padding-left: 2rem;
-        padding-right: 2rem;
-    }
-
-    li {
-        padding: 0.5rem;
-    }
-
-    a:focus,
-    a:hover,
-    a.is-active {
-        color: $secondary;
-    }
 }
 
 .c-props--required {
