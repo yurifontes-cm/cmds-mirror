@@ -48,7 +48,7 @@ const renderProps = props => {
                                     <Td>
                                         <code>{(defaultValue && defaultValue.value) || '-'}</code>
                                     </Td>
-                                    <Td>
+                                    <Td style={{width: '40%'}}>
                                         <ReactMarkdown source={description} />
                                     </Td>
                                 </tr>
@@ -72,7 +72,7 @@ const Content = data => {
     return (
         <div className="c-content">
             <div className="c-details">
-                <div className="c-section">
+                <div className="c-section c-section--description">
                     <h1>
                         <a className="c-anchor-link"
                             href={`/${folderName}`}
@@ -83,8 +83,6 @@ const Content = data => {
                     <div>
                         <ReactMarkdown source={`${description || defaultText}`} />
                     </div>
-                </div>
-                <div className="c-section">
                     <div className="c-tag">
                         <label className="c-tag-label">Install: </label>
                         <code>npm install @cmds/{folderName}</code>
@@ -97,15 +95,13 @@ const Content = data => {
                             Github
                         </a>
                     </div>
-                </div>
-                <div className="c-section">
-                    <h1 id="changelog">
+                    <h2 id="changelog">
                         <a className="c-anchor-link"
                             href="#changelog"
                         >
                             Changelog
                         </a>
-                    </h1>
+                    </h2>
                     {<ChangelogPanel source={changelog} />}
                 </div>
                 <div className="c-section">
@@ -122,7 +118,9 @@ const Content = data => {
                         />);
                     })}
                 </div>
-                <div className="c-section">{props && renderProps(props)}</div>
+                <div className="c-section c-section--properties">
+                    {props && renderProps(props)}
+                </div>
             </div>
         </div>
     );
@@ -145,27 +143,32 @@ const HomeContent = () => {
 const App = () => (
     <Router>
         <div className="c-main">
-            <div className="c-nav">
-                <div className="c-nav-logo">
+            <div className="c-sidebar">
+                <div className="c-navigation__logo">
                     <Link to="/">CMDS</Link>
                 </div>
-                <ul>
-                    <div className="c-nav-sub">COMPONENTS</div>
-                    {docs.map((x, index) => {
-                        return (
-                            <li className="c-nav-item target"
-                                key={`nav-menu-${index}`}
-                            >
-                                <Link to={`/${x.folderName}`}>{x.name}</Link>
+                <ul className="c-navigation">
+                    <li>
+                        <div className="c-navigation__heading">Components</div>
+                        <ul>
+                            {docs.map((x, index) => {
+                                return (
+                                    <li className="c-navigation__item target"
+                                        key={`nav-menu-${index}`}
+                                    >
+                                        <Link to={`/${x.folderName}`}>{x.name}</Link>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </li>
+                    <li>
+                        <div className="c-navigation__heading">Design</div>
+                        <ul>
+                            <li className="c-navigation__item target">
+                                <Link to="/color">Color</Link>
                             </li>
-                        );
-                    })}
-                </ul>
-                <br />
-                <ul>
-                    <div className="c-nav-sub">DESIGN</div>
-                    <li className="c-nav-item target">
-                        <Link to="/color">Color</Link>
+                        </ul>
                     </li>
                 </ul>
             </div>
