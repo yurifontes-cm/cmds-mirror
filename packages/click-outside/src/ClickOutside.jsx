@@ -35,9 +35,11 @@ class ClickOutside extends Component {
     invokeCallback = e => {
         const {callback, excludeIds = []} = this.props;
 
-        const currentId = e.currentTarget && e.currentTarget.id;
+        const {target} = e;
 
-        if (excludeIds.includes(currentId)) {
+        const hasExcludedId = excludeIds.some(id => target.closest(`#${id}`));
+
+        if (hasExcludedId) {
             return undefined;
         }
 
