@@ -15,7 +15,7 @@ class ClickOutside extends Component {
          * Exclude an element from firing the callback by passing in its id.
          * Useful if you have something else that you don't want to immediately close the element
          */
-        excludeIds: PropTypes.Array,
+        excludeIds: PropTypes.arrayOf(PropTypes.string),
     };
 
     static defaultProps = {
@@ -33,9 +33,9 @@ class ClickOutside extends Component {
     }
 
     invokeCallback = e => {
-        const {callback, excludeIds} = this.props;
+        const {callback, excludeIds = []} = this.props;
 
-        const currentId = e.target && e.target.id;
+        const currentId = e.currentTarget && e.currentTarget.id;
 
         if (excludeIds.includes(currentId)) {
             return undefined;
