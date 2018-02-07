@@ -8,7 +8,7 @@ import {ACCOUNT_TYPES} from './CmHeader.constants';
 import {Avatar} from './Avatar';
 import {ClientMenu} from './ClientMenu';
 
-const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients, siteName}) => {
+const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients, siteName}) => {
     return (
         <div className="c-site-header__agency-admin"
             style={{backgroundColor}}
@@ -63,8 +63,8 @@ const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients, siteName}
                                 <ToggleActive>
                                     {({isActive, toggleActive}) => (
                                         <div
-                                            className="c-drop-down-menu-container js-menu-button "
-                                            data-list-url="/nav/clients/7C93EE981C13690401D45E799D1052F2D92B71C6D7AC0D2A"
+                                            className="c-drop-down-menu-container js-menu-button"
+                                            id="client-list-menu"
                                         >
                                             <button
                                                 aria-expanded="false"
@@ -72,7 +72,7 @@ const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients, siteName}
                                                 className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger"
                                                 onClick={toggleActive}
                                             >
-                                                <span className="c-nav-main__link__client-name  js-client-name">{name}</span>
+                                                <span className="c-nav-main__link__client-name  js-client-name">{siteName}</span>
                                                 <span className="h-hide-visually">
                                                     Open the client list menu with the enter key and close it with the escape key; use the
                                                     up and down arrow keys to navigate.
@@ -81,7 +81,7 @@ const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients, siteName}
                                             </button>
                                             {Boolean(isActive) && (
                                                 <ClickOutside callback={toggleActive}
-                                                    excludeIds={['menu-button']}
+                                                    excludeIds={['client-list-menu']}
                                                 >
                                                     <KeyControls
                                                         keyMap={{
@@ -89,7 +89,10 @@ const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients, siteName}
                                                             escape: toggleActive,
                                                         }}
                                                     >
-                                                        <ClientMenu clients={clients} />
+                                                        <ClientMenu clientId={clientId}
+                                                            clients={clients}
+                                                            siteName={siteName}
+                                                        />
                                                     </KeyControls>
                                                 </ClickOutside>
                                             )}
@@ -148,7 +151,6 @@ const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients, siteName}
                                                         >
                                                             <div>
                                                                 <SecondaryMenu accountType={ACCOUNT_TYPES.agency} />
-
                                                             </div>
                                                         </KeyControls>
                                                     </ClickOutside>

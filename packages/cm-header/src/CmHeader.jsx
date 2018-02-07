@@ -16,25 +16,6 @@ const isLightHeader = (accountType, backgroundColor) => {
     return accountType === ACCOUNT_TYPES.agency && l > 60;
 };
 
-const clientList = [
-    {
-        id: 'CF86D1F32FE8D7E9',
-        name: 'ab',
-    },
-    {
-        id: 'BA82556ED49ADE7D',
-        name: 'awa',
-    },
-    {
-        id: '900647BE60FD78D9',
-        name: 'Chris Wright design',
-    },
-    {
-        id: 'EC641DD2562EC5BF',
-        name: 'testymctest',
-    },
-];
-
 class CmHeader extends PureComponent {
     static propTypes = {
         accountType: PropTypes.string,
@@ -42,6 +23,7 @@ class CmHeader extends PureComponent {
         billingPlanId: PropTypes.string,
         billingPlanSelected: PropTypes.bool,
         clientId: PropTypes.string,
+        clients: PropTypes.array,
         email: PropTypes.string,
         logoUrl: PropTypes.string,
         name: PropTypes.string,
@@ -53,6 +35,7 @@ class CmHeader extends PureComponent {
         accountType: 'direct',
         backgroundColor: '#fff',
         billingPlanSelected: false,
+        clients: [],
         email: 'blackhole@myemail.com',
         name: '',
         permissions: {
@@ -75,6 +58,7 @@ class CmHeader extends PureComponent {
             billingPlanSelected,
             billingPlanId,
             clientId,
+            clients,
             email,
             logoUrl,
             name,
@@ -101,7 +85,7 @@ class CmHeader extends PureComponent {
                         <AgencyHeader
                             backgroundColor={backgroundColor}
                             clientId={clientId}
-                            clients={clientList}
+                            clients={clients}
                             email={email}
                             logoUrl={logoUrl}
                             name={name}
