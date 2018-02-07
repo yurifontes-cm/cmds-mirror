@@ -43,6 +43,7 @@ const AgencyAdditionalNavigation = ({clientId, permissions}) => {
                 {generateAdditionalLinks(clientId).map(({name, link, qaHook}) => {
                     return (
                         <AgencyAdditionalNavigationItem
+                            key={qaHook}
                             link={link}
                             name={name}
                             qaHook={qaHook}

@@ -8,11 +8,23 @@ import {CmHeader} from '../src/index.js';
 import 'cm-polyfill';
 import '../../../storybook/common.scss';
 
+const clients = [
+    {
+        id: '123',
+        name: 'Bob\'s trucks',
+    },
+    {
+        id: '234',
+        name: 'Testy mc test',
+    },
+];
+
 storiesOf('CmHeader', module).add('default', () => <CmHeader email="chrisw@campaignmonitor.com" />);
 
 storiesOf('CmHeader', module).add('agency', () => (
     <CmHeader accountType="agency"
         email="chrisw@campaignmonitor.com"
+        name="Chris"
         siteName="Chris Wright design"
     />
 ));
@@ -20,15 +32,20 @@ storiesOf('CmHeader', module).add('agency', () => (
 storiesOf('CmHeader', module).add('agency light', () => (
     <CmHeader accountType="agency"
         backgroundColor="#fff"
+        clients={clients}
         email="chrisw@campaignmonitor.com"
+        name="Chris"
         siteName="Chris Wright design"
     />
 ));
 
 storiesOf('CmHeader', module).add('agency dark', () => (
-    <CmHeader accountType="agency"
+    <CmHeader
+        accountType="agency"
         backgroundColor="#333"
+        clients={clients}
         email="chrisw@campaignmonitor.com"
+        name="Chris"
         siteName="Chris Wright design"
     />
 ));

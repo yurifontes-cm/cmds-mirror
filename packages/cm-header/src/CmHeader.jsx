@@ -23,11 +23,25 @@ class CmHeader extends PureComponent {
         billingPlanId: PropTypes.string,
         billingPlanSelected: PropTypes.bool,
         clientId: PropTypes.string,
-        clients: PropTypes.array,
+        clients: PropTypes.arrayOf(
+            PropTypes.shape({
+                id: PropTypes.string,
+                name: PropTypes.string,
+            })
+        ),
         email: PropTypes.string,
         logoUrl: PropTypes.string,
         name: PropTypes.string,
-        permissions: PropTypes.object,
+        permissions: PropTypes.shape({
+            automation: PropTypes.bool,
+            campaigns: PropTypes.bool,
+            insights: PropTypes.bool,
+            integrations: PropTypes.bool,
+            overview: PropTypes.bool,
+            standard: PropTypes.bool,
+            subscribers: PropTypes.bool,
+            transactional: PropTypes.bool,
+        }),
         siteName: PropTypes.string,
     };
 
@@ -110,8 +124,7 @@ class CmHeader extends PureComponent {
                                             name={name}
                                         />
                                     ) : (
-                                        <AgencyAdditionalNavigation
-                                            clientId={clientId}
+                                        <AgencyAdditionalNavigation clientId={clientId}
                                             permissions={permissions}
                                         />
                                     )}
