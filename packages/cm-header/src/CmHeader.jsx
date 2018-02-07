@@ -106,7 +106,11 @@ class CmHeader extends PureComponent {
                             siteName={siteName}
                         />
                     )}
-                    <div className="c-site-header__direct-agency-client">
+                    <div className={classNames({
+                        'c-site-header__agency-client': accountType === ACCOUNT_TYPES.agency,
+                        'c-site-header__direct-agency-client': true,
+                    })}
+                    >
                         <div className="l-container">
                             <div className="c-site-header__offset">
                                 <div className="l-grid l-grid--space-between l-grid--align-middle">
