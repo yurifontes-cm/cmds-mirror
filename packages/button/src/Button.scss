@@ -238,13 +238,14 @@ $cmds-button-icon-margin: 12;
     color: $cmds-button-link-foreground-color;
     font-weight: $cmds-g-font-weight-normal;
     padding: 0;
+    text-decoration: underline;
 
     &:active {
         transform: translateY(0);
     }
 
     &:hover {
-        text-decoration: underline;
+        text-decoration: none;
     }
 }
 
