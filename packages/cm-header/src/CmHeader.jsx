@@ -15,6 +15,27 @@ const isLightHeader = (accountType, backgroundColor) => {
     return accountType === ACCOUNT_TYPES.agency;
 };
 
+const clientList = [
+    {
+        id: 'CF86D1F32FE8D7E9',
+        name: 'ab',
+    },
+    {
+        id: 'BA82556ED49ADE7D',
+        name: 'awa',
+    },
+    {
+        id: '900647BE60FD78D9',
+        name: 'Chris Wright design',
+    },
+    {
+        id: 'EC641DD2562EC5BF',
+        name: 'testymctest',
+    },
+];
+
+console.log('rerun');
+
 class CmHeader extends PureComponent {
     static propTypes = {
         accountType: PropTypes.string,
@@ -67,6 +88,8 @@ class CmHeader extends PureComponent {
                     {accountType === 'agency' && (
                         <AgencyHeader backgroundColor={backgroundColor}
                             clientId={clientId}
+                            clients={clientList}
+                            email={email}
                             logoUrl={logoUrl}
                             name={name}
                         />
@@ -81,6 +104,7 @@ class CmHeader extends PureComponent {
                                     />
 
                                     <SecondaryNavigation
+                                        accountType={accountType}
                                         billingPlanId={billingPlanId}
                                         billingPlanSelected={billingPlanSelected}
                                         email={email}

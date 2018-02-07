@@ -1,7 +1,11 @@
 import React from 'react';
 import {ArrowDownIcon, Icon} from '@cmds/icon';
+import {Avatar} from './Avatar';
+import {ClientMenu} from './ClientMenu';
 
-const AgencyHeader = ({backgroundColor, email, name}) => {
+// what happens if they don't have a logo?
+
+const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients}) => {
     return (
         <div className="c-site-header__agency-admin"
             style={{backgroundColor}}
@@ -20,10 +24,10 @@ const AgencyHeader = ({backgroundColor, email, name}) => {
                                     rel="home"
                                 >
                                     <img
-                                        alt="Chris Wright design logo"
+                                        alt={`${name} logo`}
                                         className="c-site-logo__image c-site-logo__image--agency "
                                         height="76"
-                                        src="https://img.createsend1.com/static/logos/t/DC04DFE4/apple-touch-icon-76x76075034.png"
+                                        src={logoUrl}
                                         width="76"
                                     />
                                 </a>
@@ -81,48 +85,7 @@ const AgencyHeader = ({backgroundColor, email, name}) => {
                                         className="c-drop-down-menu c-drop-down-menu-container__target js-menu-button-target"
                                         id="menu-button-target-1"
                                     >
-                                        <ul className="c-drop-down-menu__list  js-menu-button-filter-results">
-                                            <li className="c-drop-down-menu__list-item"
-                                                role="presentation"
-                                            >
-                                                <a className="c-drop-down-menu__link"
-                                                    href="/?ID=CF86D1F32FE8D7E9"
-                                                    tabIndex="-1"
-                                                >
-                                                    ab
-                                                </a>
-                                            </li>
-                                            <li className="c-drop-down-menu__list-item"
-                                                role="presentation"
-                                            >
-                                                <a className="c-drop-down-menu__link"
-                                                    href="/?ID=BA82556ED49ADE7D"
-                                                    tabIndex="-1"
-                                                >
-                                                    awa
-                                                </a>
-                                            </li>
-                                            <li className="c-drop-down-menu__list-item"
-                                                role="presentation"
-                                            >
-                                                <a className="c-drop-down-menu__link is-active"
-                                                    href="/?ID=900647BE60FD78D9"
-                                                    tabIndex="-1"
-                                                >
-                                                    Chris Wright design
-                                                </a>
-                                            </li>
-                                            <li className="c-drop-down-menu__list-item"
-                                                role="presentation"
-                                            >
-                                                <a className="c-drop-down-menu__link"
-                                                    href="/?ID=EC641DD2562EC5BF"
-                                                    tabIndex="-1"
-                                                >
-                                                    testymctest
-                                                </a>
-                                            </li>
-                                        </ul>
+                                        <ClientMenu clients={clients} />
                                         <span aria-hidden="true"
                                             className="c-drop-down-menu__arrow"
                                         >
@@ -159,27 +122,21 @@ const AgencyHeader = ({backgroundColor, email, name}) => {
                             </li>
                             <li>
                                 <div className="c-drop-down-menu-container js-menu-button">
-                                    <a
+                                    <button
                                         aria-expanded="false"
                                         aria-haspopup="true"
-                                        className="c-user-name-avatar c-drop-down-menu-container__trigger js-menu-button-trigger"
+                                        className="c-user-name-avatar c-drop-down-menu-container__trigger"
                                         href="#menu-button-target-2"
                                     >
-                                        <strong className="c-user-name-avatar__name">Chris</strong>
-                                        <span className="c-user-name-avatar__avatar">
-                                            <img
-                                                alt="Chris"
-                                                height="30"
-                                                src="https://secure.gravatar.com/avatar/e2cd7d3c63eb7c8d90ba6788663ff1e2?d=https%3a%2f%2fimg.createsend.com%2fimg%2f_new-setup%2favatars%2favatar-30x30-2x.png&amp;s=60"
-                                                width="30"
-                                            />
-                                        </span>
+                                        <Avatar email={email}
+                                            name={name}
+                                        />
                                         <span className="h-hide-visually">
                                             Open the sub menu with the enter key and close it with the escape key; use the up and down arrow
                                             keys to navigate.
                                         </span>
                                         <ArrowDownIcon className="c-user-name-avatar__arrow" />
-                                    </a>
+                                    </button>
                                     <div
                                         aria-hidden="true"
                                         className="c-drop-down-menu c-drop-down-menu--right js-menu-button-target"

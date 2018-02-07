@@ -12,18 +12,18 @@ storiesOf('CmHeader', module).add('default', () => <CmHeader email="chrisw@campa
 
 storiesOf('CmHeader', module).add('agency', () => (<CmHeader accountType="agency"
     email="chrisw@campaignmonitor.com"
-                                                   />));
+/>));
 
 storiesOf('CmHeader', module).add('agency light', () => (
     <CmHeader accountType="agency"
-        backgorundColor="#fff"
+        backgroundColor="#fff"
         email="chrisw@campaignmonitor.com"
     />
 ));
 
 storiesOf('CmHeader', module).add('agency dark', () => (
     <CmHeader accountType="agency"
-        backgorundColor="#111"
+        backgroundColor="#333"
         email="chrisw@campaignmonitor.com"
     />
 ));

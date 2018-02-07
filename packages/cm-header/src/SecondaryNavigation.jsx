@@ -18,7 +18,7 @@ const LINKS = {
     HELP: '/help-doc/campus-home',
 };
 
-const SecondaryNavigation = ({email, name, billingPlanSelected, billingPlanId}) => {
+const SecondaryNavigation = ({accountType, email, name, billingPlanSelected, billingPlanId}) => {
     return (
         <nav aria-label="Sub navigation"
             className="l-grid__item"
@@ -77,7 +77,7 @@ const SecondaryNavigation = ({email, name, billingPlanSelected, billingPlanId}) 
                                                         escape: toggleActive,
                                                     }}
                                                 >
-                                                    <SecondaryMenu />
+                                                    <SecondaryMenu accountType={accountType} />
                                                 </KeyControls>
                                             </ClickOutside>
                                         )}
