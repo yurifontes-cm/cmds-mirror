@@ -148,16 +148,7 @@ const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients, siteName}
                                                         >
                                                             <div>
                                                                 <SecondaryMenu accountType={ACCOUNT_TYPES.agency} />
-                                                                <span aria-hidden="true"
-                                                                    className="c-drop-down-menu__arrow"
-                                                                >
-                                                                    <Icon className="c-drop-down-menu__arrow-svg"
-                                                                        viewBox="0 0 12 6"
-                                                                    >
-                                                                        <polygon points="6 0 12 6 0 6" />
-                                                                    </Icon>
-                                                                    <span className="c-drop-down-menu__arrow-svg-overlap" />
-                                                                </span>
+
                                                             </div>
                                                         </KeyControls>
                                                     </ClickOutside>
