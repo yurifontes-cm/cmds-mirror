@@ -38,6 +38,13 @@ module.exports = function(env = 'dev') {
                     exclude: [/node_modules/],
                 },
                 {
+                    test: /\.(ttf|eot|woff|woff2)$/,
+                    loader: 'file-loader',
+                    options: {
+                        name: 'fonts/[name].[ext]',
+                    },
+                },
+                {
                     test: /\.s?css$/,
                     loader: ExtractTextWebpackPlugin.extract({
                         fallback: 'style-loader',

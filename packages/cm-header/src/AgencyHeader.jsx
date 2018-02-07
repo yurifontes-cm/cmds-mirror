@@ -1,12 +1,12 @@
 import React from 'react';
 import {ArrowDownIcon, Icon} from '@cmds/icon';
-import {Avatar} from './Avatar';
-import {ClientMenu} from './ClientMenu';
 import {ToggleActive} from '@cmds/toggle-active';
 import {KeyControls} from '@cmds/key-controls';
 import {ClickOutside} from '@cmds/click-outside';
 import {SecondaryMenu} from './SecondaryMenu';
 import {ACCOUNT_TYPES} from './CmHeader.constants';
+import {Avatar} from './Avatar';
+import {ClientMenu} from './ClientMenu';
 
 const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients, siteName}) => {
     return (
@@ -131,27 +131,39 @@ const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients, siteName}
                                                         name={name}
                                                     />
                                                     <span className="h-hide-visually">
-                                                    Open the sub menu with the enter key and close it with the escape key; use the up and
-                                                    down arrow keys to navigate.
+                                                        Open the sub menu with the enter key and close it with the escape key; use the up
+                                                        and down arrow keys to navigate.
                                                     </span>
                                                     <ArrowDownIcon className="c-user-name-avatar__arrow" />
                                                 </button>
-                                                {isActive &&
-                                                <div>
-                                                    <SecondaryMenu accountType={ACCOUNT_TYPES.agency} />
-                                                    <span aria-hidden="true"
-                                                        className="c-drop-down-menu__arrow"
+                                                {isActive && (
+                                                    <ClickOutside callback={toggleActive}
+                                                        excludeIds={['agency-account-menu']}
                                                     >
-                                                        <Icon className="c-drop-down-menu__arrow-svg"
-                                                            viewBox="0 0 12 6"
+                                                        <KeyControls
+                                                            keyMap={{
+                                                                esc: toggleActive,
+                                                                escape: toggleActive,
+                                                            }}
                                                         >
-                                                            <polygon points="6 0 12 6 0 6" />
-                                                        </Icon>
-                                                        <span className="c-drop-down-menu__arrow-svg-overlap" />
-                                                    </span>
-                                                </div>
-                                                }
-                                            </div>);
+                                                            <div>
+                                                                <SecondaryMenu accountType={ACCOUNT_TYPES.agency} />
+                                                                <span aria-hidden="true"
+                                                                    className="c-drop-down-menu__arrow"
+                                                                >
+                                                                    <Icon className="c-drop-down-menu__arrow-svg"
+                                                                        viewBox="0 0 12 6"
+                                                                    >
+                                                                        <polygon points="6 0 12 6 0 6" />
+                                                                    </Icon>
+                                                                    <span className="c-drop-down-menu__arrow-svg-overlap" />
+                                                                </span>
+                                                            </div>
+                                                        </KeyControls>
+                                                    </ClickOutside>
+                                                )}
+                                            </div>
+                                        );
                                     }}
                                 </ToggleActive>
                             </li>

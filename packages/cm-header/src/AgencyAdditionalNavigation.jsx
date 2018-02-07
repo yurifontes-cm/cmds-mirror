@@ -41,9 +41,12 @@ const AgencyAdditionalNavigation = ({clientId, permissions}) => {
                 className="c-nav-main"
             >
                 {generateAdditionalLinks(clientId).map(({name, link, qaHook}) => {
-                    return (<AgencyAdditionalNavigationItem name={name}
-link={link}
-qaHook={qaHook} />);
+                    return (
+                        <AgencyAdditionalNavigationItem
+                            link={link}
+                            name={name}
+                            qaHook={qaHook}
+                        />);
                 })}
             </ElementFilter>
         </nav>
