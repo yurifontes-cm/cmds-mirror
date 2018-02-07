@@ -2,10 +2,13 @@ import React from 'react';
 import {ArrowDownIcon, Icon} from '@cmds/icon';
 import {Avatar} from './Avatar';
 import {ClientMenu} from './ClientMenu';
+import {ToggleActive} from '@cmds/toggle-active';
+import {KeyControls} from '@cmds/key-controls';
+import {ClickOutside} from '@cmds/click-outside';
+import {SecondaryMenu} from './SecondaryMenu';
+import {ACCOUNT_TYPES} from './CmHeader.constants';
 
-// what happens if they don't have a logo?
-
-const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients}) => {
+const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients, siteName}) => {
     return (
         <div className="c-site-header__agency-admin"
             style={{backgroundColor}}
@@ -23,13 +26,17 @@ const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients}) => {
                                     href="/admin/"
                                     rel="home"
                                 >
-                                    <img
-                                        alt={`${name} logo`}
-                                        className="c-site-logo__image c-site-logo__image--agency "
-                                        height="76"
-                                        src={logoUrl}
-                                        width="76"
-                                    />
+                                    {logoUrl ? (
+                                        <img
+                                            alt={`${name} logo`}
+                                            className="c-site-logo__image c-site-logo__image--agency "
+                                            height="76"
+                                            src={logoUrl}
+                                            width="76"
+                                        />
+                                    ) : (
+                                        <strong className="c-site-logo__site-name qa-site-header-site-name">{siteName}</strong>
+                                    )}
                                 </a>
                             </li>
                             <li>
@@ -53,55 +60,42 @@ const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients}) => {
                             </li>
 
                             <li>
-                                <div
-                                    className="c-drop-down-menu-container js-menu-button "
-                                    data-list-url="/nav/clients/7C93EE981C13690401D45E799D1052F2D92B71C6D7AC0D2A"
-                                >
-                                    <a
-                                        aria-expanded="false"
-                                        aria-haspopup="true"
-                                        className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger js-menu-button-trigger"
-                                        href="#menu-button-target-1"
-                                    >
-                                        <span className="c-nav-main__link__client-name  js-client-name">Chris Wright design</span>
-                                        <span className="h-hide-visually">
-                                            Open the client list menu with the enter key and close it with the escape key; use the up and
-                                            down arrow keys to navigate.
-                                        </span>
-                                        <svg
-                                            className="c-nav-main__link-drop-down-menu-arrow"
-                                            height="4"
-                                            height="100%"
-                                            id="drop-down-trigger-arrow"
-                                            viewBox="0 0 7 4"
-                                            width="7"
-                                            width="100%"
+                                <ToggleActive>
+                                    {({isActive, toggleActive}) => (
+                                        <div
+                                            className="c-drop-down-menu-container js-menu-button "
+                                            data-list-url="/nav/clients/7C93EE981C13690401D45E799D1052F2D92B71C6D7AC0D2A"
                                         >
-                                            <polygon points="3.5,0 0,4 7,4" />
-                                        </svg>
-                                    </a>
-                                    <div
-                                        aria-hidden="true"
-                                        className="c-drop-down-menu c-drop-down-menu-container__target js-menu-button-target"
-                                        id="menu-button-target-1"
-                                    >
-                                        <ClientMenu clients={clients} />
-                                        <span aria-hidden="true"
-                                            className="c-drop-down-menu__arrow"
-                                        >
-                                            <svg
-                                                className="c-drop-down-menu__arrow-svg"
-                                                height="100%"
-                                                id="drop-down-trigger-arrow"
-                                                viewBox="0 0 7 4"
-                                                width="100%"
+                                            <button
+                                                aria-expanded="false"
+                                                aria-haspopup="true"
+                                                className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger"
+                                                onClick={toggleActive}
                                             >
-                                                <polygon points="3.5,0 0,4 7,4" />
-                                            </svg>
-                                            <span className="c-drop-down-menu__arrow-svg-overlap" />
-                                        </span>
-                                    </div>
-                                </div>
+                                                <span className="c-nav-main__link__client-name  js-client-name">{name}</span>
+                                                <span className="h-hide-visually">
+                                                    Open the client list menu with the enter key and close it with the escape key; use the
+                                                    up and down arrow keys to navigate.
+                                                </span>
+                                                <ArrowDownIcon className="c-user-name-avatar__arrow" />
+                                            </button>
+                                            {Boolean(isActive) && (
+                                                <ClickOutside callback={toggleActive}
+                                                    excludeIds={['menu-button']}
+                                                >
+                                                    <KeyControls
+                                                        keyMap={{
+                                                            esc: toggleActive,
+                                                            escape: toggleActive,
+                                                        }}
+                                                    >
+                                                        <ClientMenu clients={clients} />
+                                                    </KeyControls>
+                                                </ClickOutside>
+                                            )}
+                                        </div>
+                                    )}
+                                </ToggleActive>
                             </li>
                         </ul>
                     </nav>
@@ -121,99 +115,45 @@ const AgencyHeader = ({backgroundColor, email, name, logoUrl, clients}) => {
                                 </a>
                             </li>
                             <li>
-                                <div className="c-drop-down-menu-container js-menu-button">
-                                    <button
-                                        aria-expanded="false"
-                                        aria-haspopup="true"
-                                        className="c-user-name-avatar c-drop-down-menu-container__trigger"
-                                        href="#menu-button-target-2"
-                                    >
-                                        <Avatar email={email}
-                                            name={name}
-                                        />
-                                        <span className="h-hide-visually">
-                                            Open the sub menu with the enter key and close it with the escape key; use the up and down arrow
-                                            keys to navigate.
-                                        </span>
-                                        <ArrowDownIcon className="c-user-name-avatar__arrow" />
-                                    </button>
-                                    <div
-                                        aria-hidden="true"
-                                        className="c-drop-down-menu c-drop-down-menu--right js-menu-button-target"
-                                        id="menu-button-target-2"
-                                    >
-                                        <ul>
-                                            <li className="c-drop-down-menu__list-item">
-                                                <a
-                                                    className="c-drop-down-menu__link qa-drop-down-menu-list-link-settings-and-people"
-                                                    href="/admin/account/"
-                                                    tabIndex="-1"
-                                                >
-                                                    Account settings
-                                                </a>
-                                            </li>
-                                            <li className="c-drop-down-menu__list-item">
-                                                <a
-                                                    className="c-drop-down-menu__link qa-drop-down-menu-list-link-billing"
-                                                    href="/admin/billing/"
-                                                    tabIndex="-1"
-                                                >
-                                                    Billing
-                                                </a>
-                                            </li>
-                                            <li className="c-drop-down-menu__list-item c-drop-down-menu__divider">
-                                                <a
-                                                    className="c-drop-down-menu__link qa-drop-down-menu-list-link-customize"
-                                                    href="/admin/customize/"
-                                                    tabIndex="-1"
-                                                >
-                                                    Customize
-                                                </a>
-                                            </li>
-                                            <li className="c-drop-down-menu__list-item c-drop-down-menu__divider">
-                                                <a
-                                                    className="c-drop-down-menu__link qa-drop-down-menu-list-link-clients"
-                                                    href="/admin/"
-                                                    rel="home"
-                                                    tabIndex="-1"
-                                                >
-                                                    Manage clients
-                                                </a>
-                                            </li>
-
-                                            <li className="c-drop-down-menu__list-item">
-                                                <a
-                                                    className="c-drop-down-menu__link qa-drop-down-menu-list-link-help"
-                                                    href="/help-doc/campus-home"
-                                                    rel="noopener"
-                                                    tabIndex="-1"
-                                                    target="_blank"
-                                                >
-                                                    Help
-                                                </a>
-                                            </li>
-                                            <li className="c-drop-down-menu__list-item">
-                                                <a
-                                                    className="c-drop-down-menu__link qa-drop-down-menu-list-link-logout"
-                                                    href="/logout.aspx"
-                                                    tabIndex="-1"
-                                                >
-                                                    Log out
-                                                </a>
-                                            </li>
-                                        </ul>
-                                        <span aria-hidden="true"
-                                            className="c-drop-down-menu__arrow"
-                                        >
-                                            <Icon className="c-drop-down-menu__arrow-svg"
-                                                viewBox="0 0 12 6"
+                                <ToggleActive>
+                                    {({isActive, toggleActive}) => {
+                                        return (
+                                            <div className="c-drop-down-menu-container js-menu-button"
+                                                id="agency-account-menu"
                                             >
-                                                <polygon points="6 0 12 6 0 6" />
-                                            </Icon>
-                                            <span className="c-drop-down-menu__arrow-svg-overlap" />
-                                        </span>
-                                    </div>
-                                </div>
+                                                <button
+                                                    aria-expanded="false"
+                                                    aria-haspopup="true"
+                                                    className="c-user-name-avatar c-drop-down-menu-container__trigger"
+                                                    onClick={toggleActive}
+                                                >
+                                                    <Avatar email={email}
+                                                        name={name}
+                                                    />
+                                                    <span className="h-hide-visually">
+                                                    Open the sub menu with the enter key and close it with the escape key; use the up and
+                                                    down arrow keys to navigate.
+                                                    </span>
+                                                    <ArrowDownIcon className="c-user-name-avatar__arrow" />
+                                                </button>
+                                                {isActive &&
+                                                <div>
+                                                    <SecondaryMenu accountType={ACCOUNT_TYPES.agency} />
+                                                    <span aria-hidden="true"
+                                                        className="c-drop-down-menu__arrow"
+                                                    >
+                                                        <Icon className="c-drop-down-menu__arrow-svg"
+                                                            viewBox="0 0 12 6"
+                                                        >
+                                                            <polygon points="6 0 12 6 0 6" />
+                                                        </Icon>
+                                                        <span className="c-drop-down-menu__arrow-svg-overlap" />
+                                                    </span>
+                                                </div>
+                                                }
+                                            </div>);
+                                    }}
+                                </ToggleActive>
                             </li>
                         </ul>
                     </nav>

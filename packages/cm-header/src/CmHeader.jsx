@@ -3,16 +3,17 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import hexToHsl from 'hex-to-hsl';
 import {Navigation} from './Navigation';
-import {SecondaryNavigation} from './SecondaryNavigation';
+import {SecondaryNavigationDirect} from './SecondaryNavigationDirect';
 import {SkipLinks} from './SkipLinks';
 import {AgencyHeader} from './AgencyHeader';
+import {AgencyAdditionalNavigation} from './AgencyAdditionalNavigation';
 import {ACCOUNT_TYPES} from './CmHeader.constants';
 import './CmHeader.scss';
 
-// if it's an agency header, we need to convert the hex to hsl and determine the lightness
 const isLightHeader = (accountType, backgroundColor) => {
-    console.log(hexToHsl(backgroundColor));
-    return accountType === ACCOUNT_TYPES.agency;
+    const [h, s, l] = hexToHsl(backgroundColor);
+
+    return accountType === ACCOUNT_TYPES.agency && l > 60;
 };
 
 const clientList = [
@@ -34,8 +35,6 @@ const clientList = [
     },
 ];
 
-console.log('rerun');
-
 class CmHeader extends PureComponent {
     static propTypes = {
         accountType: PropTypes.string,
@@ -47,6 +46,7 @@ class CmHeader extends PureComponent {
         logoUrl: PropTypes.string,
         name: PropTypes.string,
         permissions: PropTypes.object,
+        siteName: PropTypes.string,
     };
 
     static defaultProps = {
@@ -61,14 +61,26 @@ class CmHeader extends PureComponent {
             insights: true,
             integrations: true,
             overview: true,
+            standard: false,
             subscribers: true,
-            templates: true,
             transactional: true,
         },
+        siteName: 'Site',
     };
 
     render() {
-        const {accountType, backgroundColor, billingPlanSelected, billingPlanId, clientId, email, logoUrl, name, permissions} = this.props;
+        const {
+            accountType,
+            backgroundColor,
+            billingPlanSelected,
+            billingPlanId,
+            clientId,
+            email,
+            logoUrl,
+            name,
+            permissions,
+            siteName,
+        } = this.props;
 
         return (
             <div>
@@ -85,13 +97,15 @@ class CmHeader extends PureComponent {
                     })}
                     role="banner"
                 >
-                    {accountType === 'agency' && (
-                        <AgencyHeader backgroundColor={backgroundColor}
+                    {accountType === ACCOUNT_TYPES.agency && (
+                        <AgencyHeader
+                            backgroundColor={backgroundColor}
                             clientId={clientId}
                             clients={clientList}
                             email={email}
                             logoUrl={logoUrl}
                             name={name}
+                            siteName={siteName}
                         />
                     )}
                     <div className="c-site-header__direct-agency-client">
@@ -103,13 +117,20 @@ class CmHeader extends PureComponent {
                                         permissions={permissions}
                                     />
 
-                                    <SecondaryNavigation
-                                        accountType={accountType}
-                                        billingPlanId={billingPlanId}
-                                        billingPlanSelected={billingPlanSelected}
-                                        email={email}
-                                        name={name}
-                                    />
+                                    {accountType === ACCOUNT_TYPES.direct ? (
+                                        <SecondaryNavigationDirect
+                                            accountType={accountType}
+                                            billingPlanId={billingPlanId}
+                                            billingPlanSelected={billingPlanSelected}
+                                            email={email}
+                                            name={name}
+                                        />
+                                    ) : (
+                                        <AgencyAdditionalNavigation
+                                            clientId={clientId}
+                                            permissions={permissions}
+                                        />
+                                    )}
                                 </div>
                             </div>
                         </div>

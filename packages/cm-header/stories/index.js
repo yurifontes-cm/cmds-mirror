@@ -12,7 +12,7 @@ storiesOf('CmHeader', module).add('default', () => <CmHeader email="chrisw@campa
 
 storiesOf('CmHeader', module).add('agency', () => (<CmHeader accountType="agency"
     email="chrisw@campaignmonitor.com"
-/>));
+                                                   />));
 
 storiesOf('CmHeader', module).add('agency light', () => (
     <CmHeader accountType="agency"
