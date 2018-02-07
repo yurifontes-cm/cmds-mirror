@@ -6,6 +6,13 @@ module.exports = {
         module: {
             rules: [
                 {
+                    loader: 'file-loader',
+                    options: {
+                        name: 'fonts/[name].[ext]',
+                    },
+                    test: /\.(ttf|eot|woff|woff2)$/,
+                },
+                {
                     include: path.resolve(__dirname, '../'),
                     test: /\.scss$/,
                     use: [
