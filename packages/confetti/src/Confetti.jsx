@@ -183,12 +183,13 @@ class Confetti extends PureComponent {
     updateConfettiParticle = id => {
         const sprite = this.confettiSprites[id];
 
-        const tiltAngle = 0.0005 * sprite.d;
+        //const tiltAngle = 0.0005 * sprite.d;
+        const tiltAngle = _.random(0.00005, 0.00015) * sprite.d;
 
         sprite.angle += 0.01;
         sprite.tiltAngle += tiltAngle;
         sprite.tiltAngle += sprite.tiltAngleIncremental;
-        sprite.tilt = (Math.sin(sprite.tiltAngle - (sprite.r / 2))) * sprite.r * 2;
+        sprite.tilt = (Math.sin(sprite.tiltAngle - (sprite.r / 2))) * sprite.r * 1.5;
         // http://www.thesoftwaresimpleton.com/blog/2016/05/25/sine-wave/
         // https://plot.ly/javascript/animations/
         // sprite.y += Math.sin(sprite.angle + sprite.r / 2) * 2;
