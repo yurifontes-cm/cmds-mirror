@@ -61,16 +61,6 @@ class Confetti extends PureComponent {
         this.confettiSpriteIds = [];
         this.confettiSprites = {};
 
-        // this.vector = {
-        //     x: this.state.posX,
-        //     y: this.state.posY,
-        // };
-
-        // Bind methods
-        // this.render = this.render.bind(this);
-        // this.triggerConfetti = this.triggerConfetti.bind(this);
-        // this.setCanvasSize = this.setCanvasSize.bind(this);
-
         this.setupListeners();
         this.setCanvasSize();
 
@@ -190,10 +180,6 @@ class Confetti extends PureComponent {
         sprite.tiltAngle += tiltAngle;
         sprite.tiltAngle += sprite.tiltAngleIncremental;
         sprite.tilt = (Math.sin(sprite.tiltAngle - (sprite.r / 2))) * sprite.r * 1.5;
-        // http://www.thesoftwaresimpleton.com/blog/2016/05/25/sine-wave/
-        // https://plot.ly/javascript/animations/
-        // sprite.y += Math.sin(sprite.angle + sprite.r / 2) * 2;
-        // sprite.x += Math.cos(sprite.angle) / 2;
     };
 
     drawConfetti = () => {
@@ -207,6 +193,8 @@ class Confetti extends PureComponent {
             this.ctx.lineTo(sprite.x + sprite.tilt, sprite.y + sprite.tilt + sprite.r);
             this.ctx.stroke();
 
+            // http://www.thesoftwaresimpleton.com/blog/2016/05/25/sine-wave/
+            // https://plot.ly/javascript/animations/
             sprite.y += Math.sin(sprite.fall) * sprite.angle / _.random(19.1, 20);
             sprite.x += Math.cos(sprite.angle) / _.random(2.1, 4);
 
