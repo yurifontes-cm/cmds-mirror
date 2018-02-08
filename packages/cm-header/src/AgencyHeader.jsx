@@ -8,6 +8,10 @@ import {ACCOUNT_TYPES} from './CmHeader.constants';
 import {Avatar} from './Avatar';
 import {ClientMenu} from './ClientMenu';
 
+const I18N = {
+    ASSISTANCE_TEXT: 'Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.',
+};
+
 const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients, siteName}) => {
     return (
         <div className="c-site-header__agency-admin"
@@ -62,8 +66,7 @@ const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients,
                             <li>
                                 <ToggleActive>
                                     {({isActive, toggleActive}) => (
-                                        <div
-                                            className="c-drop-down-menu-container js-menu-button"
+                                        <div className="c-drop-down-menu-container js-menu-button"
                                             id="client-list-menu"
                                         >
                                             <button
@@ -73,29 +76,27 @@ const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients,
                                                 onClick={toggleActive}
                                             >
                                                 <span className="c-nav-main__link__client-name  js-client-name">{siteName}</span>
-                                                <span className="h-hide-visually">
-                                                    Open the client list menu with the enter key and close it with the escape key; use the
-                                                    up and down arrow keys to navigate.
-                                                </span>
+                                                <span className="h-hide-visually">{I18N.ASSISTANCE_TEXT}</span>
                                                 <ArrowDownIcon className="c-user-name-avatar__arrow" />
                                             </button>
-                                            {Boolean(isActive) && (
-                                                <ClickOutside callback={toggleActive}
-                                                    excludeIds={['client-list-menu']}
-                                                >
-                                                    <KeyControls
-                                                        keyMap={{
-                                                            esc: toggleActive,
-                                                            escape: toggleActive,
-                                                        }}
+                                            {Boolean(isActive) &&
+                                                Boolean(clients) && (
+                                                    <ClickOutside callback={toggleActive}
+                                                        excludeIds={['client-list-menu']}
                                                     >
-                                                        <ClientMenu clientId={clientId}
-                                                            clients={clients}
-                                                            siteName={siteName}
-                                                        />
-                                                    </KeyControls>
-                                                </ClickOutside>
-                                            )}
+                                                        <KeyControls
+                                                            keyMap={{
+                                                                esc: toggleActive,
+                                                                escape: toggleActive,
+                                                            }}
+                                                        >
+                                                            <ClientMenu clientId={clientId}
+                                                                clients={clients}
+                                                                siteName={siteName}
+                                                            />
+                                                        </KeyControls>
+                                                    </ClickOutside>
+                                                )}
                                         </div>
                                     )}
                                 </ToggleActive>
@@ -134,8 +135,7 @@ const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients,
                                                         name={name}
                                                     />
                                                     <span className="h-hide-visually">
-                                                        Open the sub menu with the enter key and close it with the escape key; use the up
-                                                        and down arrow keys to navigate.
+                                                        {I18N.ASSISTANCE_TEXT}
                                                     </span>
                                                     <ArrowDownIcon className="c-user-name-avatar__arrow" />
                                                 </button>
