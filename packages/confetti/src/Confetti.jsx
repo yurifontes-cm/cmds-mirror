@@ -1,6 +1,6 @@
 import React, {PureComponent} from 'react';
 import _ from 'lodash';
-import {TweenLite, EasePack, Physics2DPlugin} from 'gsap';
+import {TweenLite, EasePack} from 'gsap';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Confetti.scss';
@@ -27,9 +27,9 @@ class Confetti extends PureComponent {
 
     static defaultProps = {
         angle: 225,
-        decay: 5,
+        decay: 7,
         gravity: 1200,
-        particles: 1,
+        particles: 120,
         spread: 60,
         velocity: 10000,
     }
@@ -47,8 +47,8 @@ class Confetti extends PureComponent {
     componentDidMount() {
         // Set the default posX & posY
         this.setState(state => ({
-            posX: state.posX ? state.posX : window.innerWidth / 2,
-            posY: state.posY ? state.posY : window.innerHeight / 2,
+            posX: state.posX ? state.posX : window.innerWidth,
+            posY: state.posY ? state.posY : -100,
         }));
 
         // Setup a canvas
@@ -75,7 +75,7 @@ class Confetti extends PureComponent {
         this.setCanvasSize();
 
         // Fire off Confetti
-        this.timer = setTimeout(this.triggerConfetti, 1000);
+        this.timer = setTimeout(this.triggerConfetti, 15);
     }
 
     setupListeners = () => {
@@ -106,7 +106,11 @@ class Confetti extends PureComponent {
     addConfettiParticles = (amount, angle, velocity, x, y) => {
         let i = 0;
 
+        const rangeX = x;
+
         while (i < amount) {
+            x = _.random(0, rangeX);
+
             // sprite
             const r = _.random(4, 6) * this.dpr;
             const d = _.random(15, 25) * this.dpr;
@@ -119,6 +123,9 @@ class Confetti extends PureComponent {
             const tilt = _.random(10, -10);
             const tiltAngleIncremental = _.random(0.07, 0.05);
             const tiltAngle = 0;
+
+            const fallMax = _.random(3, 3.1);
+            const fall = _.random(2.5, fallMax);
 
             const id = _.uniqueId();
             const sprite = {
@@ -133,6 +140,7 @@ class Confetti extends PureComponent {
                     tilt,
                     tiltAngleIncremental,
                     tiltAngle,
+                    fall,
                 },
             };
 
@@ -159,12 +167,6 @@ class Confetti extends PureComponent {
 
         // https://greensock.com/docs/TweenLite/static.to
         TweenLite.to(this.confettiSprites[id], this.props.decay, {
-            physics2D: {
-                velocity,
-                angle,
-                gravity,
-                friction,
-            },
             d,
             ease: Power4.easeIn,
             onUpdate: () => {
@@ -189,8 +191,8 @@ class Confetti extends PureComponent {
         sprite.tilt = (Math.sin(sprite.tiltAngle - (sprite.r / 2))) * sprite.r * 2;
         // http://www.thesoftwaresimpleton.com/blog/2016/05/25/sine-wave/
         // https://plot.ly/javascript/animations/
-        sprite.y += Math.sin(sprite.angle + sprite.r / 2) * 2;
-        sprite.x += Math.cos(sprite.angle) / 2;
+        // sprite.y += Math.sin(sprite.angle + sprite.r / 2) * 2;
+        // sprite.x += Math.cos(sprite.angle) / 2;
     };
 
     drawConfetti = () => {
@@ -203,6 +205,9 @@ class Confetti extends PureComponent {
             this.ctx.moveTo(sprite.x + sprite.tilt + sprite.r, sprite.y);
             this.ctx.lineTo(sprite.x + sprite.tilt, sprite.y + sprite.tilt + sprite.r);
             this.ctx.stroke();
+
+            sprite.y += Math.sin(sprite.fall) * sprite.angle / _.random(19.1, 20);
+            sprite.x += Math.cos(sprite.angle) / _.random(2.1, 4);
 
             this.updateConfettiParticle(id);
         });
@@ -220,6 +225,7 @@ class Confetti extends PureComponent {
         return (
             <canvas
                 id="confetti"
+                className="c-confetti"
                 ref="canvas"
             />
         )
