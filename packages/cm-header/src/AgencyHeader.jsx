@@ -19,9 +19,7 @@ const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients,
         >
             <div className="l-container">
                 <div className="l-grid l-grid--space-between l-grid--align-middle">
-                    <nav className="l-grid__item"
-                        role="navigation"
-                    >
+                    <nav className="l-grid__item">
                         <ul className="c-nav-main"
                             id="main-nav"
                         >
@@ -105,7 +103,6 @@ const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients,
                     </nav>
                     <nav aria-label="My Account navigation"
                         className="l-grid__item"
-                        role="navigation"
                     >
                         <ul className="c-nav-main c-nav-main--sub">
                             <li>

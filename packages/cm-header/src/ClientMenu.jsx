@@ -23,10 +23,12 @@ const ClientMenu = ({clients}) => {
             id="menu-button-target-1"
         >
             <ul className="c-drop-down-menu__list  js-menu-button-filter-results">
-                {clients.map(({id, name}) => (<ClientMenuItem id={id}
-                    key={id}
-                    name={name}
-                                              />))}
+                {clients.map(({id, name}) => (
+                    <ClientMenuItem
+                        id={id}
+                        key={id}
+                        name={name}
+                    />))}
             </ul>
             <span className="c-drop-down-menu__arrow">
                 <Icon className="c-drop-down-menu__arrow-svg"
