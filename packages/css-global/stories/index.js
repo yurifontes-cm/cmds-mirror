@@ -755,3 +755,20 @@ storiesOf('Heading', module).add('Heading with supplementary text', () => (
         <p className="cmds-heading-supplementary">Jeremy Neale</p>
     </div>
 ));
+
+storiesOf('Link', module).add('default', () => (
+    <div>
+        <a href="https://www.campaignmonitor.com">This is a link</a>
+    </div>
+));
+
+storiesOf('Link', module).add('secondary', () => (
+    <div>
+        <a
+            className="cmds-link--secondary"
+            href="https://www.campaignmonitor.com"
+        >
+            This is a link
+        </a>
+    </div>
+));

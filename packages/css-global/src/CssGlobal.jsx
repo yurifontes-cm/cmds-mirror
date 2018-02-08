@@ -40,6 +40,8 @@ import React, {PureComponent} from 'react';
  * main content areas of the layout, respectively.
  * - To add the base visual styles to the header, use the class `cmds-header` in conjunction with `.cmds-l-fixed-header__main`.
  *
+ * ## 🔗 Links
+ * - Use `cmds-link--secondary` on the `a` element for a link that is not a primary action.
  *
  */
 
