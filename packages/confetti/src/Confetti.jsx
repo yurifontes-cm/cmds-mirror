@@ -1,9 +1,16 @@
 import React, {PureComponent} from 'react';
 import _ from 'lodash';
-import {TweenLite, EasePack} from 'gsap';
+import {TweenLite} from 'gsap';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
 import './Confetti.scss';
+
+/**
+ * Extract from lodash
+ * pull
+ * random
+ * uniqueId
+ *
+ */
 
 class Confetti extends PureComponent {
     static propTypes = {
@@ -39,22 +46,14 @@ class Confetti extends PureComponent {
 
         this.state = {
             isActive: false,
-            posX: props.posX ? props.posX : false,
-            posY: props.posY ? props.posY : false,
+            posX: props.posX ? props.posX : window.innerWidth,
+            posY: props.posY ? props.posY : -100,
         };
     }
 
     componentDidMount() {
-        // Set the default posX & posY
-        this.setState(state => ({
-            posX: state.posX ? state.posX : window.innerWidth,
-            posY: state.posY ? state.posY : -100,
-        }));
-
-        // Setup a canvas
-        this.canvas = document.getElementById('confetti');
         this.dpr = window.devicePixelRatio || 1;
-        this.ctx = this.refs.canvas.getContext('2d');
+        this.ctx = this.canvas.getContext('2d');
         this.ctx.scale(this.dpr, this.dpr);
 
         // Add confetti here
@@ -75,25 +74,24 @@ class Confetti extends PureComponent {
     }
 
     setCanvasSize = () => {
-        this.canvas.width = window.innerWidth * this.dpr;
-        this.canvas.height = window.innerHeight * this.dpr;
-        this.canvas.style.width = window.innerWidth + 'px';
-        this.canvas.style.height = window.innerHeight + 'px';
+        const {canvas, dpr} = this;
+        const {innerWidth, innerHeight} = window;
+
+        canvas.width = innerWidth * dpr;
+        canvas.height = innerHeight * dpr;
+        canvas.style.width = innerWidth + 'px';
+        canvas.style.height = innerHeight + 'px';
     };
 
-    triggerConfetti = event => {
-        const x = this.state.posX;
-        const y = this.state.posY;
+    triggerConfetti = () => {
+        const {angle, particles: amount, velocity} = this.props;
+        const {posX: x, posY: y} = this.state;
 
-        const angle = this.props.angle;
-        const particles = this.props.particles;
-        const velocity = this.props.velocity;
-
-        this.addConfettiParticles(particles, angle, velocity, x, y);
+        this.addConfettiParticles({amount, angle, velocity, x, y});
     }
 
     // eslint-disable-next-line
-    addConfettiParticles = (amount, angle, velocity, x, y) => {
+    addConfettiParticles = ({amount, angle, velocity, x, y}) => {
         let i = 0;
 
         const rangeX = x;
@@ -121,16 +119,16 @@ class Confetti extends PureComponent {
             const sprite = {
                 [id]: {
                     angle,
+                    color,
+                    d,
+                    fall,
+                    r,
+                    tilt,
+                    tiltAngle,
+                    tiltAngleIncremental,
                     velocity,
                     x,
                     y,
-                    r,
-                    d,
-                    color,
-                    tilt,
-                    tiltAngleIncremental,
-                    tiltAngle,
-                    fall,
                 },
             };
 
@@ -142,26 +140,11 @@ class Confetti extends PureComponent {
     };
 
     tweenConfettiParticle = id => {
-        const minAngle = this.confettiSprites[id].angle - this.props.spread / 2;
-        const maxAngle = this.confettiSprites[id].angle + this.props.spread / 2;
-
-        const minVelocity = this.confettiSprites[id].velocity / 4;
-        const maxVelocity = this.confettiSprites[id].velocity;
-
-        // Physics Props
-        const velocity = _.random(minVelocity, maxVelocity);
-        const angle = _.random(minAngle, maxAngle);
-        const gravity = this.props.gravity;
-        const friction = _.random(0.1, 0.25);
         const d = 0;
 
         // https://greensock.com/docs/TweenLite/static.to
         TweenLite.to(this.confettiSprites[id], this.props.decay, {
             d,
-            ease: Power4.easeIn,
-            onUpdate: () => {
-                //console.log(this.confettiSprites[id].y);
-            },
             onComplete: () => {
                 // remove confetti sprite and id
                 _.pull(this.confettiSpriteIds, id);
@@ -172,8 +155,6 @@ class Confetti extends PureComponent {
 
     updateConfettiParticle = id => {
         const sprite = this.confettiSprites[id];
-
-        //const tiltAngle = 0.0005 * sprite.d;
         const tiltAngle = _.random(0.00005, 0.00015) * sprite.d;
 
         sprite.angle += 0.01;
@@ -183,15 +164,17 @@ class Confetti extends PureComponent {
     };
 
     drawConfetti = () => {
+        const {ctx} = this;
+
         this.confettiSpriteIds.map(id => {
             const sprite = this.confettiSprites[id];
 
-            this.ctx.beginPath();
-            this.ctx.lineWidth = sprite.d / 2;
-            this.ctx.strokeStyle = sprite.color;
-            this.ctx.moveTo(sprite.x + sprite.tilt + sprite.r, sprite.y);
-            this.ctx.lineTo(sprite.x + sprite.tilt, sprite.y + sprite.tilt + sprite.r);
-            this.ctx.stroke();
+            ctx.beginPath();
+            ctx.lineWidth = sprite.d / 2;
+            ctx.strokeStyle = sprite.color;
+            ctx.moveTo(sprite.x + sprite.tilt + sprite.r, sprite.y);
+            ctx.lineTo(sprite.x + sprite.tilt, sprite.y + sprite.tilt + sprite.r);
+            ctx.stroke();
 
             // http://www.thesoftwaresimpleton.com/blog/2016/05/25/sine-wave/
             // https://plot.ly/javascript/animations/
@@ -203,22 +186,27 @@ class Confetti extends PureComponent {
     };
 
     trigger = () => {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        const {width, height} = this.canvas || {};
+        const {ctx} = this || {};
 
-        this.drawConfetti();
+        if (this.canvas) {
+            ctx.clearRect(0, 0, width, height);
+            this.drawConfetti();
+        }
     };
 
     render() {
-        const {...props} = this.props;
 
         return (
             <canvas
-                id="confetti"
                 className="c-confetti"
-                ref="canvas"
+                id="confetti"
+                ref={canvas => {
+                    this.canvas = canvas;
+                }}
             />
-        )
+        );
     }
-};
+}
 
-export { Confetti };
+export {Confetti};
