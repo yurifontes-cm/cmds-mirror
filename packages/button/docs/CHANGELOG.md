@@ -1,3 +1,6 @@
+#### 3.1.1
+* Chained selector patch for `link-secondary` due to compiler reordering CSS selectors.
+
 #### 3.1.0
 * Add new value for `appearance` property: `link-secondary`.
 
