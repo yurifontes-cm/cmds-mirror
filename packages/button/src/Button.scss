@@ -249,6 +249,21 @@ $cmds-button-icon-margin: 12;
     }
 }
 
+.cmds-button--link-secondary {
+    color: $cmds-g-color-grey-700;
+    font-weight: $cmds-g-font-weight-normal;
+    padding: 0;
+    text-decoration: underline;
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &:hover {
+        text-decoration: none;
+    }
+}
+
 // Disabled.
 .cmds-button--link:disabled {
     background-color: transparent;
