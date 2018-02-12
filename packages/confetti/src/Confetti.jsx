@@ -21,6 +21,8 @@ class Confetti extends PureComponent {
         angle: PropTypes.number,
         /** Duration in seconds the confetti display */
         decay: PropTypes.number,
+        /** Delay showing the confetti in milliseconds. 1000 is 1 second. */
+        delay: PropTypes.number,
         /** Gravity that pulls down the confetti  */
         gravity: PropTypes.number,
         /** Number of confetti */
@@ -38,6 +40,7 @@ class Confetti extends PureComponent {
     static defaultProps = {
         angle: 225,
         decay: 7,
+        delay: 15,
         gravity: 2.5,
         particles: 120,
         spread: 60,
@@ -66,7 +69,7 @@ class Confetti extends PureComponent {
         this.setCanvasSize();
 
         // Fire off Confetti
-        this.timer = setTimeout(this.triggerConfetti, 15);
+        this.timer = setTimeout(this.triggerConfetti, this.props.delay);
     }
 
     setupListeners = () => {
