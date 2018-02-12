@@ -38,7 +38,7 @@ storiesOf('Confetti', module)
           <div>
               <Button onClick={toggleActive}>Trigger</Button>
               {isActive && (
-                  <Confetti />
+                  <Confetti delay="2000" />
               )}
           </div>
       )}
