@@ -36,7 +36,6 @@ class Confetti extends PureComponent {
         super(props, context);
 
         this.state = {
-            isActive: false,
             posX: props.posX ? props.posX : window.innerWidth,
             posY: props.posY ? props.posY : -100,
         };
@@ -172,19 +171,21 @@ class Confetti extends PureComponent {
         this.confettiSpriteIds.map(id => {
             const sprite = this.confettiSprites[id];
 
-            ctx.beginPath();
-            ctx.lineWidth = sprite.d / 2;
-            ctx.strokeStyle = sprite.color;
-            ctx.moveTo(sprite.x + sprite.tilt + sprite.r, sprite.y);
-            ctx.lineTo(sprite.x + sprite.tilt, sprite.y + sprite.tilt + sprite.r);
-            ctx.stroke();
+            if (sprite !== undefined) {
+                ctx.beginPath();
+                ctx.lineWidth = sprite.d / 2;
+                ctx.strokeStyle = sprite.color;
+                ctx.moveTo(sprite.x + sprite.tilt + sprite.r, sprite.y);
+                ctx.lineTo(sprite.x + sprite.tilt, sprite.y + sprite.tilt + sprite.r);
+                ctx.stroke();
 
-            // http://www.thesoftwaresimpleton.com/blog/2016/05/25/sine-wave/
-            // https://plot.ly/javascript/animations/
-            sprite.y += Math.sin(sprite.fall) * sprite.angle / this.random(19.1, 20);
-            sprite.x += Math.cos(sprite.angle) / this.random(2.1, 4);
+                // http://www.thesoftwaresimpleton.com/blog/2016/05/25/sine-wave/
+                // https://plot.ly/javascript/animations/
+                sprite.y += Math.sin(sprite.fall) * sprite.angle / this.random(19.1, 20);
+                sprite.x += Math.cos(sprite.angle) / this.random(2.1, 4);
 
-            this.updateConfettiParticle(id);
+                this.updateConfettiParticle(id);
+            }
         });
     };
 
