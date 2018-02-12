@@ -93,13 +93,8 @@ class Confetti extends PureComponent {
     }
 
     // eslint-disable-next-line
-    addConfettiParticles = ({amount, angle, velocity, x, y}) => {
-        let i = 0;
-
-        const {gravity} = this.props;
-        const rangeX = x;
-
-        while (i < amount) {
+    generateConfettiParticles = ({amount, angle, gravity, i, rangeX, velocity, x, y}) => {
+        if (i < amount) {
             x = this.random(0, rangeX);
 
             // sprite
@@ -138,8 +133,23 @@ class Confetti extends PureComponent {
             Object.assign(this.confettiSprites, sprite);
             this.confettiSpriteIds.push(id);
             this.tweenConfettiParticle(id);
+
             i++;
+
+            this.generateConfettiParticles({amount, angle, gravity, i, rangeX, velocity, x, y});
+        } else {
+            return;
         }
+    }
+
+    // eslint-disable-next-line
+    addConfettiParticles = ({amount, angle, velocity, x, y}) => {
+        let i = 0;
+
+        const {gravity} = this.props;
+        const rangeX = x;
+
+        this.generateConfettiParticles({amount, angle, gravity, i, rangeX, velocity, x, y});
     };
 
     tweenConfettiParticle = id => {
