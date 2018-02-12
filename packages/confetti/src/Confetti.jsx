@@ -3,6 +3,18 @@ import {TweenLite} from 'gsap';
 import PropTypes from 'prop-types';
 import './Confetti.scss';
 
+const random = (max, min, _int) => {
+    const maxVal = (max === 0 || max) ? max : 1;
+    const minVal = min || 0;
+    const genVal = min + (maxVal - minVal) * Math.random();
+
+    return (_int) ? Math.round(genVal) : genVal;
+};
+
+const uniqueId = () => {
+    return '_' + Math.random().toString(36).substr(2, 9);
+};
+
 class Confetti extends PureComponent {
     static propTypes = {
         /** Angle of the confetti's explosion */
@@ -57,18 +69,6 @@ class Confetti extends PureComponent {
         this.timer = setTimeout(this.triggerConfetti, 15);
     }
 
-    random = (max, min, _int) => {
-        const maxVal = (max === 0 || max) ? max : 1;
-        const minVal = min || 0;
-        const genVal = min + (maxVal - minVal) * Math.random();
-
-        return (_int) ? Math.round(genVal) : genVal;
-    }
-
-    uniqueId = () => {
-        return '_' + Math.random().toString(36).substr(2, 9);
-    }
-
     setupListeners = () => {
         // Use TweenLite tick event for the render loop
         // https://greensock.com/docs/TweenLite/static.ticker
@@ -95,25 +95,25 @@ class Confetti extends PureComponent {
     // eslint-disable-next-line
     generateConfettiParticles = ({amount, angle, gravity, i, rangeX, velocity, x, y}) => {
         if (i < amount) {
-            x = this.random(0, rangeX);
+            x = random(0, rangeX);
 
             // sprite
-            const r = this.random(4, 6) * this.dpr;
-            const d = this.random(15, 25) * this.dpr;
+            const r = random(4, 6) * this.dpr;
+            const d = random(15, 25) * this.dpr;
 
-            const cr = this.random(30, 255, true);
-            const cg = this.random(30, 230, true);
-            const cb = this.random(30, 230, true);
+            const cr = random(30, 255, true);
+            const cg = random(30, 230, true);
+            const cb = random(30, 230, true);
             const color = `rgb(${cr}, ${cg}, ${cb})`;
 
-            const tilt = this.random(10, -10);
-            const tiltAngleIncremental = this.random(0.07, 0.05);
+            const tilt = random(10, -10);
+            const tiltAngleIncremental = random(0.07, 0.05);
             const tiltAngle = 0;
 
-            const fallMax = this.random(3, 3.1);
-            const fall = this.random(gravity, fallMax);
+            const fallMax = random(3, 3.1);
+            const fall = random(gravity, fallMax);
 
-            const id = this.uniqueId();
+            const id = uniqueId();
             const sprite = {
                 [id]: {
                     angle,
@@ -134,9 +134,7 @@ class Confetti extends PureComponent {
             this.confettiSpriteIds.push(id);
             this.tweenConfettiParticle(id);
 
-            i++;
-
-            this.generateConfettiParticles({amount, angle, gravity, i, rangeX, velocity, x, y});
+            this.generateConfettiParticles({amount, angle, gravity, i: i + 1, rangeX, velocity, x, y});
         } else {
             return;
         }
@@ -167,7 +165,7 @@ class Confetti extends PureComponent {
 
     updateConfettiParticle = id => {
         const sprite = this.confettiSprites[id];
-        const tiltAngle = this.random(0.00005, 0.00015) * sprite.d;
+        const tiltAngle = random(0.00005, 0.00015) * sprite.d;
 
         sprite.angle += 0.01;
         sprite.tiltAngle += tiltAngle;
@@ -191,8 +189,8 @@ class Confetti extends PureComponent {
 
                 // http://www.thesoftwaresimpleton.com/blog/2016/05/25/sine-wave/
                 // https://plot.ly/javascript/animations/
-                sprite.y += Math.sin(sprite.fall) * sprite.angle / this.random(19.1, 20);
-                sprite.x += Math.cos(sprite.angle) / this.random(2.1, 4);
+                sprite.y += Math.sin(sprite.fall) * sprite.angle / random(19.1, 20);
+                sprite.x += Math.cos(sprite.angle) / random(2.1, 4);
 
                 this.updateConfettiParticle(id);
             }
