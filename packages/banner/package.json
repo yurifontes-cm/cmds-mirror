@@ -1,6 +1,6 @@
 {
     "name": "@cmds/banner",
-    "version": "0.2.1",
+    "version": "1.0.0",
     "description": "",
     "main": "dist",
     "scripts": {
