@@ -1,0 +1,44 @@
+import React from 'react';
+import {mount} from 'enzyme';
+import {AgencyHeader} from './AgencyHeader';
+
+describe('AgencyHeader', () => {
+    const clients = [
+        {
+            id: '1',
+            name: 'bob',
+        },
+        {
+            id: '2',
+            name: 'jimmy',
+        },
+    ];
+
+    it('should render correctly', () => {
+        const testComponent = mount(
+            <AgencyHeader
+                backgroundColor="#fff"
+                clientId="123"
+                name="Bob"
+                email="blackhole@myemail.com"
+                clients={clients}
+                siteName="Bobs buildings"
+            />
+        );
+        expect(testComponent).toMatchSnapshot();
+    });
+
+    it('should render with a different background color', () => {
+        const testComponent = mount(
+            <AgencyHeader
+                backgroundColor="#f0f"
+                clientId="123"
+                name="Bob"
+                email="blackhole@myemail.com"
+                clients={clients}
+                siteName="Bobs buildings"
+            />
+        );
+        expect(testComponent).toMatchSnapshot();
+    });
+});
