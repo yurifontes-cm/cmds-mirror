@@ -6,7 +6,7 @@ class ToggleActive extends PureComponent {
         /** Takes a child component to provide state
          * and the function to.
          */
-        children: PropTypes.node,
+        children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]),
     };
 
     constructor() {
