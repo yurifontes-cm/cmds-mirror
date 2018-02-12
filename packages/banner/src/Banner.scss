@@ -3,7 +3,7 @@
 .cmds-banner {
     border: 1px solid;
     border-radius: 3px;
-    padding: rem($cmds-g-spacing);
+    padding: rem($cmds-g-spacing-x-small) rem($cmds-g-spacing);
 }
 
 .cmds-banner--success {
