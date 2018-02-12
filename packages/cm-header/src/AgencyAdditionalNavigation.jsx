@@ -31,7 +31,7 @@ const AgencyAdditionalNavigationItem = ({name, link, qaHook}) => {
     );
 };
 
-const AgencyAdditionalNavigation = ({clientId, permissions}) => {
+const AgencyAdditionalNavigation = ({clientId}) => {
     return (
         <nav aria-label="Sub navigation"
             className="l-grid__item"
