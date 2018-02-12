@@ -94,68 +94,64 @@ class Confetti extends PureComponent {
 
     // eslint-disable-next-line
     generateConfettiParticles = ({amount, angle, gravity, i, rangeX, velocity, x, y}) => {
-        if (i < amount) {
-            x = random(0, rangeX);
-
-            // sprite
-            const r = random(4, 6) * this.dpr;
-            const d = random(15, 25) * this.dpr;
-
-            const cr = random(30, 255, true);
-            const cg = random(30, 230, true);
-            const cb = random(30, 230, true);
-            const color = `rgb(${cr}, ${cg}, ${cb})`;
-
-            const tilt = random(10, -10);
-            const tiltAngleIncremental = random(0.07, 0.05);
-            const tiltAngle = 0;
-
-            const fallMax = random(3, 3.1);
-            const fall = random(gravity, fallMax);
-
-            const id = uniqueId();
-            const sprite = {
-                [id]: {
-                    angle,
-                    color,
-                    d,
-                    fall,
-                    r,
-                    tilt,
-                    tiltAngle,
-                    tiltAngleIncremental,
-                    velocity,
-                    x,
-                    y,
-                },
-            };
-
-            Object.assign(this.confettiSprites, sprite);
-            this.confettiSpriteIds.push(id);
-            this.tweenConfettiParticle(id);
-
-            this.generateConfettiParticles({amount, angle, gravity, i: i + 1, rangeX, velocity, x, y});
-        } else {
+        if (i >= amount) {
             return;
         }
+
+        x = random(0, rangeX);
+
+        // sprite
+        const r = random(4, 6) * this.dpr;
+        const d = random(15, 25) * this.dpr;
+
+        const cr = random(30, 255, true);
+        const cg = random(30, 230, true);
+        const cb = random(30, 230, true);
+        const color = `rgb(${cr}, ${cg}, ${cb})`;
+
+        const tilt = random(10, -10);
+        const tiltAngleIncremental = random(0.07, 0.05);
+        const tiltAngle = 0;
+
+        const fallMax = random(3, 3.1);
+        const fall = random(gravity, fallMax);
+
+        const id = uniqueId();
+        const sprite = {
+            [id]: {
+                angle,
+                color,
+                d,
+                fall,
+                r,
+                tilt,
+                tiltAngle,
+                tiltAngleIncremental,
+                velocity,
+                x,
+                y,
+            },
+        };
+
+        Object.assign(this.confettiSprites, sprite);
+        this.confettiSpriteIds.push(id);
+        this.tweenConfettiParticle(id);
+
+        this.generateConfettiParticles({amount, angle, gravity, i: i + 1, rangeX, velocity, x, y});
     }
 
     // eslint-disable-next-line
     addConfettiParticles = ({amount, angle, velocity, x, y}) => {
-        let i = 0;
-
         const {gravity} = this.props;
         const rangeX = x;
 
-        this.generateConfettiParticles({amount, angle, gravity, i, rangeX, velocity, x, y});
+        this.generateConfettiParticles({amount, angle, gravity, i: 0, rangeX, velocity, x, y});
     };
 
     tweenConfettiParticle = id => {
-        const d = 0;
-
         // https://greensock.com/docs/TweenLite/static.to
         TweenLite.to(this.confettiSprites[id], this.props.decay, {
-            d,
+            d: 0,
             onComplete: () => {
                 // remove confetti sprite and id
                 delete this.confettiSprites[id];
@@ -195,7 +191,7 @@ class Confetti extends PureComponent {
                 this.updateConfettiParticle(id);
             }
         });
-    };
+    }
 
     trigger = () => {
         const {width, height} = this.canvas || {};
@@ -205,7 +201,7 @@ class Confetti extends PureComponent {
             ctx.clearRect(0, 0, width, height);
             this.drawConfetti();
         }
-    };
+    }
 
     render() {
 

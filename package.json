@@ -48,7 +48,8 @@
     },
     "setupFiles": [
       "./test/testSetup.js",
-      "./test/raf.js"
+      "./test/raf.js",
+      "jest-canvas-mock"
     ],
     "testResultsProcessor": "jest-teamcity-reporter",
     "snapshotSerializers": [
@@ -105,6 +106,7 @@
     "husky": "^0.14.3",
     "identity-obj-proxy": "^3.0.0",
     "jest": "^22.0.0",
+    "jest-canvas-mock": "0.0.4",
     "jest-cli": "^22.0.0",
     "jest-teamcity-reporter": "^0.8.1",
     "lerna": "^2.5.1",

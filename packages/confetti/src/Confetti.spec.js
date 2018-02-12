@@ -3,7 +3,9 @@ import React from 'react';
 import { Confetti } from './Confetti';
 
 describe('Confetti', () => {
-    it('should work', () => {
-        expect(true).toBe(true);
-    })
+    it('display confetti when triggered', () => {
+        const wrapper = shallow(<Confetti />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
 });
