@@ -102,6 +102,14 @@ storiesOf('Spacing', module).add('Inner small', () => (
     </BackgroundElement>
 ));
 
+storiesOf('Spacing', module).add('Inner (base)', () => (
+    <BackgroundElement>
+        <div className="cmds-spacing--inner">
+            <BorderElement>Inner (base)</BorderElement>
+        </div>
+    </BackgroundElement>
+));
+
 storiesOf('Spacing', module).add('Inner large', () => (
     <BackgroundElement>
         <div className="cmds-spacing--inner-large">
@@ -174,6 +182,20 @@ storiesOf('Spacing', module).add('Outer small', () => (
         </div>
         <div className="cmds-spacing--outer-small">
             <BackgroundElement>Outer Spacing small</BackgroundElement>
+        </div>
+    </div>
+));
+
+storiesOf('Spacing', module).add('Outer (base)', () => (
+    <div>
+        <div className="cmds-spacing--outer">
+            <BackgroundElement>Outer Spacing (base)</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer">
+            <BackgroundElement>Outer Spacing (base)</BackgroundElement>
+        </div>
+        <div className="cmds-spacing--outer">
+            <BackgroundElement>Outer Spacing (base)</BackgroundElement>
         </div>
     </div>
 ));
