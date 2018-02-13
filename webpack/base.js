@@ -124,6 +124,7 @@ module.exports = function(env = 'dev') {
                     warnings: false,
                 },
             }),
+            new webpack.optimize.ModuleConcatenationPlugin()
         ],
     };
 };
