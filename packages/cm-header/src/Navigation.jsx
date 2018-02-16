@@ -26,9 +26,9 @@ const createNavigationLinks = clientId => [
         name: 'Transactional',
     },
     {
+        id: 'subscribers',
         link: '/subscribers/',
         name: 'Lists & subscribers',
-        permissionId: 'subscribers',
     },
     {
         id: 'insights',
