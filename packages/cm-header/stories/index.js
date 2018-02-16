@@ -21,6 +21,10 @@ const clients = [
 
 storiesOf('CmHeader', module).add('default', () => <CmHeader email="chrisw@campaignmonitor.com" />);
 
+storiesOf('CmHeader', module).add('direct with different active', () => <CmHeader active="automation"
+email="chrisw@campaignmonitor.com" />);
+
+
 storiesOf('CmHeader', module).add('agency', () => (
     <CmHeader accountType="agency"
         email="chrisw@campaignmonitor.com"
