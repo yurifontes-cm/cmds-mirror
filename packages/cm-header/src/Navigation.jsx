@@ -6,42 +6,39 @@ import {ACCOUNT_TYPES} from './CmHeader.constants';
 
 const createNavigationLinks = clientId => [
     {
-        active: true,
+        id: 'overview',
         link: '/',
         name: 'Overview',
-        permissionId: 'overview',
     },
     {
+        id: 'campaigns',
         link: '/campaigns/',
         name: 'Campaigns',
-        permissionId: 'campaigns',
     },
     {
+        id: 'automation',
         link: '/automation/',
         name: 'Automation',
-        permissionId: 'automation',
     },
     {
+        id: 'transactional',
         link: `/triggered/campaigns/${clientId}`,
         name: 'Transactional',
-        permissionId: 'transactional',
     },
     {
+        id: 'subscribers',
         link: '/subscribers/',
         name: 'Lists & subscribers',
-        permissionId: 'subscribers',
-        qaHook: 'lists-and-subscribers',
     },
     {
+        id: 'insights',
         link: `/insights/${clientId}/`,
         name: 'Insights',
-        permissionId: 'insights',
     },
     {
+        id: 'integrations',
         link: '/integrations/',
         name: 'App store',
-        permissionId: 'integrations',
-        qaHook: 'integrations',
     },
 ];
 
@@ -49,6 +46,7 @@ const Navigation = ({
     accountType,
     clientId,
     permissions,
+    active,
 }) => {
     return (
         <nav aria-label="Main navigation"
@@ -64,14 +62,14 @@ const Navigation = ({
                         <Logo />
                     </li>
                 )}
-                {createNavigationLinks(clientId).map(({active, name, link, permissionId, qaHook}) => (
+                {createNavigationLinks(clientId).map(({name, link, id}) => (
                     <NavigationItem
-                        active={active}
-                        enabled={permissions[permissionId]}
-                        key={permissionId}
+                        active={active === id}
+                        enabled={permissions[id]}
+                        key={id}
                         link={link}
                         name={name}
-                        qaHook={qaHook}
+                        qaHook={id}
                     />
                 ))}
             </ElementFilter>

@@ -27,6 +27,7 @@
     top: rem(100);
     transform: translateX(-50%);
     will-change: transform;
+    z-index: $cmds-g-layer-9;
 }
 
 .cmds-modal__overlay {
@@ -37,6 +38,7 @@
     position: fixed;
     top: 0;
     width: 100vw;
+    z-index: $cmds-g-layer-8;
 }
 
 .cmds-modal__header {

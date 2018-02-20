@@ -5,9 +5,9 @@
  */
 
 .cmds-progress__heading {
-    font-size: rem($cmds-g-font-size-small);
+    font-size: rem($cmds-g-font-size);
     font-weight: $cmds-g-font-weight-semi-bold;
-    margin-bottom: rem($cmds-g-spacing-2x-small);
+    margin-bottom: rem($cmds-g-spacing-x-small);
 }
 
 .cmds-progress__bar {

@@ -65,7 +65,9 @@ const SecondaryNavigationDirect = ({accountType, email, name, billingPlanSelecte
                                                 name={name}
                                             />
                                             <span className="h-hide-visually">{I18N.ASSISTANCE_TEXT}</span>
-                                            <ArrowDownIcon className="c-user-name-avatar__arrow" />
+                                            <ArrowDownIcon className="c-user-name-avatar__arrow"
+                                                size="8"
+                                            />
                                         </button>
                                         {Boolean(isActive) && (
                                             <ClickOutside callback={toggleActive}

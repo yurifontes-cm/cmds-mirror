@@ -19,6 +19,7 @@ const isLightHeader = (accountType, backgroundColor) => {
 class CmHeader extends PureComponent {
     static propTypes = {
         accountType: PropTypes.string,
+        active: PropTypes.string,
         backgroundColor: PropTypes.string,
         billingPlanId: PropTypes.string,
         billingPlanSelected: PropTypes.bool,
@@ -47,6 +48,7 @@ class CmHeader extends PureComponent {
 
     static defaultProps = {
         accountType: 'direct',
+        active: 'overview',
         backgroundColor: '#fff',
         billingPlanSelected: false,
         clients: [],
@@ -68,6 +70,7 @@ class CmHeader extends PureComponent {
     render() {
         const {
             accountType,
+            active,
             backgroundColor,
             billingPlanSelected,
             billingPlanId,
@@ -114,7 +117,9 @@ class CmHeader extends PureComponent {
                         <div className="l-container">
                             <div className="c-site-header__offset">
                                 <div className="l-grid l-grid--space-between l-grid--align-middle">
-                                    <Navigation accountType={accountType}
+                                    <Navigation
+                                        accountType={accountType}
+                                        active={active}
                                         clientId={clientId}
                                         permissions={permissions}
                                     />

@@ -1,6 +1,6 @@
 {
     "name": "@cmds/modal",
-    "version": "0.2.0",
+    "version": "1.0.0",
     "description": "",
     "main": "dist",
     "scripts": {
@@ -21,8 +21,7 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/css-internal": "^0.2.0",
-        "np": "^2.18.3",
+        "@cmds/css-internal": "^1.0.1",
         "prop-types": "^15.6.0"
     },
     "peerDependencies": {

@@ -33,7 +33,18 @@ const SpacingOuter = () => (
                 <BackgroundElement>Outer Spacing small</BackgroundElement>
             </div>
         </div>
-
+        <div>
+            <h3>Base</h3>
+            <div className="cmds-spacing--outer">
+                <BackgroundElement>Outer Spacing (base)</BackgroundElement>
+            </div>
+            <div className="cmds-spacing--outer">
+                <BackgroundElement>Outer Spacing (base)</BackgroundElement>
+            </div>
+            <div className="cmds-spacing--outer">
+                <BackgroundElement>Outer Spacing (base)</BackgroundElement>
+            </div>
+        </div>
         <div>
             <h3>Large</h3>
             <div className="cmds-spacing--outer-large">

@@ -59,15 +59,16 @@ exports[`Navigation should render direct correctly 1`] = `
           </Logo>
         </li>
         <NavigationItem
-          active={true}
+          active={false}
           enabled={true}
           key=".1:$overview"
           link="/"
           name="Overview"
+          qaHook="overview"
         >
           <li>
             <a
-              className="c-nav-main__link qa-nav-main-link-Overview is-active"
+              className="c-nav-main__link qa-nav-main-link-overview"
               href="/"
               title="Overview"
             >
@@ -78,14 +79,16 @@ exports[`Navigation should render direct correctly 1`] = `
           </li>
         </NavigationItem>
         <NavigationItem
+          active={false}
           enabled={true}
           key=".1:$campaigns"
           link="/campaigns/"
           name="Campaigns"
+          qaHook="campaigns"
         >
           <li>
             <a
-              className="c-nav-main__link qa-nav-main-link-Campaigns"
+              className="c-nav-main__link qa-nav-main-link-campaigns"
               href="/campaigns/"
               title="Campaigns"
             >
@@ -96,14 +99,16 @@ exports[`Navigation should render direct correctly 1`] = `
           </li>
         </NavigationItem>
         <NavigationItem
+          active={false}
           enabled={true}
           key=".1:$automation"
           link="/automation/"
           name="Automation"
+          qaHook="automation"
         >
           <li>
             <a
-              className="c-nav-main__link qa-nav-main-link-Automation"
+              className="c-nav-main__link qa-nav-main-link-automation"
               href="/automation/"
               title="Automation"
             >
@@ -114,14 +119,16 @@ exports[`Navigation should render direct correctly 1`] = `
           </li>
         </NavigationItem>
         <NavigationItem
+          active={false}
           enabled={true}
           key=".1:$transactional"
           link="/triggered/campaigns/123"
           name="Transactional"
+          qaHook="transactional"
         >
           <li>
             <a
-              className="c-nav-main__link qa-nav-main-link-Transactional"
+              className="c-nav-main__link qa-nav-main-link-transactional"
               href="/triggered/campaigns/123"
               title="Transactional"
             >
@@ -132,15 +139,16 @@ exports[`Navigation should render direct correctly 1`] = `
           </li>
         </NavigationItem>
         <NavigationItem
+          active={false}
           enabled={true}
           key=".1:$subscribers"
           link="/subscribers/"
           name="Lists & subscribers"
-          qaHook="lists-and-subscribers"
+          qaHook="subscribers"
         >
           <li>
             <a
-              className="c-nav-main__link qa-nav-main-link-lists-and-subscribers"
+              className="c-nav-main__link qa-nav-main-link-subscribers"
               href="/subscribers/"
               title="Lists & subscribers"
             >
@@ -151,14 +159,16 @@ exports[`Navigation should render direct correctly 1`] = `
           </li>
         </NavigationItem>
         <NavigationItem
+          active={false}
           enabled={true}
           key=".1:$insights"
           link="/insights/123/"
           name="Insights"
+          qaHook="insights"
         >
           <li>
             <a
-              className="c-nav-main__link qa-nav-main-link-Insights"
+              className="c-nav-main__link qa-nav-main-link-insights"
               href="/insights/123/"
               title="Insights"
             >
@@ -169,6 +179,7 @@ exports[`Navigation should render direct correctly 1`] = `
           </li>
         </NavigationItem>
         <NavigationItem
+          active={false}
           enabled={true}
           key=".1:$integrations"
           link="/integrations/"
@@ -252,14 +263,16 @@ exports[`Navigation should render permissions correctly 1`] = `
           </Logo>
         </li>
         <NavigationItem
+          active={false}
           enabled={true}
           key=".1:$campaigns"
           link="/campaigns/"
           name="Campaigns"
+          qaHook="campaigns"
         >
           <li>
             <a
-              className="c-nav-main__link qa-nav-main-link-Campaigns"
+              className="c-nav-main__link qa-nav-main-link-campaigns"
               href="/campaigns/"
               title="Campaigns"
             >
@@ -270,14 +283,16 @@ exports[`Navigation should render permissions correctly 1`] = `
           </li>
         </NavigationItem>
         <NavigationItem
+          active={false}
           enabled={true}
           key=".1:$automation"
           link="/automation/"
           name="Automation"
+          qaHook="automation"
         >
           <li>
             <a
-              className="c-nav-main__link qa-nav-main-link-Automation"
+              className="c-nav-main__link qa-nav-main-link-automation"
               href="/automation/"
               title="Automation"
             >
@@ -288,15 +303,16 @@ exports[`Navigation should render permissions correctly 1`] = `
           </li>
         </NavigationItem>
         <NavigationItem
+          active={false}
           enabled={true}
           key=".1:$subscribers"
           link="/subscribers/"
           name="Lists & subscribers"
-          qaHook="lists-and-subscribers"
+          qaHook="subscribers"
         >
           <li>
             <a
-              className="c-nav-main__link qa-nav-main-link-lists-and-subscribers"
+              className="c-nav-main__link qa-nav-main-link-subscribers"
               href="/subscribers/"
               title="Lists & subscribers"
             >
@@ -307,14 +323,16 @@ exports[`Navigation should render permissions correctly 1`] = `
           </li>
         </NavigationItem>
         <NavigationItem
+          active={false}
           enabled={true}
           key=".1:$insights"
           link="/insights/123/"
           name="Insights"
+          qaHook="insights"
         >
           <li>
             <a
-              className="c-nav-main__link qa-nav-main-link-Insights"
+              className="c-nav-main__link qa-nav-main-link-insights"
               href="/insights/123/"
               title="Insights"
             >
@@ -325,6 +343,7 @@ exports[`Navigation should render permissions correctly 1`] = `
           </li>
         </NavigationItem>
         <NavigationItem
+          active={false}
           enabled={true}
           key=".1:$integrations"
           link="/integrations/"

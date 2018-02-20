@@ -22,6 +22,12 @@ const SpacingInner = () => (
         </BackgroundElement>
 
         <BackgroundElement>
+            <div className="cmds-spacing--inner">
+                <BorderElement>Inner (base)</BorderElement>
+            </div>
+        </BackgroundElement>
+
+        <BackgroundElement>
             <div className="cmds-spacing--inner-large">
                 <BorderElement>Inner large</BorderElement>
             </div>

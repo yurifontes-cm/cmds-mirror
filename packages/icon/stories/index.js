@@ -11,6 +11,7 @@ import {
     CaretIcon,
     CloseCircleIcon,
     CloseIcon,
+    DownloadIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
@@ -227,6 +228,41 @@ storiesOf('CloseCircleIcon', module).add('All sizes', () => (
             <div style={sizeStyle}>64</div>
             <div>
                 <CloseCircleIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
+storiesOf('DownloadIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <DownloadIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <DownloadIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <DownloadIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <DownloadIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <DownloadIcon size="64" />
             </div>
         </div>
     </div>
