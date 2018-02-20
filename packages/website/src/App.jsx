@@ -149,6 +149,14 @@ const App = () => (
                 </div>
                 <ul className="c-navigation">
                     <li>
+                        <div className="c-navigation__heading">Design</div>
+                        <ul>
+                            <li className="c-navigation__item target">
+                                <Link to="/color">Color</Link>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
                         <div className="c-navigation__heading">Components</div>
                         <ul>
                             {docs.map((x, index) => {
@@ -160,14 +168,6 @@ const App = () => (
                                     </li>
                                 );
                             })}
-                        </ul>
-                    </li>
-                    <li>
-                        <div className="c-navigation__heading">Design</div>
-                        <ul>
-                            <li className="c-navigation__item target">
-                                <Link to="/color">Color</Link>
-                            </li>
                         </ul>
                     </li>
                 </ul>
