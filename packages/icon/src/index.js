@@ -16,6 +16,9 @@ export {CloseCircleIcon};
 import {CloseIcon} from './CloseIcon';
 export {CloseIcon};
 
+import {DownloadIcon} from './DownloadIcon';
+export {DownloadIcon};
+
 import {Icon} from './Icon';
 export {Icon};
 
