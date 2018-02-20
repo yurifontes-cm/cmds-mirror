@@ -1,3 +1,7 @@
+#### 3.1.0
+
+* Added download icon
+
 #### 1.2.0
 
 * Icon now have base Icon component which is available to use
