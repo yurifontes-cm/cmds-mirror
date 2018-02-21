@@ -132,11 +132,6 @@ pre[class*='language-'] {
         margin-bottom: 1.5rem;
         margin-top: 1.5rem;
     }
-
-    ul {
-        list-style-type: disc;
-        margin-left: 1rem;
-    }
 }
 
 .c-section {
@@ -158,6 +153,11 @@ pre[class*='language-'] {
 
 .c-section--description p {
     margin-bottom: 1rem;
+}
+
+.c-section--description ul {
+    list-style-type: disc;
+    margin-left: 1.5rem;
 }
 
 .c-section--description code,

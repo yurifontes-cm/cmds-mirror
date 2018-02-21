@@ -290,7 +290,7 @@ class Color extends PureComponent {
         return (
             <div className="c-content">
                 <div className="c-details">
-                    <div className="c-section c-intro">
+                    <div className="c-section c-section--description">
                         <h1>Colour</h1>
                         <p>Colour variations with its hex, rgba and hsla values.</p>
                         <p>
@@ -341,7 +341,7 @@ class Color extends PureComponent {
                                                 style={{backgroundColor: `#${colorVal.hex}`}}
                                             />
                                             <div className="c-color__details">
-                                                <ul>
+                                                <ul className="c-color__details-list">
                                                     <li>
                                                         <div className="c-color__label">SASS Variable</div>
                                                         <div>
