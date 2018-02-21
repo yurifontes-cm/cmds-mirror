@@ -14,8 +14,11 @@ const defaultText =
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
 const renderProps = props => {
     return (
-        <div>
-            <h1 id="props">
+        <React.Fragment>
+            <h1
+                className="cmds-heading-headline--large"
+                id="props"
+            >
                 <a className="c-anchor-link"
                     href="#props"
                 >
@@ -26,10 +29,10 @@ const renderProps = props => {
                 <Table>
                     <thead>
                         <tr>
-                            <Th>Name</Th>
+                            <Th style={{width: '25%'}}>Name</Th>
                             <Th>Type</Th>
                             <Th>Default</Th>
-                            <Th>Description</Th>
+                            <Th style={{width: '40%'}}>Description</Th>
                         </tr>
                     </thead>
                     <tbody>
@@ -38,7 +41,7 @@ const renderProps = props => {
 
                             return (
                                 <tr key={`tr-${index}`}>
-                                    <Td>
+                                    <Td style={{width: '25%'}}>
                                         <code>{`${key} `}</code>
                                         {required && <span className="c-props--required">required</span>}
                                     </Td>
@@ -57,7 +60,7 @@ const renderProps = props => {
                     </tbody>
                 </Table>
             </div>
-        </div>
+        </React.Fragment>
     );
 };
 
@@ -72,8 +75,8 @@ const Content = data => {
     return (
         <div className="c-content">
             <div className="c-details">
-                <div className="c-section c-section--description">
-                    <h1>
+                <div className="c-section c-section--description cmds-spacing--auto-large">
+                    <h1 className="cmds-heading-headline--large">
                         <a className="c-anchor-link"
                             href={`/${folderName}`}
                         >
@@ -95,7 +98,10 @@ const Content = data => {
                             Github
                         </a>
                     </div>
-                    <h2 id="changelog">
+                    <h2
+                        className="cmds-heading-title"
+                        id="changelog"
+                    >
                         <a className="c-anchor-link"
                             href="#changelog"
                         >
@@ -105,7 +111,10 @@ const Content = data => {
                     {<ChangelogPanel source={changelog} />}
                 </div>
                 <div className="c-section">
-                    <h1 id="examples">
+                    <h1
+                        className="cmds-heading-headline--large"
+                        id="examples"
+                    >
                         <a className="c-anchor-link"
                             href="#examples"
                         >
@@ -118,7 +127,7 @@ const Content = data => {
                         />);
                     })}
                 </div>
-                <div className="c-section c-section--properties">
+                <div className="c-section c-section--properties cmds-spacing--auto-large">
                     {props && renderProps(props)}
                 </div>
             </div>

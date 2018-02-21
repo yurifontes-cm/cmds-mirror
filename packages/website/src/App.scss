@@ -114,24 +114,6 @@ pre[class*='language-'] {
         color: $primary;
         text-decoration: none;
     }
-
-    h1 {
-        font-size: rem($cmds-g-font-size-2x-large);
-        margin-bottom: 1.25rem;
-        margin-top: 0.5rem;
-    }
-
-    h2 {
-        font-size: rem($cmds-g-font-size-x-large);
-        margin-bottom: 1.25rem;
-        margin-top: 2rem;
-    }
-
-    h3 {
-        font-size: rem($cmds-g-font-size-large);
-        margin-bottom: 1.5rem;
-        margin-top: 1.5rem;
-    }
 }
 
 .c-section {
@@ -147,12 +129,8 @@ pre[class*='language-'] {
     max-width: 62.5rem; // 1000px;
 }
 
-.c-section p {
-    margin: 1.25rem 0;
-}
-
 .c-section--description p {
-    margin-bottom: 1rem;
+    margin: 1.25rem 0;
 }
 
 .c-section--description ul {
