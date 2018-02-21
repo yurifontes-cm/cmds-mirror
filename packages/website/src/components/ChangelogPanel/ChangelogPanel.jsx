@@ -45,7 +45,7 @@ class ChangelogPanel extends PureComponent {
                     <span className="c-accordion-link"
                         onClick={this.toggleAccordion}
                     >
-                        {isAccordionToggled ? '- collapse' : '+ expand'}
+                        {isAccordionToggled ? '- collapse changelog' : '+ expand changelog'}
                     </span>
                 )}
             </div>
