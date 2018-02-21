@@ -36,7 +36,8 @@ class CodeBlock extends PureComponent {
         };
 
         return (
-            <div>
+            <div className="cmds-spacing--auto">
+                <h2 className="cmds-heading-title">Example code</h2>
                 <div
                     className="c-codeblock"
                     ref={elem => (this.divElement = elem)}
