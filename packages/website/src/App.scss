@@ -169,6 +169,21 @@ pre[class*='language-'] {
     font-size: rem($cmds-g-font-size);
 }
 
+.c-changelog h4 {
+    font-weight: 500;
+    margin-top: 1rem;
+}
+
+.c-changelog h4:first-child {
+    margin-top: 0;
+}
+
+.c-changelog__content {
+    background-color: #f5f6f8;
+    border-radius: rem(3);
+    padding: 1rem;
+}
+
 .c-tag {
     display: flex;
     max-width: 25rem;
