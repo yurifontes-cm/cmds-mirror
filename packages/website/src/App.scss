@@ -108,6 +108,7 @@ pre[class*='language-'] {
     line-height: 1.7;
     margin-left: $c-nav-size;
     padding: 1rem 2rem;
+    width: 100%;
 
     .c-anchor-link {
         color: $primary;
@@ -139,7 +140,20 @@ pre[class*='language-'] {
 }
 
 .c-section {
-    margin-bottom: 2rem;
+    margin: 4rem auto;
+    max-width: 43.75rem; // 700px;
+
+    &:first-child {
+        margin-top: 2rem;
+    }
+}
+
+.c-section--wider {
+    max-width: 62.5rem; // 1000px;
+}
+
+.c-section p {
+    margin: 1.25rem 0;
 }
 
 .c-section--description p {

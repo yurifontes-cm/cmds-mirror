@@ -250,7 +250,6 @@ class Color extends PureComponent {
         // eslint-disable-next-line
         let result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hexFull);
 
-        // return `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`;
         return result;
     };
 
@@ -293,10 +292,10 @@ class Color extends PureComponent {
                 <div className="c-details">
                     <div className="c-section c-intro">
                         <h1>Colour</h1>
-                        <p>Colour variations with its hex and rgb value.</p>
+                        <p>Colour variations with its hex, rgba and hsla values.</p>
                         <p>
-                            The number colour scale works like the standard typography numbering system, lower numbers represent lighter
-                            shades of the colour, with the higher numbers representing the darker shades. Here's the scale:
+                            The number scale works like the standard typography numbering system, lower numbers represent lighter
+                            shades of the colour, with the higher numbers representing the darker shades.
                         </p>
                         <ul>
                             <li>
@@ -331,7 +330,7 @@ class Color extends PureComponent {
                             </li>
                         </ul>
                     </div>
-                    <div className="c-section">
+                    <div className="c-section c-section--wider">
                         {this.state.map(color => (
                             <React.Fragment>
                                 <h2 className="c-color__heading">{color.name}</h2>
