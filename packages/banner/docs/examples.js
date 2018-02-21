@@ -4,7 +4,7 @@ import BannerExamplesSrc from '!raw-loader!./BannerExamples.js';
 
 export const examples = [
     {
-        title: 'Banner Examples',
+        title: 'Banner appearance styles',
         render: BannerExamples,
         source: BannerExamplesSrc,
     },
