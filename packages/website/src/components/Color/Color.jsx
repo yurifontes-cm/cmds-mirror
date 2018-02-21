@@ -232,6 +232,12 @@ class Color extends PureComponent {
         ];
     }
 
+    getHexToRgb = hex => {
+        const result = this.hexToRgb(hex);
+
+        return `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}, 1`;
+    };
+
     hexToRgb = hex => {
         // Expand shorthand form (e.g. "03F") to full form (e.g. "0033FF")
         const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
@@ -244,7 +250,41 @@ class Color extends PureComponent {
         // eslint-disable-next-line
         let result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hexFull);
 
-        return `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`;
+        // return `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`;
+        return result;
+    };
+
+    hexToHsl = hex => {
+        const result = this.hexToRgb(hex);
+
+        let r = parseInt(result[1], 16);
+        let g = parseInt(result[2], 16);
+        let b = parseInt(result[3], 16);
+
+        r /= 255, g /= 255, b /= 255;
+
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        let h, s, l = (max + min) / 2;
+
+        if (max === min) {
+            h = s = 0;
+        } else {
+            const d = max - min;
+
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+
+            switch (max) {
+                case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                case g: h = (b - r) / d + 2; break;
+                case b: h = (r - g) / d + 4; break;
+                default: console.log('Something went wrong');
+            }
+
+            h /= 6;
+        }
+
+        return `${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%, 1`;
     };
 
     render() {
@@ -315,8 +355,12 @@ class Color extends PureComponent {
                                                         <div>#{colorVal.hex}</div>
                                                     </li>
                                                     <li>
-                                                        <div className="c-color__label">RGB</div>
-                                                        <div>{this.hexToRgb(colorVal.hex)}</div>
+                                                        <div className="c-color__label">RGBa</div>
+                                                        <div>{this.getHexToRgb(colorVal.hex)}</div>
+                                                    </li>
+                                                    <li>
+                                                        <div className="c-color__label">HSLa</div>
+                                                        <div>{this.hexToHsl(colorVal.hex)}</div>
                                                     </li>
                                                 </ul>
                                             </div>
