@@ -21,8 +21,8 @@ class ModalFlavours extends React.PureComponent {
         ];
 
         return (
-            <div>
-                <h2>Default</h2>
+            <React.Fragment>
+                <h2 className="cmds-heading-title">Default</h2>
                 <Button onClick={this.toggleActive}>Open modal dialog</Button>
                 {this.state.isActive && (
                     <Modal actions={actions}
@@ -33,7 +33,7 @@ class ModalFlavours extends React.PureComponent {
                         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
                     </Modal>
                 )}
-            </div>
+            </React.Fragment>
         );
     }
 }
