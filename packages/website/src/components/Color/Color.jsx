@@ -291,7 +291,7 @@ class Color extends PureComponent {
             <div className="c-content">
                 <div className="c-details">
                     <div className="c-section c-section--description">
-                        <h1>Colour</h1>
+                        <h1 className="cmds-heading-headline--large">Colour</h1>
                         <p>Colour variations with its hex, rgba and hsla values.</p>
                         <p>
                             The number scale works like the standard typography numbering system, lower numbers represent lighter
