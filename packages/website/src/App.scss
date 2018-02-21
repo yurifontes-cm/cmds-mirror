@@ -116,6 +116,20 @@ pre[class*='language-'] {
     }
 }
 
+.c-section--description {
+    h2 {
+        font-size: rem($cmds-g-font-size-x-large);
+        margin-bottom: 1.25rem;
+        margin-top: 2rem;
+    }
+
+    h3 {
+        font-size: rem($cmds-g-font-size-large);
+        margin-bottom: 1.5rem;
+        margin-top: 1.5rem;
+    }
+}
+
 .c-section {
     margin: 4rem auto;
     max-width: 43.75rem; // 700px;
