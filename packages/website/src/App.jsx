@@ -68,8 +68,14 @@ const Content = data => {
     // Set placeholder docs here later instead of empty array
     const {description, folderName, name, props} = data;
     const examples = data.example ? require(`../../${folderName}/docs/examples.js`).examples : [];
+    const convertCase = str =>
+        str
+            .split(' ')
+            .map(word => `${word.charAt(0)}${word.slice(1)}`)
+            .join('-');
+    const formattedComponentName = convertCase(name).toLowerCase();
     const changelog = data.changelog ?
-        require(`!raw-loader!../../${name.toLowerCase()}/docs/CHANGELOG.md`) :
+        require(`!raw-loader!../../${formattedComponentName}/docs/CHANGELOG.md`) :
         'No changelog found. Please add `CHANGELOG.md` into the docs folder.';
 
     return (
