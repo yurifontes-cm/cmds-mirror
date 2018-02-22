@@ -1,0 +1,35 @@
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import './Divider.scss';
+
+class Divider extends PureComponent {
+    static propTypes = {
+        spacing: PropTypes.oneOf([
+            'small',
+            'base',
+            'large',
+            'x-large',
+            '2x-large',
+        ]),
+    };
+
+    static defaultProps = {
+        spacing: '2x-large',
+    }
+
+    render() {
+        const {spacing} = this.props;
+
+        const classList = classNames({
+            'cmds-divider': true,
+            [`cmds-divider--spacing-${spacing}`]: spacing,
+        });
+
+        return (
+            <div className={classList} />
+        );
+    }
+}
+
+export {Divider};
