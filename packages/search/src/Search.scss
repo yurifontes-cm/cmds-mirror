@@ -1,0 +1,25 @@
+@import '~@cmds/css-internal/index';
+
+/**
+ *  Search
+ */
+
+.cmds-search {
+    position: relative;
+}
+
+.cmds-search__icon {
+    color: #8e9aad;
+    height: 1.5rem;
+    left: 0.75rem;
+    pointer-events: none;
+    width: 1.5rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.cmds-search__input {
+    padding-left: 2.5rem;
+    padding-right: 3rem;
+}
