@@ -43,14 +43,3 @@
     padding-left: rem($cmds-g-spacing-x-small); // [5]
 }
 
-.cmds-radio-help-text {
-    color: $cmds-g-color-grey-700;
-    font-size: rem($cmds-g-font-size-small);
-    font-style: italic;
-    margin-top: rem($cmds-g-spacing-x-small);
-}
-
-.cmds-radio-help-text--error {
-    color: $cmds-g-color-form-validation-error;
-    font-style: $cmds-g-font-weight-normal;
-}

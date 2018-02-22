@@ -1,11 +1,25 @@
 import React from 'react';
-import {RadioExamples} from './RadioExamples';
-import radioExamplesSrc from '!raw-loader!./RadioExamples.js';
+import {RadioSingle} from './RadioSingle';
+import radioSingleSrc from '!raw-loader!./RadioSingle.js';
+import {RadioGroup} from './RadioGroup';
+import radioGroupSrc from '!raw-loader!./RadioGroup.js';
+import {RadioGroupPreSelected} from './RadioGroupPreSelected';
+import radioGroupPreSelectedSrc from '!raw-loader!./RadioGroupPreSelected.js';
 
 export const examples = [
     {
-        title: 'Radio Examples',
-        render: RadioExamples,
-        source: radioExamplesSrc,
+        title: 'Single Radio',
+        render: RadioSingle,
+        source: radioSingleSrc,
+    },
+    {
+        title: 'Radio Group',
+        render: RadioGroup,
+        source: radioGroupSrc,
+    },
+    {
+        title: 'Radio Group with pre-selected option',
+        render: RadioGroupPreSelected,
+        source: radioGroupPreSelectedSrc,
     },
 ];

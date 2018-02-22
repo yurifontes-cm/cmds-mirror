@@ -4,6 +4,10 @@ import uuid from 'uuid';
 import classNames from 'classnames';
 import './Radio.scss';
 
+/**
+ * Radio buttons are used when a list of two or more options are mutually exclusive. The user is only able to select one option.
+ */
+
 class Radio extends PureComponent {
     static propTypes = {
         /**
