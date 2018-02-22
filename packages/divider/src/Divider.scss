@@ -3,3 +3,30 @@
 /**
  *  Divider
  */
+
+.cmds-divider {
+    border-bottom: 1px solid $cmds-g-color-grey-200;
+    margin-bottom: rem($cmds-g-spacing-2x-large);
+    padding-top: rem($cmds-g-spacing-2x-large);
+}
+
+
+.cmds-divider--spacing-small {
+    margin-bottom: rem($cmds-g-spacing-small);
+    padding-top: rem($cmds-g-spacing-small);
+}
+
+.cmds-divider--spacing-base {
+    margin-bottom: rem($cmds-g-spacing);
+    padding-top: rem($cmds-g-spacing);
+}
+
+.cmds-divider--spacing-large {
+    margin-bottom: rem($cmds-g-spacing-large);
+    padding-top: rem($cmds-g-spacing-large);
+}
+
+.cmds-divider--spacing-x-large {
+    margin-bottom: rem($cmds-g-spacing-x-large);
+    padding-top: rem($cmds-g-spacing-x-large);
+}

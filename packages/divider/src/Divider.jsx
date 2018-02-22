@@ -5,23 +5,31 @@ import './Divider.scss';
 
 class Divider extends PureComponent {
     static propTypes = {
-        /** Some prop you should define and write about for documentation */
-        someProp: PropTypes.string
+        spacing: PropTypes.oneOf([
+            'small',
+            'base',
+            'large',
+            'x-large',
+            '2x-large',
+        ]),
     };
 
     static defaultProps = {
-        someProp: 'yep'
+        spacing: '2x-large',
     }
 
     render() {
-        const {children} = this.props;
-        
-        return (
-            <div>
-                {children}
-            </div>
-        )
-    }
-};
+        const {spacing} = this.props;
 
-export { Divider };
+        const classList = classNames({
+            'cmds-divider': true,
+            [`cmds-divider--spacing-${spacing}`]: spacing,
+        });
+
+        return (
+            <div className={classList} />
+        );
+    }
+}
+
+export {Divider};

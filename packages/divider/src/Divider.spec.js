@@ -1,9 +1,11 @@
-import {mount, shallow} from 'enzyme';
+import {shallow} from 'enzyme';
 import React from 'react';
-import { Divider } from './Divider';
+import {Divider} from './Divider';
 
 describe('Divider', () => {
-    it('should work', () => {
-        expect(true).toBe(true);
-    })
+    it('should render a divider with 2x spacing', () => {
+        const testComponent = shallow(<Divider />);
+
+        expect(testComponent).toMatchSnapshot();
+    });
 });
