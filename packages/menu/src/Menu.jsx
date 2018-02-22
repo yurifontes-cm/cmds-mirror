@@ -5,23 +5,43 @@ import './Menu.scss';
 
 class Menu extends PureComponent {
     static propTypes = {
-        /** Some prop you should define and write about for documentation */
-        someProp: PropTypes.string
+        className: PropTypes.string,
+        id: PropTypes.string,
+        label: PropTypes.string,
+        qaHook: PropTypes.string,
     };
 
     static defaultProps = {
-        someProp: 'yep'
-    }
+        id: 'pageMenu',
+    };
 
     render() {
-        const {children} = this.props;
-        
-        return (
-            <div>
-                {children}
-            </div>
-        )
-    }
-};
+        const {className, children, qaHook} = this.props;
 
-export { Menu };
+        const classList = classNames({
+            [`c-${className}`]: true,
+            [`qa-${className}-${qaHook}`]: qaHook,
+        });
+
+        return (
+            <nav aria-label="Menu navigation"
+                className="cmds-menu"
+                id="menu-section"
+                role="navigation"
+            >
+                <div className="cmds-spacing--auto-large">
+                    {children}
+                </div>
+            </nav>
+        );
+    }
+}
+
+export {Menu};
+
+/**
+ * Component will accept children
+ * it will style a list and its links
+ * it will not style a heading
+ * It will provide spacing if there are multiple divs
+ */
