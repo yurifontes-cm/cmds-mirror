@@ -21,11 +21,11 @@ $cmds-opacity-disabled: 0.6;
 }
 
 .cmds-search__icon {
-    color: #8e9aad;
-    height: 1.5rem;
-    left: 0.75rem;
+    color: $cmds-g-color-grey-700;
+    height: rem(24);
+    left: rem(12);
     pointer-events: none;
-    width: 1.5rem;
+    width: rem(24);
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -62,6 +62,6 @@ $cmds-opacity-disabled: 0.6;
 }
 
 .cmds-input.cmds-search__input {
-    padding-left: 2.5rem;
-    padding-right: 3rem;
+    padding-left: rem(40);
+    padding-right: rem(48);
 }
