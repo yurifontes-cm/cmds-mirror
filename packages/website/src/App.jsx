@@ -92,29 +92,6 @@ const Content = data => {
                     <div>
                         <ReactMarkdown source={`${description || defaultText}`} />
                     </div>
-                    <div className="c-tag">
-                        <label className="c-tag-label">Install: </label>
-                        <code>npm install @cmds/{folderName}</code>
-                    </div>
-                    <div className="c-tag">
-                        <label className="c-tag-label">Source: </label>
-                        <a className="c-tag-link"
-                            href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}
-                        >
-                            Github
-                        </a>
-                    </div>
-                    <h2
-                        className="cmds-heading-title"
-                        id="changelog"
-                    >
-                        <a className="c-anchor-link"
-                            href="#changelog"
-                        >
-                            Changelog
-                        </a>
-                    </h2>
-                    {<ChangelogPanel source={changelog} />}
                 </div>
                 <div className="c-section">
                     <h1
@@ -132,6 +109,43 @@ const Content = data => {
                             key={`example-${index}`}
                         />);
                     })}
+                </div>
+                <div className="c-section cmds-spacing--auto-large">
+                    <h2
+                        className="cmds-heading-headline--large"
+                        id="changelog"
+                    >
+                        <a className="c-anchor-link"
+                            href="#changelog"
+                        >
+                            Changelog
+                        </a>
+                    </h2>
+                    {<ChangelogPanel source={changelog} />}
+                </div>
+                <div className="c-section cmds-spacing--auto-large">
+                    <h2
+                        className="cmds-heading-headline--large"
+                        id="instructions"
+                    >
+                        <a className="c-anchor-link"
+                            href="#instructions"
+                        >
+                            Instructions for usage
+                        </a>
+                    </h2>
+                    <div className="c-tag">
+                        <label className="c-tag-label">Install: </label>
+                        <code>npm install @cmds/{folderName}</code>
+                    </div>
+                    <div className="c-tag">
+                        <label className="c-tag-label">Source: </label>
+                        <a className="c-tag-link"
+                            href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}
+                        >
+                            Github
+                        </a>
+                    </div>
                 </div>
                 <div className="c-section c-section--properties cmds-spacing--auto-large">
                     {props && renderProps(props)}
