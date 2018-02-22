@@ -1,9 +1,11 @@
-import {mount, shallow} from 'enzyme';
+import {shallow} from 'enzyme';
 import React from 'react';
-import { Search } from './Search';
+import {Search} from './Search';
 
 describe('Search', () => {
-    it('should work', () => {
-        expect(true).toBe(true);
-    })
+    it('should render correctly', () => {
+        const testComponent = shallow(<Search label="Standard input" />);
+
+        expect(testComponent).toMatchSnapshot();
+    });
 });
