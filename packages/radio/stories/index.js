@@ -60,11 +60,4 @@ storiesOf('Radio', module)
                 name="songs-pre-selected"
             />
         </form>
-    ))
-    .add('with error message', () => (
-        <Radio
-            errorMessage="Sorry, but that is not a valid move in Chess"
-            isInvalid={true}
-            label="Make a move"
-        />
     ));
