@@ -65,6 +65,7 @@
   "dependencies": {
     "@cmds/css-global": "^7.0.0",
     "@cmds/css-internal": "^1.0.1",
+    "@cmds/form-hint": "^2.0.0",
     "@storybook/addon-actions": "^3.2.16",
     "@storybook/addon-info": "^3.2.16",
     "@storybook/addon-links": "^3.2.16",
