@@ -1,4 +1,4 @@
-#### 2.0.0 (11 Jan 2017)
+#### 2.0.0 (11 Jan 2018)
 * CSS dependencies updated.
 
 #### 1.0.1 (28 Nov 2017)
