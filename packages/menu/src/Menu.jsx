@@ -1,27 +1,14 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
 import './Menu.scss';
 
 class Menu extends PureComponent {
     static propTypes = {
-        className: PropTypes.string,
-        id: PropTypes.string,
-        label: PropTypes.string,
-        qaHook: PropTypes.string,
-    };
-
-    static defaultProps = {
-        id: 'pageMenu',
+        children: PropTypes.node,
     };
 
     render() {
-        const {className, children, qaHook} = this.props;
-
-        const classList = classNames({
-            [`c-${className}`]: true,
-            [`qa-${className}-${qaHook}`]: qaHook,
-        });
+        const {children} = this.props;
 
         return (
             <nav aria-label="Menu navigation"

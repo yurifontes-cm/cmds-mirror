@@ -7,7 +7,7 @@
 $cmds-menu-spacing: $cmds-g-spacing;
 $cmds-menu-spacing-large: $cmds-menu-spacing * 2;
 
-.cmds-menu__link {
+.cmds-menu a {
     color: $cmds-g-color-link-secondary;
     display: block;
     margin-bottom: rem($cmds-menu-spacing);
