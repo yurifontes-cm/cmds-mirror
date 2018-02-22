@@ -16,8 +16,6 @@ class Search extends PureComponent {
         errorBlock: PropTypes.bool,
         /**  Sets the error message, dependant on isInvalid */
         errorMessage: PropTypes.string,
-        /** Visually hides the label */
-        hideLabel: PropTypes.bool,
         /** Allows you to specify an id (will override the default) */
         id: PropTypes.string,
         /** Allows the input to become focused */
@@ -41,7 +39,6 @@ class Search extends PureComponent {
             description,
             label,
             isFocused,
-            hideLabel,
             maxLength,
             id,
             isInvalid,
@@ -62,52 +59,53 @@ class Search extends PureComponent {
         };
 
         return (
-            <div
-                className={classNames(
-                    {
-                        'cmds-search': true,
-                    },
-                    className
-                )}
-            >
-                <label
-                    className={classNames({
-                        'cmds-g-visuallyhidden': hideLabel,
-                        'cmds-label': true,
-                    })}
-                    htmlFor={id}
-                >
-                    {label}
-                </label>
-                <SearchIcon className="cmds-search__icon" />
-                <div>
-                    <input
-                        aria-describedby={description || isInvalid ? `${id}-helper` : null}
-                        aria-invalid={isInvalid || null}
-                        className={classNames(
-                            {
-                                'cmds-input': true,
-                                'cmds-search__input': true,
-                                'is-invalid': isInvalid,
-                            },
-                            className
-                        )}
-                        id={id}
-                        maxLength={maxLength}
-                        type="text"
-                        {...ref}
-                        {...props}
-                    />
-                    {Boolean(description || isInvalid) && (
-                        <FormHint
-                            block={errorBlock}
-                            description={description}
-                            errorMessage={errorMessage}
-                            id={`${id}-helper`}
-                            isInvalid={isInvalid}
-                        />
+            <div>
+                <div
+                    className={classNames(
+                        {
+                            'cmds-search': true,
+                        },
+                        className
                     )}
+                >
+                    <label
+                        className={classNames({
+                            'cmds-g-visuallyhidden': true,
+                        })}
+                        htmlFor={id}
+                    >
+                        {label}
+                    </label>
+                    <SearchIcon className="cmds-search__icon" />
+                    <div>
+                        <input
+                            aria-describedby={description || isInvalid ? `${id}-helper` : null}
+                            aria-invalid={isInvalid || null}
+                            className={classNames(
+                                {
+                                    'cmds-input': true,
+                                    'cmds-search__input': true,
+                                    'is-invalid': isInvalid,
+                                },
+                                className
+                            )}
+                            id={id}
+                            maxLength={maxLength}
+                            type="text"
+                            {...ref}
+                            {...props}
+                        />
+                    </div>
                 </div>
+                {Boolean(description || isInvalid) && (
+                    <FormHint
+                        block={errorBlock}
+                        description={description}
+                        errorMessage={errorMessage}
+                        id={`${id}-helper`}
+                        isInvalid={isInvalid}
+                    />
+                )}
             </div>
         );
     }
