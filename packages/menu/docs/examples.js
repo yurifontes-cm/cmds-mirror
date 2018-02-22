@@ -1,6 +1,6 @@
 import React from 'react';
 import {MenuDisplay} from './MenuDisplay';
-import {MenuCode} from '!raw-loader!./MenuCode.js';
+import MenuCode from '!raw-loader!./MenuCode';
 
 export const examples = [
     {
