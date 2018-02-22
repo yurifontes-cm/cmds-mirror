@@ -3,28 +3,28 @@ import {Typeahead} from '../../typeahead/src';
 
 const names = ['jimmy', 'bob', 'john'];
 const BasicUsage = () => (
-    <div>
-        <h2>Normal Typeahead</h2>
+    <React.Fragment>
+        <h2 className="cmds-heading-title">Normal Typeahead</h2>
         <Typeahead hideLabel={true}
             items={names}
             onChange={() => {}}
             onSelect={() => {}}
         />
 
-        <h2>Typeahead with label</h2>
+        <h2 className="cmds-heading-title">Typeahead with label</h2>
         <Typeahead items={names}
             label="Choose your mate"
             onChange={() => {}}
             onSelect={() => {}}
         />
 
-        <h2>Typeahead with placeholder</h2>
+        <h2 className="cmds-heading-title">Typeahead with placeholder</h2>
         <Typeahead hideLabel={true}
             items={names}
             placeholder="Enter some text please..."
         />
 
-        <h2>Error Typeahead</h2>
+        <h2 className="cmds-heading-title">Error Typeahead</h2>
         <Typeahead errorMessage="I am invalid"
             hideLabel={true}
             isInvalid={true}
@@ -32,12 +32,12 @@ const BasicUsage = () => (
             items={['jimmy', 'bob', 'john']}
         />
 
-        <h2>Disabled</h2>
+        <h2 className="cmds-heading-title">Disabled</h2>
         <Typeahead hideLabel={true}
             items={names}
             items={['jimmy', 'bob', 'john']}
         />
-    </div>
+    </React.Fragment>
 );
 
 export {BasicUsage};

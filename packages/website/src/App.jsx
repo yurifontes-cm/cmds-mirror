@@ -4,7 +4,9 @@ import {docs} from './docs';
 import {ExamplePanel} from './components/ExamplePanel';
 import {ChangelogPanel} from './components/ChangelogPanel';
 import {ContentErrorBoundary} from './components/ContentErrorBoundary';
+import {Color} from './components/Color';
 import ReactMarkdown from 'react-markdown';
+import '@cmds/css-global';
 import './App.scss';
 import {Table, Th, Td} from '@cmds/table';
 
@@ -12,8 +14,11 @@ const defaultText =
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
 const renderProps = props => {
     return (
-        <div>
-            <h1 id="props">
+        <React.Fragment>
+            <h1
+                className="cmds-heading-headline--large"
+                id="props"
+            >
                 <a className="c-anchor-link"
                     href="#props"
                 >
@@ -24,10 +29,10 @@ const renderProps = props => {
                 <Table>
                     <thead>
                         <tr>
-                            <Th>Name</Th>
+                            <Th style={{width: '25%'}}>Name</Th>
                             <Th>Type</Th>
                             <Th>Default</Th>
-                            <Th>Description</Th>
+                            <Th style={{width: '40%'}}>Description</Th>
                         </tr>
                     </thead>
                     <tbody>
@@ -36,7 +41,7 @@ const renderProps = props => {
 
                             return (
                                 <tr key={`tr-${index}`}>
-                                    <Td>
+                                    <Td style={{width: '25%'}}>
                                         <code>{`${key} `}</code>
                                         {required && <span className="c-props--required">required</span>}
                                     </Td>
@@ -46,7 +51,7 @@ const renderProps = props => {
                                     <Td>
                                         <code>{(defaultValue && defaultValue.value) || '-'}</code>
                                     </Td>
-                                    <Td>
+                                    <Td style={{width: '40%'}}>
                                         <ReactMarkdown source={description} />
                                     </Td>
                                 </tr>
@@ -55,7 +60,7 @@ const renderProps = props => {
                     </tbody>
                 </Table>
             </div>
-        </div>
+        </React.Fragment>
     );
 };
 
@@ -63,15 +68,21 @@ const Content = data => {
     // Set placeholder docs here later instead of empty array
     const {description, folderName, name, props} = data;
     const examples = data.example ? require(`../../${folderName}/docs/examples.js`).examples : [];
+    const convertCase = str =>
+        str
+            .split(' ')
+            .map(word => `${word.charAt(0)}${word.slice(1)}`)
+            .join('-');
+    const formattedComponentName = convertCase(name).toLowerCase();
     const changelog = data.changelog ?
-        require(`!raw-loader!../../${name.toLowerCase()}/docs/CHANGELOG.md`) :
+        require(`!raw-loader!../../${formattedComponentName}/docs/CHANGELOG.md`) :
         'No changelog found. Please add `CHANGELOG.md` into the docs folder.';
 
     return (
         <div className="c-content">
             <div className="c-details">
-                <div className="c-section">
-                    <h1>
+                <div className="c-section c-section--description cmds-spacing--auto-large">
+                    <h1 className="cmds-heading-headline--large">
                         <a className="c-anchor-link"
                             href={`/${folderName}`}
                         >
@@ -83,27 +94,10 @@ const Content = data => {
                     </div>
                 </div>
                 <div className="c-section">
-                    <div className="c-tag">
-                        <label className="c-tag-label">Install: </label>
-                        <code>npm install @cmds/{folderName}</code>
-                    </div>
-                    <div className="c-tag">
-                        <label className="c-tag-label">Source: </label>
-                        <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>Github</a>
-                    </div>
-                </div>
-                <div className="c-section">
-                    <h1 id="changelog">
-                        <a className="c-anchor-link"
-                            href="#changelog"
-                        >
-                            Changelog
-                        </a>
-                    </h1>
-                    {<ChangelogPanel source={changelog} />}
-                </div>
-                <div className="c-section">
-                    <h1 id="examples">
+                    <h1
+                        className="cmds-heading-headline--large"
+                        id="examples"
+                    >
                         <a className="c-anchor-link"
                             href="#examples"
                         >
@@ -116,7 +110,46 @@ const Content = data => {
                         />);
                     })}
                 </div>
-                <div className="c-section">{props && renderProps(props)}</div>
+                <div className="c-section cmds-spacing--auto-large">
+                    <h2
+                        className="cmds-heading-headline--large"
+                        id="changelog"
+                    >
+                        <a className="c-anchor-link"
+                            href="#changelog"
+                        >
+                            Changelog
+                        </a>
+                    </h2>
+                    {<ChangelogPanel source={changelog} />}
+                </div>
+                <div className="c-section cmds-spacing--auto-large">
+                    <h2
+                        className="cmds-heading-headline--large"
+                        id="instructions"
+                    >
+                        <a className="c-anchor-link"
+                            href="#instructions"
+                        >
+                            Instructions for usage
+                        </a>
+                    </h2>
+                    <div className="c-tag">
+                        <label className="c-tag-label">Install: </label>
+                        <code>npm install @cmds/{folderName}</code>
+                    </div>
+                    <div className="c-tag">
+                        <label className="c-tag-label">Source: </label>
+                        <a className="c-tag-link"
+                            href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}
+                        >
+                            Github
+                        </a>
+                    </div>
+                </div>
+                <div className="c-section c-section--properties cmds-spacing--auto-large">
+                    {props && renderProps(props)}
+                </div>
             </div>
         </div>
     );
@@ -139,27 +172,43 @@ const HomeContent = () => {
 const App = () => (
     <Router>
         <div className="c-main">
-            <div className="c-nav">
-                <div className="c-nav-logo">
+            <div className="c-sidebar">
+                <div className="c-navigation__logo">
                     <Link to="/">CMDS</Link>
                 </div>
-                <ul>
-                    <div className="c-nav-sub">COMPONENTS</div>
-                    {docs.map((x, index) => {
-                        return (
-                            <li className="c-nav-item target"
-                                key={`nav-menu-${index}`}
-                            >
-                                <Link to={`/${x.folderName}`}>{x.name}</Link>
+                <ul className="c-navigation">
+                    <li>
+                        <div className="c-navigation__heading">Design</div>
+                        <ul>
+                            <li className="c-navigation__item target">
+                                <Link to="/color">Color</Link>
                             </li>
-                        );
-                    })}
+                        </ul>
+                    </li>
+                    <li>
+                        <div className="c-navigation__heading">Components</div>
+                        <ul>
+                            {docs.map((x, index) => {
+                                return (
+                                    <li className="c-navigation__item target"
+                                        key={`nav-menu-${index}`}
+                                    >
+                                        <Link to={`/${x.folderName}`}>{x.name}</Link>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </li>
                 </ul>
             </div>
 
             <Route exact={true}
                 path="/"
                 render={() => <HomeContent />}
+            />
+            <Route exact={true}
+                path="/color"
+                render={() => <Color />}
             />
             {docs.map((x, index) => {
                 return (

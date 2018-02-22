@@ -1,0 +1,198 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EditInline should hide the save button 1`] = `
+<EditInline
+  disabledCondition={false}
+  editCallback={[Function]}
+  editableText="My new Segment"
+  editableTextElement="span"
+  editableTextTitle="Yep"
+  maxLength={50}
+  onSave={[Function]}
+  showSaveButton={false}
+  textValue="Hokay"
+>
+  <div
+    className="cmds-edit-inline"
+  >
+    <div
+      className="cmds-edit-inline__content"
+    >
+      <span
+        className="cmds-edit-inline__value"
+        onClick={[Function]}
+      >
+        My new Segment
+      </span>
+      <button
+        className="cmds-edit-inline__button"
+        onClick={[Function]}
+        type="button"
+      >
+        Yep
+        <span
+          className="h-hide-visually"
+        />
+      </button>
+    </div>
+  </div>
+</EditInline>
+`;
+
+exports[`EditInline should set the min width 1`] = `
+<EditInline
+  disabledCondition={false}
+  editCallback={[Function]}
+  editableText="My new Segment"
+  editableTextElement="span"
+  editableTextTitle="Yep"
+  maxLength={50}
+  minWidth="30px"
+  onSave={[Function]}
+  showSaveButton={false}
+  textValue="Hokay"
+>
+  <div
+    className="cmds-edit-inline"
+  >
+    <div
+      className="cmds-edit-inline__content"
+    >
+      <span
+        className="cmds-edit-inline__value"
+        onClick={[Function]}
+      >
+        My new Segment
+      </span>
+      <button
+        className="cmds-edit-inline__button"
+        onClick={[Function]}
+        type="button"
+      >
+        Yep
+        <span
+          className="h-hide-visually"
+        />
+      </button>
+    </div>
+  </div>
+</EditInline>
+`;
+
+exports[`EditInline should set the min width 1`] = `
+<EditInline
+  disabledCondition={false}
+  editCallback={[Function]}
+  editableText="My new Segment"
+  editableTextElement="span"
+  editableTextTitle="Yep"
+  maxLength={50}
+  minWidth="30px"
+  onSave={[Function]}
+  showSaveButton={false}
+  textValue="Hokay"
+>
+  <div
+    className="cmds-edit-inline"
+  >
+    <div
+      className="cmds-edit-inline__content"
+    >
+      <span
+        className="cmds-edit-inline__value"
+        onClick={[Function]}
+      >
+        My new Segment
+      </span>
+      <button
+        className="cmds-edit-inline__button"
+        onClick={[Function]}
+        type="button"
+      >
+        Yep
+        <span
+          className="h-hide-visually"
+        />
+      </button>
+    </div>
+  </div>
+</EditInline>
+`;
+
+exports[`EditInline should set the textValue and editableText title 1`] = `
+<EditInline
+  disabledCondition={false}
+  editCallback={[Function]}
+  editableText="My new Segment"
+  editableTextElement="span"
+  editableTextTitle="Yep"
+  maxLength={50}
+  onSave={[Function]}
+  showSaveButton={true}
+  textValue="Hokay"
+>
+  <div
+    className="cmds-edit-inline"
+  >
+    <div
+      className="cmds-edit-inline__content"
+    >
+      <span
+        className="cmds-edit-inline__value"
+        onClick={[Function]}
+      >
+        My new Segment
+      </span>
+      <button
+        className="cmds-edit-inline__button"
+        onClick={[Function]}
+        type="button"
+      >
+        Yep
+        <span
+          className="h-hide-visually"
+        />
+      </button>
+    </div>
+  </div>
+</EditInline>
+`;
+
+exports[`EditInline should work 1`] = `
+<EditInline
+  disabledCondition={false}
+  editCallback={[Function]}
+  editableText="My new Segment"
+  editableTextElement="span"
+  editableTextTitle="Edit"
+  maxLength={50}
+  onSave={[Function]}
+  showSaveButton={true}
+  textValue="Save"
+>
+  <div
+    className="cmds-edit-inline"
+  >
+    <div
+      className="cmds-edit-inline__content"
+    >
+      <span
+        className="cmds-edit-inline__value"
+        onClick={[Function]}
+      >
+        My new Segment
+      </span>
+      <button
+        className="cmds-edit-inline__button"
+        onClick={[Function]}
+        type="button"
+      >
+        Edit
+        <span
+          className="h-hide-visually"
+        />
+      </button>
+    </div>
+  </div>
+</EditInline>
+`;

@@ -1,6 +1,6 @@
 {
     "name": "@cmds/spinner",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "",
     "main": "dist",
     "scripts": {
@@ -24,5 +24,7 @@
     "peerDependencies": {
         "react": "^16.0.0"
     },
-    "devDependencies": {}
+    "devDependencies": {
+        "@cmds/css-internal": "^0.1.2"
+    }
 }

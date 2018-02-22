@@ -5,6 +5,7 @@ import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
 import moment from 'moment';
+import 'cm-polyfill';
 import {RangeDatePicker} from '../src/index.js';
 import '../../../storybook/common.scss';
 
@@ -75,8 +76,7 @@ storiesOf('RangeDatePicker', module).add('set range', () => (
 ));
 
 storiesOf('RangeDatePicker', module).add('allow past dates', () => (
-    <RangeDatePicker
-        displayFormat="DD MM YY"
+    <RangeDatePicker displayFormat="DD MM YY"
         isOutsideRange={() => false}
         onClose={() => {}}
     />

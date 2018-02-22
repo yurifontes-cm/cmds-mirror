@@ -32,19 +32,23 @@ $ npm run prepublish
 The following will run a prepub.sh scripts from the root of the mono repo and generates
 a dist on the subpackage folder.
 
-Then you can follow up with this
-```
-$ npm version patch
-```
-to increment patch and then
-```
-$ npm publish
-```
-To publish individual packages.
 
-Avoid lerna publish as it will try to publish all the packages.
-
+### Publishing Procedure:
+- Get an LGTM on your PR
+- Make sure all the builds/tests are green on your branch
+- Merge your PR
+- Run np or `npm version {patch|minor|major}` locally to create an npm version (npm version also incrememnts the package.json)
+- Make sure to update CHANGELOG.md on your package/docs folder
+- `npm publish`
+- Push your changelog and package.json changes to master
 
 ## Documentation
 There is a package `website` in this repo which has a script that uses react-docgen to traverse through all the packages directory to find all the doc files under `packages/{mypackage}/docs/`. This will output a `docs.js` json data which is then used to populate the cmds doc website.
+
+``` 
+cd packages/website
+npm start
+```
+
+if you have any packages that you haven't installed in the repo, this will throw an error - go to the appropriate package and npm install (or lerna bootstrap should do the same for all packages)
 

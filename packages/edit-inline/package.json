@@ -1,6 +1,6 @@
 {
     "name": "@cmds/edit-inline",
-    "version": "1.1.0",
+    "version": "3.0.0",
     "description": "",
     "main": "dist",
     "scripts": {
@@ -21,7 +21,7 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/button": "^1.1.0",
+        "@cmds/button": "^3.1.1",
         "@cmds/click-outside": "^1.1.0"
     },
     "peerDependencies": {

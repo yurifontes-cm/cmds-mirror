@@ -1,7 +1,7 @@
 import React from 'react';
 
 import {storiesOf} from '@storybook/react';
-
+import 'cm-polyfill';
 import '../../../storybook/common.scss';
 
 import {
@@ -11,10 +11,14 @@ import {
     CaretIcon,
     CloseCircleIcon,
     CloseIcon,
+    DownloadIcon,
     RemoveIcon,
     ResetIcon,
-    SearchIcon
+    SearchIcon,
+    TickIcon,
 } from '../src/index.js';
+
+import {Button} from '../../button/src/Button';
 
 const sizeStyle = {fontFamily: 'Helvetica Neue, Arial, Helvetica, sans-serif', marginBottom: '0.5rem', textAlign: 'center'};
 const iconContainerStyle = {display: 'flex', justifyContent: 'space-between', maxWidth: '300px'};
@@ -229,6 +233,41 @@ storiesOf('CloseCircleIcon', module).add('All sizes', () => (
     </div>
 ));
 
+storiesOf('DownloadIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <DownloadIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <DownloadIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <DownloadIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <DownloadIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <DownloadIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
 storiesOf('RemoveIcon', module).add('All sizes', () => (
     <div style={iconContainerStyle}>
         <div>
@@ -332,4 +371,46 @@ storiesOf('SearchIcon', module).add('All sizes', () => (
             </div>
         </div>
     </div>
+));
+
+class TickContainer extends React.PureComponent {
+    constructor() {
+        super();
+        this.state = {
+            isActive: false,
+        };
+    }
+
+    toggleActive = () => {
+        this.setState(state => ({isActive: !state.isActive}));
+    };
+
+    render() {
+        const {children: render} = this.props;
+
+        return render({
+            isActive: this.state.isActive,
+            toggleActive: this.toggleActive,
+        });
+    }
+}
+
+storiesOf('TickIcon', module).add('Default', () => <TickIcon isActive={true} size="32" />);
+
+storiesOf('TickIcon', module).add('Interactive', () => (
+    <TickContainer>
+        {({isActive, toggleActive}) => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div style={{color: '#70a438'}}>
+                        <TickIcon isActive={isActive} size="32" />
+                        <div>
+                            <Button onClick={toggleActive}>Activate</Button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        )}
+    </TickContainer>
 ));

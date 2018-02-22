@@ -16,11 +16,11 @@ const i18n = {
     },
 };
 
-const getButtonText = isSaving => {
+export const getButtonText = isSaving => {
     return !isSaving ? i18n['en-us'].save : i18n['en-us'].saving;
 };
 
-const getInputText = (localText, editableText) => {
+export const getInputText = (localText, editableText) => {
     return localText !== null ? localText : editableText;
 };
 
@@ -207,7 +207,7 @@ class EditInline extends PureComponent {
                             >
                                 <div className="cmds-edit-inline__pseudo-fieldset">
                                     <fieldset>
-                                        <legend className="cmds-edit-inline__legend visuallyhidden">Edit name</legend>
+                                        <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">Edit name</legend>
 
                                         <input
                                             {...props}

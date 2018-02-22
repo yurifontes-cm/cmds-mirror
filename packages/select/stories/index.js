@@ -3,7 +3,7 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
-
+import 'cm-polyfill';
 import '../../../storybook/common.scss';
 
 import {Select} from '../src/index.js';
@@ -21,7 +21,6 @@ storiesOf('Select', module).add('Basic', () => (
 storiesOf('Select', module).add('with a disabled option', () => (
     <div className="example">
         <Select>
-            <option disabled={true}>Select...</option>
             <option>wat</option>
             <option>hokay</option>
         </Select>
@@ -31,7 +30,6 @@ storiesOf('Select', module).add('with a disabled option', () => (
 storiesOf('Select', module).add('disabled select box', () => (
     <div className="example">
         <Select disabled={true}>
-            <option disabled={true}>Select...</option>
             <option selected={true}>wat</option>
             <option>hokay</option>
         </Select>
@@ -66,7 +64,6 @@ storiesOf('Select', module).add('with a defaultValue', () => (
 storiesOf('Select', module).add('with a hidden label', () => (
     <div className="example">
         <Select hideLabel={true}>
-            <option disabled={true}>Select...</option>
             <option selected={true}>wat</option>
             <option>hokay</option>
         </Select>
@@ -88,7 +85,6 @@ storiesOf('Select', module).add('with a validation error', () => (
         <Select errorMessage="this is really invalid"
             isInvalid={true}
         >
-            <option disabled={true}>Select...</option>
             <option selected={true}>wat</option>
             <option>hokay</option>
         </Select>
@@ -97,10 +93,10 @@ storiesOf('Select', module).add('with a validation error', () => (
 
 storiesOf('Select', module).add('with errorplacement absolute', () => (
     <div className="example">
-        <Select errorPlacement="absolute" errorMessage="this is really invalid"
+        <Select errorMessage="this is really invalid"
+            errorPlacement="absolute"
             isInvalid={true}
         >
-            <option disabled={true}>Select...</option>
             <option selected={true}>wat</option>
             <option>hokay</option>
         </Select>

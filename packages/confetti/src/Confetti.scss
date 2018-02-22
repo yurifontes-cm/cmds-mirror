@@ -1,0 +1,11 @@
+@import '~@cmds/css-internal/index';
+
+/**
+ *  Confetti
+ */
+.c-confetti {
+  left: 0;
+  position: absolute;
+  top: 0;
+  z-index: -1;
+}

@@ -1,0 +1,47 @@
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import './Banner.scss';
+
+/**
+ * The banner is a box, usually with a background and border colour, that is colour coded based on its purpose. Blue generally represents
+ * information, whereas green is often displayed following a successful action.
+ */
+
+class Banner extends PureComponent {
+    static propTypes = {
+        /**
+         * Adds styling to the banner.
+         */
+        appearance: PropTypes.oneOf(['info', 'success']),
+        /**
+         * Child elements.
+         */
+        children: PropTypes.node.isRequired,
+    };
+
+    render() {
+        const {
+            appearance,
+            children,
+            className,
+        } = this.props;
+
+        const classList = classNames({
+            'cmds-banner': true,
+            [`cmds-banner--${appearance}`]: appearance,
+        }, className);
+
+        return (
+            <div
+                aria-live="polite"
+                className={classList}
+                role="alert"
+            >
+                {children}
+            </div>
+        );
+    }
+}
+
+export {Banner};

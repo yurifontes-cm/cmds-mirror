@@ -3,7 +3,7 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
-
+import 'cm-polyfill';
 import '../../../storybook/common.scss';
 
 import {Button} from '../src/Button';
@@ -61,6 +61,7 @@ storiesOf('Button', module)
         </Button>
     ))
     .add('Button with link style', () => <Button appearance="link">I look like a link but actually button.</Button>)
+    .add('Button with secondary link style', () => <Button appearance="link-secondary">I look like a link but actually button.</Button>)
     .add('Button with link style but disabled', () => (
         <Button appearance="link"
             isDisabled="true"

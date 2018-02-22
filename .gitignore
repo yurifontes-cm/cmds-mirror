@@ -2,7 +2,6 @@ node_modules
 dist
 
 # CMDS css output files
-packages/css-core/cmds.css
 
 # Logs
 logs

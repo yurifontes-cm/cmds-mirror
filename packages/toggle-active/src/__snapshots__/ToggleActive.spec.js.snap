@@ -1,0 +1,19 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ToggleActive should work 1`] = `
+<ToggleActive>
+  <div>
+    <button
+      onClick={[Function]}
+      style={
+        Object {
+          "background": "#333",
+          "color": "#fff",
+        }
+      }
+    >
+      Toggle
+    </button>
+  </div>
+</ToggleActive>
+`;

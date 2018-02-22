@@ -3,7 +3,7 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
-
+import 'cm-polyfill';
 import {ClickOutside} from '../src/index.js';
 
 class VisibilityContainer extends React.PureComponent {
@@ -53,7 +53,27 @@ storiesOf('ClickOutside', module).add('Exclude an id', () => (
                 <button id="yep">Clicking me shouldn't close it</button>
                 {isActive && (
                     <ClickOutside callback={toggleActive}
-                        excludeId="yep"
+                        excludeIds={['yep']}
+                    >
+                        <div style={{padding: '1rem', border: '1px solid #ccc', maxWidth: '200px'}}>I am visible</div>
+                    </ClickOutside>
+                )}
+            </div>
+        )}
+    </VisibilityContainer>
+));
+
+storiesOf('ClickOutside', module).add('Exclude an id (complex)', () => (
+    <VisibilityContainer>
+        {({isActive, toggleActive}) => (
+            <div>
+                <button onClick={toggleActive}>Toggle active</button>
+                <button id="yep">
+                    <span id="nope">Clicking me shouldn't close it</span>
+                </button>
+                {isActive && (
+                    <ClickOutside callback={toggleActive}
+                        excludeIds={['yep']}
                     >
                         <div style={{padding: '1rem', border: '1px solid #ccc', maxWidth: '200px'}}>I am visible</div>
                     </ClickOutside>

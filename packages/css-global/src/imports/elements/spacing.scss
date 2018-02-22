@@ -10,6 +10,10 @@
     padding: rem($cmds-g-spacing-small);
 }
 
+.cmds-spacing--inner {
+    padding: rem($cmds-g-spacing);
+}
+
 .cmds-spacing--inner-large {
     padding: rem($cmds-g-spacing-large);
 }
@@ -44,6 +48,10 @@
 
 .cmds-spacing--outer-small {
     margin-bottom: rem($cmds-g-spacing-small);
+}
+
+.cmds-spacing--outer {
+    margin-bottom: rem($cmds-g-spacing);
 }
 
 .cmds-spacing--outer-large {

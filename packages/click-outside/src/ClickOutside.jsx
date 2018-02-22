@@ -2,7 +2,6 @@ import React, {Component} from 'react';
 import PropTypes from 'prop-types';
 
 class ClickOutside extends Component {
-
     static propTypes = {
         /**
          * A callback function that is triggered from a child component.
@@ -16,7 +15,7 @@ class ClickOutside extends Component {
          * Exclude an element from firing the callback by passing in its id.
          * Useful if you have something else that you don't want to immediately close the element
          */
-        excludeId: PropTypes.string,
+        excludeIds: PropTypes.arrayOf(PropTypes.string),
     };
 
     static defaultProps = {
@@ -34,9 +33,13 @@ class ClickOutside extends Component {
     }
 
     invokeCallback = e => {
-        const {callback, excludeId} = this.props;
+        const {callback, excludeIds = []} = this.props;
 
-        if (e.target && e.target.id === excludeId) {
+        const {target} = e;
+
+        const hasExcludedId = excludeIds.some(id => target.closest(`#${id}`));
+
+        if (hasExcludedId) {
             return undefined;
         }
 

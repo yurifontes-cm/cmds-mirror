@@ -1,6 +1,6 @@
 {
     "name": "@cmds/form-hint",
-    "version": "1.1.0",
+    "version": "2.0.0",
     "description": "",
     "main": "dist",
     "scripts": {
@@ -12,7 +12,7 @@
     "files": [
         "dist"
     ],
-    "cmds:component": "form-hint",
+    "component": "form-hint",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",
@@ -25,8 +25,5 @@
     },
     "peerDependencies": {
         "react": "^16.0.0"
-    },
-    "devDependencies": {
-        "@cmds/css-core": "^1.1.0"
     }
 }

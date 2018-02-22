@@ -6,7 +6,10 @@
 
 .c-example-title {
     border-bottom: 1px solid $cmds-g-color-grey-400;
+    font-weight: 500;
+    font-size: rem($cmds-g-font-size-x-large);
     margin-bottom: 1rem;
+    margin-top: 1rem;
 }
 
 .c-example-content {

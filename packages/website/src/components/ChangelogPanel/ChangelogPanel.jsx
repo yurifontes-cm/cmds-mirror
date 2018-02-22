@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import ReactMarkdown from 'react-markdown';
 import './ChangelogPanel.scss';
 
-const MAX_CHANGELOG_HEIGHT = 100;
+const MAX_CHANGELOG_HEIGHT = 150;
 
 class ChangelogPanel extends PureComponent {
     constructor(props) {
@@ -33,15 +33,19 @@ class ChangelogPanel extends PureComponent {
         };
 
         return (
-            <div ref={elem => (this.divElement = elem)}>
-                <div style={contentStyle}>
+            <div className="c-changelog"
+                ref={elem => (this.divElement = elem)}
+            >
+                <div className="c-changelog__content"
+                    style={contentStyle}
+                >
                     <ReactMarkdown source={source} />
                 </div>
                 {height >= MAX_CHANGELOG_HEIGHT && (
                     <span className="c-accordion-link"
                         onClick={this.toggleAccordion}
                     >
-                        {isAccordionToggled ? '-' : '+'}
+                        {isAccordionToggled ? '- collapse changelog' : '+ expand changelog'}
                     </span>
                 )}
             </div>

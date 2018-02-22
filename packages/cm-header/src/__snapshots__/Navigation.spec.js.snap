@@ -1,0 +1,369 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Navigation should render direct correctly 1`] = `
+<Navigation
+  accountType="direct"
+  clientId="123"
+  name="Chris"
+  permissions={
+    Object {
+      "automation": true,
+      "campaigns": true,
+      "insights": true,
+      "integrations": true,
+      "overview": true,
+      "subscribers": true,
+      "transactional": true,
+    }
+  }
+>
+  <nav
+    aria-label="Main navigation"
+    className="l-grid__item"
+  >
+    <t
+      Tag="ul"
+      className="c-nav-main"
+      filterProp="enabled"
+      id="main-nav"
+    >
+      <ul
+        className="c-nav-main"
+        id="main-nav"
+      >
+        <li
+          key=".0"
+        >
+          <Logo>
+            <a
+              className="c-site-logo"
+              href="/"
+              rel="home"
+            >
+              <svg
+                height="14"
+                viewBox="0 0 22 14"
+                width="22"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g
+                  fill="#fff"
+                  fillRule="evenodd"
+                >
+                  <path
+                    d="M21.77.344c-.264-.355-.783-.442-1.16-.193L.157 13.64c.15.2.4.334.682.333h20.248c.46 0 .834-.35.834-.785V.782c-.003-.152-.052-.304-.15-.438M1.32.15C.942-.097.423-.01.158.344.058.477.01.63.008.78v12.43L9.745 5.7 1.32.15"
+                  />
+                </g>
+              </svg>
+            </a>
+          </Logo>
+        </li>
+        <NavigationItem
+          active={false}
+          enabled={true}
+          key=".1:$overview"
+          link="/"
+          name="Overview"
+          qaHook="overview"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-nav-main-link-overview"
+              href="/"
+              title="Overview"
+            >
+              <span>
+                Overview
+              </span>
+            </a>
+          </li>
+        </NavigationItem>
+        <NavigationItem
+          active={false}
+          enabled={true}
+          key=".1:$campaigns"
+          link="/campaigns/"
+          name="Campaigns"
+          qaHook="campaigns"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-nav-main-link-campaigns"
+              href="/campaigns/"
+              title="Campaigns"
+            >
+              <span>
+                Campaigns
+              </span>
+            </a>
+          </li>
+        </NavigationItem>
+        <NavigationItem
+          active={false}
+          enabled={true}
+          key=".1:$automation"
+          link="/automation/"
+          name="Automation"
+          qaHook="automation"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-nav-main-link-automation"
+              href="/automation/"
+              title="Automation"
+            >
+              <span>
+                Automation
+              </span>
+            </a>
+          </li>
+        </NavigationItem>
+        <NavigationItem
+          active={false}
+          enabled={true}
+          key=".1:$transactional"
+          link="/triggered/campaigns/123"
+          name="Transactional"
+          qaHook="transactional"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-nav-main-link-transactional"
+              href="/triggered/campaigns/123"
+              title="Transactional"
+            >
+              <span>
+                Transactional
+              </span>
+            </a>
+          </li>
+        </NavigationItem>
+        <NavigationItem
+          active={false}
+          enabled={true}
+          key=".1:$subscribers"
+          link="/subscribers/"
+          name="Lists & subscribers"
+          qaHook="subscribers"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-nav-main-link-subscribers"
+              href="/subscribers/"
+              title="Lists & subscribers"
+            >
+              <span>
+                Lists & subscribers
+              </span>
+            </a>
+          </li>
+        </NavigationItem>
+        <NavigationItem
+          active={false}
+          enabled={true}
+          key=".1:$insights"
+          link="/insights/123/"
+          name="Insights"
+          qaHook="insights"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-nav-main-link-insights"
+              href="/insights/123/"
+              title="Insights"
+            >
+              <span>
+                Insights
+              </span>
+            </a>
+          </li>
+        </NavigationItem>
+        <NavigationItem
+          active={false}
+          enabled={true}
+          key=".1:$integrations"
+          link="/integrations/"
+          name="App store"
+          qaHook="integrations"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-nav-main-link-integrations"
+              href="/integrations/"
+              title="App store"
+            >
+              <span>
+                App store
+              </span>
+            </a>
+          </li>
+        </NavigationItem>
+      </ul>
+    </t>
+  </nav>
+</Navigation>
+`;
+
+exports[`Navigation should render permissions correctly 1`] = `
+<Navigation
+  accountType="direct"
+  clientId="123"
+  name="Chris"
+  permissions={
+    Object {
+      "automation": true,
+      "campaigns": true,
+      "insights": true,
+      "integrations": true,
+      "overview": false,
+      "subscribers": true,
+      "transactional": false,
+    }
+  }
+>
+  <nav
+    aria-label="Main navigation"
+    className="l-grid__item"
+  >
+    <t
+      Tag="ul"
+      className="c-nav-main"
+      filterProp="enabled"
+      id="main-nav"
+    >
+      <ul
+        className="c-nav-main"
+        id="main-nav"
+      >
+        <li
+          key=".0"
+        >
+          <Logo>
+            <a
+              className="c-site-logo"
+              href="/"
+              rel="home"
+            >
+              <svg
+                height="14"
+                viewBox="0 0 22 14"
+                width="22"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g
+                  fill="#fff"
+                  fillRule="evenodd"
+                >
+                  <path
+                    d="M21.77.344c-.264-.355-.783-.442-1.16-.193L.157 13.64c.15.2.4.334.682.333h20.248c.46 0 .834-.35.834-.785V.782c-.003-.152-.052-.304-.15-.438M1.32.15C.942-.097.423-.01.158.344.058.477.01.63.008.78v12.43L9.745 5.7 1.32.15"
+                  />
+                </g>
+              </svg>
+            </a>
+          </Logo>
+        </li>
+        <NavigationItem
+          active={false}
+          enabled={true}
+          key=".1:$campaigns"
+          link="/campaigns/"
+          name="Campaigns"
+          qaHook="campaigns"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-nav-main-link-campaigns"
+              href="/campaigns/"
+              title="Campaigns"
+            >
+              <span>
+                Campaigns
+              </span>
+            </a>
+          </li>
+        </NavigationItem>
+        <NavigationItem
+          active={false}
+          enabled={true}
+          key=".1:$automation"
+          link="/automation/"
+          name="Automation"
+          qaHook="automation"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-nav-main-link-automation"
+              href="/automation/"
+              title="Automation"
+            >
+              <span>
+                Automation
+              </span>
+            </a>
+          </li>
+        </NavigationItem>
+        <NavigationItem
+          active={false}
+          enabled={true}
+          key=".1:$subscribers"
+          link="/subscribers/"
+          name="Lists & subscribers"
+          qaHook="subscribers"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-nav-main-link-subscribers"
+              href="/subscribers/"
+              title="Lists & subscribers"
+            >
+              <span>
+                Lists & subscribers
+              </span>
+            </a>
+          </li>
+        </NavigationItem>
+        <NavigationItem
+          active={false}
+          enabled={true}
+          key=".1:$insights"
+          link="/insights/123/"
+          name="Insights"
+          qaHook="insights"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-nav-main-link-insights"
+              href="/insights/123/"
+              title="Insights"
+            >
+              <span>
+                Insights
+              </span>
+            </a>
+          </li>
+        </NavigationItem>
+        <NavigationItem
+          active={false}
+          enabled={true}
+          key=".1:$integrations"
+          link="/integrations/"
+          name="App store"
+          qaHook="integrations"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-nav-main-link-integrations"
+              href="/integrations/"
+              title="App store"
+            >
+              <span>
+                App store
+              </span>
+            </a>
+          </li>
+        </NavigationItem>
+      </ul>
+    </t>
+  </nav>
+</Navigation>
+`;

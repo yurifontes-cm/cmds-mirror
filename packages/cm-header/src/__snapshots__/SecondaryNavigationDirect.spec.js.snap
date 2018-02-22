@@ -1,0 +1,98 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SecondaryNavigationDirect should render correctly 1`] = `
+<SecondaryNavigationDirect
+  accountType="direct"
+  billingPlanId="123"
+  billingPlanSelected={true}
+  email="blackhole@myemail.com"
+  name="bob"
+>
+  <nav
+    aria-label="Sub navigation"
+    className="l-grid__item"
+    role="navigation"
+  >
+    <ul
+      className="c-nav-main c-nav-main--sub"
+    >
+      <li>
+        <a
+          className="c-nav-main__link c-nav-main__link--double-right-spacing qa-drop-down-menu-list-link-help"
+          href="/help-doc/campus-home"
+          rel="noopener"
+          target="_blank"
+        >
+          Help
+        </a>
+      </li>
+      <li>
+        <div
+          className="c-drop-down-menu-container js-menu-button"
+        >
+          <t>
+            <div>
+              <button
+                aria-haspopup="true"
+                className="c-drop-down-menu-container__trigger c-user-name-avatar"
+                id="menu-button"
+                onClick={[Function]}
+              >
+                <Avatar
+                  email="blackhole@myemail.com"
+                  name="bob"
+                >
+                  <strong
+                    className="c-user-name-avatar__name"
+                  >
+                    bob
+                  </strong>
+                  <span
+                    className="c-user-name-avatar__avatar"
+                  >
+                    <img
+                      alt="Avatar of bob"
+                      height="30"
+                      id="avatar"
+                      src="https://secure.gravatar.com/avatar/1270c82431fe219251daeed355e33e37?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60"
+                      width="30"
+                    />
+                  </span>
+                </Avatar>
+                <span
+                  className="h-hide-visually"
+                >
+                  Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
+                </span>
+                <t
+                  className="c-user-name-avatar__arrow"
+                  size="8"
+                >
+                  <t
+                    className="c-user-name-avatar__arrow"
+                    color="currentColor"
+                    size="8"
+                    viewBox="0 0 8 4"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      className="cmds-icon cmds-icon--size-8 c-user-name-avatar__arrow"
+                      fill="currentColor"
+                      viewBox="0 0 8 4"
+                    >
+                      <path
+                        d="M0 0l4 4 4-4"
+                        fillRule="evenodd"
+                      />
+                    </svg>
+                  </t>
+                </t>
+              </button>
+            </div>
+          </t>
+        </div>
+      </li>
+    </ul>
+  </nav>
+</SecondaryNavigationDirect>
+`;

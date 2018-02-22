@@ -1,0 +1,88 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ClientMenu should render the clients 1`] = `
+<ClientMenu
+  clients={
+    Array [
+      Object {
+        "id": "1",
+        "name": "bob",
+      },
+      Object {
+        "id": "2",
+        "name": "jimmy",
+      },
+    ]
+  }
+>
+  <div
+    className="c-drop-down-menu c-drop-down-menu--agency-admin c-drop-down-menu-container__target is-visible"
+    id="menu-button-target-1"
+  >
+    <ul
+      className="c-drop-down-menu__list  js-menu-button-filter-results"
+    >
+      <ClientMenuItem
+        id="1"
+        key="1"
+        name="bob"
+      >
+        <li
+          className="c-drop-down-menu__list-item"
+          role="presentation"
+        >
+          <a
+            className="c-drop-down-menu__link"
+            href="/?ID=1"
+            tabIndex="0"
+          >
+            bob
+          </a>
+        </li>
+      </ClientMenuItem>
+      <ClientMenuItem
+        id="2"
+        key="2"
+        name="jimmy"
+      >
+        <li
+          className="c-drop-down-menu__list-item"
+          role="presentation"
+        >
+          <a
+            className="c-drop-down-menu__link"
+            href="/?ID=2"
+            tabIndex="0"
+          >
+            jimmy
+          </a>
+        </li>
+      </ClientMenuItem>
+    </ul>
+    <span
+      className="c-drop-down-menu__arrow"
+    >
+      <t
+        className="c-drop-down-menu__arrow-svg"
+        color="currentColor"
+        size="16"
+        viewBox="0 0 12 6"
+      >
+        <svg
+          aria-hidden="true"
+          className="cmds-icon cmds-icon--size-16 c-drop-down-menu__arrow-svg"
+          fill="currentColor"
+          viewBox="0 0 12 6"
+        >
+          <polygon
+            points="6 0 12 6 0 6"
+          />
+        </svg>
+      </t>
+      <span
+        className="c-drop-down-menu__arrow-svg-overlap"
+      />
+    </span>
+  </div>
+</ClientMenu>
+`;

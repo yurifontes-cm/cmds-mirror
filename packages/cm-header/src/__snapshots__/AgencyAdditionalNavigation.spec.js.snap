@@ -1,0 +1,58 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AgencyAdditionalNavigation should render correctly 1`] = `
+<AgencyAdditionalNavigation
+  clientId="123"
+>
+  <nav
+    aria-label="Sub navigation"
+    className="l-grid__item"
+    role="navigation"
+  >
+    <t
+      Tag="ul"
+      className="c-nav-main"
+      filterProp="enabled"
+    >
+      <ul
+        className="c-nav-main"
+      >
+        <AgencyAdditionalNavigationItem
+          key=".$templates"
+          link="/templates/"
+          name="My templates"
+          qaHook="templates"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-drop-down-menu-list-link-templates"
+              href="/templates/"
+            >
+              <span>
+                My templates
+              </span>
+            </a>
+          </li>
+        </AgencyAdditionalNavigationItem>
+        <AgencyAdditionalNavigationItem
+          key=".$client-settings"
+          link="/admin/client/settings/123"
+          name="Client settings"
+          qaHook="client-settings"
+        >
+          <li>
+            <a
+              className="c-nav-main__link qa-drop-down-menu-list-link-client-settings"
+              href="/admin/client/settings/123"
+            >
+              <span>
+                Client settings
+              </span>
+            </a>
+          </li>
+        </AgencyAdditionalNavigationItem>
+      </ul>
+    </t>
+  </nav>
+</AgencyAdditionalNavigation>
+`;

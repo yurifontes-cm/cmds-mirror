@@ -2,7 +2,7 @@
    CSS CORE
    ========================================================================= */
 
-@import '~@cmds/css-internal/index';
+@import '../node_modules/@cmds/css-internal/index';
 
 /**
  * CMDS core styles.
@@ -31,6 +31,7 @@
  * Core helpers.
  */
 
+@import 'imports/utilities/display';
 @import 'imports/utilities/visibility';
 @import 'imports/utilities/animation';
 
@@ -41,6 +42,7 @@
  * for example, media object.
  */
 
+@import 'imports/objects/container';
 @import 'imports/objects/grid';
 @import 'imports/objects/fixed-header';
 
@@ -56,6 +58,7 @@
 @import 'imports/elements/typography';
 @import 'imports/elements/form';
 @import 'imports/elements/header';
+@import 'imports/elements/link';
 
 /**
  * Print.

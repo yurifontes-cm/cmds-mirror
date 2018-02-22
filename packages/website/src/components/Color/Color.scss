@@ -1,0 +1,39 @@
+.c-color__heading {
+    margin-top: 40px !important;
+}
+
+.c-color {
+    display: flex;
+    flex-flow: wrap;
+    margin: 0 !important;
+}
+
+.c-color__item {
+    margin-bottom: 20px !important;
+    margin-right: 20px !important;
+}
+
+.c-color__box {
+    border: 1px solid transparent;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    height: 150px;
+    width: 300px;
+}
+
+.c-color__details {
+    background-color: #f5f6f8;
+    color: #434d5d;
+    font-size: 15px;
+    padding: 0.5rem 1.5rem 1.5rem;
+}
+
+.c-color__details-list {
+    margin-left: 0;
+}
+
+.c-color__label {
+    color: #8e9aad;
+    font-size: 12px;
+    margin-top: 15px;
+}

@@ -1,0 +1,18 @@
+@import '~@cmds/css-internal/index';
+
+.cmds-banner {
+    border: 1px solid;
+    border-radius: 3px;
+    padding: rem($cmds-g-spacing-x-small) rem($cmds-g-spacing);
+}
+
+.cmds-banner--success {
+    background-color: $cmds-g-legacy-color-green-50;
+    border-color: $cmds-g-legacy-color-green-200;
+    color: $cmds-g-legacy-color-green-800;
+}
+
+.cmds-banner--info {
+    background-color: $cmds-g-color-grey-100;
+    border-color: $cmds-g-color-blue-100;
+}

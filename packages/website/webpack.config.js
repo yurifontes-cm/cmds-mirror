@@ -2,13 +2,14 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require('path');
 const webpack = require('webpack');
 const {getIfUtils, removeEmpty} = require('webpack-config-utils');
+const autoprefixer = require('autoprefixer');
 
 module.exports = function (env = 'dev') {
-    const {ifProd} = getIfUtils(env);
+    const {ifProd, ifDev} = getIfUtils(env);
 
     return {
-        devtool: 'cheap-source-map',
-        entry: ['react-hot-loader/patch', './src/index.js'],
+        devtool: ifProd ? 'none' : 'cheap-source-map',
+        entry: ifProd ? ['./src/index.js'] : ['react-hot-loader/patch', './src/index.js'],
         devServer: {
             // Fallback to '/index.html' for SPA's
             historyApiFallback: true,
@@ -59,10 +60,27 @@ module.exports = function (env = 'dev') {
                 {
                     test: /\.jsx?$/,
                     loader: 'babel-loader',
-                    exclude: /node_modules/,
+                    exclude: [/node_modules/, /dist/],
                 },
                 {
-                    use: ['style-loader', 'css-loader', 'sass-loader'],
+                    use: [
+                        'style-loader',
+                        'css-loader',
+                        {
+                            loader: 'postcss-loader',
+                            options: {
+                                plugins() {
+                                    return [
+                                        autoprefixer({
+                                            flexbox: 'no-2009',
+                                            grid: false,
+                                        }),
+                                    ];
+                                },
+                            },
+                        },
+                        'sass-loader',
+                    ],
                     test: /\.scss$/,
                 },
                 {
