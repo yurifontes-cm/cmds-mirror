@@ -3,9 +3,9 @@ import {Divider} from '../../Divider/src';
 
 const DividerExamples = () => (
     <React.Fragment>
-        Some text
+        Below this is a divider
         <Divider />
-        Some other text
+        Above this is a divider
     </React.Fragment>
 );
 
