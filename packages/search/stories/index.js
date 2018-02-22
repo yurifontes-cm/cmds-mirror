@@ -8,29 +8,43 @@ import {Search} from '../src/index.js';
 import 'cm-polyfill';
 import '../../../storybook/common.scss';
 
-storiesOf('Search', module).add('Standard', () => <Search label="Standard input" />);
+const Restrict = ({children}) => (
+    <div style={{maxWidth: '500px', marginLeft: 'auto', marginRight: 'auto', padding: '2rem'}}>{children}</div>
+);
+
+storiesOf('Search', module).add('Standard', () => (
+    <Restrict>
+        <Search label="Standard input" />
+    </Restrict>
+));
 
 storiesOf('Search', module).add('Placeholder', () => (
-    <Search label="Standard with placeholder"
-        placeholder="wat"
-    />));
+    <Restrict>
+        <Search label="Standard with placeholder"
+            placeholder="wat"
+        />
+    </Restrict>
+));
 
 storiesOf('Search', module).add('Description', () => (
-    <Search description="Write in the input"
-        label="Standard with description"
-    />));
+    <Restrict>
+        <Search description="Write in the input"
+            label="Standard with description"
+        />
+    </Restrict>
+));
 
 storiesOf('Search', module).add('Error', () => (
-    <Search errorMessage="Uh oh! Spaghettio"
-        isInvalid={true}
-        label="Standard with error"
-    />));
+    <Restrict>
+        <Search errorMessage="Uh oh! Spaghettio"
+            isInvalid={true}
+            label="Standard with error"
+        />
+    </Restrict>));
 
 storiesOf('Search', module).add('Disabled', () => (
-    <Search disabled={true}
-        label="Disabled"
-    />));
-storiesOf('Search', module).add('Label hidden', () => (
-    <Search hideLabel={true}
-        label="Hide me!"
-    />));
+    <Restrict>
+        <Search disabled={true}
+            label="Disabled"
+        />
+    </Restrict>));
