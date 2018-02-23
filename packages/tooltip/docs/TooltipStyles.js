@@ -13,10 +13,10 @@ const tooltipExample = {
 };
 
 const TooltipStyles = () => (
-    <div>
+    <React.Fragment>
         <p>Hover over the bold text in each area to show the tooltip.</p>
 
-        <h2>Default</h2>
+        <h2 className="cmds-heading-title">Default</h2>
         <div style={tooltipExample}>
             <Tooltip id="default-tip">
                 <strong>Island in the Sun</strong>
@@ -26,7 +26,7 @@ const TooltipStyles = () => (
             </Tooltip>
         </div>
 
-        <h2>Always active</h2>
+        <h2 className="cmds-heading-title">Always active</h2>
         <div style={tooltipExample}>
             <p>The lead singer of <Tooltip
                     cssControlled={false}
@@ -38,7 +38,7 @@ const TooltipStyles = () => (
             </Tooltip> is Rivers Cuomo.</p>
         </div>
 
-        <h2>More than one paragraph</h2>
+        <h2 className="cmds-heading-title">More than one paragraph</h2>
         <div style={tooltipExample}>
             <Tooltip id="paragraphs-tip">
                 <strong>Island in the Sun</strong>
@@ -55,7 +55,7 @@ const TooltipStyles = () => (
             </Tooltip>
         </div>
 
-        <h2>Inline text</h2>
+        <h2 className="cmds-heading-title">Inline text</h2>
         <div style={tooltipExample}>
             <p>The lead singer of <Tooltip id="inline-tip">
                 <strong>Weezer</strong>
@@ -63,8 +63,8 @@ const TooltipStyles = () => (
             </Tooltip> is Rivers Cuomo.</p>
         </div>
 
-        <h2>Tooltip position</h2>
-        <h3>default (bottom-center)</h3>
+        <h2 className="cmds-heading-title">Tooltip position</h2>
+        <h3 className="cmds-heading-sub-title">default (bottom-center)</h3>
         <div style={tooltipExample}>
             <Tooltip id="bottom-center-tip">
                 <strong>bottom-center</strong>
@@ -72,7 +72,7 @@ const TooltipStyles = () => (
             </Tooltip>
         </div>
 
-        <h3>bottom-left</h3>
+        <h3 className="cmds-heading-sub-title">bottom-left</h3>
         <div style={tooltipExample}>
             <Tooltip
                 id="bottom-left-tip"
@@ -83,7 +83,7 @@ const TooltipStyles = () => (
             </Tooltip>
         </div>
 
-        <h3>bottom-right</h3>
+        <h3 className="cmds-heading-sub-title">bottom-right</h3>
         <div style={tooltipExample}>
             <Tooltip
                 id="bottom-right-tip"
@@ -94,7 +94,7 @@ const TooltipStyles = () => (
             </Tooltip>
         </div>
 
-        <h3>left-middle</h3>
+        <h3 className="cmds-heading-sub-title">left-middle</h3>
         <div style={tooltipExample}>
             <Tooltip
                 id="left-middle-tip"
@@ -105,7 +105,7 @@ const TooltipStyles = () => (
             </Tooltip>
         </div>
 
-        <h3>right-middle</h3>
+        <h3 className="cmds-heading-sub-title">right-middle</h3>
         <div style={tooltipExample}>
             <Tooltip
                 id="right-middle-tip"
@@ -116,7 +116,7 @@ const TooltipStyles = () => (
             </Tooltip>
         </div>
 
-        <h3>top-center</h3>
+        <h3 className="cmds-heading-sub-title">top-center</h3>
         <div style={tooltipExample}>
             <Tooltip
                 id="top-center-tip"
@@ -127,7 +127,7 @@ const TooltipStyles = () => (
             </Tooltip>
         </div>
 
-        <h3>top-left</h3>
+        <h3 className="cmds-heading-sub-title">top-left</h3>
         <div style={tooltipExample}>
             <Tooltip
                 id="top-left-tip"
@@ -138,7 +138,7 @@ const TooltipStyles = () => (
             </Tooltip>
         </div>
 
-        <h3>top-right</h3>
+        <h3 className="cmds-heading-sub-title">top-right</h3>
         <div style={tooltipExample}>
             <Tooltip
                 id="top-right-tip"
@@ -149,8 +149,8 @@ const TooltipStyles = () => (
             </Tooltip>
         </div>
 
-        <h2>Tooltip width</h2>
-        <h3>Default (268px)</h3>
+        <h2 className="cmds-heading-title">Tooltip width</h2>
+        <h3 className="cmds-heading-sub-title">Default (268px)</h3>
         <div style={tooltipExample}>
             <Tooltip id="width-default-tip">
                 <strong>Weezer</strong>
@@ -158,7 +158,7 @@ const TooltipStyles = () => (
             </Tooltip>
         </div>
 
-        <h3>50px</h3>
+        <h3 className="cmds-heading-sub-title">50px</h3>
         <div style={tooltipExample}>
             <Tooltip
                 id="width-50-tip"
@@ -171,7 +171,7 @@ const TooltipStyles = () => (
             </Tooltip>
         </div>
 
-        <h3>450px</h3>
+        <h3 className="cmds-heading-sub-title">450px</h3>
         <div style={tooltipExample}>
             <Tooltip
                 id="width-450-tip"
@@ -186,7 +186,7 @@ const TooltipStyles = () => (
                 </div>
             </Tooltip>
         </div>
-    </div>
+    </React.Fragment>
 );
 
 export {TooltipStyles};

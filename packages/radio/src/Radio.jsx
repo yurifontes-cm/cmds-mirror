@@ -1,0 +1,121 @@
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
+import uuid from 'uuid';
+import classNames from 'classnames';
+import './Radio.scss';
+
+/**
+ * Radio buttons are used when a list of two or more options are mutually exclusive. The user is only able to select one option.
+ */
+
+class Radio extends PureComponent {
+    static propTypes = {
+        /**
+         * Allows the user to extend the classes of the input.
+         */
+        className: PropTypes.string,
+        /**
+         * Signals that a radio button is checked by default.
+         */
+        defaultChecked: PropTypes.bool,
+        /**
+         * Adds text under a radio button to further explain its purpose.
+         */
+        description: PropTypes.string,
+        /**
+         * Signals that the radio button is disabled.
+         */
+        disabled: PropTypes.bool,
+        /**
+         * Sets the error message, dependent on `isInvalid`.
+         */
+        errorMessage: PropTypes.string,
+        /**
+         * Allows you to specify an ID (will override the default) that associates the radio button with its label.
+         */
+        id: PropTypes.string,
+        /**
+         * Signals that the input is in an invalid state.
+         */
+        isInvalid: PropTypes.bool,
+        /**
+         * A label that clearly describes a radio button.
+         */
+        label: PropTypes.string.isRequired,
+        /**
+         * Identifier for a group of radio buttons. All radio buttons in the same group must have the same `name` value, and each different
+         * group of radio buttons must have a different `name`.
+         */
+        name: PropTypes.string,
+        /**
+         * Signals that the radio button is required. In a group of radio buttons, you can add the `required` flag to all options, but only
+         * one is actually needed, so long as they all share the same `name` value.
+         */
+        required: PropTypes.bool,
+    };
+
+    static defaultProps = {
+        id: uuid.v4(),
+        label: 'label',
+        type: 'radio',
+    }
+
+    constructor(props) {
+        super(props);
+    }
+
+    render() {
+        const {
+            defaultChecked,
+            description,
+            disabled,
+            errorMessage,
+            id,
+            isInvalid,
+            label,
+            name,
+            required,
+            type,
+        } = this.props;
+
+        return (
+            <div className="cmds-radio">
+                <label
+                    className={classNames({
+                        'cmds-radio-label': true,
+                    })}
+                    htmlFor={id}
+                >
+                    {label}
+                </label>
+                <input
+                    aria-describedby={description || isInvalid ? `${id}-helper` : null}
+                    aria-invalid={isInvalid || null}
+                    aria-required={required}
+                    className={classNames({
+                        'cmds-radio-control': true,
+                        'is-invalid': isInvalid,
+                    })}
+                    defaultChecked={defaultChecked}
+                    disabled={disabled}
+                    id={id}
+                    name={name}
+                    type={type}
+                />
+                {Boolean(description || isInvalid) && (
+                    <div
+                        className={classNames({
+                            'cmds-radio-help-text': true,
+                            'cmds-radio-help-text--error': isInvalid,
+                        })}
+                        id={`${id}-helper`}
+                    >
+                        {isInvalid ? errorMessage : description}
+                    </div>
+                )}
+            </div>
+        );
+    }
+}
+
+export {Radio};

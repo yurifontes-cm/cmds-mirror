@@ -1,0 +1,103 @@
+#### 7.0.0 (20 Feb 2018)
+* Update colour of `cmds-link--secondary` to `inherit`.
+
+#### 6.4.0 (13 Feb 2018)
+* Add `cmds-spacing--inner` for base spacing size.
+* Add `cmds-spacing--outer` for base spacing size.
+
+#### 6.3.0 (8 Feb 2018)
+* Add `cmds-link--secondary` class for secondary links.
+
+#### 6.2.0 (2 Feb 2018)
+* Add `cmds-scale-x` scale animation.
+
+#### 6.1.0 (25 Jan 2018)
+* Add utility class to make an element `display: block`.
+
+#### 6.0.0 (22 Jan 2018)
+* Add option to vertically centre items in a grid with `cmds-grid--v-center`.
+* Add option to equally space items horizontally with `cmds-grid--h-space-between`.
+* Add option to equally centre grid items horizontally with `cmds-grid--h-center`.
+
+#### 5.0.1 (19 Jan 2018)
+* Remove unneeded spacing classes.
+
+#### 5.0.0 (19 Jan 2018)
+* Update grid gutters to apply vertical and horizontal gutters.
+
+#### 4.0.0 (18 Jan 2018)
+* Add base link color.
+
+#### 3.1.0 (18 Jan 2018)
+* Add horizontal spacing rule options with `cmds-grid--gutter--<size>`.
+
+#### 3.0.0 (17 Jan 2018)
+* Remove `min-width` property from `l-container`.
+
+#### 2.1.0 (15 Jan 2018)
+* Add option to justify items in a grid with `cmds-grid--space-between`.
+
+#### 2.0.0 (22 Dec 2017)
+* Add ability to export `.scss` files.
+
+#### 1.10.0 (14 Dec 2017)
+* Add `l-container` class.
+
+#### 1.9.4 (14 Dec 2017)
+* Update grid to `debug: false` by default.
+
+#### 1.9.3 (14 Dec 2017)
+* Update grid debugger.
+
+#### 1.9.0 (12 Dec 2017)
+* Update docs with headings.
+
+#### 1.6.3 (6 Dec 2017)
+* Add option to centre grid items with `cmds-grid--center`.
+
+#### 1.6.2 (5 Dec 2017)
+* Update docs with layout examples.
+
+#### 1.6.1 (4 Dec 2017)
+* Update `css-tokens` and `css-mixins` to `css-internal`.
+
+#### 1.6.0 (4 Dec 2017)
+* Rename `css-core` to `css-global`.
+
+#### 1.5.0 (1 Dec 2017)
+* Add grid system (`cmds-grid`).
+
+#### 1.4.2 (30 Nov 2017)
+* Move animation variables out of `css-global`.
+
+#### 1.4.1 (28 Nov 2017)
+* Bump `css-tokens` dependency version.
+
+#### 1.4.0 (28 Nov 2017)
+* Set up compilation output.
+
+#### 1.3.2 (28 Nov 2017)
+* Update mixins to placeholders.
+
+#### 1.3.1 (28 Nov 2017)
+* Add mixin for fade animation.
+
+#### 1.3.0 (28 Nov 2017)
+* Add `slightfade` animation.
+
+#### 1.2.0 (28 Nov 2017)
+* Add typography styles.
+* Add print styles.
+
+#### 1.1.0 (28 Nov 2017)
+* Add `cmds-label` class.
+
+#### 1.0.2 (27 Nov 2017)
+* Update selector names with `cmds` namespace.
+
+#### 1.0.1 (27 Nov 2017)
+* Add normalise/reset.
+* Add utility for visibility.
+
+#### 1.0.0
+* 🎉 Initial Release

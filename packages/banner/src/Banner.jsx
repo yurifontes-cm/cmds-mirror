@@ -3,6 +3,11 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Banner.scss';
 
+/**
+ * The banner is a box, usually with a background and border colour, that is colour coded based on its purpose. Blue generally represents
+ * information, whereas green is often displayed following a successful action.
+ */
+
 class Banner extends PureComponent {
     static propTypes = {
         /**

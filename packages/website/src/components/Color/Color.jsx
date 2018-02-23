@@ -290,8 +290,8 @@ class Color extends PureComponent {
         return (
             <div className="c-content">
                 <div className="c-details">
-                    <div className="c-section c-intro">
-                        <h1>Colour</h1>
+                    <div className="c-section c-section--description">
+                        <h1 className="cmds-heading-headline--large">Colour</h1>
                         <p>Colour variations with its hex, rgba and hsla values.</p>
                         <p>
                             The number scale works like the standard typography numbering system, lower numbers represent lighter
@@ -333,41 +333,39 @@ class Color extends PureComponent {
                     <div>
                         {this.state.map(color => (
                             <React.Fragment>
-                                <h2 className="c-color__heading c-section">{color.name}</h2>
-                                <div className="c-section c-section--wider">
-                                    <ul className="c-color">
-                                        {color.colors.map(colorVal => (
-                                            <li className="c-color__item">
-                                                <div className="c-color__box"
-                                                    style={{backgroundColor: `#${colorVal.hex}`}}
-                                                />
-                                                <div className="c-color__details">
-                                                    <ul>
-                                                        <li>
-                                                            <div className="c-color__label">SASS Variable</div>
-                                                            <div>
-                                                                $cmds-g-color-{color.sass}
-                                                                {colorVal.code && <span>-{colorVal.code}</span>}
-                                                            </div>
-                                                        </li>
-                                                        <li>
-                                                            <div className="c-color__label">HEX</div>
-                                                            <div>#{colorVal.hex}</div>
-                                                        </li>
-                                                        <li>
-                                                            <div className="c-color__label">RGBa</div>
-                                                            <div>{this.getHexToRgb(colorVal.hex)}</div>
-                                                        </li>
-                                                        <li>
-                                                            <div className="c-color__label">HSLa</div>
-                                                            <div>{this.hexToHsl(colorVal.hex)}</div>
-                                                        </li>
-                                                    </ul>
-                                                </div>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
+                                <h2 className="c-color__heading">{color.name}</h2>
+                                <ul className="c-color">
+                                    {color.colors.map(colorVal => (
+                                        <li className="c-color__item">
+                                            <div className="c-color__box"
+                                                style={{backgroundColor: `#${colorVal.hex}`}}
+                                            />
+                                            <div className="c-color__details">
+                                                <ul className="c-color__details-list">
+                                                    <li>
+                                                        <div className="c-color__label">SASS Variable</div>
+                                                        <div>
+                                                            $cmds-g-color-{color.sass}
+                                                            {colorVal.code && <span>-{colorVal.code}</span>}
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <div className="c-color__label">HEX</div>
+                                                        <div>#{colorVal.hex}</div>
+                                                    </li>
+                                                    <li>
+                                                        <div className="c-color__label">RGBa</div>
+                                                        <div>{this.getHexToRgb(colorVal.hex)}</div>
+                                                    </li>
+                                                    <li>
+                                                        <div className="c-color__label">HSLa</div>
+                                                        <div>{this.hexToHsl(colorVal.hex)}</div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                    ))}
+                                </ul>
                             </React.Fragment>
                         ))}
                     </div>

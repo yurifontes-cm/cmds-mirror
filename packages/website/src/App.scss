@@ -114,7 +114,9 @@ pre[class*='language-'] {
         color: $primary;
         text-decoration: none;
     }
+}
 
+.c-section--description {
     h1:not(.c-doc-no) {
         font-size: rem($cmds-g-font-size-2x-large);
         margin-bottom: 1.25rem;
@@ -131,11 +133,6 @@ pre[class*='language-'] {
         font-size: rem($cmds-g-font-size-large);
         margin-bottom: 1.5rem;
         margin-top: 1.5rem;
-    }
-
-    ul {
-        list-style-type: disc;
-        margin-left: 1rem;
     }
 }
 
@@ -157,12 +154,14 @@ pre[class*='language-'] {
     max-width: 0;
 }
 
-.c-section p {
+.c-section p,
+.c-section--description p {
     margin: 1.25rem 0;
 }
 
-.c-section--description p {
-    margin-bottom: 1rem;
+.c-section--description ul {
+    list-style-type: disc;
+    margin-left: 1.5rem;
 }
 
 .c-section--description code,
@@ -172,6 +171,21 @@ pre[class*='language-'] {
 
 .c-section--properties td {
     font-size: rem($cmds-g-font-size);
+}
+
+.c-changelog h4 {
+    font-weight: 500;
+    margin-top: 1rem;
+}
+
+.c-changelog h4:first-child {
+    margin-top: 0;
+}
+
+.c-changelog__content {
+    background-color: #f5f6f8;
+    border-radius: rem(3);
+    padding: 1rem;
 }
 
 .c-tag {

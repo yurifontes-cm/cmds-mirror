@@ -4,10 +4,10 @@ import '../../css-global/src/index.scss';
 import '../src/Lozenge.scss';
 
 const LozengeStyles = () => (
-    <div>
+    <React.Fragment>
         <h3>Default styling</h3>
         <Lozenge>Developer</Lozenge>
-        <h3>Alongside text</h3>
+        <h3 className="cmds-heading-title">Alongside text</h3>
         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
             <div className="cmds-grid__item">
                 This is the history of CMDS
@@ -16,16 +16,16 @@ const LozengeStyles = () => (
                 <Lozenge>Editor</Lozenge>
             </div>
         </div>
-        <h3>Alongside heading (larger text)</h3>
+        <h3 className="cmds-heading-title">Alongside heading (larger text)</h3>
         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
             <div className="cmds-grid__item">
-                <h1>This is the history of CMDS</h1>
+                <h1 className="cmds-heading-headline--large">This is the history of CMDS</h1>
             </div>
             <div className="cmds-grid__item">
                 <Lozenge>Editor</Lozenge>
             </div>
         </div>
-        <h3>Lozenges in a row</h3>
+        <h3 className="cmds-heading-title">Lozenges in a row</h3>
         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-large cmds-grid--v-center">
             <div className="cmds-grid__item">
                 <Lozenge>Developer setting</Lozenge>
@@ -43,7 +43,7 @@ const LozengeStyles = () => (
                 <Lozenge>Australia Day</Lozenge>
             </div>
         </div>
-    </div>
+    </React.Fragment>
 );
 
 export {LozengeStyles};

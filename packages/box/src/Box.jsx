@@ -3,6 +3,11 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Box.scss';
 
+/**
+ * The box is a flexible outlined component. It serves as an entry point to more detailed information. Boxes grow in height but will remain
+ * the width of their parent.
+ */
+
 class Box extends PureComponent {
     static propTypes = {
         /**

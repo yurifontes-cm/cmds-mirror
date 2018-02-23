@@ -4,8 +4,8 @@ import {Table, Th, Td} from '../../table/src';
 import '../src/Table.scss';
 
 const TableStyles = () => (
-    <div>
-        <h2>Default</h2>
+    <React.Fragment>
+        <h2 className="cmds-heading-title">Default</h2>
         <Table>
             <thead>
                 <tr>
@@ -32,7 +32,7 @@ const TableStyles = () => (
                 </tr>
             </tbody>
         </Table>
-        <h2>Left-aligned headers</h2>
+        <h2 className="cmds-heading-title">Left-aligned headers</h2>
         <Table>
             <thead>
                 <tr>
@@ -59,7 +59,7 @@ const TableStyles = () => (
                 </tr>
             </tbody>
         </Table>
-        <h2>All text centred</h2>
+        <h2 className="cmds-heading-title">All text centred</h2>
         <Table>
             <thead>
                 <tr>
@@ -86,7 +86,7 @@ const TableStyles = () => (
                 </tr>
             </tbody>
         </Table>
-        <h2>Symmetrical appearance</h2>
+        <h2 className="cmds-heading-title">Symmetrical appearance</h2>
         <Table>
             <thead>
                 <tr>
@@ -113,7 +113,7 @@ const TableStyles = () => (
                 </tr>
             </tbody>
         </Table>
-        <h2>Large amount of text</h2>
+        <h2 className="cmds-heading-title">Large amount of text</h2>
         <Table>
             <thead>
                 <tr>
@@ -145,7 +145,7 @@ const TableStyles = () => (
                 </tr>
             </tbody>
         </Table>
-        <h2>Vertical alignment in middle</h2>
+        <h2 className="cmds-heading-title">Vertical alignment in middle</h2>
         <Table>
             <thead>
                 <tr>
@@ -192,7 +192,7 @@ const TableStyles = () => (
                 </tr>
             </tbody>
         </Table>
-    </div>
+    </React.Fragment>
 );
 
 export {TableStyles};

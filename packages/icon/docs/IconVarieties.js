@@ -1,9 +1,21 @@
 import React from 'react';
-import {AddIcon, ArrowDownIcon, CaretIcon, CloseCircleIcon, CloseIcon, DownloadIcon, RemoveIcon, ResetIcon, SearchIcon} from '../src';
+import {
+    AddIcon,
+    ArrowRightIcon,
+    ArrowDownIcon,
+    CaretIcon,
+    CloseCircleIcon,
+    CloseIcon,
+    DownloadIcon,
+    RemoveIcon,
+    ResetIcon,
+    SearchIcon
+} from '../src';
 const IconVarieties = () => (
     <div>
         <AddIcon size="32" />
         <ArrowDownIcon size="32" />
+        <ArrowRightIcon size="32" />
         <CaretIcon size="32" />
         <CloseCircleIcon size="32" />
         <CloseIcon size="32" />

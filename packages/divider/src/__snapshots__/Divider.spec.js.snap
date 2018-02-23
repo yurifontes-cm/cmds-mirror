@@ -1,0 +1,7 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Divider should render a divider with 2x spacing 1`] = `
+<div
+  className="cmds-divider cmds-divider--spacing-2x-large"
+/>
+`;

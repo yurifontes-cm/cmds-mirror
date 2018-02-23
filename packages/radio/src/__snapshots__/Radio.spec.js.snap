@@ -1,0 +1,239 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Radio should render 1`] = `
+<Radio
+  id="choice"
+  label="Video Killed the Radio Star 📼"
+  type="radio"
+>
+  <div
+    className="cmds-radio"
+  >
+    <label
+      className="cmds-radio-label"
+      htmlFor="choice"
+    >
+      Video Killed the Radio Star 📼
+    </label>
+    <input
+      aria-describedby={null}
+      aria-invalid={null}
+      className="cmds-radio-control"
+      id="choice"
+      type="radio"
+    />
+  </div>
+</Radio>
+`;
+
+exports[`Radio should render a group of radio buttons 1`] = `
+<form>
+  <Radio
+    id="songs_1"
+    label="Island in the Sun 🌴"
+    name="songs"
+    type="radio"
+  >
+    <div
+      className="cmds-radio"
+    >
+      <label
+        className="cmds-radio-label"
+        htmlFor="songs_1"
+      >
+        Island in the Sun 🌴
+      </label>
+      <input
+        aria-describedby={null}
+        aria-invalid={null}
+        className="cmds-radio-control"
+        id="songs_1"
+        name="songs"
+        type="radio"
+      />
+    </div>
+  </Radio>
+  <Radio
+    id="songs_2"
+    label="Video Killed the Radio Star 📼"
+    name="songs"
+    type="radio"
+  >
+    <div
+      className="cmds-radio"
+    >
+      <label
+        className="cmds-radio-label"
+        htmlFor="songs_2"
+      >
+        Video Killed the Radio Star 📼
+      </label>
+      <input
+        aria-describedby={null}
+        aria-invalid={null}
+        className="cmds-radio-control"
+        id="songs_2"
+        name="songs"
+        type="radio"
+      />
+    </div>
+  </Radio>
+  <Radio
+    id="songs_3"
+    label="Lightning Crashes 🌩"
+    name="songs"
+    type="radio"
+  >
+    <div
+      className="cmds-radio"
+    >
+      <label
+        className="cmds-radio-label"
+        htmlFor="songs_3"
+      >
+        Lightning Crashes 🌩
+      </label>
+      <input
+        aria-describedby={null}
+        aria-invalid={null}
+        className="cmds-radio-control"
+        id="songs_3"
+        name="songs"
+        type="radio"
+      />
+    </div>
+  </Radio>
+  <Radio
+    id="songs_4"
+    label="The Ballad of John and Yoko 🎶"
+    name="songs"
+    type="radio"
+  >
+    <div
+      className="cmds-radio"
+    >
+      <label
+        className="cmds-radio-label"
+        htmlFor="songs_4"
+      >
+        The Ballad of John and Yoko 🎶
+      </label>
+      <input
+        aria-describedby={null}
+        aria-invalid={null}
+        className="cmds-radio-control"
+        id="songs_4"
+        name="songs"
+        type="radio"
+      />
+    </div>
+  </Radio>
+</form>
+`;
+
+exports[`Radio should render a group of radio buttons with a pre-selected option 1`] = `
+<form>
+  <Radio
+    id="songs_1"
+    label="Island in the Sun 🌴"
+    name="songs-pre-selected"
+    type="radio"
+  >
+    <div
+      className="cmds-radio"
+    >
+      <label
+        className="cmds-radio-label"
+        htmlFor="songs_1"
+      >
+        Island in the Sun 🌴
+      </label>
+      <input
+        aria-describedby={null}
+        aria-invalid={null}
+        className="cmds-radio-control"
+        id="songs_1"
+        name="songs-pre-selected"
+        type="radio"
+      />
+    </div>
+  </Radio>
+  <Radio
+    defaultChecked={true}
+    id="songs_2"
+    label="Video Killed the Radio Star 📼"
+    name="songs-pre-selected"
+    type="radio"
+  >
+    <div
+      className="cmds-radio"
+    >
+      <label
+        className="cmds-radio-label"
+        htmlFor="songs_2"
+      >
+        Video Killed the Radio Star 📼
+      </label>
+      <input
+        aria-describedby={null}
+        aria-invalid={null}
+        className="cmds-radio-control"
+        defaultChecked={true}
+        id="songs_2"
+        name="songs-pre-selected"
+        type="radio"
+      />
+    </div>
+  </Radio>
+  <Radio
+    id="songs_3"
+    label="Lightning Crashes 🌩"
+    name="songs-pre-selected"
+    type="radio"
+  >
+    <div
+      className="cmds-radio"
+    >
+      <label
+        className="cmds-radio-label"
+        htmlFor="songs_3"
+      >
+        Lightning Crashes 🌩
+      </label>
+      <input
+        aria-describedby={null}
+        aria-invalid={null}
+        className="cmds-radio-control"
+        id="songs_3"
+        name="songs-pre-selected"
+        type="radio"
+      />
+    </div>
+  </Radio>
+  <Radio
+    id="songs_4"
+    label="The Ballad of John and Yoko 🎶"
+    name="songs-pre-selected"
+    type="radio"
+  >
+    <div
+      className="cmds-radio"
+    >
+      <label
+        className="cmds-radio-label"
+        htmlFor="songs_4"
+      >
+        The Ballad of John and Yoko 🎶
+      </label>
+      <input
+        aria-describedby={null}
+        aria-invalid={null}
+        className="cmds-radio-control"
+        id="songs_4"
+        name="songs-pre-selected"
+        type="radio"
+      />
+    </div>
+  </Radio>
+</form>
+`;
