@@ -19,6 +19,19 @@ storiesOf('InputSelect', module).add('default', () => (
     </div>
 ));
 
+storiesOf('InputSelect', module).add('placeholder', () => (
+    <div style={{padding: '2rem'}}>
+        <InputSelect label="Hello, is it me you're looking for?" 
+            placeholderText="You should write something"
+        >
+            <option>minutes</option>
+            <option selected={true}>hours</option>
+            <option>days</option>
+            <option>months</option>
+        </InputSelect>
+    </div>
+));
+
 storiesOf('InputSelect', module).add('Error', () => (
     <div style={{padding: '2rem'}}>
         <InputSelect errorMessage="Uh oh! Spaghettio"
@@ -37,9 +50,8 @@ storiesOf('InputSelect', module).add('Error', () => (
 
 storiesOf('InputSelect', module).add('Disabled', () => (
     <div style={{padding: '2rem'}}>
-        <InputSelect 
+        <InputSelect disabled={true}
             label="Disabled"
-            disabled={true}
         >
             <option>is this</option>
             <option>real life</option>

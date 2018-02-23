@@ -24,6 +24,7 @@ class InputSelect extends PureComponent {
         onInputChange: PropTypes.func,
         /** select change function */
         onSelectChange: PropTypes.func,
+        placeholderText: PropTypes.string,
         /** Signals that the input is required */
         required: PropTypes.bool,
     };
@@ -76,7 +77,7 @@ class InputSelect extends PureComponent {
                             id={`${id}-input`}
                             isInvalid={isInvalid}
                             onChange={onInputChange}
-                            placeholderText={placeholderText}
+                            placeholder={placeholderText}
                             required={required}
                             {...ref}
                         />
@@ -100,7 +101,7 @@ class InputSelect extends PureComponent {
                     errorMessage={errorMessage}
                     id={`${id}-helper`}
                     isInvalid={isInvalid}
-                />}
+                              />}
             </div>
         );
     }
