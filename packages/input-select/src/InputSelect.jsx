@@ -37,22 +37,30 @@ class InputSelect extends PureComponent {
 
         return (
             <div>
-                <Input id={`${id}-input`}
-                    onChange={onInputChange}
-                    {...ref}
-                />
-                <Select id={`${id}-select`}
-                    onChange={onSelectChange}
-                >
-                    {children}
-                </Select>
-                {isInvalid &&
-                    <FormHint block={true}
-                        errorMessage={errorMessage}
-                        id={`${id}-helper`}
-                        isInvalid={isInvalid}
-                    />
-                }
+                <legend className="cmds-label">Total legend</legend>
+                <div className="cmds-input-select">
+                    <div>
+                        <Input hideLabel={true}
+                            id={`${id}-input`}
+                            onChange={onInputChange}
+                            {...ref}
+                        />
+                    </div>
+                    <div>
+                        <Select hideLabel={true}
+                            id={`${id}-select`}
+                            onChange={onSelectChange}
+                        >
+                            {children}
+                        </Select>
+                    </div>
+                    {isInvalid &&
+                        <FormHint block={true}
+                            errorMessage={errorMessage}
+                            id={`${id}-helper`}
+                            isInvalid={isInvalid}
+                        />}
+                </div>
             </div>
         );
     }
