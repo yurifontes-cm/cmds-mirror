@@ -45,6 +45,7 @@ class Select extends PureComponent {
     render() {
         const {
             className = '',
+            defaultValue = '',
             hasPlaceholder,
             placeholderText,
             errorBlock,
@@ -77,6 +78,7 @@ class Select extends PureComponent {
                             'cmds-select__control': true,
                             'is-invalid': isInvalid,
                         }, className)}
+                        defaultValue={defaultValue}
                         disabled={disabled}
                         id={id}
                     >
