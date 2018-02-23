@@ -288,87 +288,85 @@ class Color extends PureComponent {
 
     render() {
         return (
-            <div className="c-content">
-                <div className="c-details">
-                    <div className="c-section c-section--description">
-                        <h1 className="cmds-heading-headline--large">Colour</h1>
-                        <p>Colour variations with its hex, rgba and hsla values.</p>
-                        <p>
-                            The number scale works like the standard typography numbering system, lower numbers represent lighter
-                            shades of the colour, with the higher numbers representing the darker shades.
-                        </p>
-                        <ul>
-                            <li>
-                                <strong>50</strong> - The lightiest of lights
-                            </li>
-                            <li>
-                                <strong>100</strong> – Ultra-light
-                            </li>
-                            <li>
-                                <strong>200</strong> – Extra-light
-                            </li>
-                            <li>
-                                <strong>300</strong> – Semi-light
-                            </li>
-                            <li>
-                                <strong>400</strong> – Light
-                            </li>
-                            <li>
-                                <strong>500</strong> – Normal
-                            </li>
-                            <li>
-                                <strong>600</strong> – Dark
-                            </li>
-                            <li>
-                                <strong>700</strong> – Semi-dark
-                            </li>
-                            <li>
-                                <strong>800</strong> – Extra-dark
-                            </li>
-                            <li>
-                                <strong>900</strong> – Ultra-dark
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        {this.state.map(color => (
-                            <React.Fragment>
-                                <h2 className="c-color__heading">{color.name}</h2>
-                                <ul className="c-color">
-                                    {color.colors.map(colorVal => (
-                                        <li className="c-color__item">
-                                            <div className="c-color__box"
-                                                style={{backgroundColor: `#${colorVal.hex}`}}
-                                            />
-                                            <div className="c-color__details">
-                                                <ul className="c-color__details-list">
-                                                    <li>
-                                                        <div className="c-color__label">SASS Variable</div>
-                                                        <div>
-                                                            $cmds-g-color-{color.sass}
-                                                            {colorVal.code && <span>-{colorVal.code}</span>}
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div className="c-color__label">HEX</div>
-                                                        <div>#{colorVal.hex}</div>
-                                                    </li>
-                                                    <li>
-                                                        <div className="c-color__label">RGBa</div>
-                                                        <div>{this.getHexToRgb(colorVal.hex)}</div>
-                                                    </li>
-                                                    <li>
-                                                        <div className="c-color__label">HSLa</div>
-                                                        <div>{this.hexToHsl(colorVal.hex)}</div>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </React.Fragment>
-                        ))}
-                    </div>
+            <div className="doc-o-content">
+                <div className="doc-o-container">
+                    <h1>Color</h1>
+                    <p>
+                        The number scale works like the standard typography numbering system, lower numbers represent lighter
+                        shades of the colour, with the higher numbers representing the darker shades.
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>50</strong> - The lightiest of lights
+                        </li>
+                        <li>
+                            <strong>100</strong> – Ultra-light
+                        </li>
+                        <li>
+                            <strong>200</strong> – Extra-light
+                        </li>
+                        <li>
+                            <strong>300</strong> – Semi-light
+                        </li>
+                        <li>
+                            <strong>400</strong> – Light
+                        </li>
+                        <li>
+                            <strong>500</strong> – Normal
+                        </li>
+                        <li>
+                            <strong>600</strong> – Dark
+                        </li>
+                        <li>
+                            <strong>700</strong> – Semi-dark
+                        </li>
+                        <li>
+                            <strong>800</strong> – Extra-dark
+                        </li>
+                        <li>
+                            <strong>900</strong> – Ultra-dark
+                        </li>
+                    </ul>
+                </div>
+
+                <div className="doc-o-container doc-o-container--wider">
+                    {this.state.map(color => (
+                        <React.Fragment>
+                            <h2>{color.name}</h2>
+                            <ul className="c-color">
+                                {color.colors.map(colorVal => (
+                                    <li className="c-color__item">
+                                        <div className="c-color__box"
+                                            style={{backgroundColor: `#${colorVal.hex}`}}
+                                        />
+                                        <div className="c-color__details">
+                                            <ul className="c-color__details-list">
+                                                <li>
+                                                    <div className="c-color__label">SASS Variable</div>
+                                                    <div>
+                                                        $cmds-g-color-{color.sass}
+                                                        {colorVal.code && <span>-{colorVal.code}</span>}
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div className="c-color__label">HEX</div>
+                                                    <div>#{colorVal.hex}</div>
+                                                </li>
+                                                <li>
+                                                    <div className="c-color__label">RGBa</div>
+                                                    <div>{this.getHexToRgb(colorVal.hex)}</div>
+                                                </li>
+                                                <li>
+                                                    <div className="c-color__label">HSLa</div>
+                                                    <div>{this.hexToHsl(colorVal.hex)}</div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                        </React.Fragment>
+                    ))}
                 </div>
             </div>
         );
