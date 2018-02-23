@@ -93,7 +93,6 @@ class InputSelect extends PureComponent {
                         <Select
                             disabled={disabled}
                             errorBlock={false}
-                            hasPlaceHolder={true}
                             hideLabel={true}
                             id={`${id}-select`}
                             isInvalid={isInvalid}
