@@ -1,0 +1,84 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Menu should render correctly 1`] = `
+<Menu>
+  <nav
+    aria-label="Menu navigation"
+    className="cmds-menu"
+    id="menu-section"
+    role="navigation"
+  >
+    <div
+      className="cmds-spacing--auto-large"
+    >
+      <div>
+        <h2
+          className="cmds-heading-sub-title"
+        >
+          First part
+        </h2>
+        <ul>
+          <li>
+            <a
+              href="#"
+            >
+              Navigation item 1
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+            >
+              Navigation item 2
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+            >
+              Navigation item 3
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h2
+          className="cmds-heading-sub-title"
+        >
+          Second part
+        </h2>
+        <ul>
+          <li>
+            <a
+              href="#"
+            >
+              Navigation item 1
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+            >
+              Navigation item 2
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+            >
+              Navigation item 3
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+            >
+              Navigation item 4
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</Menu>
+`;
