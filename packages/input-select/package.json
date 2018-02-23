@@ -24,7 +24,7 @@
         "@cmds/css-internal": "*",
         "@cmds/form-hint": "^2.0.0",
         "@cmds/input": "^2.0.0",
-        "@cmds/select": "^2.0.0",
+        "@cmds/select": "^3.0.0",
         "prop-types": "^15.6.0",
         "uuid": "^3.2.1"
     },

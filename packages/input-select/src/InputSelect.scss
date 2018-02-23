@@ -11,6 +11,10 @@
     display: flex;
 }
 
+.cmds-input-select__inner:first-child {
+    flex: 1 1 auto;
+}
+
 .cmds-input-select .cmds-input {
     border-bottom-right-radius: 0;
     border-top-right-radius: 0;

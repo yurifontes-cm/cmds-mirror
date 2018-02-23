@@ -69,7 +69,7 @@ class InputSelect extends PureComponent {
                         'is-invalid': isInvalid,
                     })}
                 >
-                    <div>
+                    <div className="cmds-input-select__inner">
                         <Input
                             disabled={disabled}
                             errorBlock={false}
@@ -82,7 +82,7 @@ class InputSelect extends PureComponent {
                             {...ref}
                         />
                     </div>
-                    <div>
+                    <div className="cmds-input-select__inner">
                         <Select
                             disabled={disabled}
                             errorBlock={false}
@@ -101,7 +101,7 @@ class InputSelect extends PureComponent {
                     errorMessage={errorMessage}
                     id={`${id}-helper`}
                     isInvalid={isInvalid}
-                              />}
+                />}
             </div>
         );
     }

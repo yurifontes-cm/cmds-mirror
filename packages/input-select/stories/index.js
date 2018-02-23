@@ -21,7 +21,7 @@ storiesOf('InputSelect', module).add('default', () => (
 
 storiesOf('InputSelect', module).add('placeholder', () => (
     <div style={{padding: '2rem'}}>
-        <InputSelect label="Hello, is it me you're looking for?" 
+        <InputSelect label="Hello, is it me you're looking for?"
             placeholderText="You should write something"
         >
             <option>minutes</option>
@@ -37,7 +37,6 @@ storiesOf('InputSelect', module).add('Error', () => (
         <InputSelect errorMessage="Uh oh! Spaghettio"
             isInvalid={true}
             label="Standard with error"
-            selectPlaceHolderText="Please..."
         >
             <option>is this</option>
             <option>real life</option>
@@ -52,6 +51,8 @@ storiesOf('InputSelect', module).add('Disabled', () => (
     <div style={{padding: '2rem'}}>
         <InputSelect disabled={true}
             label="Disabled"
+            selectPlaceHolderText="Please..."
+            defaultValue=""
         >
             <option>is this</option>
             <option>real life</option>
