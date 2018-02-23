@@ -1,5 +1,6 @@
 import React from 'react';
 import {InputSelect} from '../src/InputSelect';
+import '../src/InputSelect.scss';
 
 const InputSelectDisplay = () => (
     <div style={{padding: '2rem'}}>
@@ -15,6 +16,7 @@ const InputSelectDisplay = () => (
             <option>days</option>
             <option>months</option>
         </InputSelect>
-    </div>);
+    </div>
+);
 
 export {InputSelectDisplay};
