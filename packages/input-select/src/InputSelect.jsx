@@ -13,6 +13,7 @@ class InputSelect extends PureComponent {
         id: PropTypes.string,
         isFocused: PropTypes.bool,
         isInvalid: PropTypes.bool,
+        label: PropTypes.string,
         onInputChange: PropTypes.func,
         onSelectChange: PropTypes.func,
     };
@@ -23,7 +24,7 @@ class InputSelect extends PureComponent {
     };
 
     render() {
-        const {errorMessage, id, isInvalid, isFocused, children, onSelectChange, onInputChange} = this.props;
+        const {errorMessage, id, isInvalid, isFocused, label, children, onSelectChange, onInputChange} = this.props;
 
         const ref = {
             ref: isFocused ?
@@ -37,7 +38,7 @@ class InputSelect extends PureComponent {
 
         return (
             <div>
-                <legend className="cmds-label">Total legend</legend>
+                <legend className="cmds-label">{label}</legend>
                 <div className="cmds-input-select">
                     <div>
                         <Input hideLabel={true}

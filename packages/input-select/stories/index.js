@@ -9,10 +9,12 @@ import 'cm-polyfill';
 import '../../../storybook/common.scss';
 
 storiesOf('InputSelect', module).add('default', () => (
-    <InputSelect>
+    <div style={{padding: '2rem'}}>
+    <InputSelect label="Hello, is it me you're looking for?">
         <option>minutes</option>
         <option selected={true}>hours</option>
         <option>days</option>
         <option>months</option>
     </InputSelect>
+    </div>
 ));
