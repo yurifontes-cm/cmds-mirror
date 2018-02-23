@@ -10,11 +10,27 @@ import '../../../storybook/common.scss';
 
 storiesOf('InputSelect', module).add('default', () => (
     <div style={{padding: '2rem'}}>
-    <InputSelect label="Hello, is it me you're looking for?">
-        <option>minutes</option>
-        <option selected={true}>hours</option>
-        <option>days</option>
-        <option>months</option>
-    </InputSelect>
+        <InputSelect label="Hello, is it me you're looking for?">
+            <option>minutes</option>
+            <option selected={true}>hours</option>
+            <option>days</option>
+            <option>months</option>
+        </InputSelect>
+    </div>
+));
+
+storiesOf('InputSelect', module).add('Error', () => (
+    <div style={{padding: '2rem'}}>
+        <InputSelect errorMessage="Uh oh! Spaghettio"
+            isInvalid={true}
+            label="Standard with error"
+            selectPlaceHolderText="Please..."
+        >
+            <option>is this</option>
+            <option>real life</option>
+            <option>is this just</option>
+            <option>fantasy</option>
+            <option>caught in a landslide</option>
+        </InputSelect>
     </div>
 ));

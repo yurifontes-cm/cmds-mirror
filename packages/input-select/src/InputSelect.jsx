@@ -4,18 +4,26 @@ import {Input} from '@cmds/input';
 import {Select} from '@cmds/select';
 import {FormHint} from '@cmds/form-hint';
 import uuid from 'uuid';
-import classNames from 'classnames';
 import './InputSelect.scss';
 
 class InputSelect extends PureComponent {
     static propTypes = {
+        /** Error message for when it is invalid */
         errorMessage: PropTypes.string,
+        /** customID, otherwise it will randomly generate */
         id: PropTypes.string,
+        /** Allows the input to become focused */
         isFocused: PropTypes.bool,
+        /** Signals that the input is in an invalid state */
         isInvalid: PropTypes.bool,
+        /**  Provides a label for the input. */
         label: PropTypes.string,
+        /** input change function */
         onInputChange: PropTypes.func,
+        /** select change function */
         onSelectChange: PropTypes.func,
+        /** Signals that the input is required */
+        required: PropTypes.bool,
     };
 
     static defaultProps = {
@@ -24,7 +32,19 @@ class InputSelect extends PureComponent {
     };
 
     render() {
-        const {errorMessage, id, isInvalid, isFocused, label, children, onSelectChange, onInputChange} = this.props;
+        const {
+            errorMessage,
+            id,
+            isInvalid,
+            isFocused,
+            label,
+            children,
+            onSelectChange,
+            onInputChange,
+            required,
+            placeholderText,
+            selectPlaceHolderText,
+        } = this.props;
 
         const ref = {
             ref: isFocused ?
@@ -41,27 +61,32 @@ class InputSelect extends PureComponent {
                 <legend className="cmds-label">{label}</legend>
                 <div className="cmds-input-select">
                     <div>
-                        <Input hideLabel={true}
+                        <Input
+                            hideLabel={true}
                             id={`${id}-input`}
                             onChange={onInputChange}
+                            placeholderText={placeholderText}
+                            required={required}
                             {...ref}
                         />
                     </div>
                     <div>
-                        <Select hideLabel={true}
+                        <Select
+                            hasPlaceHolder={true}
+                            hideLabel={true}
                             id={`${id}-select`}
                             onChange={onSelectChange}
+                            placeholderText={selectPlaceHolderText}
                         >
                             {children}
                         </Select>
                     </div>
-                    {isInvalid &&
-                        <FormHint block={true}
-                            errorMessage={errorMessage}
-                            id={`${id}-helper`}
-                            isInvalid={isInvalid}
-                        />}
                 </div>
+                {isInvalid && <FormHint block={true}
+                    errorMessage={errorMessage}
+                    id={`${id}-helper`}
+                    isInvalid={isInvalid}
+                              />}
             </div>
         );
     }
