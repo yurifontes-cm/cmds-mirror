@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import {Input} from '@cmds/input';
 import {Select} from '@cmds/select';
 import {FormHint} from '@cmds/form-hint';
+import classNames from 'classnames';
 import uuid from 'uuid';
 import './InputSelect.scss';
 
@@ -59,11 +60,18 @@ class InputSelect extends PureComponent {
         return (
             <div>
                 <legend className="cmds-label">{label}</legend>
-                <div className="cmds-input-select">
+                <div
+                    className={classNames({
+                        'cmds-input-select': true,
+                        'is-invalid': isInvalid,
+                    })}
+                >
                     <div>
                         <Input
+                            errorBlock={false}
                             hideLabel={true}
                             id={`${id}-input`}
+                            isInvalid={isInvalid}
                             onChange={onInputChange}
                             placeholderText={placeholderText}
                             required={required}
@@ -72,9 +80,11 @@ class InputSelect extends PureComponent {
                     </div>
                     <div>
                         <Select
+                            errorBlock={false}
                             hasPlaceHolder={true}
                             hideLabel={true}
                             id={`${id}-select`}
+                            isInvalid={isInvalid}
                             onChange={onSelectChange}
                             placeholderText={selectPlaceHolderText}
                         >
@@ -86,7 +96,7 @@ class InputSelect extends PureComponent {
                     errorMessage={errorMessage}
                     id={`${id}-helper`}
                     isInvalid={isInvalid}
-                              />}
+                />}
             </div>
         );
     }

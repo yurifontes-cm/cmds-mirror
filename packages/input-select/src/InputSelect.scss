@@ -37,9 +37,17 @@
     }
 }
 
+.cmds-input-select.is-invalid .cmds-select {
+    top: 0;
+}
+
 .cmds-input-select .cmds-select__control {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
     line-height: normal;
     min-height: rem(43);
+}
+
+.cmds-input-select.is-invalid .cmds-select__control {
+    min-height: rem(45);
 }
