@@ -53,9 +53,9 @@ const optionList = [
 
 storiesOf('Select', module).add('with a defaultValue', () => (
     <div className="example">
-        <Select>
+        <Select defaultValue="">
             {optionList.map(v => {
-                return <option selected={v.selected}>{v.value}</option>;
+                return <option>{v.value}</option>;
             })}
         </Select>
     </div>
