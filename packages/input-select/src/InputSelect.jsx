@@ -9,6 +9,7 @@ import './InputSelect.scss';
 
 class InputSelect extends PureComponent {
     static propTypes = {
+        disabled: PropTypes.bool,
         /** Error message for when it is invalid */
         errorMessage: PropTypes.string,
         /** customID, otherwise it will randomly generate */
@@ -34,6 +35,7 @@ class InputSelect extends PureComponent {
 
     render() {
         const {
+            disabled,
             errorMessage,
             id,
             isInvalid,
@@ -68,6 +70,7 @@ class InputSelect extends PureComponent {
                 >
                     <div>
                         <Input
+                            disabled={disabled}
                             errorBlock={false}
                             hideLabel={true}
                             id={`${id}-input`}
@@ -80,6 +83,7 @@ class InputSelect extends PureComponent {
                     </div>
                     <div>
                         <Select
+                            disabled={disabled}
                             errorBlock={false}
                             hasPlaceHolder={true}
                             hideLabel={true}

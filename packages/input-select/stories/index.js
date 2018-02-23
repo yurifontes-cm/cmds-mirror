@@ -34,3 +34,18 @@ storiesOf('InputSelect', module).add('Error', () => (
         </InputSelect>
     </div>
 ));
+
+storiesOf('InputSelect', module).add('Disabled', () => (
+    <div style={{padding: '2rem'}}>
+        <InputSelect 
+            label="Disabled"
+            disabled={true}
+        >
+            <option>is this</option>
+            <option>real life</option>
+            <option>is this just</option>
+            <option>fantasy</option>
+            <option>caught in a landslide</option>
+        </InputSelect>
+    </div>
+));
