@@ -9,6 +9,8 @@ import './InputSelect.scss';
 
 class InputSelect extends PureComponent {
     static propTypes = {
+        defaultValue: PropTypes.string,
+        /** Set disabled */
         disabled: PropTypes.bool,
         /** Error message for when it is invalid */
         errorMessage: PropTypes.string,
@@ -37,6 +39,7 @@ class InputSelect extends PureComponent {
     render() {
         const {
             disabled,
+            defaultValue,
             errorMessage,
             id,
             isInvalid,
@@ -49,6 +52,10 @@ class InputSelect extends PureComponent {
             placeholderText,
             selectPlaceHolderText,
         } = this.props;
+
+        const selectProps = {
+            defaultValue,
+        };
 
         const ref = {
             ref: isFocused ?
@@ -92,6 +99,7 @@ class InputSelect extends PureComponent {
                             isInvalid={isInvalid}
                             onChange={onSelectChange}
                             placeholderText={selectPlaceHolderText}
+                            {...selectProps}
                         >
                             {children}
                         </Select>
