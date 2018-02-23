@@ -12,7 +12,7 @@ storiesOf('InputSelect', module).add('default', () => (
     <div style={{padding: '2rem'}}>
         <InputSelect label="Hello, is it me you're looking for?">
             <option>minutes</option>
-            <option selected={true}>hours</option>
+            <option value="hours" selected={true}>hours</option>
             <option>days</option>
             <option>months</option>
         </InputSelect>
