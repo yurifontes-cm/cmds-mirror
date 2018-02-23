@@ -5,6 +5,7 @@ import {ExamplePanel} from './components/ExamplePanel';
 import {ChangelogPanel} from './components/ChangelogPanel';
 import {ContentErrorBoundary} from './components/ContentErrorBoundary';
 import {Color} from './components/Color';
+import {Typography} from './components/Typography';
 import ReactMarkdown from 'react-markdown';
 import '@cmds/css-global';
 import './App.scss';
@@ -183,6 +184,9 @@ const App = () => (
                             <li className="c-navigation__item target">
                                 <Link to="/color">Color</Link>
                             </li>
+                            <li className="c-navigation__item target">
+                                <Link to="/typography">Typography</Link>
+                            </li>
                         </ul>
                     </li>
                     <li>
@@ -209,6 +213,10 @@ const App = () => (
             <Route exact={true}
                 path="/color"
                 render={() => <Color />}
+            />
+            <Route exact={true}
+                path="/typography"
+                render={() => <Typography />}
             />
             {docs.map((x, index) => {
                 return (

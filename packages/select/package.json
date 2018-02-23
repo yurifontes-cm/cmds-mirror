@@ -1,6 +1,6 @@
 {
     "name": "@cmds/select",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "description": "",
     "main": "dist",
     "scripts": {
@@ -21,6 +21,7 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
+        "@cmds/css-internal": "^1.0.1",
         "@cmds/form-hint": "^1.1.0",
         "@cmds/icon": "^1.3.0"
     },
