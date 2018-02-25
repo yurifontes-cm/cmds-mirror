@@ -12,7 +12,7 @@
     "files": [
         "dist"
     ],
-    "cmds:component": "element-filter",
+    "component": "element-filter",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",
