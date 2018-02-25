@@ -16,8 +16,7 @@ const defaultText =
 const renderProps = props => {
     return (
         <React.Fragment>
-            <h1
-                className="cmds-heading-headline--large"
+            <h1 className="cmds-heading-headline--large"
                 id="props"
             >
                 <a className="c-anchor-link"
@@ -68,6 +67,7 @@ const renderProps = props => {
 const Content = data => {
     // Set placeholder docs here later instead of empty array
     const {description, folderName, name, props} = data;
+
     const examples = data.example ? require(`../../${folderName}/docs/examples.js`).examples : [];
     const convertCase = str =>
         str
@@ -75,9 +75,8 @@ const Content = data => {
             .map(word => `${word.charAt(0)}${word.slice(1)}`)
             .join('-');
     const formattedComponentName = convertCase(name).toLowerCase();
-    const changelog = data.changelog ?
-        require(`!raw-loader!../../${formattedComponentName}/docs/CHANGELOG.md`) :
-        'No changelog found. Please add `CHANGELOG.md` into the docs folder.';
+
+    const changelog = data.changelog ? data.changelogData : 'No changelog found. Please add `CHANGELOG.md` into the docs folder.';
 
     return (
         <div className="c-content">
@@ -95,8 +94,7 @@ const Content = data => {
                     </div>
                 </div>
                 <div className="c-section">
-                    <h1
-                        className="cmds-heading-headline--large"
+                    <h1 className="cmds-heading-headline--large"
                         id="examples"
                     >
                         <a className="c-anchor-link"
@@ -112,8 +110,7 @@ const Content = data => {
                     })}
                 </div>
                 <div className="c-section cmds-spacing--auto-large">
-                    <h2
-                        className="cmds-heading-headline--large"
+                    <h2 className="cmds-heading-headline--large"
                         id="changelog"
                     >
                         <a className="c-anchor-link"
@@ -125,8 +122,7 @@ const Content = data => {
                     {<ChangelogPanel source={changelog} />}
                 </div>
                 <div className="c-section cmds-spacing--auto-large">
-                    <h2
-                        className="cmds-heading-headline--large"
+                    <h2 className="cmds-heading-headline--large"
                         id="instructions"
                     >
                         <a className="c-anchor-link"
@@ -148,9 +144,7 @@ const Content = data => {
                         </a>
                     </div>
                 </div>
-                <div className="c-section c-section--properties cmds-spacing--auto-large">
-                    {props && renderProps(props)}
-                </div>
+                <div className="c-section c-section--properties cmds-spacing--auto-large">{props && renderProps(props)}</div>
             </div>
         </div>
     );
