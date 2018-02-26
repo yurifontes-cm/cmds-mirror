@@ -372,3 +372,10 @@ ul {
         background-color: hsla(220, 20%, 97%, 1);
     }
 }
+
+.doc-c-example {
+    border: rem(1) solid hsla(0, 0%, 84%, 1);
+    border-radius: rem(4);
+    margin: rem(20) 0;
+    padding: 0 rem(20) rem(20);
+}
