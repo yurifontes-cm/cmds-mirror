@@ -35,7 +35,14 @@ const packages = fs.readdirSync('..').map(key => {
                 plugins: ['jsx'],
             }),
         }).code;
-        return Object.assign(docGen.parse(transformed), {name, folderName, changelog, example});
+        const changelogData = changelog ? fs.readFileSync(changelogFile).toString() : '';
+        return Object.assign(docGen.parse(transformed), {
+            name,
+            folderName,
+            changelog,
+            example,
+            changelogData,
+        });
     });
     return docs;
 });

@@ -1,3 +1,6 @@
+#### 7.1.0 (26 Feb 2018)
+* Add style reset for `dfn`.
+
 #### 7.0.0 (20 Feb 2018)
 * Update colour of `cmds-link--secondary` to `inherit`.
 
