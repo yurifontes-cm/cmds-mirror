@@ -1,196 +1,128 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Input should render correctly 1`] = `
-<Input
-  errorBlock={true}
-  id="yep"
-  label="Standard input"
-  maxLength="255"
-  type="text"
->
-  <div>
-    <label
-      className="cmds-label"
-      htmlFor="yep"
-    >
-      Standard input
-    </label>
-    <input
-      aria-describedby={null}
-      aria-invalid={null}
-      className="cmds-input"
-      id="yep"
-      maxLength="255"
-      type="text"
-    />
-  </div>
-</Input>
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="yep"
+  >
+    Standard input
+  </label>
+  <input
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-input"
+    id="yep"
+    maxLength="255"
+    type="text"
+  />
+</div>
 `;
 
 exports[`Input should render disabled 1`] = `
-<Input
-  disabled={true}
-  errorBlock={true}
-  id="oops"
-  label="Disabled"
-  maxLength="255"
-  type="text"
->
-  <div>
-    <label
-      className="cmds-label"
-      htmlFor="oops"
-    >
-      Disabled
-    </label>
-    <input
-      aria-describedby={null}
-      aria-invalid={null}
-      className="cmds-input"
-      disabled={true}
-      id="oops"
-      maxLength="255"
-      type="text"
-    />
-  </div>
-</Input>
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="oops"
+  >
+    Disabled
+  </label>
+  <input
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-input"
+    disabled={true}
+    id="oops"
+    maxLength="255"
+    type="text"
+  />
+</div>
 `;
 
 exports[`Input should render with a description 1`] = `
-<Input
-  description="Write in the input"
-  errorBlock={true}
-  id="wat"
-  label="Standard with description"
-  maxLength="255"
-  type="text"
->
-  <div>
-    <label
-      className="cmds-label"
-      htmlFor="wat"
-    >
-      Standard with description
-    </label>
-    <input
-      aria-describedby="wat-helper"
-      aria-invalid={null}
-      className="cmds-input"
-      id="wat"
-      maxLength="255"
-      type="text"
-    />
-    <t
-      block={true}
-      description="Write in the input"
-      id="wat-helper"
-    >
-      <div
-        className="cmds-form-hint"
-        id="wat-helper-hint"
-      >
-        Write in the input
-      </div>
-    </t>
-  </div>
-</Input>
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="wat"
+  >
+    Standard with description
+  </label>
+  <input
+    aria-describedby="wat-helper"
+    aria-invalid={null}
+    className="cmds-input"
+    id="wat"
+    maxLength="255"
+    type="text"
+  />
+  <t
+    block={true}
+    description="Write in the input"
+    id="wat-helper"
+  />
+</div>
 `;
 
 exports[`Input should render with a hidden label 1`] = `
-<Input
-  errorBlock={true}
-  hideLabel={true}
-  id="hide"
-  label="Hide me!"
-  maxLength="255"
-  type="text"
->
-  <div>
-    <label
-      className="cmds-g-visuallyhidden cmds-label"
-      htmlFor="hide"
-    >
-      Hide me!
-    </label>
-    <input
-      aria-describedby={null}
-      aria-invalid={null}
-      className="cmds-input"
-      id="hide"
-      maxLength="255"
-      type="text"
-    />
-  </div>
-</Input>
+<div>
+  <label
+    className="cmds-g-visuallyhidden cmds-label"
+    htmlFor="hide"
+  >
+    Hide me!
+  </label>
+  <input
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-input"
+    id="hide"
+    maxLength="255"
+    type="text"
+  />
+</div>
 `;
 
 exports[`Input should render with a placeholder 1`] = `
-<Input
-  errorBlock={true}
-  id="yep"
-  label="Standard with placeholder"
-  maxLength="255"
-  placeholder="wat"
-  type="text"
->
-  <div>
-    <label
-      className="cmds-label"
-      htmlFor="yep"
-    >
-      Standard with placeholder
-    </label>
-    <input
-      aria-describedby={null}
-      aria-invalid={null}
-      className="cmds-input"
-      id="yep"
-      maxLength="255"
-      placeholder="wat"
-      type="text"
-    />
-  </div>
-</Input>
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="yep"
+  >
+    Standard with placeholder
+  </label>
+  <input
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-input"
+    id="yep"
+    maxLength="255"
+    placeholder="wat"
+    type="text"
+  />
+</div>
 `;
 
 exports[`Input should show an error 1`] = `
-<Input
-  errorBlock={true}
-  errorMessage="Uh oh! Spaghettio"
-  id="wat"
-  isInvalid={true}
-  label="Standard with error"
-  maxLength="255"
-  type="text"
->
-  <div>
-    <label
-      className="cmds-label"
-      htmlFor="wat"
-    >
-      Standard with error
-    </label>
-    <input
-      aria-describedby="wat-helper"
-      aria-invalid={true}
-      className="cmds-input is-invalid"
-      id="wat"
-      maxLength="255"
-      type="text"
-    />
-    <t
-      block={true}
-      errorMessage="Uh oh! Spaghettio"
-      id="wat-helper"
-      isInvalid={true}
-    >
-      <div
-        className="cmds-form-hint is-invalid"
-        id="wat-helper-hint"
-      >
-        Uh oh! Spaghettio
-      </div>
-    </t>
-  </div>
-</Input>
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="wat"
+  >
+    Standard with error
+  </label>
+  <input
+    aria-describedby="wat-helper"
+    aria-invalid={true}
+    className="cmds-input is-invalid"
+    id="wat"
+    maxLength="255"
+    type="text"
+  />
+  <t
+    block={true}
+    errorMessage="Uh oh! Spaghettio"
+    id="wat-helper"
+    isInvalid={true}
+  />
+</div>
 `;
