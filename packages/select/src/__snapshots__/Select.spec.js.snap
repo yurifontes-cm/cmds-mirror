@@ -23,7 +23,6 @@ exports[`Select should display a description 1`] = `
     >
       <select
         className="cmds-select__control"
-        defaultValue=""
         disabled={false}
         id="yep"
       >
@@ -105,7 +104,6 @@ exports[`Select should display an error 1`] = `
     >
       <select
         className="cmds-select__control is-invalid"
-        defaultValue=""
         disabled={false}
         id="yep"
       >
@@ -186,7 +184,6 @@ exports[`Select should render a hidden label 1`] = `
     >
       <select
         className="cmds-select__control"
-        defaultValue=""
         disabled={false}
         id="yep"
       >
@@ -254,7 +251,6 @@ exports[`Select should render correctly 1`] = `
     >
       <select
         className="cmds-select__control"
-        defaultValue=""
         disabled={false}
         id="yep"
       >
@@ -325,7 +321,6 @@ exports[`Select should render without the placeholder 1`] = `
     >
       <select
         className="cmds-select__control"
-        defaultValue=""
         disabled={false}
         id="yep"
       >
@@ -387,7 +382,6 @@ exports[`Select should work with an optGroup 1`] = `
     >
       <select
         className="cmds-select__control"
-        defaultValue=""
         disabled={false}
         id="yep"
       >

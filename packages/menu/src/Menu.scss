@@ -1,0 +1,29 @@
+@import '~@cmds/css-internal/index';
+
+/**
+ *  Menu
+ */
+
+$cmds-menu-spacing: $cmds-g-spacing;
+$cmds-menu-spacing-large: $cmds-menu-spacing * 2;
+
+.cmds-menu a {
+    color: $cmds-g-color-link-secondary;
+    display: block;
+    margin-bottom: rem($cmds-menu-spacing);
+    text-decoration: none;
+
+    &.is-active,
+    &:focus,
+    &:hover {
+        color: $cmds-g-color-blue-500;
+    }
+
+    &.is-active {
+        font-weight: bold;
+    }
+}
+
+.cmds-menu .cmds-heading-sub-title {
+    margin-bottom: rem($cmds-menu-spacing);
+}

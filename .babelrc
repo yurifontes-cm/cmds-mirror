@@ -23,7 +23,7 @@
         "test": {
             "plugins": ["transform-class-properties"],
             "presets": [
-                "es2015", // Jest needs this
+                "es2015",
                 "react",
                 "flow",
                 "stage-3"
@@ -48,5 +48,5 @@
         "stage-3"
     ],
     "plugins": ["react-hot-loader/babel", "transform-class-properties"],
-    "ignore": ["node_modules/**/*"]
+    "ignore": ["node_modules/(?!(@cm-utils/.+/.*?\\.js$))"]
 }
