@@ -21,7 +21,8 @@ import './Tooltip.scss';
  * ### Common scenario
  *
  * The most common use of a tooltip is within the text of a sentence. You need to include a target element and a `span` containing the
- * tooltip content.
+ * tooltip content. Tooltips are generally used to provide hint or further, but succinct, explanation to a term within a sentence. For this
+ * reason, the tooltip content should only be one line in length.
  *
  * The target element must be the first child of the component, immediately followed by the tooltip content. Avoid using a new line to
  * insert the component, as this will remove the surrounding whitespace. Make sure the opening bracket and closing bracket of the block are
