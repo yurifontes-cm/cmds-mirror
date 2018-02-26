@@ -19,6 +19,7 @@
     "collectCoverageFrom": [
       "packages/**/src/*.{jsx}",
       "packages/icon/src/**/*.{js}",
+      "!packages/input/src/**/*.{js, jsx}",
       "!packages/website/**/**/*.{js, jsx}",
       "!packages/css-global/**",
       "!**/templates/**"
@@ -38,7 +39,8 @@
       "/node_modules/",
       "/templates/",
       "/packages/website/",
-      "/packages/heading/"
+      "/packages/heading/",
+      "/packages/input/src/"
     ],
     "globals": {
       "window": true
