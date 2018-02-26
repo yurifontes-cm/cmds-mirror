@@ -1,5 +1,5 @@
 import React from 'react';
-import {Divider} from '../../Divider/src';
+import {Divider} from '../src/Divider';
 
 const DividerExamples = () => (
     <React.Fragment>
