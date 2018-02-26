@@ -75,9 +75,7 @@ const Content = data => {
             .map(word => `${word.charAt(0)}${word.slice(1)}`)
             .join('-');
     const formattedComponentName = convertCase(name).toLowerCase();
-    const changelog = data.changelog ?
-        require(`!raw-loader!../../${formattedComponentName}/docs/CHANGELOG.md`) :
-        'No changelog found. Please add `CHANGELOG.md` into the docs folder.';
+    const changelog = data.changelog ? data.changelogData : 'No changelog found. Please add `CHANGELOG.md` into the docs folder.';
 
     return (
         <div className="c-content">
