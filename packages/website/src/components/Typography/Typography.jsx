@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {CodeBlock} from '../CodeBlock';
 import './Typography.scss';
 
 class Typography extends PureComponent {
@@ -71,11 +72,7 @@ class Typography extends PureComponent {
 
                 <div className="doc-o-container">
                     <h2>Font stacks</h2>
-                    <div className="c-codeblock">
-                        <pre>
-                            <code>$cmds-g-font-family: 'Helvetica Neue', sans-serif;</code>
-                        </pre>
-                    </div>
+                    <CodeBlock>$cmds-g-font-family: 'Helvetica Neue', sans-serif;</CodeBlock>
                 </div>
 
                 <div>
@@ -173,11 +170,7 @@ class Typography extends PureComponent {
 
                 <div className="doc-o-container">
                     <h2>Leading</h2>
-                    <div className="c-codeblock">
-                        <pre>
-                            <code>line-height: 1.5;</code>
-                        </pre>
-                    </div>
+                    <CodeBlock>line-height: 1.5;</CodeBlock>
                 </div>
 
                 <div>
