@@ -28,7 +28,7 @@ class CodeBlock extends PureComponent {
     };
 
     render() {
-        const {children} = this.props;
+        const {children, title} = this.props;
         const {isAccordionToggled, height} = this.state;
         const contentStyle = {
             maxHeight: !isAccordionToggled ? MAX_CODEBLOCK_HEIGHT : 'none',
@@ -37,7 +37,9 @@ class CodeBlock extends PureComponent {
 
         return (
             <div className="cmds-spacing--auto">
-                <h2 className="cmds-heading-title">Example code</h2>
+                {title && (
+                    <h2 className="cmds-heading-title">{title}</h2>
+                )}
                 <div
                     className="c-codeblock"
                     ref={elem => (this.divElement = elem)}

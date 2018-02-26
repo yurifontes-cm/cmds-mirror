@@ -226,9 +226,9 @@ pre[class*='language-'] {
 .doc-o-content {
     background-color: hsla(0, 0%, 100%, 1); // #fff
     font-size: rem(16);
-    height: 100vh;
     line-height: 1.7;
     margin-left: 12vw;
+    min-height: 100vh;
     padding: rem(16) rem(32);
     width: 100%;
 }
@@ -256,7 +256,16 @@ h1 {
 
 h2 {
     font-size: rem(32);
-    margin: rem(60) 0 rem(20);
+    margin: rem(40) 0 rem(20);
+}
+
+h3 {
+    font-size: rem(25);
+    margin: rem(20) 0;
+}
+
+ul {
+    margin: rem(30) 0;
 }
 
 /**
@@ -273,6 +282,40 @@ h2 {
     > pre {
         white-space: pre-wrap;
     }
+}
+
+.c-codeblock {
+    font-size: 14px;
+    padding: 0;
+    transition: all 0.5s ease;
+}
+
+.c-codeblock-target .c-codeblock {
+    max-height: 0 !important;
+}
+
+.c-codeblock-action {
+    display: none;
+}
+
+.c-codeblock-action + div .c-codeblock-trigger span {
+    opacity: 0;
+    transition: all 0.5s ease;
+    visibility: hidden;
+}
+
+.c-codeblock-action:checked + div .c-codeblock-trigger span {
+    opacity: 1;
+    visibility: visible;
+}
+
+.c-codeblock-action:checked ~ .c-codeblock-target .c-codeblock {
+    margin-bottom: rem(20);
+    max-height: rem(250) !important;
+}
+
+.c-codeblock pre {
+    padding: rem(20);
 }
 
 .doc-c-zebra {
@@ -307,4 +350,25 @@ h2 {
 .doc-c-subtitle__heading {
     color: hsla(218, 14%, 62%, 1);
     font-size: rem(14);
+}
+
+.doc-c-table {
+    border-spacing: 0;
+    width: 100%;
+
+    td {
+        padding: rem(10) rem(20);
+
+        &:first-child {
+            min-width: rem(250);
+        }
+
+        &:nth-child(odd) {
+            border-right: rem(1) solid rgb(233, 233, 233);
+        }
+    }
+
+    tr:nth-child(odd) td {
+        background-color: hsla(220, 20%, 97%, 1);
+    }
 }
