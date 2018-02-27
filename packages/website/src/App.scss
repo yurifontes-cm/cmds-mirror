@@ -329,8 +329,9 @@ pre[class*='language-'] {
     padding: 0 rem(20) rem(20);
 }
 
-.doc-c-bg-grey-dark {
-    background-color: hsla(218, 14%, 62%, 1);
+.doc-c-bg-grey-box {
+    background-color: hsla(220, 20%, 97%, 1);
+    border: 1px solid hsla(0, 0%, 87%, 1);
 }
 
 .doc-c-bg-white {
