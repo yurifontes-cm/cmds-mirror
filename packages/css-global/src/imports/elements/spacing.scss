@@ -2,6 +2,10 @@
  * Inner spacing, applies padding
  */
 
+.cmds-spacing--inner-2x-small {
+    padding: rem($cmds-g-spacing-2x-small);
+}
+
 .cmds-spacing--inner-x-small {
     padding: rem($cmds-g-spacing-x-small);
 }
@@ -41,6 +45,10 @@
 /**
  * Outer spacing - applies margin bottom to the component
  */
+
+.cmds-spacing--outer-2x-small {
+    margin-bottom: rem($cmds-g-spacing-2x-small);
+}
 
 .cmds-spacing--outer-x-small {
     margin-bottom: rem($cmds-g-spacing-x-small);
