@@ -95,7 +95,7 @@ const Content = data => {
                         <ReactMarkdown source={`${description || defaultText}`} />
                     </div>
                 </div>
-                <div className="c-section">
+                <div className="c-section c-section--examples">
                     <h1 className="cmds-heading-headline--large"
                         id="examples"
                     >
@@ -111,7 +111,7 @@ const Content = data => {
                         />);
                     })}
                 </div>
-                <div className="c-section cmds-spacing--auto-large">
+                <div className="c-section c-section--changelog cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog"
                     >
@@ -123,7 +123,7 @@ const Content = data => {
                     </h2>
                     {<ChangelogPanel source={changelog} />}
                 </div>
-                <div className="c-section cmds-spacing--auto-large">
+                <div className="c-section c-section--instructions cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
                         id="instructions"
                     >
