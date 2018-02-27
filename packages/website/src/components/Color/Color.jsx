@@ -290,12 +290,12 @@ class Color extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container">
-                    <h1>Color</h1>
+                    <h1 className="doc-h1">Color</h1>
                     <p>
                         The number scale works like the standard typography numbering system, lower numbers represent lighter
                         shades of the colour, with the higher numbers representing the darker shades.
                     </p>
-                    <ul>
+                    <ul class="doc-margin-paragraph">
                         <li>
                             <strong>50</strong> - The lightiest of lights
                         </li>
@@ -332,7 +332,7 @@ class Color extends PureComponent {
                 <div className="doc-o-container doc-o-container--wider">
                     {this.state.map(color => (
                         <React.Fragment>
-                            <h2>{color.name}</h2>
+                            <h2 className="doc-h2">{color.name}</h2>
                             <ul className="c-color">
                                 {color.colors.map(colorVal => (
                                     <li className="c-color__item">

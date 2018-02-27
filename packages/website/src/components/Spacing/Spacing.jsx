@@ -9,11 +9,11 @@ class Spacing extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container">
-                    <h1>Spacing</h1>
+                    <h1 className="doc-h1">Spacing</h1>
                     <p>
                         The scale is based on 16:
                     </p>
-                    <ul>
+                    <ul className="doc-margin-paragraph">
                         <li><strong>2x-small</strong> - 4px</li>
                         <li><strong>x-small</strong> - 8px (Vertical space between form label & form input)</li>
                         <li><strong>small</strong> - 12px (Button component top and bottom padding)</li>
@@ -29,12 +29,12 @@ class Spacing extends PureComponent {
                 </div>
 
                 <div className="doc-o-container">
-                    <h2>Examples</h2>
+                    <h2 className="doc-h2">Examples</h2>
                 </div>
 
                 <div className="doc-c-example">
                     <div className="doc-o-container">
-                        <h3>Spacing inner</h3>
+                        <h3 className="doc-h3">Spacing inner</h3>
                     </div>
 
                     <div className="doc-o-container doc-o-container--wider">
@@ -73,7 +73,7 @@ class Spacing extends PureComponent {
 
                 <div className="doc-c-example">
                     <div className="doc-o-container">
-                        <h3>Spacing outer</h3>
+                        <h3 className="doc-h3">Spacing outer</h3>
                     </div>
                     <div className="doc-o-container doc-o-container--wider">
                         <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer-2x-small">

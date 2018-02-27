@@ -11,14 +11,14 @@ class Grid extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container">
-                    <h1>Grid</h1>
+                    <h1 className="doc-h1">Grid</h1>
                     <p>
                         The grid system is based on the 12 grid items.
                     </p>
                 </div>
 
                 <div className="doc-o-container">
-                    <h2>Examples</h2>
+                    <h2 className="doc-h2">Examples</h2>
                 </div>
 
                 <div>
@@ -26,7 +26,7 @@ class Grid extends PureComponent {
                         <div className="doc-o-container">
                             <input type="checkbox" className="c-codeblock-action" id="2col" />
                             <div className="cmds-grid cmds-grid--v-center">
-                                <h3>2 Columns</h3>
+                                <h3 className="doc-h3">2 Columns</h3>
                                 <div className="cmds-grid--split">
                                     <label className="c-codeblock-trigger" htmlFor="2col">
                                         ＜<span>⁄</span>＞
@@ -52,7 +52,7 @@ class Grid extends PureComponent {
                         <div className="doc-o-container">
                             <input type="checkbox" className="c-codeblock-action" id="2col-h" />
                             <div className="cmds-grid cmds-grid--v-center">
-                                <h3>2 Columns - horizontally center</h3>
+                                <h3 className="doc-h3">2 Columns - horizontally center</h3>
                                 <div className="cmds-grid--split">
                                     <label className="c-codeblock-trigger" htmlFor="2col-h">
                                         ＜<span>⁄</span>＞
@@ -78,7 +78,7 @@ class Grid extends PureComponent {
                         <div className="doc-o-container">
                             <input type="checkbox" className="c-codeblock-action" id="split-col" />
                             <div className="cmds-grid cmds-grid--v-center">
-                                <h3>Split Columns</h3>
+                                <h3 className="doc-h3">Split Columns</h3>
                                 <div className="cmds-grid--split">
                                     <label className="c-codeblock-trigger" htmlFor="split-col">
                                         ＜<span>⁄</span>＞
@@ -108,7 +108,7 @@ class Grid extends PureComponent {
                         <div className="doc-o-container">
                             <input type="checkbox" className="c-codeblock-action" id="card-grid" />
                             <div className="cmds-grid cmds-grid--v-center">
-                                <h3>Card grid with fluid layout - 3 columns</h3>
+                                <h3 className="doc-h3">Card grid with fluid layout - 3 columns</h3>
                                 <div className="cmds-grid--split">
                                     <label className="c-codeblock-trigger" htmlFor="card-grid">
                                         ＜<span>⁄</span>＞
@@ -148,12 +148,12 @@ class Grid extends PureComponent {
                 </div>
 
                 <div className="doc-o-container">
-                    <h2>Classes</h2>
+                    <h2 className="doc-h2">Classes</h2>
                 </div>
 
                 <div>
                     <div className="doc-o-container">
-                        <h3>Base</h3>
+                        <h3 className="doc-h3">Base</h3>
                     </div>
                     <div className="doc-o-container doc-o-container--wider">
                         <table className="doc-c-table">
@@ -176,7 +176,7 @@ class Grid extends PureComponent {
 
                 <div>
                     <div className="doc-o-container">
-                        <h3>Modifiers</h3>
+                        <h3 className="doc-h3">Modifiers</h3>
                     </div>
                     <div className="doc-o-container doc-o-container--wider">
                         <table className="doc-c-table">
@@ -219,7 +219,7 @@ class Grid extends PureComponent {
                 </div>
 
                 <div className="doc-o-container">
-                    <h3>Debug</h3>
+                    <h3 className="doc-h3">Debug</h3>
                     <p>To display the grid guideline, locate to @cmds/css-global/src/imports/grid.scss and change to:</p>
                     <CodeBlock>
                         $cmds-grid: ( debug: true, );

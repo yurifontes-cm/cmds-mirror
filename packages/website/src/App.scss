@@ -202,23 +202,19 @@ pre[class*='language-'] {
  * Elements
  */
 
-h1 {
+.doc-h1 {
     font-size: rem(42);
     margin: rem(20) 0;
 }
 
-h2 {
+.doc-h2 {
     font-size: rem(32);
     margin: rem(40) 0 rem(20);
 }
 
-h3 {
+.doc-h3 {
     font-size: rem(25);
     margin: rem(20) 0;
-}
-
-ul {
-    margin: rem(30) 0;
 }
 
 /**
@@ -339,4 +335,8 @@ ul {
 
 .doc-c-bg-white {
     background-color: hsla(0, 0%, 100%, 1);
+}
+
+.doc-margin-paragraph {
+    margin: rem(20) 0;
 }
