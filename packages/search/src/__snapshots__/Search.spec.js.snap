@@ -7,7 +7,7 @@ exports[`Search should render correctly 1`] = `
   >
     <label
       className="cmds-g-visuallyhidden"
-      htmlFor="ecb81780-84e0-433c-bc0e-8ecb68a94880"
+      htmlFor="searchymcsearch"
     >
       Standard input
     </label>
@@ -19,7 +19,7 @@ exports[`Search should render correctly 1`] = `
         aria-describedby={null}
         aria-invalid={null}
         className="cmds-input cmds-search__input"
-        id="ecb81780-84e0-433c-bc0e-8ecb68a94880"
+        id="searchymcsearch"
         maxLength="255"
         type="text"
       />
