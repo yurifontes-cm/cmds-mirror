@@ -30,24 +30,85 @@ class Spacing extends PureComponent {
 
                 <div className="doc-o-container">
                     <h2>Examples</h2>
-                    <h3>Spacing inner</h3>
                 </div>
 
-                <div className="doc-o-container doc-o-container--wider cmds-spacing--outer">
-                    <div className="cmds-spacing--inner-2x-small doc-c-bg-grey-dark">
-                        <div className="doc-c-bg-white">.cmds-spacing--inner-2x-small</div>
+                <div className="doc-c-example">
+                    <div className="doc-o-container">
+                        <h3>Spacing inner</h3>
+                    </div>
+
+                    <div className="doc-o-container doc-o-container--wider">
+                        <div className="cmds-spacing--inner-2x-small doc-c-bg-grey-dark cmds-spacing--outer">
+                            <div className="doc-c-bg-white">.cmds-spacing--inner-2x-small</div>
+                        </div>
+                        <div className="cmds-spacing--inner-x-small doc-c-bg-grey-dark cmds-spacing--outer">
+                            <div className="doc-c-bg-white">.cmds-spacing--inner-x-small</div>
+                        </div>
+                        <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer">
+                            <div className="doc-c-bg-white">.cmds-spacing--inner</div>
+                        </div>
+                        <div className="cmds-spacing--inner-large doc-c-bg-grey-dark cmds-spacing--outer">
+                            <div className="doc-c-bg-white">.cmds-spacing--inner-large</div>
+                        </div>
+                        <div className="cmds-spacing--inner-x-large doc-c-bg-grey-dark cmds-spacing--outer">
+                            <div className="doc-c-bg-white">.cmds-spacing--inner-x-large</div>
+                        </div>
+                        <div className="cmds-spacing--inner-2x-large doc-c-bg-grey-dark cmds-spacing--outer">
+                            <div className="doc-c-bg-white">.cmds-spacing--inner-2x-large</div>
+                        </div>
+                        <div className="cmds-spacing--inner-3x-large doc-c-bg-grey-dark cmds-spacing--outer">
+                            <div className="doc-c-bg-white">.cmds-spacing--inner-3x-large</div>
+                        </div>
+                        <div className="cmds-spacing--inner-4x-large doc-c-bg-grey-dark cmds-spacing--outer">
+                            <div className="doc-c-bg-white">.cmds-spacing--inner-4x-large</div>
+                        </div>
+                        <div className="cmds-spacing--inner-5x-large doc-c-bg-grey-dark cmds-spacing--outer">
+                            <div className="doc-c-bg-white">.cmds-spacing--inner-5x-large</div>
+                        </div>
+                        <div className="cmds-spacing--inner-6x-large doc-c-bg-grey-dark cmds-spacing--outer">
+                            <div className="doc-c-bg-white">.cmds-spacing--inner-6x-large</div>
+                        </div>
                     </div>
                 </div>
 
-                <div className="doc-o-container doc-o-container--wider cmds-spacing--outer">
-                    <div className="cmds-spacing--inner-x-small doc-c-bg-grey-dark">
-                        <div className="doc-c-bg-white">.cmds-spacing--inner-x-small</div>
+                <div className="doc-c-example">
+                    <div className="doc-o-container">
+                        <h3>Spacing outer</h3>
                     </div>
-                </div>
-
-                <div className="doc-o-container doc-o-container--wider cmds-spacing--outer">
-                    <div className="cmds-spacing--inner doc-c-bg-grey-dark">
-                        <div className="doc-c-bg-white">.cmds-spacing--inner</div>
+                    <div className="doc-o-container doc-o-container--wider">
+                        <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer-2x-small">
+                            <div className="doc-c-bg-white">.cmds-spacing--outer-2x-small</div>
+                        </div>
+                        <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer-x-small">
+                            <div className="doc-c-bg-white">.cmds-spacing--outer-x-small</div>
+                        </div>
+                        <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer-small">
+                            <div className="doc-c-bg-white">.cmds-spacing--outer-small</div>
+                        </div>
+                        <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer">
+                            <div className="doc-c-bg-white">.cmds-spacing--outer</div>
+                        </div>
+                        <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer-large">
+                            <div className="doc-c-bg-white">.cmds-spacing--outer-large</div>
+                        </div>
+                        <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer-x-large">
+                            <div className="doc-c-bg-white">.cmds-spacing--outer-x-large</div>
+                        </div>
+                        <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer-2x-large">
+                            <div className="doc-c-bg-white">.cmds-spacing--outer-2x-large</div>
+                        </div>
+                        <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer-3x-large">
+                            <div className="doc-c-bg-white">.cmds-spacing--outer-3x-large</div>
+                        </div>
+                        <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer-4x-large">
+                            <div className="doc-c-bg-white">.cmds-spacing--outer-4x-large</div>
+                        </div>
+                        <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer-5x-large">
+                            <div className="doc-c-bg-white">.cmds-spacing--outer-5x-large</div>
+                        </div>
+                        <div className="cmds-spacing--inner doc-c-bg-grey-dark cmds-spacing--outer-6x-large">
+                            <div className="doc-c-bg-white">.cmds-spacing--outer-6x-large</div>
+                        </div>
                     </div>
                 </div>
             </div>
