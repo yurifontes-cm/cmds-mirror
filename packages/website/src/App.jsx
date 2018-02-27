@@ -12,6 +12,7 @@ import ReactMarkdown from 'react-markdown';
 import '@cmds/css-global';
 import './App.scss';
 import {Table, Th, Td} from '@cmds/table';
+import {Menu} from '@cmds/menu';
 
 const defaultText =
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
@@ -95,7 +96,7 @@ const Content = data => {
                         <ReactMarkdown source={`${description || defaultText}`} />
                     </div>
                 </div>
-                <div className="c-section">
+                <div className="c-section c-section--examples">
                     <h1 className="cmds-heading-headline--large"
                         id="examples"
                     >
@@ -111,7 +112,7 @@ const Content = data => {
                         />);
                     })}
                 </div>
-                <div className="c-section cmds-spacing--auto-large">
+                <div className="c-section c-section--changelog cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog"
                     >
@@ -123,7 +124,7 @@ const Content = data => {
                     </h2>
                     {<ChangelogPanel source={changelog} />}
                 </div>
-                <div className="c-section cmds-spacing--auto-large">
+                <div className="c-section c-section--instructions cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
                         id="instructions"
                     >
@@ -170,17 +171,19 @@ const App = () => (
     <Router>
         <div className="c-main">
             <div className="c-sidebar">
-                <div className="c-navigation__logo">
-                    <Link to="/">CMDS</Link>
-                </div>
-                <ul className="c-navigation">
-                    <li>
-                        <div className="c-navigation__heading">Design</div>
+                <Menu>
+                    <div>
+                        <h4 className="cmds-heading-sub-title">
+                            <Link to="/">CMDS</Link>
+                        </h4>
+                    </div>
+                    <div>
+                        <h4 className="cmds-heading-sub-title">Design</h4>
                         <ul>
-                            <li className="c-navigation__item target">
+                            <li>
                                 <Link to="/color">Color</Link>
                             </li>
-                            <li className="c-navigation__item target">
+                            <li>
                                 <Link to="/grid">Grid</Link>
                             </li>
                             <li className="c-navigation__item target">
@@ -190,22 +193,20 @@ const App = () => (
                                 <Link to="/typography">Typography</Link>
                             </li>
                         </ul>
-                    </li>
-                    <li>
-                        <div className="c-navigation__heading">Components</div>
+                    </div>
+                    <div>
+                        <h4 className="cmds-heading-sub-title">Components</h4>
                         <ul>
                             {docs.map((x, index) => {
                                 return (
-                                    <li className="c-navigation__item target"
-                                        key={`nav-menu-${index}`}
-                                    >
+                                    <li key={`nav-menu-${index}`}>
                                         <Link to={`/${x.folderName}`}>{x.name}</Link>
                                     </li>
                                 );
                             })}
                         </ul>
-                    </li>
-                </ul>
+                    </div>
+                </Menu>
             </div>
 
             <Route exact={true}

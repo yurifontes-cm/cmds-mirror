@@ -19,6 +19,7 @@
   "dependencies": {
     "@cmds/css-global": "^7.2.0",
     "@cmds/css-internal": "^1.0.1",
+    "@cmds/menu": "^1.0.0",
     "@cmds/table": "^1.0.1",
     "babel-core": "^6.26.0",
     "babel-loader": "^7.1.2",
