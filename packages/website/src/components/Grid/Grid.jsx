@@ -36,9 +36,9 @@ class Grid extends PureComponent {
                             <div className="c-codeblock-target">
                                 <CodeBlock>
                                     {`<div className="cmds-grid">
-        <div className="cmds-grid-8">Main</div>
-        <aside className="cmds-grid-4">Sidebar</aside>
-    </div>`}
+    <div className="cmds-grid-8">Main</div>
+    <aside className="cmds-grid-4">Sidebar</aside>
+</div>`}
                                 </CodeBlock>
                             </div>
                         </div>
@@ -62,9 +62,9 @@ class Grid extends PureComponent {
                             <div className="c-codeblock-target">
                                 <CodeBlock>
                                     {`<div className="cmds-grid cmds-grid--h-center">
-        <div className="cmds-grid-2">2 grid</div>
-        <div className="cmds-grid-2">2 grid</div>
-    </div>`}
+    <div className="cmds-grid-2">2 grid</div>
+    <div className="cmds-grid-2">2 grid</div>
+</div>`}
                                 </CodeBlock>
                             </div>
                         </div>
@@ -88,11 +88,11 @@ class Grid extends PureComponent {
                             <div className="c-codeblock-target">
                                 <CodeBlock>
                                     {`<div className="cmds-grid">
-        <div className="cmds-grid-2">2 grid</div>
-        <div className="cmds-grid-2">2 grid</div>
-        <div className="cmds-grid-3 cmds-grid--split">3 grid</div>
-        <div className="cmds-grid-4">4 grid</div>
-    </div>`}
+    <div className="cmds-grid-2">2 grid</div>
+    <div className="cmds-grid-2">2 grid</div>
+    <div className="cmds-grid-3 cmds-grid--split">3 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+</div>`}
                                 </CodeBlock>
                             </div>
                         </div>
@@ -118,17 +118,17 @@ class Grid extends PureComponent {
                             <div className="c-codeblock-target">
                                 <CodeBlock>
                                     {`<div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
-        <div className="cmds-grid-4">4 grid</div>
-        <div className="cmds-grid-4">4 grid</div>
-        <div className="cmds-grid-4">4 grid</div>
-        <div className="cmds-grid-4">4 grid</div>
-        <div className="cmds-grid-4">4 grid</div>
-        <div className="cmds-grid-4">4 grid</div>
-        <div className="cmds-grid-4">4 grid</div>
-        <div className="cmds-grid-4">4 grid</div>
-        <div className="cmds-grid-4">4 grid</div>
-        <div className="cmds-grid-4">4 grid</div>
-    </div>`}
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+</div>`}
                                 </CodeBlock>
                             </div>
                         </div>
