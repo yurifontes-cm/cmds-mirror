@@ -17,9 +17,143 @@ class Grid extends PureComponent {
                     </p>
                 </div>
 
+                <div className="doc-o-container">
+                    <h2>Examples</h2>
+                </div>
+
+                <div>
+                    <div className="doc-c-example">
+                        <div className="doc-o-container">
+                            <input type="checkbox" className="c-codeblock-action" id="2col" />
+                            <div className="cmds-grid cmds-grid--v-center">
+                                <h3>2 Columns</h3>
+                                <div className="cmds-grid--split">
+                                    <label className="c-codeblock-trigger" htmlFor="2col">
+                                        ＜<span>⁄</span>＞
+                                    </label>
+                                </div>
+                            </div>
+                            <div className="c-codeblock-target">
+                                <CodeBlock>
+                                    {`<div className="cmds-grid">
+    <div className="cmds-grid-8">Main</div>
+    <aside className="cmds-grid-4">Sidebar</aside>
+</div>`}
+                                </CodeBlock>
+                            </div>
+                        </div>
+                        <div className="cmds-grid cmds-grid--doc">
+                            <div className="cmds-grid-8">Main</div>
+                            <aside className="cmds-grid-4">Sidebar</aside>
+                        </div>
+                    </div>
+
+                    <div className="doc-c-example">
+                        <div className="doc-o-container">
+                            <input type="checkbox" className="c-codeblock-action" id="2col-h" />
+                            <div className="cmds-grid cmds-grid--v-center">
+                                <h3>2 Columns - horizontally center</h3>
+                                <div className="cmds-grid--split">
+                                    <label className="c-codeblock-trigger" htmlFor="2col-h">
+                                        ＜<span>⁄</span>＞
+                                    </label>
+                                </div>
+                            </div>
+                            <div className="c-codeblock-target">
+                                <CodeBlock>
+                                    {`<div className="cmds-grid cmds-grid--h-center">
+    <div className="cmds-grid-2">2 grid</div>
+    <div className="cmds-grid-2">2 grid</div>
+</div>`}
+                                </CodeBlock>
+                            </div>
+                        </div>
+                        <div className="cmds-grid cmds-grid--h-center cmds-grid--doc">
+                            <div className="cmds-grid-2">2 grid</div>
+                            <div className="cmds-grid-2">2 grid</div>
+                        </div>
+                    </div>
+
+                    <div className="doc-c-example">
+                        <div className="doc-o-container">
+                            <input type="checkbox" className="c-codeblock-action" id="split-col" />
+                            <div className="cmds-grid cmds-grid--v-center">
+                                <h3>Split Columns</h3>
+                                <div className="cmds-grid--split">
+                                    <label className="c-codeblock-trigger" htmlFor="split-col">
+                                        ＜<span>⁄</span>＞
+                                    </label>
+                                </div>
+                            </div>
+                            <div className="c-codeblock-target">
+                                <CodeBlock>
+                                    {`<div className="cmds-grid">
+    <div className="cmds-grid-2">2 grid</div>
+    <div className="cmds-grid-2">2 grid</div>
+    <div className="cmds-grid-3 cmds-grid--split">3 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+</div>`}
+                                </CodeBlock>
+                            </div>
+                        </div>
+                        <div className="cmds-grid cmds-grid--doc">
+                            <div className="cmds-grid-2">2 grid</div>
+                            <div className="cmds-grid-2">2 grid</div>
+                            <div className="cmds-grid-3 cmds-grid--split">3 grid</div>
+                            <div className="cmds-grid-4">4 grid</div>
+                        </div>
+                    </div>
+
+                    <div className="doc-c-example">
+                        <div className="doc-o-container">
+                            <input type="checkbox" className="c-codeblock-action" id="card-grid" />
+                            <div className="cmds-grid cmds-grid--v-center">
+                                <h3>Card grid with fluid layout - 3 columns</h3>
+                                <div className="cmds-grid--split">
+                                    <label className="c-codeblock-trigger" htmlFor="card-grid">
+                                        ＜<span>⁄</span>＞
+                                    </label>
+                                </div>
+                            </div>
+                            <div className="c-codeblock-target">
+                                <CodeBlock>
+                                    {`<div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+    <div className="cmds-grid-4">4 grid</div>
+</div>`}
+                                </CodeBlock>
+                            </div>
+                        </div>
+                        <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
+                            <div className="cmds-grid-4">4 grid</div>
+                            <div className="cmds-grid-4">4 grid</div>
+                            <div className="cmds-grid-4">4 grid</div>
+                            <div className="cmds-grid-4">4 grid</div>
+                            <div className="cmds-grid-4">4 grid</div>
+                            <div className="cmds-grid-4">4 grid</div>
+                            <div className="cmds-grid-4">4 grid</div>
+                            <div className="cmds-grid-4">4 grid</div>
+                            <div className="cmds-grid-4">4 grid</div>
+                            <div className="cmds-grid-4">4 grid</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="doc-o-container">
+                    <h2>Classes</h2>
+                </div>
+
                 <div>
                     <div className="doc-o-container">
-                        <h2>Classes</h2>
+                        <h3>Base</h3>
                     </div>
                     <div className="doc-o-container doc-o-container--wider">
                         <table className="doc-c-table">
@@ -42,7 +176,7 @@ class Grid extends PureComponent {
 
                 <div>
                     <div className="doc-o-container">
-                        <h2>Modifiers</h2>
+                        <h3>Modifiers</h3>
                     </div>
                     <div className="doc-o-container doc-o-container--wider">
                         <table className="doc-c-table">
@@ -85,134 +219,13 @@ class Grid extends PureComponent {
                 </div>
 
                 <div className="doc-o-container">
-                    <h2>Debug</h2>
+                    <h3>Debug</h3>
                     <p>To display the grid guideline, locate to @cmds/css-global/src/imports/grid.scss and change to:</p>
                     <CodeBlock>
                         $cmds-grid: ( debug: true, );
                     </CodeBlock>
                 </div>
 
-                <div className="doc-o-container">
-                    <h2>Examples</h2>
-                </div>
-
-                <div>
-                    <div className="doc-o-container">
-                        <input type="checkbox" className="c-codeblock-action" id="2col" />
-                        <div className="cmds-grid cmds-grid--v-center">
-                            <h3>2 Columns</h3>
-                            <div className="cmds-grid--split">
-                                <label className="c-codeblock-trigger" htmlFor="2col">
-                                    ＜<span>⁄</span>＞
-                                </label>
-                            </div>
-                        </div>
-                        <div className="c-codeblock-target">
-                            <CodeBlock>
-                                {`<div className="cmds-grid">
-    <div className="cmds-grid-8">Main</div>
-    <aside className="cmds-grid-4">Sidebar</aside>
-</div>`}
-                            </CodeBlock>
-                        </div>
-                    </div>
-                    <div className="cmds-grid cmds-grid--doc">
-                        <div className="cmds-grid-8">Main</div>
-                        <aside className="cmds-grid-4">Sidebar</aside>
-                    </div>
-
-                    <div className="doc-o-container">
-                        <input type="checkbox" className="c-codeblock-action" id="2col-h" />
-                        <div className="cmds-grid cmds-grid--v-center">
-                            <h3>2 Columns - horizontally center</h3>
-                            <div className="cmds-grid--split">
-                                <label className="c-codeblock-trigger" htmlFor="2col-h">
-                                    ＜<span>⁄</span>＞
-                                </label>
-                            </div>
-                        </div>
-                        <div className="c-codeblock-target">
-                            <CodeBlock>
-                                {`<div className="cmds-grid cmds-grid--h-center">
-    <div className="cmds-grid-2">2 grid</div>
-    <div className="cmds-grid-2">2 grid</div>
-</div>`}
-                            </CodeBlock>
-                        </div>
-                    </div>
-                    <div className="cmds-grid cmds-grid--h-center cmds-grid--doc">
-                        <div className="cmds-grid-2">2 grid</div>
-                        <div className="cmds-grid-2">2 grid</div>
-                    </div>
-
-                    <div className="doc-o-container">
-                        <input type="checkbox" className="c-codeblock-action" id="split-col" />
-                        <div className="cmds-grid cmds-grid--v-center">
-                            <h3>Split Columns</h3>
-                            <div className="cmds-grid--split">
-                                <label className="c-codeblock-trigger" htmlFor="split-col">
-                                    ＜<span>⁄</span>＞
-                                </label>
-                            </div>
-                        </div>
-                        <div className="c-codeblock-target">
-                            <CodeBlock>
-                                {`<div className="cmds-grid">
-    <div className="cmds-grid-2">2 grid</div>
-    <div className="cmds-grid-2">2 grid</div>
-    <div className="cmds-grid-3 cmds-grid--split">3 grid</div>
-    <div className="cmds-grid-4">4 grid</div>
-</div>`}
-                            </CodeBlock>
-                        </div>
-                    </div>
-                    <div className="cmds-grid cmds-grid--doc">
-                        <div className="cmds-grid-2">2 grid</div>
-                        <div className="cmds-grid-2">2 grid</div>
-                        <div className="cmds-grid-3 cmds-grid--split">3 grid</div>
-                        <div className="cmds-grid-4">4 grid</div>
-                    </div>
-
-                    <div className="doc-o-container">
-                        <input type="checkbox" className="c-codeblock-action" id="card-grid" />
-                        <div className="cmds-grid cmds-grid--v-center">
-                            <h3>Card grid with fluid layout - 3 columns</h3>
-                            <div className="cmds-grid--split">
-                                <label className="c-codeblock-trigger" htmlFor="card-grid">
-                                    ＜<span>⁄</span>＞
-                                </label>
-                            </div>
-                        </div>
-                        <div className="c-codeblock-target">
-                            <CodeBlock>
-                                {`<div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
-    <div className="cmds-grid-4">4 grid</div>
-    <div className="cmds-grid-4">4 grid</div>
-    <div className="cmds-grid-4">4 grid</div>
-    <div className="cmds-grid-4">4 grid</div>
-    <div className="cmds-grid-4">4 grid</div>
-    <div className="cmds-grid-4">4 grid</div>
-    <div className="cmds-grid-4">4 grid</div>
-    <div className="cmds-grid-4">4 grid</div>
-    <div className="cmds-grid-4">4 grid</div>
-    <div className="cmds-grid-4">4 grid</div>
-</div>`}
-                            </CodeBlock>
-                        </div>
-                    </div>
-                    <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
-                        <div className="cmds-grid-4">4 grid</div>
-                        <div className="cmds-grid-4">4 grid</div>
-                        <div className="cmds-grid-4">4 grid</div>
-                        <div className="cmds-grid-4">4 grid</div>
-                        <div className="cmds-grid-4">4 grid</div>
-                        <div className="cmds-grid-4">4 grid</div>
-                        <div className="cmds-grid-4">4 grid</div>
-                        <div className="cmds-grid-4">4 grid</div>
-                        <div className="cmds-grid-4">4 grid</div>
-                        <div className="cmds-grid-4">4 grid</div>
-                    </div>
-                </div>
             </div>
         );
     }

@@ -5,6 +5,7 @@ import {ExamplePanel} from './components/ExamplePanel';
 import {ChangelogPanel} from './components/ChangelogPanel';
 import {ContentErrorBoundary} from './components/ContentErrorBoundary';
 import {Color} from './components/Color';
+import {Spacing} from './components/Spacing';
 import {Typography} from './components/Typography';
 import {Grid} from './components/Grid';
 import ReactMarkdown from 'react-markdown';
@@ -185,7 +186,10 @@ const App = () => (
                             <li>
                                 <Link to="/grid">Grid</Link>
                             </li>
-                            <li>
+                            <li className="c-navigation__item target">
+                                <Link to="/spacing">Spacing</Link>
+                            </li>
+                            <li className="c-navigation__item target">
                                 <Link to="/typography">Typography</Link>
                             </li>
                         </ul>
@@ -216,6 +220,10 @@ const App = () => (
             <Route exact={true}
                 path="/grid"
                 render={() => <Grid />}
+            />
+            <Route exact={true}
+                path="/spacing"
+                render={() => <Spacing />}
             />
             <Route exact={true}
                 path="/typography"
