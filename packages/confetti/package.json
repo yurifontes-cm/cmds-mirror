@@ -12,7 +12,7 @@
     "files": [
         "dist"
     ],
-    "cmds:component": "confetti",
+    "component": "confetti",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",

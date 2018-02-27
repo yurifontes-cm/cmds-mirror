@@ -4,7 +4,7 @@
     "description": "",
     "main": "dist/cmds.css",
     "webpack:entry": "src/index.js",
-    "cmds:component": "css global",
+    "component": "css global",
     "files": [
         "dist",
         "node_modules"
