@@ -1,0 +1,29 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Search should render correctly 1`] = `
+<div>
+  <div
+    className="cmds-search"
+  >
+    <label
+      className="cmds-g-visuallyhidden"
+      htmlFor="ecb81780-84e0-433c-bc0e-8ecb68a94880"
+    >
+      Standard input
+    </label>
+    <t
+      className="cmds-search__icon"
+    />
+    <div>
+      <input
+        aria-describedby={null}
+        aria-invalid={null}
+        className="cmds-input cmds-search__input"
+        id="ecb81780-84e0-433c-bc0e-8ecb68a94880"
+        maxLength="255"
+        type="text"
+      />
+    </div>
+  </div>
+</div>
+`;
