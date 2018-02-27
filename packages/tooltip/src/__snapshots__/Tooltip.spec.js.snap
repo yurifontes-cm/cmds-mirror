@@ -3,29 +3,29 @@
 exports[`Tooltip should have width of 100 pixels when \`width\` property is set to \`100\` 1`] = `
 <Tooltip
   cssControlled={true}
-  id="test-11-tip"
+  id="test-15-tip"
   position="bottom-center"
   width="100"
 >
-  <div
+  <dfn
     className="cmds-tooltip cmds-tooltip--bottom-center"
   >
-    <div
-      aria-describedby="test-11-tip"
+    <span
+      aria-describedby="test-15-tip"
       key=".0"
     >
       <p>
         Target
       </p>
-    </div>
-    <div
+    </span>
+    <span
       className="cmds-tooltip__inner"
       key=".1"
       style={null}
     >
-      <div
+      <span
         className="cmds-tooltip__box"
-        id="test-11-tip"
+        id="test-15-tip"
         role="tooltip"
         style={
           Object {
@@ -40,9 +40,9 @@ exports[`Tooltip should have width of 100 pixels when \`width\` property is set 
         <div>
           Hey I’m just a little tooltip! 👋
         </div>
-      </div>
-    </div>
-  </div>
+      </span>
+    </span>
+  </dfn>
 </Tooltip>
 `;
 
@@ -53,18 +53,18 @@ exports[`Tooltip should not show when \`cssControlled\` property and \`isActive\
   isActive={false}
   position="bottom-center"
 >
-  <div
+  <dfn
     className="cmds-tooltip cmds-tooltip--bottom-center"
   >
-    <div
+    <span
       aria-describedby="test-4-tip"
       key=".0"
     >
       <p>
         Target
       </p>
-    </div>
-    <div
+    </span>
+    <span
       className="cmds-tooltip__inner"
       key=".1"
       style={
@@ -73,7 +73,7 @@ exports[`Tooltip should not show when \`cssControlled\` property and \`isActive\
         }
       }
     >
-      <div
+      <span
         className="cmds-tooltip__box"
         id="test-4-tip"
         role="tooltip"
@@ -90,9 +90,9 @@ exports[`Tooltip should not show when \`cssControlled\` property and \`isActive\
         <div>
           Hey I’m just a little tooltip! 👋
         </div>
-      </div>
-    </div>
-  </div>
+      </span>
+    </span>
+  </dfn>
 </Tooltip>
 `;
 
@@ -102,18 +102,18 @@ exports[`Tooltip should not show when \`cssControlled\` property is set to \`fal
   id="test-3-tip"
   position="bottom-center"
 >
-  <div
+  <dfn
     className="cmds-tooltip cmds-tooltip--bottom-center"
   >
-    <div
+    <span
       aria-describedby="test-3-tip"
       key=".0"
     >
       <p>
         Target
       </p>
-    </div>
-    <div
+    </span>
+    <span
       className="cmds-tooltip__inner"
       key=".1"
       style={
@@ -122,7 +122,7 @@ exports[`Tooltip should not show when \`cssControlled\` property is set to \`fal
         }
       }
     >
-      <div
+      <span
         className="cmds-tooltip__box"
         id="test-3-tip"
         role="tooltip"
@@ -139,9 +139,9 @@ exports[`Tooltip should not show when \`cssControlled\` property is set to \`fal
         <div>
           Hey I’m just a little tooltip! 👋
         </div>
-      </div>
-    </div>
-  </div>
+      </span>
+    </span>
+  </dfn>
 </Tooltip>
 `;
 
@@ -151,23 +151,23 @@ exports[`Tooltip should render 1`] = `
   id="test-1-tip"
   position="bottom-center"
 >
-  <div
+  <dfn
     className="cmds-tooltip cmds-tooltip--bottom-center"
   >
-    <div
+    <span
       aria-describedby="test-1-tip"
       key=".0"
     >
       <p>
         Target
       </p>
-    </div>
-    <div
+    </span>
+    <span
       className="cmds-tooltip__inner"
       key=".1"
       style={null}
     >
-      <div
+      <span
         className="cmds-tooltip__box"
         id="test-1-tip"
         role="tooltip"
@@ -184,215 +184,35 @@ exports[`Tooltip should render 1`] = `
         <div>
           Hey I’m just a little tooltip! 👋
         </div>
-      </div>
-    </div>
-  </div>
+      </span>
+    </span>
+  </dfn>
 </Tooltip>
 `;
 
 exports[`Tooltip should show at bottom-center position when \`position\` property is set to \`bottom-center\` 1`] = `
 <Tooltip
   cssControlled={true}
-  id="test-6-tip"
+  id="test-7-tip"
   position="bottom-center"
 >
-  <div
+  <dfn
     className="cmds-tooltip cmds-tooltip--bottom-center"
   >
-    <div
-      aria-describedby="test-6-tip"
-      key=".0"
-    >
-      <p>
-        Target
-      </p>
-    </div>
-    <div
-      className="cmds-tooltip__inner"
-      key=".1"
-      style={null}
-    >
-      <div
-        className="cmds-tooltip__box"
-        id="test-6-tip"
-        role="tooltip"
-        style={
-          Object {
-            "width": "NaNrem",
-          }
-        }
-      >
-        <span
-          aria-hidden={true}
-          className="cmds-tooltip__arrow"
-        />
-        <div>
-          Hey I’m just a little tooltip! 👋
-        </div>
-      </div>
-    </div>
-  </div>
-</Tooltip>
-`;
-
-exports[`Tooltip should show at bottom-left position when \`position\` property is set to \`bottom-left\` 1`] = `
-<Tooltip
-  cssControlled={true}
-  id="test-4-tip"
-  position="bottom-left"
->
-  <div
-    className="cmds-tooltip cmds-tooltip--bottom-left"
-  >
-    <div
-      aria-describedby="test-4-tip"
-      key=".0"
-    >
-      <p>
-        Target
-      </p>
-    </div>
-    <div
-      className="cmds-tooltip__inner"
-      key=".1"
-      style={null}
-    >
-      <div
-        className="cmds-tooltip__box"
-        id="test-4-tip"
-        role="tooltip"
-        style={
-          Object {
-            "width": "NaNrem",
-          }
-        }
-      >
-        <span
-          aria-hidden={true}
-          className="cmds-tooltip__arrow"
-        />
-        <div>
-          Hey I’m just a little tooltip! 👋
-        </div>
-      </div>
-    </div>
-  </div>
-</Tooltip>
-`;
-
-exports[`Tooltip should show at bottom-right position when \`position\` property is set to \`bottom-right\` 1`] = `
-<Tooltip
-  cssControlled={true}
-  id="test-5-tip"
-  position="bottom-right"
->
-  <div
-    className="cmds-tooltip cmds-tooltip--bottom-right"
-  >
-    <div
-      aria-describedby="test-5-tip"
-      key=".0"
-    >
-      <p>
-        Target
-      </p>
-    </div>
-    <div
-      className="cmds-tooltip__inner"
-      key=".1"
-      style={null}
-    >
-      <div
-        className="cmds-tooltip__box"
-        id="test-5-tip"
-        role="tooltip"
-        style={
-          Object {
-            "width": "NaNrem",
-          }
-        }
-      >
-        <span
-          aria-hidden={true}
-          className="cmds-tooltip__arrow"
-        />
-        <div>
-          Hey I’m just a little tooltip! 👋
-        </div>
-      </div>
-    </div>
-  </div>
-</Tooltip>
-`;
-
-exports[`Tooltip should show at left-middle position when \`position\` property is set to \`left-middle\` 1`] = `
-<Tooltip
-  cssControlled={true}
-  id="test-6-tip"
-  position="left-middle"
->
-  <div
-    className="cmds-tooltip cmds-tooltip--left-middle"
-  >
-    <div
-      aria-describedby="test-6-tip"
-      key=".0"
-    >
-      <p>
-        Target
-      </p>
-    </div>
-    <div
-      className="cmds-tooltip__inner"
-      key=".1"
-      style={null}
-    >
-      <div
-        className="cmds-tooltip__box"
-        id="test-6-tip"
-        role="tooltip"
-        style={
-          Object {
-            "width": "NaNrem",
-          }
-        }
-      >
-        <span
-          aria-hidden={true}
-          className="cmds-tooltip__arrow"
-        />
-        <div>
-          Hey I’m just a little tooltip! 👋
-        </div>
-      </div>
-    </div>
-  </div>
-</Tooltip>
-`;
-
-exports[`Tooltip should show at right-middle position when \`position\` property is set to \`right-middle\` 1`] = `
-<Tooltip
-  cssControlled={true}
-  id="test-7-tip"
-  position="right-middle"
->
-  <div
-    className="cmds-tooltip cmds-tooltip--right-middle"
-  >
-    <div
+    <span
       aria-describedby="test-7-tip"
       key=".0"
     >
       <p>
         Target
       </p>
-    </div>
-    <div
+    </span>
+    <span
       className="cmds-tooltip__inner"
       key=".1"
       style={null}
     >
-      <div
+      <span
         className="cmds-tooltip__box"
         id="test-7-tip"
         role="tooltip"
@@ -409,35 +229,35 @@ exports[`Tooltip should show at right-middle position when \`position\` property
         <div>
           Hey I’m just a little tooltip! 👋
         </div>
-      </div>
-    </div>
-  </div>
+      </span>
+    </span>
+  </dfn>
 </Tooltip>
 `;
 
-exports[`Tooltip should show at top-center position when \`position\` property is set to \`top-center\` 1`] = `
+exports[`Tooltip should show at bottom-left position when \`position\` property is set to \`bottom-left\` 1`] = `
 <Tooltip
   cssControlled={true}
   id="test-8-tip"
-  position="top-center"
+  position="bottom-left"
 >
-  <div
-    className="cmds-tooltip cmds-tooltip--top-center"
+  <dfn
+    className="cmds-tooltip cmds-tooltip--bottom-left"
   >
-    <div
+    <span
       aria-describedby="test-8-tip"
       key=".0"
     >
       <p>
         Target
       </p>
-    </div>
-    <div
+    </span>
+    <span
       className="cmds-tooltip__inner"
       key=".1"
       style={null}
     >
-      <div
+      <span
         className="cmds-tooltip__box"
         id="test-8-tip"
         role="tooltip"
@@ -454,35 +274,35 @@ exports[`Tooltip should show at top-center position when \`position\` property i
         <div>
           Hey I’m just a little tooltip! 👋
         </div>
-      </div>
-    </div>
-  </div>
+      </span>
+    </span>
+  </dfn>
 </Tooltip>
 `;
 
-exports[`Tooltip should show at top-left position when \`position\` property is set to \`top-left\` 1`] = `
+exports[`Tooltip should show at bottom-right position when \`position\` property is set to \`bottom-right\` 1`] = `
 <Tooltip
   cssControlled={true}
   id="test-9-tip"
-  position="top-left"
+  position="bottom-right"
 >
-  <div
-    className="cmds-tooltip cmds-tooltip--top-left"
+  <dfn
+    className="cmds-tooltip cmds-tooltip--bottom-right"
   >
-    <div
+    <span
       aria-describedby="test-9-tip"
       key=".0"
     >
       <p>
         Target
       </p>
-    </div>
-    <div
+    </span>
+    <span
       className="cmds-tooltip__inner"
       key=".1"
       style={null}
     >
-      <div
+      <span
         className="cmds-tooltip__box"
         id="test-9-tip"
         role="tooltip"
@@ -499,35 +319,35 @@ exports[`Tooltip should show at top-left position when \`position\` property is 
         <div>
           Hey I’m just a little tooltip! 👋
         </div>
-      </div>
-    </div>
-  </div>
+      </span>
+    </span>
+  </dfn>
 </Tooltip>
 `;
 
-exports[`Tooltip should show at top-right position when \`position\` property is set to \`top-right\` 1`] = `
+exports[`Tooltip should show at left-middle position when \`position\` property is set to \`left-middle\` 1`] = `
 <Tooltip
   cssControlled={true}
   id="test-10-tip"
-  position="top-right"
+  position="left-middle"
 >
-  <div
-    className="cmds-tooltip cmds-tooltip--top-right"
+  <dfn
+    className="cmds-tooltip cmds-tooltip--left-middle"
   >
-    <div
+    <span
       aria-describedby="test-10-tip"
       key=".0"
     >
       <p>
         Target
       </p>
-    </div>
-    <div
+    </span>
+    <span
       className="cmds-tooltip__inner"
       key=".1"
       style={null}
     >
-      <div
+      <span
         className="cmds-tooltip__box"
         id="test-10-tip"
         role="tooltip"
@@ -544,9 +364,189 @@ exports[`Tooltip should show at top-right position when \`position\` property is
         <div>
           Hey I’m just a little tooltip! 👋
         </div>
-      </div>
-    </div>
-  </div>
+      </span>
+    </span>
+  </dfn>
+</Tooltip>
+`;
+
+exports[`Tooltip should show at right-middle position when \`position\` property is set to \`right-middle\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  id="test-11-tip"
+  position="right-middle"
+>
+  <dfn
+    className="cmds-tooltip cmds-tooltip--right-middle"
+  >
+    <span
+      aria-describedby="test-11-tip"
+      key=".0"
+    >
+      <p>
+        Target
+      </p>
+    </span>
+    <span
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <span
+        className="cmds-tooltip__box"
+        id="test-11-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </span>
+    </span>
+  </dfn>
+</Tooltip>
+`;
+
+exports[`Tooltip should show at top-center position when \`position\` property is set to \`top-center\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  id="test-12-tip"
+  position="top-center"
+>
+  <dfn
+    className="cmds-tooltip cmds-tooltip--top-center"
+  >
+    <span
+      aria-describedby="test-12-tip"
+      key=".0"
+    >
+      <p>
+        Target
+      </p>
+    </span>
+    <span
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <span
+        className="cmds-tooltip__box"
+        id="test-12-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </span>
+    </span>
+  </dfn>
+</Tooltip>
+`;
+
+exports[`Tooltip should show at top-left position when \`position\` property is set to \`top-left\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  id="test-13-tip"
+  position="top-left"
+>
+  <dfn
+    className="cmds-tooltip cmds-tooltip--top-left"
+  >
+    <span
+      aria-describedby="test-13-tip"
+      key=".0"
+    >
+      <p>
+        Target
+      </p>
+    </span>
+    <span
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <span
+        className="cmds-tooltip__box"
+        id="test-13-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </span>
+    </span>
+  </dfn>
+</Tooltip>
+`;
+
+exports[`Tooltip should show at top-right position when \`position\` property is set to \`top-right\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  id="test-14-tip"
+  position="top-right"
+>
+  <dfn
+    className="cmds-tooltip cmds-tooltip--top-right"
+  >
+    <span
+      aria-describedby="test-14-tip"
+      key=".0"
+    >
+      <p>
+        Target
+      </p>
+    </span>
+    <span
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <span
+        className="cmds-tooltip__box"
+        id="test-14-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
+      </span>
+    </span>
+  </dfn>
 </Tooltip>
 `;
 
@@ -556,23 +556,23 @@ exports[`Tooltip should show id 1`] = `
   id="test-2-tip"
   position="bottom-center"
 >
-  <div
+  <dfn
     className="cmds-tooltip cmds-tooltip--bottom-center"
   >
-    <div
+    <span
       aria-describedby="test-2-tip"
       key=".0"
     >
       <p>
         Target
       </p>
-    </div>
-    <div
+    </span>
+    <span
       className="cmds-tooltip__inner"
       key=".1"
       style={null}
     >
-      <div
+      <span
         className="cmds-tooltip__box"
         id="test-2-tip"
         role="tooltip"
@@ -589,9 +589,9 @@ exports[`Tooltip should show id 1`] = `
         <div>
           Hey I’m just a little tooltip! 👋
         </div>
-      </div>
-    </div>
-  </div>
+      </span>
+    </span>
+  </dfn>
 </Tooltip>
 `;
 
@@ -602,18 +602,18 @@ exports[`Tooltip should show when \`cssControlled\` property is set to \`false\`
   isActive={true}
   position="bottom-center"
 >
-  <div
+  <dfn
     className="cmds-tooltip cmds-tooltip--bottom-center"
   >
-    <div
+    <span
       aria-describedby="test-5-tip"
       key=".0"
     >
       <p>
         Target
       </p>
-    </div>
-    <div
+    </span>
+    <span
       className="cmds-tooltip__inner"
       key=".1"
       style={
@@ -622,7 +622,7 @@ exports[`Tooltip should show when \`cssControlled\` property is set to \`false\`
         }
       }
     >
-      <div
+      <span
         className="cmds-tooltip__box"
         id="test-5-tip"
         role="tooltip"
@@ -639,8 +639,54 @@ exports[`Tooltip should show when \`cssControlled\` property is set to \`false\`
         <div>
           Hey I’m just a little tooltip! 👋
         </div>
+      </span>
+    </span>
+  </dfn>
+</Tooltip>
+`;
+
+exports[`Tooltip should use \`div\` instead of \`span\` when \`isInline\` property is set to \`false\` 1`] = `
+<Tooltip
+  cssControlled={true}
+  id="test-6-tip"
+  isInline={false}
+  position="bottom-center"
+>
+  <dfn
+    className="cmds-tooltip cmds-tooltip--bottom-center"
+  >
+    <div
+      aria-describedby="test-6-tip"
+      key=".0"
+    >
+      <p>
+        Target
+      </p>
+    </div>
+    <div
+      className="cmds-tooltip__inner"
+      key=".1"
+      style={null}
+    >
+      <div
+        className="cmds-tooltip__box"
+        id="test-6-tip"
+        role="tooltip"
+        style={
+          Object {
+            "width": "NaNrem",
+          }
+        }
+      >
+        <span
+          aria-hidden={true}
+          className="cmds-tooltip__arrow"
+        />
+        <div>
+          Hey I’m just a little tooltip! 👋
+        </div>
       </div>
     </div>
-  </div>
+  </dfn>
 </Tooltip>
 `;
