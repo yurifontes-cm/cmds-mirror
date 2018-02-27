@@ -1,4 +1,5 @@
 @import '~@cmds/css-internal/index';
+@import '~@cmds/menu/dist/component';
 
 $primary: $cmds-g-color-grey-900;
 $primary-light: $cmds-g-color-grey-800;
@@ -40,60 +41,9 @@ pre[class*='language-'] {
     height: 100vh;
     min-width: 12rem;
     overflow: auto;
-    padding: 1rem 2rem;
+    padding: 1.5rem 2rem;
     position: fixed;
     width: $c-nav-size;
-}
-
-.c-navigation {
-    list-style: none;
-}
-
-.c-navigation__logo {
-    font-weight: bold;
-    margin-top: 1rem;
-}
-
-.c-navigation__logo a {
-    border-radius: rem(3);
-    color: $cmds-g-color-grey-900;
-    font-size: rem($cmds-g-font-size-large);
-    padding: 0.25rem 0.5rem;
-    text-decoration: none;
-    transition: background-color 0.1s, color 0.1s;
-}
-
-.c-navigation__heading {
-    color: $primary-light;
-    font-weight: bold;
-    font-size: rem($cmds-g-font-size-2x-small);
-    margin-bottom: 1rem;
-    margin-top: 1.5rem;
-    text-transform: uppercase;
-}
-
-.c-navigation__item {
-    margin-bottom: 0.5rem;
-    margin-top: 0.5rem;
-}
-
-.c-navigation__item a {
-    border-radius: rem(3);
-    color: $cmds-g-color-grey-800;
-    padding: 0.25rem 0.5rem;
-    text-decoration: none;
-    transition: background-color 0.1s, color 0.1s;
-}
-
-.c-navigation__logo a:hover,
-.c-navigation__item a:hover {
-    background-color: $cmds-g-color-grey-600;
-    color: $cmds-g-color-white;
-}
-
-.c-navigation__item a:focus {
-    background-color: $cmds-g-color-grey-500;
-    color: $cmds-g-color-white;
 }
 
 .c-tag-link {
@@ -154,17 +104,19 @@ pre[class*='language-'] {
     max-width: 0;
 }
 
-.c-section p,
 .c-section--description p {
     margin: 1.25rem 0;
 }
 
-.c-section--description ul {
+.c-section--description ul,
+.c-section--changelog ul {
     list-style-type: disc;
     margin-left: 1.5rem;
 }
 
 .c-section--description code,
+.c-section--changelog code,
+.c-section--instructions code,
 .c-section--properties code {
     font-size: 1.2em;
 }
@@ -178,7 +130,8 @@ pre[class*='language-'] {
     margin-top: 1rem;
 }
 
-.c-changelog h4:first-child {
+.c-changelog h4:first-child,
+.c-changelog ul {
     margin-top: 0;
 }
 
@@ -227,7 +180,7 @@ pre[class*='language-'] {
     background-color: hsla(0, 0%, 100%, 1); // #fff
     font-size: rem(16);
     line-height: 1.7;
-    margin-left: 12vw;
+    margin-left: 12rem;
     min-height: 100vh;
     padding: rem(16) rem(32);
     width: 100%;
