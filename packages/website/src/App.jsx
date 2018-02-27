@@ -6,6 +6,7 @@ import {ChangelogPanel} from './components/ChangelogPanel';
 import {ContentErrorBoundary} from './components/ContentErrorBoundary';
 import {Color} from './components/Color';
 import {Typography} from './components/Typography';
+import {Grid} from './components/Grid';
 import ReactMarkdown from 'react-markdown';
 import '@cmds/css-global';
 import './App.scss';
@@ -179,6 +180,9 @@ const App = () => (
                                 <Link to="/color">Color</Link>
                             </li>
                             <li className="c-navigation__item target">
+                                <Link to="/grid">Grid</Link>
+                            </li>
+                            <li className="c-navigation__item target">
                                 <Link to="/typography">Typography</Link>
                             </li>
                         </ul>
@@ -207,6 +211,10 @@ const App = () => (
             <Route exact={true}
                 path="/color"
                 render={() => <Color />}
+            />
+            <Route exact={true}
+                path="/grid"
+                render={() => <Grid />}
             />
             <Route exact={true}
                 path="/typography"

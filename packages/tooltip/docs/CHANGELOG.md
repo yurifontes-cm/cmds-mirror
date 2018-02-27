@@ -1,3 +1,10 @@
-#### 0.2.0 (6 Feb 2018)
+#### 2.0.0 (27 Feb 2018)
+* Add new `isInline` prop to signal whether component is inline or not.
+* Change wrapping element to `dfn`.
+* Update documentation to clarify correct usage of component to avoid invalid HTML markup.
 
+#### 1.0.0 (22 Feb 2018)
+* Bump to major version.
+
+#### 0.2.0 (6 Feb 2018)
 * 🎉 Initial Release

@@ -22,7 +22,7 @@ storiesOf('Tooltip', module)
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
             <Tooltip id="default-tip">
                 <strong>The Maine</strong>
-                <div>Hey I’m just a little tooltip! 👋</div>
+                <span>Hey I’m just a little tooltip! 👋</span>
             </Tooltip>
         </div>
     ))
@@ -41,7 +41,7 @@ storiesOf('Tooltip', module)
             <h2 style={{color: 'white'}}>
                 Hover over <Tooltip id="inline-tip">
                     <strong>this text here</strong>
-                    <div>Hey I’m just a little tooltip! 👋</div>
+                    <span>Hey I’m just a little tooltip! 👋</span>
                 </Tooltip> please
             </h2>
         </div>
@@ -62,9 +62,10 @@ storiesOf('Tooltip', module)
                 cssControlled={false}
                 id="visible-tip"
                 isActive={true}
+                isInline={false}
             >
                 <p>The Maine</p>
-                <div>Lovely Little Lonely</div>
+                <span>Lovely Little Lonely</span>
             </Tooltip>
         </div>
     ))
@@ -84,9 +85,10 @@ storiesOf('Tooltip', module)
                 cssControlled={false}
                 id="hidden-tip"
                 isActive={false}
+                isInline={false}
             >
                 <p>There is no tooltip here.</p>
-                <div>You should not see me, otherwise something is wrong.</div>
+                <span>You should not see me, otherwise something is wrong.</span>
             </Tooltip>
         </div>
     ));
@@ -105,9 +107,12 @@ storiesOf('tooltip positions', module)
             }
         >
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
-            <Tooltip id="bottom-center-tip">
+            <Tooltip
+                id="bottom-center-tip"
+                isInline={false}
+            >
                 <p><strong>Hover over me</strong></p>
-                <div>Good morning hello! 😸</div>
+                <span>Good morning hello! 😸</span>
             </Tooltip>
         </div>
     ))
@@ -126,6 +131,7 @@ storiesOf('tooltip positions', module)
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
             <Tooltip
                 id="bottom-left-tip"
+                isInline={false}
                 position="bottom-left"
             >
                 <p><strong>Hover over me</strong></p>
@@ -148,6 +154,7 @@ storiesOf('tooltip positions', module)
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
             <Tooltip
                 id="bottom-right-tip"
+                isInline={false}
                 position="bottom-right"
             >
                 <p><strong>Hover over me</strong></p>
@@ -170,6 +177,7 @@ storiesOf('tooltip positions', module)
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
             <Tooltip
                 id="left-middle-tip"
+                isInline={false}
                 position="left-middle"
             >
                 <p><strong>Hover over me</strong></p>
@@ -192,6 +200,7 @@ storiesOf('tooltip positions', module)
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
             <Tooltip
                 id="right-middle-tip"
+                isInline={false}
                 position="right-middle"
             >
                 <p><strong>Hover over me</strong></p>
@@ -214,6 +223,7 @@ storiesOf('tooltip positions', module)
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
             <Tooltip
                 id="top-center-tip"
+                isInline={false}
                 position="top-center"
             >
                 <p><strong>Hover over me</strong></p>
@@ -236,6 +246,7 @@ storiesOf('tooltip positions', module)
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
             <Tooltip
                 id="top-left-tip"
+                isInline={false}
                 position="top-left"
             >
                 <p><strong>Hover over me</strong></p>
@@ -258,6 +269,7 @@ storiesOf('tooltip positions', module)
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
             <Tooltip
                 id="top-right-tip"
+                isInline={false}
                 position="top-right"
             >
                 <p><strong>Hover over me</strong></p>
@@ -281,7 +293,10 @@ storiesOf('text amount', module)
             }
         >
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
-            <Tooltip id="one-line-tip">
+            <Tooltip
+                id="one-line-tip"
+                isInline={false}
+            >
                 <p><strong>Hover over me</strong></p>
                 Good morning hello! 😸
             </Tooltip>
@@ -300,7 +315,10 @@ storiesOf('text amount', module)
             }
         >
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
-            <Tooltip id="multi-line-tip">
+            <Tooltip
+                id="multi-line-tip"
+                isInline={false}
+            >
                 <p><strong>Hover over me</strong></p>
                 <div>
                     <p>Good morning hello! 😸</p>
@@ -327,6 +345,7 @@ storiesOf('width specified', module)
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
             <Tooltip
                 id="small-tip"
+                isInline={false}
                 width="50"
             >
                 <p><strong>Hover over me</strong></p>
@@ -349,6 +368,7 @@ storiesOf('width specified', module)
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
             <Tooltip
                 id="large-tip"
+                isInline={false}
                 width="400"
             >
                 <p><strong>Hover over me</strong></p>
@@ -376,6 +396,7 @@ storiesOf('width specified', module)
             <h2 style={{color: 'white'}}>Hover over the bold text below</h2>
             <Tooltip
                 id="massive-tip"
+                isInline={false}
                 position="bottom-left"
                 width="1000"
             >
