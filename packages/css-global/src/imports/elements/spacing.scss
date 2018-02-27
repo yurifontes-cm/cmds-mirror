@@ -42,6 +42,10 @@
     padding: rem($cmds-g-spacing-5x-large);
 }
 
+.cmds-spacing--inner-6x-large {
+    padding: rem($cmds-g-spacing-6x-large);
+}
+
 /**
  * Outer spacing - applies margin bottom to the component
  */
@@ -84,6 +88,10 @@
 
 .cmds-spacing--outer-5x-large {
     margin-bottom: rem($cmds-g-spacing-5x-large);
+}
+
+.cmds-spacing--inner-6x-large {
+    padding: rem($cmds-g-spacing-6x-large);
 }
 
 /**
