@@ -12,4 +12,13 @@ describe('Banner', () => {
 
         expect(wrapper).toMatchSnapshot();
     });
+    it('should render with correct appearance', () => {
+        const wrapper = mount(
+            <Banner appearance="info">
+                <p>Campaign Monitor</p>
+            </Banner>
+        );
+
+        expect(wrapper).toMatchSnapshot();
+    });
 });
