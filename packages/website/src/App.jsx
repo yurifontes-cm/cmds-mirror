@@ -155,13 +155,16 @@ const Content = data => {
 
 const HomeContent = () => {
     return (
-        <div className="c-content">
-            <div className="c-details">
-                <h1 className="c-heading">CMDS</h1>
-                <p>CMDS stands for Campaign Monitor Design Systems. CMDS is also the name of Campaign Monitor's React component library.</p>
-                <p>Join our slack channel #cmds-engineers</p>
-                <h1>Getting Started</h1>
-                <p />
+        <div className="doc-o-content">
+            <div className="doc-o-container doc-o-paragraph">
+                <h1 className="doc-h1">CMDS</h1>
+                <p><strong>CMDS</strong> stands for Campaign Monitor Design Systems built with 💙. CMDS is also the name of Campaign Monitor's React component library.</p>
+
+                <h2 className="doc-h2">Getting Started</h2>
+                <p>To learn how to get CMDS into your projects, check out the <a href="https://git.campmon.com/CMDS/cmds" target="_blank">instruction here</a>.</p>
+
+                <h2 className="doc-h2">Getting involved</h2>
+                <p>We welcome issue and code contributions. Please start by joining our slack channel <strong><em>#cmds-engineers</em></strong></p>
             </div>
         </div>
     );

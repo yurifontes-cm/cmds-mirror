@@ -68,19 +68,22 @@ pre[class*='language-'] {
 
 .c-section--description {
     h1:not(.c-doc-no) {
-        font-size: rem($cmds-g-font-size-2x-large);
+        //font-size: rem($cmds-g-font-size-2x-large);
+        font-size: rem(42);
         margin-bottom: 1.25rem;
         margin-top: 0.5rem;
     }
 
     h2 {
-        font-size: rem($cmds-g-font-size-x-large);
+        //font-size: rem($cmds-g-font-size-x-large);
+        font-size: rem(32);
         margin-bottom: 1.25rem;
         margin-top: 2rem;
     }
 
     h3 {
-        font-size: rem($cmds-g-font-size-large);
+        //font-size: rem($cmds-g-font-size-large);
+        font-size: rem(25);
         margin-bottom: 1.5rem;
         margin-top: 1.5rem;
     }
@@ -215,6 +218,12 @@ pre[class*='language-'] {
 .doc-h3 {
     font-size: rem(25);
     margin: rem(20) 0;
+}
+
+p {
+    .doc-o-paragraph & {
+        margin: rem(20) 0;
+    }
 }
 
 /**
