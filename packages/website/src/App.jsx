@@ -8,6 +8,7 @@ import {Color} from './components/Color';
 import {Spacing} from './components/Spacing';
 import {Typography} from './components/Typography';
 import {Grid} from './components/Grid';
+import {Motion} from './components/Motion';
 import ReactMarkdown from 'react-markdown';
 import '@cmds/css-global';
 import './App.scss';
@@ -189,6 +190,9 @@ const App = () => (
                             <li>
                                 <Link to="/grid">Grid</Link>
                             </li>
+                            <li>
+                                <Link to="/motion">Motion</Link>
+                            </li>
                             <li className="c-navigation__item target">
                                 <Link to="/spacing">Spacing</Link>
                             </li>
@@ -223,6 +227,10 @@ const App = () => (
             <Route exact={true}
                 path="/grid"
                 render={() => <Grid />}
+            />
+            <Route exact={true}
+                path="/motion"
+                render={() => <Motion />}
             />
             <Route exact={true}
                 path="/spacing"
