@@ -3,6 +3,9 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Spinner.scss';
 
+/**
+ * A component used to indicate that loading of the page or page elements is in progress.
+ */
 class Spinner extends PureComponent {
     static propTypes = {
         align: PropTypes.string,

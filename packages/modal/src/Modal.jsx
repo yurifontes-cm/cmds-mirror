@@ -5,6 +5,9 @@ import './Modal.scss';
 
 import {Button} from '../../button/src/Button';
 
+/**
+ * A secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.
+ */
 class Modal extends PureComponent {
     static propTypes = {
         /** Adds button or text in the footer with its func. */

@@ -6,6 +6,9 @@ import {CaretIcon} from '@cmds/icon';
 import {FormHint} from '@cmds/form-hint';
 import uuid from 'uuid';
 
+/**
+ * A dropdown menu of options.
+ */
 class Select extends PureComponent {
     static propTypes = {
         /** Extension for classes of the select element itself */

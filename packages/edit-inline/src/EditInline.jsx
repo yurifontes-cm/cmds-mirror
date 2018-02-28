@@ -24,6 +24,9 @@ export const getInputText = (localText, editableText) => {
     return localText !== null ? localText : editableText;
 };
 
+/**
+ * A component that allows text to be edited and saved inline.
+ */
 class EditInline extends PureComponent {
     static propTypes = {
         disabledCondition: PropTypes.bool,
