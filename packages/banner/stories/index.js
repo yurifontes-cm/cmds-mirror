@@ -21,4 +21,9 @@ storiesOf('Banner', module)
         <Banner appearance="success">
             Congratulations. You have won
         </Banner>
+    ))
+    .add('error', () => (
+        <Banner appearance="error">
+            Oh no, something has gone wrong
+        </Banner>
     ));

@@ -13,7 +13,11 @@ class Banner extends PureComponent {
         /**
          * Adds styling to the banner.
          */
-        appearance: PropTypes.oneOf(['info', 'success']),
+        appearance: PropTypes.oneOf([
+            'error',
+            'info',
+            'success'
+        ]),
         /**
          * Child elements.
          */

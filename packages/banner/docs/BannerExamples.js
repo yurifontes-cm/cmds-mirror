@@ -15,6 +15,10 @@ const BannerExamples = () => (
         <Banner appearance="success">
             Congratulations. You have won
         </Banner>
+        <h2 className="cmds-heading-title">Error banner</h2>
+        <Banner appearance="error">
+            Oh no, something has gone wrong
+        </Banner>
     </React.Fragment>
 );
 
