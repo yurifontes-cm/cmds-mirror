@@ -8,6 +8,9 @@ import './Divider.scss';
  */
 class Divider extends PureComponent {
     static propTypes = {
+        /**
+         * Specifies amount of spacing above and below the divider.
+         */
         spacing: PropTypes.oneOf([
             'small',
             'base',
