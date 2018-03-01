@@ -5,6 +5,9 @@ import classNames from 'classnames';
 import {FormHint} from '@cmds/form-hint';
 import './Input.scss';
 
+/**
+ * A component that accepts text as an input.
+ */
 class Input extends PureComponent {
     static propTypes = {
         /** Allows the user to extend the classes of the input */

@@ -3,6 +3,9 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Divider.scss';
 
+/**
+ * A divider is a component that visually separates two elements.
+ */
 class Divider extends PureComponent {
     static propTypes = {
         spacing: PropTypes.oneOf([

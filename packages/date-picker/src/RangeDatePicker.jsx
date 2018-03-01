@@ -25,6 +25,9 @@ const PrevNextCalendarNavIcon = () => (
         size="16"
     />);
 
+/**
+ * A component that allows a start date and an end date to be selected by navigating through a calendar UI.
+ */
 class RangeDatePicker extends PureComponent {
     static propTypes = {
         /**
