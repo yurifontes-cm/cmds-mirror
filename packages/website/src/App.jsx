@@ -181,6 +181,14 @@ const HomeContent = () => {
                         instruction here
                     </a>.
                 </p>
+                <p>
+                    To start with CMDS Blueprint, check out the{' '}
+                    <a href="https://git.campmon.com/CMDS/blueprints/tree/master/packages/react-app"
+                        target="_blank"
+                    >
+                        instruction here
+                    </a>.
+                </p>
 
                 <h2 className="doc-h2">Getting involved</h2>
                 <p>
