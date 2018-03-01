@@ -11,12 +11,15 @@ import '../../../storybook/common.scss';
 const escapeFunc = () => alert('escape!');
 const downFunc = () => alert('down!');
 
+const testArrowUp = (event) => console.log('event', event);
+
 storiesOf('KeyControls', module).add('default', () => (
     <KeyControls
         keyMap={{
             esc: escapeFunc,
             escape: escapeFunc,
             arrowdown: downFunc,
+            arrowup: testArrowUp,
         }}
     >
         <div>

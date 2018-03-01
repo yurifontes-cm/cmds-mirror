@@ -9,7 +9,7 @@ import '../../../storybook/common.scss';
 storiesOf('Banner', module)
     .add('default (unstyled)', () => (
         <Banner>
-            Good morning
+            Good morning.
         </Banner>
     ))
     .add('info', () => (
@@ -19,11 +19,11 @@ storiesOf('Banner', module)
     ))
     .add('success', () => (
         <Banner appearance="success">
-            Congratulations. You have won
+            Congratulations. You have won.
         </Banner>
     ))
     .add('error', () => (
         <Banner appearance="error">
-            Oh no, something has gone wrong
+            Oh no, something has gone wrong.
         </Banner>
     ));
