@@ -1,5 +1,8 @@
 import React, {PureComponent} from 'react';
 import {KeyControls} from '@cmds/key-controls';
+import {Lozenge} from '@cmds/lozenge';
+import {CodeBlock} from '../CodeBlock';
+import './ExampleKeyControls.scss';
 
 class ExampleKeyControls extends PureComponent {
     constructor(props) {
@@ -10,7 +13,8 @@ class ExampleKeyControls extends PureComponent {
         };
     }
 
-    displayKey = key => () => {
+    displayKey = key => event => {
+        event.preventDefault();
         this.setState(() => ({
             display: key,
         }));
@@ -27,18 +31,35 @@ class ExampleKeyControls extends PureComponent {
 
                     <h2 className="doc-h2">Output</h2>
                     <p>Press any of the arrow cursor keys</p>
-                    <div>Key press: {display}</div>
+                    <div className="cmds-spacing--outer-x-large">
+                        <KeyControls
+                            keyMap={{
+                                arrowdown: this.displayKey('arrow down'),
+                                arrowleft: this.displayKey('arrow left'),
+                                arrowright: this.displayKey('arrow right'),
+                                arrowup: this.displayKey('arrow up'),
+                            }}
+                        >
+                            <div>
+                                Key press: <Lozenge>{display}</Lozenge>
+                            </div>
+                        </KeyControls>
+                    </div>
 
-                    <KeyControls
-                        keyMap={{
-                            arrowup: this.displayKey('arrow up'),
-                            arrowleft: this.displayKey('arrow left'),
-                            arrowright: this.displayKey('arrow right'),
-                            arrowdown: this.displayKey('arrow down'),
-                        }}
-                    >
-                        <div>Press down or escape</div>
-                    </KeyControls>
+                    <div>
+                        <CodeBlock>
+                            {`<KeyControls keyMap={{
+    arrowdown: yourFunction, 
+    arrowleft: anotherFunction, 
+    arrowright: prettyMuchTheSameFunction, 
+    arrowup: yetAnotherFunction
+}}>
+    <div>
+        Wrap your key press here
+    </div>
+</KeyControls>`}
+                        </CodeBlock>
+                    </div>
                 </div>
             </div>
         );
