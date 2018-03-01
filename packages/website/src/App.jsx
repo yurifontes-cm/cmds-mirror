@@ -9,6 +9,11 @@ import {Spacing} from './components/Spacing';
 import {Typography} from './components/Typography';
 import {Grid} from './components/Grid';
 import {Motion} from './components/Motion';
+import {VoiceAndTone} from './components/VoiceAndTone';
+import {WritingForUsers} from './components/WritingForUsers';
+import {Capitalization} from './components/Capitalization';
+import {Punctuation} from './components/Punctuation';
+import {WordList} from './components/WordList';
 import ReactMarkdown from 'react-markdown';
 import '@cmds/css-global';
 import './App.scss';
@@ -193,11 +198,31 @@ const App = () => (
                             <li>
                                 <Link to="/motion">Motion</Link>
                             </li>
-                            <li className="c-navigation__item target">
+                            <li>
                                 <Link to="/spacing">Spacing</Link>
                             </li>
-                            <li className="c-navigation__item target">
+                            <li>
                                 <Link to="/typography">Typography</Link>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 className="cmds-heading-sub-title">Copy</h4>
+                        <ul>
+                            <li>
+                                <Link to="/voice">Voice and Tone</Link>
+                            </li>
+                            <li>
+                                <Link to="/writing">Writing for Users</Link>
+                            </li>
+                            <li>
+                                <Link to="/capitalization">Capitalization</Link>
+                            </li>
+                            <li>
+                                <Link to="/punctuation">Punctuation</Link>
+                            </li>
+                            <li>
+                                <Link to="/words">Word List</Link>
                             </li>
                         </ul>
                     </div>
@@ -239,6 +264,26 @@ const App = () => (
             <Route exact={true}
                 path="/typography"
                 render={() => <Typography />}
+            />
+            <Route exact={true}
+                path="/voice"
+                render={() => <VoiceAndTone />}
+            />
+            <Route exact={true}
+                path="/writing"
+                render={() => <WritingForUsers />}
+            />
+            <Route exact={true}
+                path="/capitalization"
+                render={() => <Capitalization />}
+            />
+            <Route exact={true}
+                path="/punctuation"
+                render={() => <Punctuation />}
+            />
+            <Route exact={true}
+                path="/words"
+                render={() => <WordList />}
             />
             {docs.map((x, index) => {
                 return (
