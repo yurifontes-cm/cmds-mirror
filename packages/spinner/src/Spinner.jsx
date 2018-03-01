@@ -8,7 +8,13 @@ import './Spinner.scss';
  */
 class Spinner extends PureComponent {
     static propTypes = {
+        /**
+         * Specifies the alignment of the spinner. Currently only `center` is available.
+         */
         align: PropTypes.string,
+        /**
+         * Allows you to extend the classes of the spinner.
+         */
         className: PropTypes.string,
         /**
          * The size of the spinner.

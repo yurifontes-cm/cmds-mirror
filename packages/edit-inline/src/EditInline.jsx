@@ -29,34 +29,93 @@ export const getInputText = (localText, editableText) => {
  */
 class EditInline extends PureComponent {
     static propTypes = {
+        /**
+         * Signals if the input is disabled.
+         */
         disabledCondition: PropTypes.bool,
         /**
          * The text that is editable.
          */
         editableText: PropTypes.string,
+        /**
+         * Assistive text for the input.
+         */
         editableTextAssistive: PropTypes.string,
+        /**
+         * The HTML element used for the editable text.
+         */
         editableTextElement: PropTypes.string,
+        /**
+         * A label for the component.
+         */
         editableTextLabel: PropTypes.string,
+        /**
+         * A title for the button that activates the editable mode.
+         */
         editableTextTitle: PropTypes.string,
+        /**
+         * Specify a callback for when the component is in the editable mode.
+         */
         editCallback: PropTypes.func,
+        /**
+         * An object that specifies error messages.
+         */
         error: PropTypes.object,
+        /**
+         * Identifier for the error message element.
+         */
         errorDescribedById: PropTypes.string,
+        /**
+         * Allows you to specify an id.
+         */
         id: PropTypes.string,
         /**
          * State can be controlled outside of CMDS.
-         * @type {Boolean}
          */
         isRequired: PropTypes.bool,
+        /**
+         * Signals if the input is currently saving.
+         */
         isSaving: PropTypes.bool,
+        /**
+         * Signals if the input was just saved.
+         */
         justSaved: PropTypes.bool,
+        /**
+         * A label for the component.
+         */
         labelText: PropTypes.string,
+        /**
+         * Legend text for the component, visually hidden but available to screen readers.
+         */
         legendText: PropTypes.string,
+        /**
+         * Specifies the maximum number of characters allowed in the text input.
+         */
         maxLength: PropTypes.number,
+        /**
+         * Specifies the minimum width of the text input.
+         */
         minWidth: PropTypes.number,
+        /**
+         * Specify a function for the cancel action.
+         */
         onCancel: PropTypes.func,
+        /**
+         * Specify a function on change.
+         */
         onChange: PropTypes.func,
+        /**
+         * Specify a function for the save action.
+         */
         onSave: PropTypes.func,
+        /**
+         * Signals if the Save button is present.
+         */
         showSaveButton: PropTypes.bool,
+        /**
+         * The value of the text inside the text input once in editable mode.
+         */
         textValue: PropTypes.string,
     };
 
