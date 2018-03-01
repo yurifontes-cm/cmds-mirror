@@ -7,6 +7,9 @@ import './Menu.scss';
  */
 class Menu extends PureComponent {
     static propTypes = {
+        /**
+         * Child elements.
+         */
         children: PropTypes.node,
     };
 
