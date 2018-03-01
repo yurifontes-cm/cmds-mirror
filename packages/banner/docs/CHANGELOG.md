@@ -1,3 +1,6 @@
+#### 1.1.0 (1 Mar 2018)
+* Add `error` appearance styles to component.
+
 #### 1.0.0 (12 Feb 2018)
 * Update to padding styles.
 
