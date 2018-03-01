@@ -113,18 +113,6 @@ const Content = data => {
                         />);
                     })}
                 </div>
-                <div className="c-section c-section--changelog cmds-spacing--auto-large">
-                    <h2 className="cmds-heading-headline--large"
-                        id="changelog"
-                    >
-                        <a className="c-anchor-link"
-                            href="#changelog"
-                        >
-                            Changelog
-                        </a>
-                    </h2>
-                    {<ChangelogPanel source={changelog} />}
-                </div>
                 <div className="c-section c-section--instructions cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
                         id="instructions"
@@ -149,6 +137,18 @@ const Content = data => {
                     </div>
                 </div>
                 <div className="c-section c-section--properties cmds-spacing--auto-large">{props && renderProps(props)}</div>
+                <div className="c-section c-section--changelog cmds-spacing--auto-large">
+                    <h2 className="cmds-heading-headline--large"
+                        id="changelog"
+                    >
+                        <a className="c-anchor-link"
+                            href="#changelog"
+                        >
+                            Changelog
+                        </a>
+                    </h2>
+                    {<ChangelogPanel source={changelog} />}
+                </div>
             </div>
         </div>
     );
