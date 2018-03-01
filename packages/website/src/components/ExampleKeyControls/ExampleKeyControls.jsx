@@ -30,7 +30,7 @@ class ExampleKeyControls extends PureComponent {
                     <p>This utility provides a convenient way to provide any component with keyboard controls.</p>
 
                     <h2 className="doc-h2">Output</h2>
-                    <p>Press any of the arrow cursor keys</p>
+                    <p>Press any arrow key to display the name of the key that was pressed.</p>
                     <div className="cmds-spacing--outer-x-large">
                         <KeyControls
                             keyMap={{
