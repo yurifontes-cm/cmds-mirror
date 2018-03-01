@@ -10,6 +10,7 @@ import {Typography} from './components/Typography';
 import {Grid} from './components/Grid';
 import {Motion} from './components/Motion';
 import {ExampleKeyControls} from './components/ExampleKeyControls';
+import {Visibility} from './components/Visibility';
 import {VoiceAndTone} from './components/VoiceAndTone';
 import {WritingForUsers} from './components/WritingForUsers';
 import {Capitalization} from './components/Capitalization';
@@ -260,6 +261,9 @@ const App = () => (
                             <li>
                                 <Link to="/key-controls">Key Controls</Link>
                             </li>
+                            <li>
+                                <Link to="/visibility">Visibility</Link>
+                            </li>
                         </ul>
                     </div>
                 </Menu>
@@ -276,6 +280,10 @@ const App = () => (
             <Route exact={true}
                 path="/key-controls"
                 render={() => <ExampleKeyControls />}
+            />
+            <Route exact={true}
+                path="/visibility"
+                render={() => <Visibility />}
             />
             <Route exact={true}
                 path="/grid"
