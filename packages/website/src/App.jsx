@@ -9,6 +9,7 @@ import {Spacing} from './components/Spacing';
 import {Typography} from './components/Typography';
 import {Grid} from './components/Grid';
 import {Motion} from './components/Motion';
+import {ExampleKeyControls} from './components/ExampleKeyControls';
 import ReactMarkdown from 'react-markdown';
 import '@cmds/css-global';
 import './App.scss';
@@ -159,13 +160,28 @@ const HomeContent = () => {
         <div className="doc-o-content">
             <div className="doc-o-container doc-o-paragraph">
                 <h1 className="doc-h1">CMDS</h1>
-                <p><strong>CMDS</strong> stands for Campaign Monitor Design Systems built with 💙. CMDS is also the name of Campaign Monitor's React component library.</p>
+                <p>
+                    <strong>CMDS</strong> stands for Campaign Monitor Design Systems built with 💙. CMDS is also the name of Campaign
+                    Monitor's React component library.
+                </p>
 
                 <h2 className="doc-h2">Getting Started</h2>
-                <p>To learn how to get CMDS into your projects, check out the <a href="https://git.campmon.com/CMDS/cmds" target="_blank">instruction here</a>.</p>
+                <p>
+                    To learn how to get CMDS into your projects, check out the{' '}
+                    <a href="https://git.campmon.com/CMDS/cmds"
+                        target="_blank"
+                    >
+                        instruction here
+                    </a>.
+                </p>
 
                 <h2 className="doc-h2">Getting involved</h2>
-                <p>We welcome issue and code contributions. Please start by joining our slack channel <strong><em>#cmds-engineers</em></strong></p>
+                <p>
+                    We welcome issue and code contributions. Please start by joining our slack channel{' '}
+                    <strong>
+                        <em>#cmds-engineers</em>
+                    </strong>
+                </p>
             </div>
         </div>
     );
@@ -213,6 +229,14 @@ const App = () => (
                             })}
                         </ul>
                     </div>
+                    <div>
+                        <h4 className="cmds-heading-sub-title">Utilities</h4>
+                        <ul>
+                            <li>
+                                <Link to="/key-controls">Key Controls</Link>
+                            </li>
+                        </ul>
+                    </div>
                 </Menu>
             </div>
 
@@ -223,6 +247,10 @@ const App = () => (
             <Route exact={true}
                 path="/color"
                 render={() => <Color />}
+            />
+            <Route exact={true}
+                path="/key-controls"
+                render={() => <ExampleKeyControls />}
             />
             <Route exact={true}
                 path="/grid"
