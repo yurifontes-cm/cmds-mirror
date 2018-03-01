@@ -1,0 +1,20 @@
+import React, {PureComponent} from 'react';
+
+class WordList extends PureComponent {
+    constructor(props) {
+        super(props);
+    }
+
+    render() {
+        return (
+            <div className="doc-o-content">
+                <div className="doc-o-container">
+                    <h1 class="doc-h1">Word List</h1>
+                    <p>To be put together by the Technical Writing team.</p>
+                </div>
+            </div>
+        );
+    }
+}
+
+export {WordList};
