@@ -5,11 +5,20 @@ import {ExamplePanel} from './components/ExamplePanel';
 import {ChangelogPanel} from './components/ChangelogPanel';
 import {ContentErrorBoundary} from './components/ContentErrorBoundary';
 import {Color} from './components/Color';
+import {Spacing} from './components/Spacing';
 import {Typography} from './components/Typography';
+import {Grid} from './components/Grid';
+import {Motion} from './components/Motion';
+import {VoiceAndTone} from './components/VoiceAndTone';
+import {WritingForUsers} from './components/WritingForUsers';
+import {Capitalization} from './components/Capitalization';
+import {Punctuation} from './components/Punctuation';
+import {WordList} from './components/WordList';
 import ReactMarkdown from 'react-markdown';
 import '@cmds/css-global';
 import './App.scss';
 import {Table, Th, Td} from '@cmds/table';
+import {Menu} from '@cmds/menu';
 
 const defaultText =
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
@@ -93,7 +102,7 @@ const Content = data => {
                         <ReactMarkdown source={`${description || defaultText}`} />
                     </div>
                 </div>
-                <div className="c-section">
+                <div className="c-section c-section--examples">
                     <h1 className="cmds-heading-headline--large"
                         id="examples"
                     >
@@ -109,7 +118,7 @@ const Content = data => {
                         />);
                     })}
                 </div>
-                <div className="c-section cmds-spacing--auto-large">
+                <div className="c-section c-section--changelog cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog"
                     >
@@ -121,7 +130,7 @@ const Content = data => {
                     </h2>
                     {<ChangelogPanel source={changelog} />}
                 </div>
-                <div className="c-section cmds-spacing--auto-large">
+                <div className="c-section c-section--instructions cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
                         id="instructions"
                     >
@@ -152,13 +161,16 @@ const Content = data => {
 
 const HomeContent = () => {
     return (
-        <div className="c-content">
-            <div className="c-details">
-                <h1 className="c-heading">CMDS</h1>
-                <p>CMDS stands for Campaign Monitor Design Systems. CMDS is also the name of Campaign Monitor's React component library.</p>
-                <p>Join our slack channel #cmds-engineers</p>
-                <h1>Getting Started</h1>
-                <p />
+        <div className="doc-o-content">
+            <div className="doc-o-container doc-o-paragraph">
+                <h1 className="doc-h1">CMDS</h1>
+                <p><strong>CMDS</strong> stands for Campaign Monitor Design Systems built with 💙. CMDS is also the name of Campaign Monitor's React component library.</p>
+
+                <h2 className="doc-h2">Getting Started</h2>
+                <p>To learn how to get CMDS into your projects, check out the <a href="https://git.campmon.com/CMDS/cmds" target="_blank">instruction here</a>.</p>
+
+                <h2 className="doc-h2">Getting involved</h2>
+                <p>We welcome issue and code contributions. Please start by joining our slack channel <strong><em>#cmds-engineers</em></strong></p>
             </div>
         </div>
     );
@@ -168,36 +180,65 @@ const App = () => (
     <Router>
         <div className="c-main">
             <div className="c-sidebar">
-                <div className="c-navigation__logo">
-                    <Link to="/">CMDS</Link>
-                </div>
-                <ul className="c-navigation">
-                    <li>
-                        <div className="c-navigation__heading">Design</div>
+                <Menu>
+                    <div>
+                        <h4 className="cmds-heading-sub-title">
+                            <Link to="/">CMDS</Link>
+                        </h4>
+                    </div>
+                    <div>
+                        <h4 className="cmds-heading-sub-title">Design</h4>
                         <ul>
-                            <li className="c-navigation__item target">
+                            <li>
                                 <Link to="/color">Color</Link>
                             </li>
-                            <li className="c-navigation__item target">
+                            <li>
+                                <Link to="/grid">Grid</Link>
+                            </li>
+                            <li>
+                                <Link to="/motion">Motion</Link>
+                            </li>
+                            <li>
+                                <Link to="/spacing">Spacing</Link>
+                            </li>
+                            <li>
                                 <Link to="/typography">Typography</Link>
                             </li>
                         </ul>
-                    </li>
-                    <li>
-                        <div className="c-navigation__heading">Components</div>
+                    </div>
+                    <div>
+                        <h4 className="cmds-heading-sub-title">Copy</h4>
+                        <ul>
+                            <li>
+                                <Link to="/voice">Voice and Tone</Link>
+                            </li>
+                            <li>
+                                <Link to="/writing">Writing for Users</Link>
+                            </li>
+                            <li>
+                                <Link to="/capitalization">Capitalization</Link>
+                            </li>
+                            <li>
+                                <Link to="/punctuation">Punctuation</Link>
+                            </li>
+                            <li>
+                                <Link to="/words">Word List</Link>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 className="cmds-heading-sub-title">Components</h4>
                         <ul>
                             {docs.map((x, index) => {
                                 return (
-                                    <li className="c-navigation__item target"
-                                        key={`nav-menu-${index}`}
-                                    >
+                                    <li key={`nav-menu-${index}`}>
                                         <Link to={`/${x.folderName}`}>{x.name}</Link>
                                     </li>
                                 );
                             })}
                         </ul>
-                    </li>
-                </ul>
+                    </div>
+                </Menu>
             </div>
 
             <Route exact={true}
@@ -209,8 +250,40 @@ const App = () => (
                 render={() => <Color />}
             />
             <Route exact={true}
+                path="/grid"
+                render={() => <Grid />}
+            />
+            <Route exact={true}
+                path="/motion"
+                render={() => <Motion />}
+            />
+            <Route exact={true}
+                path="/spacing"
+                render={() => <Spacing />}
+            />
+            <Route exact={true}
                 path="/typography"
                 render={() => <Typography />}
+            />
+            <Route exact={true}
+                path="/voice"
+                render={() => <VoiceAndTone />}
+            />
+            <Route exact={true}
+                path="/writing"
+                render={() => <WritingForUsers />}
+            />
+            <Route exact={true}
+                path="/capitalization"
+                render={() => <Capitalization />}
+            />
+            <Route exact={true}
+                path="/punctuation"
+                render={() => <Punctuation />}
+            />
+            <Route exact={true}
+                path="/words"
+                render={() => <WordList />}
             />
             {docs.map((x, index) => {
                 return (

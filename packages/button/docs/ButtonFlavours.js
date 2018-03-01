@@ -1,6 +1,6 @@
 import React from 'react';
 import {Button} from '../../button/src';
-import {AddIcon} from '@cmds/icon';
+import {ArrowRightIcon, CloseCircleIcon} from '../../icon/src';
 
 const ButtonFlavours = () => (
     <React.Fragment>
@@ -34,7 +34,11 @@ const ButtonFlavours = () => (
         <h2 className="cmds-heading-title">Button with icon after text</h2>
         <Button appearance="primary">
             Hello Button
-            <AddIcon />
+            <ArrowRightIcon />
+        </Button>
+        <h2 className="cmds-heading-title">Button with icon only</h2>
+        <Button appearance="none" isIconOnly="true">
+            <CloseCircleIcon size="64" />
         </Button>
     </React.Fragment>
 );
