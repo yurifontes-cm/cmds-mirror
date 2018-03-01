@@ -9,7 +9,7 @@ class VoiceAndTone extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container">
-                    <h1 class="doc-h1">Voice and Tone</h1>
+                    <h1 className="doc-h1">Voice and Tone</h1>
                     <p>To be put together by the Technical Writing team.</p>
                 </div>
             </div>
