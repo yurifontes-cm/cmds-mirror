@@ -1,42 +1,157 @@
 import React from 'react';
 import {Typeahead} from '../../typeahead/src';
+import {CodeBlock} from '../../website/src/components/CodeBlock';
 
 const names = ['jimmy', 'bob', 'john'];
 const BasicUsage = () => (
     <React.Fragment>
-        <h2 className="cmds-heading-title">Normal Typeahead</h2>
-        <Typeahead hideLabel={true}
-            items={names}
-            onChange={() => {}}
-            onSelect={() => {}}
-        />
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="normal" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Normal Typeahead</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="normal">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Typeahead hideLabel={true}
+    items={names}
+    onChange={() => {}}
+    onSelect={() => {}}
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Typeahead hideLabel={true}
+                    items={names}
+                    onChange={() => {}}
+                    onSelect={() => {}}
+                />
+            </div>
+        </div>
 
-        <h2 className="cmds-heading-title">Typeahead with label</h2>
-        <Typeahead items={names}
-            label="Choose your mate"
-            onChange={() => {}}
-            onSelect={() => {}}
-        />
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="label" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Typeahead with label</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="label">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Typeahead items={names}
+    label="Choose your mate"
+    onChange={() => {}}
+    onSelect={() => {}}
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Typeahead items={names}
+                    label="Choose your mate"
+                    onChange={() => {}}
+                    onSelect={() => {}}
+                />
+            </div>
+        </div>
 
-        <h2 className="cmds-heading-title">Typeahead with placeholder</h2>
-        <Typeahead hideLabel={true}
-            items={names}
-            placeholder="Enter some text please..."
-        />
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="placeholder" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Typeahead with placeholder</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="placeholder">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Typeahead hideLabel={true}
+    items={names}
+    placeholder="Enter some text please..."
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Typeahead hideLabel={true}
+                    items={names}
+                    placeholder="Enter some text please..."
+                />
+            </div>
+        </div>
 
-        <h2 className="cmds-heading-title">Error Typeahead</h2>
-        <Typeahead errorMessage="I am invalid"
-            hideLabel={true}
-            isInvalid={true}
-            items={names}
-            items={['jimmy', 'bob', 'john']}
-        />
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="error" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Error Typeahead</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="error">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Typeahead errorMessage="I am invalid"
+    hideLabel={true}
+    isInvalid={true}
+    items={names}
+    items={['jimmy', 'bob', 'john']}
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Typeahead errorMessage="I am invalid"
+                    hideLabel={true}
+                    isInvalid={true}
+                    items={names}
+                    items={['jimmy', 'bob', 'john']}
+                />
+            </div>
+        </div>
 
-        <h2 className="cmds-heading-title">Disabled</h2>
-        <Typeahead hideLabel={true}
-            items={names}
-            items={['jimmy', 'bob', 'john']}
-        />
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="disabled" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Disabled</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="disabled">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Typeahead hideLabel={true}
+    items={names}
+    items={['jimmy', 'bob', 'john']}
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Typeahead hideLabel={true}
+                    items={names}
+                    items={['jimmy', 'bob', 'john']}
+                />
+            </div>
+        </div>
     </React.Fragment>
 );
 

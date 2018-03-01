@@ -1,10 +1,6 @@
 @import '~@cmds/css-internal/index';
 
 .cmds-grid--doc > * {
-    background-color: hsla(220, 20%, 97%, 1);
-    margin: rem(5);
-    padding: rem(20);
-
     &.cmds-grid--split {
         margin-left: auto;
     }

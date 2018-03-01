@@ -350,3 +350,9 @@ p {
 .doc-margin-paragraph {
     margin: rem(20) 0;
 }
+
+.doc--style > * {
+    background-color: hsla(220, 20%, 97%, 1);
+    margin: rem(5);
+    padding: rem(20);
+}
