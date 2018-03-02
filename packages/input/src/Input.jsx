@@ -28,6 +28,8 @@ class Input extends PureComponent {
         isInvalid: PropTypes.bool,
         /**  Provides a label for the input. */
         label: PropTypes.string,
+        /** Specifies the maximum number of characters allowed in the input */
+        maxLength: PropTypes.string,
         /** Signals that the input is required */
         required: PropTypes.bool,
         /** Allows setting the type */
