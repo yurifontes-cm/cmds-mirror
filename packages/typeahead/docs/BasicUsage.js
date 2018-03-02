@@ -139,6 +139,7 @@ const BasicUsage = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Typeahead hideLabel={true}
+    isDisabled={true}
     items={names}
     items={['jimmy', 'bob', 'john']}
 />`}
@@ -147,6 +148,7 @@ const BasicUsage = () => (
             </div>
             <div className="cmds-grid--doc">
                 <Typeahead hideLabel={true}
+                    isDisabled={true}
                     items={names}
                     items={['jimmy', 'bob', 'john']}
                 />
