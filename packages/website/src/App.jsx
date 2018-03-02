@@ -1,5 +1,5 @@
 import React from 'react';
-import {BrowserRouter as Router, Route, Link} from 'react-router-dom';
+import {BrowserRouter as Router, Route, Link, NavLink} from 'react-router-dom';
 import {docs} from './docs';
 import {ExamplePanel} from './components/ExamplePanel';
 import {ChangelogPanel} from './components/ChangelogPanel';
@@ -25,18 +25,21 @@ import {Menu} from '@cmds/menu';
 const defaultText =
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
 const renderProps = props => {
+    console.log(props);
     return (
         <React.Fragment>
-            <h1 className="cmds-heading-headline--large"
-                id="props"
-            >
-                <a className="c-anchor-link"
-                    href="#props"
+            <div className="c-section">
+                <h1 className="cmds-heading-headline--large"
+                    id="props"
                 >
-                    Props
-                </a>
-            </h1>
-            <div>
+                    <a className="c-anchor-link"
+                        href="#props"
+                    >
+                        Props
+                    </a>
+                </h1>
+            </div>
+            <div className="c-section c-section--wider">
                 <Table>
                     <thead>
                         <tr>
@@ -64,6 +67,16 @@ const renderProps = props => {
                                     </Td>
                                     <Td style={{width: '40%'}}>
                                         <ReactMarkdown source={description} />
+                                        {(type.name === 'enum') && (
+                                            <div>
+                                                <h3 className="doc-enum__heading">Available values:</h3>
+                                                <ul className="doc-enum__list">
+                                                    {type.value.map(val => {
+                                                        return (<li>{val.value}</li>);
+                                                    })}
+                                                </ul>
+                                            </div>
+                                        )}
                                     </Td>
                                 </tr>
                             );
@@ -143,7 +156,7 @@ const Content = data => {
                         </a>
                     </div>
                 </div>
-                <div className="c-section c-section--properties cmds-spacing--auto-large">{props && renderProps(props)}</div>
+                <div className="c-section--properties cmds-spacing--auto-large">{props && renderProps(props)}</div>
 
                 <div className="c-section c-section--changelog cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"

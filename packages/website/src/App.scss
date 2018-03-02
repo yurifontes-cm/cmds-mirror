@@ -356,3 +356,13 @@ p {
     margin: rem(5);
     padding: rem(20);
 }
+
+.doc-enum__heading {
+    font-weight: 500;
+    margin-top: rem(10);
+}
+
+.doc-enum__list {
+    list-style-type: disc;
+    margin-left: rem(20);
+}
