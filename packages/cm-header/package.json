@@ -12,7 +12,7 @@
     "files": [
         "dist"
     ],
-    "cmds:component": "cm-header",
+    "component": "cm-header",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",

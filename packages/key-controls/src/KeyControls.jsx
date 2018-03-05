@@ -15,12 +15,14 @@ class KeyControls extends PureComponent {
         document.removeEventListener('keydown', this.onHandleKeys);
     }
 
-    onHandleKeys = ({key}) => {
+    onHandleKeys = event => {
+        const {key} = event;
+
         const {keyMap} = this.props;
 
         const lowerCaseKey = key.toLowerCase();
 
-        return keyMap[lowerCaseKey] ? keyMap[lowerCaseKey]() : undefined;
+        return keyMap[lowerCaseKey] ? keyMap[lowerCaseKey](event) : undefined;
     };
 
     render() {

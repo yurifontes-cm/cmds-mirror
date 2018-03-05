@@ -2,8 +2,14 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import './Menu.scss';
 
+/**
+ * A list of hyperlinks.
+ */
 class Menu extends PureComponent {
     static propTypes = {
+        /**
+         * Child elements.
+         */
         children: PropTypes.node,
     };
 
@@ -25,10 +31,3 @@ class Menu extends PureComponent {
 }
 
 export {Menu};
-
-/**
- * Component will accept children
- * it will style a list and its links
- * it will not style a heading
- * It will provide spacing if there are multiple divs
- */

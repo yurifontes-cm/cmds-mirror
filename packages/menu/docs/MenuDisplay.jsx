@@ -1,41 +1,97 @@
 import React from 'react';
 import {Menu} from '../src/Menu';
+import {CodeBlock} from '../../website/src/components/CodeBlock';
 
 const MenuDisplay = () => (
-    <Menu>
+    <React.Fragment>
         <div>
-            <h2 className="cmds-heading-sub-title">First part</h2>
-            <ul>
-                <li>
-                    <a href="#">Navigation item 1</a>
-                </li>
-                <li>
-                    <a href="#">Navigation item 2</a>
-                </li>
-                <li>
-                    <a href="#">Navigation item 3</a>
-                </li>
-            </ul>
-        </div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Default</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="default">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Menu>
+    <div>
+        <h2 className="cmds-heading-sub-title">First part</h2>
+        <ul>
+            <li>
+                <a href="#">Navigation item 1</a>
+            </li>
+            <li>
+                <a href="#">Navigation item 2</a>
+            </li>
+            <li>
+                <a href="#">Navigation item 3</a>
+            </li>
+        </ul>
+    </div>
 
-        <div>
-            <h2 className="cmds-heading-sub-title">Second part</h2>
-            <ul>
-                <li>
-                    <a href="#">Navigation item 1</a>
-                </li>
-                <li>
-                    <a href="#">Navigation item 2</a>
-                </li>
-                <li>
-                    <a href="#">Navigation item 3</a>
-                </li>
-                <li>
-                    <a href="#">Navigation item 4</a>
-                </li>
-            </ul>
+    <div>
+        <h2 className="cmds-heading-sub-title">Second part</h2>
+        <ul>
+            <li>
+                <a href="#">Navigation item 1</a>
+            </li>
+            <li>
+                <a href="#">Navigation item 2</a>
+            </li>
+            <li>
+                <a href="#">Navigation item 3</a>
+            </li>
+            <li>
+                <a href="#">Navigation item 4</a>
+            </li>
+        </ul>
+    </div>
+</Menu>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Menu>
+                    <div>
+                        <h2 className="cmds-heading-sub-title">First part</h2>
+                        <ul>
+                            <li>
+                                <a href="#">Navigation item 1</a>
+                            </li>
+                            <li>
+                                <a href="#">Navigation item 2</a>
+                            </li>
+                            <li>
+                                <a href="#">Navigation item 3</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 className="cmds-heading-sub-title">Second part</h2>
+                        <ul>
+                            <li>
+                                <a href="#">Navigation item 1</a>
+                            </li>
+                            <li>
+                                <a href="#">Navigation item 2</a>
+                            </li>
+                            <li>
+                                <a href="#">Navigation item 3</a>
+                            </li>
+                            <li>
+                                <a href="#">Navigation item 4</a>
+                            </li>
+                        </ul>
+                    </div>
+                </Menu>
+            </div>
         </div>
-    </Menu>
+    </React.Fragment>
 );
 
 export {MenuDisplay};

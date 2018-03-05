@@ -63,7 +63,7 @@ class Typography extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container">
-                    <h1>Typography</h1>
+                    <h1 className="doc-h1">Typography</h1>
                     <p>
                         The number scale works like lower numbers represent lighter shades of the colour,
                         with the higher numbers representing the darker shades.
@@ -71,13 +71,13 @@ class Typography extends PureComponent {
                 </div>
 
                 <div className="doc-o-container">
-                    <h2>Font stacks</h2>
+                    <h2 className="doc-h2">Font stacks</h2>
                     <CodeBlock>$cmds-g-font-family: 'Helvetica Neue', sans-serif;</CodeBlock>
                 </div>
 
                 <div>
                     <div className="doc-o-container">
-                        <h2>Font sizes</h2>
+                        <h2 className="doc-h2">Font sizes</h2>
                     </div>
                     <div className="doc-o-container doc-o-container--wider doc-c-zebra">
                         {this.state.fontSize.map(font => (
@@ -102,7 +102,7 @@ class Typography extends PureComponent {
 
                 <div>
                     <div className="doc-o-container">
-                        <h2>Font weights</h2>
+                        <h2 className="doc-h2">Font weights</h2>
                     </div>
                     <div className="doc-o-container doc-o-container--wider doc-c-zebra">
                         <div className="doc-c-samplebox">
@@ -169,13 +169,13 @@ class Typography extends PureComponent {
                 </div>
 
                 <div className="doc-o-container">
-                    <h2>Leading</h2>
+                    <h2 className="doc-h2">Leading</h2>
                     <CodeBlock>line-height: 1.5;</CodeBlock>
                 </div>
 
                 <div>
                     <div className="doc-o-container">
-                        <h2>Headings</h2>
+                        <h2 className="doc-h2">Headings</h2>
                     </div>
                     <div className="doc-o-container doc-o-container--wider doc-c-zebra">
                         <div className="doc-c-samplebox">

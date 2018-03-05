@@ -57,7 +57,6 @@ class Checkbox extends PureComponent {
 
     static defaultProps = {
         label: 'label',
-        type: 'checkbox',
     }
 
     render() {
@@ -97,7 +96,7 @@ class Checkbox extends PureComponent {
                         })}
                         disabled={disabled}
                         id={id}
-                        type={type}
+                        type="checkbox"
                         {...props}
                     />
                 </div>

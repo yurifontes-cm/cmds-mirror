@@ -16,3 +16,9 @@
     background-color: $cmds-g-color-grey-100;
     border-color: $cmds-g-color-blue-100;
 }
+
+.cmds-banner--error {
+    background-color: $cmds-g-color-red-50;
+    border-color: $cmds-g-color-red-200;
+    color: $cmds-g-color-red-800;
+}

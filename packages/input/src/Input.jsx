@@ -5,6 +5,9 @@ import classNames from 'classnames';
 import {FormHint} from '@cmds/form-hint';
 import './Input.scss';
 
+/**
+ * A component that accepts text as an input.
+ */
 class Input extends PureComponent {
     static propTypes = {
         /** Allows the user to extend the classes of the input */
@@ -25,6 +28,8 @@ class Input extends PureComponent {
         isInvalid: PropTypes.bool,
         /**  Provides a label for the input. */
         label: PropTypes.string,
+        /** Specifies the maximum number of characters allowed in the input */
+        maxLength: PropTypes.string,
         /** Signals that the input is required */
         required: PropTypes.bool,
         /** Allows setting the type */

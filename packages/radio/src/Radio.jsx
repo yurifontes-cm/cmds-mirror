@@ -57,7 +57,6 @@ class Radio extends PureComponent {
     static defaultProps = {
         id: uuid.v4(),
         label: 'label',
-        type: 'radio',
     }
 
     constructor(props) {
@@ -75,7 +74,6 @@ class Radio extends PureComponent {
             label,
             name,
             required,
-            type,
         } = this.props;
 
         return (
@@ -100,7 +98,7 @@ class Radio extends PureComponent {
                     disabled={disabled}
                     id={id}
                     name={name}
-                    type={type}
+                    type="radio"
                 />
                 {Boolean(description || isInvalid) && (
                     <div

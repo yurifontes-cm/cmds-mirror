@@ -1,10 +1,10 @@
 {
     "name": "@cmds/css-global",
-    "version": "7.1.1",
+    "version": "7.6.0",
     "description": "",
     "main": "dist/cmds.css",
     "webpack:entry": "src/index.js",
-    "cmds:component": "css global",
+    "component": "css global",
     "files": [
         "dist",
         "node_modules"
@@ -27,6 +27,6 @@
     "license": "ISC",
     "dependencies": {
         "@cmds/css-internal": "^0.1.2",
-        "np": "^2.18.3"
+        "np": "^2.20.1"
     }
 }
