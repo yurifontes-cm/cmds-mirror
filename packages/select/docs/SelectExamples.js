@@ -3,7 +3,7 @@ import {Select} from '../../select/src';
 import {CodeBlock} from '../../website/src/components/CodeBlock';
 
 const SelectExamples = () => (
-    <div className="c-example-content cmds-spacing--auto-large">
+    <React.Fragment>
         <div>
             <div className="doc-o-container">
                 <input type="checkbox" className="c-codeblock-action" id="default" />
@@ -178,7 +178,7 @@ const SelectExamples = () => (
                 </Select>
             </div>
         </div>
-    </div>
+    </React.Fragment>
 );
 
 export {SelectExamples};
