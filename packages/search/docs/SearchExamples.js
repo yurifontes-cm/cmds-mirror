@@ -21,7 +21,7 @@ const SearchExamples = () => (
                     </div>
                 </div>
                 <div className="c-codeblock-target">
-                    <CodeBlock>{'<Search label="Standard input" />'}</CodeBlock>
+                    <CodeBlock>{`<Search label="Standard input" />`}</CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
