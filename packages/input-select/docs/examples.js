@@ -1,18 +1,11 @@
 import React from 'react';
-import {InputSelectDisplay} from './InputSelectDisplay';
-import InputSelectSrc from '!raw-loader!./InputSelectDisplay.js';
-import {InputSelectError} from './InputSelectError';
-import inputSelectErrorSrc from '!raw-loader!./inputSelectError';
+import {InputSelectExamples} from './InputSelectExamples';
+import InputSelectExamplesSrc from '!raw-loader!./InputSelectExamples.js';
 
 export const examples = [
     {
-        render: InputSelectDisplay,
-        source: InputSelectSrc,
+        render: InputSelectExamples,
+        source: InputSelectExamplesSrc,
         title: 'Input with Select',
-    },
-    {
-        render: InputSelectError,
-        source: inputSelectErrorSrc,
-        title: 'Input with Select: error',
     },
 ];
