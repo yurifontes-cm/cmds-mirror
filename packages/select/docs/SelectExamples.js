@@ -137,11 +137,11 @@ const SelectExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="optgroup" />
+                <input type="checkbox" className="c-codeblock-action" id="pre-selected" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Select with pre-selected option</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="optgroup">
+                        <label className="c-codeblock-trigger" htmlFor="pre-selected">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
