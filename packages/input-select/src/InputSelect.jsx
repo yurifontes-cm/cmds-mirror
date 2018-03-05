@@ -7,6 +7,9 @@ import classNames from 'classnames';
 import uuid from 'uuid';
 import './InputSelect.scss';
 
+/**
+ * A component that combines the text input with the select box.
+ */
 class InputSelect extends PureComponent {
     static propTypes = {
         defaultValue: PropTypes.string,
@@ -109,12 +112,11 @@ class InputSelect extends PureComponent {
                         </Select>
                     </div>
                 </div>
-                {isInvalid &&
-                    <FormHint block={true}
-                        errorMessage={errorMessage}
-                        id={`${id}-helper`}
-                        isInvalid={isInvalid}
-                    />}
+                {isInvalid && <FormHint block={true}
+                    errorMessage={errorMessage}
+                    id={`${id}-helper`}
+                    isInvalid={isInvalid}
+                />}
             </div>
         );
     }
