@@ -1,15 +1,28 @@
 import React from 'react';
 import {Search} from '../../search/src';
 
-const Restrict = ({children}) => (
-    <div style={{maxWidth: '500px', marginLeft: 'auto', marginRight: 'auto', padding: '2rem'}}>{children}</div>
-);
-
-
 const SearchExamples = () => (
-    <Restrict>
+    <div className="cmds-spacing--auto-large">
         <Search label="Standard input" />
-    </Restrict>
+
+        <Search label="Standard with placeholder"
+            placeholder="with a placeholder"
+        />
+
+        <Search description="With a description"
+            label="Standard with description"
+        />
+
+        <Search errorMessage="Error Uh oh! Spaghettio"
+            isInvalid={true}
+            label="Standard with error"
+        />
+
+        <Search disabled={true}
+            placeholder="Disabled"
+            label="Disabled"
+        />
+    </div>
 );
 
 export {SearchExamples};
