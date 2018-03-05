@@ -22,10 +22,13 @@ class InputSelect extends PureComponent {
         isInvalid: PropTypes.bool,
         /**  Provides a label for the input. */
         label: PropTypes.string,
+        /** Maximum length for the input */
+        maxLength: PropTypes.number,
         /** input change function */
         onInputChange: PropTypes.func,
         /** select change function */
         onSelectChange: PropTypes.func,
+        /** placeholder text for the input */
         placeholderText: PropTypes.string,
         /** Signals that the input is required */
         required: PropTypes.bool,
@@ -46,6 +49,7 @@ class InputSelect extends PureComponent {
             isFocused,
             label,
             children,
+            maxLength,
             onSelectChange,
             onInputChange,
             required,
@@ -83,6 +87,7 @@ class InputSelect extends PureComponent {
                             hideLabel={true}
                             id={`${id}-input`}
                             isInvalid={isInvalid}
+                            maxLength={maxLength}
                             onChange={onInputChange}
                             placeholder={placeholderText}
                             required={required}

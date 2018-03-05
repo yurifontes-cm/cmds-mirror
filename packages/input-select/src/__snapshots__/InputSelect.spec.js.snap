@@ -24,7 +24,7 @@ exports[`InputSelect render correctly 1`] = `
           hideLabel={true}
           id="test-input"
           label="label"
-          maxLength="255"
+          maxLength={255}
           type="text"
         >
           <div>
@@ -39,7 +39,7 @@ exports[`InputSelect render correctly 1`] = `
               aria-invalid={null}
               className="cmds-input"
               id="test-input"
-              maxLength="255"
+              maxLength={255}
               type="text"
             />
           </div>
@@ -156,7 +156,7 @@ exports[`InputSelect render disabled 1`] = `
           hideLabel={true}
           id="test-input"
           label="label"
-          maxLength="255"
+          maxLength={255}
           type="text"
         >
           <div>
@@ -172,7 +172,7 @@ exports[`InputSelect render disabled 1`] = `
               className="cmds-input"
               disabled={true}
               id="test-input"
-              maxLength="255"
+              maxLength={255}
               type="text"
             />
           </div>
@@ -288,7 +288,7 @@ exports[`InputSelect render errors 1`] = `
           id="test-input"
           isInvalid={true}
           label="label"
-          maxLength="255"
+          maxLength={255}
           type="text"
         >
           <div>
@@ -303,7 +303,7 @@ exports[`InputSelect render errors 1`] = `
               aria-invalid={true}
               className="cmds-input is-invalid"
               id="test-input"
-              maxLength="255"
+              maxLength={255}
               type="text"
             />
             <t
@@ -450,7 +450,7 @@ exports[`InputSelect render with placeholder 1`] = `
           hideLabel={true}
           id="test-input"
           label="label"
-          maxLength="255"
+          maxLength={255}
           placeholder="You should write something"
           type="text"
         >
@@ -466,7 +466,7 @@ exports[`InputSelect render with placeholder 1`] = `
               aria-invalid={null}
               className="cmds-input"
               id="test-input"
-              maxLength="255"
+              maxLength={255}
               placeholder="You should write something"
               type="text"
             />
