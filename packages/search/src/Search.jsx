@@ -24,7 +24,8 @@ class Search extends PureComponent {
         isInvalid: PropTypes.bool,
         /**  Provides a label for the input. */
         label: PropTypes.string,
-        /** Signals that the input is required */
+        /** Sets the maximum length of the input */
+        maxLength: PropTypes.number,
     };
 
     static defaultProps = {
