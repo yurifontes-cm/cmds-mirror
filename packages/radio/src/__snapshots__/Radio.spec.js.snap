@@ -4,7 +4,6 @@ exports[`Radio should render 1`] = `
 <Radio
   id="choice"
   label="Video Killed the Radio Star 📼"
-  type="radio"
 >
   <div
     className="cmds-radio"
@@ -32,7 +31,6 @@ exports[`Radio should render a group of radio buttons 1`] = `
     id="songs_1"
     label="Island in the Sun 🌴"
     name="songs"
-    type="radio"
   >
     <div
       className="cmds-radio"
@@ -57,7 +55,6 @@ exports[`Radio should render a group of radio buttons 1`] = `
     id="songs_2"
     label="Video Killed the Radio Star 📼"
     name="songs"
-    type="radio"
   >
     <div
       className="cmds-radio"
@@ -82,7 +79,6 @@ exports[`Radio should render a group of radio buttons 1`] = `
     id="songs_3"
     label="Lightning Crashes 🌩"
     name="songs"
-    type="radio"
   >
     <div
       className="cmds-radio"
@@ -107,7 +103,6 @@ exports[`Radio should render a group of radio buttons 1`] = `
     id="songs_4"
     label="The Ballad of John and Yoko 🎶"
     name="songs"
-    type="radio"
   >
     <div
       className="cmds-radio"
@@ -137,7 +132,6 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
     id="songs_1"
     label="Island in the Sun 🌴"
     name="songs-pre-selected"
-    type="radio"
   >
     <div
       className="cmds-radio"
@@ -163,7 +157,6 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
     id="songs_2"
     label="Video Killed the Radio Star 📼"
     name="songs-pre-selected"
-    type="radio"
   >
     <div
       className="cmds-radio"
@@ -189,7 +182,6 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
     id="songs_3"
     label="Lightning Crashes 🌩"
     name="songs-pre-selected"
-    type="radio"
   >
     <div
       className="cmds-radio"
@@ -214,7 +206,6 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
     id="songs_4"
     label="The Ballad of John and Yoko 🎶"
     name="songs-pre-selected"
-    type="radio"
   >
     <div
       className="cmds-radio"

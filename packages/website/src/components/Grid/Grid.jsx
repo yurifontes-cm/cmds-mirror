@@ -42,7 +42,7 @@ class Grid extends PureComponent {
                                 </CodeBlock>
                             </div>
                         </div>
-                        <div className="cmds-grid cmds-grid--doc">
+                        <div className="cmds-grid cmds-grid--doc doc--style">
                             <div className="cmds-grid-8">Main</div>
                             <aside className="cmds-grid-4">Sidebar</aside>
                         </div>
@@ -68,7 +68,7 @@ class Grid extends PureComponent {
                                 </CodeBlock>
                             </div>
                         </div>
-                        <div className="cmds-grid cmds-grid--h-center cmds-grid--doc">
+                        <div className="cmds-grid cmds-grid--h-center cmds-grid--doc doc--style">
                             <div className="cmds-grid-2">2 grid</div>
                             <div className="cmds-grid-2">2 grid</div>
                         </div>
@@ -96,7 +96,7 @@ class Grid extends PureComponent {
                                 </CodeBlock>
                             </div>
                         </div>
-                        <div className="cmds-grid cmds-grid--doc">
+                        <div className="cmds-grid cmds-grid--doc doc--style">
                             <div className="cmds-grid-2">2 grid</div>
                             <div className="cmds-grid-2">2 grid</div>
                             <div className="cmds-grid-3 cmds-grid--split">3 grid</div>
@@ -132,7 +132,7 @@ class Grid extends PureComponent {
                                 </CodeBlock>
                             </div>
                         </div>
-                        <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
+                        <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--doc doc--style">
                             <div className="cmds-grid-4">4 grid</div>
                             <div className="cmds-grid-4">4 grid</div>
                             <div className="cmds-grid-4">4 grid</div>
