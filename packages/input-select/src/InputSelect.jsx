@@ -112,11 +112,14 @@ class InputSelect extends PureComponent {
                         </Select>
                     </div>
                 </div>
-                {isInvalid && <FormHint block={true}
-                    errorMessage={errorMessage}
-                    id={`${id}-helper`}
-                    isInvalid={isInvalid}
-                />}
+                {isInvalid &&
+                    <FormHint
+                        block={true}
+                        errorMessage={errorMessage}
+                        id={`${id}-helper`}
+                        isInvalid={isInvalid}
+                    />
+                }
             </div>
         );
     }
