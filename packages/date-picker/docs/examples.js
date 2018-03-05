@@ -1,17 +1,10 @@
-import {DefaultRangePicker} from './DefaultRangePicker';
-import DefaultRangePickerSrc from '!raw-loader!./DefaultRangePicker.js';
-import {SetRangePicker} from './SetRangePicker';
-import SetRangePickerSrc from '!raw-loader!./SetRangePicker.js';
+import {RangePickerExamples} from './RangePickerExamples';
+import RangePickerExamplesSrc from '!raw-loader!./RangePickerExamples.js';
 
 export const examples = [
     {
-        title: 'Default',
-        render: DefaultRangePicker,
-        source: DefaultRangePickerSrc,
-    },
-    {
-        title: 'Set Range',
-        render: SetRangePicker,
-        source: SetRangePickerSrc,
+        title: 'Examples',
+        render: RangePickerExamples,
+        source: RangePickerExamplesSrc,
     },
 ];
