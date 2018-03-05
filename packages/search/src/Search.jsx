@@ -6,6 +6,9 @@ import uuid from 'uuid';
 import {FormHint} from '@cmds/form-hint';
 import './Search.scss';
 
+/**
+ * An input optimized for search.
+ */
 class Search extends PureComponent {
     static propTypes = {
         /** Allows the user to extend the classes of the input */
@@ -36,18 +39,7 @@ class Search extends PureComponent {
     };
 
     render() {
-        const {
-            description,
-            label,
-            isFocused,
-            maxLength,
-            id,
-            isInvalid,
-            className,
-            errorBlock,
-            errorMessage,
-            ...props
-        } = this.props;
+        const {description, label, isFocused, maxLength, id, isInvalid, className, errorBlock, errorMessage, ...props} = this.props;
 
         const ref = {
             ref: isFocused ?
