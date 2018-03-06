@@ -224,11 +224,11 @@ const TableStyles = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="text-centered" />
+                <input type="checkbox" className="c-codeblock-action" id="text-symmetrical" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Symmetrical appearance</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="text-centered">
+                        <label className="c-codeblock-trigger" htmlFor="text-symmetrical">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
