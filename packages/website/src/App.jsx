@@ -21,6 +21,7 @@ import '@cmds/css-global';
 import './App.scss';
 import {Table, Th, Td} from '@cmds/table';
 import {Menu} from '@cmds/menu';
+import {CodeBlock} from './components/CodeBlock';
 
 const defaultText =
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
@@ -154,6 +155,22 @@ const Content = data => {
                         >
                             Github
                         </a>
+                    </div>
+                    <div className="c-imports">
+                        <div className="c-tag">
+                            <label className="c-tag-label">React: </label>
+                        </div>
+                        <CodeBlock>
+                            {`import React from 'react';
+import {${name}} from '@cmds/${formattedComponentName}';`}
+                        </CodeBlock>
+
+                        <div className="c-tag">
+                            <label className="c-tag-label">SASS: </label>
+                        </div>
+                        <CodeBlock>
+                            {`@import '~@cmds/${formattedComponentName}/dist/component';`}
+                        </CodeBlock>
                     </div>
                 </div>
                 <div className="c-section--properties cmds-spacing--auto-large">{props && renderProps(props)}</div>

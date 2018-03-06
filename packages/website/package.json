@@ -19,6 +19,7 @@
   "dependencies": {
     "@cmds/css-global": "^7.6.0",
     "@cmds/css-internal": "^1.0.1",
+    "@cmds/form-hint": "^2.0.0",
     "@cmds/key-controls": "^1.1.0",
     "@cmds/lozenge": "^0.2.0",
     "@cmds/menu": "^1.0.0",
@@ -27,6 +28,7 @@
     "babel-loader": "^7.1.2",
     "babylon-options": "^1.1.2",
     "cmds-tokens": "^1.0.1",
+    "npm": "^5.7.1",
     "prismjs": "^1.10.0",
     "prop-types": "^15.6.0",
     "react": "^16.2.0",

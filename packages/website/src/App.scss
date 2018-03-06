@@ -51,6 +51,18 @@ pre[class*='language-'] {
     text-decoration: none;
 }
 
+.c-imports {
+    margin-top: rem(10);
+
+    > div {
+        margin-bottom: rem(10);
+    }
+
+    pre {
+        font-size: rem(12);
+    }
+}
+
 .c-content {
     background-color: $cmds-g-color-white;
     font-size: rem($cmds-g-font-size);
