@@ -8,7 +8,6 @@ const ExamplePanel = ({title, render: ExampleRender, source}) => {
             <div className="c-example-content cmds-spacing--auto-large">
                 <ExampleRender />
             </div>
-            {source && <CodeBlock>{source}</CodeBlock>}
         </div>
     );
 };
