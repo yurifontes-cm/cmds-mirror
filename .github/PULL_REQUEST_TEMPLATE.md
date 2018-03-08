@@ -7,4 +7,3 @@
 - [ ] Written your storybook examples
 - [ ] You've tested the component cross browser and it works in our required browsers
 - [ ] Included a screenshot of the new component or changes
-
