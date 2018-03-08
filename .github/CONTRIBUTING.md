@@ -1,1 +1,1 @@
-# Contributing to CMDS
+# Contributing to the CMDS component library
