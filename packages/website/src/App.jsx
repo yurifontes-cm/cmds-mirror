@@ -239,17 +239,31 @@ const App = () => (
                 <Menu>
                     <div>
                         <h4 className="cmds-heading-sub-title">
-                            <Link to="/">CMDS</Link>
+                            <NavLink
+                                exact
+                                className="normal"
+                                to="/"
+                            >CMDS</NavLink>
                         </h4>
                     </div>
                     <div>
                         <h4 className="cmds-heading-sub-title">Design</h4>
                         <ul>
                             <li>
-                                <Link to="/color">Color</Link>
+                                <NavLink
+                                    exact
+                                    className="normal"
+                                    activeClassName="is-active"
+                                    to="/color"
+                                >Color</NavLink>
                             </li>
                             <li>
-                                <Link to="/grid">Grid</Link>
+                                <NavLink
+                                    exact
+                                    className="normal"
+                                    activeClassName="is-active"
+                                    to="/grid"
+                                >Grid</NavLink>
                             </li>
                             <li>
                                 <Link to="/motion">Motion</Link>
