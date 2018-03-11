@@ -233,7 +233,7 @@ const ButtonFlavours = () => (
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Button appearance="none" isIconOnly="true">
+                <Button appearance="none" ariaLabel="Close" isIconOnly="true">
                     <CloseCircleIcon size="64" />
                 </Button>
             </div>

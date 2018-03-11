@@ -5,11 +5,23 @@ import './Button.scss';
 
 /**
  * The main button that is used as Call to Actions (CTAs) or form submit buttons.
+ *
+ * ## Accessibility
+ *
+ * ### 1. Button with Link
+ * Where possible, it is recomended to use native HTML buttons rather than the button role.
+ * The `href` prop will generate `<a>` instead of `<button>` with `role="button"`.
+ * So please use `href` props only if necessary.
+ *
+ * ### 2. Button with icon only
+ * The icon button should provide the accessible name through the `ariaLabel` prop.
  */
 class Button extends PureComponent {
     static propTypes = {
         /** Adds a base styling to the button */
         appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'link-secondary', 'none']),
+        /** Adds ARIA label */
+        ariaLabel: PropTypes.strong,
         /** Allows you to extend the classes of the icon */
         className: PropTypes.string,
         /** Makes a button a link and the provided string should be a URL. */
@@ -35,6 +47,7 @@ class Button extends PureComponent {
     render() {
         const {
             appearance,
+            ariaLabel,
             children,
             className,
             href,
@@ -62,9 +75,11 @@ class Button extends PureComponent {
         return (
             <Tag {...props}
                 aria-disabled={isDisabled && href ? true : null}
+                aria-label={isIconOnly ? ariaLabel : null}
                 className={classList}
                 disabled={isDisabled && !href}
                 href={href && !isDisabled ? href : null}
+                role={href ? 'button' : null}
                 tabIndex={href && isDisabled ? '-1' : null}
                 target={href && target ? target : null}
             >
