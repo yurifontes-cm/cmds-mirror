@@ -86,7 +86,6 @@ class Input extends PureComponent {
                 <input
                     aria-describedby={description || isInvalid ? `${id}-helper` : null}
                     aria-invalid={isInvalid || null}
-                    aria-required={required}
                     className={classNames(
                         {
                             'cmds-input': true,
@@ -96,6 +95,7 @@ class Input extends PureComponent {
                     )}
                     id={id}
                     maxLength={maxLength}
+                    required={required}
                     type={type}
                     {...ref}
                     {...props}
