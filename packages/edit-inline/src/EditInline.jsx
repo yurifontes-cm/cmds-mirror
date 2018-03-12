@@ -26,6 +26,10 @@ export const getInputText = (localText, editableText) => {
 
 /**
  * A component that allows text to be edited and saved inline.
+ *
+ * ## Accessibility
+ *
+ * The `editableTextAssistive` prop should be provided in order for the screen reader to announce the full description of what `editableTextTitle` does.
  */
 class EditInline extends PureComponent {
     static propTypes = {
@@ -40,7 +44,7 @@ class EditInline extends PureComponent {
         /**
          * Assistive text for the input.
          */
-        editableTextAssistive: PropTypes.string.isRequired,
+        editableTextAssistive: PropTypes.string,
         /**
          * The HTML element used for the editable text.
          */
