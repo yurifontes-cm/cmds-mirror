@@ -9,6 +9,11 @@ import './Checkbox.scss';
  * A mandatory label is bound to a checkbox control. This means when a control has focus, screen readers will read out its label name. The
  * control will also toggle when its label is clicked.
  *
+ * ## Accessibility
+ *
+ * `aria-describedby` is used to indicate the IDs of the elements that describe the object for **Invalid with error message** and **With description** checkboxes.
+ *
+ * Furthermore, `aria-invalid` is used for **Invalid with error message** to indicate that the value entered into an input field does not conform to the format expected by the application.
  */
 
 class Checkbox extends PureComponent {
