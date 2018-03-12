@@ -6,6 +6,12 @@ import './Banner.scss';
 /**
  * The banner is a box, usually with a background and border colour, that is colour coded based on its purpose. Blue generally represents
  * information, whereas green is often displayed following a successful action.
+ *
+ * ## Accessibility
+ *
+ * The CMDS banner boxes will add the alert role which will send out an accessible alert event to assistive technology products which can then notify the user about it.
+ *
+ * Using the alert role on an element implies that element has `aria-live="assertive"`.
  */
 
 class Banner extends PureComponent {
@@ -38,7 +44,6 @@ class Banner extends PureComponent {
 
         return (
             <div
-                aria-live="polite"
                 className={classList}
                 role="alert"
             >
