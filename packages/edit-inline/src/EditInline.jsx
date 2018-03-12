@@ -40,7 +40,7 @@ class EditInline extends PureComponent {
         /**
          * Assistive text for the input.
          */
-        editableTextAssistive: PropTypes.string,
+        editableTextAssistive: PropTypes.string.isRequired,
         /**
          * The HTML element used for the editable text.
          */
@@ -246,17 +246,20 @@ class EditInline extends PureComponent {
             <div className="cmds-edit-inline">
                 {!inEditMode ? (
                     <div className="cmds-edit-inline__content">
-                        <Tag className="cmds-edit-inline__value"
+                        <Tag
+                            aria-live="assertive"
+                            className="cmds-edit-inline__value"
                             onClick={this.onClick}
                         >
                             {getInputText(localText, editableText)}
                         </Tag>
-                        <button className="cmds-edit-inline__button"
+                        <button
+                            aria-label={editableTextAssistive}
+                            className="cmds-edit-inline__button"
                             onClick={this.onClick}
                             type="button"
                         >
                             {editableTextTitle}
-                            <span className="h-hide-visually">{editableTextAssistive}</span>
                         </button>
                     </div>
                 ) : (
