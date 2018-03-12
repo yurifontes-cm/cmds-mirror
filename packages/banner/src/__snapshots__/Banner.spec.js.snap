@@ -3,7 +3,6 @@
 exports[`Banner should render 1`] = `
 <Banner>
   <div
-    aria-live="polite"
     className="cmds-banner"
     role="alert"
   >
@@ -19,7 +18,6 @@ exports[`Banner should render with correct appearance 1`] = `
   appearance="info"
 >
   <div
-    aria-live="polite"
     className="cmds-banner cmds-banner--info"
     role="alert"
   >
