@@ -7,6 +7,12 @@ import './Input.scss';
 
 /**
  * A component that accepts text as an input.
+ *
+ * ## Accessibility
+ *
+ * `required` prop is to make the input field mandatory and will add the `required` attribute to the input field.
+ *
+ * `aria-invalid` is used to indicate that the value entered into an input field does not conform to the format expected by the application.
  */
 class Input extends PureComponent {
     static propTypes = {
