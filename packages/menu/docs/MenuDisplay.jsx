@@ -17,7 +17,7 @@ const MenuDisplay = () => (
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<Menu>
+                        {`<Menu ariaLabel="Sidebar Navigation">
     <div>
         <h2 className="cmds-heading-sub-title">First part</h2>
         <ul>
@@ -55,7 +55,7 @@ const MenuDisplay = () => (
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Menu>
+                <Menu ariaLabel="Sidebar Navigation">
                     <div>
                         <h2 className="cmds-heading-sub-title">First part</h2>
                         <ul>
