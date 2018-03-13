@@ -42,6 +42,7 @@ const InputSelectExamples = () => (
             <div className="cmds-grid--doc">
                 <InputSelect defaultValue=""
                     label="Hello, is it me you're looking for?"
+                    required="true"
                 >
                     <option>minutes</option>
                     <option selected={true}
