@@ -26,6 +26,10 @@ export const getInputText = (localText, editableText) => {
 
 /**
  * A component that allows text to be edited and saved inline.
+ *
+ * ## Accessibility
+ *
+ * The `editableTextAssistive` prop should be provided in order for the screen reader to announce the full description of what `editableTextTitle` does.
  */
 class EditInline extends PureComponent {
     static propTypes = {
@@ -246,17 +250,20 @@ class EditInline extends PureComponent {
             <div className="cmds-edit-inline">
                 {!inEditMode ? (
                     <div className="cmds-edit-inline__content">
-                        <Tag className="cmds-edit-inline__value"
+                        <Tag
+                            aria-live="assertive"
+                            className="cmds-edit-inline__value"
                             onClick={this.onClick}
                         >
                             {getInputText(localText, editableText)}
                         </Tag>
-                        <button className="cmds-edit-inline__button"
+                        <button
+                            aria-label={editableTextAssistive}
+                            className="cmds-edit-inline__button"
                             onClick={this.onClick}
                             type="button"
                         >
                             {editableTextTitle}
-                            <span className="h-hide-visually">{editableTextAssistive}</span>
                         </button>
                     </div>
                 ) : (

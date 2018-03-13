@@ -17,12 +17,12 @@ const InputExamples = () => (
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<Input label="First name" />`}
+                        {`<Input label="First name" required />`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Input label="First name" />
+                <Input label="First name" required />
             </div>
         </div>
         <div>

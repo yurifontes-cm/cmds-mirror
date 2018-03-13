@@ -28,6 +28,7 @@ const DefaultEditInline = () => (
             </div>
             <div className="cmds-grid--doc">
                 <EditInline editableText="My new Segment"
+                    editableTextAssistive="Edit the heading"
                     editableTextTitle="Edit"
                     onSave={() => {}}
                     showSaveButton={true}
