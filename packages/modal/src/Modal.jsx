@@ -12,8 +12,8 @@ class Modal extends PureComponent {
     static propTypes = {
         /** Adds button or text in the footer with its func. */
         actions: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
-        /** Adds the aria-labelledby. By default, the title will be added if not provided. */
-        ariaLabelledby: PropTypes.string,
+        /** Adds the aria-label. By default, the title will be added if not provided. */
+        ariaLabel: PropTypes.string,
         /** Allows you to extend the classes. */
         className: PropTypes.string,
         /** Adds a modal heading. If not provided, no heading will appear. */
@@ -72,7 +72,7 @@ class Modal extends PureComponent {
     };
 
     render() {
-        const {actions, ariaLabelledby, children, className, heading, height, toggleActive, width, ...props} = this.props;
+        const {actions, ariaLabel, children, className, heading, height, toggleActive, width, ...props} = this.props;
 
         const classList = classNames(
             {
@@ -91,7 +91,7 @@ class Modal extends PureComponent {
             <React.Fragment>
                 <div className="cmds-modal__overlay" />
                 <div {...props}
-                    aria-labelledby={ariaLabelledby || heading}
+                    aria-label={ariaLabel || heading}
                     aria-modal="true"
                     className={classList}
                     role="dialog"
@@ -99,7 +99,7 @@ class Modal extends PureComponent {
                 >
                     {heading && (
                         <header className="cmds-modal__header">
-                            <h1 className="cmds-modal__heading">{heading}</h1>
+                            <h1 id="modal-title" className="cmds-modal__heading">{heading}</h1>
                             <button className="cmds-modal__close"
                                 onClick={toggleActive}
                             >
