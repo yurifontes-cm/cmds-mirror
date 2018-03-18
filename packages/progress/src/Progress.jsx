@@ -5,6 +5,12 @@ import './Progress.scss';
 
 /**
  * The progress displaying the current progress of an operation flow.
+ *
+ * ## Accessibility
+ *
+ * The progress bar will contain ARIA attributes to indicate the application is making progress toward completing the requested action.
+ *
+ * If the text is provided, the screenreader will announce the updates of the text.
  */
 class Progress extends PureComponent {
     static propTypes = {
