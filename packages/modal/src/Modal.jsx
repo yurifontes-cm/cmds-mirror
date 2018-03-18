@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import FocusTrap from 'focus-trap-react';
 import './Modal.scss';
 
 import {Button} from '../../button/src/Button';
@@ -51,9 +52,9 @@ class Modal extends PureComponent {
 
         document.addEventListener('keydown', this.escModal, false);
 
-        setTimeout(() =>  {
-            this.divContainer.focus();
-        }, 100);
+        // setTimeout(() =>  {
+        //     this.divContainer.focus();
+        // }, 100);
     }
 
     componentWillUnmount() {
@@ -91,56 +92,57 @@ class Modal extends PureComponent {
             width: width ? this.convertPxToRem(width) : 'auto',
         };
 
-        return (    
+        return (
             <React.Fragment>
                 <div className="cmds-modal__overlay" />
-                <div {...props}
-                    aria-label={ariaLabel || heading}
-                    aria-modal="true"
-                    className={classList}
-                    ref={div => { this.divContainer = div; }}
-                    role="dialog"
-                    style={modalStyle}
-                    tabIndex="0"
-                >
-                    <header className="cmds-modal__header">
-                        {heading && (
-                            <h1 className="cmds-modal__heading">{heading}</h1>
-                        )}
-                        <button className="cmds-modal__close"
-                            onClick={toggleActive}
-                        >
-                            <svg focusable="false"
-                                height="24"
-                                role="presentation"
-                                viewBox="0 0 24 24"
-                                width="24"
+                <FocusTrap>
+                    <div {...props}
+                        aria-label={ariaLabel || heading}
+                        aria-modal="true"
+                        className={classList}
+                        role="dialog"
+                        style={modalStyle}
+                        tabIndex="0"
+                    >
+                        <header className="cmds-modal__header">
+                            {heading && (
+                                <h1 className="cmds-modal__heading">{heading}</h1>
+                            )}
+                            <button className="cmds-modal__close"
+                                onClick={toggleActive}
                             >
-                                <path
-                                    d="M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z"
-                                    fill="currentColor"
-                                />
-                            </svg>
-                        </button>
-                    </header>
-
-                    <div className="cmds-modal__content">{children}</div>
-
-                    <footer className="cmds-modal__footer">
-                        {actions.map((action, index) => (
-                            <React.Fragment>
-                                {Boolean(index) && <span className="cmds-modal__or">or</span>}
-                                <Button appearance={action.appearance}
-                                    className="cmds-modal__btn"
-                                    key={index}
-                                    onClick={action.onClick}
+                                <svg focusable="false"
+                                    height="24"
+                                    role="presentation"
+                                    viewBox="0 0 24 24"
+                                    width="24"
                                 >
-                                    {action.text}
-                                </Button>
-                            </React.Fragment>
-                        ))}
-                    </footer>
-                </div>
+                                    <path
+                                        d="M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </button>
+                        </header>
+
+                        <div className="cmds-modal__content">{children}</div>
+
+                        <footer className="cmds-modal__footer">
+                            {actions.map((action, index) => (
+                                <React.Fragment>
+                                    {Boolean(index) && <span className="cmds-modal__or">or</span>}
+                                    <Button appearance={action.appearance}
+                                        className="cmds-modal__btn"
+                                        key={index}
+                                        onClick={action.onClick}
+                                    >
+                                        {action.text}
+                                    </Button>
+                                </React.Fragment>
+                            ))}
+                        </footer>
+                    </div>
+                </FocusTrap>
             </React.Fragment>
         );
     }
