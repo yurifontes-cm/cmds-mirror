@@ -16,6 +16,10 @@ class Progress extends PureComponent {
         color: PropTypes.oneOf(['green']),
         /** Update the percentage of the progress bar. It should be based on 100%. */
         percent: PropTypes.number.isRequired,
+        /** Adds the max number of steps. */
+        stepMax: PropTypes.number,
+        /** Adds the current step. */
+        stepNow: PropTypes.number,
         /** Adds a text above the progress bar */
         text: PropTypes.string,
     };
@@ -24,6 +28,7 @@ class Progress extends PureComponent {
         appearance: 'line',
         color: 'green',
         percent: 0,
+        stepMax: 100,
     };
 
     reversePercent = percent => {
@@ -31,7 +36,7 @@ class Progress extends PureComponent {
     };
 
     render() {
-        const {appearance, children, className, color, percent, text, ...props} = this.props;
+        const {appearance, children, className, color, percent, stepMax, stepNow, text, ...props} = this.props;
 
         const classList = classNames(
             {
@@ -54,9 +59,15 @@ class Progress extends PureComponent {
             <div {...props}
                 className={classList}
             >
-                {children && <div className="cmds-progress__heading">{children}</div>}
-                <div className="cmds-progress__bar">
-                    <svg className="cmds-progress__svg"
+                {children && <div aria-live="polite" className="cmds-progress__heading">{children}</div>}
+                <div aria-valuemax={stepMax}
+                    aria-valuemin="0"
+                    aria-valuenow={stepNow || percent}
+                    className="cmds-progress__bar"
+                    role="progressbar"
+                >
+                    <svg aria-hidden="true"
+                        className="cmds-progress__svg"
                         preserveAspectRatio="none"
                         viewBox="0 0 100 4"
                     >
