@@ -147,7 +147,10 @@ class Tooltip extends PureComponent {
                 {React.Children.map(children, (child, i) => {
                     if (i === 0) {
                         return (
-                            <Tag aria-describedby={id}>
+                            <Tag aria-describedby={id}
+                                className="cmds-tooltip__trigger"
+                                tabindex="0"
+                            >
                                 {child}
                             </Tag>
                         );

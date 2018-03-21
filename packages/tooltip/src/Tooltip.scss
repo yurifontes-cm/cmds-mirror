@@ -15,6 +15,10 @@
     z-index: 3;
 }
 
+.cmds-tooltip__trigger:focus + .cmds-tooltip__inner {
+    display: block;
+}
+
 .cmds-tooltip__box {
     background-color: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-grey-300;
