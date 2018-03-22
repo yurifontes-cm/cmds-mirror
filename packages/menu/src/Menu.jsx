@@ -4,20 +4,29 @@ import './Menu.scss';
 
 /**
  * A list of hyperlinks.
+ *
+ * ## Accessibility
+ *
+ * It is recommended to provide the accessible name through the `ariaLabel` prop.
  */
 class Menu extends PureComponent {
     static propTypes = {
-        /**
-         * Child elements.
-         */
+        /** Adds ARIA label. */
+        ariaLabel: PropTypes.string,
+        /** Child elements. */
         children: PropTypes.node,
     };
 
     render() {
-        const {children} = this.props;
+        const {
+            ariaLabel,
+            children,
+            ...props,
+        } = this.props;
 
         return (
-            <nav aria-label="Menu navigation"
+            <nav {...props}
+                aria-label={ariaLabel}
                 className="cmds-menu"
                 id="menu-section"
                 role="navigation"

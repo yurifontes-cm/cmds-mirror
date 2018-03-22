@@ -26,7 +26,6 @@
     position: fixed;
     top: rem(100);
     transform: translateX(-50%);
-    will-change: transform;
     z-index: $cmds-g-layer-9;
 }
 

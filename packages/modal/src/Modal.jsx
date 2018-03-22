@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import FocusTrap from 'focus-trap-react';
 import './Modal.scss';
 
 import {Button} from '../../button/src/Button';
@@ -12,6 +13,8 @@ class Modal extends PureComponent {
     static propTypes = {
         /** Adds button or text in the footer with its func. */
         actions: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
+        /** Adds the aria-label. By default, the title will be added if not provided. */
+        ariaLabel: PropTypes.string,
         /** Allows you to extend the classes. */
         className: PropTypes.string,
         /** Adds a modal heading. If not provided, no heading will appear. */
@@ -47,8 +50,11 @@ class Modal extends PureComponent {
     componentDidMount() {
         this.setState(state => ({isActive: !state.isActive}));
 
-        //
         document.addEventListener('keydown', this.escModal, false);
+
+        // setTimeout(() =>  {
+        //     this.divContainer.focus();
+        // }, 100);
     }
 
     componentWillUnmount() {
@@ -71,7 +77,7 @@ class Modal extends PureComponent {
     };
 
     render() {
-        const {actions, children, className, heading, height, toggleActive, width, ...props} = this.props;
+        const {actions, ariaLabel, children, className, heading, height, toggleActive, width, ...props} = this.props;
 
         const classList = classNames(
             {
@@ -89,14 +95,19 @@ class Modal extends PureComponent {
         return (
             <React.Fragment>
                 <div className="cmds-modal__overlay" />
-                <div {...props}
-                    aria-modal="true"
-                    className={classList}
-                    style={modalStyle}
-                >
-                    {heading && (
+                <FocusTrap>
+                    <div {...props}
+                        aria-label={ariaLabel || heading}
+                        aria-modal="true"
+                        className={classList}
+                        role="dialog"
+                        style={modalStyle}
+                        tabIndex="0"
+                    >
                         <header className="cmds-modal__header">
-                            <h1 className="cmds-modal__heading">{heading}</h1>
+                            {heading && (
+                                <h1 className="cmds-modal__heading">{heading}</h1>
+                            )}
                             <button className="cmds-modal__close"
                                 onClick={toggleActive}
                             >
@@ -113,25 +124,25 @@ class Modal extends PureComponent {
                                 </svg>
                             </button>
                         </header>
-                    )}
 
-                    <div className="cmds-modal__content">{children}</div>
+                        <div className="cmds-modal__content">{children}</div>
 
-                    <footer className="cmds-modal__footer">
-                        {actions.map((action, index) => (
-                            <React.Fragment>
-                                {Boolean(index) && <span className="cmds-modal__or">or</span>}
-                                <Button appearance={action.appearance}
-                                    className="cmds-modal__btn"
-                                    key={index}
-                                    onClick={action.onClick}
-                                >
-                                    {action.text}
-                                </Button>
-                            </React.Fragment>
-                        ))}
-                    </footer>
-                </div>
+                        <footer className="cmds-modal__footer">
+                            {actions.map((action, index) => (
+                                <React.Fragment>
+                                    {Boolean(index) && <span className="cmds-modal__or">or</span>}
+                                    <Button appearance={action.appearance}
+                                        className="cmds-modal__btn"
+                                        key={index}
+                                        onClick={action.onClick}
+                                    >
+                                        {action.text}
+                                    </Button>
+                                </React.Fragment>
+                            ))}
+                        </footer>
+                    </div>
+                </FocusTrap>
             </React.Fragment>
         );
     }

@@ -21,7 +21,7 @@ class Button extends PureComponent {
         /** Adds a base styling to the button */
         appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'link-secondary', 'none']),
         /** Adds ARIA label */
-        ariaLabel: PropTypes.strong,
+        ariaLabel: PropTypes.string,
         /** Allows you to extend the classes of the icon */
         className: PropTypes.string,
         /** Makes a button a link and the provided string should be a URL. */
