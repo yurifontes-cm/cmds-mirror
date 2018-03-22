@@ -11,7 +11,7 @@ import './Menu.scss';
  */
 class Menu extends PureComponent {
     static propTypes = {
-        /** Adds ARIA label */
+        /** Adds ARIA label. */
         ariaLabel: PropTypes.string,
         /** Child elements. */
         children: PropTypes.node,
