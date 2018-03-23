@@ -3,7 +3,6 @@
 exports[`Menu should render correctly 1`] = `
 <Menu>
   <nav
-    aria-label="Menu navigation"
     className="cmds-menu"
     id="menu-section"
     role="navigation"
