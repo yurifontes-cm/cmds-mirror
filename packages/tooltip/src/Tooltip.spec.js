@@ -202,7 +202,7 @@ describe('Tooltip', () => {
                 width="100"
             >
                 <p>Target</p>
-                <div>Hey I’m just a little tooltip! 👋</div>
+                <div>Hey I’m just a little tooltip! 👋 </div>
             </Tooltip>
         );
 
