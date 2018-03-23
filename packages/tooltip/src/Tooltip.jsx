@@ -149,7 +149,7 @@ class Tooltip extends PureComponent {
                         return (
                             <Tag aria-describedby={id}
                                 className="cmds-tooltip__trigger"
-                                tabindex="0"
+                                tabIndex="0"
                             >
                                 {child}
                             </Tag>
