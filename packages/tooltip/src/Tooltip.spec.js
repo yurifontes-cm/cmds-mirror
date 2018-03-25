@@ -195,7 +195,7 @@ describe('Tooltip', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
-    it('should have width of 100 pixels when `width` property is set to `100`', () => {
+    it('should have width of 100 pixels when `width` property is set to `100` ', () => {
         const wrapper = mount(
             <Tooltip
                 id="test-15-tip"
