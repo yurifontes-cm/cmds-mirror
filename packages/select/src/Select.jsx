@@ -77,6 +77,7 @@ class Select extends PureComponent {
                 <span className={classNames('cmds-select')}>
                     <select
                         {...props}
+                        aria-invalid={isInvalid && true}
                         className={classNames({
                             'cmds-select__control': true,
                             'is-invalid': isInvalid,
