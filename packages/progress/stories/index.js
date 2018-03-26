@@ -72,6 +72,8 @@ class ProgressContainer extends React.PureComponent {
 
         return render({
             percent: this.state.percent,
+            stepMax: this.state.totalStep,
+            stepNow: this.state.curStep,
             text,
             updateProgress: this.updateProgress,
         });
@@ -80,9 +82,9 @@ class ProgressContainer extends React.PureComponent {
 
 storiesOf('Progress', module).add('default', () => (
     <ProgressContainer>
-        {({percent, text, updateProgress}) => (
+        {({percent, stepMax, stepNow, text, updateProgress}) => (
             <ProgressInner>
-                <Progress percent={percent}>{text}</Progress>
+                <Progress percent={percent} stepMax={stepMax} stepNow={stepNow}>{text}</Progress>
                 <ProgressButton>
                     <button onClick={() => updateProgress(false)}>-5</button>
                     <button onClick={() => updateProgress(true)}>+5</button>
