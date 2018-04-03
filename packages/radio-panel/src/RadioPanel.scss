@@ -1,0 +1,51 @@
+@import '~@cmds/css-internal/index';
+
+/**
+ *  RadioPanel
+ */
+
+.cmds-radio-panel {
+    display: flex;
+    width: 100%;
+}
+
+.cmds-radio-panel__input {
+    display: none;
+}
+
+.cmds-radio-panel__label {
+    border: 1px solid $cmds-g-color-grey-200;
+    border-radius: 3px;
+    box-shadow: 0 0 3px 0 $cmds-g-color-grey-600;
+    display: block;
+    padding: 23px 32px;
+    transition: border-color $cmds-g-transition-base $cmds-g-transition-ease;
+    width: 100%;
+
+    .cmds-radio-panel__input:checked + & {
+        border-color: $cmds-g-color-blue-400;
+    }
+
+    &::after {
+      content: '';
+    }
+}
+
+.cmds-radio-panel__heading {
+    color: $cmds-g-color-grey-800;
+    font-weight: $cmds-g-font-weight-bold;
+    transition: color $cmds-g-transition-base $cmds-g-transition-ease;
+
+    .cmds-radio-panel__input:checked + .cmds-radio-panel__label > & {
+        color: $cmds-g-color-grey-900;
+    }
+}
+
+.cmds-radio-panel__description {
+    color: $cmds-g-color-grey-500;
+    transition: color $cmds-g-transition-base $cmds-g-transition-ease;
+
+    .cmds-radio-panel__input:checked + .cmds-radio-panel__label > & {
+        color: $cmds-g-color-grey-700;
+    }
+}
