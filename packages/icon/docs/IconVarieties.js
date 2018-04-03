@@ -4,6 +4,7 @@ import {
     ArrowRightIcon,
     ArrowDownIcon,
     CaretIcon,
+    CheckIcon,
     CloseCircleIcon,
     CloseIcon,
     DownloadIcon,
@@ -34,6 +35,7 @@ import {
     ArrowRightIcon,
     ArrowDownIcon,
     CaretIcon,
+    CheckIcon,
     CloseCircleIcon,
     CloseIcon,
     DownloadIcon,
@@ -46,6 +48,7 @@ import {
 <ArrowDownIcon size="32" />
 <ArrowRightIcon size="32" />
 <CaretIcon size="32" />
+<CheckIcon size="32" />
 <CloseCircleIcon size="32" />
 <CloseIcon size="32" />
 <DownloadIcon size="32" />
@@ -61,6 +64,7 @@ import {
                 <ArrowDownIcon size="32" />
                 <ArrowRightIcon size="32" />
                 <CaretIcon size="32" />
+                <CheckIcon size="32" />
                 <CloseCircleIcon size="32" />
                 <CloseIcon size="32" />
                 <DownloadIcon size="32" />

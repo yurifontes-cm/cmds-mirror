@@ -9,6 +9,7 @@ import {
     ArrowRightIcon,
     ArrowDownIcon,
     CaretIcon,
+    CheckIcon,
     CloseCircleIcon,
     CloseIcon,
     DownloadIcon,
@@ -158,6 +159,17 @@ storiesOf('CaretIcon', module).add('All sizes', () => (
             <div style={sizeStyle}>64</div>
             <div>
                 <CaretIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
+storiesOf('CheckIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <CheckIcon size="16" />
             </div>
         </div>
     </div>
