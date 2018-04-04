@@ -10,6 +10,9 @@ export {ArrowRightIcon};
 import {CaretIcon} from './CaretIcon';
 export {CaretIcon};
 
+import {CheckIcon} from './CheckIcon';
+export {CheckIcon};
+
 import {CloseCircleIcon} from './CloseCircleIcon';
 export {CloseCircleIcon};
 

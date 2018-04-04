@@ -9,6 +9,7 @@ import {
     ArrowRightIcon,
     ArrowDownIcon,
     CaretIcon,
+    CheckIcon,
     CloseCircleIcon,
     CloseIcon,
     DownloadIcon,
@@ -21,6 +22,7 @@ import {
 import {Button} from '../../button/src/Button';
 
 const sizeStyle = {fontFamily: 'Helvetica Neue, Arial, Helvetica, sans-serif', marginBottom: '0.5rem', textAlign: 'center'};
+const colorStyle = {color: 'red'};
 const iconContainerStyle = {display: 'flex', justifyContent: 'space-between', maxWidth: '300px'};
 
 storiesOf('AddIcon', module).add('All sizes', () => (
@@ -158,6 +160,17 @@ storiesOf('CaretIcon', module).add('All sizes', () => (
             <div style={sizeStyle}>64</div>
             <div>
                 <CaretIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
+storiesOf('CheckIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div style={colorStyle}>
+                <CheckIcon size="16" />
             </div>
         </div>
     </div>
