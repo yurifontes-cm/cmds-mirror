@@ -23,7 +23,7 @@ storiesOf('Button', module)
             href="http://campaignmonitor.com"
             target="_blank"
         >
-            Hello Button
+            Hello Button.
         </Button>
     ))
     .add('Button Link disabled', () => (
