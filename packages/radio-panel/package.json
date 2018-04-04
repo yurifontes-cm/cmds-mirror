@@ -22,6 +22,7 @@
     "license": "ISC",
     "dependencies": {
         "@cmds/css-internal": "*",
+        "@cmds/icon": "^3.5.0",
         "prop-types": "^15.6.0"
     },
     "peerDependencies": {
