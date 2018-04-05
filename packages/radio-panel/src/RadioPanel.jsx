@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import uuid from 'uuid';
-import {AddIcon, CheckIcon, CloseCircleIcon} from '@cmds/icon';
+import {CheckIcon} from '@cmds/icon';
 import './RadioPanel.scss';
 
 /**
@@ -66,7 +66,7 @@ class RadioPanel extends PureComponent {
                     <h2 className="cmds-radio-panel__heading">{heading}</h2>
                     <p className="cmds-radio-panel__description">{description}</p>
                 </label>
-                <CheckIcon size="16" />
+                <CheckIcon className="cmds-radio-panel__icon" size="16" />
             </div>
         );
     }
