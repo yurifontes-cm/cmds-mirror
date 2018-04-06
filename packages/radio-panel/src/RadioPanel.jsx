@@ -25,9 +25,13 @@ class RadioPanel extends PureComponent {
     };
 
     static defaultProps = {
-        checked: false,
+        defaultChecked: false,
         id: uuid.v4(),
     };
+
+    constructor(props) {
+        super(props);
+    }
 
     render() {
         const {
