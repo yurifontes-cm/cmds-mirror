@@ -20,52 +20,92 @@ const RadioPanelExamples = () => (
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`RadioPanel`}
+                        {`<div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--gutter-v-small">
+    <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
+        <RadioPanel
+            description="This is a description"
+            groupName="story"
+            heading="Heading here"
+            id={uuid.v4()}
+        />
+    </div>
+    <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
+        <RadioPanel
+            defaultChecked="true"
+            groupName="story"
+            heading="Heading here"
+            id={uuid.v4()}
+        />
+    </div>
+    <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
+        <RadioPanel
+            description="This is a description"
+            groupName="story"
+            heading="Heading here"
+            id={uuid.v4()}
+        />
+    </div>
+    <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
+        <RadioPanel
+            description="This is a description"
+            groupName="story"
+            heading="Heading here"
+            id={uuid.v4()}
+        />
+    </div>
+    <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
+        <RadioPanel
+            description="This is a description"
+            groupName="story"
+            heading="Heading here"
+        />
+    </div>
+</div>`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-            <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--gutter-v-small">
-                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
-                    <RadioPanel
-                        description="This is a description"
-                        groupName="story"
-                        heading="Heading here"
-                        id={uuid.v4()}
-                    />
+                <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--gutter-v-small">
+                    <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
+                        <RadioPanel
+                            description="This is a description"
+                            groupName="story"
+                            heading="Heading here"
+                            id={uuid.v4()}
+                        />
+                    </div>
+                    <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
+                        <RadioPanel
+                            defaultChecked="true"
+                            groupName="story"
+                            heading="Heading here"
+                            id={uuid.v4()}
+                        />
+                    </div>
+                    <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
+                        <RadioPanel
+                            description="This is a description"
+                            groupName="story"
+                            heading="Heading here"
+                            id={uuid.v4()}
+                        />
+                    </div>
+                    <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
+                        <RadioPanel
+                            description="This is a description"
+                            groupName="story"
+                            heading="Heading here"
+                            id={uuid.v4()}
+                        />
+                    </div>
+                    <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
+                        <RadioPanel
+                            description="This is a description"
+                            groupName="story"
+                            heading="Heading here"
+                        />
+                    </div>
                 </div>
-                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
-                    <RadioPanel
-                        defaultChecked="true"
-                        groupName="story"
-                        heading="Heading here"
-                        id={uuid.v4()}
-                    />
-                </div>
-                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
-                    <RadioPanel
-                        description="This is a description"
-                        groupName="story"
-                        heading="Heading here"
-                        id={uuid.v4()}
-                    />
-                </div>
-                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
-                    <RadioPanel
-                        description="This is a description"
-                        groupName="story"
-                        heading="Heading here"
-                        id={uuid.v4()}
-                    />
-                </div>
-                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
-                    <RadioPanel
-                        description="This is a description"
-                        groupName="story"
-                        heading="Heading here"
-                    />
-                </div>
-            </div>
             </div>
         </div>
     </React.Fragment>

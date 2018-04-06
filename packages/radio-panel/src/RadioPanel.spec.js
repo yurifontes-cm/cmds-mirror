@@ -3,7 +3,16 @@ import React from 'react';
 import { RadioPanel } from './RadioPanel';
 
 describe('RadioPanel', () => {
-    it('should work', () => {
-        expect(true).toBe(true);
-    })
+    it('should render', () => {
+        const wrapper = mount(
+            <RadioPanel
+                description="This is a description"
+                groupName="story"
+                heading="Heading here"
+                id="choice"
+            />
+        );
+
+        expect(wrapper).toMatchSnapshot();
+    });
 });
