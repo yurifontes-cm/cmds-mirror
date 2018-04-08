@@ -92,7 +92,6 @@ const renderProps = props => {
 const Content = data => {
     // Set placeholder docs here later instead of empty array
     const {description, folderName, name, props} = data;
-
     const examples = data.example ? require(`../../${folderName}/docs/examples.js`).examples : [];
     const convertCase = str =>
         str
