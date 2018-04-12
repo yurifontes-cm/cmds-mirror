@@ -38,6 +38,8 @@ class Input extends PureComponent {
         maxLength: PropTypes.string,
         /** Signals that the input is required */
         required: PropTypes.bool,
+        /** Shows a required star next to the label */
+        showRequiredStar: PropTypes.bool,
         /** Allows setting the type */
         type: PropTypes.string,
     };
@@ -47,6 +49,7 @@ class Input extends PureComponent {
         id: uuid.v4(),
         label: 'label',
         maxLength: '255',
+        showRequiredStar: false,
         type: 'text',
     };
 
@@ -65,6 +68,7 @@ class Input extends PureComponent {
             type,
             label,
             maxLength,
+            showRequiredStar,
             ...props
         } = this.props;
 
@@ -87,7 +91,7 @@ class Input extends PureComponent {
                     })}
                     htmlFor={id}
                 >
-                    {label}
+                    {label} {showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <input
                     aria-describedby={description || isInvalid ? `${id}-helper` : null}

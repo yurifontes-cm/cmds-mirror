@@ -2,6 +2,7 @@
     "extends": ["prettier", "eslint-config-cm"],
     "rules": {
         "immutable/no-mutation": 0,
+        "complexity": ["error", 10],
         "react/prefer-stateless-function": [
             0,
             {
