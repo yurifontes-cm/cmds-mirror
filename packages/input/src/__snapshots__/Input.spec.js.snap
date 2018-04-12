@@ -7,6 +7,7 @@ exports[`Input should render correctly 1`] = `
     htmlFor="yep"
   >
     Standard input
+     
   </label>
   <input
     aria-describedby={null}
@@ -26,6 +27,7 @@ exports[`Input should render disabled 1`] = `
     htmlFor="oops"
   >
     Disabled
+     
   </label>
   <input
     aria-describedby={null}
@@ -46,6 +48,7 @@ exports[`Input should render with a description 1`] = `
     htmlFor="wat"
   >
     Standard with description
+     
   </label>
   <input
     aria-describedby="wat-helper"
@@ -55,7 +58,7 @@ exports[`Input should render with a description 1`] = `
     maxLength="255"
     type="text"
   />
-  <t
+  <FormHint
     block={true}
     description="Write in the input"
     id="wat-helper"
@@ -70,6 +73,7 @@ exports[`Input should render with a hidden label 1`] = `
     htmlFor="hide"
   >
     Hide me!
+     
   </label>
   <input
     aria-describedby={null}
@@ -89,6 +93,7 @@ exports[`Input should render with a placeholder 1`] = `
     htmlFor="yep"
   >
     Standard with placeholder
+     
   </label>
   <input
     aria-describedby={null}
@@ -109,6 +114,7 @@ exports[`Input should show an error 1`] = `
     htmlFor="wat"
   >
     Standard with error
+     
   </label>
   <input
     aria-describedby="wat-helper"
@@ -118,7 +124,7 @@ exports[`Input should show an error 1`] = `
     maxLength="255"
     type="text"
   />
-  <t
+  <FormHint
     block={true}
     errorMessage="Uh oh! Spaghettio"
     id="wat-helper"
