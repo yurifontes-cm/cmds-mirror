@@ -10,6 +10,7 @@ exports[`Select should display a description 1`] = `
   id="yep"
   label="label"
   placeholderText="Select..."
+  showRequiredStar={false}
 >
   <div>
     <label
@@ -17,6 +18,7 @@ exports[`Select should display a description 1`] = `
       htmlFor="yep"
     >
       label
+       
     </label>
     <span
       className="cmds-select"
@@ -91,6 +93,7 @@ exports[`Select should display an error 1`] = `
   isInvalid={true}
   label="label"
   placeholderText="Select..."
+  showRequiredStar={false}
 >
   <div>
     <label
@@ -98,6 +101,7 @@ exports[`Select should display an error 1`] = `
       htmlFor="yep"
     >
       label
+       
     </label>
     <span
       className="cmds-select"
@@ -172,6 +176,7 @@ exports[`Select should render a hidden label 1`] = `
   id="yep"
   label="label"
   placeholderText="Select..."
+  showRequiredStar={false}
 >
   <div>
     <label
@@ -179,6 +184,7 @@ exports[`Select should render a hidden label 1`] = `
       htmlFor="yep"
     >
       label
+       
     </label>
     <span
       className="cmds-select"
@@ -239,6 +245,7 @@ exports[`Select should render correctly 1`] = `
   id="yep"
   label="label"
   placeholderText="Select..."
+  showRequiredStar={false}
 >
   <div>
     <label
@@ -246,6 +253,7 @@ exports[`Select should render correctly 1`] = `
       htmlFor="yep"
     >
       label
+       
     </label>
     <span
       className="cmds-select"
@@ -309,6 +317,7 @@ exports[`Select should render without the placeholder 1`] = `
   id="yep"
   label="label"
   placeholderText="Select..."
+  showRequiredStar={false}
 >
   <div>
     <label
@@ -316,6 +325,7 @@ exports[`Select should render without the placeholder 1`] = `
       htmlFor="yep"
     >
       label
+       
     </label>
     <span
       className="cmds-select"
@@ -370,6 +380,7 @@ exports[`Select should work with an optGroup 1`] = `
   id="yep"
   label="label"
   placeholderText="Select..."
+  showRequiredStar={false}
 >
   <div>
     <label
@@ -377,6 +388,7 @@ exports[`Select should work with an optGroup 1`] = `
       htmlFor="yep"
     >
       label
+       
     </label>
     <span
       className="cmds-select"
