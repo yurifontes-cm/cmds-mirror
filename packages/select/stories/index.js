@@ -61,6 +61,16 @@ storiesOf('Select', module).add('with a defaultValue', () => (
     </div>
 ));
 
+storiesOf('Select', module).add('required', () => (
+    <div className="example">
+        <Select showRequiredStar={true} required={true} defaultValue="">
+            {optionList.map(v => {
+                return <option>{v.value}</option>;
+            })}
+        </Select>
+    </div>
+));
+
 storiesOf('Select', module).add('with a hidden label', () => (
     <div className="example">
         <Select hideLabel={true}>

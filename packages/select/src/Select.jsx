@@ -33,6 +33,8 @@ class Select extends PureComponent {
         label: PropTypes.string,
         /** Allows you to set the text of the placeholder */
         placeholderText: PropTypes.string,
+        /** Shows a required star next to the label */
+        showRequiredStar: PropTypes.bool,
     };
 
     static defaultProps = {
@@ -43,6 +45,7 @@ class Select extends PureComponent {
         id: uuid.v4(),
         label: 'label',
         placeholderText: 'Select...',
+        showRequiredStar: false,
     };
 
     render() {
@@ -59,6 +62,7 @@ class Select extends PureComponent {
             id,
             children,
             disabled,
+            showRequiredStar,
             ...props
         } = this.props;
 
@@ -72,7 +76,7 @@ class Select extends PureComponent {
                     })}
                     htmlFor={id}
                 >
-                    {label}
+                    {label} {showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <span className={classNames('cmds-select')}>
                     <select
