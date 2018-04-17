@@ -82,15 +82,6 @@ class Checkbox extends PureComponent {
         return (
             <div className="cmds-checkbox">
                 <div className="cmds-checkbox__inner">
-                    <label
-                        className={classNames({
-                            'cmds-checkbox-label': true,
-                            'cmds-checkbox-label--hidden': hideLabel,
-                        })}
-                        htmlFor={id}
-                    >
-                        {label}
-                    </label>
                     <input
                         aria-describedby={description || isInvalid ? `${id}-helper` : null}
                         aria-invalid={isInvalid || null}
@@ -104,6 +95,15 @@ class Checkbox extends PureComponent {
                         type="checkbox"
                         {...props}
                     />
+                    <label
+                        className={classNames({
+                            'cmds-checkbox-label': true,
+                            'cmds-checkbox-label--hidden': hideLabel,
+                        })}
+                        htmlFor={id}
+                    >
+                        {label}
+                    </label>
                 </div>
                 {Boolean(description || isInvalid) && (
                     <div

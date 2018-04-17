@@ -7,28 +7,20 @@
 }
 
 .cmds-checkbox__inner {
-    display: flex;
     margin-bottom: rem($cmds-g-spacing-x-small);
 }
 
 /**
  * Checkbox
  *
- * 1. Fix vertical alignment in IE11.
- * 2. Visually render the control before the label.
- * 3. Nudge down the control a bit to get it vertically aligned with its label
+ * 1. Nudge down the control a bit to get it vertically aligned with its label
  *    due to the label’s line height.
- * 4. Have the label take up the majority of the space of its container
- *    leaving the control to only take up the space it needs to.
- * 5. Apply a gutter between the input and the label using `padding` not
+ * 2. Apply a gutter between the input and the label using `padding` not
  *    `margin` so we don’t have any non-interactive gaps.
  */
 
 .cmds-checkbox-control {
-    align-self: flex-start; // [1]
-    order: -1; // [2]
-    position: relative; // [3]
-    top: rem(3); // [3]
+    position: relative; // [1]
 
     &:disabled {
         opacity: $cmds-g-opacity-disabled;
@@ -36,9 +28,8 @@
 }
 
 .cmds-checkbox-label {
-    flex: 1; // [4]
     font-size: rem($cmds-g-font-size-small);
-    padding-left: rem($cmds-g-spacing-x-small); // [5]
+    padding-left: rem($cmds-g-spacing-x-small); // [2]
 }
 
 .cmds-checkbox-help-text {

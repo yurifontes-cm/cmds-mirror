@@ -23,12 +23,6 @@ exports[`Checkbox should render 1`] = `
     <div
       className="cmds-checkbox__inner"
     >
-      <label
-        className="cmds-checkbox-label"
-        htmlFor="book-copy"
-      >
-        Please send me a copy of the book
-      </label>
       <input
         aria-describedby={null}
         aria-invalid={null}
@@ -36,6 +30,12 @@ exports[`Checkbox should render 1`] = `
         id="book-copy"
         type="checkbox"
       />
+      <label
+        className="cmds-checkbox-label"
+        htmlFor="book-copy"
+      >
+        Please send me a copy of the book
+      </label>
     </div>
   </div>
 </Checkbox>
