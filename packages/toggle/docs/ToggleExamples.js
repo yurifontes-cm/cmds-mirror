@@ -20,7 +20,7 @@ const ToggleExamples = () => (
                         {`<Toggle
   defaultChecked="true"
   title="Journey"
-  labelName="journey-switch"
+  inputName="journey-switch"
 />`}
                     </CodeBlock>
                 </div>
@@ -30,7 +30,7 @@ const ToggleExamples = () => (
                     <Toggle
                       defaultChecked="true"
                       title="Journey"
-                      labelName="journey-switch"
+                      inputName="journey-switch"
                     />
                 </form>
             </div>

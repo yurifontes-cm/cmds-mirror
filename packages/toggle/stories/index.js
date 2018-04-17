@@ -14,7 +14,7 @@ storiesOf('Toggle', module)
       <Toggle
         defaultChecked="true"
         title="Journey"
-        labelName="journey-switch"
+        inputName="journey-switch"
       />
     </form>
   ));

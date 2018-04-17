@@ -13,8 +13,8 @@ class Toggle extends PureComponent {
         defaultChecked: PropTypes.bool,
         /** customID, otherwise it will randomly generate */
         id: PropTypes.string,
-        /** Adds a name to `<label>` */
-        labelName: PropTypes.string.isRequired,
+        /** Adds a name to checkbox */
+        inputName: PropTypes.string.isRequired,
         /** Adds a label of the toggle button */
         title: PropTypes.string,
     };
@@ -42,7 +42,7 @@ class Toggle extends PureComponent {
             children,
             defaultChecked,
             id,
-            labelName,
+            inputName,
             title,
             ...props,
         } = this.props;
@@ -56,7 +56,7 @@ class Toggle extends PureComponent {
                             <input
                                 className="cmds-g-visuallyhidden c-toggle__checkbox"
                                 id={id}
-                                name={labelName}
+                                name={inputName}
                                 type="checkbox"
                                 aria-label={this.state.inputAriaLabel}
                                 onChange={this.updateAriaLabel}

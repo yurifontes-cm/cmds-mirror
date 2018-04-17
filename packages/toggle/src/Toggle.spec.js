@@ -8,7 +8,7 @@ describe('Toggle', () => {
     })
 
     it('should render `c-toggle` class', () => {
-        const wrapper = shallow(<Toggle />);
+        const wrapper = shallow(<Toggle inputName="journey-switch"/>);
 
         expect(wrapper.prop('className')).toMatchSnapshot();
     });
