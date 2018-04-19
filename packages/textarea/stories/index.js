@@ -1,0 +1,31 @@
+import React from 'react';
+
+import {storiesOf} from '@storybook/react';
+import {action} from '@storybook/addon-actions';
+import {linkTo} from '@storybook/addon-links';
+
+import { Textarea } from '../src/index.js';
+import 'cm-polyfill';
+import '../../../storybook/common.scss';
+
+storiesOf('Textarea', module)
+  .add('default', () => (
+    <Textarea label="Eat food">Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.</Textarea>
+));
+
+storiesOf('Textarea', module)
+  .add('default with hidden label', () => (
+    <Textarea
+        hideLabel={true}
+        label="Eat food"
+    >Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.</Textarea>
+));
+
+storiesOf('Textarea', module)
+  .add('default with error message', () => (
+    <Textarea
+        errorMessage="Oh no, you need to add more content"
+        isInvalid={true}
+        label="Eat food"
+    >Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.</Textarea>
+));
