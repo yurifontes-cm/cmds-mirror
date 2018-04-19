@@ -85,7 +85,15 @@ class Textarea extends PureComponent {
                     {label}
                 </label>
                 <textarea
-                    className={classList}
+                    aria-describedby={description || isInvalid ? `${id}-helper` : null}
+                    aria-invalid={isInvalid || null}
+                    className={classNames(
+                        {
+                            'cmds-textarea': true,
+                            'is-invalid': isInvalid,
+                        },
+                        className
+                    )}
                     id={id}
                     required={required}
                 >
