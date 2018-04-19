@@ -6,10 +6,6 @@
     }
 }
 
-.cmds-checkbox__inner {
-    margin-bottom: rem($cmds-g-spacing-x-small);
-}
-
 /**
  * Checkbox
  *
@@ -34,9 +30,7 @@
 
 .cmds-checkbox-help-text {
     color: $cmds-g-color-grey-700;
-    font-size: rem($cmds-g-font-size-small);
-    font-style: italic;
-    margin-top: rem($cmds-g-spacing-x-small);
+    font-size: rem($cmds-g-font-size-2x-small);
 }
 
 .cmds-checkbox-help-text--error {

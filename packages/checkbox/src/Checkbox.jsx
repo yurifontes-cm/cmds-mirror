@@ -23,6 +23,10 @@ class Checkbox extends PureComponent {
          */
         className: PropTypes.string,
         /**
+         * Allows the user to extend the classes of the container.
+         */
+        containerClassName: PropTypes.string,
+        /**
          * Adds text under a checkbox control to further explain its purpose.
          */
         description: PropTypes.string,
@@ -66,6 +70,7 @@ class Checkbox extends PureComponent {
 
     render() {
         const {
+            containerClassName,
             description,
             disabled,
             errorMessage,
@@ -79,8 +84,12 @@ class Checkbox extends PureComponent {
             ...props
         } = this.props;
 
+        const containerClassList = classNames({
+            'cmds-checkbox': true,
+        }, containerClassName);
+
         return (
-            <div className="cmds-checkbox">
+            <div className={containerClassList}>
                 <div className="cmds-checkbox__inner">
                     <input
                         aria-describedby={description || isInvalid ? `${id}-helper` : null}

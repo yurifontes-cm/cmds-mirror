@@ -24,11 +24,20 @@ storiesOf('Checkbox', module)
         label="Bring me tacos"
     />))
     .add('invalid with error message', () => (
-        <Checkbox errorMessage="Sorry, but that is not a valid move in Chess"
-            id="invalid"
-            isInvalid={true}
-            label="You cannot do that"
-        />
+        <React.Fragment>
+            <Checkbox
+                containerClassName="cmds-spacing--outer"
+                errorMessage="Sorry, but that is not a valid move in Chess"
+                id="invalid"
+                isInvalid={true}
+                label="You cannot do that"
+            />
+            <Checkbox errorMessage="Sorry, but that is not a valid move in Chess"
+                id="invalid"
+                isInvalid={true}
+                label="You cannot do that"
+            />
+        </React.Fragment>
     ))
     .add('with description', () => (
         <Checkbox description="A hauntingly beautiful flavour that will melt in your mouth"
