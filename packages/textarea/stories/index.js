@@ -14,7 +14,7 @@ storiesOf('Textarea', module)
 ));
 
 storiesOf('Textarea', module)
-  .add('default with placeholder', () => (
+  .add('with placeholder', () => (
     <Textarea
         label="Eat food"
         placeholder="Tofu, eggs, cheese, omelette!"
@@ -22,7 +22,7 @@ storiesOf('Textarea', module)
 ));
 
 storiesOf('Textarea', module)
-  .add('default with pre-filled text', () => (
+  .add('with pre-filled text', () => (
     <Textarea
         label="Eat food"
     >
@@ -31,7 +31,7 @@ storiesOf('Textarea', module)
 ));
 
 storiesOf('Textarea', module)
-  .add('default with description', () => (
+  .add('with description', () => (
     <Textarea
         description="Some of the foods you like to eat should be written in this box."
         label="Eat food"
@@ -39,7 +39,7 @@ storiesOf('Textarea', module)
 ));
 
 storiesOf('Textarea', module)
-  .add('default with hidden label', () => (
+  .add('with hidden label', () => (
     <Textarea
         hideLabel={true}
         label="Eat food"
@@ -47,7 +47,7 @@ storiesOf('Textarea', module)
 ));
 
 storiesOf('Textarea', module)
-  .add('default with required star', () => (
+  .add('with required star', () => (
     <Textarea
         label="Eat food"
         showRequiredStar={true}
@@ -55,10 +55,18 @@ storiesOf('Textarea', module)
 ));
 
 storiesOf('Textarea', module)
-  .add('default with error message', () => (
+  .add('with error message', () => (
     <Textarea
         errorMessage="Oh no, you need to add more content"
         isInvalid={true}
         label="Eat food"
     >Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.</Textarea>
+));
+
+storiesOf('Textarea', module)
+  .add('disabled state', () => (
+    <Textarea
+        disabled={true}
+        label="Eat food"
+    >You cannot click in here</Textarea>
 ));

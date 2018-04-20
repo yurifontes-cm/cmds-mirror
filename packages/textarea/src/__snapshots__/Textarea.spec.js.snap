@@ -18,6 +18,25 @@ exports[`Textarea should render correctly 1`] = `
 </div>
 `;
 
+exports[`Textarea should render disabled 1`] = `
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="disabled"
+  >
+    Standard disabled textarea
+     
+  </label>
+  <textarea
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-textarea"
+    disabled={true}
+    id="disabled"
+  />
+</div>
+`;
+
 exports[`Textarea should render with a description 1`] = `
 <div>
   <label

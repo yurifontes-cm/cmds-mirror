@@ -75,4 +75,14 @@ describe('Textarea', () => {
 
         expect(wrapper).toMatchSnapshot();
     });
+
+    it('should render disabled', () => {
+        const wrapper = shallow(<Textarea
+            disabled={true}
+            id="disabled"
+            label="Standard disabled textarea"
+        />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
 });

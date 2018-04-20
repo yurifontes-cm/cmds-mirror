@@ -53,10 +53,6 @@ class Textarea extends PureComponent {
          */
         label: PropTypes.string,
         /**
-         * Placeholder text for the textarea prior to interaction.
-         */
-        placeholder: PropTypes.string,
-        /**
          * Shows a required star next to the label.
         */
         showRequiredStar: PropTypes.bool,
@@ -86,9 +82,9 @@ class Textarea extends PureComponent {
             isFocused,
             isInvalid,
             label,
-            placeholder,
             required,
             showRequiredStar,
+            ...props
         } = this.props;
 
         const classList = classNames({
@@ -127,8 +123,9 @@ class Textarea extends PureComponent {
                         className
                     )}
                     id={id}
-                    placeholder={placeholder}
                     required={required}
+                    {...ref}
+                    {...props}
                 >
                     {children}
                 </textarea>
