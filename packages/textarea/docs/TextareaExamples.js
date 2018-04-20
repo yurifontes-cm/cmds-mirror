@@ -17,12 +17,18 @@ const TextareaExamples = () => (
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<Textarea label="Describe your ideal component" />`}
+                        {`<Textarea
+    id="textarea-standard"
+    label="Describe your ideal component"
+/>`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc doc--no-style">
-                <Textarea label="Describe your ideal component" />
+                <Textarea
+                    id="textarea-standard"
+                    label="Describe your ideal component"
+                />
             </div>
         </div>
         <div>
@@ -39,6 +45,7 @@ const TextareaExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Textarea
+    id="textarea-placeholder"
     label="What would you like for breakfast?"
     placeholder="Eggs, spinach, omelette!"
 />`}
@@ -47,6 +54,7 @@ const TextareaExamples = () => (
             </div>
             <div className="cmds-grid--doc doc--no-style">
                 <Textarea
+                    id="textarea-placeholder"
                     label="What would you like for breakfast?"
                     placeholder="Eggs, spinach, omelette!"
                 />
@@ -66,6 +74,7 @@ const TextareaExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Textarea
+    id="textarea-pre-filled"
     label="What would you like for breakfast?"
 />
     I want all the food! 🍣🍕🌮🍔🍜🥞
@@ -75,6 +84,7 @@ const TextareaExamples = () => (
             </div>
             <div className="cmds-grid--doc doc--no-style">
                 <Textarea
+                    id="textarea-pre-filled"
                     label="What would you like for breakfast?"
                 >
 I want all the food! 🍣🍕🌮🍔🍜🥞
@@ -95,6 +105,7 @@ I want all the food! 🍣🍕🌮🍔🍜🥞
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Textarea
+    id="textarea-placeholder-pre-filled"
     label="What would you like for breakfast?"
     placeholder="Wait are you sure you don’t want any food? 😉"
 />
@@ -109,6 +120,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
             </div>
             <div className="cmds-grid--doc doc--no-style">
                 <Textarea
+                    id="textarea-placeholder-pre-filled"
                     label="What would you like for breakfast?"
                     placeholder="Wait are you sure you don’t want any food? 😉"
                 >
@@ -135,6 +147,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                     <CodeBlock>
                         {`<Textarea
     description="Describe your ideal component in CMDS. Include details about functionality"
+    id="textarea-description"
     label="Your description"
 />`}
                     </CodeBlock>
@@ -143,6 +156,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
             <div className="cmds-grid--doc doc--no-style">
                 <Textarea
                     description="Describe your ideal component in CMDS. Include details about functionality"
+                    id="textarea-description"
                     label="Your description"
                 />
             </div>
@@ -162,6 +176,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                     <CodeBlock>
                         {`<Textarea
     hideLabel={true}
+    id="textarea-hidden-label"
     label="Describe your ideal component"
 />`}
                     </CodeBlock>
@@ -170,6 +185,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
             <div className="cmds-grid--doc doc--no-style">
                 <Textarea
                     hideLabel={true}
+                    id="textarea-hidden-label"
                     label="Describe your ideal component"
                 />
             </div>
@@ -189,6 +205,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                     <CodeBlock>
                         {`<Textarea
     errorMessage="Sorry, you need a better description"
+    id="textarea-error-message"
     isInvalid={true}
     label="Describe your ideal component"
 />`}
@@ -198,6 +215,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
             <div className="cmds-grid--doc doc--no-style">
                 <Textarea
                     errorMessage="Sorry, you need a better description"
+                    id="textarea-error-message"
                     isInvalid={true}
                     label="Describe your ideal component"
                     showRequiredStar={true}
