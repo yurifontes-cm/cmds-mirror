@@ -1,0 +1,144 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Textarea should render correctly 1`] = `
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="textarea"
+  >
+    Standard textarea
+     
+  </label>
+  <textarea
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-textarea"
+    id="textarea"
+  />
+</div>
+`;
+
+exports[`Textarea should render with a description 1`] = `
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="description"
+  >
+    Standard with description
+     
+  </label>
+  <textarea
+    aria-describedby="description-helper"
+    aria-invalid={null}
+    className="cmds-textarea"
+    id="description"
+  />
+  <FormHint
+    block={true}
+    description="Type something in the textarea"
+    id="description-helper"
+  />
+</div>
+`;
+
+exports[`Textarea should render with a hidden label 1`] = `
+<div>
+  <label
+    className="cmds-g-visuallyhidden cmds-label"
+    htmlFor="hidden-label"
+  >
+    Standard with hidden label
+     
+  </label>
+  <textarea
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-textarea"
+    id="hidden-label"
+  />
+</div>
+`;
+
+exports[`Textarea should render with a placeholder 1`] = `
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="placeholder"
+  >
+    Standard with placeholder
+     
+  </label>
+  <textarea
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-textarea"
+    id="placeholder"
+    placeholder="Placeholder text"
+  />
+</div>
+`;
+
+exports[`Textarea should render with a placeholder and pre-filled text 1`] = `
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="placeholder-pre-filled"
+  >
+    Standard with placeholder and pre-filled text
+     
+  </label>
+  <textarea
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-textarea"
+    id="placeholder-pre-filled"
+    placeholder="Fill me out!"
+  >
+    Hello!
+  </textarea>
+</div>
+`;
+
+exports[`Textarea should render with an error 1`] = `
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="error-message"
+  >
+    Standard with error
+     
+  </label>
+  <textarea
+    aria-describedby="error-message-helper"
+    aria-invalid={true}
+    className="cmds-textarea is-invalid"
+    id="error-message"
+  />
+  <FormHint
+    block={true}
+    errorMessage="Oh dear"
+    id="error-message-helper"
+    isInvalid={true}
+  />
+</div>
+`;
+
+exports[`Textarea should render with pre-filled text 1`] = `
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="pre-filled"
+  >
+    Standard with pre-filled text
+     
+  </label>
+  <textarea
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-textarea"
+    id="pre-filled"
+  >
+    Hello!
+  </textarea>
+</div>
+`;
