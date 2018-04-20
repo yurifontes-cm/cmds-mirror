@@ -8,7 +8,7 @@ const TextareaExamples = () => (
             <div className="doc-o-container">
                 <input type="checkbox" className="c-codeblock-action" id="default" />
                 <div className="cmds-grid cmds-grid--v-center">
-                    <h3 className="doc-h3">Default</h3>
+                    <h3 className="doc-h3">Standard</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger" htmlFor="default">
                             ＜<span>⁄</span>＞
@@ -22,7 +22,177 @@ const TextareaExamples = () => (
                 </div>
             </div>
             <div className="cmds-grid--doc doc--no-style">
-                <Textarea />
+                <Textarea label="Describe your ideal component" />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="placeholder" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Standard with placeholder</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="placeholder">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Textarea
+    label="What would you like for breakfast?"
+    placeholder="Eggs, spinach, omelette!"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc doc--no-style">
+                <Textarea
+                    label="What would you like for breakfast?"
+                    placeholder="Eggs, spinach, omelette!"
+                />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="pre-filled" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Standard with pre-filled text</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="pre-filled">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Textarea
+    label="What would you like for breakfast?"
+/>
+    I want all the food! 🍣🍕🌮🍔🍜🥞
+</Textarea>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc doc--no-style">
+                <Textarea
+                    label="What would you like for breakfast?"
+                >
+I want all the food! 🍣🍕🌮🍔🍜🥞
+                </Textarea>
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="placeholder-pre-filled" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Standard with placeholder and pre-filled text</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="placeholder-pre-filled">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Textarea
+    label="What would you like for breakfast?"
+    placeholder="Wait are you sure you don’t want any food? 😉"
+/>
+    I want all the food!
+</Textarea>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc doc--no-style">
+                <Textarea
+                    label="What would you like for breakfast?"
+                    placeholder="Wait are you sure you don’t want any food? 😉"
+                >
+I want all the food!
+                </Textarea>
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="description" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Standard with description</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="description">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Textarea
+    description="Describe your ideal component in CMDS. Include details about functionality"
+    label="Your description"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc doc--no-style">
+                <Textarea
+                    description="Describe your ideal component in CMDS. Include details about functionality"
+                    label="Your description"
+                />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="hidden-label" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Standard with hidden label</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="hidden-label">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Textarea
+    hideLabel={true}
+    label="Describe your ideal component"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc doc--no-style">
+                <Textarea
+                    hideLabel={true}
+                    label="Describe your ideal component"
+                />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="error-message" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Standard with error message</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="error-message">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Textarea
+    errorMessage="Sorry, you need a better description"
+    isInvalid={true}
+    label="Describe your ideal component"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc doc--no-style">
+                <Textarea
+                    errorMessage="Sorry, you need a better description"
+                    isInvalid={true}
+                    label="Describe your ideal component"
+                />
             </div>
         </div>
     </React.Fragment>

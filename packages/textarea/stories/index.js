@@ -14,6 +14,23 @@ storiesOf('Textarea', module)
 ));
 
 storiesOf('Textarea', module)
+  .add('default with placeholder', () => (
+    <Textarea
+        label="Eat food"
+        placeholder="Tofu, eggs, cheese, omelette!"
+    />
+));
+
+storiesOf('Textarea', module)
+  .add('default with pre-filled text', () => (
+    <Textarea
+        label="Eat food"
+    >
+        I will eat all the food, I promise!
+    </Textarea>
+));
+
+storiesOf('Textarea', module)
   .add('default with description', () => (
     <Textarea
         description="Some of the foods you like to eat should be written in this box."

@@ -35,13 +35,17 @@ class Textarea extends PureComponent {
          */
         id: PropTypes.string,
         /**
-         * Signals that the input is in an invalid state.
+         * Signals that the textarea is in an invalid state.
         */
         isInvalid: PropTypes.bool,
         /**
          * Provides a label for the textarea.
          */
         label: PropTypes.string,
+        /**
+         * Placeholder text for the textarea prior to interaction.
+         */
+        placeholder: PropTypes.string,
         /**
          * Signals that the textarea is required.
          */
@@ -66,6 +70,7 @@ class Textarea extends PureComponent {
             id,
             isInvalid,
             label,
+            placeholder,
             required,
         } = this.props;
 
@@ -95,6 +100,7 @@ class Textarea extends PureComponent {
                         className
                     )}
                     id={id}
+                    placeholder={placeholder}
                     required={required}
                 >
                     {children}
