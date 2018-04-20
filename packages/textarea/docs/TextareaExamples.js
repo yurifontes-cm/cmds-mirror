@@ -192,6 +192,7 @@ I want all the food!
                     errorMessage="Sorry, you need a better description"
                     isInvalid={true}
                     label="Describe your ideal component"
+                    showRequiredStar={true}
                 />
             </div>
         </div>

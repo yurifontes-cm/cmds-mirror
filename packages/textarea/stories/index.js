@@ -47,6 +47,14 @@ storiesOf('Textarea', module)
 ));
 
 storiesOf('Textarea', module)
+  .add('default with required star', () => (
+    <Textarea
+        label="Eat food"
+        showRequiredStar={true}
+    >Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.</Textarea>
+));
+
+storiesOf('Textarea', module)
   .add('default with error message', () => (
     <Textarea
         errorMessage="Oh no, you need to add more content"

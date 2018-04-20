@@ -7,6 +7,12 @@ import './Textarea.scss';
 
 /**
  * A component that accepts text as an input. Unlike the [Input](/input) component, Textarea can display multi-line text.
+ *
+ * ## Accessibility
+ *
+ * `required` prop is to make the input field mandatory and will add the `required` attribute to the input field.
+ *
+ * `aria-invalid` is used to indicate that the value entered into an input field does not conform to the format expected by the application.
  */
 class Textarea extends PureComponent {
     static propTypes = {
@@ -35,6 +41,10 @@ class Textarea extends PureComponent {
          */
         id: PropTypes.string,
         /**
+         * Allows the textarea to become focused.
+        */
+        isFocused: PropTypes.bool,
+        /**
          * Signals that the textarea is in an invalid state.
         */
         isInvalid: PropTypes.bool,
@@ -47,6 +57,10 @@ class Textarea extends PureComponent {
          */
         placeholder: PropTypes.string,
         /**
+         * Shows a required star next to the label.
+        */
+        showRequiredStar: PropTypes.bool,
+        /**
          * Signals that the textarea is required.
          */
         required: PropTypes.bool,
@@ -56,6 +70,7 @@ class Textarea extends PureComponent {
         errorBlock: true,
         id: uuid.v4(),
         label: 'label',
+        showRequiredStar: false,
     }
 
     render() {
@@ -68,15 +83,27 @@ class Textarea extends PureComponent {
             formHintClass,
             hideLabel,
             id,
+            isFocused,
             isInvalid,
             label,
             placeholder,
             required,
+            showRequiredStar,
         } = this.props;
 
         const classList = classNames({
             'cmds-textarea': true,
         }, className);
+
+        const ref = {
+            ref: isFocused ?
+                input => {
+                    if (isFocused && input) {
+                        input.focus();
+                    }
+                } :
+                null,
+        };
 
         return (
             <div>
@@ -87,7 +114,7 @@ class Textarea extends PureComponent {
                     })}
                     htmlFor={id}
                 >
-                    {label}
+                    {label} {showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <textarea
                     aria-describedby={description || isInvalid ? `${id}-helper` : null}
