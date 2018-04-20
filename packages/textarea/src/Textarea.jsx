@@ -56,10 +56,6 @@ class Textarea extends PureComponent {
          * Shows a required star next to the label.
         */
         showRequiredStar: PropTypes.bool,
-        /**
-         * Signals that the textarea is required.
-         */
-        required: PropTypes.bool,
     };
 
     static defaultProps = {
