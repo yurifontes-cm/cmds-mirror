@@ -99,6 +99,10 @@ I want all the food! 🍣🍕🌮🍔🍜🥞
     placeholder="Wait are you sure you don’t want any food? 😉"
 />
     I want all the food!
+
+    Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+
+Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.
 </Textarea>`}
                     </CodeBlock>
                 </div>
@@ -108,7 +112,11 @@ I want all the food! 🍣🍕🌮🍔🍜🥞
                     label="What would you like for breakfast?"
                     placeholder="Wait are you sure you don’t want any food? 😉"
                 >
-I want all the food!
+{`I want all the food!
+
+Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+
+Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}
                 </Textarea>
             </div>
         </div>
