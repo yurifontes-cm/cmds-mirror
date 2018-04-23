@@ -11,6 +11,16 @@ describe('Input', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
+    it('should render focussed', () => {
+        const wrapper = shallow(<Input id="yep"
+            isFocused={true}
+            label="Standard with placeholder"
+            placeholder="wat"
+        />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
     it('should render with a placeholder', () => {
         const wrapper = shallow(<Input id="yep"
             label="Standard with placeholder"

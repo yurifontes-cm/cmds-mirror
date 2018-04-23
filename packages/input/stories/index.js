@@ -9,6 +9,12 @@ import '../../../storybook/common.scss';
 
 storiesOf('Input', module).add('Standard', () => <Input label="Standard input" />);
 
+storiesOf('Input', module).add('Focused', () => (<Input
+    isFocused={true}
+    label="Standard with focus"
+    placeholder="The focus should be here"
+/>));
+
 storiesOf('Input', module).add('Placeholder', () => (<Input label="Standard with placeholder"
     placeholder="wat"
 />));

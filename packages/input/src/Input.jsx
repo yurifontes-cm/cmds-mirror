@@ -55,6 +55,7 @@ class Input extends PureComponent {
 
     render() {
         const {
+            autoFocus,
             className = '',
             description,
             errorBlock,
@@ -72,16 +73,6 @@ class Input extends PureComponent {
             ...props
         } = this.props;
 
-        const ref = {
-            ref: isFocused ?
-                input => {
-                    if (isFocused && input) {
-                        input.focus();
-                    }
-                } :
-                null,
-        };
-
         return (
             <div>
                 <label
@@ -94,8 +85,9 @@ class Input extends PureComponent {
                     {label} {showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <input
-                    aria-describedby={description || isInvalid ? `${id}-helper` : null}
+                    aria-describedby={description || isInvalid ? `${id}-hint` : null}
                     aria-invalid={isInvalid || null}
+                    autoFocus={isFocused}
                     className={classNames(
                         {
                             'cmds-input': true,
@@ -107,7 +99,6 @@ class Input extends PureComponent {
                     maxLength={maxLength}
                     required={required}
                     type={type}
-                    {...ref}
                     {...props}
                 />
                 {Boolean(description || isInvalid) && (
@@ -115,7 +106,7 @@ class Input extends PureComponent {
                         block={errorBlock}
                         description={description}
                         errorMessage={errorMessage}
-                        id={`${id}-helper`}
+                        id={`${id}-hint`}
                         isInvalid={isInvalid}
                     />
                 )}
