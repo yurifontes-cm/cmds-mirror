@@ -33,6 +33,35 @@ const TextareaExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="autofocus" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Standard with autofocus</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="autofocus">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Textarea
+    isFocused={true}
+    id="textarea-autofocus"
+    label="Focus on the fox"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc doc--no-style">
+                <Textarea
+                    isFocused={true}
+                    id="textarea-autofocus"
+                    label="Focus on the fox"
+                />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
                 <input type="checkbox" className="c-codeblock-action" id="placeholder" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with placeholder</h3>
@@ -192,6 +221,35 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
         </div>
         <div>
             <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="required" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Standard with required property</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="required">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Textarea
+    id="textarea-required"
+    label="Tell us in 50 words or less why CMDS is important"
+    required={true}
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc doc--no-style">
+                <Textarea
+                    id="textarea-required"
+                    label="Tell us in 50 words or less why CMDS is important"
+                    required={true}
+                />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
                 <input type="checkbox" className="c-codeblock-action" id="error-message" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with error message</h3>
@@ -208,6 +266,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
     id="textarea-error-message"
     isInvalid={true}
     label="Describe your ideal component"
+    required={true}
 />`}
                     </CodeBlock>
                 </div>
@@ -218,7 +277,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                     id="textarea-error-message"
                     isInvalid={true}
                     label="Describe your ideal component"
-                    showRequiredStar={true}
+                    required={true}
                 />
             </div>
         </div>

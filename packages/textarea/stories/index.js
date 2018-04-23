@@ -19,6 +19,15 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
 ));
 
 storiesOf('Textarea', module)
+  .add('automatically focussed', () => (
+    <Textarea
+        isFocused={true}
+        id="textarea-focussed"
+        label="FOCUS!"
+    />
+));
+
+storiesOf('Textarea', module)
   .add('with placeholder', () => (
     <Textarea
         id="textarea-placeholder"
@@ -56,11 +65,11 @@ storiesOf('Textarea', module)
 ));
 
 storiesOf('Textarea', module)
-  .add('with required star', () => (
+  .add('with required prop and required star', () => (
     <Textarea
         id="textarea-star"
         label="Eat food"
-        showRequiredStar={true}
+        required={true}
     >Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.</Textarea>
 ));
 

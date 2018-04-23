@@ -10,9 +10,9 @@ import './Textarea.scss';
  *
  * ## Accessibility
  *
- * `required` prop is to make the input field mandatory and will add the `required` attribute to the input field.
+ * `required` prop is to make the textarea mandatory and will add the `required` attribute to the textarea.
  *
- * `aria-invalid` is used to indicate that the value entered into an input field does not conform to the format expected by the application.
+ * `aria-invalid` is used to indicate that the value entered into a textarea does not conform to the format expected by the application.
  */
 class Textarea extends PureComponent {
     static propTypes = {
@@ -52,21 +52,17 @@ class Textarea extends PureComponent {
          * Provides a label for the textarea.
          */
         label: PropTypes.string,
-        /**
-         * Shows a required star next to the label.
-        */
-        showRequiredStar: PropTypes.bool,
     };
 
     static defaultProps = {
         errorBlock: true,
         id: uuid.v4(),
         label: 'label',
-        showRequiredStar: false,
     }
 
     render() {
         const {
+            autoFocus,
             children,
             className,
             description,
@@ -79,23 +75,8 @@ class Textarea extends PureComponent {
             isInvalid,
             label,
             required,
-            showRequiredStar,
             ...props
         } = this.props;
-
-        const classList = classNames({
-            'cmds-textarea': true,
-        }, className);
-
-        const ref = {
-            ref: isFocused ?
-                input => {
-                    if (isFocused && input) {
-                        input.focus();
-                    }
-                } :
-                null,
-        };
 
         return (
             <div>
@@ -106,11 +87,12 @@ class Textarea extends PureComponent {
                     })}
                     htmlFor={id}
                 >
-                    {label} {showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
+                    {label} {required && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <textarea
-                    aria-describedby={description || isInvalid ? `${id}-helper` : null}
+                    aria-describedby={description || isInvalid ? `${id}-hint` : null}
                     aria-invalid={isInvalid || null}
+                    autoFocus={isFocused ? true : false}
                     className={classNames(
                         {
                             'cmds-textarea': true,
@@ -120,7 +102,6 @@ class Textarea extends PureComponent {
                     )}
                     id={id}
                     required={required}
-                    {...ref}
                     {...props}
                 >
                     {children}
@@ -130,7 +111,7 @@ class Textarea extends PureComponent {
                         block={errorBlock}
                         description={description}
                         errorMessage={errorMessage}
-                        id={`${id}-helper`}
+                        id={`${id}-hint`}
                         isInvalid={isInvalid}
                     />
                 )}
