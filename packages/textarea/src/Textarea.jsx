@@ -52,6 +52,10 @@ class Textarea extends PureComponent {
          * Provides a label for the textarea.
          */
         label: PropTypes.string,
+        /**
+         * Shows a required star next to the label.
+         */
+        showRequiredStar: PropTypes.bool,
     };
 
     static defaultProps = {
@@ -75,6 +79,7 @@ class Textarea extends PureComponent {
             isInvalid,
             label,
             required,
+            showRequiredStar,
             ...props
         } = this.props;
 
@@ -87,12 +92,12 @@ class Textarea extends PureComponent {
                     })}
                     htmlFor={id}
                 >
-                    {label} {required && <span className="cmds-input-help-text--error">*</span>}
+                    {label} {showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <textarea
                     aria-describedby={description || isInvalid ? `${id}-hint` : null}
                     aria-invalid={isInvalid || null}
-                    autoFocus={isFocused ? true : false}
+                    autoFocus={isFocused}
                     className={classNames(
                         {
                             'cmds-textarea': true,

@@ -236,6 +236,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
     id="textarea-required"
     label="Tell us in 50 words or less why CMDS is important"
     required={true}
+    showRequiredStar={true}
 />`}
                     </CodeBlock>
                 </div>
@@ -245,6 +246,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                     id="textarea-required"
                     label="Tell us in 50 words or less why CMDS is important"
                     required={true}
+                    showRequiredStar={true}
                 />
             </div>
         </div>
@@ -267,6 +269,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
     isInvalid={true}
     label="Describe your ideal component"
     required={true}
+    showRequiredStar={true}
 />`}
                     </CodeBlock>
                 </div>
@@ -278,6 +281,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                     isInvalid={true}
                     label="Describe your ideal component"
                     required={true}
+                    showRequiredStar={true}
                 />
             </div>
         </div>
