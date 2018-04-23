@@ -12,6 +12,17 @@ describe('Textarea', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
+    it('should render focused', () => {
+        const wrapper = shallow(<Textarea
+            id="focus"
+            isFocused={true }
+            label="Standard with focus"
+            placeholder="Placeholder text"
+        />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
     it('should render with a placeholder', () => {
         const wrapper = shallow(<Textarea
             id="placeholder"

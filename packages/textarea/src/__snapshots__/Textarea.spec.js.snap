@@ -37,6 +37,26 @@ exports[`Textarea should render disabled 1`] = `
 </div>
 `;
 
+exports[`Textarea should render focused 1`] = `
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="focus"
+  >
+    Standard with focus
+     
+  </label>
+  <textarea
+    aria-describedby={null}
+    aria-invalid={null}
+    autoFocus={true}
+    className="cmds-textarea"
+    id="focus"
+    placeholder="Placeholder text"
+  />
+</div>
+`;
+
 exports[`Textarea should render with a description 1`] = `
 <div>
   <label
@@ -47,7 +67,7 @@ exports[`Textarea should render with a description 1`] = `
      
   </label>
   <textarea
-    aria-describedby="description-helper"
+    aria-describedby="description-hint"
     aria-invalid={null}
     className="cmds-textarea"
     id="description"
@@ -55,7 +75,7 @@ exports[`Textarea should render with a description 1`] = `
   <FormHint
     block={true}
     description="Type something in the textarea"
-    id="description-helper"
+    id="description-hint"
   />
 </div>
 `;
@@ -128,7 +148,7 @@ exports[`Textarea should render with an error 1`] = `
      
   </label>
   <textarea
-    aria-describedby="error-message-helper"
+    aria-describedby="error-message-hint"
     aria-invalid={true}
     className="cmds-textarea is-invalid"
     id="error-message"
@@ -136,7 +156,7 @@ exports[`Textarea should render with an error 1`] = `
   <FormHint
     block={true}
     errorMessage="Oh dear"
-    id="error-message-helper"
+    id="error-message-hint"
     isInvalid={true}
   />
 </div>
