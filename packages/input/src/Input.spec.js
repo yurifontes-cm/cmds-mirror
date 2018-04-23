@@ -58,6 +58,17 @@ describe('Input', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
+    it('should render with a required attribute and star', () => {
+        const wrapper = shallow(<Input
+            id="required"
+            label="Required"
+            required={true}
+            showRequiredStar={true}
+        />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
     it('should render with a hidden label', () => {
         const wrapper = shallow(<Input hideLabel={true}
             id="hide"

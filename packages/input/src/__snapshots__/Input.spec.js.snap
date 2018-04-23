@@ -129,6 +129,32 @@ exports[`Input should render with a placeholder 1`] = `
 </div>
 `;
 
+exports[`Input should render with a required attribute and star 1`] = `
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="required"
+  >
+    Required
+     
+    <span
+      className="cmds-input-help-text--error"
+    >
+      *
+    </span>
+  </label>
+  <input
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-input"
+    id="required"
+    maxLength="255"
+    required={true}
+    type="text"
+  />
+</div>
+`;
+
 exports[`Input should show an error 1`] = `
 <div>
   <label

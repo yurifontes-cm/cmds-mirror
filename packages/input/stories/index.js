@@ -31,6 +31,13 @@ storiesOf('Input', module).add('Error', () => (<Input errorMessage="Uh oh! Spagh
 storiesOf('Input', module).add('Disabled', () => (<Input disabled={true}
     label="Disabled"
 />));
+
 storiesOf('Input', module).add('Label hidden', () => (<Input hideLabel={true}
     label="Hide me!"
+/>));
+
+storiesOf('Input', module).add('Required prop and required star', () => (<Input
+    label="Hide me!"
+    required={true}
+    showRequiredStar={true}
 />));
