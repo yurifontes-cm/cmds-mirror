@@ -21,9 +21,11 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/css-internal": "*",
         "@cmds/icon": "^3.5.0",
         "prop-types": "^15.6.0"
+    },
+    "devDependencies": {
+        "@cmds/css-internal": "*"
     },
     "peerDependencies": {
         "react": "^16.0.0"
