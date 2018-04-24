@@ -28,7 +28,7 @@
         "uuid": "^3.2.1"
     },
     "devDependencies": {
-        "@cmds/css-internal": "*",
+        "@cmds/css-internal": "*"
     },
     "peerDependencies": {
         "react": "^16.0.0"
