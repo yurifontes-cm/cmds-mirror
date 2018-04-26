@@ -13,6 +13,10 @@ import './Input.scss';
  * `required` prop is to make the input field mandatory and will add the `required` attribute to the input field.
  *
  * `aria-invalid` is used to indicate that the value entered into an input field does not conform to the format expected by the application.
+ *
+ * ### Use of `isFocused={true}`
+ *
+ * Focus should only be set **once** in a document, i.e. for one element only. The resulting behaviour is that on load, the page will automatically take the user to the element with focus without prior notification. Use this property with caution, and consider the effect this will have on a screen reader. There is an example of a focused input on this page – refresh this page and you can see it in action.
  */
 class Input extends PureComponent {
     static propTypes = {
@@ -28,7 +32,7 @@ class Input extends PureComponent {
         hideLabel: PropTypes.bool,
         /** Allows you to specify an id (will override the default) */
         id: PropTypes.string,
-        /** Allows the input to become focused */
+        /** Allows the input to become focused – only one element in a form is permitted to have this set to `true`. */
         isFocused: PropTypes.bool,
         /** Signals that the input is in an invalid state */
         isInvalid: PropTypes.bool,
@@ -72,16 +76,6 @@ class Input extends PureComponent {
             ...props
         } = this.props;
 
-        const ref = {
-            ref: isFocused ?
-                input => {
-                    if (isFocused && input) {
-                        input.focus();
-                    }
-                } :
-                null,
-        };
-
         return (
             <div>
                 <label
@@ -94,8 +88,9 @@ class Input extends PureComponent {
                     {label} {showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <input
-                    aria-describedby={description || isInvalid ? `${id}-helper` : null}
+                    aria-describedby={description || isInvalid ? `${id}-hint` : null}
                     aria-invalid={isInvalid || null}
+                    autoFocus={isFocused}
                     className={classNames(
                         {
                             'cmds-input': true,
@@ -107,7 +102,6 @@ class Input extends PureComponent {
                     maxLength={maxLength}
                     required={required}
                     type={type}
-                    {...ref}
                     {...props}
                 />
                 {Boolean(description || isInvalid) && (
@@ -115,7 +109,7 @@ class Input extends PureComponent {
                         block={errorBlock}
                         description={description}
                         errorMessage={errorMessage}
-                        id={`${id}-helper`}
+                        id={`${id}-hint`}
                         isInvalid={isInvalid}
                     />
                 )}

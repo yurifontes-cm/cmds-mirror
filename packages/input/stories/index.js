@@ -9,6 +9,12 @@ import '../../../storybook/common.scss';
 
 storiesOf('Input', module).add('Standard', () => <Input label="Standard input" />);
 
+storiesOf('Input', module).add('Focused', () => (<Input
+    isFocused={true}
+    label="Standard with focus"
+    placeholder="The focus should be here"
+/>));
+
 storiesOf('Input', module).add('Placeholder', () => (<Input label="Standard with placeholder"
     placeholder="wat"
 />));
@@ -25,6 +31,13 @@ storiesOf('Input', module).add('Error', () => (<Input errorMessage="Uh oh! Spagh
 storiesOf('Input', module).add('Disabled', () => (<Input disabled={true}
     label="Disabled"
 />));
+
 storiesOf('Input', module).add('Label hidden', () => (<Input hideLabel={true}
     label="Hide me!"
+/>));
+
+storiesOf('Input', module).add('Required prop and required star', () => (<Input
+    label="Hide me!"
+    required={true}
+    showRequiredStar={true}
 />));

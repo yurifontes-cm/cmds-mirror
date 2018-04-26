@@ -11,6 +11,16 @@ describe('Input', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
+    it('should render focussed', () => {
+        const wrapper = shallow(<Input id="yep"
+            isFocused={true}
+            label="Standard with placeholder"
+            placeholder="wat"
+        />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
     it('should render with a placeholder', () => {
         const wrapper = shallow(<Input id="yep"
             label="Standard with placeholder"
@@ -43,6 +53,17 @@ describe('Input', () => {
         const wrapper = shallow(<Input disabled={true}
             id="oops"
             label="Disabled"
+        />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
+    it('should render with a required attribute and star', () => {
+        const wrapper = shallow(<Input
+            id="required"
+            label="Required"
+            required={true}
+            showRequiredStar={true}
         />);
 
         expect(wrapper).toMatchSnapshot();

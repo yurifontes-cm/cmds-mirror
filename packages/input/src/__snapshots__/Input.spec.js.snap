@@ -41,6 +41,28 @@ exports[`Input should render disabled 1`] = `
 </div>
 `;
 
+exports[`Input should render focussed 1`] = `
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="yep"
+  >
+    Standard with placeholder
+     
+  </label>
+  <input
+    aria-describedby={null}
+    aria-invalid={null}
+    autoFocus={true}
+    className="cmds-input"
+    id="yep"
+    maxLength="255"
+    placeholder="wat"
+    type="text"
+  />
+</div>
+`;
+
 exports[`Input should render with a description 1`] = `
 <div>
   <label
@@ -51,7 +73,7 @@ exports[`Input should render with a description 1`] = `
      
   </label>
   <input
-    aria-describedby="wat-helper"
+    aria-describedby="wat-hint"
     aria-invalid={null}
     className="cmds-input"
     id="wat"
@@ -61,7 +83,7 @@ exports[`Input should render with a description 1`] = `
   <FormHint
     block={true}
     description="Write in the input"
-    id="wat-helper"
+    id="wat-hint"
   />
 </div>
 `;
@@ -107,6 +129,32 @@ exports[`Input should render with a placeholder 1`] = `
 </div>
 `;
 
+exports[`Input should render with a required attribute and star 1`] = `
+<div>
+  <label
+    className="cmds-label"
+    htmlFor="required"
+  >
+    Required
+     
+    <span
+      className="cmds-input-help-text--error"
+    >
+      *
+    </span>
+  </label>
+  <input
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-input"
+    id="required"
+    maxLength="255"
+    required={true}
+    type="text"
+  />
+</div>
+`;
+
 exports[`Input should show an error 1`] = `
 <div>
   <label
@@ -117,7 +165,7 @@ exports[`Input should show an error 1`] = `
      
   </label>
   <input
-    aria-describedby="wat-helper"
+    aria-describedby="wat-hint"
     aria-invalid={true}
     className="cmds-input is-invalid"
     id="wat"
@@ -127,7 +175,7 @@ exports[`Input should show an error 1`] = `
   <FormHint
     block={true}
     errorMessage="Uh oh! Spaghettio"
-    id="wat-helper"
+    id="wat-hint"
     isInvalid={true}
   />
 </div>
