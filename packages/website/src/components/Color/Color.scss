@@ -17,8 +17,32 @@
     border: 1px solid transparent;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
+    color: #000;
     height: 150px;
+    padding: 5px 20px;
     width: 300px;
+}
+
+.c-color__label {
+    color: #8e9aad;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.c-color__level {
+    font-size: 24px;
+    line-height: 1;
+    margin-bottom: 0;
+    margin-top: 15px;
+}
+
+.c-color__ratio {
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+.c-color--white {
+    color: #fff;
 }
 
 .c-color__details {
@@ -30,10 +54,4 @@
 
 .c-color__details-list {
     margin-left: 0;
-}
-
-.c-color__label {
-    color: #8e9aad;
-    font-size: 12px;
-    margin-top: 15px;
 }
