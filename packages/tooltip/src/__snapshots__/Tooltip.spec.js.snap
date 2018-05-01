@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Tooltip should have width of 100 pixels when \`width\` property is set to \`100\` 1`] = `
+exports[`Tooltip should have width of 100 pixels when \`width\` property is set to \`100\`  1`] = `
 <Tooltip
   cssControlled={true}
   id="test-15-tip"
