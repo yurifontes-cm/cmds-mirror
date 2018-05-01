@@ -25,6 +25,7 @@ exports[`InputSelect render correctly 1`] = `
           id="test-input"
           label="label"
           maxLength={255}
+          showRequiredStar={false}
           type="text"
         >
           <div>
@@ -33,6 +34,7 @@ exports[`InputSelect render correctly 1`] = `
               htmlFor="test-input"
             >
               label
+               
             </label>
             <input
               aria-describedby={null}
@@ -57,6 +59,7 @@ exports[`InputSelect render correctly 1`] = `
           id="test-select"
           label="label"
           placeholderText="Select..."
+          showRequiredStar={false}
         >
           <div>
             <label
@@ -64,6 +67,7 @@ exports[`InputSelect render correctly 1`] = `
               htmlFor="test-select"
             >
               label
+               
             </label>
             <span
               className="cmds-select"
@@ -157,6 +161,7 @@ exports[`InputSelect render disabled 1`] = `
           id="test-input"
           label="label"
           maxLength={255}
+          showRequiredStar={false}
           type="text"
         >
           <div>
@@ -165,6 +170,7 @@ exports[`InputSelect render disabled 1`] = `
               htmlFor="test-input"
             >
               label
+               
             </label>
             <input
               aria-describedby={null}
@@ -190,6 +196,7 @@ exports[`InputSelect render disabled 1`] = `
           id="test-select"
           label="label"
           placeholderText="Please..."
+          showRequiredStar={false}
         >
           <div>
             <label
@@ -197,6 +204,7 @@ exports[`InputSelect render disabled 1`] = `
               htmlFor="test-select"
             >
               label
+               
             </label>
             <span
               className="cmds-select"
@@ -289,6 +297,7 @@ exports[`InputSelect render errors 1`] = `
           isInvalid={true}
           label="label"
           maxLength={255}
+          showRequiredStar={false}
           type="text"
         >
           <div>
@@ -297,9 +306,10 @@ exports[`InputSelect render errors 1`] = `
               htmlFor="test-input"
             >
               label
+               
             </label>
             <input
-              aria-describedby="test-input-helper"
+              aria-describedby="test-input-hint"
               aria-invalid={true}
               className="cmds-input is-invalid"
               id="test-input"
@@ -308,12 +318,12 @@ exports[`InputSelect render errors 1`] = `
             />
             <t
               block={false}
-              id="test-input-helper"
+              id="test-input-hint"
               isInvalid={true}
             >
               <div
                 className="cmds-form-hint cmds-form-hint--no-block is-invalid"
-                id="test-input-helper-hint"
+                id="test-input-hint-hint"
               />
             </t>
           </div>
@@ -331,6 +341,7 @@ exports[`InputSelect render errors 1`] = `
           isInvalid={true}
           label="label"
           placeholderText="Select..."
+          showRequiredStar={false}
         >
           <div>
             <label
@@ -338,11 +349,13 @@ exports[`InputSelect render errors 1`] = `
               htmlFor="test-select"
             >
               label
+               
             </label>
             <span
               className="cmds-select"
             >
               <select
+                aria-invalid={true}
                 className="cmds-select__control is-invalid"
                 disabled={false}
                 id="test-select"
@@ -452,6 +465,7 @@ exports[`InputSelect render with placeholder 1`] = `
           label="label"
           maxLength={255}
           placeholder="You should write something"
+          showRequiredStar={false}
           type="text"
         >
           <div>
@@ -460,6 +474,7 @@ exports[`InputSelect render with placeholder 1`] = `
               htmlFor="test-input"
             >
               label
+               
             </label>
             <input
               aria-describedby={null}
@@ -485,6 +500,7 @@ exports[`InputSelect render with placeholder 1`] = `
           id="test-select"
           label="label"
           placeholderText="Select..."
+          showRequiredStar={false}
         >
           <div>
             <label
@@ -492,6 +508,7 @@ exports[`InputSelect render with placeholder 1`] = `
               htmlFor="test-select"
             >
               label
+               
             </label>
             <span
               className="cmds-select"
