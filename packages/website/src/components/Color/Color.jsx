@@ -1,7 +1,6 @@
 import React, {PureComponent} from 'react';
+import { ColorPalette } from './ColorPalette';
 import './Color.scss';
-import tinycolor from 'tinycolor2';
-// import '../../../../css-internal/index.scss';
 
 class Color extends PureComponent {
     constructor(props) {
@@ -233,90 +232,6 @@ class Color extends PureComponent {
         ];
     }
 
-    getHexToRgb = hex => {
-        const result = this.hexToRgb(hex);
-
-        return `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}, 1`;
-    };
-
-    hexToRgb = hex => {
-        // Expand shorthand form (e.g. "03F") to full form (e.g. "0033FF")
-        const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
-
-        // eslint-disable-next-line
-        let hexFull = hex.replace(shorthandRegex, (m, r, g, b) => {
-            return r + r + g + g + b + b;
-        });
-
-        // eslint-disable-next-line
-        let result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hexFull);
-
-        return result;
-    };
-
-    hexToHsl = hex => {
-        const result = this.hexToRgb(hex);
-
-        let r = parseInt(result[1], 16);
-        let g = parseInt(result[2], 16);
-        let b = parseInt(result[3], 16);
-
-        r /= 255, g /= 255, b /= 255;
-
-        const max = Math.max(r, g, b);
-        const min = Math.min(r, g, b);
-        let h, s, l = (max + min) / 2;
-
-        if (max === min) {
-            h = s = 0;
-        } else {
-            const d = max - min;
-
-            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-
-            switch (max) {
-                case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-                case g: h = (b - r) / d + 2; break;
-                case b: h = (r - g) / d + 4; break;
-                default: console.log('Something went wrong');
-            }
-
-            h /= 6;
-        }
-
-        return `${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%, 1`;
-    };
-
-    getColorLevel = (fgColor, bgColor) => {
-        const levelAA = tinycolor.isReadable(fgColor, bgColor, {level: 'AA', size: 'small'});
-        const levelAALarge = tinycolor.isReadable(fgColor, bgColor, {level: 'AA', size: 'large'});
-        const levelAAA = tinycolor.isReadable(fgColor, bgColor, {level: 'AAA'});
-
-        if (levelAAA) {
-            return 'AAA';
-        }
-
-        if (levelAA) {
-            return 'AA';
-        }
-
-        if (levelAALarge) {
-            return 'AA Large';
-        }
-
-        return 'Fail';
-    };
-
-    getContrastRatio = (fgColor, bgColor) => {
-        const ratio = tinycolor.readability(fgColor, bgColor);
-        const level = this.getColorLevel(fgColor, bgColor);
-
-        return {
-            ratio: ratio.toFixed(2),
-            level: level,
-        };
-    };
-
     render() {
         return (
             <div className="doc-o-content">
@@ -379,40 +294,9 @@ class Color extends PureComponent {
                             <h2 className="doc-h2">{color.name}</h2>
                             <ul className="c-color">
                                 {color.colors.map(colorVal => (
-                                    <li className="c-color__item">
-                                        <div className="c-color__box"
-                                            style={{backgroundColor: `#${colorVal.hex}`}}
-                                        >
-                                            <p className="c-color__level">{this.getContrastRatio('#000', colorVal.hex).level}</p>
-                                            <p className="c-color__ratio">Contrast ratio: {this.getContrastRatio('#000', colorVal.hex).ratio}</p>
-
-                                            <p className="c-color__level c-color--white">{this.getContrastRatio('#fff', colorVal.hex).level}</p>
-                                            <p className="c-color__ratio c-color--white">Contrast ratio: {this.getContrastRatio('#fff', colorVal.hex).ratio}</p>
-                                        </div>
-                                        <div className="c-color__details">
-                                            <ul className="c-color__details-list">
-                                                <li>
-                                                    <div className="c-color__label">SASS Variable</div>
-                                                    <div>
-                                                        $cmds-g-color-{color.sass}
-                                                        {colorVal.code && <span>-{colorVal.code}</span>}
-                                                    </div>
-                                                </li>
-                                                <li>
-                                                    <div className="c-color__label">HEX</div>
-                                                    <div>#{colorVal.hex}</div>
-                                                </li>
-                                                <li>
-                                                    <div className="c-color__label">RGBa</div>
-                                                    <div>{this.getHexToRgb(colorVal.hex)}</div>
-                                                </li>
-                                                <li>
-                                                    <div className="c-color__label">HSLa</div>
-                                                    <div>{this.hexToHsl(colorVal.hex)}</div>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </li>
+                                    <ColorPalette colorSass={color.sass}
+                                        colorVal={colorVal}
+                                    />
                                 ))}
                             </ul>
                         </React.Fragment>
