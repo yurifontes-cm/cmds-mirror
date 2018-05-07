@@ -19,6 +19,7 @@ $cmds-opacity-disabled: 0.6;
 }
 
 .cmds-input {
+    -webkit-appearance: none;
     background-color: $cmds-g-color-white;
     border: 0;
     border-radius: rem($cmds-input-border-radius);
@@ -66,4 +67,3 @@ $cmds-opacity-disabled: 0.6;
     color: $cmds-g-color-form-validation-error;
     font-style: normal;
 }
-
