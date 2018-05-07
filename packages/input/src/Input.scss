@@ -1,5 +1,12 @@
+/**
+ * Imports
+ */
+
 @import '~@cmds/css-internal/index';
 
+/**
+ * Variables
+ */
 
 $cmds-input-padding-vertical: $cmds-g-spacing-small;
 $cmds-input-padding-horizontal: $cmds-g-spacing;
@@ -11,6 +18,22 @@ $cmds-input-box-shadow:
 $cmds-input-border-radius: 3;
 $cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
 $cmds-opacity-disabled: 0.6;
+
+/**
+ * Styles
+ */
+
+.cmds-input__wrapper {
+    flex-grow: 1;
+
+    // Button
+    & + button {
+        align-self: flex-end;
+        height: rem(46);
+        margin-left: rem(10);
+        margin-bottom: rem(1);
+    }
+}
 
 .cmds-label {
     display: block;
@@ -24,7 +47,7 @@ $cmds-opacity-disabled: 0.6;
     border-radius: rem($cmds-input-border-radius);
     box-shadow: $cmds-input-box-shadow;
     color: $cmds-g-color-text;
-    font-size: rem($cmds-g-font-size);
+    font-size: rem($cmds-g-font-size-small);
     min-height: rem($cmds-input-min-height);
     outline: 0;
     padding: rem($cmds-input-padding-vertical)
@@ -66,4 +89,3 @@ $cmds-opacity-disabled: 0.6;
     color: $cmds-g-color-form-validation-error;
     font-style: normal;
 }
-
