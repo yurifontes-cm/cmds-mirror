@@ -52,7 +52,7 @@ class Search extends PureComponent {
         };
 
         return (
-            <div>
+            <div className="cmds-input__wrapper">
                 <div
                     className={classNames(
                         {
