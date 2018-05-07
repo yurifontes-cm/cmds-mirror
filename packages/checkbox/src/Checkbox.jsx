@@ -61,7 +61,11 @@ class Checkbox extends PureComponent {
         /**
          * Signals that the checkbox is required.
          */
-        required: PropTypes.string,
+        required: PropTypes.bool,
+        /**
+         * Display the required star. If `required` prop is true, this prop will be true too.
+         */
+        requiredStar: PropTypes.bool,
     };
 
     static defaultProps = {
@@ -80,6 +84,7 @@ class Checkbox extends PureComponent {
             isInvalid,
             label,
             required,
+            requiredStar,
             type,
             ...props
         } = this.props;
@@ -101,6 +106,7 @@ class Checkbox extends PureComponent {
                         })}
                         disabled={disabled}
                         id={id}
+                        required={required}
                         type="checkbox"
                         {...props}
                     />
@@ -113,6 +119,9 @@ class Checkbox extends PureComponent {
                     >
                         {label}
                     </label>
+                    {Boolean(required || requiredStar) && (
+                        <span className="cmds-input-help-text--error"> *</span>
+                    )}
                 </div>
                 {Boolean(description || isInvalid) && (
                     <div
