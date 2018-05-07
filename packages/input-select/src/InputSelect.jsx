@@ -81,7 +81,7 @@ class InputSelect extends PureComponent {
         };
 
         return (
-            <div>
+            <div className="cmds-input__wrapper">
                 <legend className="cmds-label">{label}</legend>
                 <div
                     className={classNames({

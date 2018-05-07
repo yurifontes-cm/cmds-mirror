@@ -77,7 +77,7 @@ class Input extends PureComponent {
         } = this.props;
 
         return (
-            <div class="cmds-input__wrapper">
+            <div className="cmds-input__wrapper">
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
