@@ -7,7 +7,12 @@ import './Toggle.scss';
 /**
  * Write your component purpose here.
  */
-class Toggle extends PureComponent {
+
+const inputStates = {
+    On: 'On',
+    Off: 'Off',
+};
+ class Toggle extends PureComponent {
     static propTypes = {
         /** Adds the checked state */
         defaultChecked: PropTypes.bool,
@@ -26,19 +31,14 @@ class Toggle extends PureComponent {
     constructor(props, context) {
         super(props, context);
 
-        this.inputStates = {
-            On: 'On',
-            Off: 'Off',
-        };
-
         this.state = {
-            inputAriaLabel: this.defaultChecked ? this.inputStates.On : this.inputStates.Off,
+            inputAriaLabel: this.defaultChecked ? inputStates.On : inputStates.Off,
         };
     }
 
     updateAriaLabel = () => {
         this.setState({
-            inputAriaLabel: (this.state.inputAriaLabel === 'Off') ? this.inputStates.On : this.inputStates.Off,
+            inputAriaLabel: (this.state.inputAriaLabel === 'Off') ? inputStates.On : inputStates.Off,
         });
     };
 
@@ -67,8 +67,8 @@ class Toggle extends PureComponent {
                                 onChange={this.updateAriaLabel}
                             />
                             <label className="c-toggle__label" htmlFor={id}>
-                                <span className="c-toggle__text c-toggle__on">{this.inputStates.On}</span>
-                                <span className="c-toggle__text c-toggle__off">{this.inputStates.Off}</span>
+                                <span className="c-toggle__text c-toggle__on">{inputStates.On}</span>
+                                <span className="c-toggle__text c-toggle__off">{inputStates.Off}</span>
                             </label>
                         </div>
                     </div>
