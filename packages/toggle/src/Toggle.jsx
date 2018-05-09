@@ -26,14 +26,19 @@ class Toggle extends PureComponent {
     constructor(props, context) {
         super(props, context);
 
+        this.inputStates = {
+            On: 'On',
+            Off: 'Off',
+        };
+
         this.state = {
-            inputAriaLabel: this.defaultChecked ? 'On' : 'Off',
+            inputAriaLabel: this.defaultChecked ? this.inputStates.On : this.inputStates.Off,
         };
     }
 
     updateAriaLabel = () => {
         this.setState({
-            inputAriaLabel: (this.state.inputAriaLabel === 'Off') ? 'On' : 'Off',
+            inputAriaLabel: (this.state.inputAriaLabel === 'Off') ? this.inputStates.On : this.inputStates.Off,
         });
     };
 
@@ -62,8 +67,8 @@ class Toggle extends PureComponent {
                                 onChange={this.updateAriaLabel}
                             />
                             <label className="c-toggle__label" htmlFor={id}>
-                                <span className="c-toggle__text c-toggle__on">On</span>
-                                <span className="c-toggle__text c-toggle__off">Off</span>
+                                <span className="c-toggle__text c-toggle__on">{this.inputStates.On}</span>
+                                <span className="c-toggle__text c-toggle__off">{this.inputStates.Off}</span>
                             </label>
                         </div>
                     </div>
