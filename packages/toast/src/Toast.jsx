@@ -16,7 +16,7 @@ class Toast extends PureComponent {
             'suggestion',
         ]),
         /**
-         * Requires to set this function in the parent component.
+         * This function should be specified in the parent component.
          */
         toggleActive: PropTypes.func.isRequired,
     };
@@ -26,16 +26,6 @@ class Toast extends PureComponent {
         toggleActive: () => {},
     }
 
-    escModal = e => {
-        const {toggleActive} = this.props;
-
-        e.stopPropagation();
-
-        if (e.key === 'Esc' || e.key === 'Escape') {
-            toggleActive();
-        }
-    };
-
     render() {
         const {
             appearance,
@@ -44,20 +34,22 @@ class Toast extends PureComponent {
             toggleActive,
         } = this.props;
 
+        const classList = classNames(
+            {
+                'cmds-toast': true,
+                [`cmds-toast--${appearance}`]: true,
+            },
+            className
+        );
+
         return (
             <div
                 aria-live="assertive"
-                className={classNames(
-                    {
-                        'cmds-toast': true,
-                        [`cmds-toast--${appearance}`]: true,
-                    },
-                    className
-                )}
+                className={classList}
                 role="alert"
             >
                 <div className="cmds-toast__inner cmds-spacing--inner-x-large">
-                    <button className="cmds-toast__button"
+                    <button className="cmds-toast__close"
                         onClick={toggleActive}
                     >
                         <svg focusable="false"

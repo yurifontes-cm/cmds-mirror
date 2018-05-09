@@ -18,7 +18,7 @@ const ToastExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Toast>
-    <h3 class="cmds-toast__heading">Journey off</h3>
+    <h3 className="cmds-toast__heading">Journey off</h3>
     <p>No new subscribers will enter the journey.</p>
     <p>Existing subscribers will continue to move through the journey steps but no emails will be sent.</p>
 </Toast>`}
@@ -27,7 +27,7 @@ const ToastExamples = () => (
             </div>
             <div className="cmds-grid--doc doc--no-style">
                 <Toast>
-                    <h3 class="cmds-toast__heading">Journey off</h3>
+                    <h3 className="cmds-toast__heading">Journey off</h3>
                     <p>No new subscribers will enter the journey.</p>
                     <p>Existing subscribers will continue to move through the journey steps but no emails will be sent.</p>
                 </Toast>
@@ -47,7 +47,7 @@ const ToastExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Toast appearance="suggestion">
-    <h3 class="cmds-toast__heading">Sign up forms</h3>
+    <h3 className="cmds-toast__heading">Sign up forms</h3>
     <p>Make it easy for <a href="#">people to join your list</a> from your site, Facebook, or your iPad.</p>
 </Toast>`}
                     </CodeBlock>
@@ -55,7 +55,7 @@ const ToastExamples = () => (
             </div>
             <div className="cmds-grid--doc doc--no-style">
                 <Toast appearance="suggestion">
-                    <h3 class="cmds-toast__heading">Sign up forms</h3>
+                    <h3 className="cmds-toast__heading">Sign up forms</h3>
                     <p>Make it easy for <a href="#">people to join your list</a> from your site, Facebook, or your iPad.</p>
                 </Toast>
             </div>
