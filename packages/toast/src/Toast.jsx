@@ -4,7 +4,14 @@ import classNames from 'classnames';
 import './Toast.scss';
 
 /**
- * Write your component purpose here.
+ * The Toast component is a notification-style component that can be dismissed by the user. Unlike the [Banner](/banner) component, the
+ * Toast component is usually in a corner of the user interface, and sits on top of elements rather than inline.
+ *
+ * ## Accessibility
+ *
+ * The CMDS banner boxes will add the alert role which will send out an accessible alert event to assistive technology products which can then notify the user about it.
+ *
+ * Using the alert role on an element implies that element has `aria-live="assertive"`.
  */
 class Toast extends PureComponent {
     static propTypes = {
@@ -44,7 +51,6 @@ class Toast extends PureComponent {
 
         return (
             <div
-                aria-live="assertive"
                 className={classList}
                 role="alert"
             >
