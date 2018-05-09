@@ -1,7 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import FocusTrap from 'focus-trap-react';
+import FocusTrap from 'react-focus-trap';
 import './Modal.scss';
 
 import {Button} from '../../button/src/Button';
