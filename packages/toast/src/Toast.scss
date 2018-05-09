@@ -1,0 +1,55 @@
+@import '~@cmds/css-internal/index';
+
+/**
+ *  Toast
+ */
+
+.cmds-toast {
+    background: $cmds-g-color-white;
+    border: 1px solid $cmds-g-color-grey-300;
+    border-left: rem(4) solid;
+    border-radius: rem(3);
+    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-700, 0.1);
+    max-width: 20rem;
+    text-align: left;
+    width: 100%;
+}
+
+.cmds-toast--notification {
+    border-left-color: $cmds-g-color-orange-400;
+}
+
+.cmds-toast--suggestion {
+    border-left-color: $cmds-g-color-green-400;
+}
+
+.cmds-toast__inner {
+    position: relative;
+}
+
+.cmds-toast__inner > p {
+    font-size: rem($cmds-g-font-size-small);
+}
+
+.cmds-toast__inner > p:not(:last-child) {
+    margin-bottom: rem($cmds-g-spacing-small);
+}
+
+.cmds-toast__heading {
+    font-weight: $cmds-g-font-weight-bold;
+    margin-bottom: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-toast__button {
+    color: $cmds-g-color-grey-700;
+    line-height: 0;
+    padding: rem(16);
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
+
+    &:hover {
+        color: $cmds-g-color-grey-500;
+    }
+}
