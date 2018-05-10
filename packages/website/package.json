@@ -19,7 +19,7 @@
   "dependencies": {
     "@cmds/css-global": "^7.6.0",
     "@cmds/css-internal": "^1.0.2",
-    "@cmds/form-hint": "^2.0.1",
+    "@cmds/form-hint": "^2.0.2",
     "@cmds/key-controls": "^1.1.0",
     "@cmds/lozenge": "^0.2.0",
     "@cmds/menu": "^1.0.0",
@@ -54,7 +54,7 @@
     "style-loader": "^0.19.1",
     "tinycolor2": "^1.4.1",
     "webpack": "^3.10.0",
-    "webpack-bundle-analyzer": "^2.9.1",
+    "webpack-bundle-analyzer": "^2.11.2",
     "webpack-config-utils": "^2.3.0",
     "webpack-dev-server": "^2.11.1"
   }
