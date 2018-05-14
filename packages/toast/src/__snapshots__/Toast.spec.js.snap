@@ -2,7 +2,6 @@
 
 exports[`Toast should render correctly 1`] = `
 <div
-  aria-live="assertive"
   className="cmds-toast cmds-toast--notification"
   role="alert"
 >
@@ -43,7 +42,6 @@ exports[`Toast should render correctly 1`] = `
 
 exports[`Toast should render when appearance prop is specified 1`] = `
 <div
-  aria-live="assertive"
   className="cmds-toast cmds-toast--suggestion"
   role="alert"
 >
