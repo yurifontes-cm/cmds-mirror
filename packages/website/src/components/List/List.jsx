@@ -14,7 +14,7 @@ class List extends PureComponent {
                 </div>
                 <div>
                     <div className="doc-o-container">
-                        <h2 className="doc-h2">Bulleted list (default)</h2>
+                        <h2 className="doc-h2">Bulleted list</h2>
                         <CodeBlock>
                             {`<ul class="cmds-list">
     <li>List item</li>
