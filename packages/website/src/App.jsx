@@ -5,6 +5,7 @@ import {ExamplePanel} from './components/ExamplePanel';
 import {ChangelogPanel} from './components/ChangelogPanel';
 import {ContentErrorBoundary} from './components/ContentErrorBoundary';
 import {Color} from './components/Color';
+import {List} from './components/List';
 import {Spacing} from './components/Spacing';
 import {Typography} from './components/Typography';
 import {Grid} from './components/Grid';
@@ -265,6 +266,9 @@ const App = () => (
                                 >Grid</NavLink>
                             </li>
                             <li>
+                                <Link to="/list">List</Link>
+                            </li>
+                            <li>
                                 <Link to="/motion">Motion</Link>
                             </li>
                             <li>
@@ -340,6 +344,10 @@ const App = () => (
             <Route exact={true}
                 path="/grid"
                 render={() => <Grid />}
+            />
+            <Route exact={true}
+                path="/list"
+                render={() => <List />}
             />
             <Route exact={true}
                 path="/motion"
