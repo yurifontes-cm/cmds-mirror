@@ -794,3 +794,31 @@ storiesOf('Link', module).add('secondary', () => (
         </a>
     </div>
 ));
+
+storiesOf('List', module).add('bulleted', () => (
+    <div>
+        <ul class="cmds-list">
+            <li>Red</li>
+            <li>Orange</li>
+            <li>Yellow</li>
+            <li>Green</li>
+            <li>Blue</li>
+            <li>Indigo</li>
+            <li>Violet</li>
+        </ul>
+    </div>
+));
+
+storiesOf('List', module).add('numbered', () => (
+    <div>
+        <ol class="cmds-numbered-list">
+            <li>Red</li>
+            <li>Orange</li>
+            <li>Yellow</li>
+            <li>Green</li>
+            <li>Blue</li>
+            <li>Indigo</li>
+            <li>Violet</li>
+        </ol>
+    </div>
+));
