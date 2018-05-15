@@ -453,7 +453,7 @@ exports[`InputSelect render with button 1`] = `
 >
   <InputSelect
     defaultValue=""
-    id="1e484a05-c597-4244-b60a-02f7d90add5d"
+    id="eab922b6-8a42-442b-9e40-aa35bb5f292d"
     label="With button"
     maxLength={255}
     selectPlaceHolderText="Please..."
@@ -475,7 +475,7 @@ exports[`InputSelect render with button 1`] = `
           <r
             errorBlock={false}
             hideLabel={true}
-            id="1e484a05-c597-4244-b60a-02f7d90add5d-input"
+            id="eab922b6-8a42-442b-9e40-aa35bb5f292d-input"
             label="label"
             maxLength={255}
             showRequiredStar={false}
@@ -486,7 +486,7 @@ exports[`InputSelect render with button 1`] = `
             >
               <label
                 className="cmds-g-visuallyhidden cmds-label"
-                htmlFor="1e484a05-c597-4244-b60a-02f7d90add5d-input"
+                htmlFor="eab922b6-8a42-442b-9e40-aa35bb5f292d-input"
               >
                 label
                  
@@ -495,7 +495,7 @@ exports[`InputSelect render with button 1`] = `
                 aria-describedby={null}
                 aria-invalid={null}
                 className="cmds-input"
-                id="1e484a05-c597-4244-b60a-02f7d90add5d-input"
+                id="eab922b6-8a42-442b-9e40-aa35bb5f292d-input"
                 maxLength={255}
                 type="text"
               />
@@ -511,7 +511,7 @@ exports[`InputSelect render with button 1`] = `
             errorBlock={false}
             hasPlaceholder={true}
             hideLabel={true}
-            id="1e484a05-c597-4244-b60a-02f7d90add5d-select"
+            id="eab922b6-8a42-442b-9e40-aa35bb5f292d-select"
             label="label"
             placeholderText="Please..."
             showRequiredStar={false}
@@ -519,7 +519,7 @@ exports[`InputSelect render with button 1`] = `
             <div>
               <label
                 className="cmds-g-visuallyhidden cmds-label"
-                htmlFor="1e484a05-c597-4244-b60a-02f7d90add5d-select"
+                htmlFor="eab922b6-8a42-442b-9e40-aa35bb5f292d-select"
               >
                 label
                  
@@ -531,7 +531,7 @@ exports[`InputSelect render with button 1`] = `
                   className="cmds-select__control"
                   defaultValue=""
                   disabled={false}
-                  id="1e484a05-c597-4244-b60a-02f7d90add5d-select"
+                  id="eab922b6-8a42-442b-9e40-aa35bb5f292d-select"
                 >
                   <option
                     disabled={true}
