@@ -78,24 +78,24 @@ describe('InputSelect', () => {
         expect(testComponent).toMatchSnapshot();
     });
 
-    it('render with button', () => {
-        const testComponent = mount(
-            <div className="cmds-grid cmds-grid--fluid">
-                <InputSelect
-                    label="With button"
-                    selectPlaceHolderText="Please..."
-                    defaultValue=""
-                >
-                    <option>is this</option>
-                    <option>real life</option>
-                    <option>is this just</option>
-                    <option>fantasy</option>
-                    <option>caught in a landslide</option>
-                </InputSelect>
-                <Button>Search</Button>
-            </div>
-        );
+    // it('render with button', () => {
+    //     const testComponent = mount(
+    //         <div className="cmds-grid cmds-grid--fluid">
+    //             <InputSelect
+    //                 label="With button"
+    //                 selectPlaceHolderText="Please..."
+    //                 defaultValue=""
+    //             >
+    //                 <option>is this</option>
+    //                 <option>real life</option>
+    //                 <option>is this just</option>
+    //                 <option>fantasy</option>
+    //                 <option>caught in a landslide</option>
+    //             </InputSelect>
+    //             <Button>Search</Button>
+    //         </div>
+    //     );
 
-        expect(testComponent).toMatchSnapshot();
-    });
+    //     expect(testComponent).toMatchSnapshot();
+    // });
 });
