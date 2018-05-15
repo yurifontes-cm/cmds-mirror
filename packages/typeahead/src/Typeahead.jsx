@@ -76,7 +76,7 @@ class Typeahead extends React.PureComponent {
                 onSelect={onSelect}
             >
                 {({getInputProps, getItemProps, isOpen, inputValue, highlightedIndex}) => (
-                    <div className="cmds-typeahead">
+                    <div className="cmds-typeahead cmds-input__wrapper">
                         <Input {...getInputProps({disabled: isDisabled, errorMessage, hideLabel, isInvalid, label, placeholder})} />
                         {isOpen ? (
                             <div className="cmds-typeahead-droplist">

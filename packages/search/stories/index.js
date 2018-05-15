@@ -5,6 +5,7 @@ import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
 import {Search} from '../src/index.js';
+import {Button} from '../../button/src/index.js';
 import 'cm-polyfill';
 import '../../../storybook/common.scss';
 
@@ -48,3 +49,12 @@ storiesOf('Search', module).add('Disabled', () => (
             label="Disabled"
         />
     </Restrict>));
+
+storiesOf('Search', module).add('With button', () => (
+    <Restrict>
+        <div className="cmds-grid cmds-grid--fluid">
+            <Search label="Standard input" />
+            <Button>Search</Button>
+        </div>
+    </Restrict>
+));

@@ -1,5 +1,6 @@
 import React from 'react';
 import {Search} from '../../search/src';
+import {Button} from '../../button/src';
 import {CodeBlock} from '../../website/src/components/CodeBlock';
 
 const SearchExamples = () => (
@@ -130,6 +131,37 @@ const SearchExamples = () => (
                 <Search disabled={true}
                     label="Disabled"
                 />
+            </div>
+        </div>
+
+        <div>
+            <div className="doc-o-container">
+                <input className="c-codeblock-action"
+                    id="button"
+                    type="checkbox"
+                />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">With button</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="button"
+                        >
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>{`<div className="cmds-grid cmds-grid--fluid">
+    <Search label="Standard input" />
+    <Button>Search</Button>
+</div>`}</CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <div className="cmds-grid cmds-grid--fluid">
+                    <Search label="Standard input" />
+                    <Button>Search</Button>
+                </div>
             </div>
         </div>
     </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import {Input} from '../../input/src';
+import {Button} from '../../button/src';
 import {CodeBlock} from '../../website/src/components/CodeBlock';
 
 const InputExamples = () => (
@@ -153,6 +154,43 @@ const InputExamples = () => (
                     isInvalid={true}
                     label="Middle name"
                 />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="button" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Standard with button</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="button">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<div className="cmds-grid cmds-grid--fluid">
+    <Input
+        id="input-required"
+        label="Your alias"
+        required={true}
+        showRequiredStar={true}
+    />
+    <Button>Search</Button>
+</div>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <div className="cmds-grid cmds-grid--fluid">
+                    <Input
+                        id="input-required"
+                        label="Your alias"
+                        required={true}
+                        showRequiredStar={true}
+                    />
+                    <Button>Search</Button>
+                </div>
             </div>
         </div>
     </React.Fragment>

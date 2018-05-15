@@ -4,6 +4,7 @@ import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import 'cm-polyfill';
 import {Input} from '../src/index.js';
+import {Button} from '../../button/src/index.js';
 
 import '../../../storybook/common.scss';
 
@@ -41,3 +42,13 @@ storiesOf('Input', module).add('Required prop and required star', () => (<Input
     required={true}
     showRequiredStar={true}
 />));
+
+storiesOf('Input', module).add('Button added', () => (<div className="cmds-grid cmds-grid--fluid">
+<Input
+    id="input-required"
+    label="Your alias"
+    required={true}
+    showRequiredStar={true}
+/>
+<Button>Search</Button>
+</div>));
