@@ -35,7 +35,7 @@ class Search extends PureComponent {
         errorBlock: true,
         id: uuid.v4(),
         label: 'label',
-        maxLength: '255',
+        maxLength: 255,
     };
 
     render() {
