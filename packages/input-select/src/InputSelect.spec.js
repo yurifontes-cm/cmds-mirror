@@ -11,9 +11,7 @@ describe('InputSelect', () => {
                 label="Hello, is it me you're looking for?"
             >
                 <option>minutes</option>
-                <option selected={true}
-                    value="hours"
-                >
+                <option>
                     hours
                 </option>
                 <option>days</option>
@@ -32,9 +30,7 @@ describe('InputSelect', () => {
                 placeholderText="You should write something"
             >
                 <option>minutes</option>
-                <option selected={true}
-                    value="hours"
-                >
+                <option>
                     hours
                 </option>
                 <option>days</option>
