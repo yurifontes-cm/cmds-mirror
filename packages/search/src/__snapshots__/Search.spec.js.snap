@@ -6,7 +6,7 @@ exports[`Search should render button 1`] = `
 >
   <Search
     errorBlock={true}
-    id="f1abafc5-93e8-4e5e-9030-583aadb8655b"
+    id="c5591df2-34b2-42f0-ae3e-7023001a1728"
     label="Standard input"
     maxLength="255"
   >
@@ -18,7 +18,7 @@ exports[`Search should render button 1`] = `
       >
         <label
           className="cmds-g-visuallyhidden"
-          htmlFor="f1abafc5-93e8-4e5e-9030-583aadb8655b"
+          htmlFor="c5591df2-34b2-42f0-ae3e-7023001a1728"
         >
           Standard input
         </label>
@@ -49,7 +49,7 @@ exports[`Search should render button 1`] = `
             aria-describedby={null}
             aria-invalid={null}
             className="cmds-input cmds-search__input"
-            id="f1abafc5-93e8-4e5e-9030-583aadb8655b"
+            id="c5591df2-34b2-42f0-ae3e-7023001a1728"
             maxLength="255"
             type="text"
           />
