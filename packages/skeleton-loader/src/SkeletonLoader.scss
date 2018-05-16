@@ -1,0 +1,77 @@
+@import '~@cmds/css-internal/index';
+
+.cmds-skeleton-loader__section:not(:last-child) {
+    border-bottom: 1px solid $cmds-g-color-grey-200;
+    margin-bottom: rem($cmds-g-spacing-5x-large);
+    padding-bottom: rem($cmds-g-spacing-5x-large);
+}
+
+/**
+ * This selector is chained so that it overrides the :not in the above selector.
+ */
+
+.cmds-skeleton-loader__section.cmds-skeleton-loader__section--no-divider {
+    border-bottom: 0;
+    margin-bottom: 0;
+}
+
+.cmds-skeleton-loader__block:not(:last-child) {
+    margin-bottom: rem($cmds-g-spacing-x-large);
+}
+
+.cmds-skeleton-loader__item {
+    animation: shimmer 1s forwards infinite linear;
+    background-color: $cmds-g-color-grey-200;
+    background-image: linear-gradient(
+        to right,
+        $cmds-g-color-grey-100 0%,
+        $cmds-g-color-grey-200 20%,
+        $cmds-g-color-grey-100 40%,
+        $cmds-g-color-grey-100 100%
+    );
+    background-size: 300% 100%;
+    display: flex;
+    height: rem($cmds-g-spacing-small);
+    margin-bottom: rem($cmds-g-spacing-x-small);
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.cmds-skeleton-loader__item--spacing-large:not(:last-child) {
+    margin-bottom: rem($cmds-g-spacing-large);
+}
+
+.cmds-skeleton-loader__item-box {
+    border: 1px solid $cmds-g-color-grey-200;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 100% 0;
+    }
+
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+/**
+ * 1. Uses the root background colour.
+ * 2. Take up the remaining width.
+ */
+
+.cmds-skeleton-loader__item-mask {
+    background-color: $cmds-g-color-white; // [1]
+    flex-grow: 1; // [2]
+}
+
+.cmds-skeleton-loader__item--multi-masks .cmds-skeleton-loader__item-mask {
+    flex-grow: 0;
+    width: rem($cmds-g-spacing);
+
+    &:last-child {
+        margin-right: 0;
+    }
+}
