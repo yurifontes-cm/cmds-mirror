@@ -13,6 +13,18 @@
     margin: rem($cmds-g-spacing-large) 0 rem($cmds-g-spacing-large) rem($cmds-g-spacing-2x-large);
 }
 
-.cmds-numbered-list li {
+.cmds-numbered-list > li {
     padding-left: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-list .cmds-list,
+.cmds-list .cmds-numbered-list,
+.cmds-numbered-list .cmds-list,
+.cmds-numbered-list .cmds-numbered-list,  {
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+.cmds-numbered-list .cmds-numbered-list {
+    list-style-type: lower-alpha;
 }
