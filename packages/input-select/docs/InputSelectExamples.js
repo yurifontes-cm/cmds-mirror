@@ -1,5 +1,6 @@
 import React from 'react';
 import {InputSelect} from '../../input-select/src';
+import {Button} from '../../button/src';
 import {CodeBlock} from '../../website/src/components/CodeBlock';
 
 import '../src/InputSelect.scss';
@@ -147,6 +148,59 @@ const InputSelectExamples = () => (
                     <option>fantasy</option>
                     <option>caught in a landslide</option>
                 </InputSelect>
+            </div>
+        </div>
+
+        <div>
+            <div className="doc-o-container">
+                <input className="c-codeblock-action"
+                    id="button"
+                    type="checkbox"
+                />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">With button</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="button"
+                        >
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<div className="cmds-grid cmds-grid--fluid">
+    <InputSelect
+        label="With button"
+        selectPlaceHolderText="Please..."
+        defaultValue=""
+    >
+        <option>is this</option>
+        <option>real life</option>
+        <option>is this just</option>
+        <option>fantasy</option>
+        <option>caught in a landslide</option>
+    </InputSelect>
+    <Button>Search</Button>
+</div>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <div className="cmds-grid cmds-grid--fluid">
+                    <InputSelect
+                        label="With button"
+                        selectPlaceHolderText="Please..."
+                        defaultValue=""
+                    >
+                        <option>is this</option>
+                        <option>real life</option>
+                        <option>is this just</option>
+                        <option>fantasy</option>
+                        <option>caught in a landslide</option>
+                    </InputSelect>
+                    <Button>Search</Button>
+                </div>
             </div>
         </div>
     </React.Fragment>

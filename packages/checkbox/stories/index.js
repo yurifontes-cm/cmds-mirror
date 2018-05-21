@@ -44,4 +44,19 @@ storiesOf('Checkbox', module)
             id="description"
             label="Chocolate"
         />
+    ))
+    .add('required', () => (
+        <Checkbox description="A hauntingly beautiful flavour that will melt in your mouth"
+            id="description"
+            label="Chocolate"
+            required={true}
+        />
+    ))
+    .add('required star', () => (
+        <Checkbox description="A hauntingly beautiful flavour that will melt in your mouth"
+            id="description"
+            label="Chocolate"
+            required={false}
+            requiredStar={true}
+        />
     ));

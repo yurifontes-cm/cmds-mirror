@@ -1,7 +1,9 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Input should render correctly 1`] = `
-<div>
+<div
+  className="cmds-input__wrapper"
+>
   <label
     className="cmds-label"
     htmlFor="yep"
@@ -21,7 +23,9 @@ exports[`Input should render correctly 1`] = `
 `;
 
 exports[`Input should render disabled 1`] = `
-<div>
+<div
+  className="cmds-input__wrapper"
+>
   <label
     className="cmds-label"
     htmlFor="oops"
@@ -41,8 +45,101 @@ exports[`Input should render disabled 1`] = `
 </div>
 `;
 
+exports[`Input should render focussed 1`] = `
+<div
+  className="cmds-input__wrapper"
+>
+  <label
+    className="cmds-label"
+    htmlFor="yep"
+  >
+    Standard with placeholder
+     
+  </label>
+  <input
+    aria-describedby={null}
+    aria-invalid={null}
+    autoFocus={true}
+    className="cmds-input"
+    id="yep"
+    maxLength="255"
+    placeholder="wat"
+    type="text"
+  />
+</div>
+`;
+
+exports[`Input should render with a button 1`] = `
+Array [
+  <Input
+    errorBlock={true}
+    id="input-required"
+    label="Your alias"
+    maxLength="255"
+    required={true}
+    showRequiredStar={true}
+    type="text"
+  >
+    <div
+      className="cmds-input__wrapper"
+    >
+      <label
+        className="cmds-label"
+        htmlFor="input-required"
+      >
+        Your alias
+         
+        <span
+          className="cmds-input-help-text--error"
+        >
+          *
+        </span>
+      </label>
+      <input
+        aria-describedby={null}
+        aria-invalid={null}
+        className="cmds-input"
+        id="input-required"
+        maxLength="255"
+        required={true}
+        type="text"
+      />
+    </div>
+  </Input>,
+  <t
+    appearance="primary"
+    isDisabled={false}
+    isIconOnly={false}
+  >
+    <button
+      aria-disabled={null}
+      aria-label={null}
+      className="cmds-button cmds-button--primary"
+      disabled={false}
+      href={null}
+      role={null}
+      tabIndex={null}
+      target={null}
+    >
+      <span
+        className="cmds-button__inner"
+      >
+        <span
+          className="cmds-button__text"
+          key="0"
+        >
+          Search
+        </span>
+      </span>
+    </button>
+  </t>,
+]
+`;
+
 exports[`Input should render with a description 1`] = `
-<div>
+<div
+  className="cmds-input__wrapper"
+>
   <label
     className="cmds-label"
     htmlFor="wat"
@@ -51,23 +148,25 @@ exports[`Input should render with a description 1`] = `
      
   </label>
   <input
-    aria-describedby="wat-helper"
+    aria-describedby="wat-hint"
     aria-invalid={null}
     className="cmds-input"
     id="wat"
     maxLength="255"
     type="text"
   />
-  <FormHint
+  <t
     block={true}
     description="Write in the input"
-    id="wat-helper"
+    id="wat-hint"
   />
 </div>
 `;
 
 exports[`Input should render with a hidden label 1`] = `
-<div>
+<div
+  className="cmds-input__wrapper"
+>
   <label
     className="cmds-g-visuallyhidden cmds-label"
     htmlFor="hide"
@@ -87,7 +186,9 @@ exports[`Input should render with a hidden label 1`] = `
 `;
 
 exports[`Input should render with a placeholder 1`] = `
-<div>
+<div
+  className="cmds-input__wrapper"
+>
   <label
     className="cmds-label"
     htmlFor="yep"
@@ -107,8 +208,38 @@ exports[`Input should render with a placeholder 1`] = `
 </div>
 `;
 
+exports[`Input should render with a required attribute and star 1`] = `
+<div
+  className="cmds-input__wrapper"
+>
+  <label
+    className="cmds-label"
+    htmlFor="required"
+  >
+    Required
+     
+    <span
+      className="cmds-input-help-text--error"
+    >
+      *
+    </span>
+  </label>
+  <input
+    aria-describedby={null}
+    aria-invalid={null}
+    className="cmds-input"
+    id="required"
+    maxLength="255"
+    required={true}
+    type="text"
+  />
+</div>
+`;
+
 exports[`Input should show an error 1`] = `
-<div>
+<div
+  className="cmds-input__wrapper"
+>
   <label
     className="cmds-label"
     htmlFor="wat"
@@ -117,17 +248,17 @@ exports[`Input should show an error 1`] = `
      
   </label>
   <input
-    aria-describedby="wat-helper"
+    aria-describedby="wat-hint"
     aria-invalid={true}
     className="cmds-input is-invalid"
     id="wat"
     maxLength="255"
     type="text"
   />
-  <FormHint
+  <t
     block={true}
     errorMessage="Uh oh! Spaghettio"
-    id="wat-helper"
+    id="wat-hint"
     isInvalid={true}
   />
 </div>

@@ -1,6 +1,7 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {InputSelect} from './InputSelect';
+import {Button} from '../../Button';
 
 describe('InputSelect', () => {
     it('render correctly', () => {
@@ -10,9 +11,7 @@ describe('InputSelect', () => {
                 label="Hello, is it me you're looking for?"
             >
                 <option>minutes</option>
-                <option selected={true}
-                    value="hours"
-                >
+                <option>
                     hours
                 </option>
                 <option>days</option>
@@ -31,9 +30,7 @@ describe('InputSelect', () => {
                 placeholderText="You should write something"
             >
                 <option>minutes</option>
-                <option selected={true}
-                    value="hours"
-                >
+                <option>
                     hours
                 </option>
                 <option>days</option>
@@ -76,6 +73,28 @@ describe('InputSelect', () => {
                 <option>fantasy</option>
                 <option>caught in a landslide</option>
             </InputSelect>
+        );
+
+        expect(testComponent).toMatchSnapshot();
+    });
+
+    it('render with button', () => {
+        const testComponent = mount(
+            <div className="cmds-grid cmds-grid--fluid">
+                <InputSelect
+                    label="With button"
+                    selectPlaceHolderText="Please..."
+                    defaultValue=""
+                    id="test2"
+                >
+                    <option>is this</option>
+                    <option>real life</option>
+                    <option>is this just</option>
+                    <option>fantasy</option>
+                    <option>caught in a landslide</option>
+                </InputSelect>
+                <Button>Search</Button>
+            </div>
         );
 
         expect(testComponent).toMatchSnapshot();

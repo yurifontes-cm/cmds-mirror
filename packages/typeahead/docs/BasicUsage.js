@@ -1,5 +1,6 @@
 import React from 'react';
 import {Typeahead} from '../../typeahead/src';
+import {Button} from '../../button/src';
 import {CodeBlock} from '../../website/src/components/CodeBlock';
 
 const names = ['jimmy', 'bob', 'john'];
@@ -152,6 +153,40 @@ const BasicUsage = () => (
                     items={names}
                     items={['jimmy', 'bob', 'john']}
                 />
+            </div>
+        </div>
+
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="button" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">With button</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="button">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Typeahead hideLabel={true}
+    items={names}
+    onChange={() => {}}
+    onSelect={() => {}}
+/>
+<Button>Search</Button>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <div className="cmds-grid cmds-grid--fluid">
+                    <Typeahead hideLabel={true}
+                        items={names}
+                        onChange={() => {}}
+                        onSelect={() => {}}
+                    />
+                    <Button>Search</Button>
+                </div>
             </div>
         </div>
     </React.Fragment>

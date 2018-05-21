@@ -100,7 +100,7 @@ class EditInline extends PureComponent {
         /**
          * Specifies the minimum width of the text input.
          */
-        minWidth: PropTypes.number,
+        minWidth: PropTypes.string,
         /**
          * Specify a function for the cancel action.
          */

@@ -1,0 +1,3 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Toggle should render \`c-toggle\` class 1`] = `"c-toggle"`;

@@ -35,7 +35,7 @@ class Search extends PureComponent {
         errorBlock: true,
         id: uuid.v4(),
         label: 'label',
-        maxLength: '255',
+        maxLength: 255,
     };
 
     render() {
@@ -52,7 +52,7 @@ class Search extends PureComponent {
         };
 
         return (
-            <div>
+            <div className="cmds-input__wrapper">
                 <div
                     className={classNames(
                         {

@@ -1,6 +1,6 @@
 {
     "name": "@cmds/input-select",
-    "version": "1.0.1",
+    "version": "1.0.3",
     "description": "",
     "main": "dist",
     "scripts": {

@@ -5,6 +5,7 @@ import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
 import {InputSelect} from '../src/index.js';
+import {Button} from '../../button/src/index.js';
 import 'cm-polyfill';
 import '../../../storybook/common.scss';
 
@@ -60,5 +61,24 @@ storiesOf('InputSelect', module).add('Disabled', () => (
             <option>fantasy</option>
             <option>caught in a landslide</option>
         </InputSelect>
+    </div>
+));
+
+storiesOf('InputSelect', module).add('With button', () => (
+    <div style={{padding: '2rem'}}>
+        <div className="cmds-grid cmds-grid--fluid">
+            <InputSelect
+                label="With button"
+                selectPlaceHolderText="Please..."
+                defaultValue=""
+            >
+                <option>is this</option>
+                <option>real life</option>
+                <option>is this just</option>
+                <option>fantasy</option>
+                <option>caught in a landslide</option>
+            </InputSelect>
+            <Button>Search</Button>
+        </div>
     </div>
 ));

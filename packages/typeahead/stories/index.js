@@ -5,6 +5,7 @@ import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 import 'cm-polyfill';
 import {Typeahead} from '../src/Typeahead';
+import {Button} from '../../button/src/index.js';
 import '../../../storybook/common.scss';
 
 storiesOf('Typeahead', module)
@@ -41,5 +42,22 @@ storiesOf('Typeahead', module)
                 items={['jimmy', 'bob', 'john']}
                 onClick={action('clicked')}
             />
+        </div>
+    ))
+    .add('With button', () => (
+        <div>
+            <div className="cmds-grid cmds-grid--fluid">
+                <Typeahead
+                    hideLabel={true}
+                    items={['jimmy', 'bob', 'john']}
+                    onChange={() => {}}
+                    onClick={action('clicked')}
+                    onSelect={selected => {
+                        action('selected: ' + selected);
+                    }}
+                />
+                <Button>Search</Button>
+            </div>
+            <br />
         </div>
     ));

@@ -1,6 +1,6 @@
 import React, {PureComponent} from 'react';
+import { ColorPalette } from './ColorPalette';
 import './Color.scss';
-// import '../../../../css-internal/index.scss';
 
 class Color extends PureComponent {
     constructor(props) {
@@ -232,70 +232,16 @@ class Color extends PureComponent {
         ];
     }
 
-    getHexToRgb = hex => {
-        const result = this.hexToRgb(hex);
-
-        return `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}, 1`;
-    };
-
-    hexToRgb = hex => {
-        // Expand shorthand form (e.g. "03F") to full form (e.g. "0033FF")
-        const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
-
-        // eslint-disable-next-line
-        let hexFull = hex.replace(shorthandRegex, (m, r, g, b) => {
-            return r + r + g + g + b + b;
-        });
-
-        // eslint-disable-next-line
-        let result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hexFull);
-
-        return result;
-    };
-
-    hexToHsl = hex => {
-        const result = this.hexToRgb(hex);
-
-        let r = parseInt(result[1], 16);
-        let g = parseInt(result[2], 16);
-        let b = parseInt(result[3], 16);
-
-        r /= 255, g /= 255, b /= 255;
-
-        const max = Math.max(r, g, b);
-        const min = Math.min(r, g, b);
-        let h, s, l = (max + min) / 2;
-
-        if (max === min) {
-            h = s = 0;
-        } else {
-            const d = max - min;
-
-            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-
-            switch (max) {
-                case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-                case g: h = (b - r) / d + 2; break;
-                case b: h = (r - g) / d + 4; break;
-                default: console.log('Something went wrong');
-            }
-
-            h /= 6;
-        }
-
-        return `${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%, 1`;
-    };
-
     render() {
         return (
             <div className="doc-o-content">
-                <div className="doc-o-container">
+                <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Color</h1>
                     <p>
                         The number scale works like the standard typography numbering system, lower numbers represent lighter
                         shades of the colour, with the higher numbers representing the darker shades.
                     </p>
-                    <ul class="doc-margin-paragraph">
+                    <ul className="doc-margin-paragraph">
                         <li>
                             <strong>50</strong> - The lightiest of lights
                         </li>
@@ -327,6 +273,22 @@ class Color extends PureComponent {
                             <strong>900</strong> – Ultra-dark
                         </li>
                     </ul>
+
+                    <h2>Accessibility - Contrast Ratio</h2>
+                    <p>
+                        <strong><a href="https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html#larger-scaledef"
+                            target="_blank"
+                        >WCAG 2.0</a> level AA</strong> requires a contrast ratio of at least <em>4.5:1</em> for normal text and <em>3:1</em> for large text.
+                    </p>
+                    <p>
+                        <strong>Level AAA</strong> requires a contrast ratio of at least <em>7:1</em> for normal text and <em>4.5:1</em> for large text.
+                    </p>
+                    <p>
+                        Large text is defined as 14 point (typically 18.66px) and bold or larger, or 18 point (typically 24px) or larger.
+                    </p>
+                    <p>
+                        To switch the color between the background and foreground, click on the color area for each color palette.
+                    </p>
                 </div>
 
                 <div className="doc-o-container doc-o-container--wider">
@@ -335,34 +297,9 @@ class Color extends PureComponent {
                             <h2 className="doc-h2">{color.name}</h2>
                             <ul className="c-color">
                                 {color.colors.map(colorVal => (
-                                    <li className="c-color__item">
-                                        <div className="c-color__box"
-                                            style={{backgroundColor: `#${colorVal.hex}`}}
-                                        />
-                                        <div className="c-color__details">
-                                            <ul className="c-color__details-list">
-                                                <li>
-                                                    <div className="c-color__label">SASS Variable</div>
-                                                    <div>
-                                                        $cmds-g-color-{color.sass}
-                                                        {colorVal.code && <span>-{colorVal.code}</span>}
-                                                    </div>
-                                                </li>
-                                                <li>
-                                                    <div className="c-color__label">HEX</div>
-                                                    <div>#{colorVal.hex}</div>
-                                                </li>
-                                                <li>
-                                                    <div className="c-color__label">RGBa</div>
-                                                    <div>{this.getHexToRgb(colorVal.hex)}</div>
-                                                </li>
-                                                <li>
-                                                    <div className="c-color__label">HSLa</div>
-                                                    <div>{this.hexToHsl(colorVal.hex)}</div>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </li>
+                                    <ColorPalette colorSass={color.sass}
+                                        colorVal={colorVal}
+                                    />
                                 ))}
                             </ul>
                         </React.Fragment>
