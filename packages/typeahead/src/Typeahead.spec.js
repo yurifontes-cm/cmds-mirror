@@ -1,7 +1,6 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Typeahead} from './Typeahead';
-import {Button} from '../../Button';
 
 describe('Typeahead', () => {
     function mountTypeahead(props) {
