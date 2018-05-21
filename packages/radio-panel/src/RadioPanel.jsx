@@ -57,7 +57,7 @@ class RadioPanel extends PureComponent {
                 className={classList}
             >
                 <input
-                    className="cmds-radio-panel__input"
+                    className="cmds-radio-panel__input cmds-g-visuallyhidden"
                     defaultChecked={defaultChecked}
                     id={id}
                     name={groupName}
