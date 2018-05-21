@@ -28,6 +28,7 @@
         "uuid": "^3.2.1"
     },
     "devDependencies": {
+        "@cmds/button": "^4.1.0",
         "@cmds/css-internal": "*"
     },
     "peerDependencies": {
