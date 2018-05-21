@@ -1,5 +1,92 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Search should render button 1`] = `
+<div
+  className="cmds-grid cmds-grid--fluid"
+>
+  <Search
+    errorBlock={true}
+    id="searchbutton"
+    label="Standard input"
+    maxLength={255}
+  >
+    <div
+      className="cmds-input__wrapper"
+    >
+      <div
+        className="cmds-search"
+      >
+        <label
+          className="cmds-g-visuallyhidden"
+          htmlFor="searchbutton"
+        >
+          Standard input
+        </label>
+        <t
+          className="cmds-search__icon"
+        >
+          <t
+            className="cmds-search__icon"
+            color="currentColor"
+            size="16"
+            viewBox="0 0 32 32"
+          >
+            <svg
+              aria-hidden="true"
+              className="cmds-icon cmds-icon--size-16 cmds-search__icon"
+              fill="currentColor"
+              viewBox="0 0 32 32"
+            >
+              <path
+                d="M24 23.543l-4.356-4.356c.875-1.168 1.4-2.614 1.4-4.186 0-3.865-3.135-7-7-7s-7 3.135-7 7 3.133 7 7 7c1.57 0 3.017-.524 4.185-1.398l4.355 4.356L24 23.543zM9.043 15c0-2.757 2.243-5 5-5s5 2.243 5 5-2.243 5-5 5-5-2.243-5-5z"
+                fillRule="evenodd"
+              />
+            </svg>
+          </t>
+        </t>
+        <div>
+          <input
+            aria-describedby={null}
+            aria-invalid={null}
+            className="cmds-input cmds-search__input"
+            id="searchbutton"
+            maxLength={255}
+            type="text"
+          />
+        </div>
+      </div>
+    </div>
+  </Search>
+  <t
+    appearance="primary"
+    isDisabled={false}
+    isIconOnly={false}
+  >
+    <button
+      aria-disabled={null}
+      aria-label={null}
+      className="cmds-button cmds-button--primary"
+      disabled={false}
+      href={null}
+      role={null}
+      tabIndex={null}
+      target={null}
+    >
+      <span
+        className="cmds-button__inner"
+      >
+        <span
+          className="cmds-button__text"
+          key="0"
+        >
+          Search
+        </span>
+      </span>
+    </button>
+  </t>
+</div>
+`;
+
 exports[`Search should render correctly 1`] = `
 <div
   className="cmds-input__wrapper"
