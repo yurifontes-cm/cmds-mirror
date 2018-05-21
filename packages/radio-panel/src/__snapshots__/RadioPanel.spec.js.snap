@@ -12,7 +12,7 @@ exports[`RadioPanel should render 1`] = `
     className="cmds-radio-panel"
   >
     <input
-      className="cmds-radio-panel__input"
+      className="cmds-radio-panel__input cmds-g-visuallyhidden"
       defaultChecked={false}
       id="choice"
       name="story"
