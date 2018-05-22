@@ -1,0 +1,56 @@
+@import '~@cmds/css-internal/index';
+
+/**
+ *  ChartLegend
+ */
+
+.cmds-chart-legend {
+    color: $cmds-g-color-grey-700;
+    display: flex; // [1]
+    font-size: rem($cmds-g-font-size-small);
+}
+
+.cmds-chart-legend--stacked {
+    display: block;
+}
+
+.cmds-chart-legend__item {
+    align-items: center;
+    display: flex;
+    line-height: 1;
+
+    &:not(:first-child) {
+        margin-left: rem($cmds-g-spacing);
+    }
+}
+
+.cmds-chart-legend--stacked .cmds-chart-legend__item {
+    margin-bottom: rem($cmds-g-spacing-small);
+    margin-left: 0;
+}
+
+.cmds-chart-legend__item::before {
+    background-color: $cmds-g-color-blue-100;
+    border-radius: rem(3);
+    content: '';
+    display: block;
+    height: rem($cmds-g-spacing-small);
+    margin-right: rem($cmds-g-spacing-x-small - 2);
+    width: rem($cmds-g-spacing-small);
+}
+
+.cmds-chart-legend__item--shade-300::before {
+    background-color: $cmds-g-color-blue-300;
+}
+
+.cmds-chart-legend__item--shade-500::before {
+    background-color: $cmds-g-color-blue-500;
+}
+
+.cmds-chart-legend__item--shade-700::before {
+    background-color: $cmds-g-color-blue-700;
+}
+
+.cmds-chart-legend__item--shade-900::before {
+    background-color: $cmds-g-color-blue-900;
+}
