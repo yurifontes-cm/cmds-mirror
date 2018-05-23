@@ -21,11 +21,11 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/css-internal": "*",
-        "@cmds/form-hint": "^2.0.0",
-        "@cmds/icon": "^3.0.2",
-        "@cmds/input": "^2.0.0",
-        "prop-types": "^15.6.0"
+        "@cmds/css-internal": "^1.0.2",
+        "@cmds/form-hint": "^2.0.2",
+        "@cmds/icon": "^3.5.0",
+        "@cmds/input": "^2.1.6",
+        "prop-types": "^15.6.1"
     },
     "peerDependencies": {
         "react": "^16.0.0"
