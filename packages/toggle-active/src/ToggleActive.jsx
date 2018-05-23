@@ -6,28 +6,37 @@ class ToggleActive extends PureComponent {
         /** Takes a child component to provide state
          * and the function to.
          */
-        children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]),
+        children: PropTypes.func,
     };
 
     constructor() {
         super();
         this.state = {
-            isActive: false,
+            activeKey: {
+                default: true,
+            },
         };
     }
 
-    toggleActive = () => {
-        this.setState(currentState => ({
-            isActive: !currentState.isActive,
-        }));
+    toggleActive = (activeKey = 'default', defaultActive = false) => () => {
+        this.setState(currentState => {
+
+            const isCurrentActive = currentState.activeKey[activeKey];
+
+            return {
+                activeKey: {
+                    [activeKey]: defaultActive && isCurrentActive ? true : !isCurrentActive,
+                },
+            };
+        });
     };
 
     render() {
         const {children: render} = this.props;
-        const {isActive} = this.state;
+        const {activeKey} = this.state;
 
         return render({
-            isActive,
+            activeKey,
             toggleActive: this.toggleActive,
         });
     }

@@ -1,5 +1,58 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`ToggleActive should allow for an always on mode 1`] = `
+<ToggleActive>
+  <div>
+    <div>
+      <button
+        onClick={[Function]}
+        style={
+          Object {
+            "background": "#333",
+            "border": "1px solid #fff",
+            "color": "#fff",
+            "padding": "1rem",
+          }
+        }
+      >
+        Toggle one
+      </button>
+      <button
+        onClick={[Function]}
+        style={
+          Object {
+            "background": "#333",
+            "border": "1px solid #fff",
+            "color": "#fff",
+            "padding": "1rem",
+          }
+        }
+      >
+        Toggle two
+      </button>
+      <button
+        onClick={[Function]}
+        style={
+          Object {
+            "background": "#333",
+            "border": "1px solid #fff",
+            "color": "#fff",
+            "padding": "1rem",
+          }
+        }
+      >
+        Toggle three
+      </button>
+    </div>
+    <div>
+      <div>
+        One
+      </div>
+    </div>
+  </div>
+</ToggleActive>
+`;
+
 exports[`ToggleActive should work 1`] = `
 <ToggleActive>
   <div>
@@ -9,11 +62,65 @@ exports[`ToggleActive should work 1`] = `
         Object {
           "background": "#333",
           "color": "#fff",
+          "padding": "1rem",
         }
       }
     >
       Toggle
     </button>
+  </div>
+</ToggleActive>
+`;
+
+exports[`ToggleActive should work with multiple items 1`] = `
+<ToggleActive>
+  <div>
+    <div>
+      <button
+        onClick={[Function]}
+        style={
+          Object {
+            "background": "#333",
+            "border": "1px solid #fff",
+            "color": "#fff",
+            "padding": "1rem",
+          }
+        }
+      >
+        Toggle one
+      </button>
+      <button
+        onClick={[Function]}
+        style={
+          Object {
+            "background": "#333",
+            "border": "1px solid #fff",
+            "color": "#fff",
+            "padding": "1rem",
+          }
+        }
+      >
+        Toggle two
+      </button>
+      <button
+        onClick={[Function]}
+        style={
+          Object {
+            "background": "#333",
+            "border": "1px solid #fff",
+            "color": "#fff",
+            "padding": "1rem",
+          }
+        }
+      >
+        Toggle three
+      </button>
+    </div>
+    <div>
+      <div>
+        One
+      </div>
+    </div>
   </div>
 </ToggleActive>
 `;
