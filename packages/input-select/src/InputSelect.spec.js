@@ -1,7 +1,7 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {InputSelect} from './InputSelect';
-import {Button} from '../../Button';
+import {Button} from '@cmds/button';
 
 describe('InputSelect', () => {
     it('render correctly', () => {
@@ -82,10 +82,10 @@ describe('InputSelect', () => {
         const testComponent = mount(
             <div className="cmds-grid cmds-grid--fluid">
                 <InputSelect
-                    id="test"
                     label="With button"
                     selectPlaceHolderText="Please..."
                     defaultValue=""
+                    id="test2"
                 >
                     <option>is this</option>
                     <option>real life</option>

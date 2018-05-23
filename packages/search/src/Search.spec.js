@@ -1,7 +1,7 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Search} from './Search';
-import {Button} from '../../Button';
+import {Button} from '@cmds/button';
 
 describe('Search', () => {
     it('should render correctly', () => {
@@ -13,7 +13,7 @@ describe('Search', () => {
     it('should render button', () => {
         const testComponent = mount(
             <div className="cmds-grid cmds-grid--fluid">
-                <Search id="searchbutton" label="Standard input" />
+                <Search label="Standard input" id="searchbutton" />
                 <Button>Search</Button>
             </div>
         );
