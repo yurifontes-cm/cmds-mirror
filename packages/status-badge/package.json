@@ -1,0 +1,32 @@
+{
+    "name": "@cmds/status-badge",
+    "version": "0.1.0",
+    "description": "",
+    "main": "dist",
+    "scripts": {
+        "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "prepublish": "cd ../.. && npm run prepub @cmds/status-badge",
+        "storybook": "cd ../../ && npm run storybook status-badge",
+        "build-storybook": "build-storybook"
+    },
+    "files": [
+        "dist"
+    ],
+    "cmds:component": "status-badge",
+    "webpack:entry": "src/index.js",
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "@cm-utils/is-nil": "^1.0.2",
+        "@cmds/css-internal": "*",
+        "@cmds/tooltip": "^1.0.0",
+        "prop-types": "^15.6.0"
+    },
+    "peerDependencies": {
+        "react": "^16.0.0"
+    }
+}

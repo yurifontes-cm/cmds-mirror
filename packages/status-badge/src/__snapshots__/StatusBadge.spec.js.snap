@@ -1,0 +1,88 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`StatusBadge should show result and status 1`] = `
+<strong
+  className="cmds-status-badge cmds-status-badge--positive cmds-status-badge--empty"
+>
+  <span
+    aria-hidden="true"
+    className="cmds-status-badge__inner"
+  >
+    <span
+      aria-hidden="true"
+    >
+      <t
+        cssControlled={true}
+        id="help-tip"
+        position="bottom-center"
+      >
+        <span>
+           
+          +
+        </span>
+        <div>
+          Not enough data to compare
+        </div>
+      </t>
+    </span>
+  </span>
+</strong>
+`;
+
+exports[`StatusBadge should show status and value 1`] = `
+<strong
+  className="cmds-status-badge cmds-status-badge--positive"
+>
+  <span
+    aria-hidden="true"
+    className="cmds-status-badge__inner"
+  >
+    <React.Fragment>
+      <span
+        className="cmds-g-visuallyhidden"
+      >
+        positive
+         change 
+      </span>
+      <span
+        aria-hidden="true"
+      >
+        —
+      </span>
+      <span>
+        3.5
+        %
+      </span>
+    </React.Fragment>
+  </span>
+</strong>
+`;
+
+exports[`StatusBadge should work 1`] = `
+<strong
+  className="cmds-status-badge cmds-status-badge--neutral cmds-status-badge--empty"
+>
+  <span
+    aria-hidden="true"
+    className="cmds-status-badge__inner"
+  >
+    <span
+      aria-hidden="true"
+    >
+      <t
+        cssControlled={true}
+        id="help-tip"
+        position="bottom-center"
+      >
+        <span>
+           
+          —
+        </span>
+        <div>
+          Not enough data to compare
+        </div>
+      </t>
+    </span>
+  </span>
+</strong>
+`;

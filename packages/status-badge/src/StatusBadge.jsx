@@ -1,0 +1,90 @@
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import './StatusBadge.scss';
+import {Tooltip} from '@cmds/tooltip';
+import {isNil} from '@cm-utils/is-nil';
+
+const STATUS_SYMBOL = {
+    reduction: '–',
+    neutral: '—',
+    growth: '+',
+};
+
+const CHANGE_TEXT = {
+    negative: 'negative',
+    neutral: 'no',
+    positive: 'positive',
+};
+
+/**
+ * A label that displays positive or negative status with the option for a numeric value.
+ */
+class StatusBadge extends PureComponent {
+    static propTypes = {
+        /**
+         * What type of change the result suggests.
+         */
+        result: PropTypes.oneOf([
+            'growth',
+            'reduction',
+        ]),
+        /**
+         * What type of change the result suggests.
+         */
+        status: PropTypes.oneOf([
+            'negative',
+            'neutral',
+            'positive',
+        ]),
+        /**
+         * The value of the growth or reduction, if any.
+         */
+        value: PropTypes.number,
+    };
+
+    static defaultProps = {
+        status: 'neutral',
+    };
+
+    render() {
+        const {
+            result = 'neutral',
+            status,
+            value,
+        } = this.props;
+
+        const valueDefined = !isNil(value);
+
+        return (
+            <strong
+                className={classNames({
+                    'cmds-status-badge': true,
+                    [`cmds-status-badge--${status}`]: true,
+                    'cmds-status-badge--empty': !valueDefined,
+                })}
+            >
+                <span aria-hidden="true"
+                    className="cmds-status-badge__inner"
+                >
+                    {valueDefined ? (
+                        <React.Fragment>
+                            <span className="cmds-g-visuallyhidden">{CHANGE_TEXT[status]} change </span>
+                            <span aria-hidden="true">{STATUS_SYMBOL[result]}</span>
+                            <span>{value}%</span>
+                        </React.Fragment>
+                    ) : (
+                        <span aria-hidden="true">
+                            <Tooltip id="help-tip">
+                                <span> {STATUS_SYMBOL[result]}</span>
+                                <div>Not enough data to compare</div>
+                            </Tooltip>
+                        </span>
+                    )}
+                </span>
+            </strong>
+        );
+    }
+}
+
+export {StatusBadge};

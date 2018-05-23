@@ -1,0 +1,41 @@
+@import '~@cmds/css-internal/index';
+@import '~@cmds/tooltip/dist/component';
+
+/**
+ *  StatusBadge
+ */
+
+
+.cmds-status-badge {
+    font-size: rem(12);
+    font-weight: $cmds-g-font-weight-normal;
+    line-height: 1;
+}
+
+.cmds-status-badge__inner {
+    align-items: center;
+    border-radius: 2px;
+    display: inline-flex;
+    justify-content: space-between;
+    min-width: rem(55);
+    padding: rem(4);
+}
+
+.cmds-status-badge--empty .cmds-status-badge__inner {
+    justify-content: center;
+}
+
+.cmds-status-badge--neutral .cmds-status-badge__inner {
+    background-color: $cmds-g-color-grey-200;
+    color: $cmds-g-color-grey-900;
+}
+
+.cmds-status-badge--negative .cmds-status-badge__inner {
+    background-color: $cmds-g-color-red-100;
+    color: $cmds-g-color-red-900;
+}
+
+.cmds-status-badge--positive .cmds-status-badge__inner {
+    background-color: $cmds-g-color-green-100;
+    color: $cmds-g-color-green-900;
+}

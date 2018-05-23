@@ -1,0 +1,278 @@
+import React from 'react';
+import {StatusBadge} from '../../status-badge/src';
+import {CodeBlock} from '../../website/src/components/CodeBlock';
+import '../../css-global/src/index.scss';
+import '../src/StatusBadge.scss';
+
+const StatusBadgeStyles = () => (
+    <React.Fragment>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Default</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="default">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<StatusBadge />`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <StatusBadge />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="neutral" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Neutral with value</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="neutral">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<StatusBadge value="0.0" />`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <StatusBadge value="0.0" />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="positive-growth" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Positive growth</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="positive-growth">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<StatusBadge
+    result="growth"
+    status="positive"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <StatusBadge
+                    result="growth"
+                    status="positive"
+                />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="positive-reduction" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Positive reduction</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="positive-reduction">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<StatusBadge
+    result="reduction"
+    status="positive"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <StatusBadge
+                    result="reduction"
+                    status="positive"
+                />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="positive-growth-value" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Positive with growth value</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="positive-growth-value">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<StatusBadge
+    result="growth"
+    status="positive"
+    value="16.4"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <StatusBadge
+                    result="growth"
+                    status="positive"
+                    value="16.4"
+                />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="positive-reduction-value" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Positive with reduction value</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="positive-reduction-value">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<StatusBadge
+    result="reduction"
+    status="positive"
+    value="32.2"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <StatusBadge
+                    result="reduction"
+                    status="positive"
+                    value="32.2"
+                />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="negative-growth" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Negative growth</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="negative-growth">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<StatusBadge
+    result="growth"
+    status="negative"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <StatusBadge
+                    result="growth"
+                    status="negative"
+                />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="negative-reduction" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Negative reduction</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="negative-reduction">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<StatusBadge
+    result="reduction"
+    status="negative"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <StatusBadge
+                    result="reduction"
+                    status="negative"
+                />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="negative-growth-value" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Negative with growth value</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="negative-growth-value">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<StatusBadge
+    result="growth"
+    status="negative"
+    value="24.6"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <StatusBadge
+                    result="growth"
+                    status="negative"
+                    value="24.6"
+                />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input type="checkbox" className="c-codeblock-action" id="negative-reduction-value" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Negative with reduction value</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger" htmlFor="negative-reduction-value">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<StatusBadge
+    result="reduction"
+    status="negative"
+    value="8.6"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <StatusBadge
+                    result="reduction"
+                    status="negative"
+                    value="8.6"
+                />
+            </div>
+        </div>
+    </React.Fragment>
+);
+
+export {StatusBadgeStyles};

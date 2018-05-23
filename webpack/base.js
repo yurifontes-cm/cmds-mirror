@@ -8,6 +8,8 @@ const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
+    src: path.join(process.cwd(), 'src'),
+    modules: path.join(process.cwd(), 'node_modules'),
 };
 
 module.exports = function(env = 'dev') {
@@ -35,7 +37,11 @@ module.exports = function(env = 'dev') {
                             },
                         },
                     ],
-                    exclude: [/node_modules/],
+                    include: [
+                        paths.src, 
+                        `${paths.modules}/@cm-utils`,
+                        `${paths.modules}/@cmds`
+                    ],
                 },
                 {
                     test: /\.(ttf|eot|woff|woff2)$/,
@@ -124,7 +130,7 @@ module.exports = function(env = 'dev') {
                     warnings: false,
                 },
             }),
-            new webpack.optimize.ModuleConcatenationPlugin()
+            new webpack.optimize.ModuleConcatenationPlugin(),
         ],
     };
 };

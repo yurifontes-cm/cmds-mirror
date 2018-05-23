@@ -72,6 +72,7 @@
     ]
   },
   "dependencies": {
+    "@cm-utils/is-nil": "^1.0.2",
     "@cmds/css-global": "^7.1.0",
     "@cmds/css-internal": "^1.0.1",
     "@cmds/form-hint": "^2.0.0",
@@ -144,6 +145,7 @@
     "style-loader": "^0.19.0",
     "stylelint": "^8.3.1",
     "stylelint-config-cm": "^1.0.4",
+    "uglifyjs-webpack-plugin": "^1.2.2",
     "webpack": "^3.10.0",
     "webpack-bundle-analyzer": "^2.9.1",
     "webpack-config-utils": "^2.3.0",

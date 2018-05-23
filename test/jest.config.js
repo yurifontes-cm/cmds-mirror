@@ -1,5 +1,6 @@
 const cwd = process.cwd();
 
+console.log('what is the cwd', cwd);
 module.exports = {
     rootDir: cwd,
     globals: {
@@ -8,7 +9,7 @@ module.exports = {
     moduleNameMapper: {
         '^.+\\.(css|less|scss)$': 'identity-obj-proxy',
     },
+    transformIgnorePatterns: ['/.+/.+/node_modules/(?!(@cm-utils/.+/.*?\\.js$))'],
     setupTestFrameworkScriptFile: '../../test/testSetup.js',
-    // "testResultsProcessor": "jest-teamcity-reporter",
     snapshotSerializers: ['enzyme-to-json/serializer'],
 };

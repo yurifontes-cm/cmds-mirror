@@ -1,0 +1,103 @@
+import React from 'react';
+
+import {storiesOf} from '@storybook/react';
+import {action} from '@storybook/addon-actions';
+import {linkTo} from '@storybook/addon-links';
+
+import {StatusBadge} from '../src/index.js';
+import 'cm-polyfill';
+import '../../../storybook/common.scss';
+
+const BadgeWrapper = ({children}) => (
+    <div style={{height: '24px', lineHeight: '1'}}>
+        {children}
+    </div>
+);
+
+storiesOf('StatusBadge', module).add('default (empty)', () => (
+    <BadgeWrapper><StatusBadge /></BadgeWrapper>
+));
+
+storiesOf('StatusBadge', module).add('neutral with value', () => (
+    <BadgeWrapper>
+        <StatusBadge
+            value={0}
+        />
+    </BadgeWrapper>
+));
+
+storiesOf('StatusBadge', module).add('positive with growth', () => (
+    <BadgeWrapper>
+        <StatusBadge
+            result="growth"
+            status="positive"
+        />
+    </BadgeWrapper>
+));
+
+storiesOf('StatusBadge', module).add('positive with reduction', () => (
+    <BadgeWrapper>
+        <StatusBadge
+            result="reduction"
+            status="positive"
+        />
+    </BadgeWrapper>
+));
+
+storiesOf('StatusBadge', module).add('positive with growth value', () => (
+    <BadgeWrapper>
+        <StatusBadge
+            result="growth"
+            status="positive"
+            value={3.5}
+        />
+    </BadgeWrapper>
+));
+
+storiesOf('StatusBadge', module).add('positive with reduction value', () => (
+    <BadgeWrapper>
+        <StatusBadge
+            result="reduction"
+            status="positive"
+            value={3.5}
+        />
+    </BadgeWrapper>
+));
+
+storiesOf('StatusBadge', module).add('negative with growth', () => (
+    <BadgeWrapper>
+        <StatusBadge
+            result="growth"
+            status="negative"
+        />
+    </BadgeWrapper>
+));
+
+storiesOf('StatusBadge', module).add('negative with reduction', () => (
+    <BadgeWrapper>
+        <StatusBadge
+            result="reduction"
+            status="negative"
+        />
+    </BadgeWrapper>
+));
+
+storiesOf('StatusBadge', module).add('negative with growth value', () => (
+    <BadgeWrapper>
+        <StatusBadge
+            result="growth"
+            status="negative"
+            value={50.3}
+        />
+    </BadgeWrapper>
+));
+
+storiesOf('StatusBadge', module).add('negative with reduction value', () => (
+    <BadgeWrapper>
+        <StatusBadge
+            result="reduction"
+            status="negative"
+            value={50.3}
+        />
+    </BadgeWrapper>
+));

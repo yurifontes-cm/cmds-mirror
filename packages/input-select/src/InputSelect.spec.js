@@ -26,6 +26,7 @@ describe('InputSelect', () => {
         const testComponent = mount(
             <InputSelect defaultValue=""
                 id="test"
+                noop="yep"
                 label="Hello, is it me you're looking for?"
                 placeholderText="You should write something"
             >
