@@ -29,5 +29,8 @@
     },
     "peerDependencies": {
         "react": "^16.0.0"
+    },
+    "devDependencies": {
+        "@cmds/button": "^4.1.0"
     }
 }

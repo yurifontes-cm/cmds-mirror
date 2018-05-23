@@ -11,14 +11,10 @@
     width: 100%;
 }
 
-.cmds-radio-panel__input {
-    display: none;
-}
-
 .cmds-radio-panel__label {
-    border: 1px solid $cmds-g-color-grey-200;
+    border: 1px solid $cmds-g-color-grey-300;
     border-radius: 3px;
-    box-shadow: 0 0 3px 0 $cmds-g-color-grey-600;
+    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3);
     display: block;
     padding: 23px 32px;
     transition: border-color $cmds-g-transition-base $cmds-g-transition-ease;
@@ -31,6 +27,11 @@
     &::after {
         content: '';
     }
+}
+
+.cmds-radio-panel__input:focus + .cmds-radio-panel__label {
+    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3),
+    0 0 2px rgba($cmds-g-color-blue-500, 0.5);
 }
 
 .cmds-radio-panel__heading {
