@@ -10,14 +10,14 @@ describe('Search', () => {
         expect(testComponent).toMatchSnapshot();
     });
 
-    // it('should render button', () => {
-    //     const testComponent = mount(
-    //         <div className="cmds-grid cmds-grid--fluid">
-    //             <Search label="Standard input" />
-    //             <Button>Search</Button>
-    //         </div>
-    //     );
+    it('should render button', () => {
+        const testComponent = mount(
+            <div className="cmds-grid cmds-grid--fluid">
+                <Search id="searchbutton" label="Standard input" />
+                <Button>Search</Button>
+            </div>
+        );
 
-    //     expect(testComponent).toMatchSnapshot();
-    // });
+        expect(testComponent).toMatchSnapshot();
+    });
 });
