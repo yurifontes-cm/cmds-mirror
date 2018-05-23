@@ -1,7 +1,6 @@
 import React from 'react';
 import {SkeletonLoader} from '../../skeleton-loader/src';
 import {CodeBlock} from '../../website/src/components/CodeBlock';
-import '../../css-global/src/index.scss';
 import '../src/SkeletonLoader.scss';
 
 const SkeletonLoaderExamples = () => (
