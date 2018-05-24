@@ -84,8 +84,8 @@ class Confetti extends PureComponent {
 
         canvas.width = innerWidth * dpr;
         canvas.height = innerHeight * dpr;
-        canvas.style.width = innerWidth + 'px';
-        canvas.style.height = innerHeight + 'px';
+        canvas.style.width = innerWidth  * dpr + 'px';
+        canvas.style.height = innerHeight  * dpr + 'px';
     };
 
     triggerConfetti = () => {
@@ -104,8 +104,8 @@ class Confetti extends PureComponent {
         x = random(0, rangeX);
 
         // sprite
-        const r = random(4, 6) * this.dpr;
-        const d = random(15, 25) * this.dpr;
+        const r = random(4, 6);
+        const d = random(15, 25);
 
         const cr = random(30, 255, true);
         const cg = random(30, 230, true);
