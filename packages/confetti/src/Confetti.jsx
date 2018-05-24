@@ -82,10 +82,10 @@ class Confetti extends PureComponent {
         const {canvas, dpr} = this;
         const {innerWidth, innerHeight} = window;
 
-        canvas.width = innerWidth * dpr;
-        canvas.height = innerHeight * dpr;
-        canvas.style.width = innerWidth  * dpr + 'px';
-        canvas.style.height = innerHeight  * dpr + 'px';
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+        canvas.style.width = innerWidth + 'px';
+        canvas.style.height = innerHeight + 'px';
     };
 
     triggerConfetti = () => {
