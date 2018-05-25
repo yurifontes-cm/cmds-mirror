@@ -11,6 +11,8 @@ module.exports = function (env = 'dev') {
         devtool: ifProd ? 'none' : 'cheap-source-map',
         entry: ifProd ? ['./src/index.js'] : ['react-hot-loader/patch', './src/index.js'],
         devServer: {
+            contentBase: path.join(__dirname, 'dist'),
+            compress: true,
             // Fallback to '/index.html' for SPA's
             historyApiFallback: true,
             // Error overlay for console errors
@@ -18,39 +20,18 @@ module.exports = function (env = 'dev') {
             watchOptions: {
                 ignored: /node_modules/,
             },
-            stats: {
-                assets: true,
-                version: false,
-                hash: false,
-                timings: false,
-                chunks: false,
-                chunkModules: true,
-            },
         },
+        mode: ifProd ? 'production' : 'development',
         output: {
             path: path.resolve(__dirname, 'dist'),
             filename: '[name].js',
         },
-        plugins: removeEmpty([
-            new HtmlWebpackPlugin({
-                filename: 'index.html',
-                inject: true,
-                template: './public/index.html',
-            }),
-            new webpack.optimize.CommonsChunkPlugin({
-                name: 'vendor',
-                minChunks: module => {
-                    return module.context && module.context.indexOf('node_modules') !== -1;
-                },
-            }),
-            ifProd(
-                new webpack.DefinePlugin({
-                    'process.env': {
-                        NODE_ENV: JSON.stringify('production'),
-                    },
-                })
-            ),
-        ]),
+
+        performance: {
+            maxEntrypointSize: 400000,
+            maxAssetSize: 400000,
+        },
+
         resolve: {
             extensions: ['.js', '.jsx'],
             mainFields: ['cmds:components', 'module', 'main'],
@@ -60,7 +41,10 @@ module.exports = function (env = 'dev') {
                 {
                     test: /\.jsx?$/,
                     loader: 'babel-loader',
-                    exclude: [/node_modules/, /dist/],
+                    exclude: [
+                        /dist/,
+                        /node_modules\/(?!(@cm-utils)\/).*/,
+                    ],
                 },
                 {
                     use: [
