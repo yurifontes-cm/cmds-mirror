@@ -1,0 +1,169 @@
+@import '~@cmds/css-internal/index';
+
+/**
+ *  PieChart
+ */
+
+.cmds-pie-chart__heading {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
+    font-weight: normal;
+    margin-bottom: rem($cmds-g-spacing-large);
+}
+
+.cmds-pie-chart__inner {
+    height: rem(160);
+    position: relative;
+    width: rem(160);
+}
+
+/**
+ * Metric and supplementary metrics.
+ *
+ * The main metrics make up the main value plus the Badge growth attrition
+ * component and these sit smack in the middle of the chart. The supplementary
+ * metrics appear in the tooltip when hovering over any part of the chart.
+ *
+ * We have to have two containers to allow for the hit area of the tooltip to
+ * be the size of the chart due to the container `<div>` of the Tooltip
+ * component wrapping the main metrics which screws up positioning contexts.
+ * The outer container: `.cmds-pie-chart__metric` uses absolute positioning
+ * to pin itself to each corner of the chart so that it sits on top of the
+ * chart acting like an overlay. The inner container:
+ * `.cmds-pie-chart__metric-inner` then uses Flexbox to vertically and
+ * horizontally align the main metrics and gives itself the same dimensions as
+ * the "compared-to" dial ensuring it covers the chart, again acting like an
+ * overlay.
+ */
+
+.cmds-pie-chart__metric {
+    bottom: rem(8);
+    left: rem(8);
+    position: absolute;
+    right: rem(8);
+    top: rem(8);
+}
+
+.cmds-pie-chart__metric-inner {
+    align-items: center !important;
+    display: flex !important;
+    flex-flow: column;
+    height: rem(144);
+    justify-content: center !important;
+    text-align: center;
+    width: rem(144);
+}
+
+/**
+ * ----------------------------------------------------------------------------
+ * Component extension: Tooltip.
+ * ----------------------------------------------------------------------------
+ */
+
+.cmds-pie-chart__metric .c-tooltip__popup {
+    min-width: rem($cmds-g-spacing * 9); // 144
+}
+
+/**
+ * Main metric.
+ */
+
+.cmds-pie-chart__metric-value {
+    display: block;
+    font-size: rem($cmds-g-font-size-large + 2);
+    line-height: 1.25;
+    margin-bottom: rem($cmds-g-spacing-2x-small);
+}
+
+/**
+ * Supplementary metrics (tooltip).
+ */
+
+.cmds-pie-chart__supplementary-metric-label {
+    font-size: rem($cmds-g-font-size-2x-small);
+    margin-bottom: rem($cmds-g-spacing-2x-small);
+}
+
+.cmds-pie-chart__supplementary-metric-value {
+    color: $cmds-g-color-text;
+    font-size: rem($cmds-g-font-size-large + 2);
+}
+
+.cmds-pie-chart__supplementary-metric-condensed {
+    .cmds-pie-chart__supplementary-metric-label {
+        line-height: 1.2;
+        margin-bottom: 0;
+    }
+
+    .cmds-pie-chart__supplementary-metric-value {
+        font-size: rem($cmds-g-font-size);
+    }
+}
+
+
+/**
+ * The chart, each ring of the chart is known as a dial, there are two dials.
+ */
+
+/**
+ * 1. Fixes the dials being incorrectly offsetted by 90°.
+ */
+
+.cmds-pie-chart__dial {
+    position: relative; // [1]
+    transform: rotate(-90deg); // [1]
+    z-index: -1;
+}
+
+/**
+ * 1. We position the "compared-to" dial so it sits snug within the main outer
+ *    dial.
+ */
+
+.cmds-pie-chart__dial--compared-to {
+    left: rem(8); // [1]
+    position: absolute; // [1]
+    top: rem(8); // [1]
+}
+
+/**
+ * Cosmetics for the dials, applying stroke colours and animations.
+ */
+
+.cmds-pie-chart__dial-meter,
+.cmds-pie-chart__dial-value {
+    fill: none;
+}
+
+.cmds-pie-chart__dial-meter {
+    stroke: $cmds-g-color-grey-100;
+}
+
+.cmds-pie-chart__dial-value {
+    animation: fillDial 0.5s linear;
+    stroke: $cmds-g-color-blue-500;
+}
+
+.cmds-pie-chart__dial--compared-to .cmds-pie-chart__dial-value {
+    animation: fillDialComparedTo 0.5s linear 0.2s;
+    stroke: $cmds-g-color-blue-100;
+}
+
+/**
+ * 1. These values equal the circumference of each dial and exist here and in
+ *    the Dial path component's JavaScript. Changing the size of the dials
+ *    means these values have to change, the values can be pulled from
+ *    inspecting the relevant elements in the browser.
+ */
+
+@keyframes fillDial {
+    0% {
+        stroke-dashoffset: 477.522; // [1]
+    }
+}
+
+@keyframes fillDialComparedTo {
+    0% {
+        stroke-dashoffset: 427.256; // [1]
+    }
+}
