@@ -794,3 +794,171 @@ storiesOf('Link', module).add('secondary', () => (
         </a>
     </div>
 ));
+
+storiesOf('List', module).add('bulleted', () => (
+    <div>
+        <ul class="cmds-list">
+            <li>Red</li>
+            <li>Orange</li>
+            <li>Yellow</li>
+            <li>Green</li>
+            <li>Blue</li>
+            <li>Indigo</li>
+            <li>Violet</li>
+        </ul>
+    </div>
+));
+
+storiesOf('List', module).add('numbered', () => (
+    <div>
+        <ol class="cmds-numbered-list">
+            <li>Red</li>
+            <li>Orange</li>
+            <li>Yellow</li>
+            <li>Green</li>
+            <li>Blue</li>
+            <li>Indigo</li>
+            <li>Violet</li>
+        </ol>
+    </div>
+));
+
+storiesOf('List', module).add('bulleted nested', () => (
+    <div>
+        <ul class="cmds-list">
+            <li>Red</li>
+            <li>Orange
+                <ul class="cmds-list">
+                    <li>Tangerine</li>
+                    <li>Peach</li>
+                </ul>
+            </li>
+            <li>Yellow
+                <ul class="cmds-list">
+                    <li>Lemon</li>
+                </ul>
+            </li>
+            <li>Green
+                <ul class="cmds-list">
+                    <li>Chartreuse</li>
+                    <li>Emerald</li>
+                    <li>Lime</li>
+                </ul>
+            </li>
+            <li>Blue
+                <ul class="cmds-list">
+                    <li>Azure</li>
+                    <li>Cobalt</li>
+                    <li>Cerulean</li>
+                </ul></li>
+            <li>Indigo</li>
+            <li>Violet
+                <ul class="cmds-list">
+                    <li>Lavender</li>
+                    <li>Mauve</li>
+                    <li>Plum</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+));
+
+storiesOf('List', module).add('bulleted with nested numbered and nested bulleted', () => (
+    <div>
+        <ul class="cmds-list">
+            <li>Red</li>
+            <li>Orange
+                <ol class="cmds-numbered-list">
+                    <li>Amber</li>
+                    <li>Apricot</li>
+                    <li>Champagne</li>
+                    <li>Coral
+                        <ul class="cmds-list">
+                            <li>Hex: #FF7F50</li>
+                            <li>RGB: (255, 127, 80)</li>
+                            <li>CMYK: (0, 50, 69, 0)</li>
+                        </ul>
+                    </li>
+                    <li>Flame</li>
+                    <li>Gold</li>
+                    <li>Marigold</li>
+                    <li>Peach</li>
+                    <li>Pumpkin</li>
+                    <li>Rust</li>
+                    <li>Salmon
+                        <ul class="cmds-list">
+                            <li>Hex: #FA8072</li>
+                            <li>RGB: (250, 128, 114)</li>
+                            <li>CMYK: (0, 45, 69, 0)</li>
+                        </ul>
+                    </li>
+                    <li>Tangerine</li>
+                </ol>
+            </li>
+            <li>Yellow
+                <ul class="cmds-list">
+                    <li>Lemon</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+));
+
+storiesOf('List', module).add('numbered with nested bulleted', () => (
+    <div>
+        <ol class="cmds-numbered-list">
+            <li>Bacon ipsum dolor amet chicken capicola t-bone, turkey sausage ball tip jerky. Bacon pork chop chicken, salami tri-tip tenderloin short ribs short loin jowl.
+                <ul class="cmds-list">
+                    <li>turkey</li>
+                    <li>sausage</li>
+                    <li>short ribs</li>
+                </ul>
+            </li>
+            <li>Shank landjaeger kevin biltong tri-tip drumstick chicken pork t-bone pork chop leberkas. Jerky porchetta landjaeger, cow corned beef strip steak frankfurter pork loin jowl tri-tip shoulder meatloaf sausage pastrami.</li>
+            <li>Rump prosciutto bresaola meatball porchetta. Ribeye turducken porchetta, boudin landjaeger frankfurter spare ribs kielbasa fatback rump shoulder meatball biltong.
+                <ul class="cmds-list">
+                    <li>prosciutto</li>
+                    <li>porchetta</li>
+                    <li>spare ribs</li>
+                </ul>
+            </li>
+            <li>Turkey flank pork belly, cow fatback sirloin rump leberkas strip steak pig buffalo venison.</li>
+        </ol>
+    </div>
+));
+
+storiesOf('List', module).add('numbered with nested numbered', () => (
+    <div>
+        <ol class="cmds-numbered-list">
+            <li>Alfa
+                <ol class="cmds-numbered-list">
+                    <li>One</li>
+                    <li>Two</li>
+                    <li>Three</li>
+                </ol>
+            </li>
+            <li>Bravo</li>
+            <li>Charlie</li>
+            <li>Delta</li>
+            <li>Echo
+                <ol class="cmds-numbered-list">
+                    <li>Four</li>
+                    <li>Five</li>
+                    <li>Six</li>
+                </ol>
+            </li>
+            <li>Foxtrot</li>
+            <li>Golf</li>
+            <li>Hotel</li>
+            <li>India
+                <ol class="cmds-numbered-list">
+                    <li>Seven</li>
+                    <li>Eight</li>
+                    <li>Nine</li>
+                </ol>
+            </li>
+            <li>Juliett</li>
+            <li>Kilo</li>
+        </ol>
+    </div>
+));
