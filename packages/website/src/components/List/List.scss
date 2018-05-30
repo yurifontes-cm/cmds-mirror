@@ -1,0 +1,27 @@
+@import '~@cmds/css-internal/index';
+
+.c-list {
+    list-style-type: disc;
+    margin: rem($cmds-g-spacing-large) 0 rem($cmds-g-spacing-large) rem($cmds-g-spacing-2x-large);
+}
+
+.c-numbered-list {
+    list-style-type: decimal;
+    margin: rem($cmds-g-spacing-large) 0 rem($cmds-g-spacing-large) rem($cmds-g-spacing-2x-large);
+}
+
+.c-numbered-list > li {
+    padding-left: rem($cmds-g-spacing-x-small);
+}
+
+.c-list .c-list,
+.c-list .c-numbered-list,
+.c-numbered-list .c-list,
+.c-numbered-list .c-numbered-list {
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+.c-numbered-list .c-numbered-list {
+    list-style-type: lower-alpha;
+}

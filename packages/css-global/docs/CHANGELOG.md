@@ -1,3 +1,6 @@
+#### 7.7.0 (29 May 2018)
+* Add list styling (`cmds-list` and `cmds-numbered-list`).
+
 #### 7.1.0 (26 Feb 2018)
 * Add style reset for `dfn`.
 
