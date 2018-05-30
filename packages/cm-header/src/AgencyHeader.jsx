@@ -77,7 +77,7 @@ const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients,
                                                 <span className="h-hide-visually">{I18N.ASSISTANCE_TEXT}</span>
                                                 <ArrowDownIcon className="c-user-name-avatar__arrow" />
                                             </button>
-                                            {Boolean(activeKey.defaultKey) &&
+                                            {!activeKey.default &&
                                                 Boolean(clients) && (
                                                     <ClickOutside callback={toggleActive()}
                                                         excludeIds={['client-list-menu']}
