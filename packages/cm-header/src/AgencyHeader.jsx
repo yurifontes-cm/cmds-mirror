@@ -63,7 +63,7 @@ const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients,
 
                             <li>
                                 <ToggleActive>
-                                    {({isActive, toggleActive}) => (
+                                    {({activeKey, toggleActive}) => (
                                         <div className="c-drop-down-menu-container js-menu-button"
                                             id="client-list-menu"
                                         >
@@ -71,21 +71,21 @@ const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients,
                                                 aria-expanded="false"
                                                 aria-haspopup="true"
                                                 className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger"
-                                                onClick={toggleActive}
+                                                onClick={toggleActive()}
                                             >
                                                 <span className="c-nav-main__link__client-name  js-client-name">{siteName}</span>
                                                 <span className="h-hide-visually">{I18N.ASSISTANCE_TEXT}</span>
                                                 <ArrowDownIcon className="c-user-name-avatar__arrow" />
                                             </button>
-                                            {Boolean(isActive) &&
+                                            {Boolean(activeKey.defaultKey) &&
                                                 Boolean(clients) && (
-                                                    <ClickOutside callback={toggleActive}
+                                                    <ClickOutside callback={toggleActive()}
                                                         excludeIds={['client-list-menu']}
                                                     >
                                                         <KeyControls
                                                             keyMap={{
-                                                                esc: toggleActive,
-                                                                escape: toggleActive,
+                                                                esc: toggleActive(),
+                                                                escape: toggleActive(),
                                                             }}
                                                         >
                                                             <ClientMenu clientId={clientId}
@@ -117,7 +117,7 @@ const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients,
                             </li>
                             <li>
                                 <ToggleActive>
-                                    {({isActive, toggleActive}) => {
+                                    {({activeKey, toggleActive}) => {
                                         return (
                                             <div className="c-drop-down-menu-container js-menu-button"
                                                 id="agency-account-menu"
@@ -126,7 +126,7 @@ const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients,
                                                     aria-expanded="false"
                                                     aria-haspopup="true"
                                                     className="c-user-name-avatar c-drop-down-menu-container__trigger"
-                                                    onClick={toggleActive}
+                                                    onClick={toggleActive()}
                                                 >
                                                     <Avatar email={email}
                                                         name={name}
@@ -136,14 +136,14 @@ const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients,
                                                     </span>
                                                     <ArrowDownIcon className="c-user-name-avatar__arrow" />
                                                 </button>
-                                                {isActive && (
-                                                    <ClickOutside callback={toggleActive}
+                                                {!activeKey.default && (
+                                                    <ClickOutside callback={toggleActive()}
                                                         excludeIds={['agency-account-menu']}
                                                     >
                                                         <KeyControls
                                                             keyMap={{
-                                                                esc: toggleActive,
-                                                                escape: toggleActive,
+                                                                esc: toggleActive(),
+                                                                escape: toggleActive(),
                                                             }}
                                                         >
                                                             <div>
