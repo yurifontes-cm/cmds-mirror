@@ -17,6 +17,7 @@ storiesOf('PieChart', module)
             growthAttritionState="positive-attrition"
             growthAttritionValue={4.99}
             heading="Heading text"
+            id="default"
             value={50}
             valueWhole={156608}
         />
@@ -29,6 +30,7 @@ storiesOf('PieChart', module)
             growthAttritionState="negative-growth"
             growthAttritionValue={39}
             heading="Heading text"
+            id="test"
             value={99}
             valueWhole={34567890}
         />
