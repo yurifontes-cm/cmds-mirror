@@ -25,6 +25,8 @@
         "prop-types": "^15.6.0"
     },
     "devDependencies": {
+        "@cmds/divider": "*",
+        "@cmds/status-badge": "*",
         "@cmds/tooltip": "*"
     },
     "peerDependencies": {

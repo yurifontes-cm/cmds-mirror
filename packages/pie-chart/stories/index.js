@@ -14,10 +14,11 @@ storiesOf('PieChart', module)
             comparedToValue={40}
             comparedToValueWhole={160009}
             comparingRange="30 days"
-            growthAttritionState="positive-attrition"
-            growthAttritionValue={4.99}
             heading="Heading text"
             id="default"
+            statusBadgeResult="reduction"
+            statusBadgeStatus="positive"
+            statusBadgeValue={4.99}
             value={50}
             valueWhole={156608}
         />
@@ -27,10 +28,11 @@ storiesOf('PieChart', module)
             comparedToValue={95}
             comparedToValueWhole={467}
             comparingRange="120 days"
-            growthAttritionState="negative-growth"
-            growthAttritionValue={39}
             heading="Heading text"
             id="test"
+            statusBadgeResult="growth"
+            statusBadgeStatus="negative"
+            statusBadgeValue={39}
             value={99}
             valueWhole={34567890}
         />

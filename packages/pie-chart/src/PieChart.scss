@@ -1,4 +1,6 @@
 @import '~@cmds/css-internal/index';
+@import '~@cmds/divider/dist/component';
+@import '~@cmds/status-badge/dist/component';
 @import '~@cmds/tooltip/dist/component';
 
 /**
@@ -81,12 +83,12 @@
  */
 
 .cmds-pie-chart__supplementary-metric-label {
+    color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-2x-small);
     margin-bottom: rem($cmds-g-spacing-2x-small);
 }
 
 .cmds-pie-chart__supplementary-metric-value {
-    color: $cmds-g-color-text;
     font-size: rem($cmds-g-font-size-large + 2);
 }
 

@@ -2,10 +2,13 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './PieChart.scss';
+import {Divider} from '@cmds/divider';
+import {StatusBadge} from '@cmds/status-badge';
 import {Tooltip} from '@cmds/tooltip';
 
 const I18N = {
     ASSISTIVE_TEXT: {
+        METRIC_VALUE: 'Currently no data available.',
         PRIOR: 'Prior',
         SUPPLEMENTARY_METRICS_NUMBER: ' whole number: ',
         SUPPLEMENTARY_METRICS_NUMBER_EXTRA: ', in addition, here is the whole number: ',
@@ -37,15 +40,24 @@ class PieChart extends PureComponent {
         comparingRange: PropTypes.string,
         id: PropTypes.string,
         /**
-         * Makes a [Badge growth attrition](/badge-growth-attrition) component be in either a "positive attrition/growth" state, a "negative
-         * attrition/growth" state, a "neutral" state, or a "empty" state.
+         * What type of result should display on the Status badge.
          */
-        growthAttritionState: PropTypes.string,
+        statusBadgeResult: PropTypes.oneOf([
+            'growth',
+            'reduction',
+        ]),
         /**
-         * A percentage value for the growth or attrition over a set time period. The value is formatted to be fixed to one decimal place
-         * rounding up if necessary.
+         * What type of change the Status badge result suggests.
          */
-        growthAttritionValue: PropTypes.number,
+        statusBadgeStatus: PropTypes.oneOf([
+            'negative',
+            'neutral',
+            'positive',
+        ]),
+        /**
+         * A value for the Status badge inside the component. Will be rounded up to one decimal place.
+         */
+        statusBadgeValue: PropTypes.number,
         /**
          * The heading text, which clearly describes an activity gauge.
          */
@@ -69,13 +81,16 @@ class PieChart extends PureComponent {
             comparedToValue,
             comparedToValueWhole,
             comparingRange,
-            growthAttritionState,
-            growthAttritionValue,
+            statusBadgeResult,
+            statusBadgeStatus,
+            statusBadgeValue,
             heading,
             id,
             value,
             valueWhole,
         } = this.props;
+
+        const appendPercentageSign = num => `${num}%`;
 
         const tooltipId = classNames({
             [`${id}-tip`]: true,
@@ -86,15 +101,12 @@ class PieChart extends PureComponent {
         );
 
         const formatValue = val => decimalCount(val, 1);
+        const percentageValue =  val => appendPercentageSign(decimalCount(val,1));
 
         const numberWithCommas = num => Number(num).toLocaleString();
         const formatValueWhole = (val, isPercentage = false) => (
-            isPercentage ? appendPercentageSign(decimalCount(val, DECIMAL_COUNT.one)) : numberWithCommas(decimalCount(val))
+            isPercentage ? appendPercentageSign(decimalCount(val, decimalCount.one)) : numberWithCommas(decimalCount(val))
         );
-
-        const classList = classNames({
-            'cmds-pie-chart': true,
-        }, className);
 
         const dialClassList = classNames({
             'cmds-pie-chart__dial': true,
@@ -113,19 +125,8 @@ class PieChart extends PureComponent {
 
         const renderSupplementaryMetrics = Boolean(value && valueWhole && comparedToValue && comparedToValueWhole && comparingRange);
 
-        // const supplementaryMetrics = renderSupplementaryMetrics && (
-        //     <SupplementaryMetrics
-        //         classNameBase={classNameBase}
-        //         comparedToValue={comparedToValue}
-        //         comparedToValueWhole={comparedToValueWhole}
-        //         comparingRange={comparingRange}
-        //         value={valueWhole}
-        //         valueName={heading}
-        //     />
-        // );
-
         return (
-            <div className={classList}>
+            <div className="cmds-pie-chart">
                 <h3 className="cmds-pie-chart__heading">
                     <span className="cmds-g-visuallyhidden">
                         {I18N.HEADING}
@@ -141,8 +142,32 @@ class PieChart extends PureComponent {
                                     id={tooltipId}
                                     isActive="true"
                                     position="right-middle"
+                                    width={144}
                                 >
-                                    <p>test</p>
+                                    <div className="cmds-pie-chart__metric-inner">
+                                        {
+                                            value ?
+                                                <span className="cmds-pie-chart__metric-value">
+                                                    {percentageValue(value, true)}
+                                                </span> :
+                                                <span>
+                                                    <span className="cmds-g-visuallyhidden">
+                                                        {I18N.ASSISTIVE_TEXT.METRIC_VALUE}
+                                                    </span>
+                                                    <span
+                                                        aria-hidden={true}
+                                                        className="cmds-pie-chart__metric-value"
+                                                    >
+                                                        {percentageValue(0, true)}
+                                                    </span>
+                                                </span>
+                                        }
+                                        <StatusBadge
+                                            result={statusBadgeResult}
+                                            status={statusBadgeStatus ? statusBadgeStatus : 'neutral'}
+                                            value={statusBadgeValue ? statusBadgeValue : null}
+                                        />
+                                    </div>
                                     <div>
                                         <div className="cmds-pie-chart__supplementary-metric-label">
                                             {heading}
@@ -153,7 +178,7 @@ class PieChart extends PureComponent {
                                             </span>
                                             {formatValueWhole(valueWhole)}
                                         </div>
-                                        <hr />
+                                        <Divider spacing="small" />
                                         <div className="cmds-pie-chart__supplementary-metric-condensed">
                                             <div className="cmds-pie-chart__supplementary-metric-label">
                                                 {I18N.ASSISTIVE_TEXT.PRIOR} {comparingRange}
