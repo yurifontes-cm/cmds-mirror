@@ -16,29 +16,29 @@ storiesOf('ActivityGauge', module)
     ))
     .add('positive reduction', () => (
         <ActivityGauge
-            comparedToValue={40}
-            comparedToValueWhole={160009}
-            comparingRange="30 days"
+            comparisonPercentage={40}
+            comparisonValue={160009}
+            periodOfTime="30 days"
             heading="Heading text"
             id="default"
             statusBadgeResult="reduction"
             statusBadgeStatus="positive"
             statusBadgeValue={4.99}
-            value={50}
-            valueWhole={156608}
+            value={156608}
+            valuePercentage={50}
         />
     ))
     .add('negative growth', () => (
         <ActivityGauge
-            comparedToValue={95}
-            comparedToValueWhole={467}
-            comparingRange="120 days"
+            comparisonPercentage={95}
+            comparisonValue={467}
+            periodOfTime="120 days"
             heading="Heading text"
             id="test"
             statusBadgeResult="growth"
             statusBadgeStatus="negative"
             statusBadgeValue={39}
-            value={99}
-            valueWhole={34567890}
+            value={34567890}
+            valuePercentage={99}
         />
     ));

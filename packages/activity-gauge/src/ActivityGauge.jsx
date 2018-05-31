@@ -22,18 +22,13 @@ const I18N = {
 class ActivityGauge extends PureComponent {
     static propTypes = {
         /**
-         * A percentage value to compare `value` against. The value is formatted to be fixed to one decimal place rounding up if necessary.
+         * A percentage value to compare `value` against. Will be rounded up to one decimal place.
          */
-        comparedToValue: PropTypes.number,
+        comparisonPercentage: PropTypes.string,
         /**
-         * A whole number version of `comparedToValue`. The value is formatted to have commas as thousand separators and all decimals are
-         * removed rounding up if necessary.
+         * A whole number of `comparisonPercentage`. Will be rounded up with no decimal places, and commas added for thousand separators.
          */
-        comparedToValueWhole: PropTypes.number,
-        /**
-         * A set time period to compare against, for example: "30 days".
-         */
-        comparingRange: PropTypes.string,
+        comparisonValue: PropTypes.number,
         /**
          * Heading text for the component.
          */
@@ -42,6 +37,10 @@ class ActivityGauge extends PureComponent {
          * A unique identifier for the the component.
          */
         id: PropTypes.string,
+        /**
+         * A set time period to compare against, for example: “30 days”.
+         */
+        periodOfTime: PropTypes.string,
         /**
          * What type of result should display on the Status badge.
          */
@@ -62,33 +61,32 @@ class ActivityGauge extends PureComponent {
          */
         statusBadgeValue: PropTypes.number,
         /**
-         * A percentage value to compare `comparedToValue` against. The value is formatted to be fixed to one decimal place rounding up if
-         * necessary. Not providing a `value` makes the component render in its empty state.
+         * A whole number version of `value`. Will be rounded up with no decimal places, and commas added for thousand separators.
          */
         value: PropTypes.number,
         /**
-         * A whole number version of `value`. The value is formatted to have commas as thousand separators and all decimals are removed
-         * rounding up if necessary.
+         * A percentage value to compare `comparisonPercentage` against. Will be rounded up to one decimal place. If not provided, the
+         * component will render in its empty state.
          */
-        valueWhole: PropTypes.number,
+        valuePercentage: PropTypes.number,
     };
 
     render() {
         const {
             className,
-            comparedToValue,
-            comparedToValueWhole,
-            comparingRange,
+            comparisonPercentage,
+            comparisonValue,
+            periodOfTime,
             statusBadgeResult,
             statusBadgeStatus,
             statusBadgeValue,
             heading,
             id,
+            valuePercentage,
             value,
-            valueWhole,
         } = this.props;
 
-        const appendPercentageSign = num => `${num}%`;
+        const appendPercentageSymbol = num => `${num}%`;
 
         const tooltipId = classNames({
             [`${id}-tip`]: true,
@@ -98,28 +96,28 @@ class ActivityGauge extends PureComponent {
             hasTrailZero ? num.toFixed(decCount) : Number(num.toFixed(decCount))
         );
 
-        const formatValue = val => decimalCount(val, 1);
-        const percentageValue = val => appendPercentageSign(decimalCount(val, 1));
+        const formatValuePercentage = val => decimalCount(val, 1);
+        const percentageValue = val => appendPercentageSymbol(decimalCount(val, 1));
 
         const numberWithCommas = num => Number(num).toLocaleString();
-        const formatValueWhole = (val, isPercentage = false) => (
-            isPercentage ? appendPercentageSign(decimalCount(val, decimalCount.one)) : numberWithCommas(decimalCount(val))
+        const formatValue = (val, isPercentage = false) => (
+            isPercentage ? appendPercentageSymbol(decimalCount(val, decimalCount.one)) : numberWithCommas(decimalCount(val))
         );
 
         const ringClassList = classNames({
             'cmds-activity-gauge__ring': true,
-            'cmds-activity-gauge__ring--compared-to': Boolean(comparedToValue),
+            'cmds-activity-gauge__ring--compared-to': Boolean(comparisonPercentage),
         }, className);
 
         // Calculate the SVG `strokeDasharray` and `strokeDashoffset` attributes
-        const fill = value / 100;
+        const fill = valuePercentage / 100;
         const circumference = 2 * Math.PI * 76;
         const offset = circumference * (1 - fill);
-        const comparisonFill = comparedToValue / 100;
+        const comparisonFill = comparisonPercentage / 100;
         const comparisonCircumference = 2 * Math.PI * 68;
         const comparisonOffset = comparisonCircumference * (1 - comparisonFill);
 
-        const renderSupplementaryMetrics = Boolean(value && valueWhole && comparedToValue && comparedToValueWhole && comparingRange);
+        const renderSupplementaryMetrics = Boolean(valuePercentage && value && comparisonPercentage && comparisonValue && periodOfTime);
 
 
         return (
@@ -135,17 +133,15 @@ class ActivityGauge extends PureComponent {
                         {
                             renderSupplementaryMetrics ?
                                 <Tooltip
-                                    cssControlled={false}
                                     id={tooltipId}
-                                    isActive="true"
                                     position="right-middle"
                                     width={144}
                                 >
                                     <div className="cmds-activity-gauge__metric-inner">
                                         {
-                                            value ?
+                                            valuePercentage ?
                                                 <span className="cmds-activity-gauge__metric-value">
-                                                    {percentageValue(value, true)}
+                                                    {percentageValue(valuePercentage, true)}
                                                 </span> :
                                                 <span>
                                                     <span className="cmds-g-visuallyhidden">
@@ -173,20 +169,20 @@ class ActivityGauge extends PureComponent {
                                             <span className="cmds-g-visuallyhidden">
                                                 {I18N.SUPPLEMENTARY_METRICS_NUMBER}
                                             </span>
-                                            {formatValueWhole(valueWhole)}
+                                            {formatValue(value)}
                                         </div>
                                         <Divider spacing="small" />
                                         <div className="cmds-activity-gauge__supplementary-metric-condensed">
                                             <div className="cmds-activity-gauge__supplementary-metric-label">
-                                                {I18N.ASSISTIVE_TEXT.PRIOR} {comparingRange}
+                                                {I18N.ASSISTIVE_TEXT.PRIOR} {periodOfTime}
                                             </div>
                                             <div>
                                                 <span className="cmds-g-visuallyhidden">
-                                                    {formatValue(comparedToValue, true)}
+                                                    {formatValuePercentage(comparisonPercentage, true)}
                                                     {I18N.ASSISTIVE_TEXT.SUPPLEMENTARY_METRICS_NUMBER_EXTRA}
                                                 </span>
                                                 <span className="cmds-activity-gauge__supplementary-metric-value">
-                                                    {formatValueWhole(comparedToValueWhole)}
+                                                    {formatValue(comparisonValue)}
                                                 </span>
                                             </div>
                                         </div>
@@ -194,9 +190,9 @@ class ActivityGauge extends PureComponent {
                                 </Tooltip> :
                                 <span className="cmds-activity-gauge__metric-inner">
                                     {
-                                        value ?
+                                        valuePercentage ?
                                             <span className="cmds-activity-gauge__metric-value">
-                                                {formatValue(value)}
+                                                {formatValuePercentage(valuePercentage)}
                                             </span> :
                                             <span>
                                                 <span className="cmds-g-visuallyhidden">
@@ -234,7 +230,7 @@ class ActivityGauge extends PureComponent {
                             strokeWidth="8"
                         />
                         {
-                            comparedToValue &&
+                            comparisonPercentage &&
                                 <circle
                                     className="cmds-activity-gauge__ring-value"
                                     cx="80"
@@ -248,7 +244,7 @@ class ActivityGauge extends PureComponent {
                         }
                     </svg>
                     {
-                        Boolean(comparedToValue) &&
+                        Boolean(comparisonPercentage) &&
                             <svg
                                 aria-hidden={true}
                                 className={ringClassList}
