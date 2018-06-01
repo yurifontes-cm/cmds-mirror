@@ -19,7 +19,7 @@ storiesOf('ActivityGauge', module)
             comparisonPercentage={40}
             comparisonValue={160009}
             periodOfTime="30 days"
-            heading="Heading text"
+            heading="New subscribers"
             id="default"
             statusBadgeResult="reduction"
             statusBadgeStatus="positive"
@@ -33,8 +33,8 @@ storiesOf('ActivityGauge', module)
             comparisonPercentage={95}
             comparisonValue={467}
             periodOfTime="120 days"
-            heading="Heading text"
-            id="test"
+            heading="Emails opened"
+            id="negative-growth"
             statusBadgeResult="growth"
             statusBadgeStatus="negative"
             statusBadgeValue={39}

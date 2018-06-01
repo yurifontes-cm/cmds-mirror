@@ -21,7 +21,9 @@
 }
 
 /**
- * Two containers are needed to allow the Tooltip trigger to be the same size as the Activity gauge. `.cmds-activity-gauge-metric` is absolutely positioned to the corner, and the inner container uses flexbox for vertical and horizontal centering.
+ * Two containers are needed to allow the Tooltip trigger to be the same size as the Activity gauge.
+ * `.cmds-activity-gauge-metric` is absolutely positioned to the corner, and the inner container uses flexbox for
+ * vertical and horizontal centering.
  */
 
 .cmds-activity-gauge__metric {
@@ -114,7 +116,8 @@
 }
 
 /**
- * 1. These values equal the circumference of each ring and have to be updated manually if the size of the rings changes.
+ * 1. These values equal the circumference of each ring and have to be updated manually if the size of the rings
+ * changes.
  */
 
 @keyframes fillRing {

@@ -22,7 +22,7 @@ const I18N = {
 class ActivityGauge extends PureComponent {
     static propTypes = {
         /**
-         * A percentage value to compare `value` against. Will be rounded up to one decimal place.
+         * A percentage value to compare `valuePercentage` against. Will be rounded up to one decimal place.
          */
         comparisonPercentage: PropTypes.string,
         /**
@@ -57,11 +57,11 @@ class ActivityGauge extends PureComponent {
             'positive',
         ]),
         /**
-         * A value for the Status badge inside the component. Will be rounded up to one decimal place.
+         * A value for the Status badge. Will be rounded up to one decimal place.
          */
         statusBadgeValue: PropTypes.number,
         /**
-         * A whole number version of `value`. Will be rounded up with no decimal places, and commas added for thousand separators.
+         * A whole number version of `valuePercentage`. Will be rounded up with no decimal places, and commas added for thousand separators.
          */
         value: PropTypes.number,
         /**
@@ -82,43 +82,89 @@ class ActivityGauge extends PureComponent {
             statusBadgeValue,
             heading,
             id,
-            valuePercentage,
             value,
+            valuePercentage,
         } = this.props;
 
         const appendPercentageSymbol = num => `${num}%`;
 
-        const tooltipId = classNames({
-            [`${id}-tip`]: true,
-        }, className);
-
-        const decimalCount = (num, decCount = 0, hasTrailZero = false) => (
+        const convertToDecimal = (num, decCount = 0, hasTrailZero = false) => (
             hasTrailZero ? num.toFixed(decCount) : Number(num.toFixed(decCount))
         );
 
-        const formatValuePercentage = val => decimalCount(val, 1);
-        const percentageValue = val => appendPercentageSymbol(decimalCount(val, 1));
+        const formatValuePercentage = val => convertToDecimal(val, 1);
+        const percentageValue = val => appendPercentageSymbol(convertToDecimal(val, 1));
 
         const numberWithCommas = num => Number(num).toLocaleString();
         const formatValue = (val, isPercentage = false) => (
-            isPercentage ? appendPercentageSymbol(decimalCount(val, decimalCount.one)) : numberWithCommas(decimalCount(val))
+            isPercentage ? appendPercentageSymbol(convertToDecimal(val, 1)) : numberWithCommas(convertToDecimal(val))
         );
+
+        const renderTooltipInfo = Boolean(valuePercentage && value && comparisonPercentage && comparisonValue && periodOfTime);
+
+        // Calculate SVG `strokeDasharray` and `strokeDashoffset` attributes for outer ring
+        const fill = valuePercentage / 100;
+        const circumference = 2 * Math.PI * 76;
+        const offset = circumference * (1 - fill);
+
+        // Calculate SVG `strokeDasharray` and `strokeDashoffset` attributes for comparison ring
+        const comparisonFill = comparisonPercentage / 100;
+        const comparisonCircumference = 2 * Math.PI * 68;
+        const comparisonOffset = comparisonCircumference * (1 - comparisonFill);
+
+        const tooltipId = classNames({
+            [`${id}-tip`]: true,
+        }, className);
 
         const ringClassList = classNames({
             'cmds-activity-gauge__ring': true,
             'cmds-activity-gauge__ring--compared-to': Boolean(comparisonPercentage),
         }, className);
 
-        // Calculate the SVG `strokeDasharray` and `strokeDashoffset` attributes
-        const fill = valuePercentage / 100;
-        const circumference = 2 * Math.PI * 76;
-        const offset = circumference * (1 - fill);
-        const comparisonFill = comparisonPercentage / 100;
-        const comparisonCircumference = 2 * Math.PI * 68;
-        const comparisonOffset = comparisonCircumference * (1 - comparisonFill);
+        const shadowRing = (
+            <circle
+                className="cmds-activity-gauge__ring-meter"
+                cx="80"
+                cy="80"
+                r="76"
+                strokeWidth="8"
+            />
+        );
 
-        const renderSupplementaryMetrics = Boolean(valuePercentage && value && comparisonPercentage && comparisonValue && periodOfTime);
+        const ring = (
+            <circle
+                className="cmds-activity-gauge__ring-value"
+                cx="80"
+                cy="80"
+                r="76"
+                size="160"
+                strokeDasharray={circumference}
+                strokeDashoffset={offset}
+                strokeWidth="8"
+            />
+        );
 
+        const comparisonRing = (
+            <svg
+                aria-hidden={true}
+                className={ringClassList}
+                height="144"
+                viewBox="0 0 144 144"
+                width="144"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <circle
+                    className="cmds-activity-gauge__ring-value"
+                    cx="72"
+                    cy="72"
+                    r="68"
+                    size="144"
+                    strokeDasharray={comparisonCircumference}
+                    strokeDashoffset={comparisonOffset}
+                    strokeWidth="8"
+                />
+            </svg>
+        );
 
         return (
             <div className="cmds-activity-gauge">
@@ -131,34 +177,20 @@ class ActivityGauge extends PureComponent {
                 <div className="cmds-activity-gauge__inner">
                     <div className="cmds-activity-gauge__metric">
                         {
-                            renderSupplementaryMetrics ?
+                            renderTooltipInfo ?
                                 <Tooltip
                                     id={tooltipId}
                                     position="right-middle"
                                     width={144}
                                 >
                                     <div className="cmds-activity-gauge__metric-inner">
-                                        {
-                                            valuePercentage ?
-                                                <span className="cmds-activity-gauge__metric-value">
-                                                    {percentageValue(valuePercentage, true)}
-                                                </span> :
-                                                <span>
-                                                    <span className="cmds-g-visuallyhidden">
-                                                        {I18N.ASSISTIVE_TEXT.METRIC_VALUE}
-                                                    </span>
-                                                    <span
-                                                        aria-hidden={true}
-                                                        className="cmds-activity-gauge__metric-value"
-                                                    >
-                                                        {percentageValue(0, true)}
-                                                    </span>
-                                                </span>
-                                        }
+                                        <span className="cmds-activity-gauge__metric-value">
+                                            {percentageValue(valuePercentage, true)}
+                                        </span>
                                         <StatusBadge
                                             result={statusBadgeResult}
-                                            status={statusBadgeStatus ? statusBadgeStatus : 'neutral'}
-                                            value={statusBadgeValue ? statusBadgeValue : null}
+                                            status={statusBadgeStatus}
+                                            value={statusBadgeValue}
                                         />
                                     </div>
                                     <div>
@@ -189,28 +221,16 @@ class ActivityGauge extends PureComponent {
                                     </div>
                                 </Tooltip> :
                                 <span className="cmds-activity-gauge__metric-inner">
-                                    {
-                                        valuePercentage ?
-                                            <span className="cmds-activity-gauge__metric-value">
-                                                {formatValuePercentage(valuePercentage)}
-                                            </span> :
-                                            <span>
-                                                <span className="cmds-g-visuallyhidden">
-                                                    {I18N.ASSISTIVE_TEXT.METRIC_VALUE}
-                                                </span>
-                                                <span
-                                                    aria-hidden={true}
-                                                    className="cmds-activity-gauge__metric-value"
-                                                >
-                                                    {percentageValue(0)}
-                                                </span>
-                                            </span>
-                                    }
-                                    <StatusBadge
-                                        result={statusBadgeResult}
-                                        status={statusBadgeStatus ? statusBadgeStatus : 'neutral'}
-                                        value={statusBadgeValue ? statusBadgeValue : null}
-                                    />
+                                    <span className="cmds-g-visuallyhidden">
+                                        {I18N.ASSISTIVE_TEXT.METRIC_VALUE}
+                                    </span>
+                                    <span
+                                        aria-hidden={true}
+                                        className="cmds-activity-gauge__metric-value"
+                                    >
+                                        {percentageValue(0, true)}
+                                    </span>
+                                    <StatusBadge status="neutral" />
                                 </span>
                         }
                     </div>
@@ -222,53 +242,14 @@ class ActivityGauge extends PureComponent {
                         width="160"
                         xmlns="http://www.w3.org/2000/svg"
                     >
-                        <circle
-                            className="cmds-activity-gauge__ring-meter"
-                            cx="80"
-                            cy="80"
-                            r="76"
-                            strokeWidth="8"
-                        />
-                        {
-                            comparisonPercentage &&
-                                <circle
-                                    className="cmds-activity-gauge__ring-value"
-                                    cx="80"
-                                    cy="80"
-                                    r="76"
-                                    size="160"
-                                    strokeDasharray={circumference}
-                                    strokeDashoffset={offset}
-                                    strokeWidth="8"
-                                />
-                        }
+                        {shadowRing}
+                        {comparisonPercentage && ring}
                     </svg>
-                    {
-                        Boolean(comparisonPercentage) &&
-                            <svg
-                                aria-hidden={true}
-                                className={ringClassList}
-                                height="144"
-                                viewBox="0 0 144 144"
-                                width="144"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <circle
-                                    className="cmds-activity-gauge__ring-value"
-                                    cx="72"
-                                    cy="72"
-                                    r="68"
-                                    size="144"
-                                    strokeDasharray={comparisonCircumference}
-                                    strokeDashoffset={comparisonOffset}
-                                    strokeWidth="8"
-                                />
-                            </svg>
-                    }
+                    {Boolean(comparisonPercentage) && comparisonRing}
                 </div>
             </div>
-        )
+        );
     }
-};
+}
 
-export { ActivityGauge };
+export {ActivityGauge};
