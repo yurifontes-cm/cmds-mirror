@@ -24,7 +24,7 @@ class ActivityGauge extends PureComponent {
         /**
          * A percentage value to compare `valuePercentage` against. Will be rounded up to one decimal place.
          */
-        comparisonPercentage: PropTypes.string,
+        comparisonPercentage: PropTypes.number,
         /**
          * A whole number of `comparisonPercentage`. Will be rounded up with no decimal places, and commas added for thousand separators.
          */
