@@ -224,7 +224,7 @@ const HomeContent = () => {
                 <p>
                     We welcome issue and code contributions. Please start by joining our slack channel{' '}
                     <strong>
-                        <em>#cmds-engineers</em>
+                        <em>#ui-cm</em>
                     </strong>
                 </p>
             </div>
