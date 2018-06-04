@@ -22,11 +22,11 @@
 
 /**
  * Two containers are needed to allow the Tooltip trigger to be the same size as the Activity gauge.
- * `.cmds-activity-gauge-metric` is absolutely positioned to the corner, and the inner container uses flexbox for
+ * `.cmds-activity-gauge__info` is absolutely positioned to the corner, and the inner container uses flexbox for
  * vertical and horizontal centering.
  */
 
-.cmds-activity-gauge__metric {
+.cmds-activity-gauge__info-wrapper {
     bottom: rem(8);
     left: rem(8);
     position: absolute;
@@ -34,7 +34,7 @@
     top: rem(8);
 }
 
-.cmds-activity-gauge__metric-inner {
+.cmds-activity-gauge__info {
     align-items: center;
     display: flex;
     flex-flow: column;
@@ -44,34 +44,34 @@
     width: rem(144);
 }
 
-.cmds-activity-gauge__metric .c-tooltip__popup {
+.cmds-activity-gauge__info .c-tooltip__popup {
     min-width: rem($cmds-g-spacing * 9); // 144
 }
 
-.cmds-activity-gauge__metric-value {
+.cmds-activity-gauge__info-value {
     display: block;
     font-size: rem($cmds-g-font-size-large + 2);
     line-height: 1.25;
     margin-bottom: rem($cmds-g-spacing-2x-small);
 }
 
-.cmds-activity-gauge__supplementary-metric-label {
+.cmds-activity-gauge__additional-info-label {
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-2x-small);
     margin-bottom: rem($cmds-g-spacing-2x-small);
 }
 
-.cmds-activity-gauge__supplementary-metric-value {
+.cmds-activity-gauge__additional-info-value {
     font-size: rem($cmds-g-font-size-large + 2);
 }
 
-.cmds-activity-gauge__supplementary-metric-condensed {
-    .cmds-activity-gauge__supplementary-metric-label {
+.cmds-activity-gauge__additional-info-condensed {
+    .cmds-activity-gauge__additional-info-label {
         line-height: 1.2;
         margin-bottom: 0;
     }
 
-    .cmds-activity-gauge__supplementary-metric-value {
+    .cmds-activity-gauge__additional-info-value {
         font-size: rem($cmds-g-font-size);
     }
 }

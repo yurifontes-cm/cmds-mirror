@@ -16,17 +16,17 @@ const I18N = {
     HEADING: 'Metrics for: ',
 };
 
-const createSVGCircleData = ({percentage, radius}) => {
+const calculateCircleData = ({percentage, radius}) => {
 
     const circumference = 2 * Math.PI * radius;
     const fill = percentage / 100;
 
     return {
-        fill,
         circumference,
+        fill,
         offset: circumference * (1 - fill),
-    }
-}
+    };
+};
 
 /**
  * A circular chart with inner rings that visually represents data.
@@ -115,10 +115,16 @@ class ActivityGauge extends PureComponent {
         const renderTooltipInfo = Boolean(valuePercentage && value && comparisonPercentage && comparisonValue && periodOfTime);
 
         // Calculate SVG `strokeDasharray` and `strokeDashoffset` attributes for outer ring
-        const outerData = createSVGCircleData({radius: 76, percentage: valuePercentage});
+        const outerCircleData = calculateCircleData({
+            percentage: valuePercentage,
+            radius: 76,
+        });
 
         // Calculate SVG `strokeDasharray` and `strokeDashoffset` attributes for comparison ring
-        const innerData = createSVGCircleData({radius: 68, percentage: comparisonPercentage});
+        const innerCircleData = calculateCircleData({
+            percentage: comparisonPercentage,
+            radius: 68,
+        });
 
         const tooltipId = classNames({
             [`${id}-tip`]: true,
@@ -146,8 +152,8 @@ class ActivityGauge extends PureComponent {
                 cy="80"
                 r="76"
                 size="160"
-                strokeDasharray={outerData.circumference}
-                strokeDashoffset={outerData.offset}
+                strokeDasharray={outerCircleData.circumference}
+                strokeDashoffset={outerCircleData.offset}
                 strokeWidth="8"
             />
         );
@@ -167,8 +173,8 @@ class ActivityGauge extends PureComponent {
                     cy="72"
                     r="68"
                     size="144"
-                    strokeDasharray={innerData.circumference}
-                    strokeDashoffset={innerData.offset}
+                    strokeDasharray={innerCircleData.circumference}
+                    strokeDashoffset={innerCircleData.offset}
                     strokeWidth="8"
                 />
             </svg>
@@ -183,7 +189,7 @@ class ActivityGauge extends PureComponent {
                     {heading}
                 </h3>
                 <div className="cmds-activity-gauge__inner">
-                    <div className="cmds-activity-gauge__metric">
+                    <div className="cmds-activity-gauge__info-wrapper">
                         {
                             renderTooltipInfo ?
                                 <Tooltip
@@ -191,8 +197,8 @@ class ActivityGauge extends PureComponent {
                                     position="right-middle"
                                     width={144}
                                 >
-                                    <div className="cmds-activity-gauge__metric-inner">
-                                        <span className="cmds-activity-gauge__metric-value">
+                                    <div className="cmds-activity-gauge__info">
+                                        <span className="cmds-activity-gauge__info-value">
                                             {percentageValue(valuePercentage, true)}
                                         </span>
                                         <StatusBadge
@@ -202,18 +208,18 @@ class ActivityGauge extends PureComponent {
                                         />
                                     </div>
                                     <div>
-                                        <div className="cmds-activity-gauge__supplementary-metric-label">
+                                        <div className="cmds-activity-gauge__additional-info-label">
                                             {heading}
                                         </div>
-                                        <div className="cmds-activity-gauge__supplementary-metric-value">
+                                        <div className="cmds-activity-gauge__additional-info-value">
                                             <span className="cmds-g-visuallyhidden">
                                                 {I18N.SUPPLEMENTARY_METRICS_NUMBER}
                                             </span>
                                             {formatValue(value)}
                                         </div>
                                         <Divider spacing="small" />
-                                        <div className="cmds-activity-gauge__supplementary-metric-condensed">
-                                            <div className="cmds-activity-gauge__supplementary-metric-label">
+                                        <div className="cmds-activity-gauge__additional-info-condensed">
+                                            <div className="cmds-activity-gauge__additional-info-label">
                                                 {I18N.ASSISTIVE_TEXT.PRIOR} {periodOfTime}
                                             </div>
                                             <div>
@@ -221,20 +227,20 @@ class ActivityGauge extends PureComponent {
                                                     {formatValuePercentage(comparisonPercentage, true)}
                                                     {I18N.ASSISTIVE_TEXT.SUPPLEMENTARY_METRICS_NUMBER_EXTRA}
                                                 </span>
-                                                <span className="cmds-activity-gauge__supplementary-metric-value">
+                                                <span className="cmds-activity-gauge__additional-info-value">
                                                     {formatValue(comparisonValue)}
                                                 </span>
                                             </div>
                                         </div>
                                     </div>
                                 </Tooltip> :
-                                <span className="cmds-activity-gauge__metric-inner">
+                                <span className="cmds-activity-gauge__info">
                                     <span className="cmds-g-visuallyhidden">
                                         {I18N.ASSISTIVE_TEXT.METRIC_VALUE}
                                     </span>
                                     <span
                                         aria-hidden={true}
-                                        className="cmds-activity-gauge__metric-value"
+                                        className="cmds-activity-gauge__info-value"
                                     >
                                         {percentageValue(0, true)}
                                     </span>

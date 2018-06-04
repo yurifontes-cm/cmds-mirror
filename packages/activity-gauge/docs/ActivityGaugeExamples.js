@@ -33,7 +33,7 @@ const ActivityGaugeExamples = () => (
             <div className="doc-o-container">
                 <input type="checkbox" className="c-codeblock-action" id="activity-gauge-positive-reduction" />
                 <div className="cmds-grid cmds-grid--v-center">
-                    <h3 className="doc-h3">Positive reduction example</h3>
+                    <h3 className="doc-h3">Positive reduction</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger" htmlFor="activity-gauge-positive-reduction">
                             ＜<span>⁄</span>＞
