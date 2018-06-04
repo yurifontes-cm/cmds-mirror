@@ -16,6 +16,18 @@ const I18N = {
     HEADING: 'Metrics for: ',
 };
 
+const createSVGCircleData = ({percentage, radius}) => {
+
+    const circumference = 2 * Math.PI * radius;
+    const fill = percentage / 100;
+
+    return {
+        fill,
+        circumference,
+        offset: circumference * (1 - fill),
+    }
+}
+
 /**
  * A circular chart with inner rings that visually represents data.
  */
@@ -103,14 +115,10 @@ class ActivityGauge extends PureComponent {
         const renderTooltipInfo = Boolean(valuePercentage && value && comparisonPercentage && comparisonValue && periodOfTime);
 
         // Calculate SVG `strokeDasharray` and `strokeDashoffset` attributes for outer ring
-        const fill = valuePercentage / 100;
-        const circumference = 2 * Math.PI * 76;
-        const offset = circumference * (1 - fill);
+        const outerData = createSVGCircleData({radius: 76, percentage: valuePercentage});
 
         // Calculate SVG `strokeDasharray` and `strokeDashoffset` attributes for comparison ring
-        const comparisonFill = comparisonPercentage / 100;
-        const comparisonCircumference = 2 * Math.PI * 68;
-        const comparisonOffset = comparisonCircumference * (1 - comparisonFill);
+        const innerData = createSVGCircleData({radius: 68, percentage: comparisonPercentage});
 
         const tooltipId = classNames({
             [`${id}-tip`]: true,
@@ -138,8 +146,8 @@ class ActivityGauge extends PureComponent {
                 cy="80"
                 r="76"
                 size="160"
-                strokeDasharray={circumference}
-                strokeDashoffset={offset}
+                strokeDasharray={outerData.circumference}
+                strokeDashoffset={outerData.offset}
                 strokeWidth="8"
             />
         );
@@ -159,8 +167,8 @@ class ActivityGauge extends PureComponent {
                     cy="72"
                     r="68"
                     size="144"
-                    strokeDasharray={comparisonCircumference}
-                    strokeDashoffset={comparisonOffset}
+                    strokeDasharray={innerData.circumference}
+                    strokeDashoffset={innerData.offset}
                     strokeWidth="8"
                 />
             </svg>
