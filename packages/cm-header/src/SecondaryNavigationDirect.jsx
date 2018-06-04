@@ -48,7 +48,7 @@ const SecondaryNavigationDirect = ({accountType, email, name, billingPlanSelecte
                 <li>
                     <div className="c-drop-down-menu-container js-menu-button">
                         <ToggleActive>
-                            {({isActive, toggleActive}) => {
+                            {({activeKey, toggleActive}) => {
                                 return (
                                     <div>
                                         <button
@@ -56,10 +56,10 @@ const SecondaryNavigationDirect = ({accountType, email, name, billingPlanSelecte
                                             className={classNames({
                                                 'c-drop-down-menu-container__trigger': true,
                                                 'c-user-name-avatar': true,
-                                                'is-visible': isActive,
+                                                'is-visible': !activeKey.default,
                                             })}
                                             id="menu-button"
-                                            onClick={toggleActive}
+                                            onClick={toggleActive()}
                                         >
                                             <Avatar email={email}
                                                 name={name}
@@ -69,14 +69,14 @@ const SecondaryNavigationDirect = ({accountType, email, name, billingPlanSelecte
                                                 size="8"
                                             />
                                         </button>
-                                        {Boolean(isActive) && (
-                                            <ClickOutside callback={toggleActive}
+                                        {Boolean(!activeKey.default) && (
+                                            <ClickOutside callback={toggleActive()}
                                                 excludeIds={['menu-button']}
                                             >
                                                 <KeyControls
                                                     keyMap={{
-                                                        esc: toggleActive,
-                                                        escape: toggleActive,
+                                                        esc: toggleActive(),
+                                                        escape: toggleActive(),
                                                     }}
                                                 >
                                                     <SecondaryMenu accountType={accountType} />

@@ -1,6 +1,6 @@
 {
     "name": "@cmds/cm-header",
-    "version": "0.2.2",
+    "version": "0.3.0",
     "description": "",
     "main": "dist",
     "scripts": {
@@ -26,7 +26,7 @@
         "@cmds/element-filter": "^1.0.0",
         "@cmds/icon": "^3.0.1",
         "@cmds/key-controls": "^1.0.0",
-        "@cmds/toggle-active": "^1.0.0",
+        "@cmds/toggle-active": "^2.0.0",
         "hex-to-hsl": "^1.0.2",
         "md5": "^2.2.1",
         "prop-types": "^15.6.0"
