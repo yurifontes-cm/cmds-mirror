@@ -21,10 +21,10 @@ exports[`ActivityGauge should render (default with heading) 1`] = `
       className="cmds-activity-gauge__inner"
     >
       <div
-        className="cmds-activity-gauge__metric"
+        className="cmds-activity-gauge__info-wrapper"
       >
         <span
-          className="cmds-activity-gauge__metric-inner"
+          className="cmds-activity-gauge__info"
         >
           <span
             className="cmds-g-visuallyhidden"
@@ -33,7 +33,7 @@ exports[`ActivityGauge should render (default with heading) 1`] = `
           </span>
           <span
             aria-hidden={true}
-            className="cmds-activity-gauge__metric-value"
+            className="cmds-activity-gauge__info-value"
           >
             0%
           </span>
@@ -150,7 +150,7 @@ exports[`ActivityGauge should render with props 1`] = `
       className="cmds-activity-gauge__inner"
     >
       <div
-        className="cmds-activity-gauge__metric"
+        className="cmds-activity-gauge__info-wrapper"
       >
         <t
           cssControlled={true}
@@ -168,10 +168,10 @@ exports[`ActivityGauge should render with props 1`] = `
               tabIndex="0"
             >
               <div
-                className="cmds-activity-gauge__metric-inner"
+                className="cmds-activity-gauge__info"
               >
                 <span
-                  className="cmds-activity-gauge__metric-value"
+                  className="cmds-activity-gauge__info-value"
                 >
                   50%
                 </span>
@@ -228,12 +228,12 @@ exports[`ActivityGauge should render with props 1`] = `
                 />
                 <div>
                   <div
-                    className="cmds-activity-gauge__supplementary-metric-label"
+                    className="cmds-activity-gauge__additional-info-label"
                   >
                     New subscribers
                   </div>
                   <div
-                    className="cmds-activity-gauge__supplementary-metric-value"
+                    className="cmds-activity-gauge__additional-info-value"
                   >
                     <span
                       className="cmds-g-visuallyhidden"
@@ -248,10 +248,10 @@ exports[`ActivityGauge should render with props 1`] = `
                     />
                   </t>
                   <div
-                    className="cmds-activity-gauge__supplementary-metric-condensed"
+                    className="cmds-activity-gauge__additional-info-condensed"
                   >
                     <div
-                      className="cmds-activity-gauge__supplementary-metric-label"
+                      className="cmds-activity-gauge__additional-info-label"
                     >
                       Prior
                        
@@ -265,7 +265,7 @@ exports[`ActivityGauge should render with props 1`] = `
                         , in addition, here is the whole number: 
                       </span>
                       <span
-                        className="cmds-activity-gauge__supplementary-metric-value"
+                        className="cmds-activity-gauge__additional-info-value"
                       >
                         160,009
                       </span>
