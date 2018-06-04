@@ -1,1 +1,11 @@
-export const examples = [];
+import React from 'react';
+import {ActivityGaugeExamples} from './ActivityGaugeExamples';
+import ActivityGaugeExamples from '!raw-loader!./ActivityGaugeExamples.js';
+
+export const examples = [
+    {
+        render: ActivityGaugeExamples,
+        source: ActivityGaugeExamplesSrc,
+        title: 'Activity gauge',
+    },
+];
