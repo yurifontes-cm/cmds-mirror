@@ -111,23 +111,23 @@ const RadioExamples = () => (
                     <CodeBlock>
                         {`<form>
     <Radio
-        id="songs_1"
+        id="songs-pre-selected_1"
         label="Island in the Sun 🌴"
         name="songs-pre-selected"
     />
     <Radio
         defaultChecked={true}
-        id="songs_2"
+        id="songs-pre-selected_2"
         label="Video Killed the Radio Star 📼"
         name="songs-pre-selected"
     />
     <Radio
-        id="songs_3"
+        id="songs-pre-selected_3"
         label="Lightning Crashes 🌩"
         name="songs-pre-selected"
     />
     <Radio
-        id="songs_4"
+        id="songs-pre-selected_4"
         label="The Ballad of John and Yoko 🎶"
         name="songs-pre-selected"
     />
@@ -138,23 +138,23 @@ const RadioExamples = () => (
             <div className="cmds-grid--doc">
                 <form>
                     <Radio
-                        id="songs_1"
+                        id="songs-pre-selected_1"
                         label="Island in the Sun 🌴"
                         name="songs-pre-selected"
                     />
                     <Radio
                         defaultChecked={true}
-                        id="songs_2"
+                        id="songs-pre-selected_2"
                         label="Video Killed the Radio Star 📼"
                         name="songs-pre-selected"
                     />
                     <Radio
-                        id="songs_3"
+                        id="songs-pre-selected_3"
                         label="Lightning Crashes 🌩"
                         name="songs-pre-selected"
                     />
                     <Radio
-                        id="songs_4"
+                        id="songs-pre-selected_4"
                         label="The Ballad of John and Yoko 🎶"
                         name="songs-pre-selected"
                     />
