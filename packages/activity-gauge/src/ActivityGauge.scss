@@ -10,7 +10,7 @@
 .cmds-activity-gauge__heading {
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-small);
-    font-weight: normal;
+    font-weight: $cmds-g-font-weight-normal;
     margin-bottom: rem($cmds-g-spacing-large);
 }
 
@@ -106,12 +106,12 @@
 }
 
 .cmds-activity-gauge__ring-value {
-    animation: fillRing 0.5s linear;
+    animation: fillRing $cmds-g-transition-base linear;
     stroke: $cmds-g-color-blue-500;
 }
 
 .cmds-activity-gauge__ring--compared-to .cmds-activity-gauge__ring-value {
-    animation: fillRingComparedTo 0.5s linear 0.2s;
+    animation: fillRingComparedTo $cmds-g-transition-base linear $cmds-g-transition-instant;
     stroke: $cmds-g-color-blue-100;
 }
 
