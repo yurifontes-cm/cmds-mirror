@@ -1,0 +1,133 @@
+@import '~@cmds/css-internal/index';
+@import '~@cmds/divider/dist/component';
+@import '~@cmds/status-badge/dist/component';
+@import '~@cmds/tooltip/dist/component';
+
+/**
+ * Activity gauge
+ */
+
+.cmds-activity-gauge__heading {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
+    font-weight: $cmds-g-font-weight-normal;
+    margin-bottom: rem($cmds-g-spacing-large);
+}
+
+.cmds-activity-gauge__inner {
+    height: rem(160);
+    position: relative;
+    width: rem(160);
+}
+
+/**
+ * Two containers are needed to allow the Tooltip trigger to be the same size as the Activity gauge.
+ * `.cmds-activity-gauge__info` is absolutely positioned to the corner, and the inner container uses flexbox for
+ * vertical and horizontal centering.
+ */
+
+.cmds-activity-gauge__info-wrapper {
+    bottom: rem(8);
+    left: rem(8);
+    position: absolute;
+    right: rem(8);
+    top: rem(8);
+}
+
+.cmds-activity-gauge__info {
+    align-items: center;
+    display: flex;
+    flex-flow: column;
+    height: rem(144);
+    justify-content: center;
+    text-align: center;
+    width: rem(144);
+}
+
+.cmds-activity-gauge__info .c-tooltip__popup {
+    min-width: rem($cmds-g-spacing * 9); // 144
+}
+
+.cmds-activity-gauge__info-value {
+    display: block;
+    font-size: rem($cmds-g-font-size-large + 2);
+    line-height: 1.25;
+    margin-bottom: rem($cmds-g-spacing-2x-small);
+}
+
+.cmds-activity-gauge__additional-info-label {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-2x-small);
+    margin-bottom: rem($cmds-g-spacing-2x-small);
+}
+
+.cmds-activity-gauge__additional-info-value {
+    font-size: rem($cmds-g-font-size-large + 2);
+}
+
+.cmds-activity-gauge__additional-info-condensed {
+    .cmds-activity-gauge__additional-info-label {
+        line-height: 1.2;
+        margin-bottom: 0;
+    }
+
+    .cmds-activity-gauge__additional-info-value {
+        font-size: rem($cmds-g-font-size);
+    }
+}
+
+/**
+ * 1. Fixes the rings being incorrectly offsetted by 90°.
+ */
+
+.cmds-activity-gauge__ring {
+    position: relative; // [1]
+    transform: rotate(-90deg); // [1]
+    z-index: -1;
+}
+
+/**
+ * 1. Position the “compared-to” ring so it sits within the outer ring.
+ */
+
+.cmds-activity-gauge__ring--compared-to {
+    left: rem(8); // [1]
+    position: absolute; // [1]
+    top: rem(8); // [1]
+}
+
+.cmds-activity-gauge__ring-meter,
+.cmds-activity-gauge__ring-value {
+    fill: none;
+}
+
+.cmds-activity-gauge__ring-meter {
+    stroke: $cmds-g-color-grey-100;
+}
+
+.cmds-activity-gauge__ring-value {
+    animation: fillRing $cmds-g-transition-base linear;
+    stroke: $cmds-g-color-blue-500;
+}
+
+.cmds-activity-gauge__ring--compared-to .cmds-activity-gauge__ring-value {
+    animation: fillRingComparedTo $cmds-g-transition-base linear $cmds-g-transition-instant;
+    stroke: $cmds-g-color-blue-100;
+}
+
+/**
+ * 1. These values equal the circumference of each ring and have to be updated manually if the size of the rings
+ * changes.
+ */
+
+@keyframes fillRing {
+    0% {
+        stroke-dashoffset: 477.522; // [1]
+    }
+}
+
+@keyframes fillRingComparedTo {
+    0% {
+        stroke-dashoffset: 427.256; // [1]
+    }
+}
