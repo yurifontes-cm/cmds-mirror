@@ -51,10 +51,6 @@ class Modal extends PureComponent {
         this.setState(state => ({isActive: !state.isActive}));
 
         document.addEventListener('keydown', this.escModal, false);
-
-        // setTimeout(() =>  {
-        //     this.divContainer.focus();
-        // }, 100);
     }
 
     componentWillUnmount() {
@@ -96,7 +92,8 @@ class Modal extends PureComponent {
             <React.Fragment>
                 <div className="cmds-modal__overlay" />
                 <FocusTrap>
-                    <div {...props}
+                    <div
+                        {...props}
                         aria-label={ariaLabel || heading}
                         aria-modal="true"
                         className={classList}
@@ -105,9 +102,7 @@ class Modal extends PureComponent {
                         tabIndex="0"
                     >
                         <header className="cmds-modal__header">
-                            {heading && (
-                                <h1 className="cmds-modal__heading">{heading}</h1>
-                            )}
+                            {heading && <h1 className="cmds-modal__heading">{heading}</h1>}
                             <button className="cmds-modal__close"
                                 onClick={toggleActive}
                             >
@@ -129,8 +124,12 @@ class Modal extends PureComponent {
 
                         <footer className="cmds-modal__footer">
                             {actions.map((action, index) => (
-                                <React.Fragment>
-                                    {Boolean(index) && <span className="cmds-modal__or">or</span>}
+                                <React.Fragment key={index}>
+                                    {Boolean(index) && (
+                                        <span className="cmds-modal__or">
+                                            or
+                                        </span>
+                                    )}
                                     <Button appearance={action.appearance}
                                         className="cmds-modal__btn"
                                         key={index}
