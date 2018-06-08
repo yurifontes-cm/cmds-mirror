@@ -1,0 +1,39 @@
+@import '~@cmds/css-internal/index';
+@import '~@cmds/status-badge/dist/component';
+@import '~@cmds/tooltip/dist/component';
+
+/**
+ *  Statistic
+ */
+
+.cmds-statistic__label {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-small);
+    font-weight: $cmds-g-font-weight-normal;
+}
+
+.cmds-statistic__value-wrapper {
+    align-items: center;
+    display: flex;
+    margin-top: rem($cmds-g-spacing-x-small);
+}
+
+
+.cmds-statistic__value {
+    font-size: rem($cmds-g-font-size-large + 2);
+}
+
+.cmds-statistic .cmds-status-badge {
+    margin-left: rem($cmds-g-spacing-x-small);
+}
+
+.cmds-statistic__supplementary-label {
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-x-small);
+    margin-top: rem($cmds-g-spacing-2x-small);
+    text-transform: lowercase;
+}
+
+.cmds-tooltip__trigger .cmds-statistic__label {
+    border-bottom: 1px dashed;
+}

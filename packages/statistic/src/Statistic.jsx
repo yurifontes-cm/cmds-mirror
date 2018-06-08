@@ -1,0 +1,165 @@
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import './Statistic.scss';
+import {StatusBadge} from '@cmds/status-badge';
+import {Tooltip} from '@cmds/tooltip';
+
+const I18N = {
+    ASSISTIVE_TEXT: {
+        STATISTIC_HEADING: 'Metric for: ',
+        STATISTIC_VALUE: 'Currently no data available.',
+    },
+};
+
+const appendPercentageSymbol = num => `${num}%`;
+
+const convertToDecimal = (num, decCount = 0, hasTrailZero = false) => (
+    hasTrailZero ? num.toFixed(decCount) : Number(num.toFixed(decCount))
+);
+
+const formatValue = (value, type) => (
+    type ? appendPercentageSymbol(convertToDecimal(value, Object.freeze(1))) : numberWithCommas(convertToDecimal(value))
+);
+
+const numberWithCommas = num => Number(num).toLocaleString();
+
+/**
+ * The Statistic component displays a statistic with a label, optional subtext, and optional inclusion of the [Status badge](/#/status-badge).
+ */
+class Statistic extends PureComponent {
+    static propTypes = {
+        /**
+         * A label for the type of statistic this is, e.g. **Bounce rate**.
+         */
+        label: PropTypes.string.isRequired,
+        /**
+         * A description of the label, rendered in a [Tooltip](/#/tooltip) component.
+         */
+        labelDescription: PropTypes.node,
+        /**
+         * What type of result should display on the Status badge.
+         */
+        statusBadgeResult: PropTypes.oneOf([
+            'growth',
+            'reduction',
+        ]),
+        /**
+         * What type of change the Status badge result suggests.
+         */
+        statusBadgeStatus: PropTypes.oneOf([
+            'negative',
+            'neutral',
+            'positive',
+        ]),
+        /**
+         * A value for the Status badge. Will be rounded up to one decimal place.
+         */
+        statusBadgeValue: PropTypes.number,
+        /**
+         * A shorter, often past tense, version of the `label`, e.g. **bounced**. Only applicable when `isValuePercentage` is `true`.
+         */
+        supplementaryLabel: PropTypes.string,
+        /**
+         * A whole number version of a percentage statistic, used when `isValuePercentage` is `true`. The value is formatted to have commas as
+         * thousand separators and is rounded up to no decimal places.
+         */
+        supplementaryValue: PropTypes.number,
+        /**
+         * A value for the statistic, e.g. **2.3**, or **345,450**, or **6**. A percentage value is rounded up to one decimal place. A whole
+         * number value has commas as thousand separators with no decimals and will be rounded up if necessary. Not providing a `value` makes
+         * the component render in its empty state.
+         */
+        value: PropTypes.number,
+    };
+
+    static defaultProps = {
+        isValuePercentage: true,
+    }
+
+    render() {
+        const {
+            className,
+            isValuePercentage,
+            label,
+            labelDescription,
+            statusBadgeResult,
+            statusBadgeStatus,
+            statusBadgeValue,
+            supplementaryLabel,
+            supplementaryValue,
+            value,
+        } = this.props;
+
+        const classList = classNames({
+            'cmds-statistic': true,
+        }, className);
+
+        return (
+            <div className={classList}>
+                {
+                    labelDescription ?
+                        <Tooltip
+                            position="top-center"
+                        >
+                            <strong className="cmds-statistic__label">
+                                <span className="cmds-g-visuallyhidden">
+                                    {I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}
+                                </span>
+                                {label}
+                            </strong>
+                            <div>{labelDescription}</div>
+                        </Tooltip> :
+                        <strong className="cmds-statistic__label">
+                            <span className="cmds-g-visuallyhidden">
+                                {I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}
+                            </span>
+                            {label}
+                        </strong>
+                }
+                <div className="cmds-statistic__value-wrapper">
+                    <span className="cmds-statistic__value">
+                        {
+                            value ?
+                                formatValue(value, isValuePercentage) :
+                                <span>
+                                    <span className="cmds-g-visuallyhidden">
+                                        {I18N.ASSISTIVE_TEXT.STATISTIC_VALUE}
+                                    </span>
+                                    <span aria-hidden={true}>
+                                        {formatValue(0, isValuePercentage)}
+                                    </span>
+                                </span>
+                        }
+                    </span>
+                    {
+                        statusBadgeStatus ?
+                            <StatusBadge
+                                result={statusBadgeResult}
+                                status={statusBadgeStatus}
+                                value={statusBadgeValue}
+                            /> : null
+                    }
+                </div>
+                {
+                    Boolean(supplementaryLabel) && isValuePercentage &&
+                        <p className="cmds-statistic__supplementary-label">
+                            {
+                                supplementaryValue ?
+                                    <span>
+                                        {
+                                            numberWithCommas(convertToDecimal(supplementaryValue))
+                                        } {supplementaryLabel}
+                                    </span> :
+                                    <span>
+                                        0 {supplementaryLabel}
+                                    </span>
+                            }
+                        </p>
+                }
+            </div>
+        )
+    }
+};
+
+export { Statistic };
