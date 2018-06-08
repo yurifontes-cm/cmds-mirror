@@ -111,7 +111,6 @@ storiesOf('Statistic', module)
         <Statistic
             label="Emails sent"
             isValuePercentage={true}
-            statusBadgeResult="neutral"
             statusBadgeStatus="neutral"
             statusBadgeValue={0}
             value={89.23}

@@ -30,6 +30,10 @@ const numberWithCommas = num => Number(num).toLocaleString();
 class Statistic extends PureComponent {
     static propTypes = {
         /**
+         * Makes a statistic be a percentage, if `false` it will be a whole number.
+         */
+        isValuePercentage: PropTypes.bool,
+        /**
          * A label for the type of statistic this is, e.g. **Bounce rate**.
          */
         label: PropTypes.string.isRequired,
