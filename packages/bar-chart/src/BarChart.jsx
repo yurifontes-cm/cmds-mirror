@@ -40,7 +40,6 @@ class BarChart extends PureComponent {
 
     render() {
         const {
-            children,
             className,
             data,
         } = this.props;
