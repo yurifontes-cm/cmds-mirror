@@ -66,7 +66,7 @@ exports[`Select should display a description 1`] = `
         </Icon>
       </CaretIcon>
     </span>
-    <FormHint
+    <t
       block={true}
       description="help meeeee"
       id="yep-helper"
@@ -77,7 +77,7 @@ exports[`Select should display a description 1`] = `
       >
         help meeeee
       </div>
-    </FormHint>
+    </t>
   </div>
 </Select>
 `;
@@ -150,7 +150,7 @@ exports[`Select should display an error 1`] = `
         </Icon>
       </CaretIcon>
     </span>
-    <FormHint
+    <t
       block={true}
       errorMessage="this is really invalid"
       id="yep-helper"
@@ -162,7 +162,7 @@ exports[`Select should display an error 1`] = `
       >
         this is really invalid
       </div>
-    </FormHint>
+    </t>
   </div>
 </Select>
 `;
