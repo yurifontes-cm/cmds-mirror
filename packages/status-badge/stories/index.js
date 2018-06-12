@@ -49,7 +49,7 @@ storiesOf('StatusBadge', module).add('positive with growth value', () => (
         <StatusBadge
             result="growth"
             status="positive"
-            value={3.5}
+            value={3.999}
         />
     </BadgeWrapper>
 ));

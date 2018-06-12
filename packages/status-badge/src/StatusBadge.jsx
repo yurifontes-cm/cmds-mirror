@@ -17,6 +17,10 @@ const CHANGE_TEXT = {
     positive: 'positive',
 };
 
+// This function rounds up if necessary, and adds a trailing zero if there isn’t one.
+// e.g. A `value` of {4.99} will display “5.0”.
+const formatValue = num => (Math.abs(num)).toFixed(1);
+
 /**
  * A label that displays positive or negative status with the option for a numeric value.
  */
@@ -71,7 +75,7 @@ class StatusBadge extends PureComponent {
                         <React.Fragment>
                             <span className="cmds-g-visuallyhidden">{CHANGE_TEXT[status]} change </span>
                             <span aria-hidden="true">{STATUS_SYMBOL[result]}</span>
-                            <span>{value}%</span>
+                            <span>{formatValue(value)}%</span>
                         </React.Fragment>
                     ) : (
                         <span aria-hidden="true">
