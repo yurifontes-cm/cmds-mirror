@@ -15,7 +15,15 @@ const BadgeWrapper = ({children}) => (
 );
 
 storiesOf('StatusBadge', module).add('default (empty)', () => (
-    <BadgeWrapper><StatusBadge /></BadgeWrapper>
+    <div
+            style={
+                {
+                    margin: '5rem',
+                }
+            }
+        >
+        <BadgeWrapper><StatusBadge /></BadgeWrapper>
+    </div>
 ));
 
 storiesOf('StatusBadge', module).add('neutral with value', () => (
