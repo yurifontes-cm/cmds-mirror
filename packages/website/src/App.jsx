@@ -18,7 +18,6 @@ import {Capitalization} from './components/Capitalization';
 import {Punctuation} from './components/Punctuation';
 import {WordList} from './components/WordList';
 import ReactMarkdown from 'react-markdown';
-import '@cmds/css-global';
 import './App.scss';
 import {Table, Th, Td} from '@cmds/table';
 import {Menu} from '@cmds/menu';
