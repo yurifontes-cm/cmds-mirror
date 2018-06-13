@@ -40,7 +40,7 @@
     "@cmds/progress": "^2.1.0",
     "@cmds/radio": "^1.0.1",
     "@cmds/radio-panel": "^1.1.0",
-    "@cmds/search": "^1.1.0",
+    "@cmds/search": "^1.1.1",
     "@cmds/select": "^3.2.2",
     "@cmds/skeleton-loader": "^1.0.0",
     "@cmds/spinner": "^2.1.1",
