@@ -219,11 +219,13 @@ class Grid extends PureComponent {
                 </div>
 
                 <div className="doc-o-container">
-                    <h3 className="doc-h3">Debug</h3>
-                    <p>To display the grid guideline, locate to @cmds/css-global/src/imports/grid.scss and change to:</p>
-                    <CodeBlock>
-                        $cmds-grid: ( debug: true, );
-                    </CodeBlock>
+                    <div class="cmds-spacing--auto">
+                        <h3 className="doc-h3">Debug</h3>
+                        <p>To display the grid guideline, locate to @cmds/css-global/src/imports/grid.scss and change to:</p>
+                        <CodeBlock>
+                            $cmds-grid: ( debug: true, );
+                        </CodeBlock>
+                    </div>
                 </div>
 
             </div>

@@ -1,7 +1,7 @@
 {
     "env": {
         "development": {
-            "ignore": ["/_templates/", "/css/", "/constants/test.js", "/utils/test/", "/test/", "**/**/*.spec.{js,jsx}"],
+            "ignore": ["node_modules/(?!(@cm-utils/.+/.*?\\.js$))", "/_templates/", "/css/", "/constants/test.js", "/utils/test/", "/test/", "**/**/*.spec.{js,jsx}"],
             "presets": [
                 [
                     "env",
@@ -9,8 +9,8 @@
                         "modules": false,
                         "useBuiltIns": true,
                         "targets": {
-                            "uglify": true,
-                            "browsers": ["> 1%", "last 2 versions"]
+                            "uglify": false,
+                            "browsers": ["Chrome >= 60", "Safari >= 10", "iOS >= 10", "Firefox >= 54", "Edge >= 15"]
                         }
                     }
                 ],
@@ -18,10 +18,33 @@
                 "flow",
                 "stage-3"
             ],
-            "plugins": ["react-hot-loader/babel", "transform-class-properties"]
+            "plugins": [
+                "react-hot-loader/babel", 
+                "transform-class-properties",
+                "syntax-dynamic-import",
+                [
+                    "module-resolver",
+                    {
+                        "alias": {
+                            "~components": "./src/components"
+                        }
+                    }
+                ]
+            ]
         },
         "test": {
-            "plugins": ["transform-class-properties"],
+            "plugins": [
+                "transform-class-properties", 
+                "syntax-dynamic-import",
+                [
+                    "module-resolver",
+                    {
+                        "alias": {
+                            "~components": "./src/components"
+                        }
+                    }
+                ]
+            ],
             "presets": [
                 "es2015", // Jest needs this
                 "react",
@@ -38,7 +61,7 @@
                 "modules": false,
                 "useBuiltIns": true,
                 "targets": {
-                    "uglify": true,
+                    "uglify": false,
                     "browsers": ["Chrome >= 60", "Safari >= 10", "iOS >= 10", "Firefox >= 54", "Edge >= 15"]
                 }
             }
@@ -47,6 +70,17 @@
         "flow",
         "stage-3"
     ],
-    "plugins": ["transform-class-properties"],
+    "plugins": [
+        "transform-class-properties", 
+        "syntax-dynamic-import",
+        [
+            "module-resolver",
+            {
+                "alias": {
+                    "~components": "./src/components"
+                }
+            }
+        ]
+    ],
     "ignore": ["node_modules/(?!(@cm-utils/.+/.*?\\.js$))"]
 }
