@@ -1,11 +1,16 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require('path');
 const webpack = require('webpack');
-const {getIfUtils, removeEmpty} = require('webpack-config-utils');
+const {getIfUtils} = require('webpack-config-utils');
 const autoprefixer = require('autoprefixer');
+const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
+const workboxPlugin = require('workbox-webpack-plugin');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+
+const SW_NAME = 'sw_wb-cmds-website';
 
 module.exports = function (env = 'dev') {
-    const {ifProd, ifDev} = getIfUtils(env);
+    const {ifProd} = getIfUtils(env);
 
     return {
         devServer: {
@@ -18,13 +23,48 @@ module.exports = function (env = 'dev') {
             watchOptions: {
                 ignored: /node_modules/,
             },
+            hot: true,
+            inline: true,
+            open: false,
+            watchContentBase: false,
+            overlay: true,
+            stats: {
+                assets: false,
+                colors: true,
+                hash: false,
+                version: false,
+                timings: true,
+                chunks: true,
+                modules: false,
+                reasons: false,
+                children: false,
+                performance: true,
+                source: false,
+                errors: true,
+                errorDetails: false,
+                warnings: false,
+                publicPath: false,
+            },
         },
         devtool: ifProd ? 'none' : 'cheap-source-map',
         entry: ifProd ? ['./src/index.js'] : ['react-hot-loader/patch', './src/index.js'],
         mode: ifProd ? 'production' : 'development',
         output: {
             filename: '[name].js',
+            chunkFilename: '[name].bundle.js',
             path: path.resolve(__dirname, 'dist'),
+        },
+
+        optimization: {
+            splitChunks: {
+                cacheGroups: {
+                    commons: {
+                        test: /[\\/]node_modules[\\/]/,
+                        name: 'vendors',
+                        chunks: 'all',
+                    },
+                },
+            },
         },
 
         plugins: [
@@ -32,12 +72,53 @@ module.exports = function (env = 'dev') {
                 filename: 'index.html',
                 inject: true,
                 template: './public/index.html',
+                collapseBooleanAttributes: true,
+                collapseInlineTagWhitespace: true,
+                collapseWhitespace: true,
+                decodeEntities: true,
+                minifyCSS: true,
+                minifyJS: true,
+                preventAttributesEscaping: true,
+                removeAttributeQuotes: true,
+                removeComments: true,
+                removeEmptyAttributes: true,
+                removeRedundantAttributes: true,
+                removeScriptTypeAttributes: true,
+                removeStyleLinkTypeAttributes: true,
+                useShortDoctype: true,
+            }),
+            new webpack.NamedModulesPlugin(),
+            new BundleAnalyzerPlugin({
+                analyzerMode: 'static',
+                logLevel: 'silent',
+                openAnalyzer: false,
+            }),
+            new MiniCssExtractPlugin({
+                filename: 'cmds-website.css',
+            }),
+            new workboxPlugin.GenerateSW({
+                clientsClaim: true,
+                runtimeCaching: [
+                    {
+                        handler: 'cacheFirst',
+                        urlPattern: new RegExp('^https://secure.gravatar.com/avatar'),
+                        options: {
+                            cacheName: 'gravatar-cache',
+                            cacheableResponse: {
+                                statuses: [0, 200],
+                            },
+                        },
+                    },
+                ],
+                skipWaiting: true,
+                swDest: path.join('./dist', `${SW_NAME}.js`),
+                
             }),
         ],
 
         performance: {
-            maxAssetSize: 400000,
-            maxEntrypointSize: 400000,
+            maxAssetSize: 500000,
+            maxEntrypointSize: 500000,
         },
 
         resolve: {
@@ -56,25 +137,32 @@ module.exports = function (env = 'dev') {
                     test: /\.jsx?$/,
                 },
                 {
-                    use: [
-                        'style-loader',
-                        'css-loader',
-                        {
-                            loader: 'postcss-loader',
-                            options: {
-                                plugins() {
-                                    return [
-                                        autoprefixer({
-                                            flexbox: 'no-2009',
-                                            grid: false,
-                                        }),
-                                    ];
-                                },
+                    test: /\.scss$/,
+                    use: [MiniCssExtractPlugin.loader, {
+                        loader: 'css-loader',
+                        options: {
+                            minimize: true || {},
+                        },
+                    },
+                    {
+                        loader: 'postcss-loader',
+                        options: {
+                            plugins() {
+                                return [
+                                    autoprefixer({
+                                        flexbox: 'no-2009',
+                                        grid: false,
+                                    }),
+                                ];
                             },
                         },
-                        'sass-loader',
-                    ],
-                    test: /\.scss$/,
+                    },
+                    {
+                        loader: 'sass-loader',
+                        options: {
+                            includePaths: ['./src', './node_modules'],
+                        },
+                    }],
                 },
                 {
                     test: /\.css$/,

@@ -1,0 +1,65 @@
+import {ActivityGaugeExamples} from './ActivityGaugeExamples';
+import {ButtonExamples} from './ButtonExamples';
+import {BannerExamples} from './BannerExamples';
+import {BarChartExamples} from './BarChartExamples';
+import {BoxExamples} from './BoxExamples';
+import {ChartLegendExamples} from './ChartLegendExamples';
+import {CheckboxExamples} from './CheckboxExamples';
+import {RangePickerExamples} from './DatePickerExamples';
+import {DividerExamples} from './DividerExamples';
+import {EditInlineExamples} from './EditInlineExamples';
+import {IconExamples} from './IconExamples';
+import {InputExamples} from './InputExamples';
+import {InputSelectExamples} from './InputSelectExamples';
+import {LozengeExamples} from './LozengeExamples';
+import {MenuExamples} from './MenuExamples';
+import {ModalExamples} from './ModalExamples';
+import {ProgressExamples} from './ProgressExamples';
+import {RadioExamples} from './RadioExamples';
+import {SelectExamples} from './SelectExamples';
+import {RadioPanelExamples} from './RadioPanelExamples';
+import {SkeletonLoaderExamples} from './SkeletonLoaderExamples';
+import {SearchExamples} from './SearchExamples';
+import {SpinnerExamples} from './SpinnerExamples';
+import {StatisticExamples} from './StatisticExamples';
+import {StatusBadgeExamples} from './StatusBadgeExamples';
+import {TableExamples} from './TableExamples';
+import {TextareaExamples} from './TextareaExamples';
+import {ToastExamples} from './ToastExamples';
+import {ToggleExamples} from './ToggleExamples';
+import {ToolTipExamples} from './ToolTipExamples';
+import {TypeaheadExamples} from './TypeaheadExamples';
+
+export const exampleRegister = {
+    ActivityGauge: ActivityGaugeExamples,
+    Banner: BannerExamples,
+    BarChart: BarChartExamples,
+    Box: BoxExamples,
+    Button: ButtonExamples,
+    ChartLegend: ChartLegendExamples,
+    Checkbox: CheckboxExamples,
+    Divider: DividerExamples,
+    EditInline: EditInlineExamples,
+    Icon: IconExamples,
+    Input: InputExamples,
+    InputSelect: InputSelectExamples,
+    Lozenge: LozengeExamples,
+    Menu: MenuExamples,
+    Modal: ModalExamples,
+    Progress: ProgressExamples,
+    Radio: RadioExamples,
+    RadioPanel: RadioPanelExamples,
+    RangeDatePicker: RangePickerExamples,
+    Search: SearchExamples,
+    Select: SelectExamples,
+    SkeletonLoader: SkeletonLoaderExamples,
+    Spinner: SpinnerExamples,
+    Statistic: StatisticExamples,
+    StatusBadge: StatusBadgeExamples,
+    Table: TableExamples,
+    Textarea: TextareaExamples,
+    Toast: ToastExamples,
+    Toggle: ToggleExamples,
+    Tooltip: ToolTipExamples,
+    Typeahead: TypeaheadExamples,
+};

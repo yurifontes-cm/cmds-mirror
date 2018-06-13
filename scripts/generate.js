@@ -45,7 +45,9 @@ const srcFiles = [
     },
 ];
 
-const docFiles = ['examples.js', 'sources.js', 'CHANGELOG.md'];
+const docFiles = ['CHANGELOG.md'];
+
+const websiteFiles = ['examples.js'];
 
 const setupFiles = ['package.json'];
 
@@ -100,6 +102,14 @@ docFiles.forEach(file => {
 
     fs.writeFileSync(outFile, parsed);
 });
+
+websiteFiles.forEach(file => {
+    const input = fs.readFileSync(`${DOCS_DIR}/${file}`, 'utf8');
+    const parsed = transformFunc(input);
+
+    const outFile = `${process.cwd()}/packages/website/src/Examples/${formattedComponentName}Examples.js`;
+    fs.writeFileSync(outFile, parsed);
+})
 
 // create setup files
 setupFiles.forEach(inputFile => {
