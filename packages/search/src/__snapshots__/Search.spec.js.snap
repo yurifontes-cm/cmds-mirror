@@ -24,16 +24,17 @@ exports[`Search should render button 1`] = `
         </label>
         <t
           className="cmds-search__icon"
+          size="32"
         >
           <t
             className="cmds-search__icon"
             color="currentColor"
-            size="16"
+            size="32"
             viewBox="0 0 32 32"
           >
             <svg
               aria-hidden="true"
-              className="cmds-icon cmds-icon--size-16 cmds-search__icon"
+              className="cmds-icon cmds-icon--size-32 cmds-search__icon"
               fill="currentColor"
               viewBox="0 0 32 32"
             >
@@ -102,6 +103,7 @@ exports[`Search should render correctly 1`] = `
     </label>
     <t
       className="cmds-search__icon"
+      size="32"
     />
     <div>
       <input
