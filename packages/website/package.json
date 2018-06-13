@@ -45,7 +45,7 @@
     "@cmds/skeleton-loader": "^1.0.0",
     "@cmds/spinner": "^2.1.1",
     "@cmds/statistic": "^1.0.0",
-    "@cmds/status-badge": "^0.1.1",
+    "@cmds/status-badge": "^1.0.0",
     "@cmds/table": "^1.0.1",
     "@cmds/textarea": "^1.0.2",
     "@cmds/toast": "^1.0.0",
