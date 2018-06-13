@@ -6,6 +6,7 @@ const autoprefixer = require('autoprefixer');
 const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
 const workboxPlugin = require('workbox-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const ResourceHintWebpackPlugin = require('resource-hints-webpack-plugin');
 
 const SW_NAME = 'sw_wb-cmds-website';
 
@@ -30,38 +31,87 @@ module.exports = function (env = 'dev') {
             overlay: true,
             stats: {
                 assets: false,
+                chunks: true,
                 colors: true,
+                errors: true,
+                errorDetails: false,
                 hash: false,
                 version: false,
                 timings: true,
-                chunks: true,
                 modules: false,
                 reasons: false,
                 children: false,
                 performance: true,
                 source: false,
-                errors: true,
-                errorDetails: false,
-                warnings: false,
                 publicPath: false,
+                warnings: false,
             },
         },
         devtool: ifProd ? 'none' : 'cheap-source-map',
-        entry: ifProd ? ['./src/index.js'] : ['react-hot-loader/patch', './src/index.js'],
+        entry: ifProd ? './src/index.js' : ['react-hot-loader/patch', './src/index.js'],
         mode: ifProd ? 'production' : 'development',
         output: {
-            filename: '[name].js',
             chunkFilename: '[name].bundle.js',
+            filename: '[name].js',
             path: path.resolve(__dirname, 'dist'),
         },
 
         optimization: {
             splitChunks: {
+                chunks: 'async',
                 cacheGroups: {
+                    datepicker: {
+                        test(module, chunks) {
+                            const name = module.nameForCondition && module.nameForCondition();
+
+                            return chunks.some(chunk => {
+                                return chunk.name === 'main' && (/[\\/]date-picker[\\/]/).test(name);
+                            });
+                        },
+                        priority: 4,
+                        name: 'cmds-datepicker',
+                        chunks: 'all',
+                        enforce: true,
+                    },
+                    react: {
+                        test(module, chunks) {
+                            const name = module.nameForCondition && module.nameForCondition();
+
+                            return chunks.some(chunk => {
+                                return chunk.name === 'main' && (/[\\/](react|react-dom|react-router|react-router-dom)[\\/]/).test(name);
+                            });
+                        },
+                        priority: 2,
+                        name: 'react-libs',
+                        chunks: 'all',
+                        enforce: true,
+                    },
+                    cmds: {
+                        test(module, chunks) {
+                            const name = module.nameForCondition && module.nameForCondition();
+
+                            return chunks.some(chunk => {
+                                return chunk.name === 'main' && (/[\\/]@cmds[\\/]/).test(name);
+                            });
+                        },
+                        priority: 3,
+                        name: 'cmds-libs',
+                        chunks: 'all',
+                        enforce: true,
+                    },
+
                     commons: {
-                        test: /[\\/]node_modules[\\/]/,
+                        test(module, chunks) {
+                            const name = module.nameForCondition && module.nameForCondition();
+
+                            return chunks.some(chunk => {
+                                return chunk.name === 'main' && (/[\\/]node_modules[\\/]/).test(name);
+                            });
+                        },
+                        priority: 1,
                         name: 'vendors',
                         chunks: 'all',
+                        enforce: true,
                     },
                 },
             },
@@ -69,24 +119,28 @@ module.exports = function (env = 'dev') {
 
         plugins: [
             new HtmlWebpackPlugin({
+                collapseBooleanAttributes: true,
                 filename: 'index.html',
                 inject: true,
-                template: './public/index.html',
-                collapseBooleanAttributes: true,
                 collapseInlineTagWhitespace: true,
                 collapseWhitespace: true,
                 decodeEntities: true,
                 minifyCSS: true,
                 minifyJS: true,
+                preload: ['cmds-website.css', '*.js'],
                 preventAttributesEscaping: true,
+                //  prefetch: ['*.js'],
                 removeAttributeQuotes: true,
                 removeComments: true,
                 removeEmptyAttributes: true,
                 removeRedundantAttributes: true,
                 removeScriptTypeAttributes: true,
                 removeStyleLinkTypeAttributes: true,
+                template: './public/index.html',
                 useShortDoctype: true,
             }),
+            new ResourceHintWebpackPlugin(),
+
             new webpack.NamedModulesPlugin(),
             new BundleAnalyzerPlugin({
                 analyzerMode: 'static',
@@ -96,24 +150,43 @@ module.exports = function (env = 'dev') {
             new MiniCssExtractPlugin({
                 filename: 'cmds-website.css',
             }),
-            // new workboxPlugin.GenerateSW({
-            //     clientsClaim: true,
-            //     runtimeCaching: [
-            //         {
-            //             handler: 'cacheFirst',
-            //             urlPattern: new RegExp('^https://secure.gravatar.com/avatar'),
-            //             options: {
-            //                 cacheName: 'gravatar-cache',
-            //                 cacheableResponse: {
-            //                     statuses: [0, 200],
-            //                 },
-            //             },
-            //         },
-            //     ],
-            //     skipWaiting: true,
-            //     swDest: path.join('./dist', `${SW_NAME}.js`),
-                
-            // }),
+            new workboxPlugin.GenerateSW({
+                clientsClaim: true,
+                runtimeCaching: [
+                    {
+                        handler: 'cacheFirst',
+                        urlPattern: new RegExp('^https://secure.gravatar.com/avatar'),
+                        options: {
+                            cacheName: 'gravatar-cache',
+                            cacheableResponse: {
+                                statuses: [0, 200],
+                            },
+                        },
+                    },
+                    {
+                        handler: 'cacheFirst',
+                        urlPattern: new RegExp('/date-picker/'),
+                        options: {
+                            cacheName: 'cmds-datepicker-cache',
+                            cacheableResponse: {
+                                statuses: [0, 200],
+                            },
+                        },
+                    },
+                    {
+                        handler: 'cacheFirst',
+                        urlPattern: new RegExp('/vendors/'),
+                        options: {
+                            cacheName: 'cmds-vendors-cache',
+                            cacheableResponse: {
+                                statuses: [0, 200],
+                            },
+                        },
+                    },
+                ],
+                skipWaiting: true,
+                swDest: `${SW_NAME}.js`,
+            }),
         ],
 
         performance: {
@@ -129,40 +202,40 @@ module.exports = function (env = 'dev') {
         module: {
             rules: [
                 {
-                    exclude: [
-                        /dist/,
-                        /node_modules\/(?!(@cm-utils)\/).*/,
-                    ],
+                    exclude: [/dist/, /node_modules\/(?!(@cm-utils)\/).*/],
                     loader: 'babel-loader',
                     test: /\.jsx?$/,
                 },
                 {
                     test: /\.scss$/,
-                    use: [MiniCssExtractPlugin.loader, {
-                        loader: 'css-loader',
-                        options: {
-                            minimize: true || {},
-                        },
-                    },
-                    {
-                        loader: 'postcss-loader',
-                        options: {
-                            plugins() {
-                                return [
-                                    autoprefixer({
-                                        flexbox: 'no-2009',
-                                        grid: false,
-                                    }),
-                                ];
+                    use: [
+                        MiniCssExtractPlugin.loader,
+                        {
+                            loader: 'css-loader',
+                            options: {
+                                minimize: true || {},
                             },
                         },
-                    },
-                    {
-                        loader: 'sass-loader',
-                        options: {
-                            includePaths: ['./src', './node_modules'],
+                        {
+                            loader: 'postcss-loader',
+                            options: {
+                                plugins() {
+                                    return [
+                                        autoprefixer({
+                                            flexbox: 'no-2009',
+                                            grid: false,
+                                        }),
+                                    ];
+                                },
+                            },
                         },
-                    }],
+                        {
+                            loader: 'sass-loader',
+                            options: {
+                                includePaths: ['./src', './node_modules'],
+                            },
+                        },
+                    ],
                 },
                 {
                     test: /\.css$/,
