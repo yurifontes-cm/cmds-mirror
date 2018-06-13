@@ -145,7 +145,7 @@ const StatusBadgeExamples = () => (
                         {`<StatusBadge
     result="reduction"
     status="positive"
-    value="32.2"
+    value="32.99"
 />`}
                     </CodeBlock>
                 </div>
@@ -154,7 +154,7 @@ const StatusBadgeExamples = () => (
                 <StatusBadge
                     result="reduction"
                     status="positive"
-                    value="32.2"
+                    value="32.99"
                 />
             </div>
         </div>

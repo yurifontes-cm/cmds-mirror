@@ -43,58 +43,53 @@ exports[`ActivityGauge should render (default with heading) 1`] = `
             <strong
               className="cmds-status-badge cmds-status-badge--neutral cmds-status-badge--empty"
             >
-              <span
-                aria-hidden="true"
-                className="cmds-status-badge__inner"
+              <t
+                cssControlled={true}
+                id="help-tip"
+                position="right-middle"
               >
-                <span
-                  aria-hidden="true"
+                <div
+                  className="cmds-tooltip cmds-tooltip--right-middle"
                 >
-                  <t
-                    cssControlled={true}
-                    id="help-tip"
-                    position="bottom-center"
+                  <div
+                    aria-describedby="help-tip"
+                    key=".0"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="cmds-status-badge__inner"
+                    >
+                      <span>
+                        —
+                      </span>
+                    </span>
+                  </div>
+                  <div
+                    className="cmds-tooltip__inner"
+                    key=".1"
+                    style={null}
                   >
                     <div
-                      className="cmds-tooltip cmds-tooltip--bottom-center"
+                      className="cmds-tooltip__box"
+                      id="help-tip"
+                      role="tooltip"
+                      style={
+                        Object {
+                          "width": "NaNrem",
+                        }
+                      }
                     >
-                      <div
-                        aria-describedby="help-tip"
-                        key=".0"
-                      >
-                        <span>
-                           
-                          —
-                        </span>
-                      </div>
-                      <div
-                        className="cmds-tooltip__inner"
-                        key=".1"
-                        style={null}
-                      >
-                        <div
-                          className="cmds-tooltip__box"
-                          id="help-tip"
-                          role="tooltip"
-                          style={
-                            Object {
-                              "width": "NaNrem",
-                            }
-                          }
-                        >
-                          <span
-                            aria-hidden={true}
-                            className="cmds-tooltip__arrow"
-                          />
-                          <div>
-                            Not enough data to compare
-                          </div>
-                        </div>
+                      <span
+                        aria-hidden={true}
+                        className="cmds-tooltip__arrow"
+                      />
+                      <div>
+                        Not enough data to compare
                       </div>
                     </div>
-                  </t>
-                </span>
-              </span>
+                  </div>
+                </div>
+              </t>
             </strong>
           </t>
         </span>
@@ -191,7 +186,7 @@ exports[`ActivityGauge should render with props 1`] = `
                         className="cmds-g-visuallyhidden"
                       >
                         positive
-                         change 
+                         change
                       </span>
                       <span
                         aria-hidden="true"
@@ -199,7 +194,7 @@ exports[`ActivityGauge should render with props 1`] = `
                         –
                       </span>
                       <span>
-                        4.99
+                        5.0
                         %
                       </span>
                     </span>

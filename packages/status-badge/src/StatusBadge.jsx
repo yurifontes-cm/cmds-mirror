@@ -17,6 +17,10 @@ const CHANGE_TEXT = {
     positive: 'positive',
 };
 
+// This function rounds up if necessary, and adds a trailing zero if there isn’t one.
+// e.g. A `value` of {4.99} will display “5.0”.
+const formatValue = num => (Math.abs(num)).toFixed(1);
+
 /**
  * A label that displays positive or negative status with the option for a numeric value.
  */
@@ -64,24 +68,27 @@ class StatusBadge extends PureComponent {
                     'cmds-status-badge--empty': !valueDefined,
                 })}
             >
-                <span aria-hidden="true"
-                    className="cmds-status-badge__inner"
-                >
-                    {valueDefined ? (
-                        <React.Fragment>
-                            <span className="cmds-g-visuallyhidden">{CHANGE_TEXT[status]} change </span>
-                            <span aria-hidden="true">{STATUS_SYMBOL[result]}</span>
-                            <span>{value}%</span>
-                        </React.Fragment>
-                    ) : (
-                        <span aria-hidden="true">
-                            <Tooltip id="help-tip">
-                                <span> {STATUS_SYMBOL[result]}</span>
-                                <div>Not enough data to compare</div>
-                            </Tooltip>
+                {valueDefined ? (
+                    <span aria-hidden="true"
+                        className="cmds-status-badge__inner"
+                    >
+                        <span className="cmds-g-visuallyhidden">{CHANGE_TEXT[status]} change</span>
+                        <span aria-hidden="true">{STATUS_SYMBOL[result]}</span>
+                        <span>{formatValue(value)}%</span>
+                    </span>
+                ) : (
+                    <Tooltip
+                        id="help-tip"
+                        position="right-middle"
+                    >
+                        <span aria-hidden="true"
+                            className="cmds-status-badge__inner"
+                        >
+                            <span>{STATUS_SYMBOL[result]}</span>
                         </span>
-                    )}
-                </span>
+                        <div>Not enough data to compare</div>
+                    </Tooltip>
+                )}
             </strong>
         );
     }
