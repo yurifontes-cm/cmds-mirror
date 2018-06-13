@@ -50,6 +50,7 @@
     "@cmds/textarea": "^1.0.2",
     "@cmds/toast": "^1.0.0",
     "@cmds/toggle": "^1.0.0",
+    "@cmds/tooltip": "^2.1.1",
     "@cmds/typeahead": "^2.1.0",
     "babel-core": "^6.26.3",
     "babel-loader": "^7.1.4",
