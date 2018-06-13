@@ -96,24 +96,24 @@ module.exports = function (env = 'dev') {
             new MiniCssExtractPlugin({
                 filename: 'cmds-website.css',
             }),
-            new workboxPlugin.GenerateSW({
-                clientsClaim: true,
-                runtimeCaching: [
-                    {
-                        handler: 'cacheFirst',
-                        urlPattern: new RegExp('^https://secure.gravatar.com/avatar'),
-                        options: {
-                            cacheName: 'gravatar-cache',
-                            cacheableResponse: {
-                                statuses: [0, 200],
-                            },
-                        },
-                    },
-                ],
-                skipWaiting: true,
-                swDest: path.join('./dist', `${SW_NAME}.js`),
+            // new workboxPlugin.GenerateSW({
+            //     clientsClaim: true,
+            //     runtimeCaching: [
+            //         {
+            //             handler: 'cacheFirst',
+            //             urlPattern: new RegExp('^https://secure.gravatar.com/avatar'),
+            //             options: {
+            //                 cacheName: 'gravatar-cache',
+            //                 cacheableResponse: {
+            //                     statuses: [0, 200],
+            //                 },
+            //             },
+            //         },
+            //     ],
+            //     skipWaiting: true,
+            //     swDest: path.join('./dist', `${SW_NAME}.js`),
                 
-            }),
+            // }),
         ],
 
         performance: {
