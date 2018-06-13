@@ -88,7 +88,7 @@ exports[`Statistic should render with Status badge 1`] = `
               className="cmds-g-visuallyhidden"
             >
               positive
-               change 
+               change
             </span>
             <span
               aria-hidden="true"
@@ -96,7 +96,7 @@ exports[`Statistic should render with Status badge 1`] = `
               –
             </span>
             <span>
-              4
+              4.0
               %
             </span>
           </span>

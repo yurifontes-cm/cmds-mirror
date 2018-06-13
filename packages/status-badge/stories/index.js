@@ -15,7 +15,15 @@ const BadgeWrapper = ({children}) => (
 );
 
 storiesOf('StatusBadge', module).add('default (empty)', () => (
-    <BadgeWrapper><StatusBadge /></BadgeWrapper>
+    <div
+            style={
+                {
+                    margin: '5rem',
+                }
+            }
+        >
+        <BadgeWrapper><StatusBadge /></BadgeWrapper>
+    </div>
 ));
 
 storiesOf('StatusBadge', module).add('neutral with value', () => (
@@ -49,7 +57,7 @@ storiesOf('StatusBadge', module).add('positive with growth value', () => (
         <StatusBadge
             result="growth"
             status="positive"
-            value={3.5}
+            value={3.999}
         />
     </BadgeWrapper>
 ));
