@@ -107,7 +107,7 @@ websiteFiles.forEach(file => {
     const input = fs.readFileSync(`${DOCS_DIR}/${file}`, 'utf8');
     const parsed = transformFunc(input);
 
-    const outFile = `${process.cwd()}/packages/website/src/Examples/${formattedComponentName}Examples.js`;
+    const outFile = `${process.cwd()}/packages/website/src/components/Examples/${formattedComponentName}Examples.js`;
     fs.writeFileSync(outFile, parsed);
 })
 
