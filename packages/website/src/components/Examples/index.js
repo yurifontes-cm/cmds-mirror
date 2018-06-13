@@ -63,3 +63,4 @@ export const exampleRegister = {
     Tooltip: ToolTipExamples,
     Typeahead: TypeaheadExamples,
 };
+
