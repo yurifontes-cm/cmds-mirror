@@ -1,5 +1,6 @@
 import {ActivityGaugeExamples} from './ActivityGaugeExamples';
 import {ButtonExamples} from './ButtonExamples';
+import {BreadcrumbsExamples} from './BreadcrumbsExamples';
 import {BannerExamples} from './BannerExamples';
 import {BarChartExamples} from './BarChartExamples';
 import {BoxExamples} from './BoxExamples';
@@ -35,6 +36,7 @@ export const exampleRegister = {
     Banner: BannerExamples,
     BarChart: BarChartExamples,
     Box: BoxExamples,
+    Breadcrumbs: BreadcrumbsExamples,
     Button: ButtonExamples,
     ChartLegend: ChartLegendExamples,
     Checkbox: CheckboxExamples,
