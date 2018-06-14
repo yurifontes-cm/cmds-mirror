@@ -1,9 +1,9 @@
-import React from 'react';
-import { Breadcrumbs } from '@cmds/Breadcrumbs';
+import React, {Fragment} from 'react';
+import { Breadcrumbs } from '@cmds/breadcrumbs';
 import {CodeBlock} from '~components/CodeBlock';
 
 const BreadcrumbsExamples = () => (
-    <React.Fragment>
+    <Fragment>
         <div className="c-example">
             <div className="c-example-content cmds-spacing--auto-large">
                 <div>
@@ -65,7 +65,7 @@ const BreadcrumbsExamples = () => (
                 </div>
             </div>
         </div>
-    </React.Fragment>
+    </Fragment>
 );
 
 export { BreadcrumbsExamples };
