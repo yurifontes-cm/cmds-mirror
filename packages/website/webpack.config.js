@@ -121,6 +121,8 @@ module.exports = function (env = 'dev') {
             new HtmlWebpackPlugin({
                 collapseBooleanAttributes: true,
                 filename: 'index.html',
+                title: 'CMDS Website',
+                swFile: `${SW_NAME}.js`,
                 inject: true,
                 collapseInlineTagWhitespace: true,
                 collapseWhitespace: true,
@@ -152,35 +154,31 @@ module.exports = function (env = 'dev') {
             }),
             new workboxPlugin.GenerateSW({
                 clientsClaim: true,
+                include: [/\.html$/, /\.js$/],
                 runtimeCaching: [
                     {
                         handler: 'cacheFirst',
-                        urlPattern: new RegExp('^https://secure.gravatar.com/avatar'),
+                        urlPattern: /\.(?:png|jpg|jpeg|svg)$/,
                         options: {
-                            cacheName: 'gravatar-cache',
-                            cacheableResponse: {
-                                statuses: [0, 200],
+                            expiration: {
+                                maxEntries: 60,
+                                maxAgeSeconds: 30 * 24 * 60 * 60, // 30 Days
                             },
+                            cacheName: 'cmds-images',
                         },
                     },
                     {
-                        handler: 'cacheFirst',
-                        urlPattern: new RegExp('/date-picker/'),
+                        handler: 'staleWhileRevalidate',
+                        urlPattern: /\.(?:js|css)$/,
                         options: {
-                            cacheName: 'cmds-datepicker-cache',
-                            cacheableResponse: {
-                                statuses: [0, 200],
-                            },
-                        },
+                            cacheName: 'cmds-static-resources',
+                        }
                     },
                     {
                         handler: 'cacheFirst',
-                        urlPattern: new RegExp('/vendors/'),
+                        urlPattern: /vendors.+.js$/,
                         options: {
                             cacheName: 'cmds-vendors-cache',
-                            cacheableResponse: {
-                                statuses: [0, 200],
-                            },
                         },
                     },
                 ],

@@ -13,7 +13,7 @@
         "dist"
     ],
     "cmds:component": "edit-inline",
-    "cmds:menuname": "editInline",
+    "cmds:menuname": "EditInline",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",
