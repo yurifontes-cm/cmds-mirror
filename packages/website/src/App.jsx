@@ -15,11 +15,11 @@ import {WritingForUsers} from '~components/WritingForUsers';
 import {Capitalization} from '~components/Capitalization';
 import {Punctuation} from '~components/Punctuation';
 import {WordList} from '~components/WordList';
-import '@cmds/css-global';
-import './App.scss';
 import {Content} from '~components/Content';
 import {HomeContent} from '~components/HomeContent';
 import {Sidebar} from '~components/Sidebar';
+import '@cmds/css-global';
+import './App.scss';
 
 const App = () => (
     <Router>
