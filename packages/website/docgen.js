@@ -20,17 +20,29 @@ const packages = fs.readdirSync('..').map(key => {
     const menuName = package['cmds:menuname'] || name;
     const folderName = key;
     const docPath = path.resolve(__dirname, '../../packages/', key, 'docs');
+    const sources = path.join(docPath, 'sources.js');
     const changelogFile = path.join(docPath, 'CHANGELOG.md');
     const changelog = fs.existsSync(changelogFile) && fs.statSync(changelogFile).isFile();
 
-    const changelogData = changelog ? fs.readFileSync(changelogFile).toString() : '';
-    return [{
-        name: menuName,
-        folderName,
-        changelog,
-        changelogData,
-    }];
-
+    const docs = require(sources).map(src => {
+        const {file, name} = src;
+        const code = fs.readFileSync(file).toString();
+        const transformed = babel.transform(code, {
+            babelrc: false,
+            parserOpts: makeBabelOptions({
+                stage: 0,
+                plugins: ['jsx'],
+            }),
+        }).code;
+        const changelogData = changelog ? fs.readFileSync(changelogFile).toString() : '';
+        return Object.assign(docGen.parse(transformed), {
+            name: menuName,
+            folderName,
+            changelog,
+            changelogData,
+        });
+    });
+    return docs;
 });
 
 const sortByName = (a, b) => {

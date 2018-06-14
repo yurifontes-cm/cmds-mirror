@@ -9,7 +9,6 @@
 @import '~@cmds/chart-legend/dist/component';
 @import '~@cmds/divider/dist/component';
 @import '~@cmds/edit-inline/dist/component';
-
 @import '~@cmds/input-select/dist/component';
 @import '~@cmds/modal/dist/component';
 @import '~@cmds/progress/dist/component';
@@ -99,7 +98,7 @@ pre[class*='language-'] {
     font-size: rem($cmds-g-font-size);
     height: 100vh;
     line-height: 1.7;
-    margin-left: $c-nav-size;
+    margin-left: 17vw;
     padding: 1rem 2rem;
     width: 100%;
 
@@ -111,21 +110,18 @@ pre[class*='language-'] {
 
 .c-section--description {
     h1:not(.c-doc-no) {
-        //font-size: rem($cmds-g-font-size-2x-large);
         font-size: rem(42);
         margin-bottom: 1.25rem;
         margin-top: 0.5rem;
     }
 
     h2 {
-        //font-size: rem($cmds-g-font-size-x-large);
         font-size: rem(32);
         margin-bottom: 1.25rem;
         margin-top: 2rem;
     }
 
     h3 {
-        //font-size: rem($cmds-g-font-size-large);
         font-size: rem(25);
         margin-bottom: 1.5rem;
         margin-top: 1.5rem;

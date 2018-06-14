@@ -45,7 +45,7 @@ const srcFiles = [
     },
 ];
 
-const docFiles = ['CHANGELOG.md'];
+const docFiles = ['CHANGELOG.md', 'sources.js'];
 
 const websiteFiles = ['examples.js'];
 
