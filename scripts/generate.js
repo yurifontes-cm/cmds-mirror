@@ -59,6 +59,7 @@ const transformFunc = (data, stringCase) => {
     return (interpolation = template({
         Name: stringCase === 'lowercase' ? formattedComponentName.toLowerCase() : formattedComponentName,
         KebabName: componentName,
+        PascalName: formattedComponentName,
     }));
 };
 

@@ -11,6 +11,7 @@
     },
     "files": ["dist"],
     "cmds:component": "{{KebabName}}",
+    "cmds:menuname": "{{PascalName}}",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",

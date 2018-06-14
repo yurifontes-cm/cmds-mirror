@@ -13,6 +13,7 @@
         "dist"
     ],
     "cmds:component": "checkbox",
+    "cmds:menuname": "Checkbox",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",

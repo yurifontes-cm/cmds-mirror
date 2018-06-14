@@ -13,6 +13,7 @@
         "dist"
     ],
     "cmds:component": "input",
+    "cmds:menuname": "Input",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",

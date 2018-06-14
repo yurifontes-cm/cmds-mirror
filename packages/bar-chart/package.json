@@ -13,6 +13,7 @@
         "dist"
     ],
     "cmds:component": "bar-chart",
+    "cmds:menuname": "BarChart",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",

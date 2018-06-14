@@ -13,6 +13,7 @@
         "dist"
     ],
     "cmds:component": "toggle",
+    "cmds:menuname": "Toggle",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",

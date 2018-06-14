@@ -13,6 +13,7 @@
         "dist"
     ],
     "cmds:component": "chart-legend",
+    "cmds:menuname": "ChartLegend",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",

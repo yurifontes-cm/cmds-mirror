@@ -13,6 +13,7 @@
         "dist"
     ],
     "cmds:component": "banner",
+    "cmds:menuname": "Banner",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",

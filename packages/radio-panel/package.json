@@ -13,6 +13,7 @@
         "dist"
     ],
     "cmds:component": "radio-panel",
+    "cmds:menuname": "RadioPanel",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",
