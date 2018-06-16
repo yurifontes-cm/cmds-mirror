@@ -1,31 +1,31 @@
 {
-    "name": "@cmds/menu",
-    "version": "1.1.0",
-    "description": "",
-    "main": "dist",
-    "scripts": {
-        "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublish": "cd ../.. && npm run prepub @cmds/menu",
-        "storybook": "cd ../../ && npm run storybook menu",
-        "build-storybook": "build-storybook"
-    },
-    "files": [
-        "dist"
-    ],
-    "cmds:component": "menu",
-    "cmds:menuname": "Menu",
-    "webpack:entry": "src/index.js",
-    "publishConfig": {
-        "access": "public",
-        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-    },
-    "private": false,
-    "license": "ISC",
-    "dependencies": {
-        "@cmds/css-internal": "*",
-        "prop-types": "^15.6.0"
-    },
-    "peerDependencies": {
-        "react": "^16.0.0"
-    }
+  "name": "@cmds/menu",
+  "version": "1.1.0",
+  "description": "",
+  "main": "dist",
+  "scripts": {
+    "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "prepublish": "cd ../.. && npm run prepub @cmds/menu",
+    "storybook": "cd ../../ && npm run storybook menu",
+    "build-storybook": "build-storybook"
+  },
+  "files": [
+    "dist"
+  ],
+  "cmds:component": "menu",
+  "cmds:menuname": "Menu",
+  "webpack:entry": "src/index.js",
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "private": false,
+  "license": "ISC",
+  "dependencies": {
+    "@cmds/css-internal": "*",
+    "prop-types": "^15.6.1"
+  },
+  "peerDependencies": {
+    "react": "^16.3.2"
+  }
 }

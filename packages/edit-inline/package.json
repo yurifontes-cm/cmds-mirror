@@ -1,32 +1,32 @@
 {
-    "name": "@cmds/edit-inline",
-    "version": "3.1.0",
-    "description": "",
-    "main": "dist",
-    "scripts": {
-        "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublish": "cd ../.. && npm run prepub @cmds/edit-inline",
-        "storybook": "cd ../../ && npm run storybook edit-inline",
-        "build-storybook": "build-storybook"
-    },
-    "files": [
-        "dist"
-    ],
-    "cmds:component": "edit-inline",
-    "cmds:menuname": "EditInline",
-    "webpack:entry": "src/index.js",
-    "publishConfig": {
-        "access": "public",
-        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-    },
-    "private": false,
-    "license": "ISC",
-    "dependencies": {
-        "@cmds/button": "^3.1.1",
-        "@cmds/click-outside": "^1.1.0"
-    },
-    "peerDependencies": {
-        "react": "^16.0.0"
-    },
-    "devDependencies": {}
+  "name": "@cmds/edit-inline",
+  "version": "3.1.0",
+  "description": "",
+  "main": "dist",
+  "scripts": {
+    "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "prepublish": "cd ../.. && npm run prepub @cmds/edit-inline",
+    "storybook": "cd ../../ && npm run storybook edit-inline",
+    "build-storybook": "build-storybook"
+  },
+  "files": [
+    "dist"
+  ],
+  "cmds:component": "edit-inline",
+  "cmds:menuname": "EditInline",
+  "webpack:entry": "src/index.js",
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "private": false,
+  "license": "ISC",
+  "dependencies": {
+    "@cmds/button": "^4.1.0",
+    "@cmds/click-outside": "^2.0.2"
+  },
+  "peerDependencies": {
+    "react": "^16.3.2"
+  },
+  "devDependencies": {}
 }

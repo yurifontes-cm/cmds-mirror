@@ -1,37 +1,37 @@
 {
-    "name": "@cmds/button",
-    "version": "4.1.0",
-    "description": "",
-    "main": "dist",
-    "scripts": {
-        "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublish": "cd ../.. && npm run prepub @cmds/button",
-        "storybook": "cd ../../ && npm run storybook button",
-        "build-storybook": "build-storybook"
-    },
-    "files": [
-        "dist"
-    ],
-    "cmds:component": "button",
-    "cmds:menuname": "Button",
-    "webpack:entry": "src/index.js",
-    "publishConfig": {
-        "access": "public",
-        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-    },
-    "author": {
-        "name": "Ryan Yu",
-        "url": "https://github.com/iamryanyu"
-    },
-    "private": false,
-    "license": "ISC",
-    "peerDependencies": {
-        "react": "^15.3.2 || ^16.0.0"
-    },
-    "devDependencies": {},
-    "dependencies": {
-        "@cmds/css-internal": "^0.1.2",
-        "@cmds/icon": "^3.0.2",
-        "prop-types": "^15.6.0"
-    }
+  "name": "@cmds/button",
+  "version": "4.1.0",
+  "description": "",
+  "main": "dist",
+  "scripts": {
+    "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "prepublish": "cd ../.. && npm run prepub @cmds/button",
+    "storybook": "cd ../../ && npm run storybook button",
+    "build-storybook": "build-storybook"
+  },
+  "files": [
+    "dist"
+  ],
+  "cmds:component": "button",
+  "cmds:menuname": "Button",
+  "webpack:entry": "src/index.js",
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "author": {
+    "name": "Ryan Yu",
+    "url": "https://github.com/iamryanyu"
+  },
+  "private": false,
+  "license": "ISC",
+  "peerDependencies": {
+    "react": "^16.3.2"
+  },
+  "devDependencies": {},
+  "dependencies": {
+    "@cmds/css-internal": "*",
+    "@cmds/icon": "^3.5.0",
+    "prop-types": "^15.6.1"
+  }
 }

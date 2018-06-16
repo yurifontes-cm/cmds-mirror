@@ -7,7 +7,8 @@
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/typeahead",
     "storybook": "cd ../../ && npm run storybook typeahead",
-    "build-storybook": "build-storybook"
+    "build-storybook": "build-storybook",
+    "start": "npm run storybook"
   },
   "files": [
     "dist"
@@ -27,9 +28,9 @@
     "prop-types": "^15.6.1"
   },
   "peerDependencies": {
-    "react": "^16.0.0"
+    "react": "^16.3.2"
   },
   "devDependencies": {
-    "@cmds/css-internal": "^1.0.2"
+    "@cmds/css-internal": "*"
   }
 }
