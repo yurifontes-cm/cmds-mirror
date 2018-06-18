@@ -43,58 +43,55 @@ exports[`ActivityGauge should render (default with heading) 1`] = `
             <strong
               className="cmds-status-badge cmds-status-badge--neutral cmds-status-badge--empty"
             >
-              <span
-                aria-hidden="true"
-                className="cmds-status-badge__inner"
+              <t
+                cssControlled={true}
+                id="help-tip"
+                position="right-middle"
               >
-                <span
-                  aria-hidden="true"
+                <dfn
+                  className="cmds-tooltip cmds-tooltip--right-middle"
                 >
-                  <t
-                    cssControlled={true}
-                    id="help-tip"
-                    position="bottom-center"
+                  <span
+                    aria-describedby="help-tip"
+                    className="cmds-tooltip__trigger"
+                    key=".0"
+                    tabIndex="0"
                   >
-                    <div
-                      className="cmds-tooltip cmds-tooltip--bottom-center"
+                    <span
+                      aria-hidden="true"
+                      className="cmds-status-badge__inner"
                     >
-                      <div
-                        aria-describedby="help-tip"
-                        key=".0"
-                      >
-                        <span>
-                           
-                          —
-                        </span>
+                      <span>
+                        —
+                      </span>
+                    </span>
+                  </span>
+                  <span
+                    className="cmds-tooltip__inner"
+                    key=".1"
+                    style={null}
+                  >
+                    <span
+                      className="cmds-tooltip__box"
+                      id="help-tip"
+                      role="tooltip"
+                      style={
+                        Object {
+                          "width": "NaNrem",
+                        }
+                      }
+                    >
+                      <span
+                        aria-hidden={true}
+                        className="cmds-tooltip__arrow"
+                      />
+                      <div>
+                        Not enough data to compare
                       </div>
-                      <div
-                        className="cmds-tooltip__inner"
-                        key=".1"
-                        style={null}
-                      >
-                        <div
-                          className="cmds-tooltip__box"
-                          id="help-tip"
-                          role="tooltip"
-                          style={
-                            Object {
-                              "width": "NaNrem",
-                            }
-                          }
-                        >
-                          <span
-                            aria-hidden={true}
-                            className="cmds-tooltip__arrow"
-                          />
-                          <div>
-                            Not enough data to compare
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </t>
-                </span>
-              </span>
+                    </span>
+                  </span>
+                </dfn>
+              </t>
             </strong>
           </t>
         </span>
@@ -191,7 +188,7 @@ exports[`ActivityGauge should render with props 1`] = `
                         className="cmds-g-visuallyhidden"
                       >
                         positive
-                         change 
+                         change
                       </span>
                       <span
                         aria-hidden="true"
@@ -199,7 +196,7 @@ exports[`ActivityGauge should render with props 1`] = `
                         –
                       </span>
                       <span>
-                        4.99
+                        5.0
                         %
                       </span>
                     </span>
