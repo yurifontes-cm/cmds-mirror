@@ -6,6 +6,7 @@
   "scripts": {
     "coverage": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "test": "echo \"Error: no test specified\" && exit 1",
+    "prepush": "npm run coverage",
     "prepub": "./scripts/prepub.sh",
     "prepub:css": "./scripts/prepubcss.sh",
     "storybook": "./scripts/storybook.sh",
@@ -119,7 +120,6 @@
     "file-loader": "^1.1.11",
     "fs-extra": "^4.0.2",
     "handlebars": "^4.0.11",
-    "husky": "^0.14.3",
     "identity-obj-proxy": "^3.0.0",
     "jest": "^22.4.4",
     "jest-canvas-mock": "0.0.4",
@@ -152,6 +152,7 @@
     "webpack-dev-server": "^2.11.2"
   },
   "devDependencies": {
+    "husky": "^0.14.3",
     "styled-components": "^3.3.2",
     "syncpack": "^2.0.1"
   }
