@@ -6,11 +6,14 @@ const ToastExamples = () => (
     <React.Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <input className="c-codeblock-action"
+                    id="default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -35,11 +38,14 @@ const ToastExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <input className="c-codeblock-action"
+                    id="default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Suggestion</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>

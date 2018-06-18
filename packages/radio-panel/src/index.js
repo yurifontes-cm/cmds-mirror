@@ -1,3 +1,3 @@
-import { RadioPanel } from './RadioPanel';
+import {RadioPanel} from './RadioPanel';
 
-export { RadioPanel };
+export {RadioPanel};

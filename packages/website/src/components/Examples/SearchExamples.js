@@ -22,7 +22,7 @@ const SearchExamples = () => (
                     </div>
                 </div>
                 <div className="c-codeblock-target">
-                    <CodeBlock>{`<Search label="Standard input" />`}</CodeBlock>
+                    <CodeBlock>{'<Search label="Standard input" />'}</CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
@@ -74,11 +74,12 @@ const SearchExamples = () => (
                     </div>
                 </div>
                 <div className="c-codeblock-target">
-                    <CodeBlock>{`<Search description="Write in the input" label="Standard with description"/>`}</CodeBlock>
+                    <CodeBlock>{'<Search description="Write in the input" label="Standard with description"/>'}</CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Search description="Write in the input" label="Standard with description"  />
+                <Search description="Write in the input"
+                    label="Standard with description" />
             </div>
         </div>
 
@@ -99,11 +100,13 @@ const SearchExamples = () => (
                     </div>
                 </div>
                 <div className="c-codeblock-target">
-                    <CodeBlock>{`<Search errorMessage="Uh oh! Spaghettio" isInvalid={true} label="Standard with error"/>`}</CodeBlock>
+                    <CodeBlock>{'<Search errorMessage="Uh oh! Spaghettio" isInvalid={true} label="Standard with error"/>'}</CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Search errorMessage="Uh oh! Spaghettio" isInvalid={true} label="Standard with error" />
+                <Search errorMessage="Uh oh! Spaghettio"
+                    isInvalid={true}
+                    label="Standard with error" />
             </div>
         </div>
 
@@ -124,7 +127,7 @@ const SearchExamples = () => (
                     </div>
                 </div>
                 <div className="c-codeblock-target">
-                    <CodeBlock>{`<Search disabled={true} label="Disabled" />`}</CodeBlock>
+                    <CodeBlock>{'<Search disabled={true} label="Disabled" />'}</CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">

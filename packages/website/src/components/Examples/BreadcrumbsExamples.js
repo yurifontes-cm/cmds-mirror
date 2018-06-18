@@ -1,5 +1,5 @@
 import React, {Fragment} from 'react';
-import { Breadcrumbs } from '@cmds/breadcrumbs';
+import {Breadcrumbs} from '@cmds/breadcrumbs';
 import {CodeBlock} from '~components/CodeBlock';
 
 const BreadcrumbsExamples = () => (
@@ -8,11 +8,14 @@ const BreadcrumbsExamples = () => (
             <div className="c-example-content cmds-spacing--auto-large">
                 <div>
                     <div className="doc-o-container">
-                        <input type="checkbox" className="c-codeblock-action" id="default" />
+                        <input className="c-codeblock-action"
+                            id="default"
+                            type="checkbox" />
                         <div className="cmds-grid cmds-grid--v-center">
                             <h3 className="doc-h3">Default</h3>
                             <div className="cmds-grid--split">
-                                <label className="c-codeblock-trigger" htmlFor="default">
+                                <label className="c-codeblock-trigger"
+                                    htmlFor="default">
                                     ＜<span>⁄</span>＞
                                 </label>
                             </div>
@@ -47,20 +50,20 @@ const BreadcrumbsExamples = () => (
                                 {
                                     displayValue: 'Hello world',
                                     id: 'a',
-                                    url: 'https://cmds.campmon.com/'
+                                    url: 'https://cmds.campmon.com/',
                                 },
                                 {
                                     displayValue: 'Good morning',
                                     id: 'b',
-                                    url: 'https://cmds.campmon.com/'
+                                    url: 'https://cmds.campmon.com/',
                                 },
                                 {
                                     displayValue: 'Buona notte',
                                     id: 'c',
-                                    url: 'https://cmds.campmon.com/'
-                                }
+                                    url: 'https://cmds.campmon.com/',
+                                },
                             ]
-                        }></Breadcrumbs>
+                        } />
                     </div>
                 </div>
             </div>
@@ -68,4 +71,4 @@ const BreadcrumbsExamples = () => (
     </Fragment>
 );
 
-export { BreadcrumbsExamples };
+export {BreadcrumbsExamples};

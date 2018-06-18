@@ -6,11 +6,14 @@ const SkeletonLoaderExamples = () => (
     <React.Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <input className="c-codeblock-action"
+                    id="default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Default (single item/row)</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -40,11 +43,14 @@ const SkeletonLoaderExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="two-rows" />
+                <input className="c-codeblock-action"
+                    id="two-rows"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Two rows</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="two-rows">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="two-rows">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -76,16 +82,22 @@ const SkeletonLoaderExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="multiple-rows-spacing" />
+                <input className="c-codeblock-action"
+                    id="multiple-rows-spacing"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Multiple rows with spacing</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="multiple-rows-spacing">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="multiple-rows-spacing">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
-                <p className="cmds-spacing--outer-large">This has one block, with many items, some of which are wrapped in <code>div</code>s that contain CMDS <a href="/spacing">spacing</a> classes.</p>
+                <p className="cmds-spacing--outer-large">
+                    This has one block, with many items, some of which are wrapped in <code>div</code>s that contain CMDS{' '}
+                    <a href="/spacing">spacing</a> classes.
+                </p>
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<SkeletonLoader>
@@ -128,16 +140,21 @@ const SkeletonLoaderExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="width-20" />
+                <input className="c-codeblock-action"
+                    id="width-20"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Row with 20% width</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="width-20">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="width-20">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
-                <p className="cmds-spacing--outer-large">This has one Item with a <code>div</code> of 20% width, followed by a mask.</p>
+                <p className="cmds-spacing--outer-large">
+                    This has one Item with a <code>div</code> of 20% width, followed by a mask.
+                </p>
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<SkeletonLoader>
@@ -168,16 +185,21 @@ const SkeletonLoaderExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="width-50" />
+                <input className="c-codeblock-action"
+                    id="width-50"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Row width 50% width</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="width-50">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="width-50">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
-                <p className="cmds-spacing--outer-large">This has one Item with a <code>div</code> of 50% width, followed by a mask.</p>
+                <p className="cmds-spacing--outer-large">
+                    This has one Item with a <code>div</code> of 50% width, followed by a mask.
+                </p>
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<SkeletonLoader>
@@ -208,11 +230,14 @@ const SkeletonLoaderExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="multiple-rows-varying-widths" />
+                <input className="c-codeblock-action"
+                    id="multiple-rows-varying-widths"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Multiple rows with varying widths</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="multiple-rows-varying-widths">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="multiple-rows-varying-widths">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -288,11 +313,14 @@ const SkeletonLoaderExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="multi-section" />
+                <input className="c-codeblock-action"
+                    id="multi-section"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Multi-section</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="multi-section">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="multi-section">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -396,16 +424,22 @@ const SkeletonLoaderExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="no-divider" />
+                <input className="c-codeblock-action"
+                    id="no-divider"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">No divider between two sections</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="no-divider">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="no-divider">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
-                <p className="cmds-spacing--outer-large">This has multiple Sections and the divider between them is removed using <code>cmds-skeleton-loader__section--no-divider</code>.</p>
+                <p className="cmds-spacing--outer-large">
+                    This has multiple Sections and the divider between them is removed using{' '}
+                    <code>cmds-skeleton-loader__section--no-divider</code>.
+                </p>
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<SkeletonLoader>
@@ -476,16 +510,23 @@ const SkeletonLoaderExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="multiple-masks" />
+                <input className="c-codeblock-action"
+                    id="multiple-masks"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Multiple masks</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="multiple-masks">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="multiple-masks">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
-                <p className="cmds-spacing--outer-large">This has one Block with one Item that uses the <code>cmds-skeleton-loader__item--multi-masks</code> class. Following a <code>div</code> with width specified, several Masks are used.</p>
+                <p className="cmds-spacing--outer-large">
+                    This has one Block with one Item that uses the <code>cmds-skeleton-loader__item--multi-masks</code> class.
+                    Following a{' '}
+                    <code>div</code> with width specified, several Masks are used.
+                </p>
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<SkeletonLoader>
@@ -528,33 +569,21 @@ const SkeletonLoaderExamples = () => (
                 <SkeletonLoader>
                     <div className="cmds-skeleton-loader__section cmds-skeleton-loader__section--no-divider">
                         <div className="cmds-skeleton-loader__block">
-                            <div class="cmds-skeleton-loader__item--multi-masks">
+                            <div className="cmds-skeleton-loader__item--multi-masks">
                                 <div className="cmds-skeleton-loader__item">
                                     <div style={{width: '32%'}} />
-                                    <div
-                                        className="cmds-skeleton-loader__item-mask"
-                                        style={{marginRight: '8%'}}
-                                    />
-                                    <div
-                                        className="cmds-skeleton-loader__item-mask"
-                                        style={{marginRight: '8%'}}
-                                    />
-                                    <div
-                                        className="cmds-skeleton-loader__item-mask"
-                                        style={{marginRight: '8%'}}
-                                    />
-                                    <div
-                                        className="cmds-skeleton-loader__item-mask"
-                                        style={{marginRight: '8%'}}
-                                    />
-                                    <div
-                                        className="cmds-skeleton-loader__item-mask"
-                                        style={{marginRight: '8%'}}
-                                    />
-                                    <div
-                                        className="cmds-skeleton-loader__item-mask"
-                                        style={{marginRight: '8%'}}
-                                    />
+                                    <div className="cmds-skeleton-loader__item-mask"
+                                        style={{marginRight: '8%'}} />
+                                    <div className="cmds-skeleton-loader__item-mask"
+                                        style={{marginRight: '8%'}} />
+                                    <div className="cmds-skeleton-loader__item-mask"
+                                        style={{marginRight: '8%'}} />
+                                    <div className="cmds-skeleton-loader__item-mask"
+                                        style={{marginRight: '8%'}} />
+                                    <div className="cmds-skeleton-loader__item-mask"
+                                        style={{marginRight: '8%'}} />
+                                    <div className="cmds-skeleton-loader__item-mask"
+                                        style={{marginRight: '8%'}} />
                                 </div>
                             </div>
                         </div>

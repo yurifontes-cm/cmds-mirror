@@ -1,5 +1,5 @@
 {
-    "extends": ["prettier", "eslint-config-cm"],
+    "extends": ["prettier", "@cm-tools/eslint-config"],
     "rules": {
         "immutable/no-mutation": 0,
         "complexity": ["error", 10],

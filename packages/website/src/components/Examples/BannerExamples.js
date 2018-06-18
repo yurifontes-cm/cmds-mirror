@@ -6,11 +6,14 @@ const BannerExamples = () => (
     <React.Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <input className="c-codeblock-action"
+                    id="default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Default (unstyled) banner</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -32,11 +35,14 @@ const BannerExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="info" />
+                <input className="c-codeblock-action"
+                    id="info"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Information banner</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="info">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="info">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -58,11 +64,14 @@ const BannerExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="success" />
+                <input className="c-codeblock-action"
+                    id="success"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Success banner</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="success">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="success">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -84,11 +93,14 @@ const BannerExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="error" />
+                <input className="c-codeblock-action"
+                    id="error"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Error banner</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="error">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="error">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>

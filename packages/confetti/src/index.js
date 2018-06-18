@@ -1,3 +1,3 @@
-import { Confetti } from './Confetti';
+import {Confetti} from './Confetti';
 
-export { Confetti };
+export {Confetti};

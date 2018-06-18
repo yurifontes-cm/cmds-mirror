@@ -6,11 +6,14 @@ const CheckboxExamples = () => (
     <React.Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <input className="c-codeblock-action"
+                    id="default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Default</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -34,11 +37,14 @@ const CheckboxExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="disabled" />
+                <input className="c-codeblock-action"
+                    id="disabled"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Disabled</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="disabled">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="disabled">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -64,11 +70,14 @@ const CheckboxExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="pre-checked" />
+                <input className="c-codeblock-action"
+                    id="pre-checked"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Pre-checked</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="pre-checked">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="pre-checked">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -94,11 +103,14 @@ const CheckboxExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="disabled-checked" />
+                <input className="c-codeblock-action"
+                    id="disabled-checked"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Disabled and checked</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="disabled-checked">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="disabled-checked">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -126,11 +138,14 @@ const CheckboxExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="invalid" />
+                <input className="c-codeblock-action"
+                    id="invalid"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Invalid with error message</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="invalid">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="invalid">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -158,11 +173,14 @@ const CheckboxExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="description" />
+                <input className="c-codeblock-action"
+                    id="description"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">With description</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="description">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="description">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -188,11 +206,14 @@ const CheckboxExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="required" />
+                <input className="c-codeblock-action"
+                    id="required"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Required</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="required">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="required">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -220,11 +241,14 @@ const CheckboxExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="required-star" />
+                <input className="c-codeblock-action"
+                    id="required-star"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">required: false, but requiredStar: true</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="required-star">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="required-star">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>

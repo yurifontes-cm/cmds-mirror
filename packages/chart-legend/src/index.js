@@ -1,3 +1,3 @@
-import { ChartLegend } from './ChartLegend';
+import {ChartLegend} from './ChartLegend';
 
-export { ChartLegend };
+export {ChartLegend};

@@ -23,14 +23,12 @@ const TooltipPosition = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="pos-bc"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">bottom-center - Default</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="pos-bc"
-                        >
+                            htmlFor="pos-bc">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -54,14 +52,12 @@ const TooltipPosition = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="pos-bl"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">bottom-left</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="pos-bl"
-                        >
+                            htmlFor="pos-bl">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -82,8 +78,7 @@ const TooltipPosition = () => (
             <div style={tooltipExample}>
                 <Tooltip id="bottom-left-tip"
                     isInline={false}
-                    position="bottom-left"
-                >
+                    position="bottom-left">
                     <strong>bottom-left</strong>
                     <div>Woah, can you see me? 😅</div>
                 </Tooltip>
@@ -92,14 +87,12 @@ const TooltipPosition = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="pos-br"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">bottom-right</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="pos-br"
-                        >
+                            htmlFor="pos-br">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -120,8 +113,7 @@ const TooltipPosition = () => (
             <div style={tooltipExample}>
                 <Tooltip id="bottom-right-tip"
                     isInline={false}
-                    position="bottom-right"
-                >
+                    position="bottom-right">
                     <strong>bottom-right</strong>
                     <div>IS SOMEONE GETTING THE BEST THE BEST THE BEST 🤘</div>
                 </Tooltip>
@@ -130,14 +122,12 @@ const TooltipPosition = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="pos-lm"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">left-middle</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="pos-lm"
-                        >
+                            htmlFor="pos-lm">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -158,8 +148,7 @@ const TooltipPosition = () => (
             <div style={tooltipExample}>
                 <Tooltip id="left-middle-tip"
                     isInline={false}
-                    position="left-middle"
-                >
+                    position="left-middle">
                     <strong>left-middle</strong>
                     <div>Do you remember the other half of 23? 💭</div>
                 </Tooltip>
@@ -168,14 +157,12 @@ const TooltipPosition = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="pos-rm"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">right-middle</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="pos-rm"
-                        >
+                            htmlFor="pos-rm">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -196,8 +183,7 @@ const TooltipPosition = () => (
             <div style={tooltipExample}>
                 <Tooltip id="right-middle-tip"
                     isInline={false}
-                    position="right-middle"
-                >
+                    position="right-middle">
                     <strong>right-middle</strong>
                     <div>Happy new year 2018! 🎉 🎉 🎉</div>
                 </Tooltip>
@@ -206,14 +192,12 @@ const TooltipPosition = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="pos-tc"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">top-center</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="pos-tc"
-                        >
+                            htmlFor="pos-tc">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -234,8 +218,7 @@ const TooltipPosition = () => (
             <div style={tooltipExample}>
                 <Tooltip id="top-center-tip"
                     isInline={false}
-                    position="top-center"
-                >
+                    position="top-center">
                     <strong>top-center</strong>
                     <div>You are the dancing queen / king 👑</div>
                 </Tooltip>
@@ -244,14 +227,12 @@ const TooltipPosition = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="pos-tl"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">top-left</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="pos-tl"
-                        >
+                            htmlFor="pos-tl">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -272,8 +253,7 @@ const TooltipPosition = () => (
             <div style={tooltipExample}>
                 <Tooltip id="top-left-tip"
                     isInline={false}
-                    position="top-left"
-                >
+                    position="top-left">
                     <strong>top-left</strong>
                     <div>wake me up before you go-go 🌞</div>
                 </Tooltip>
@@ -282,14 +262,12 @@ const TooltipPosition = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="pos-tr"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">top-right</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="pos-tr"
-                        >
+                            htmlFor="pos-tr">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -310,8 +288,7 @@ const TooltipPosition = () => (
             <div style={tooltipExample}>
                 <Tooltip id="top-right-tip"
                     isInline={false}
-                    position="top-right"
-                >
+                    position="top-right">
                     <strong>top-right</strong>
                     <div>here comes the sun dudududu ⛅️</div>
                 </Tooltip>
@@ -331,14 +308,12 @@ const TooltipStyles = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="style-default"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Default</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="style-default"
-                        >
+                            htmlFor="style-default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -359,8 +334,7 @@ const TooltipStyles = () => (
             </div>
             <div style={tooltipExample}>
                 <Tooltip id="default-tip"
-                    isInline={false}
-                >
+                    isInline={false}>
                     <strong>Island in the Sun</strong>
                     <div>🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝</div>
                 </Tooltip>
@@ -369,14 +343,12 @@ const TooltipStyles = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="style-always-active"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Always active</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="style-always-active"
-                        >
+                            htmlFor="style-always-active">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -399,8 +371,7 @@ const TooltipStyles = () => (
                     The lead singer of{' '}
                     <Tooltip cssControlled={false}
                         id="active-tip"
-                        isActive={true}
-                    >
+                        isActive={true}>
                         <strong>Weezer</strong>
                         <span>An American rock band formed in Los Angeles in 1992 🎸</span>
                     </Tooltip>{' '}
@@ -411,14 +382,12 @@ const TooltipStyles = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="style-multi-p"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">More than one paragraph</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="style-multi-p"
-                        >
+                            htmlFor="style-multi-p">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -464,14 +433,12 @@ const TooltipStyles = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="style-inline"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Inline text</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="style-inline"
-                        >
+                            htmlFor="style-inline">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -510,14 +477,12 @@ const TooltipWidth = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="width-268"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Default (268px)</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="width-268"
-                        >
+                            htmlFor="width-268">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -536,8 +501,7 @@ const TooltipWidth = () => (
             </div>
             <div style={tooltipExample}>
                 <Tooltip id="width-default-tip"
-                    isInline={false}
-                >
+                    isInline={false}>
                     <strong>Weezer</strong>
                     <div>An American rock band formed in Los Angeles in 1992 🎸</div>
                 </Tooltip>
@@ -546,14 +510,12 @@ const TooltipWidth = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="width-50"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">50px</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="width-50"
-                        >
+                            htmlFor="width-50">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -576,8 +538,7 @@ const TooltipWidth = () => (
             <div style={tooltipExample}>
                 <Tooltip id="width-50-tip"
                     isInline={false}
-                    width="50"
-                >
+                    width="50">
                     <p>
                         <strong>naughty</strong>
                     </p>
@@ -588,14 +549,12 @@ const TooltipWidth = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="width-450"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">450px</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="width-450"
-                        >
+                            htmlFor="width-450">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -621,8 +580,7 @@ const TooltipWidth = () => (
             <div style={tooltipExample}>
                 <Tooltip id="width-450-tip"
                     isInline={false}
-                    width="450"
-                >
+                    width="450">
                     <p>
                         <strong>Neil Gaiman</strong>
                     </p>
@@ -640,7 +598,6 @@ const TooltipWidth = () => (
         </div>
     </React.Fragment>
 );
-
 
 export const ToolTipExamples = () => (
     <div>

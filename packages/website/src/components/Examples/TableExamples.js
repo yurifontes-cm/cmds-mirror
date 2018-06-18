@@ -8,14 +8,12 @@ const TableExamples = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="default"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Default</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="default"
-                        >
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -85,14 +83,12 @@ const TableExamples = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="left-aligned"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Left-aligned headers</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="left-aligned"
-                        >
+                            htmlFor="left-aligned">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -162,14 +158,12 @@ const TableExamples = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="text-centered"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">All text centered</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="text-centered"
-                        >
+                            htmlFor="text-centered">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -239,14 +233,12 @@ const TableExamples = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="text-symmetrical"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Symmetrical appearance</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="text-symmetrical"
-                        >
+                            htmlFor="text-symmetrical">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -316,14 +308,12 @@ const TableExamples = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="large-amount"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Large amount of text</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="large-amount"
-                        >
+                            htmlFor="large-amount">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -418,14 +408,12 @@ const TableExamples = () => (
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
                     id="vertical"
-                    type="checkbox"
-                />
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Vertical alignment in middle</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="vertical"
-                        >
+                            htmlFor="vertical">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>

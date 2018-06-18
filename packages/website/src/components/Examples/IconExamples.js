@@ -33,11 +33,14 @@ class TickIconDoc extends PureComponent {
         return (
             <div>
                 <div className="doc-o-container">
-                    <input type="checkbox" className="c-codeblock-action" id="icon-tick" />
+                    <input className="c-codeblock-action"
+                        id="icon-tick"
+                        type="checkbox" />
                     <div className="cmds-grid cmds-grid--v-center">
                         <h3 className="doc-h3">Tick Icon</h3>
                         <div className="cmds-grid--split">
-                            <label className="c-codeblock-trigger" htmlFor="icon-tick">
+                            <label className="c-codeblock-trigger"
+                                htmlFor="icon-tick">
                                 ＜<span>⁄</span>＞
                             </label>
                         </div>
@@ -64,7 +67,8 @@ import {TickIcon} from '@cmds/icon';
                     <div>
                         <div>32</div>
                         <div style={{color: '#70a438'}}>
-                            <TickIcon isActive={this.state.isActive} size="32" />
+                            <TickIcon isActive={this.state.isActive}
+                                size="32" />
                             <div>
                                 <Button onClick={this.toggleActive}>Activate</Button>
                             </div>
@@ -80,11 +84,14 @@ import {TickIcon} from '@cmds/icon';
 const IconVarieties = () => (
     <div>
         <div className="doc-o-container">
-            <input type="checkbox" className="c-codeblock-action" id="icon-types" />
+            <input className="c-codeblock-action"
+                id="icon-types"
+                type="checkbox" />
             <div className="cmds-grid cmds-grid--v-center">
                 <h3 className="doc-h3">Types</h3>
                 <div className="cmds-grid--split">
-                    <label className="c-codeblock-trigger" htmlFor="icon-types">
+                    <label className="c-codeblock-trigger"
+                        htmlFor="icon-types">
                         ＜<span>⁄</span>＞
                     </label>
                 </div>
@@ -142,11 +149,14 @@ import {
 const IconSizing = () => (
     <div>
         <div className="doc-o-container">
-            <input type="checkbox" className="c-codeblock-action" id="icon-sizing" />
+            <input className="c-codeblock-action"
+                id="icon-sizing"
+                type="checkbox" />
             <div className="cmds-grid cmds-grid--v-center">
                 <h3 className="doc-h3">Sizing</h3>
                 <div className="cmds-grid--split">
-                    <label className="c-codeblock-trigger" htmlFor="icon-sizing">
+                    <label className="c-codeblock-trigger"
+                        htmlFor="icon-sizing">
                         ＜<span>⁄</span>＞
                     </label>
                 </div>

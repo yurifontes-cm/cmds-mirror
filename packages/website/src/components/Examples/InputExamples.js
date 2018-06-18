@@ -7,11 +7,14 @@ const InputExamples = () => (
     <React.Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <input className="c-codeblock-action"
+                    id="default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -30,17 +33,20 @@ const InputExamples = () => (
                 <Input
                     id="input-default"
                     label="First name"
-                    required
+                    required={true}
                 />
             </div>
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="focus" />
+                <input className="c-codeblock-action"
+                    id="focus"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with focus</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="focus">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="focus">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -61,17 +67,20 @@ const InputExamples = () => (
                     id="input-focus"
                     isFocused={true}
                     label="Please type your name"
-                    required
+                    required={true}
                 />
             </div>
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="placeholder" />
+                <input className="c-codeblock-action"
+                    id="placeholder"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with placeholder</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="placeholder">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="placeholder">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -96,11 +105,14 @@ const InputExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="required" />
+                <input className="c-codeblock-action"
+                    id="required"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with required property</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="required">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="required">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -127,11 +139,14 @@ const InputExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="error" />
+                <input className="c-codeblock-action"
+                    id="error"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with error</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="error">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="error">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -158,11 +173,14 @@ const InputExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="button" />
+                <input className="c-codeblock-action"
+                    id="button"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with button</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="button">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="button">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>

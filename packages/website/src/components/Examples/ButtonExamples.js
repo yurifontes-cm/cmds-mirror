@@ -7,18 +7,21 @@ const ButtonExamples = () => (
     <Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="btn-default" />
+                <input className="c-codeblock-action"
+                    id="btn-default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Default</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="btn-default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="btn-default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<Button>Hello Button</Button>`}
+                        {'<Button>Hello Button</Button>'}
                     </CodeBlock>
                 </div>
             </div>
@@ -29,18 +32,21 @@ const ButtonExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="btn-primary" />
+                <input className="c-codeblock-action"
+                    id="btn-primary"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Primary button</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="btn-primary">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="btn-primary">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<Button appearance="primary">Primary button</Button>`}
+                        {'<Button appearance="primary">Primary button</Button>'}
                     </CodeBlock>
                 </div>
             </div>
@@ -51,18 +57,21 @@ const ButtonExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="btn-secondary" />
+                <input className="c-codeblock-action"
+                    id="btn-secondary"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Secondary button</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="btn-secondary">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="btn-secondary">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<Button appearance="secondary">This is another button</Button>`}
+                        {'<Button appearance="secondary">This is another button</Button>'}
                     </CodeBlock>
                 </div>
             </div>
@@ -73,18 +82,21 @@ const ButtonExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="btn-danger" />
+                <input className="c-codeblock-action"
+                    id="btn-danger"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Danger button</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="btn-danger">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="btn-danger">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<Button appearance="danger">Adequate warning</Button>`}
+                        {'<Button appearance="danger">Adequate warning</Button>'}
                     </CodeBlock>
                 </div>
             </div>
@@ -95,11 +107,14 @@ const ButtonExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="btn-disabled" />
+                <input className="c-codeblock-action"
+                    id="btn-disabled"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Disabled button</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="btn-disabled">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="btn-disabled">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -125,11 +140,14 @@ const ButtonExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="btn-link" />
+                <input className="c-codeblock-action"
+                    id="btn-link"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Button with link</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="btn-link">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="btn-link">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -155,11 +173,14 @@ const ButtonExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="btn-link-target" />
+                <input className="c-codeblock-action"
+                    id="btn-link-target"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Button with link target</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="btn-link-target">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="btn-link-target">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -187,11 +208,14 @@ const ButtonExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="btn-icon" />
+                <input className="c-codeblock-action"
+                    id="btn-icon"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Button with icon after text</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="btn-icon">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="btn-icon">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -215,11 +239,14 @@ const ButtonExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="btn-icon-only" />
+                <input className="c-codeblock-action"
+                    id="btn-icon-only"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Button with icon only</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="btn-icon-only">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="btn-icon-only">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -233,7 +260,9 @@ const ButtonExamples = () => (
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Button appearance="none" ariaLabel="Close" isIconOnly="true">
+                <Button appearance="none"
+                    ariaLabel="Close"
+                    isIconOnly="true">
                     <CloseCircleIcon size="64" />
                 </Button>
             </div>

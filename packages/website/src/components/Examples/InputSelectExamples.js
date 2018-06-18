@@ -188,9 +188,9 @@ const InputSelectExamples = () => (
             <div className="cmds-grid--doc">
                 <div className="cmds-grid cmds-grid--fluid">
                     <InputSelect
+                        defaultValue=""
                         label="With button"
                         selectPlaceHolderText="Please..."
-                        defaultValue=""
                     >
                         <option>is this</option>
                         <option>real life</option>

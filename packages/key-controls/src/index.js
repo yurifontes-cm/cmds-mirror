@@ -1,3 +1,3 @@
-import { KeyControls } from './KeyControls';
+import {KeyControls} from './KeyControls';
 
-export { KeyControls };
+export {KeyControls};

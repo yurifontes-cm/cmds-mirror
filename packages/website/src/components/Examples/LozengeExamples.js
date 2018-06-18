@@ -6,18 +6,21 @@ const LozengeExamples = () => (
     <React.Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <input className="c-codeblock-action"
+                    id="default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Default</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<Lozenge>Developer</Lozenge>`}
+                        {'<Lozenge>Developer</Lozenge>'}
                     </CodeBlock>
                 </div>
             </div>
@@ -28,11 +31,14 @@ const LozengeExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="text" />
+                <input className="c-codeblock-action"
+                    id="text"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Alongside text</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="text">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="text">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -64,11 +70,14 @@ const LozengeExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="larger-text" />
+                <input className="c-codeblock-action"
+                    id="larger-text"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Alongside heading (larger text)</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="larger-text">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="larger-text">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -100,11 +109,14 @@ const LozengeExamples = () => (
 
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="row" />
+                <input className="c-codeblock-action"
+                    id="row"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Lozenges in a row</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="row">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="row">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>

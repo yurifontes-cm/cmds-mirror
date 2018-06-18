@@ -6,18 +6,21 @@ const RangePickerExamples = () => (
     <React.Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <input className="c-codeblock-action"
+                    id="default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Default range date picker</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<RangeDatePicker />`}
+                        {'<RangeDatePicker />'}
                     </CodeBlock>
                 </div>
             </div>
@@ -27,11 +30,14 @@ const RangePickerExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="set-range" />
+                <input className="c-codeblock-action"
+                    id="set-range"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Set range date picker</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="set-range">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="set-range">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>

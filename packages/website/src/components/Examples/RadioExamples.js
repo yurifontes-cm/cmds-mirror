@@ -7,11 +7,14 @@ const RadioExamples = () => (
     <React.Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <input className="c-codeblock-action"
+                    id="default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Single radio button</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -34,11 +37,14 @@ const RadioExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="group" />
+                <input className="c-codeblock-action"
+                    id="group"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Radio group</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="group">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="group">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -97,11 +103,14 @@ const RadioExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="group-pre-selected" />
+                <input className="c-codeblock-action"
+                    id="group-pre-selected"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Radio group with pre-selected option</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="group-pre-selected">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="group-pre-selected">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>

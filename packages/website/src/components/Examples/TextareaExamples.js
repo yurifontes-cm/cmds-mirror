@@ -2,16 +2,18 @@ import React from 'react';
 import {Textarea} from '@cmds/textarea';
 import {CodeBlock} from '~components/CodeBlock';
 
-
 const TextareaExamples = () => (
     <React.Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <input className="c-codeblock-action"
+                    id="default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -26,19 +28,20 @@ const TextareaExamples = () => (
                 </div>
             </div>
             <div className="cmds-grid--doc doc--no-style">
-                <Textarea
-                    id="textarea-standard"
-                    label="Describe your ideal component"
-                />
+                <Textarea id="textarea-standard"
+                    label="Describe your ideal component" />
             </div>
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="autofocus" />
+                <input className="c-codeblock-action"
+                    id="autofocus"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with autofocus</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="autofocus">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="autofocus">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -54,20 +57,21 @@ const TextareaExamples = () => (
                 </div>
             </div>
             <div className="cmds-grid--doc doc--no-style">
-                <Textarea
+                <Textarea id="textarea-autofocus"
                     isFocused={true}
-                    id="textarea-autofocus"
-                    label="Focus on the fox"
-                />
+                    label="Focus on the fox" />
             </div>
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="placeholder" />
+                <input className="c-codeblock-action"
+                    id="placeholder"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with placeholder</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="placeholder">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="placeholder">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -83,20 +87,21 @@ const TextareaExamples = () => (
                 </div>
             </div>
             <div className="cmds-grid--doc doc--no-style">
-                <Textarea
-                    id="textarea-placeholder"
+                <Textarea id="textarea-placeholder"
                     label="What would you like for breakfast?"
-                    placeholder="Eggs, spinach, omelette!"
-                />
+                    placeholder="Eggs, spinach, omelette!" />
             </div>
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="pre-filled" />
+                <input className="c-codeblock-action"
+                    id="pre-filled"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with pre-filled text</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="pre-filled">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="pre-filled">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -113,21 +118,22 @@ const TextareaExamples = () => (
                 </div>
             </div>
             <div className="cmds-grid--doc doc--no-style">
-                <Textarea
-                    id="textarea-pre-filled"
-                    label="What would you like for breakfast?"
-                >
-I want all the food! 🍣🍕🌮🍔🍜🥞
+                <Textarea id="textarea-pre-filled"
+                    label="What would you like for breakfast?">
+                    I want all the food! 🍣🍕🌮🍔🍜🥞
                 </Textarea>
             </div>
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="placeholder-pre-filled" />
+                <input className="c-codeblock-action"
+                    id="placeholder-pre-filled"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with placeholder and pre-filled text</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="placeholder-pre-filled">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="placeholder-pre-filled">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -154,7 +160,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                     label="What would you like for breakfast?"
                     placeholder="Wait are you sure you don’t want any food? 😉"
                 >
-{`I want all the food!
+                    {`I want all the food!
 
 Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
 
@@ -164,11 +170,14 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="description" />
+                <input className="c-codeblock-action"
+                    id="description"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with description</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="description">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="description">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -193,11 +202,14 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="hidden-label" />
+                <input className="c-codeblock-action"
+                    id="hidden-label"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with hidden label</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="hidden-label">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="hidden-label">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -213,20 +225,21 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 </div>
             </div>
             <div className="cmds-grid--doc doc--no-style">
-                <Textarea
-                    hideLabel={true}
+                <Textarea hideLabel={true}
                     id="textarea-hidden-label"
-                    label="Describe your ideal component"
-                />
+                    label="Describe your ideal component" />
             </div>
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="required" />
+                <input className="c-codeblock-action"
+                    id="required"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with required property</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="required">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="required">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -253,11 +266,14 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="error-message" />
+                <input className="c-codeblock-action"
+                    id="error-message"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Standard with error message</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="error-message">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="error-message">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>

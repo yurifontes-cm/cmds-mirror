@@ -1,3 +1,3 @@
-import { ActivityGauge } from './ActivityGauge';
+import {ActivityGauge} from './ActivityGauge';
 
-export { ActivityGauge };
+export {ActivityGauge};

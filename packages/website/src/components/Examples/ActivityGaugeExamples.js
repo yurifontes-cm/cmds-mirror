@@ -6,11 +6,14 @@ const ActivityGaugeExamples = () => (
     <React.Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="activity-gauge-default" />
+                <input className="c-codeblock-action"
+                    id="activity-gauge-default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Default</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="activity-gauge-default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="activity-gauge-default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -31,11 +34,14 @@ const ActivityGaugeExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="activity-gauge-positive-reduction" />
+                <input className="c-codeblock-action"
+                    id="activity-gauge-positive-reduction"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Positive reduction</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="activity-gauge-positive-reduction">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="activity-gauge-positive-reduction">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -61,9 +67,9 @@ const ActivityGaugeExamples = () => (
                 <ActivityGauge
                     comparisonPercentage={40}
                     comparisonValue={160009}
-                    periodOfTime="30 days"
                     heading="New subscribers"
                     id="default"
+                    periodOfTime="30 days"
                     statusBadgeResult="reduction"
                     statusBadgeStatus="positive"
                     statusBadgeValue={4.99}
@@ -74,11 +80,14 @@ const ActivityGaugeExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="activity-gauge-negative-growth" />
+                <input className="c-codeblock-action"
+                    id="activity-gauge-negative-growth"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Negative growth</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="activity-gauge-negative-growth">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="activity-gauge-negative-growth">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -104,9 +113,9 @@ const ActivityGaugeExamples = () => (
                 <ActivityGauge
                     comparisonPercentage={95}
                     comparisonValue={467}
-                    periodOfTime="120 days"
                     heading="Emails opened"
                     id="negative-growth"
+                    periodOfTime="120 days"
                     statusBadgeResult="growth"
                     statusBadgeStatus="negative"
                     statusBadgeValue={39}

@@ -1,3 +1,3 @@
-import { ElementOrdering } from './ElementOrdering';
+import {ElementOrdering} from './ElementOrdering';
 
-export { ElementOrdering };
+export {ElementOrdering};

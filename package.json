@@ -107,7 +107,6 @@
     "enzyme-adapter-react-16": "^1.1.0",
     "enzyme-to-json": "^3.3.4",
     "eslint": "^4.19.1",
-    "eslint-config-cm": "^1.0.4",
     "eslint-config-prettier": "^2.9.0",
     "eslint-plugin-babel": "^4.1.2",
     "eslint-plugin-flowtype": "^2.49.3",
@@ -152,6 +151,7 @@
     "webpack-dev-server": "^2.11.2"
   },
   "devDependencies": {
+    "@cm-tools/eslint-config": "^0.1.1",
     "husky": "^0.14.3",
     "styled-components": "^3.3.2",
     "syncpack": "^2.0.1"

@@ -6,11 +6,14 @@ const SelectExamples = () => (
     <React.Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <input className="c-codeblock-action"
+                    id="default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Default select</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -41,11 +44,14 @@ const SelectExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="error" />
+                <input className="c-codeblock-action"
+                    id="error"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Select with error</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="error">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="error">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -80,11 +86,14 @@ const SelectExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="optgroup" />
+                <input className="c-codeblock-action"
+                    id="optgroup"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Select with option groups</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="optgroup">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="optgroup">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -122,7 +131,7 @@ const SelectExamples = () => (
                         <option>Option 1.1</option>
                     </optgroup>
                     <optgroup label="Group 2">
-                        <option selected>Option 2.1</option>
+                        <option selected={true}>Option 2.1</option>
                         <option>Option 2.2</option>
                     </optgroup>
                     <optgroup disabled={true}
@@ -137,11 +146,14 @@ const SelectExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="pre-selected" />
+                <input className="c-codeblock-action"
+                    id="pre-selected"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Select with pre-selected option</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="pre-selected">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="pre-selected">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -169,7 +181,7 @@ const SelectExamples = () => (
                     name="q-beverage"
                 >
                     <option>Tea</option>
-                    <option selected>Coffee</option>
+                    <option selected={true}>Coffee</option>
                     <option>Milk</option>
                     <option>Fruit juice</option>
                     <option>Vegetable juice</option>

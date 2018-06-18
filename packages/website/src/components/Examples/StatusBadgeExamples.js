@@ -6,18 +6,21 @@ const StatusBadgeExamples = () => (
     <React.Fragment>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
+                <input className="c-codeblock-action"
+                    id="default"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Default</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="default">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<StatusBadge />`}
+                        {'<StatusBadge />'}
                     </CodeBlock>
                 </div>
             </div>
@@ -27,18 +30,21 @@ const StatusBadgeExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="neutral" />
+                <input className="c-codeblock-action"
+                    id="neutral"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Neutral with value</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="neutral">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="neutral">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<StatusBadge value="0.0" />`}
+                        {'<StatusBadge value="0.0" />'}
                     </CodeBlock>
                 </div>
             </div>
@@ -48,11 +54,14 @@ const StatusBadgeExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="positive-growth" />
+                <input className="c-codeblock-action"
+                    id="positive-growth"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Positive growth</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="positive-growth">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="positive-growth">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -75,11 +84,14 @@ const StatusBadgeExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="positive-reduction" />
+                <input className="c-codeblock-action"
+                    id="positive-reduction"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Positive reduction</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="positive-reduction">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="positive-reduction">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -102,11 +114,14 @@ const StatusBadgeExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="positive-growth-value" />
+                <input className="c-codeblock-action"
+                    id="positive-growth-value"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Positive with growth value</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="positive-growth-value">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="positive-growth-value">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -131,11 +146,14 @@ const StatusBadgeExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="positive-reduction-value" />
+                <input className="c-codeblock-action"
+                    id="positive-reduction-value"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Positive with reduction value</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="positive-reduction-value">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="positive-reduction-value">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -160,11 +178,14 @@ const StatusBadgeExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="negative-growth" />
+                <input className="c-codeblock-action"
+                    id="negative-growth"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Negative growth</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="negative-growth">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="negative-growth">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -187,11 +208,14 @@ const StatusBadgeExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="negative-reduction" />
+                <input className="c-codeblock-action"
+                    id="negative-reduction"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Negative reduction</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="negative-reduction">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="negative-reduction">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -214,11 +238,14 @@ const StatusBadgeExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="negative-growth-value" />
+                <input className="c-codeblock-action"
+                    id="negative-growth-value"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Negative with growth value</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="negative-growth-value">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="negative-growth-value">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
@@ -243,11 +270,14 @@ const StatusBadgeExamples = () => (
         </div>
         <div>
             <div className="doc-o-container">
-                <input type="checkbox" className="c-codeblock-action" id="negative-reduction-value" />
+                <input className="c-codeblock-action"
+                    id="negative-reduction-value"
+                    type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Negative with reduction value</h3>
                     <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="negative-reduction-value">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="negative-reduction-value">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
