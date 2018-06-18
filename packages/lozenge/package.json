@@ -7,7 +7,8 @@
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/lozenge",
     "storybook": "cd ../../ && npm run storybook lozenge",
-    "build-storybook": "build-storybook"
+    "build-storybook": "build-storybook",
+    "start": "npm run storybook"
   },
   "files": [
     "dist"
