@@ -11,7 +11,7 @@ const tooltipExample = {
     textAlign: 'center',
     width: '25rem',
 };
-
+/* eslint-disable max-len */
 const TooltipPosition = () => (
     <React.Fragment>
         <div>

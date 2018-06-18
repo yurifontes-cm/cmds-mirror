@@ -1,7 +1,7 @@
 import React from 'react';
 import {Textarea} from '@cmds/textarea';
 import {CodeBlock} from '~components/CodeBlock';
-
+/* eslint-disable max-len */
 const TextareaExamples = () => (
     <React.Fragment>
         <div>

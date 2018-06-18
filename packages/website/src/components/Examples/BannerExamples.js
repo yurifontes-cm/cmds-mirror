@@ -1,7 +1,7 @@
 import React from 'react';
 import {Banner} from '@cmds/banner';
 import {CodeBlock} from '~components/CodeBlock';
-
+/* eslint-disable max-len */
 const BannerExamples = () => (
     <React.Fragment>
         <div>

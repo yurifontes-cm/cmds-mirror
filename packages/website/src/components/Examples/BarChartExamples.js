@@ -1,7 +1,7 @@
 import React from 'react';
 import {BarChart} from '@cmds/bar-chart';
 import {CodeBlock} from '~components/CodeBlock';
-
+/* eslint-disable max-len */
 const BarChartExamples = () => (
     <React.Fragment>
         <div>

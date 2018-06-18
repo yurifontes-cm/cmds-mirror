@@ -1,7 +1,7 @@
 import React from 'react';
 import {Table, Th, Td} from '@cmds/table';
 import {CodeBlock} from '~components/CodeBlock';
-
+/* eslint-disable max-len */
 const TableExamples = () => (
     <React.Fragment>
         <div>

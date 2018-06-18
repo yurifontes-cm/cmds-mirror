@@ -1,7 +1,7 @@
 import React from 'react';
 import {ActivityGauge} from '@cmds/activity-gauge';
 import {CodeBlock} from '~components/CodeBlock';
-
+/* eslint-disable max-len */
 const ActivityGaugeExamples = () => (
     <React.Fragment>
         <div>
