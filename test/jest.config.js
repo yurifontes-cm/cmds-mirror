@@ -1,10 +1,12 @@
 const cwd = process.cwd();
 
-console.log('what is the cwd', cwd);
 module.exports = {
     rootDir: cwd,
+    preset: 'jest-puppeteer',
     globals: {
         window: true,
+        page: true,
+        browser: true
     },
     moduleNameMapper: {
         '^.+\\.(css|less|scss)$': 'identity-obj-proxy',

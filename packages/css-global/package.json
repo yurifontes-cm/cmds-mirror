@@ -27,7 +27,6 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "*",
-    "np": "^2.20.1"
+    "@cmds/css-internal": "*"
   }
 }

@@ -9,5 +9,10 @@
                 "ignorePureComponents": true
             }
         ]
+    },
+    "globals": {
+        "page": true,
+        "browser": true,
+        "jestPuppeteer": true
     }
 }

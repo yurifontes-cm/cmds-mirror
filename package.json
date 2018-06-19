@@ -5,7 +5,7 @@
   "main": "dist/bundle.js",
   "scripts": {
     "coverage": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand && cd ./packages/css-global && npm run test",
     "prepush": "npm run coverage",
     "prepub": "./scripts/prepub.sh",
     "prepub:css": "./scripts/prepubcss.sh",
@@ -20,6 +20,7 @@
   "jest": {
     "collectCoverageFrom": [
       "packages/**/src/*.{jsx}",
+      "packages/css-global/src/*.{js, jsx}",
       "packages/icon/src/**/*.{js}",
       "!packages/input/src/**/*.{js, jsx}",
       "!packages/website/**/**/*.{js, jsx}",
@@ -38,11 +39,11 @@
       "/packages/heading/"
     ],
     "testPathIgnorePatterns": [
-      "/node_modules/",
       "/templates/",
       "/packages/website/",
       "/packages/heading/",
-      "/packages/input/src/"
+      "/packages/input/src/",
+      "/packages/css-global/src/"
     ],
     "transformIgnorePatterns": [
       "/node_modules/(?!(@cm-utils/.+/.*?\\.js$))"
@@ -52,7 +53,10 @@
       "^.+\\.js$": "babel-jest"
     },
     "globals": {
-      "window": true
+      "window": true,
+      "page": true,
+      "browser": true,
+      "jestPuppeteer": true
     },
     "moduleNameMapper": {
       "^.+\\.(css|less|scss)$": "identity-obj-proxy"
@@ -120,7 +124,7 @@
     "fs-extra": "^4.0.2",
     "handlebars": "^4.0.11",
     "identity-obj-proxy": "^3.0.0",
-    "jest": "^22.4.4",
+    "jest": "^23.1.0",
     "jest-canvas-mock": "0.0.4",
     "jest-cli": "^22.4.4",
     "jest-teamcity-reporter": "^0.8.1",
@@ -151,8 +155,12 @@
     "webpack-dev-server": "^2.11.2"
   },
   "devDependencies": {
+    "express": "^4.16.3",
     "@cm-tools/eslint-config": "^0.1.1",
     "husky": "^0.14.3",
+    "jest-image-snapshot": "^2.4.3",
+    "jest-puppeteer": "^3.2.1",
+    "puppeteer": "^1.5.0",
     "styled-components": "^3.3.2",
     "syncpack": "^2.0.1"
   }
