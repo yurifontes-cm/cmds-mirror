@@ -14,3 +14,4 @@ packages/**/stories/
 packages/**/.storybook/
 packages/**/src/**/*.spec.js
 coverage
+packages/**/preview/

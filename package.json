@@ -8,6 +8,7 @@
     "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand && cd ./packages/css-global && npm run test",
     "prepush": "npm run coverage",
     "prepub": "./scripts/prepub.sh",
+    "preview": "./scripts/preview.sh",
     "prepub:css": "./scripts/prepubcss.sh",
     "storybook": "./scripts/storybook.sh",
     "generate": "node ./scripts/generate.js",
@@ -22,6 +23,7 @@
       "packages/**/src/*.{jsx}",
       "packages/css-global/src/*.{js, jsx}",
       "packages/icon/src/**/*.{js}",
+      "!packages/**/preview/*",
       "!packages/input/src/**/*.{js, jsx}",
       "!packages/website/**/**/*.{js, jsx}",
       "!packages/css-global/**",
@@ -29,7 +31,7 @@
     ],
     "coverageThreshold": {
       "global": {
-        "functions": 40
+        "functions": 60
       }
     },
     "coveragePathIgnorePatterns": [
@@ -159,8 +161,9 @@
     "webpack-dev-server": "^2.11.2"
   },
   "devDependencies": {
-    "express": "^4.16.3",
     "@cm-tools/eslint-config": "^0.1.1",
+    "express": "^4.16.3",
+    "html-webpack-plugin": "^3.2.0",
     "husky": "^0.14.3",
     "jest-image-snapshot": "^2.4.3",
     "jest-puppeteer": "^3.2.1",
