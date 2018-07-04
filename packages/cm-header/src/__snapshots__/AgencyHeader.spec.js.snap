@@ -433,3 +433,220 @@ exports[`AgencyHeader should render with a different background color 1`] = `
   </div>
 </AgencyHeader>
 `;
+
+exports[`AgencyHeader should render with a different background color 2`] = `
+<AgencyHeader
+  accountType="agency-admin"
+  backgroundColor="#6b99dc"
+  clients={
+    Array [
+      Object {
+        "id": "1",
+        "name": "bob",
+      },
+      Object {
+        "id": "2",
+        "name": "jimmy",
+      },
+    ]
+  }
+  email="ryany@campaignmonitor.com"
+  name="Ryan"
+  siteName="Ryan Yu ✌️"
+>
+  <div
+    className="c-site-header__agency-admin"
+    style={
+      Object {
+        "backgroundColor": "#6b99dc",
+      }
+    }
+  >
+    <div
+      className="l-container"
+    >
+      <div
+        className="l-grid l-grid--space-between l-grid--align-middle"
+      >
+        <nav
+          className="l-grid__item"
+        >
+          <ul
+            className="c-nav-main"
+            id="main-nav"
+          >
+            <li>
+              <a
+                className="c-site-logo"
+                href="/admin/"
+                rel="home"
+              >
+                <strong
+                  className="c-site-logo__site-name qa-site-header-site-name"
+                >
+                  Ryan Yu ✌️
+                </strong>
+              </a>
+            </li>
+            <li>
+              <a
+                className="c-nav-main__link  qa-nav-main-link-clients"
+                href="/admin/"
+                rel="home"
+              >
+                <span>
+                  Clients
+                </span>
+                <svg
+                  className="c-nav-main__link-breadcrumb-arrow"
+                  height="9"
+                  id="nav-main-breadcrumb-arrow"
+                  viewBox="0 0 5 8"
+                  width="100%"
+                >
+                  <path
+                    d="M2.6,4L0.3,1.7c-0.4-0.4-0.4-1,0-1.4C0.5,0.1,0.7,0,1,0c0.3,0,0.5,0.1,0.7,0.3l3,3c0.4,0.4,0.4,1,0,1.4l-3,3c-0.4,0.4-1,0.4-1.4,0c-0.4-0.4-0.4-1,0-1.4L2.6,4"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <t>
+                <div
+                  className="c-drop-down-menu-container js-menu-button"
+                  id="client-list-menu"
+                >
+                  <button
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                    className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger"
+                    onClick={[Function]}
+                  >
+                    <span
+                      className="c-nav-main__link__client-name  js-client-name"
+                    >
+                      Ryan Yu ✌️
+                    </span>
+                    <span
+                      className="h-hide-visually"
+                    >
+                      Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
+                    </span>
+                    <t
+                      className="c-user-name-avatar__arrow"
+                    >
+                      <t
+                        className="c-user-name-avatar__arrow"
+                        color="currentColor"
+                        size="16"
+                        viewBox="0 0 8 4"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          className="cmds-icon cmds-icon--size-16 c-user-name-avatar__arrow"
+                          fill="currentColor"
+                          viewBox="0 0 8 4"
+                        >
+                          <path
+                            d="M0 0l4 4 4-4"
+                            fillRule="evenodd"
+                          />
+                        </svg>
+                      </t>
+                    </t>
+                  </button>
+                </div>
+              </t>
+            </li>
+          </ul>
+        </nav>
+        <nav
+          aria-label="My Account navigation"
+          className="l-grid__item"
+        >
+          <ul
+            className="c-nav-main c-nav-main--sub"
+          >
+            <li>
+              <a
+                className="c-nav-main__link c-nav-main__link--double-right-spacing  qa-drop-down-menu-list-link-help"
+                href="/help-doc/campus-home"
+                rel="noopener"
+                target="_blank"
+              >
+                <span>
+                  Help
+                </span>
+              </a>
+            </li>
+            <li>
+              <t>
+                <div
+                  className="c-drop-down-menu-container js-menu-button"
+                  id="agency-account-menu"
+                >
+                  <button
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                    className="c-user-name-avatar c-drop-down-menu-container__trigger"
+                    onClick={[Function]}
+                  >
+                    <Avatar
+                      email="ryany@campaignmonitor.com"
+                      name="Ryan"
+                    >
+                      <strong
+                        className="c-user-name-avatar__name"
+                      >
+                        Ryan
+                      </strong>
+                      <span
+                        className="c-user-name-avatar__avatar"
+                      >
+                        <img
+                          alt="Avatar of Ryan"
+                          height="30"
+                          id="avatar"
+                          src="https://secure.gravatar.com/avatar/74511235db23e938bc37e99c061fd023?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60"
+                          width="30"
+                        />
+                      </span>
+                    </Avatar>
+                    <span
+                      className="h-hide-visually"
+                    >
+                      Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
+                    </span>
+                    <t
+                      className="c-user-name-avatar__arrow"
+                    >
+                      <t
+                        className="c-user-name-avatar__arrow"
+                        color="currentColor"
+                        size="16"
+                        viewBox="0 0 8 4"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          className="cmds-icon cmds-icon--size-16 c-user-name-avatar__arrow"
+                          fill="currentColor"
+                          viewBox="0 0 8 4"
+                        >
+                          <path
+                            d="M0 0l4 4 4-4"
+                            fillRule="evenodd"
+                          />
+                        </svg>
+                      </t>
+                    </t>
+                  </button>
+                </div>
+              </t>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</AgencyHeader>
+`;

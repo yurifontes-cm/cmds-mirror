@@ -53,3 +53,15 @@ storiesOf('CmHeader', module).add('agency dark', () => (
         siteName="Chris Wright design"
     />
 ));
+
+storiesOf('CmHeader', module).add('agency admin', () => (
+    <CmHeader
+        accountType="agency"
+        backgroundColor="#6b99dc"
+        clients={clients}
+        email="ryany@campaignmonitor.com"
+        isAgencyAdmin={true}
+        name="Ryan"
+        siteName="Ryan Yu ✌️"
+    />
+));

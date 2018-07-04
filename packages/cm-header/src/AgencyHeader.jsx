@@ -12,7 +12,7 @@ const I18N = {
     ASSISTANCE_TEXT: 'Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.',
 };
 
-const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients, siteName}) => {
+const AgencyHeader = ({backgroundColor, clientId, email, isAgencyAdmin, name, logoUrl, clients, siteName}) => {
     return (
         <div className="c-site-header__agency-admin"
             style={{backgroundColor}}
@@ -47,58 +47,90 @@ const AgencyHeader = ({backgroundColor, clientId, email, name, logoUrl, clients,
                                     rel="home"
                                 >
                                     <span>Clients</span>
-                                    <svg
-                                        className="c-nav-main__link-breadcrumb-arrow"
-                                        height="100%"
-                                        height="9"
-                                        id="nav-main-breadcrumb-arrow"
-                                        viewBox="0 0 5 8"
-                                        width="4"
-                                        width="100%"
-                                    >
-                                        <path d="M2.6,4L0.3,1.7c-0.4-0.4-0.4-1,0-1.4C0.5,0.1,0.7,0,1,0c0.3,0,0.5,0.1,0.7,0.3l3,3c0.4,0.4,0.4,1,0,1.4l-3,3c-0.4,0.4-1,0.4-1.4,0c-0.4-0.4-0.4-1,0-1.4L2.6,4" />
-                                    </svg>
+                                    {!isAgencyAdmin && (
+                                        <svg
+                                            className="c-nav-main__link-breadcrumb-arrow"
+                                            height="100%"
+                                            height="9"
+                                            id="nav-main-breadcrumb-arrow"
+                                            viewBox="0 0 5 8"
+                                            width="4"
+                                            width="100%"
+                                        >
+                                            <path d="M2.6,4L0.3,1.7c-0.4-0.4-0.4-1,0-1.4C0.5,0.1,0.7,0,1,0c0.3,0,0.5,0.1,0.7,0.3l3,3c0.4,0.4,0.4,1,0,1.4l-3,3c-0.4,0.4-1,0.4-1.4,0c-0.4-0.4-0.4-1,0-1.4L2.6,4" />
+                                        </svg>
+                                    )}
                                 </a>
                             </li>
-
-                            <li>
-                                <ToggleActive>
-                                    {({activeKey, toggleActive}) => (
-                                        <div className="c-drop-down-menu-container js-menu-button"
-                                            id="client-list-menu"
+                            {isAgencyAdmin && (
+                                <React.Fragment>
+                                    <li>
+                                        <a className="c-nav-main__link is-active qa-nav-main-link-billing"
+                                            href="/admin/billing/"
+                                            rel="billing"
                                         >
-                                            <button
-                                                aria-expanded="false"
-                                                aria-haspopup="true"
-                                                className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger"
-                                                onClick={toggleActive()}
+                                            <span>Billing</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a className="c-nav-main__link qa-nav-main-link-customize"
+                                            href="/admin/customize/"
+                                            rel="customize"
+                                        >
+                                            <span>Customize</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a className="c-nav-main__link qa-nav-main-link-settings"
+                                            href="/admin/account/"
+                                            rel="account settings"
+                                        >
+                                            <span>Account Settings</span>
+                                        </a>
+                                    </li>
+                                </React.Fragment>
+                            )}
+
+                            {!isAgencyAdmin && (
+                                <li>
+                                    <ToggleActive>
+                                        {({activeKey, toggleActive}) => (
+                                            <div className="c-drop-down-menu-container js-menu-button"
+                                                id="client-list-menu"
                                             >
-                                                <span className="c-nav-main__link__client-name  js-client-name">{siteName}</span>
-                                                <span className="h-hide-visually">{I18N.ASSISTANCE_TEXT}</span>
-                                                <ArrowDownIcon className="c-user-name-avatar__arrow" />
-                                            </button>
-                                            {!activeKey.default &&
-                                                Boolean(clients) && (
-                                                    <ClickOutside callback={toggleActive()}
-                                                        excludeIds={['client-list-menu']}
-                                                    >
-                                                        <KeyControls
-                                                            keyMap={{
-                                                                esc: toggleActive(),
-                                                                escape: toggleActive(),
-                                                            }}
+                                                <button
+                                                    aria-expanded="false"
+                                                    aria-haspopup="true"
+                                                    className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger"
+                                                    onClick={toggleActive()}
+                                                >
+                                                    <span className="c-nav-main__link__client-name  js-client-name">{siteName}</span>
+                                                    <span className="h-hide-visually">{I18N.ASSISTANCE_TEXT}</span>
+                                                    <ArrowDownIcon className="c-user-name-avatar__arrow" />
+                                                </button>
+                                                {!activeKey.default &&
+                                                    Boolean(clients) && (
+                                                        <ClickOutside callback={toggleActive()}
+                                                            excludeIds={['client-list-menu']}
                                                         >
-                                                            <ClientMenu clientId={clientId}
-                                                                clients={clients}
-                                                                siteName={siteName}
-                                                            />
-                                                        </KeyControls>
-                                                    </ClickOutside>
-                                                )}
-                                        </div>
-                                    )}
-                                </ToggleActive>
-                            </li>
+                                                            <KeyControls
+                                                                keyMap={{
+                                                                    esc: toggleActive(),
+                                                                    escape: toggleActive(),
+                                                                }}
+                                                            >
+                                                                <ClientMenu clientId={clientId}
+                                                                    clients={clients}
+                                                                    siteName={siteName}
+                                                                />
+                                                            </KeyControls>
+                                                        </ClickOutside>
+                                                    )}
+                                            </div>
+                                        )}
+                                    </ToggleActive>
+                                </li>
+                            )}
                         </ul>
                     </nav>
                     <nav aria-label="My Account navigation"

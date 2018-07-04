@@ -31,6 +31,7 @@ class CmHeader extends PureComponent {
             })
         ),
         email: PropTypes.string,
+        isAgencyAdmin: PropTypes.bool,
         logoUrl: PropTypes.string,
         name: PropTypes.string,
         permissions: PropTypes.shape({
@@ -53,6 +54,7 @@ class CmHeader extends PureComponent {
         billingPlanSelected: false,
         clients: [],
         email: 'blackhole@myemail.com',
+        isAgencyAdmin: false,
         name: '',
         permissions: {
             automation: true,
@@ -77,6 +79,7 @@ class CmHeader extends PureComponent {
             clientId,
             clients,
             email,
+            isAgencyAdmin,
             logoUrl,
             name,
             permissions,
@@ -91,56 +94,62 @@ class CmHeader extends PureComponent {
                     className={classNames({
                         'c-site-header': true,
                         'c-site-header--agency': accountType === ACCOUNT_TYPES.agency,
+                        'c-site-header--agency-admin': isAgencyAdmin,
                         'c-site-header--agency-client': accountType === ACCOUNT_TYPES.agency,
                         'c-site-header--direct-customer': accountType === ACCOUNT_TYPES.direct,
                         'qa-site-header': true,
-                        't-light-header': isLightHeader(accountType, backgroundColor),
+                        't-light-header': isAgencyAdmin ? false : isLightHeader(accountType, backgroundColor),
                     })}
                     role="banner"
                 >
-                    {accountType === ACCOUNT_TYPES.agency && (
+                    {(accountType === ACCOUNT_TYPES.agency) && (
                         <AgencyHeader
+                            accountType={accountType}
                             backgroundColor={backgroundColor}
                             clientId={clientId}
                             clients={clients}
                             email={email}
+                            isAgencyAdmin={isAgencyAdmin}
                             logoUrl={logoUrl}
                             name={name}
                             siteName={siteName}
                         />
                     )}
-                    <div className={classNames({
-                        'c-site-header__agency-client': accountType === ACCOUNT_TYPES.agency,
-                        'c-site-header__direct-agency-client': true,
-                    })}
-                    >
-                        <div className="l-container">
-                            <div className="c-site-header__offset">
-                                <div className="l-grid l-grid--space-between l-grid--align-middle">
-                                    <Navigation
-                                        accountType={accountType}
-                                        active={active}
-                                        clientId={clientId}
-                                        permissions={permissions}
-                                    />
 
-                                    {accountType === ACCOUNT_TYPES.direct ? (
-                                        <SecondaryNavigationDirect
+                    {(!isAgencyAdmin) && (
+                        <div className={classNames({
+                            'c-site-header__agency-client': accountType === ACCOUNT_TYPES.agency,
+                            'c-site-header__direct-agency-client': true,
+                        })}
+                        >
+                            <div className="l-container">
+                                <div className="c-site-header__offset">
+                                    <div className="l-grid l-grid--space-between l-grid--align-middle">
+                                        <Navigation
                                             accountType={accountType}
-                                            billingPlanId={billingPlanId}
-                                            billingPlanSelected={billingPlanSelected}
-                                            email={email}
-                                            name={name}
-                                        />
-                                    ) : (
-                                        <AgencyAdditionalNavigation clientId={clientId}
+                                            active={active}
+                                            clientId={clientId}
                                             permissions={permissions}
                                         />
-                                    )}
+
+                                        {accountType === ACCOUNT_TYPES.direct ? (
+                                            <SecondaryNavigationDirect
+                                                accountType={accountType}
+                                                billingPlanId={billingPlanId}
+                                                billingPlanSelected={billingPlanSelected}
+                                                email={email}
+                                                name={name}
+                                            />
+                                        ) : (
+                                            <AgencyAdditionalNavigation clientId={clientId}
+                                                permissions={permissions}
+                                            />
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    )}
                 </header>
             </div>
         );

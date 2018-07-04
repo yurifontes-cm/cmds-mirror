@@ -21,6 +21,7 @@ exports[`CMHeader should render correctly 1`] = `
     ]
   }
   email="blackhole@myemail.com"
+  isAgencyAdmin={false}
   name="Bobs building"
   permissions={
     Object {

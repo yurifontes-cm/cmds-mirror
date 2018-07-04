@@ -41,4 +41,18 @@ describe('AgencyHeader', () => {
         );
         expect(testComponent).toMatchSnapshot();
     });
+
+    it('should render with a different background color', () => {
+        const testComponent = mount(
+            <AgencyHeader
+                accountType="agency-admin"
+                backgroundColor="#6b99dc"
+                clients={clients}
+                email="ryany@campaignmonitor.com"
+                name="Ryan"
+                siteName="Ryan Yu ✌️"
+            />
+        );
+        expect(testComponent).toMatchSnapshot();
+    });
 });
