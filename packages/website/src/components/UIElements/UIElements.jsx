@@ -1,0 +1,193 @@
+import React, {PureComponent} from 'react';
+import changelog from './changelog.md';
+import ReactMarkdown from 'react-markdown';
+import {Button} from '@cmds/button';
+import {Table, Th, Td} from '@cmds/table';
+
+class UIElements extends PureComponent {
+    constructor(props) {
+        super(props);
+    }
+
+    render() {
+        return (
+            <div className="doc-o-content">
+                <div className="doc-o-container c-section--description">
+                    <h1 className="doc-h1">UI elements</h1>
+                    <p>Specific UI elements have specific guidelines.</p>
+
+                    <hr />
+    
+                    <h2 id="buttons">Buttons</h2>
+                    <p>Button text should be descriptive, short, and relevant. Ensure the primary CTA describes the action that will be performed.</p>
+
+                    <div className="do-dont">
+                        <div className="do">
+                            <div className="do-dont-content"
+                                style={{textAlign: 'center'}}>
+                                <p>Copy the <strong>new business</strong> template to <strong>this client</strong>?</p>
+                                <Button>Copy template</Button>
+                                <Button appearance="secondary"
+                                    style={{marginLeft: '12px'}}>Cancel</Button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="do-dont">
+                        <div className="dont">
+                            <div className="do-dont-content"
+                                style={{textAlign: 'center'}}>
+                                <p>Copy the <strong>new business</strong> template to <strong>this client</strong>?</p>
+                                <Button>OK</Button><Button appearance="secondary"
+                                    style={{marginLeft: '12px'}}>Cancel</Button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 id="button-labels">Button labels</h3>
+                    <p>Always make clear exactly what action each button represents, unlike this classic screenshot.</p>
+
+                    <img alt="A dialog box asking if the user wants to cancel their reservation, with the options &quot;Cancel&quot; and &quot;Yes&quot;"
+                        src={require('./button-confusion.jpg')} />
+
+                    <p>For standard button responses, we mostly follow <a href="https://material.io/guidelines/style/writing.html?account=all">Google&rsquo;s Material Design</a>.</p>
+
+                    <Table>
+                        <thead>
+                            <tr>
+                                <Th textAlign="left"
+                                    verticalAlign="top">Button</Th>
+                                <Th textAlign="left"
+                                    verticalAlign="top">Usage</Th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <Td textAlign="left"
+                                    verticalAlign="top">[Action]</Td>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Make sure the terms and verbs used are consistent across the application.</Td>
+                            </tr>
+                            <tr>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Back</Td>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Allows multi-step processes.</Td>
+                            </tr>
+                            <tr>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Cancel</Td>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Cancels an action.</Td>
+                            </tr>
+                            <tr>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Dismiss</Td>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Causes a message or dialog to disappear without any consequences.</Td>
+                            </tr>
+                            <tr>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Done</Td>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Confirms the completion of a multi-step process.</Td>
+                            </tr>
+                            <tr>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Learn more</Td>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Takes a user to additional content.</Td>
+                            </tr>
+                            <tr>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Cancel</Td>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Cancels an action.</Td>
+                            </tr>
+                            <tr>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Next</Td>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Takes a user to the next step of a multi-step process.</Td>
+                            </tr>
+                            <tr>
+                                <Td textAlign="left"
+                                    verticalAlign="top">No thanks</Td>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Allows a user to decline.</Td>
+                            </tr>
+                            <tr>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Not now</Td>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Lets a user postpone an action or decision. Use only when the call to cation in the dialog is essential to the functionality of the product, for legal reasons, or another urgent reason. Do not use as an alternative to &ldquo;No thanks&rdquo;.</Td>
+                            </tr>
+                            <tr>
+                                <Td textAlign="left"
+                                    verticalAlign="top">OK</Td>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Allows the user to confirm an action that&rsquo;s relevant to the task at hand.</Td>
+                            </tr>
+                            <tr>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Skip</Td>
+                                <Td textAlign="left"
+                                    verticalAlign="top">Gives the user a way to avoid an interruption and proceed with a task.</Td>
+                            </tr>
+                        </tbody>
+                    </Table>
+
+                    <hr />
+
+                    <h2 id="headings">Headings and subheadings</h2>
+                    <p>Headings and subheadings have no periods. Subheadings should be no longer than one sentence in length.</p>
+                
+                    <div className="do-dont">
+                        <div className="do">
+                            <div className="do-dont-content">
+                                <h3>Import subscribers</h3>
+                                <p>Import manually, or drag a CSV file into the box</p>
+                            </div>
+                        </div>
+                        <div className="dont">
+                            <div className="do-dont-content">
+                                <h3>Import subscribers<span className="red-validate">.</span></h3>
+                                <p>Import manually, or drag a CSV file into the box<span className="red-validate">.</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr />
+                
+                    <h2 id="links">Links</h2>
+                    <p>If a sentence ends with a link, don&rsquo;t follow it with a period.</p>
+                    
+                    <div className="do-dont">
+                        <div className="do">
+                            <div className="do-dont-content">
+                                <p>Import manually, or drag a CSV file into the box. <a href="#/ui-elements">Learn more</a></p>
+                            </div>
+                        </div>
+                        <div className="dont">
+                            <div className="do-dont-content">
+                                <p>Import manually, or drag a CSV file into the box. <a href="#/ui-elements">Learn more</a><span className="red-validate">.</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="c-section c-section--changelog cmds-spacing--auto-large">
+                    <h2 className="cmds-heading-headline--large"
+                        id="changelog">Changelog</h2>
+                    <div className="c-changelog">
+                        <ReactMarkdown className="c-changelog__content"
+                            source={changelog} />
+                    </div>
+                </div>
+
+            </div>
+        );
+    }
+}
+
+export {UIElements};

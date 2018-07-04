@@ -51,6 +51,10 @@ module.exports = function(env = 'dev') {
                     },
                 },
                 {
+                    loader: 'url-loader?limit=2097152', //2MB file limit
+                    test: /\.(gif|png|jpg)$/,
+                },
+                {
                     test: /\.s?css$/,
                     loader: ExtractTextWebpackPlugin.extract({
                         fallback: 'style-loader',
@@ -81,6 +85,7 @@ module.exports = function(env = 'dev') {
                         ],
                     }),
                 },
+                
             ],
         },
 

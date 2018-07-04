@@ -1,0 +1,160 @@
+// Variables
+$light-grey: rgba(250, 250, 250, 1);
+$borders: rgba(230, 230, 232, 1);
+$light-green: rgba(30, 200, 40, 0.5);
+$light-red: rgba(230, 0, 20, 0.5);
+
+// Mixins
+@mixin flex($option, $value:center) {
+    @if $option == "init" {
+        -ms-box-orient: horizontal;
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -moz-flex;
+        display: -webkit-flex;
+        display: flex;
+    }
+    @if $option == "align-items" {
+        -webkit-box-align: $value;
+        -moz-box-align: $value;
+        -webkit-align-items: $value;
+        -ms-flex-align: $value;
+        align-items: $value;
+    }
+    @if $option == "justify-content" {
+        -webkit-box-pack: $value;
+        -moz-box-pack: $value;
+        -webkit-justify-content: $value;
+        -ms-flex-pack: $value;
+        justify-content: $value;
+    }
+    @if $option == "wrap" {
+        -webkit-flex-wrap: $value;
+        -ms-flex-wrap: $value;
+        flex-wrap: $value;
+    }
+}
+
+.red-validate {
+    color: rgba(213,92,92,1);
+    border-bottom: 1px dashed rgba(230,0,20,1);
+    text-shadow: 1px 1px 1px rgba(255,255,255,0.25);
+}
+
+button {
+    .red-validate {
+        text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    }
+}
+
+td {
+    &.table-pars {
+        p {
+            &:first-of-type {
+                margin-top: 0;
+            }
+            &:last-of-type {
+                margin-bottom: 0;
+            }
+        }
+    }
+    &.alphanum-header {
+        background-color: $light-grey;
+        font-weight: 700;
+        padding: 12px;
+    }
+}
+
+.alphanum-index {
+    @include flex(init);
+    @include flex(justify-content, center);
+    @include flex(align-items, center);
+    flex-flow: row wrap;
+    div {
+        @include flex(init);
+        @include flex(align-items, stretch);
+        flex-flow: column wrap;
+        flex-grow: 1;
+        margin-top: 0;
+        text-align: center;
+    }
+}
+
+div.do-dont {
+    @include flex(init);
+    @include flex(justify-content, center);
+    @include flex(align-items, stretch);
+    flex-flow: row wrap;
+    margin-bottom: 1em;
+    div.do, div.dont {
+        @include flex(init);
+        @include flex(align-items, stretch);
+        flex-flow: column wrap;
+        flex-grow: 1;
+        width: 50%;
+        div.do-dont-content {
+            margin-right: 0.5em;
+            background-color: $light-grey;
+            border: 1px solid $borders;
+            padding: 2em;
+            flex-grow: 1;
+            .margin-padding-reset {
+                margin-top: 0!important;
+                margin-bottom: 0!important;
+                padding: 0!important;
+                padding-bottom: 0!important;
+            }
+            p {
+                width: 100%;
+            }
+
+            h2, h3 {
+                &:first-of-type {
+                    margin-top: 0!important;
+                }
+            }
+            
+            ol, ul {
+                margin-top: 0!important;
+                margin-bottom: 1.2em!important;
+                padding: 0;
+            }
+            
+            li {
+                margin-top: 0!important;
+                margin-bottom: 0!important;
+                padding: 0;
+            }
+        }
+        &::after {
+            content: "";
+            @include flex(init);
+            @include flex(align-items, flex-end);
+            white-space: pre;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 1em;
+            margin: 0;
+            margin-right: 0.3em;
+        }
+        
+        @media only screen and (max-width: 767px) {
+            width: 100%;
+        }
+    }
+    
+    div.do {
+        &::after {
+            content: "\2714   Do";
+            border-top: 2px solid $light-green;
+        }
+    }
+    
+    div.dont {
+        &::after {
+            content: "\2716   Don't";
+            border-top: 2px solid $light-red;
+        }
+    }
+}

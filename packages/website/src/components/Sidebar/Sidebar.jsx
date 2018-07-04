@@ -62,19 +62,52 @@ const Sidebar = ({docs}) => {
                     <h4 className="cmds-heading-sub-title">Copy</h4>
                     <ul>
                         <li>
-                            <Link to="/voice">Voice and Tone</Link>
+                            <Link to="/voice-tone">Voice and tone</Link>
                         </li>
                         <li>
-                            <Link to="/writing">Writing for Users</Link>
+                            <Link to="/acronyms">Acronyms and initialisms</Link>
+                        </li>
+                        <li>
+                            <Link to="/addressing-users">Addressing users</Link>
+                        </li>
+                        <li>
+                            <Link to="/brands-companies-products">Brands, companies, and products</Link>
                         </li>
                         <li>
                             <Link to="/capitalization">Capitalization</Link>
                         </li>
                         <li>
+                            <Link to="/dates-times">Dates and times</Link>
+                        </li>
+                        <li>
+                            <Link to="/errors">Errors</Link>
+                        </li>
+                        <li>
+                            <Link to="/file-extensions">File extensions</Link>
+                        </li>
+                        <li>
+                            <Link to="/lists">Lists</Link>
+                        </li>
+                        <li>
+                            <Link to="/log-in-log-out">Log in, log out, sign up</Link>
+                        </li>
+                        <li>
+                            <Link to="/numbers">Numbers</Link>
+                        </li>
+                        <li>
                             <Link to="/punctuation">Punctuation</Link>
                         </li>
                         <li>
-                            <Link to="/words">Word List</Link>
+                            <Link to="/ui-elements">UI elements</Link>
+                        </li>
+                        <li>
+                            <Link to="/validation">Validation</Link>
+                        </li>
+                        <li>
+                            <Link to="/words">Word list</Link>
+                        </li>
+                        <li>
+                            <Link to="/words-phrases">Words and phrases to avoid</Link>
                         </li>
                     </ul>
                 </div>
@@ -94,7 +127,7 @@ const Sidebar = ({docs}) => {
                     <h4 className="cmds-heading-sub-title">Utilities</h4>
                     <ul>
                         <li>
-                            <Link to="/key-controls">Key Controls</Link>
+                            <Link to="/key-controls">Key controls</Link>
                         </li>
                         <li>
                             <Link to="/visibility">Visibility</Link>

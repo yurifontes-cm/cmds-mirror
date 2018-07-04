@@ -1,0 +1,125 @@
+import React, {PureComponent} from 'react';
+import changelog from './changelog.md';
+import ReactMarkdown from 'react-markdown';
+import {Banner} from '@cmds/banner';
+import '../../DoDont.scss';
+
+class Validation extends PureComponent {
+    constructor(props) {
+        super(props);
+    }
+
+    render() {
+        return (
+            <div className="doc-o-content">
+                <div className="doc-o-container c-section--description">
+                    <h1 className="doc-h1">Validation</h1>
+                    <p>Validation is performed as a result of user input. When the user misses something, or doesn’t get a format correct, the message should be direct, specific, in an imperative voice, and non-blaming. The goal is to resolve the issue as quickly as possible.</p>
+
+                    <Banner appearance="info"
+                        className="cmds-spacing--outer-3x-large cmds-spacing--auto-large">
+                        <p>Red text worries people. For long sentences, they see the color and often don&rsquo;t read the content. If you have to use red, use it sparingly, and keep your validation messages short.</p>
+                    </Banner>
+
+                    <hr />
+
+                    <h2 id="specific">Be direct, be specific, and use an imperative voice</h2>
+                    <p>We want users to be able to resolve issues as quickly as possible.</p>
+                    
+                    <div className="do-dont">
+                        <div className="do">
+                            <div className="do-dont-content">
+                                <p>Enter an email address</p>
+                            </div>
+                        </div>
+                        <div className="dont">
+                            <div className="do-dont-content">
+                                <p>It seems you forgot something here</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="do-dont">
+                        <div className="do">
+                            <div className="do-dont-content">
+                                <p>Passwords must be at least 8 characters in length</p>
+                            </div>
+                        </div>
+                        <div className="dont">
+                            <div className="do-dont-content">
+                                <p>Please use a longer password</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="do-dont">
+                        <div className="do">
+                            <div className="do-dont-content">
+                                <p>Use the <strong>MM/DD/YYYY</strong> date format</p>
+                            </div>
+                        </div>
+                        <div className="dont">
+                            <div className="do-dont-content">
+                                <p>You&rsquo;ve used the wrong date format</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <h2 id="no-sorry">Don&rsquo;t soften the tone unless it&rsquo;s our fault</h2>
+    
+                    <p>With validation messaging, <em>sorry</em> and <em>please</em> get in the way of resolving the issue quickly.</p>
+                    <p>If it&rsquo;s our fault, including issues with third party vendors, absolutely apologise. If the user caused the problem, simply be direct, without blaming them.</p>
+                    <div className="do-dont">
+                        <div className="do">
+                            <div className="do-dont-content">
+                                <p>Passwords must be at least 8 characters in length</p>
+                            </div>
+                        </div>
+                        <div className="dont">
+                            <div className="do-dont-content">
+                                <p>Sorry, your password needs to be at least 8 characters long</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="do-dont">
+                        <div className="do">
+                            <div className="do-dont-content">
+                                <p>Enter a valid email address</p>
+                            </div>
+                        </div>
+                        <div className="dont">
+                            <div className="do-dont-content">
+                                <p>Please enter a valid email address</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="do-dont">
+                        <div className="do">
+                            <div className="do-dont-content">
+                                <p>Sorry, our server isn&rsquo;t responding. Please try again.</p>
+                            </div>
+                        </div>
+                        <div className="dont">
+                            <div className="do-dont-content">
+                                <p>Our server isn&rsquo;t responding. Try again.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div className="c-section c-section--changelog cmds-spacing--auto-large">
+                    <h2 className="cmds-heading-headline--large"
+                        id="changelog">Changelog</h2>
+                    <div className="c-changelog">
+                        <ReactMarkdown className="c-changelog__content"
+                            source={changelog} />
+                    </div>
+                </div>
+
+            </div>
+        );
+    }
+}
+
+export {Validation};
