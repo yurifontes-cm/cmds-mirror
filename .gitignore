@@ -8,6 +8,7 @@ logs
 *.log
 npm-debug.log*
 lerna_debug.log*
+proxyrep.config.js
 
 # Packages specific
 packages/website/src/docs.js

@@ -13,7 +13,10 @@ class Grid extends PureComponent {
                 <div className="doc-o-container">
                     <h1 className="doc-h1">Grid</h1>
                     <p>
-                        The grid system is based on the 12 grid items.
+                        The CMDS grid system is based on a 12-column grid.  
+                    </p>
+                    <p>
+                        By default the grid columns are of fixed size (i.e. columns set to pixel values). To get a fluid and fractional grid that fills your container, you can use the `cmds-grid--fluid` class modifier.
                     </p>
                 </div>
 

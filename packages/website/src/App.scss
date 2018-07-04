@@ -65,6 +65,7 @@ pre[class*='language-'] {
 
 .c-sidebar {
     background-color: $cmds-g-color-grey-100;
+    border-right: 1px solid $cmds-g-color-grey-300;
     flex-grow: 1;
     flex-shrink: 0;
     font-size: rem($cmds-g-font-size-small);
@@ -73,7 +74,7 @@ pre[class*='language-'] {
     overflow: auto;
     padding: 1.5rem 2rem;
     position: fixed;
-    width: $c-nav-size;
+    width: 20vw;
 }
 
 .c-tag-link {
@@ -222,10 +223,10 @@ pre[class*='language-'] {
     background-color: hsla(0, 0%, 100%, 1); // #fff
     font-size: rem(16);
     line-height: 1.7;
-    margin-left: 17vw;
+    margin-left: 20vw;
     min-height: 100vh;
     padding: rem(16) rem(32);
-    width: calc(100% - 17vw);
+    width: calc(100% - 20vw);
 }
 
 .doc-o-container {

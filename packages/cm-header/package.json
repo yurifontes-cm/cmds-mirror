@@ -6,9 +6,11 @@
   "scripts": {
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/cm-header",
+    "preview": "cd ../.. && npm run preview @cmds/cm-header",
     "storybook": "cd ../../ && npm run storybook cm-header",
     "build-storybook": "build-storybook",
-    "start": "npm run storybook"
+    "start": "npm run storybook",
+    "proxy": "proxyrep -- --id one"
   },
   "files": [
     "dist"
@@ -34,5 +36,13 @@
   },
   "peerDependencies": {
     "react": "^16.3.2"
+  },
+  "devDependencies": {
+    "@cm-tools/proxyrep": "^1.0.0",
+    "@cm-utils/react-preview-app": "^1.0.0",
+    "@cmds/css-global": "^7.7.0",
+    "react": "^16.4.1",
+    "react-dom": "^16.4.1",
+    "react-hot-loader": "^4.3.3"
   }
 }
