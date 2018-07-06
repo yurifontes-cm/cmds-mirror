@@ -37,94 +37,117 @@ exports[`AgencyHeader should render correctly 1`] = `
         <nav
           className="l-grid__item"
         >
-          <ul
-            className="c-nav-main"
-            id="main-nav"
+          <AgencyNavigation
+            backgroundColor="#fff"
+            clientId="123"
+            clients={
+              Array [
+                Object {
+                  "id": "1",
+                  "name": "bob",
+                },
+                Object {
+                  "id": "2",
+                  "name": "jimmy",
+                },
+              ]
+            }
+            email="blackhole@myemail.com"
+            name="Bob"
+            siteName="Bobs buildings"
           >
-            <li>
-              <a
-                className="c-site-logo"
-                href="/admin/"
-                rel="home"
-              >
-                <strong
-                  className="c-site-logo__site-name qa-site-header-site-name"
+            <ul
+              className="c-nav-main"
+              id="main-nav"
+            >
+              <li>
+                <ClientLogo
+                  name="nodejs"
+                  siteName="Bobs buildings"
                 >
-                  Bobs buildings
-                </strong>
-              </a>
-            </li>
-            <li>
-              <a
-                className="c-nav-main__link  qa-nav-main-link-clients"
-                href="/admin/"
-                rel="home"
-              >
-                <span>
-                  Clients
-                </span>
-                <svg
-                  className="c-nav-main__link-breadcrumb-arrow"
-                  height="9"
-                  id="nav-main-breadcrumb-arrow"
-                  viewBox="0 0 5 8"
-                  width="100%"
-                >
-                  <path
-                    d="M2.6,4L0.3,1.7c-0.4-0.4-0.4-1,0-1.4C0.5,0.1,0.7,0,1,0c0.3,0,0.5,0.1,0.7,0.3l3,3c0.4,0.4,0.4,1,0,1.4l-3,3c-0.4,0.4-1,0.4-1.4,0c-0.4-0.4-0.4-1,0-1.4L2.6,4"
-                  />
-                </svg>
-              </a>
-            </li>
-            <li>
-              <t>
-                <div
-                  className="c-drop-down-menu-container js-menu-button"
-                  id="client-list-menu"
-                >
-                  <button
-                    aria-expanded="false"
-                    aria-haspopup="true"
-                    className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger"
-                    onClick={[Function]}
+                  <a
+                    className="c-site-logo"
+                    href="/admin/"
+                    rel="home"
                   >
-                    <span
-                      className="c-nav-main__link__client-name  js-client-name"
+                    <strong
+                      className="c-site-logo__site-name qa-site-header-site-name"
                     >
                       Bobs buildings
-                    </span>
-                    <span
-                      className="h-hide-visually"
+                    </strong>
+                  </a>
+                </ClientLogo>
+              </li>
+              <li>
+                <a
+                  className="c-nav-main__link  qa-nav-main-link-clients"
+                  href="/admin/"
+                  rel="home"
+                >
+                  <span>
+                    Clients
+                  </span>
+                  <svg
+                    className="c-nav-main__link-breadcrumb-arrow"
+                    height="9"
+                    id="nav-main-breadcrumb-arrow"
+                    viewBox="0 0 5 8"
+                    width="100%"
+                  >
+                    <path
+                      d="M2.6,4L0.3,1.7c-0.4-0.4-0.4-1,0-1.4C0.5,0.1,0.7,0,1,0c0.3,0,0.5,0.1,0.7,0.3l3,3c0.4,0.4,0.4,1,0,1.4l-3,3c-0.4,0.4-1,0.4-1.4,0c-0.4-0.4-0.4-1,0-1.4L2.6,4"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <u>
+                  <div
+                    className="c-drop-down-menu-container js-menu-button"
+                    id="client-list-menu"
+                  >
+                    <button
+                      aria-expanded="false"
+                      aria-haspopup="true"
+                      className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger"
+                      onClick={[Function]}
                     >
-                      Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
-                    </span>
-                    <t
-                      className="c-user-name-avatar__arrow"
-                    >
-                      <t
-                        className="c-user-name-avatar__arrow"
-                        color="currentColor"
-                        size="16"
-                        viewBox="0 0 8 4"
+                      <span
+                        className="c-nav-main__link__client-name  js-client-name"
+                      />
+                      <span
+                        className="h-hide-visually"
                       >
-                        <svg
-                          aria-hidden="true"
-                          className="cmds-icon cmds-icon--size-16 c-user-name-avatar__arrow"
-                          fill="currentColor"
+                        Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
+                      </span>
+                      <t
+                        className="c-user-name-avatar__arrow c-nav-main__link-drop-down-menu-arrow"
+                      >
+                        <t
+                          className="c-user-name-avatar__arrow c-nav-main__link-drop-down-menu-arrow"
+                          color="currentColor"
+                          size="16"
                           viewBox="0 0 8 4"
                         >
-                          <path
-                            d="M0 0l4 4 4-4"
-                            fillRule="evenodd"
-                          />
-                        </svg>
+                          <svg
+                            aria-hidden="true"
+                            className="cmds-icon cmds-icon--size-16 c-user-name-avatar__arrow c-nav-main__link-drop-down-menu-arrow"
+                            fill="currentColor"
+                            viewBox="0 0 8 4"
+                          >
+                            <path
+                              d="M0 0l4 4 4-4"
+                              fillRule="evenodd"
+                            />
+                          </svg>
+                        </t>
                       </t>
-                    </t>
-                  </button>
-                </div>
-              </t>
-            </li>
-          </ul>
+                    </button>
+                  </div>
+                </u>
+              </li>
+            </ul>
+          </AgencyNavigation>
         </nav>
         <nav
           aria-label="My Account navigation"
@@ -146,7 +169,7 @@ exports[`AgencyHeader should render correctly 1`] = `
               </a>
             </li>
             <li>
-              <t>
+              <u>
                 <div
                   className="c-drop-down-menu-container js-menu-button"
                   id="agency-account-menu"
@@ -207,7 +230,7 @@ exports[`AgencyHeader should render correctly 1`] = `
                     </t>
                   </button>
                 </div>
-              </t>
+              </u>
             </li>
           </ul>
         </nav>
@@ -254,94 +277,117 @@ exports[`AgencyHeader should render with a different background color 1`] = `
         <nav
           className="l-grid__item"
         >
-          <ul
-            className="c-nav-main"
-            id="main-nav"
+          <AgencyNavigation
+            backgroundColor="#f0f"
+            clientId="123"
+            clients={
+              Array [
+                Object {
+                  "id": "1",
+                  "name": "bob",
+                },
+                Object {
+                  "id": "2",
+                  "name": "jimmy",
+                },
+              ]
+            }
+            email="blackhole@myemail.com"
+            name="Bob"
+            siteName="Bobs buildings"
           >
-            <li>
-              <a
-                className="c-site-logo"
-                href="/admin/"
-                rel="home"
-              >
-                <strong
-                  className="c-site-logo__site-name qa-site-header-site-name"
+            <ul
+              className="c-nav-main"
+              id="main-nav"
+            >
+              <li>
+                <ClientLogo
+                  name="nodejs"
+                  siteName="Bobs buildings"
                 >
-                  Bobs buildings
-                </strong>
-              </a>
-            </li>
-            <li>
-              <a
-                className="c-nav-main__link  qa-nav-main-link-clients"
-                href="/admin/"
-                rel="home"
-              >
-                <span>
-                  Clients
-                </span>
-                <svg
-                  className="c-nav-main__link-breadcrumb-arrow"
-                  height="9"
-                  id="nav-main-breadcrumb-arrow"
-                  viewBox="0 0 5 8"
-                  width="100%"
-                >
-                  <path
-                    d="M2.6,4L0.3,1.7c-0.4-0.4-0.4-1,0-1.4C0.5,0.1,0.7,0,1,0c0.3,0,0.5,0.1,0.7,0.3l3,3c0.4,0.4,0.4,1,0,1.4l-3,3c-0.4,0.4-1,0.4-1.4,0c-0.4-0.4-0.4-1,0-1.4L2.6,4"
-                  />
-                </svg>
-              </a>
-            </li>
-            <li>
-              <t>
-                <div
-                  className="c-drop-down-menu-container js-menu-button"
-                  id="client-list-menu"
-                >
-                  <button
-                    aria-expanded="false"
-                    aria-haspopup="true"
-                    className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger"
-                    onClick={[Function]}
+                  <a
+                    className="c-site-logo"
+                    href="/admin/"
+                    rel="home"
                   >
-                    <span
-                      className="c-nav-main__link__client-name  js-client-name"
+                    <strong
+                      className="c-site-logo__site-name qa-site-header-site-name"
                     >
                       Bobs buildings
-                    </span>
-                    <span
-                      className="h-hide-visually"
+                    </strong>
+                  </a>
+                </ClientLogo>
+              </li>
+              <li>
+                <a
+                  className="c-nav-main__link  qa-nav-main-link-clients"
+                  href="/admin/"
+                  rel="home"
+                >
+                  <span>
+                    Clients
+                  </span>
+                  <svg
+                    className="c-nav-main__link-breadcrumb-arrow"
+                    height="9"
+                    id="nav-main-breadcrumb-arrow"
+                    viewBox="0 0 5 8"
+                    width="100%"
+                  >
+                    <path
+                      d="M2.6,4L0.3,1.7c-0.4-0.4-0.4-1,0-1.4C0.5,0.1,0.7,0,1,0c0.3,0,0.5,0.1,0.7,0.3l3,3c0.4,0.4,0.4,1,0,1.4l-3,3c-0.4,0.4-1,0.4-1.4,0c-0.4-0.4-0.4-1,0-1.4L2.6,4"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <u>
+                  <div
+                    className="c-drop-down-menu-container js-menu-button"
+                    id="client-list-menu"
+                  >
+                    <button
+                      aria-expanded="false"
+                      aria-haspopup="true"
+                      className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger"
+                      onClick={[Function]}
                     >
-                      Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
-                    </span>
-                    <t
-                      className="c-user-name-avatar__arrow"
-                    >
-                      <t
-                        className="c-user-name-avatar__arrow"
-                        color="currentColor"
-                        size="16"
-                        viewBox="0 0 8 4"
+                      <span
+                        className="c-nav-main__link__client-name  js-client-name"
+                      />
+                      <span
+                        className="h-hide-visually"
                       >
-                        <svg
-                          aria-hidden="true"
-                          className="cmds-icon cmds-icon--size-16 c-user-name-avatar__arrow"
-                          fill="currentColor"
+                        Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
+                      </span>
+                      <t
+                        className="c-user-name-avatar__arrow c-nav-main__link-drop-down-menu-arrow"
+                      >
+                        <t
+                          className="c-user-name-avatar__arrow c-nav-main__link-drop-down-menu-arrow"
+                          color="currentColor"
+                          size="16"
                           viewBox="0 0 8 4"
                         >
-                          <path
-                            d="M0 0l4 4 4-4"
-                            fillRule="evenodd"
-                          />
-                        </svg>
+                          <svg
+                            aria-hidden="true"
+                            className="cmds-icon cmds-icon--size-16 c-user-name-avatar__arrow c-nav-main__link-drop-down-menu-arrow"
+                            fill="currentColor"
+                            viewBox="0 0 8 4"
+                          >
+                            <path
+                              d="M0 0l4 4 4-4"
+                              fillRule="evenodd"
+                            />
+                          </svg>
+                        </t>
                       </t>
-                    </t>
-                  </button>
-                </div>
-              </t>
-            </li>
-          </ul>
+                    </button>
+                  </div>
+                </u>
+              </li>
+            </ul>
+          </AgencyNavigation>
         </nav>
         <nav
           aria-label="My Account navigation"
@@ -363,7 +409,7 @@ exports[`AgencyHeader should render with a different background color 1`] = `
               </a>
             </li>
             <li>
-              <t>
+              <u>
                 <div
                   className="c-drop-down-menu-container js-menu-button"
                   id="agency-account-menu"
@@ -424,7 +470,7 @@ exports[`AgencyHeader should render with a different background color 1`] = `
                     </t>
                   </button>
                 </div>
-              </t>
+              </u>
             </li>
           </ul>
         </nav>
@@ -471,94 +517,117 @@ exports[`AgencyHeader should render with a different background color 2`] = `
         <nav
           className="l-grid__item"
         >
-          <ul
-            className="c-nav-main"
-            id="main-nav"
+          <AgencyNavigation
+            accountType="agency-admin"
+            backgroundColor="#6b99dc"
+            clients={
+              Array [
+                Object {
+                  "id": "1",
+                  "name": "bob",
+                },
+                Object {
+                  "id": "2",
+                  "name": "jimmy",
+                },
+              ]
+            }
+            email="ryany@campaignmonitor.com"
+            name="Ryan"
+            siteName="Ryan Yu ✌️"
           >
-            <li>
-              <a
-                className="c-site-logo"
-                href="/admin/"
-                rel="home"
-              >
-                <strong
-                  className="c-site-logo__site-name qa-site-header-site-name"
+            <ul
+              className="c-nav-main"
+              id="main-nav"
+            >
+              <li>
+                <ClientLogo
+                  name="nodejs"
+                  siteName="Ryan Yu ✌️"
                 >
-                  Ryan Yu ✌️
-                </strong>
-              </a>
-            </li>
-            <li>
-              <a
-                className="c-nav-main__link  qa-nav-main-link-clients"
-                href="/admin/"
-                rel="home"
-              >
-                <span>
-                  Clients
-                </span>
-                <svg
-                  className="c-nav-main__link-breadcrumb-arrow"
-                  height="9"
-                  id="nav-main-breadcrumb-arrow"
-                  viewBox="0 0 5 8"
-                  width="100%"
-                >
-                  <path
-                    d="M2.6,4L0.3,1.7c-0.4-0.4-0.4-1,0-1.4C0.5,0.1,0.7,0,1,0c0.3,0,0.5,0.1,0.7,0.3l3,3c0.4,0.4,0.4,1,0,1.4l-3,3c-0.4,0.4-1,0.4-1.4,0c-0.4-0.4-0.4-1,0-1.4L2.6,4"
-                  />
-                </svg>
-              </a>
-            </li>
-            <li>
-              <t>
-                <div
-                  className="c-drop-down-menu-container js-menu-button"
-                  id="client-list-menu"
-                >
-                  <button
-                    aria-expanded="false"
-                    aria-haspopup="true"
-                    className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger"
-                    onClick={[Function]}
+                  <a
+                    className="c-site-logo"
+                    href="/admin/"
+                    rel="home"
                   >
-                    <span
-                      className="c-nav-main__link__client-name  js-client-name"
+                    <strong
+                      className="c-site-logo__site-name qa-site-header-site-name"
                     >
                       Ryan Yu ✌️
-                    </span>
-                    <span
-                      className="h-hide-visually"
+                    </strong>
+                  </a>
+                </ClientLogo>
+              </li>
+              <li>
+                <a
+                  className="c-nav-main__link  qa-nav-main-link-clients"
+                  href="/admin/"
+                  rel="home"
+                >
+                  <span>
+                    Clients
+                  </span>
+                  <svg
+                    className="c-nav-main__link-breadcrumb-arrow"
+                    height="9"
+                    id="nav-main-breadcrumb-arrow"
+                    viewBox="0 0 5 8"
+                    width="100%"
+                  >
+                    <path
+                      d="M2.6,4L0.3,1.7c-0.4-0.4-0.4-1,0-1.4C0.5,0.1,0.7,0,1,0c0.3,0,0.5,0.1,0.7,0.3l3,3c0.4,0.4,0.4,1,0,1.4l-3,3c-0.4,0.4-1,0.4-1.4,0c-0.4-0.4-0.4-1,0-1.4L2.6,4"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <u>
+                  <div
+                    className="c-drop-down-menu-container js-menu-button"
+                    id="client-list-menu"
+                  >
+                    <button
+                      aria-expanded="false"
+                      aria-haspopup="true"
+                      className="c-nav-main__link c-nav-main__link--client-name c-drop-down-menu__trigger"
+                      onClick={[Function]}
                     >
-                      Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
-                    </span>
-                    <t
-                      className="c-user-name-avatar__arrow"
-                    >
-                      <t
-                        className="c-user-name-avatar__arrow"
-                        color="currentColor"
-                        size="16"
-                        viewBox="0 0 8 4"
+                      <span
+                        className="c-nav-main__link__client-name  js-client-name"
+                      />
+                      <span
+                        className="h-hide-visually"
                       >
-                        <svg
-                          aria-hidden="true"
-                          className="cmds-icon cmds-icon--size-16 c-user-name-avatar__arrow"
-                          fill="currentColor"
+                        Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
+                      </span>
+                      <t
+                        className="c-user-name-avatar__arrow c-nav-main__link-drop-down-menu-arrow"
+                      >
+                        <t
+                          className="c-user-name-avatar__arrow c-nav-main__link-drop-down-menu-arrow"
+                          color="currentColor"
+                          size="16"
                           viewBox="0 0 8 4"
                         >
-                          <path
-                            d="M0 0l4 4 4-4"
-                            fillRule="evenodd"
-                          />
-                        </svg>
+                          <svg
+                            aria-hidden="true"
+                            className="cmds-icon cmds-icon--size-16 c-user-name-avatar__arrow c-nav-main__link-drop-down-menu-arrow"
+                            fill="currentColor"
+                            viewBox="0 0 8 4"
+                          >
+                            <path
+                              d="M0 0l4 4 4-4"
+                              fillRule="evenodd"
+                            />
+                          </svg>
+                        </t>
                       </t>
-                    </t>
-                  </button>
-                </div>
-              </t>
-            </li>
-          </ul>
+                    </button>
+                  </div>
+                </u>
+              </li>
+            </ul>
+          </AgencyNavigation>
         </nav>
         <nav
           aria-label="My Account navigation"
@@ -580,7 +649,7 @@ exports[`AgencyHeader should render with a different background color 2`] = `
               </a>
             </li>
             <li>
-              <t>
+              <u>
                 <div
                   className="c-drop-down-menu-container js-menu-button"
                   id="agency-account-menu"
@@ -641,7 +710,7 @@ exports[`AgencyHeader should render with a different background color 2`] = `
                     </t>
                   </button>
                 </div>
-              </t>
+              </u>
             </li>
           </ul>
         </nav>

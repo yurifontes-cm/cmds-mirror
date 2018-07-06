@@ -1,7 +1,7 @@
 import React from 'react';
-import {ClickOutside} from '@cmds/click-outside';
-import {ToggleActive} from '@cmds/toggle-active';
-import {KeyControls} from '@cmds/key-controls';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import {ReactToggleActive} from '@cm-utils/react-toggle-active';
+import {ReactKeyControls} from '@cm-utils/react-key-controls';
 import {ArrowDownIcon} from '@cmds/icon';
 import {Avatar} from './Avatar';
 import {SecondaryMenu} from './SecondaryMenu';
@@ -18,18 +18,16 @@ const LINKS = {
     HELP: '/help-doc/campus-home',
 };
 
-const SecondaryNavigationDirect = ({accountType, email, name, billingPlanSelected, billingPlanId}) => {
+const SecondaryNavigationDirect = ({active, accountType, email, name, billingPlanSelected, billingPlanSource}) => {
     return (
         <nav aria-label="Sub navigation"
             className="l-grid__item"
-            role="navigation"
-        >
+            role="navigation">
             <ul className="c-nav-main c-nav-main--sub">
                 {!billingPlanSelected && (
                     <li>
                         <a className="c-pill c-pill--primary c-pill--hover"
-                            href={`${LINKS.BILLING_PLAN}${billingPlanId}`}
-                        >
+                            href={`${LINKS.BILLING_PLAN}${billingPlanSource}`}>
                             {I18N.UPGRADE}
                         </a>
                     </li>
@@ -47,7 +45,7 @@ const SecondaryNavigationDirect = ({accountType, email, name, billingPlanSelecte
                 </li>
                 <li>
                     <div className="c-drop-down-menu-container js-menu-button">
-                        <ToggleActive>
+                        <ReactToggleActive>
                             {({activeKey, toggleActive}) => {
                                 return (
                                     <div>
@@ -62,31 +60,29 @@ const SecondaryNavigationDirect = ({accountType, email, name, billingPlanSelecte
                                             onClick={toggleActive()}
                                         >
                                             <Avatar email={email}
-                                                name={name}
-                                            />
+                                                name={name} />
                                             <span className="h-hide-visually">{I18N.ASSISTANCE_TEXT}</span>
                                             <ArrowDownIcon className="c-user-name-avatar__arrow"
-                                                size="8"
-                                            />
+                                                size="8" />
                                         </button>
                                         {Boolean(!activeKey.default) && (
-                                            <ClickOutside callback={toggleActive()}
-                                                excludeIds={['menu-button']}
-                                            >
-                                                <KeyControls
+                                            <ReactClickOutside callback={toggleActive()}
+                                                excludeIds={['menu-button']}>
+                                                <ReactKeyControls
                                                     keyMap={{
                                                         esc: toggleActive(),
                                                         escape: toggleActive(),
                                                     }}
                                                 >
-                                                    <SecondaryMenu accountType={accountType} />
-                                                </KeyControls>
-                                            </ClickOutside>
+                                                    <SecondaryMenu accountType={accountType}
+                                                        active={active} />
+                                                </ReactKeyControls>
+                                            </ReactClickOutside>
                                         )}
                                     </div>
                                 );
                             }}
-                        </ToggleActive>
+                        </ReactToggleActive>
                     </div>
                 </li>
             </ul>

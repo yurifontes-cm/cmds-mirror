@@ -1,3 +1,4 @@
+@import '~@cmds/css-internal/index';
 
 @font-face {
     font-family: Open Sans;
@@ -169,8 +170,8 @@
 }
 
 .c-nav-main__link.is-visible .c-nav-main__link-drop-down-menu-arrow {
-    transform: rotate(0);
-    transform-origin: 50% 25%;
+    transform: rotate(180deg);
+    transform-origin: 50% 50%;
 }
 
 .c-site-header .c-drop-down-menu {
@@ -221,7 +222,7 @@
 }
 
 .c-site-logo__image--agency {
-    height: 48px;
+    height: rem(48);
     width: auto;
 }
 
@@ -231,8 +232,8 @@
 }
 
 .c-site-logo__image--cm {
-    height: 14px;
-    width: 22px;
+    height: rem(14);
+    width: rem(22);
 }
 
 .c-site-logo__site-name {
@@ -316,7 +317,8 @@
     border-radius: 0.313rem;
     display: inline-block;
     height: 0.438rem;
-    margin-left: 0.25rem;
+    margin-left: rem(8);
+    margin-top: rem(3);
     width: 0.438rem;
 }
 

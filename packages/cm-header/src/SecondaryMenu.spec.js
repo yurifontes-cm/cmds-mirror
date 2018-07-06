@@ -4,10 +4,10 @@ import {mount} from 'enzyme';
 
 describe('SecondaryMenu', () => {
     it('should render correctly for direct', () => {
-        const testComponent = mount(<SecondaryMenu accountType="direct" />);
+        const testComponent = mount(<SecondaryMenu accountType="Direct" />);
     });
 
     it('should render correctly for agency', () => {
-        const testComponent = mount(<SecondaryMenu accountType="agency" />);
+        const testComponent = mount(<SecondaryMenu accountType="Agency" />);
     });
 });

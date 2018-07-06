@@ -1,5 +1,5 @@
 import React from 'react';
-import {ElementFilter} from '@cmds/element-filter';
+import {ReactElementFilter} from '@cm-utils/react-element-filter';
 import {Logo} from './Logo';
 import {NavigationItem} from './NavigationItem';
 import {ACCOUNT_TYPES} from './CmHeader.constants';
@@ -52,7 +52,7 @@ const Navigation = ({
         <nav aria-label="Main navigation"
             className="l-grid__item"
         >
-            <ElementFilter Tag="ul"
+            <ReactElementFilter Tag="ul"
                 className="c-nav-main"
                 filterProp="enabled"
                 id="main-nav"
@@ -66,13 +66,14 @@ const Navigation = ({
                     <NavigationItem
                         active={active === id}
                         enabled={permissions[id]}
+                        indicator={id === 'overview' && permissions.setupguide}
                         key={id}
                         link={link}
                         name={name}
                         qaHook={id}
                     />
                 ))}
-            </ElementFilter>
+            </ReactElementFilter>
         </nav>
     );
 };

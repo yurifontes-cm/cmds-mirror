@@ -4,13 +4,15 @@ import {mount} from 'enzyme';
 
 describe('SecondaryNavigationDirect', () => {
     it('should render correctly', () => {
-        const testComponent = mount(<SecondaryNavigationDirect
-            accountType="direct"
-            email="blackhole@myemail.com"
-            name="bob"
-            billingPlanSelected={true}
-            billingPlanId="123"   
-        />);
+        const testComponent = mount(
+            <SecondaryNavigationDirect
+                accountType="Direct"
+                billingPlanId="123"
+                billingPlanSelected={true}
+                email="blackhole@myemail.com"
+                name="bob"
+            />
+        );
 
         expect(testComponent).toMatchSnapshot();
     });

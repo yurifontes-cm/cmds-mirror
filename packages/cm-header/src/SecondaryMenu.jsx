@@ -1,47 +1,54 @@
 import React from 'react';
-import {ElementFilter} from '@cmds/element-filter';
+import {ReactElementFilter} from '@cm-utils/react-element-filter';
 import {SecondaryNavigationItem} from './SecondaryNavigationItem';
 import {Icon} from '@cmds/icon';
 
 const secondaryLinks = [
     {
         link: '/account/',
+        id: 'account',
         name: 'Account settings',
         qaHook: 'manage-account',
     },
     {
         link: '/account/billing/',
         name: 'Billing',
+        id: 'billing',
     },
     {
-        accountType: 'direct',
+        accountType: 'Direct',
         divider: true,
+        id: 'team',
         link: '/team/',
         name: 'Manage team',
         qaHook: 'manage-team',
     },
     {
-        accountType: 'agency',
+        accountType: 'Agency',
         divider: true,
+        id: 'customize',
         link: '/admin/customize/',
         name: 'Customize',
         qaHook: 'Customize',
     },
     {
-        accountType: 'direct',
+        accountType: 'Direct',
         link: '/integrations/',
         name: 'App store',
+        id: 'integrations',
     },
     {
-        accountType: 'direct',
+        accountType: 'Direct',
         divider: true,
         link: '/templates/',
+        id: 'templates',
         name: 'My templates',
         qaHook: 'templates',
     },
     {
-        accountType: 'agency',
+        accountType: 'Agency',
         divider: true,
+        id: 'admin',
         name: 'Manage clients',
         qaHook: 'clients',
     },
@@ -56,16 +63,17 @@ const secondaryLinks = [
     },
 ];
 
-const SecondaryMenu = ({accountType}) => {
+const SecondaryMenu = ({accountType, active}) => {
     return (
         <div className="c-drop-down-menu c-drop-down-menu--right js-menu-button-target is-visible"
             id="menu-button-target-2"
         >
-            <ElementFilter Tag="ul"
+            <ReactElementFilter Tag="ul"
                 filterProp="enabled"
             >
-                {secondaryLinks.map(({accountType: itemAccountType, link, divider, name, qaHook}, i) => (
+                {secondaryLinks.map(({accountType: itemAccountType, id, link, divider, name, qaHook}, i) => (
                     <SecondaryNavigationItem
+                        active={id === active}
                         divider={divider}
                         enabled={itemAccountType ? itemAccountType === accountType : undefined}
                         key={i}
@@ -74,7 +82,7 @@ const SecondaryMenu = ({accountType}) => {
                         qaHook={qaHook}
                     />
                 ))}
-            </ElementFilter>
+            </ReactElementFilter>
 
             <span className="c-drop-down-menu__arrow">
                 <Icon

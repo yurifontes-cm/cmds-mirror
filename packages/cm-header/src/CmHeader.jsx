@@ -1,20 +1,24 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import hexToHsl from 'hex-to-hsl';
+import {hexToRgb} from '@cm-utils/hex-to-rgb';
+import {isColorDark} from '@cm-utils/is-color-dark';
 import {Navigation} from './Navigation';
 import {SecondaryNavigationDirect} from './SecondaryNavigationDirect';
 import {SkipLinks} from './SkipLinks';
 import {AgencyHeader} from './AgencyHeader';
 import {AgencyAdditionalNavigation} from './AgencyAdditionalNavigation';
 import {ACCOUNT_TYPES} from './CmHeader.constants';
+
 import './CmHeader.scss';
 
 const isLightHeader = (accountType, backgroundColor) => {
-    const [h, s, l] = hexToHsl(backgroundColor);
+    const rgb = hexToRgb(backgroundColor);
 
-    return accountType === ACCOUNT_TYPES.agency && l > 60;
+    return accountType === ACCOUNT_TYPES.agency && !isColorDark(rgb);
 };
+
+const agencyAdminPages = ['billing', 'customize', 'account', 'admin'];
 
 class CmHeader extends PureComponent {
     static propTypes = {
@@ -24,6 +28,7 @@ class CmHeader extends PureComponent {
         billingPlanId: PropTypes.string,
         billingPlanSelected: PropTypes.bool,
         clientId: PropTypes.string,
+        clientName: PropTypes.string,
         clients: PropTypes.arrayOf(
             PropTypes.shape({
                 id: PropTypes.string,
@@ -40,7 +45,6 @@ class CmHeader extends PureComponent {
             insights: PropTypes.bool,
             integrations: PropTypes.bool,
             overview: PropTypes.bool,
-            standard: PropTypes.bool,
             subscribers: PropTypes.bool,
             transactional: PropTypes.bool,
         }),
@@ -48,13 +52,12 @@ class CmHeader extends PureComponent {
     };
 
     static defaultProps = {
-        accountType: 'direct',
+        accountType: 'Direct',
         active: 'overview',
         backgroundColor: '#fff',
         billingPlanSelected: false,
         clients: [],
         email: 'blackhole@myemail.com',
-        isAgencyAdmin: false,
         name: '',
         permissions: {
             automation: true,
@@ -62,9 +65,9 @@ class CmHeader extends PureComponent {
             insights: true,
             integrations: true,
             overview: true,
-            standard: false,
             subscribers: true,
             transactional: true,
+            setupguide: false,
         },
         siteName: 'Site',
     };
@@ -75,16 +78,18 @@ class CmHeader extends PureComponent {
             active,
             backgroundColor,
             billingPlanSelected,
-            billingPlanId,
+            billingPlanSource,
             clientId,
+            clientName,
             clients,
             email,
-            isAgencyAdmin,
             logoUrl,
             name,
             permissions,
             siteName,
         } = this.props;
+
+        const isAgencyAdmin = agencyAdminPages.includes(active);
 
         return (
             <div>
@@ -102,11 +107,13 @@ class CmHeader extends PureComponent {
                     })}
                     role="banner"
                 >
-                    {(accountType === ACCOUNT_TYPES.agency) && (
+                    {accountType === ACCOUNT_TYPES.agency && (
                         <AgencyHeader
                             accountType={accountType}
+                            active={active}
                             backgroundColor={backgroundColor}
                             clientId={clientId}
+                            clientName={clientName}
                             clients={clients}
                             email={email}
                             isAgencyAdmin={isAgencyAdmin}
@@ -116,11 +123,12 @@ class CmHeader extends PureComponent {
                         />
                     )}
 
-                    {(!isAgencyAdmin) && (
-                        <div className={classNames({
-                            'c-site-header__agency-client': accountType === ACCOUNT_TYPES.agency,
-                            'c-site-header__direct-agency-client': true,
-                        })}
+                    {!isAgencyAdmin && (
+                        <div
+                            className={classNames({
+                                'c-site-header__agency-client': accountType === ACCOUNT_TYPES.agency,
+                                'c-site-header__direct-agency-client': true,
+                            })}
                         >
                             <div className="l-container">
                                 <div className="c-site-header__offset">
@@ -135,15 +143,15 @@ class CmHeader extends PureComponent {
                                         {accountType === ACCOUNT_TYPES.direct ? (
                                             <SecondaryNavigationDirect
                                                 accountType={accountType}
-                                                billingPlanId={billingPlanId}
+                                                active={active}
                                                 billingPlanSelected={billingPlanSelected}
+                                                billingPlanSource={billingPlanSource}
                                                 email={email}
                                                 name={name}
                                             />
                                         ) : (
                                             <AgencyAdditionalNavigation clientId={clientId}
-                                                permissions={permissions}
-                                            />
+                                                permissions={permissions} />
                                         )}
                                     </div>
                                 </div>

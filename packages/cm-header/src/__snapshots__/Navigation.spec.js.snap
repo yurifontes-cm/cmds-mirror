@@ -2,7 +2,7 @@
 
 exports[`Navigation should render direct correctly 1`] = `
 <Navigation
-  accountType="direct"
+  accountType="Direct"
   clientId="123"
   name="Chris"
   permissions={
@@ -21,7 +21,7 @@ exports[`Navigation should render direct correctly 1`] = `
     aria-label="Main navigation"
     className="l-grid__item"
   >
-    <t
+    <a
       Tag="ul"
       className="c-nav-main"
       filterProp="enabled"
@@ -81,6 +81,7 @@ exports[`Navigation should render direct correctly 1`] = `
         <NavigationItem
           active={false}
           enabled={true}
+          indicator={false}
           key=".1:$campaigns"
           link="/campaigns/"
           name="Campaigns"
@@ -101,6 +102,7 @@ exports[`Navigation should render direct correctly 1`] = `
         <NavigationItem
           active={false}
           enabled={true}
+          indicator={false}
           key=".1:$automation"
           link="/automation/"
           name="Automation"
@@ -121,6 +123,7 @@ exports[`Navigation should render direct correctly 1`] = `
         <NavigationItem
           active={false}
           enabled={true}
+          indicator={false}
           key=".1:$transactional"
           link="/triggered/campaigns/123"
           name="Transactional"
@@ -141,6 +144,7 @@ exports[`Navigation should render direct correctly 1`] = `
         <NavigationItem
           active={false}
           enabled={true}
+          indicator={false}
           key=".1:$subscribers"
           link="/subscribers/"
           name="Lists & subscribers"
@@ -161,6 +165,7 @@ exports[`Navigation should render direct correctly 1`] = `
         <NavigationItem
           active={false}
           enabled={true}
+          indicator={false}
           key=".1:$insights"
           link="/insights/123/"
           name="Insights"
@@ -181,6 +186,7 @@ exports[`Navigation should render direct correctly 1`] = `
         <NavigationItem
           active={false}
           enabled={true}
+          indicator={false}
           key=".1:$integrations"
           link="/integrations/"
           name="App store"
@@ -199,14 +205,14 @@ exports[`Navigation should render direct correctly 1`] = `
           </li>
         </NavigationItem>
       </ul>
-    </t>
+    </a>
   </nav>
 </Navigation>
 `;
 
 exports[`Navigation should render permissions correctly 1`] = `
 <Navigation
-  accountType="direct"
+  accountType="Direct"
   clientId="123"
   name="Chris"
   permissions={
@@ -225,7 +231,7 @@ exports[`Navigation should render permissions correctly 1`] = `
     aria-label="Main navigation"
     className="l-grid__item"
   >
-    <t
+    <a
       Tag="ul"
       className="c-nav-main"
       filterProp="enabled"
@@ -265,6 +271,7 @@ exports[`Navigation should render permissions correctly 1`] = `
         <NavigationItem
           active={false}
           enabled={true}
+          indicator={false}
           key=".1:$campaigns"
           link="/campaigns/"
           name="Campaigns"
@@ -285,6 +292,7 @@ exports[`Navigation should render permissions correctly 1`] = `
         <NavigationItem
           active={false}
           enabled={true}
+          indicator={false}
           key=".1:$automation"
           link="/automation/"
           name="Automation"
@@ -305,6 +313,7 @@ exports[`Navigation should render permissions correctly 1`] = `
         <NavigationItem
           active={false}
           enabled={true}
+          indicator={false}
           key=".1:$subscribers"
           link="/subscribers/"
           name="Lists & subscribers"
@@ -325,6 +334,7 @@ exports[`Navigation should render permissions correctly 1`] = `
         <NavigationItem
           active={false}
           enabled={true}
+          indicator={false}
           key=".1:$insights"
           link="/insights/123/"
           name="Insights"
@@ -345,6 +355,7 @@ exports[`Navigation should render permissions correctly 1`] = `
         <NavigationItem
           active={false}
           enabled={true}
+          indicator={false}
           key=".1:$integrations"
           link="/integrations/"
           name="App store"
@@ -363,7 +374,7 @@ exports[`Navigation should render permissions correctly 1`] = `
           </li>
         </NavigationItem>
       </ul>
-    </t>
+    </a>
   </nav>
 </Navigation>
 `;

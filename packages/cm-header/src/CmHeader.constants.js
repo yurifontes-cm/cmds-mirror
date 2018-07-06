@@ -1,4 +1,4 @@
 export const ACCOUNT_TYPES = {
-    agency: 'agency',
-    direct: 'direct',
+    agency: 'Agency',
+    direct: 'Direct',
 };

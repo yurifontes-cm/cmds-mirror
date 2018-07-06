@@ -6,9 +6,9 @@ describe('Navigation', () => {
     it('should render direct correctly', () => {
         const testComponent = mount(
             <Navigation
-                name="Chris"
+                accountType="Direct"
                 clientId="123"
-                accountType="direct"
+                name="Chris"
                 permissions={{
                     overview: true,
                     campaigns: true,
@@ -27,9 +27,9 @@ describe('Navigation', () => {
     it('should render permissions correctly', () => {
         const testComponent = mount(
             <Navigation
-                name="Chris"
+                accountType="Direct"
                 clientId="123"
-                accountType="direct"
+                name="Chris"
                 permissions={{
                     overview: false,
                     campaigns: true,

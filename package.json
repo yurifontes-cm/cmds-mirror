@@ -6,7 +6,7 @@
   "scripts": {
     "coverage": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand && cd ./packages/css-global && npm run test",
-    "prepush": "npm run coverage",
+ 
     "prepub": "./scripts/prepub.sh",
     "preview": "./scripts/preview.sh",
     "prepub:css": "./scripts/prepubcss.sh",

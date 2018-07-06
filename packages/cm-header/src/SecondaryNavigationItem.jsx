@@ -1,7 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 
-const SecondaryNavigationItem = ({divider, qaHook, name, link}) => {
+const SecondaryNavigationItem = ({active, divider, qaHook, name, link}) => {
     return (
         <li
             className={classNames({
@@ -13,6 +13,7 @@ const SecondaryNavigationItem = ({divider, qaHook, name, link}) => {
             <a
                 className={classNames({
                     'c-drop-down-menu__link': true,
+                    'is-active': active,
                     [`qa-drop-down-menu-list-link-${qaHook ? qaHook : name}`]: true,
 
 

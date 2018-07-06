@@ -3,7 +3,6 @@ import React from 'react';
 import {CmHeader} from './CmHeader';
 
 describe('CMHeader', () => {
-
     const clients = [
         {
             id: '1',
@@ -17,14 +16,23 @@ describe('CMHeader', () => {
 
     it('should render correctly', () => {
         const testComponent = mount(
-            <CmHeader email="blackhole@myemail.com" name="Bobs building" permissions={{
-                overview: true,
-                automation: true,
-                insights: true,
-                integrations: true,
-                subscribers: true,
-                transactional: true,
-            }} accountType="direct" billingPlanId="123" billingPlanSelected={true} clientId="123" clients={clients} />
+            <CmHeader
+                accountType="Direct"
+                billingPlanId="123"
+                billingPlanSelected={true}
+                clientId="123"
+                clients={clients}
+                email="blackhole@myemail.com"
+                name="Bobs building"
+                permissions={{
+                    overview: true,
+                    automation: true,
+                    insights: true,
+                    integrations: true,
+                    subscribers: true,
+                    transactional: true,
+                }}
+            />
         );
 
         expect(testComponent).toMatchSnapshot();

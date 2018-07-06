@@ -2,7 +2,7 @@
 
 exports[`CMHeader should render correctly 1`] = `
 <CmHeader
-  accountType="direct"
+  accountType="Direct"
   active="overview"
   backgroundColor="#fff"
   billingPlanId="123"
@@ -21,7 +21,6 @@ exports[`CMHeader should render correctly 1`] = `
     ]
   }
   email="blackhole@myemail.com"
-  isAgencyAdmin={false}
   name="Bobs building"
   permissions={
     Object {
@@ -82,7 +81,7 @@ exports[`CMHeader should render correctly 1`] = `
               className="l-grid l-grid--space-between l-grid--align-middle"
             >
               <Navigation
-                accountType="direct"
+                accountType="Direct"
                 active="overview"
                 clientId="123"
                 permissions={
@@ -100,7 +99,7 @@ exports[`CMHeader should render correctly 1`] = `
                   aria-label="Main navigation"
                   className="l-grid__item"
                 >
-                  <t
+                  <a
                     Tag="ul"
                     className="c-nav-main"
                     filterProp="enabled"
@@ -159,6 +158,7 @@ exports[`CMHeader should render correctly 1`] = `
                       </NavigationItem>
                       <NavigationItem
                         active={false}
+                        indicator={false}
                         key=".1:$campaigns"
                         link="/campaigns/"
                         name="Campaigns"
@@ -179,6 +179,7 @@ exports[`CMHeader should render correctly 1`] = `
                       <NavigationItem
                         active={false}
                         enabled={true}
+                        indicator={false}
                         key=".1:$automation"
                         link="/automation/"
                         name="Automation"
@@ -199,6 +200,7 @@ exports[`CMHeader should render correctly 1`] = `
                       <NavigationItem
                         active={false}
                         enabled={true}
+                        indicator={false}
                         key=".1:$transactional"
                         link="/triggered/campaigns/123"
                         name="Transactional"
@@ -219,6 +221,7 @@ exports[`CMHeader should render correctly 1`] = `
                       <NavigationItem
                         active={false}
                         enabled={true}
+                        indicator={false}
                         key=".1:$subscribers"
                         link="/subscribers/"
                         name="Lists & subscribers"
@@ -239,6 +242,7 @@ exports[`CMHeader should render correctly 1`] = `
                       <NavigationItem
                         active={false}
                         enabled={true}
+                        indicator={false}
                         key=".1:$insights"
                         link="/insights/123/"
                         name="Insights"
@@ -259,6 +263,7 @@ exports[`CMHeader should render correctly 1`] = `
                       <NavigationItem
                         active={false}
                         enabled={true}
+                        indicator={false}
                         key=".1:$integrations"
                         link="/integrations/"
                         name="App store"
@@ -277,12 +282,12 @@ exports[`CMHeader should render correctly 1`] = `
                         </li>
                       </NavigationItem>
                     </ul>
-                  </t>
+                  </a>
                 </nav>
               </Navigation>
               <SecondaryNavigationDirect
-                accountType="direct"
-                billingPlanId="123"
+                accountType="Direct"
+                active="overview"
                 billingPlanSelected={true}
                 email="blackhole@myemail.com"
                 name="Bobs building"
@@ -309,7 +314,7 @@ exports[`CMHeader should render correctly 1`] = `
                       <div
                         className="c-drop-down-menu-container js-menu-button"
                       >
-                        <t>
+                        <u>
                           <div>
                             <button
                               aria-haspopup="true"
@@ -368,7 +373,7 @@ exports[`CMHeader should render correctly 1`] = `
                               </t>
                             </button>
                           </div>
-                        </t>
+                        </u>
                       </div>
                     </li>
                   </ul>

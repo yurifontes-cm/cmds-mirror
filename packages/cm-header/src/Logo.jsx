@@ -1,6 +1,7 @@
 import React from 'react';
 // eslint-disable
 const Logo = ({imgSrc}) => {
+
     return (
         <a className="c-site-logo"
             href="/"

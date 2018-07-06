@@ -9,7 +9,7 @@ exports[`AgencyAdditionalNavigation should render correctly 1`] = `
     className="l-grid__item"
     role="navigation"
   >
-    <t
+    <a
       Tag="ul"
       className="c-nav-main"
       filterProp="enabled"
@@ -52,7 +52,7 @@ exports[`AgencyAdditionalNavigation should render correctly 1`] = `
           </li>
         </AgencyAdditionalNavigationItem>
       </ul>
-    </t>
+    </a>
   </nav>
 </AgencyAdditionalNavigation>
 `;

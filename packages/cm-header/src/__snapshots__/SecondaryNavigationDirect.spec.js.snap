@@ -2,7 +2,7 @@
 
 exports[`SecondaryNavigationDirect should render correctly 1`] = `
 <SecondaryNavigationDirect
-  accountType="direct"
+  accountType="Direct"
   billingPlanId="123"
   billingPlanSelected={true}
   email="blackhole@myemail.com"
@@ -30,7 +30,7 @@ exports[`SecondaryNavigationDirect should render correctly 1`] = `
         <div
           className="c-drop-down-menu-container js-menu-button"
         >
-          <t>
+          <u>
             <div>
               <button
                 aria-haspopup="true"
@@ -89,7 +89,7 @@ exports[`SecondaryNavigationDirect should render correctly 1`] = `
                 </t>
               </button>
             </div>
-          </t>
+          </u>
         </div>
       </li>
     </ul>

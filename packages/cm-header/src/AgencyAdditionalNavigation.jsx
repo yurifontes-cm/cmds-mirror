@@ -1,5 +1,5 @@
 import React from 'react';
-import {ElementFilter} from '@cmds/element-filter';
+import {ReactElementFilter} from '@cm-utils/react-element-filter';
 import classNames from 'classnames';
 
 const generateAdditionalLinks = clientId => [
@@ -37,7 +37,7 @@ const AgencyAdditionalNavigation = ({clientId}) => {
             className="l-grid__item"
             role="navigation"
         >
-            <ElementFilter Tag="ul"
+            <ReactElementFilter Tag="ul"
                 className="c-nav-main"
             >
                 {generateAdditionalLinks(clientId).map(({name, link, qaHook}) => {
@@ -49,7 +49,7 @@ const AgencyAdditionalNavigation = ({clientId}) => {
                             qaHook={qaHook}
                         />);
                 })}
-            </ElementFilter>
+            </ReactElementFilter>
         </nav>
     );
 };

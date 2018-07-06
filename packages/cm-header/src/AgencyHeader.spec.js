@@ -19,12 +19,13 @@ describe('AgencyHeader', () => {
             <AgencyHeader
                 backgroundColor="#fff"
                 clientId="123"
-                name="Bob"
-                email="blackhole@myemail.com"
                 clients={clients}
+                email="blackhole@myemail.com"
+                name="Bob"
                 siteName="Bobs buildings"
             />
         );
+
         expect(testComponent).toMatchSnapshot();
     });
 
@@ -33,12 +34,13 @@ describe('AgencyHeader', () => {
             <AgencyHeader
                 backgroundColor="#f0f"
                 clientId="123"
-                name="Bob"
-                email="blackhole@myemail.com"
                 clients={clients}
+                email="blackhole@myemail.com"
+                name="Bob"
                 siteName="Bobs buildings"
             />
         );
+
         expect(testComponent).toMatchSnapshot();
     });
 
@@ -53,6 +55,7 @@ describe('AgencyHeader', () => {
                 siteName="Ryan Yu ✌️"
             />
         );
+
         expect(testComponent).toMatchSnapshot();
     });
 });

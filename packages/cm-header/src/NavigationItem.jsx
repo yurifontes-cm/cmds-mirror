@@ -1,7 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 
-const NavigationItem = ({active, name, link, qaHook}) => {
+const NavigationItem = ({active, name, link, qaHook, indicator}) => {
     return (
         <li>
             <a
@@ -14,6 +14,9 @@ const NavigationItem = ({active, name, link, qaHook}) => {
                 title={name}
             >
                 <span>{name}</span>
+                {Boolean(indicator) &&
+                <span className="c-indicator c-indicator--red" />
+                }
             </a>
         </li>
     );
