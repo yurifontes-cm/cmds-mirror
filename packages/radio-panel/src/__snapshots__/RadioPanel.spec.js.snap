@@ -2,7 +2,7 @@
 
 exports[`RadioPanel should render 1`] = `
 <RadioPanel
-  appearance="default"
+  appearance="none"
   defaultChecked={false}
   description="This is a description"
   groupName="story"
@@ -10,7 +10,7 @@ exports[`RadioPanel should render 1`] = `
   id="choice"
 >
   <div
-    className="cmds-radio-panel cmds-radio-panel--default"
+    className="cmds-radio-panel cmds-radio-panel--none"
   >
     <input
       className="cmds-radio-panel__input cmds-g-visuallyhidden"
