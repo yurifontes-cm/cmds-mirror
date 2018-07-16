@@ -30,7 +30,7 @@
 
     .cmds-radio-panel--compact & {
         background-color: $cmds-g-color-grey-50;
-        padding: 12px 32px 12px 42px;
+        padding: rem(12) rem(32) rem(12) rem(42);
     }
 }
 
@@ -78,7 +78,7 @@
     }
 
     .cmds-radio-panel--compact & {
-        left: 15px;
+        left: rem(15);
         right: auto;
         top: 50%;
         transform: translateY(-50%);
