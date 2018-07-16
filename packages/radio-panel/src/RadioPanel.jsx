@@ -39,7 +39,6 @@ class RadioPanel extends PureComponent {
     render() {
         const {
             appearance,
-            backgroundColor,
             children,
             className,
             defaultChecked,
