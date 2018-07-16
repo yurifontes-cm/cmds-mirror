@@ -10,6 +10,8 @@ import './RadioPanel.scss';
  */
 class RadioPanel extends PureComponent {
     static propTypes = {
+        /** Update the appearance of Radio Panel */
+        appearance: PropTypes.oneOf(['compact', 'none']),
         /** Allows you to extend the classes. */
         className: PropTypes.string,
         /** Signals that a radio button is checked by default. */
@@ -25,6 +27,7 @@ class RadioPanel extends PureComponent {
     };
 
     static defaultProps = {
+        appearance: 'none',
         defaultChecked: false,
         id: uuid.v4(),
     };
@@ -35,6 +38,7 @@ class RadioPanel extends PureComponent {
 
     render() {
         const {
+            appearance,
             children,
             className,
             defaultChecked,
@@ -48,6 +52,7 @@ class RadioPanel extends PureComponent {
         const classList = classNames(
             {
                 'cmds-radio-panel': true,
+                [`cmds-radio-panel--${appearance}`]: true,
             },
             className
         );

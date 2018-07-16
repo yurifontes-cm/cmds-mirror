@@ -27,6 +27,11 @@
     &::after {
         content: '';
     }
+
+    .cmds-radio-panel--compact & {
+        background-color: $cmds-g-color-grey-50;
+        padding: rem(12) rem(32) rem(12) rem(42);
+    }
 }
 
 .cmds-radio-panel__input:focus + .cmds-radio-panel__label {
@@ -41,6 +46,11 @@
 
     .cmds-radio-panel__input:checked + .cmds-radio-panel__label > & {
         color: $cmds-g-color-grey-900;
+    }
+
+    .cmds-radio-panel--compact & {
+        font-size: rem($cmds-g-font-size-small);
+        font-weight: $cmds-g-font-weight-normal;
     }
 }
 
@@ -65,5 +75,12 @@
     .cmds-radio-panel__input:checked ~ & {
         opacity: 1;
         visibility: visible;
+    }
+
+    .cmds-radio-panel--compact & {
+        left: rem(15);
+        right: auto;
+        top: 50%;
+        transform: translateY(-50%);
     }
 }
