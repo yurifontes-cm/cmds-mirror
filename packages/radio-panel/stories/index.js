@@ -65,4 +65,39 @@ storiesOf('RadioPanel', module)
         </div>
       </div>
     </StoryOuter>
+))
+  .add('narrow', () => (
+    <StoryOuter>
+      <div className="cmds-radio-panel--compact cmds-grid cmds-grid--wrap cmds-grid--fluid">
+        <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+          <RadioPanel
+            groupName="story"
+            heading="1 - 10"
+            id={uuid.v4()}
+          />
+        </div>
+        <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+          <RadioPanel
+            defaultChecked="true"
+            groupName="story"
+            heading="11 - 100"
+            id={uuid.v4()}
+          />
+        </div>
+        <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+          <RadioPanel
+            groupName="story"
+            heading="101 - 1,000"
+            id={uuid.v4()}
+          />
+        </div>
+        <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+          <RadioPanel
+            groupName="story"
+            heading="1,000+ "
+            id={uuid.v4()}
+          />
+        </div>
+      </div>
+    </StoryOuter>
 ));
