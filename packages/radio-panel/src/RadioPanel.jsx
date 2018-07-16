@@ -11,7 +11,7 @@ import './RadioPanel.scss';
 class RadioPanel extends PureComponent {
     static propTypes = {
         /** Update the appearance of Radio Panel */
-        appearance: PropTypes.string,
+        appearance: PropTypes.oneOf(['compact', 'none']),
         /** Allows you to extend the classes. */
         className: PropTypes.string,
         /** Signals that a radio button is checked by default. */
@@ -27,7 +27,7 @@ class RadioPanel extends PureComponent {
     };
 
     static defaultProps = {
-        appearance: 'default',
+        appearance: 'none',
         defaultChecked: false,
         id: uuid.v4(),
     };
