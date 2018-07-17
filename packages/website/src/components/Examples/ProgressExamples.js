@@ -104,6 +104,48 @@ class ProgressExamples extends PureComponent {
                         </ProgressInner>
                     </div>
                 </div>
+                <div>
+                    <div className="doc-o-container">
+                        <input className="c-codeblock-action"
+                            id="default"
+                            type="checkbox" />
+                        <div className="cmds-grid cmds-grid--v-center">
+                            <h3 className="doc-h3">Top Line</h3>
+                            <div className="cmds-grid--split">
+                                <label className="c-codeblock-trigger"
+                                    htmlFor="default">
+                                    ＜<span>⁄</span>＞
+                                </label>
+                            </div>
+                        </div>
+                        <div className="c-codeblock-target">
+                            <CodeBlock>
+                                {`<ProgressInner>
+    <Progress percent={this.state.percent}
+        text={text}
+    />
+    <ProgressButton>
+        <button onClick={() => this.updateProgress(false)}>-5</button>
+        <button onClick={() => this.updateProgress(true)}>+5</button>
+    </ProgressButton>
+</ProgressInner>`}
+                            </CodeBlock>
+                        </div>
+                    </div>
+                    <div className="cmds-grid--doc">
+                        <ProgressInner>
+                            <Progress appearance='line-to'
+                                percent={percent}
+                                stepMax={stepMax}
+                                stepNow={stepNow}
+                            />
+                            <ProgressButton>
+                                <button onClick={() => updateProgress(false)}>-5</button>
+                                <button onClick={() => updateProgress(true)}>+5</button>
+                            </ProgressButton>
+                        </ProgressInner>
+                    </div>
+                </div>
             </div>
         );
     }

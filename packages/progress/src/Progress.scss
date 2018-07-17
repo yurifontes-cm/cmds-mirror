@@ -4,6 +4,15 @@
  *  Progress
  */
 
+.cmds-progress {
+    &.cmds-progress--line-to {
+        left: 0;
+        position: fixed;
+        top: 0;
+        width: 100vw;
+    }
+}
+
 .cmds-progress__heading {
     font-size: rem($cmds-g-font-size);
     font-weight: $cmds-g-font-weight-semi-bold;
@@ -19,6 +28,10 @@
     display: block;
     height: 100%;
     width: 100%;
+
+    .cmds-progress--line-to & {
+        border-radius: 0;
+    }
 }
 
 .cmds-progress__path {
