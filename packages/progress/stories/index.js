@@ -98,7 +98,7 @@ storiesOf('Progress', module).add('Line Top', () => (
     <ProgressContainer>
         {({percent, stepMax, stepNow, text, updateProgress}) => (
             <ProgressInner>
-                <Progress appearance='line-to' percent={percent} stepMax={stepMax} stepNow={stepNow}/>
+                <Progress appearance='line-top' percent={percent} stepMax={stepMax} stepNow={stepNow}/>
                 <ProgressButton>
                     <button onClick={() => updateProgress(false)}>-5</button>
                     <button onClick={() => updateProgress(true)}>+5</button>
