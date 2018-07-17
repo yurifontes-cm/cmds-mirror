@@ -107,13 +107,13 @@ class ProgressExamples extends PureComponent {
                 <div>
                     <div className="doc-o-container">
                         <input className="c-codeblock-action"
-                            id="default"
+                            id="line-top"
                             type="checkbox" />
                         <div className="cmds-grid cmds-grid--v-center">
                             <h3 className="doc-h3">Top Line</h3>
                             <div className="cmds-grid--split">
                                 <label className="c-codeblock-trigger"
-                                    htmlFor="default">
+                                    htmlFor="line-top">
                                     ＜<span>⁄</span>＞
                                 </label>
                             </div>
