@@ -1,3 +1,5 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Progress should render \`cmds-progress\` class  1`] = `"cmds-progress cmds-progress--line cmds-progress--green"`;
+
+exports[`Progress should render \`cmds-progress\` class  2`] = `"cmds-progress cmds-progress--line-top cmds-progress--green"`;

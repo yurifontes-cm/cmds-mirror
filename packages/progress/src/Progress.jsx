@@ -15,7 +15,7 @@ import './Progress.scss';
 class Progress extends PureComponent {
     static propTypes = {
         /** Adds a base styling to the progress bar */
-        appearance: PropTypes.oneOf(['line']),
+        appearance: PropTypes.oneOf(['line', 'line-top']),
         /** Allows you to extend the classes. */
         className: PropTypes.string,
         /** Adds a color to the progress bar */
