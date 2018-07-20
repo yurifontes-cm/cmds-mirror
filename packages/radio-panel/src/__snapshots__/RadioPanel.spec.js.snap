@@ -3,6 +3,7 @@
 exports[`RadioPanel should render 1`] = `
 <RadioPanel
   appearance="none"
+  checked={false}
   defaultChecked={false}
   description="This is a description"
   groupName="story"
@@ -14,7 +15,6 @@ exports[`RadioPanel should render 1`] = `
   >
     <input
       className="cmds-radio-panel__input cmds-g-visuallyhidden"
-      defaultChecked={false}
       id="choice"
       name="story"
       type="radio"
@@ -63,6 +63,7 @@ exports[`RadioPanel should render 1`] = `
 exports[`RadioPanel should render 2`] = `
 <RadioPanel
   appearance="compact"
+  checked={false}
   defaultChecked={false}
   description="This is a description"
   groupName="story"
@@ -74,7 +75,6 @@ exports[`RadioPanel should render 2`] = `
   >
     <input
       className="cmds-radio-panel__input cmds-g-visuallyhidden"
-      defaultChecked={false}
       id="choice"
       name="story"
       type="radio"

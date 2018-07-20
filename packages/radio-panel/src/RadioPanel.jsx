@@ -14,8 +14,8 @@ class RadioPanel extends PureComponent {
         appearance: PropTypes.oneOf(['compact', 'none']),
         /** Allows you to extend the classes. */
         className: PropTypes.string,
-        /** Signals that a radio button is checked by default. */
-        defaultChecked: PropTypes.bool,
+        /** Signals that a radio button is checked. */
+        checked: PropTypes.bool,
         /** Add a description. */
         description: PropTypes.string,
         /** Add a name of the control. */
@@ -28,7 +28,7 @@ class RadioPanel extends PureComponent {
 
     static defaultProps = {
         appearance: 'none',
-        defaultChecked: false,
+        checked: false,
         id: uuid.v4(),
     };
 
@@ -37,17 +37,11 @@ class RadioPanel extends PureComponent {
     }
 
     render() {
-        const {
-            appearance,
-            children,
-            className,
-            defaultChecked,
-            description,
-            groupName,
-            heading,
-            id,
-            ...props
-        } = this.props;
+        const {appearance, children, className, description, groupName, heading, id, checked, ...inputProps} = this.props;
+
+        const conditionalProps = {
+            ...(checked ? {checked} : {}),
+        };
 
         const classList = classNames(
             {
@@ -58,24 +52,22 @@ class RadioPanel extends PureComponent {
         );
 
         return (
-            <div {...props}
-                className={classList}
-            >
+            <div className={classList}>
                 <input
                     className="cmds-radio-panel__input cmds-g-visuallyhidden"
-                    defaultChecked={defaultChecked}
                     id={id}
                     name={groupName}
                     type="radio"
+                    {...conditionalProps}
+                    {...inputProps}
                 />
-                <label
-                    className="cmds-radio-panel__label"
-                    htmlFor={id}
-                >
+                <label className="cmds-radio-panel__label"
+                    htmlFor={id}>
                     <h2 className="cmds-radio-panel__heading">{heading}</h2>
                     <p className="cmds-radio-panel__description">{description}</p>
                 </label>
-                <CheckIcon className="cmds-radio-panel__icon" size="16" />
+                <CheckIcon className="cmds-radio-panel__icon"
+                    size="16" />
             </div>
         );
     }

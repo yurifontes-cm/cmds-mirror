@@ -34,7 +34,7 @@ storiesOf('RadioPanel', module)
         </div>
         <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
           <RadioPanel
-            defaultChecked="true"
+            defaultChecked={true}
             groupName="story"
             heading="Heading here"
             id={uuid.v4()}
@@ -80,7 +80,7 @@ storiesOf('RadioPanel', module)
         <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
           <RadioPanel
             appearance="compact"
-            defaultChecked="true"
+            defaultChecked={true}
             groupName="story"
             heading="11 - 100"
             id={uuid.v4()}

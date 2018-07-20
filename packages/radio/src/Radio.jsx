@@ -15,9 +15,9 @@ class Radio extends PureComponent {
          */
         className: PropTypes.string,
         /**
-         * Signals that a radio button is checked by default.
+         * Signals that a radio button is checked.
          */
-        defaultChecked: PropTypes.bool,
+        checked: PropTypes.bool,
         /**
          * Adds text under a radio button to further explain its purpose.
          */
@@ -55,8 +55,10 @@ class Radio extends PureComponent {
     };
 
     static defaultProps = {
+        checked: false,
         id: uuid.v4(),
         label: 'label',
+
     }
 
     constructor(props) {
@@ -65,7 +67,7 @@ class Radio extends PureComponent {
 
     render() {
         const {
-            defaultChecked,
+            checked,
             description,
             disabled,
             errorMessage,
@@ -74,7 +76,12 @@ class Radio extends PureComponent {
             label,
             name,
             required,
+            ...inputProps
         } = this.props;
+
+        const conditionalProps = {
+            ...(checked ? {checked} : {}),
+        };
 
         return (
             <div className="cmds-radio">
@@ -94,11 +101,12 @@ class Radio extends PureComponent {
                         'cmds-radio-control': true,
                         'is-invalid': isInvalid,
                     })}
-                    defaultChecked={defaultChecked}
                     disabled={disabled}
                     id={id}
                     name={name}
                     type="radio"
+                    {...conditionalProps}
+                    {...inputProps}
                 />
                 {Boolean(description || isInvalid) && (
                     <div
