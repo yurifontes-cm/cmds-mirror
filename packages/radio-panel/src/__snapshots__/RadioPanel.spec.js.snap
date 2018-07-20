@@ -4,7 +4,6 @@ exports[`RadioPanel should render 1`] = `
 <RadioPanel
   appearance="none"
   checked={false}
-  defaultChecked={false}
   description="This is a description"
   groupName="story"
   heading="Heading here"
@@ -64,7 +63,6 @@ exports[`RadioPanel should render 2`] = `
 <RadioPanel
   appearance="compact"
   checked={false}
-  defaultChecked={false}
   description="This is a description"
   groupName="story"
   heading="Heading here"
