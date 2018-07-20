@@ -2,6 +2,7 @@
 
 exports[`Radio should render 1`] = `
 <Radio
+  checked={false}
   id="choice"
   label="Video Killed the Radio Star 📼"
 >
@@ -28,6 +29,7 @@ exports[`Radio should render 1`] = `
 exports[`Radio should render a group of radio buttons 1`] = `
 <form>
   <Radio
+    checked={false}
     id="songs_1"
     label="Island in the Sun 🌴"
     name="songs"
@@ -52,6 +54,7 @@ exports[`Radio should render a group of radio buttons 1`] = `
     </div>
   </Radio>
   <Radio
+    checked={false}
     id="songs_2"
     label="Video Killed the Radio Star 📼"
     name="songs"
@@ -76,6 +79,7 @@ exports[`Radio should render a group of radio buttons 1`] = `
     </div>
   </Radio>
   <Radio
+    checked={false}
     id="songs_3"
     label="Lightning Crashes 🌩"
     name="songs"
@@ -100,6 +104,7 @@ exports[`Radio should render a group of radio buttons 1`] = `
     </div>
   </Radio>
   <Radio
+    checked={false}
     id="songs_4"
     label="The Ballad of John and Yoko 🎶"
     name="songs"
@@ -129,6 +134,7 @@ exports[`Radio should render a group of radio buttons 1`] = `
 exports[`Radio should render a group of radio buttons with a pre-selected option 1`] = `
 <form>
   <Radio
+    checked={false}
     id="songs_1"
     label="Island in the Sun 🌴"
     name="songs-pre-selected"
@@ -153,6 +159,7 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
     </div>
   </Radio>
   <Radio
+    checked={false}
     defaultChecked={true}
     id="songs_2"
     label="Video Killed the Radio Star 📼"
@@ -179,6 +186,7 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
     </div>
   </Radio>
   <Radio
+    checked={false}
     id="songs_3"
     label="Lightning Crashes 🌩"
     name="songs-pre-selected"
@@ -203,6 +211,7 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
     </div>
   </Radio>
   <Radio
+    checked={false}
     id="songs_4"
     label="The Ballad of John and Yoko 🎶"
     name="songs-pre-selected"
