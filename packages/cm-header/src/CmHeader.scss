@@ -1,22 +1,5 @@
 @import '~@cmds/css-internal/index';
 
-@font-face {
-    font-family: Open Sans;
-    font-style: normal;
-    font-weight: 400;
-    src: local('Open Sans'), local('OpenSans'),
-        url('fonts/opensans-regular.woff2') format('woff2'),
-        url('fonts/opensans-regular.woff') format('woff');
-}
-
-@font-face {
-    font-family: Open Sans;
-    font-style: normal;
-    font-weight: 600;
-    src: local('Open Sans Semibold'), local('OpenSans-Semibold'),
-        url('fonts/opensans-semibold.woff2') format('woff2'),
-}
-
 .c-site-header {
     background-color: #333c4e;
     font-family: Open Sans, Helvetica Neue, sans-serif;

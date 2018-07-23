@@ -124,7 +124,6 @@ const CmHeaderDirectAutomationActive = CmHeaderWithData({
     siteName: 'Campaign Monitor',
 });
 
-
 const CmHeaderDirectTeamActive = CmHeaderWithData({
     active: 'team',
     accountType: 'Direct',
@@ -147,7 +146,6 @@ const CmHeaderDirectTeamActive = CmHeaderWithData({
     },
     siteName: 'Campaign Monitor',
 });
-
 
 const CmHeaderDirectBillingSelected = CmHeaderWithData({
     accountType: 'Direct',
@@ -278,6 +276,31 @@ const CmHeaderDirectSetupGuide = CmHeaderWithData({
     siteName: 'Campaign Monitor',
 });
 
+
+const CmHeaderDirectSetupGuideOverviewActive = CmHeaderWithData({
+    active: 'overview',
+    accountType: 'Direct',
+    backgroundColor: 'ffffff',
+    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+    billingPlanSelected: true,
+    clientName: 'chrisw',
+    clientId: '7A9C2FC7378FE3A5',
+    email: 'chrisw@campaignmonitor.com',
+    logoUrl: '',
+    name: 'Chris',
+    permissions: {
+        automation: true,
+        campaigns: true,
+        insights: true,
+        integrations: true,
+        overview: true,
+        subscribers: true,
+        transactional: true,
+        setupguide: true,
+    },
+    siteName: 'Campaign Monitor',
+});
+
 const CmHeaderDirectNoPermisisons = CmHeaderWithData({
     accountType: 'Direct',
     backgroundColor: 'ffffff',
@@ -382,9 +405,7 @@ const CmHeaderAgencyAdminBilling = CmHeaderWithData({
     siteName: 'Chris Wright design',
     clients: [
         {id: '6BAAC868B1BB6F1C', name: 'aa'},
-        {id: 'BA82556ED49ADE7D', name: 'awa'},
         {id: 'EC641DD2562EC5BF', name: 'testymctest'},
-        {id: 'D200B4C147B835E7', name: 'wat'},
         {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
     ],
 });
@@ -553,6 +574,10 @@ const examples = [
     {
         name: 'Direct setupguide',
         component: CmHeaderDirectSetupGuide,
+    },
+    {
+        name: 'Direct setupguide overview active',
+        component: CmHeaderDirectSetupGuideOverviewActive,
     },
     {
         name: 'Agency upgrade',
