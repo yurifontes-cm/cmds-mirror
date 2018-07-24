@@ -52,3 +52,12 @@ npm start
 
 if you have any packages that you haven't installed in the repo, this will throw an error - go to the appropriate package and npm install (or lerna bootstrap should do the same for all packages)
 
+
+## A note for developing on Windows
+
+Not all the scripts in this project are Windows compatible; you may need to tack on "sh" before script running, for example in individual component package.json files:
+
+`"prepub": "npm run audit && ./scripts/prepub.sh",`
+
+would become:
+`"prepub": "npm run audit && sh ./scripts/prepub.sh",`
