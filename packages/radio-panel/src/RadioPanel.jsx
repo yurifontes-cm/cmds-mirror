@@ -5,6 +5,8 @@ import uuid from 'uuid';
 import {CheckIcon} from '@cmds/icon';
 import './RadioPanel.scss';
 
+const isNullOrUndefined = value => value === null || value === undefined;
+
 /**
  * Radio group in panel layout.
  */
@@ -40,7 +42,7 @@ class RadioPanel extends PureComponent {
         const {appearance, children, className, description, groupName, heading, id, checked, ...inputProps} = this.props;
 
         const conditionalProps = {
-            ...(checked ? {checked} : {}),
+            ...(!isNullOrUndefined(checked) ? {checked} : {}),
         };
 
         const classList = classNames(
