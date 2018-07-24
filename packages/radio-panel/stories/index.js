@@ -20,6 +20,37 @@ const StoryOuter = styled.div`
     }
 `;
 
+class StatefulRadioPanelGroup extends React.Component {
+  constructor() {
+    super();
+    this.state = {
+      codename: null,
+    }
+  }
+  render() {
+    const {codename} = this.state;
+
+    return (
+      <div>
+        { 
+          ['alpha', 'bravo', 'charlie'].map(e => {
+            return (
+              <RadioPanel
+                checked={e === codename}
+                heading={e}
+                key={e}
+                id={e}
+                groupName="foo"
+                onChange={(evt) => this.setState({codename: evt.target.id})}
+              />
+            )
+          })
+        }
+      </div>
+    )
+  }
+}
+
 storiesOf('RadioPanel', module)
   .add('default', () => (
     <StoryOuter>
@@ -104,4 +135,9 @@ storiesOf('RadioPanel', module)
         </div>
       </div>
     </StoryOuter>
-));
+))
+  .add('stateful', () => (
+      <StoryOuter>
+        <StatefulRadioPanelGroup />
+      </StoryOuter>
+  ));
