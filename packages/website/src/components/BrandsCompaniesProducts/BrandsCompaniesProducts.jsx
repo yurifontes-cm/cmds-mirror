@@ -1,7 +1,6 @@
 import React, {PureComponent} from 'react';
 import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
-import '../../DoDont.scss';
 
 class BrandsCompaniesProducts extends PureComponent {
     constructor(props) {
@@ -15,24 +14,39 @@ class BrandsCompaniesProducts extends PureComponent {
                     <h1 className="doc-h1">Brands, companies, and products</h1>
                     <p>Companies are singular, not plural. Refer to a company as &ldquo;it&rdquo;, not &ldquo;they&rdquo;. Likewise, use &ldquo;has&rdquo; and not &ldquo;have&rdquo;.</p>
 
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+                    <div className="cmds-grid cmds-grid--gutter-h">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Google has released a new algorithm today. It claims it&rsquo;s the fastest yet.</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Google have released a new algorithm today. They claim it&rsquo;s the fastest yet.</p>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    
+
                     <hr />
-                    
+
                     <h2 id="spelling-capitalization">Spelling and capitalization</h2>
                     <p>Try to spell the company name as the company itself spells it. There are exceptions when the company uses:</p>
-                        
+
                     <ul className="doc-margin-paragraph">
                         <li>All caps and isn&rsquo;t an acronym/initalism.</li>
                         <li>Punctuation that causes comprehension problems.</li>
@@ -41,31 +55,62 @@ class BrandsCompaniesProducts extends PureComponent {
 
                     <p>Do not use trademark (&trade;) or registered trademark (&reg;) symbols next to brands.</p>
 
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+                    <div className="cmds-grid cmds-grid--gutter-h">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Apple iPhone, Google Authenticator.</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Apple Iphone, google authenticator.</p>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+                    <div className="cmds-grid cmds-grid--gutter-h">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Yahoo, Gigabyte, NERV.</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Yahoo!, GIGABYTE, N.E.R.V.</p>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>
+
                 </div>
 
                 <div className="c-section c-section--changelog cmds-spacing--auto-large">

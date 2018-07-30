@@ -17,33 +17,47 @@ class UIElements extends PureComponent {
                     <p>Specific UI elements have specific guidelines.</p>
 
                     <hr />
-    
+
                     <h2 id="buttons">Buttons</h2>
                     <p>Button text should be descriptive, short, and relevant. Ensure the primary CTA describes the action that will be performed.</p>
 
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content"
-                                style={{textAlign: 'center'}}>
+                    <div className="cmds-grid cmds-grid--gutter-h">
+                        <span className="cmds-g-visuallyhidden">Example of correct (“do”) usage.</span>
+                        <div className="cmds-grid-12 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide c-usage-guide--dialog u-remove-vertical-spacing cmds-spacing--inner-x-large">
                                 <p>Copy the <strong>new business</strong> template to <strong>this client</strong>?</p>
                                 <Button>Copy template</Button>
                                 <Button appearance="secondary"
                                     style={{marginLeft: '12px'}}>Cancel</Button>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <div className="do-dont">
-                        <div className="dont">
-                            <div className="do-dont-content"
-                                style={{textAlign: 'center'}}>
+                    <div className="cmds-grid cmds-grid--gutter-h">
+                        <span className="cmds-g-visuallyhidden">Example of incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-12 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide c-usage-guide--dialog u-remove-vertical-spacing cmds-spacing--inner-x-large">
                                 <p>Copy the <strong>new business</strong> template to <strong>this client</strong>?</p>
                                 <Button>OK</Button><Button appearance="secondary"
                                     style={{marginLeft: '12px'}}>Cancel</Button>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    
+
                     <h3 id="button-labels">Button labels</h3>
                     <p>Always make clear exactly what action each button represents, unlike this classic screenshot.</p>
 
@@ -141,36 +155,66 @@ class UIElements extends PureComponent {
 
                     <h2 id="headings">Headings and subheadings</h2>
                     <p>Headings and subheadings have no periods. Subheadings should be no longer than one sentence in length.</p>
-                
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <h3>Import subscribers</h3>
                                 <p>Import manually, or drag a CSV file into the box</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
-                                <h3>Import subscribers<span className="red-validate">.</span></h3>
-                                <p>Import manually, or drag a CSV file into the box<span className="red-validate">.</span></p>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                                <h3>Import subscribers<span className="c-highlight-error">.</span></h3>
+                                <p>Import manually, or drag a CSV file into the box<span className="c-highlight-error">.</span></p>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    
+
                     <hr />
-                
+
                     <h2 id="links">Links</h2>
                     <p>If a sentence ends with a link, don&rsquo;t follow it with a period.</p>
-                    
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Import manually, or drag a CSV file into the box. <a href="#/ui-elements">Learn more</a></p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
-                                <p>Import manually, or drag a CSV file into the box. <a href="#/ui-elements">Learn more</a><span className="red-validate">.</span></p>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                                <p>Import manually, or drag a CSV file into the box. <a href="#/ui-elements">Learn more</a><span className="c-highlight-error">.</span></p>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>

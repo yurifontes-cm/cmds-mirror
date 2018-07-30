@@ -3,7 +3,6 @@ import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
 import {Table, Th, Td} from '@cmds/table';
 import {Banner} from '@cmds/banner';
-import '../../DoDont.scss';
 
 class Punctuation extends PureComponent {
     constructor(props) {
@@ -48,7 +47,7 @@ class Punctuation extends PureComponent {
                             <tr>
                                 <Td textAlign="left"
                                     verticalAlign="top"><strong>Colons</strong><br /><code>&#58;<br />&amp;#58;<br />\u003A</code></Td>
-                                <Td className="table-pars"
+                                <Td className="u-remove-vertical-spacing"
                                     textAlign="left"
                                     verticalAlign="top"><p>Don&rsquo;t use colons on labels.</p><p>Precedes a list.</p></Td>
                                 <Td textAlign="left"
@@ -57,7 +56,7 @@ class Punctuation extends PureComponent {
                             <tr>
                                 <Td textAlign="left"
                                     verticalAlign="top"><strong>Commas</strong><br /><code>,<br />&nbsp;<br />&nbsp;</code></Td>
-                                <Td className="table-pars"
+                                <Td className="u-remove-vertical-spacing"
                                     textAlign="left"
                                     verticalAlign="top"><p>Place outside quotation marks and parentheses. Only place inside quotation marks if you are splitting a quote.</p><p>Use the serial, or &ldquo;Oxford&rdquo; comma for lists of three or more things.</p></Td>
                                 <Td textAlign="left"
@@ -82,7 +81,7 @@ class Punctuation extends PureComponent {
                             <tr>
                                 <Td textAlign="left"
                                     verticalAlign="top"><strong>Ellipses</strong><br /><code>&hellip;<br />&amp;hellip;<br />\u2026</code></Td>
-                                <Td className="table-pars"
+                                <Td className="u-remove-vertical-spacing"
                                     textAlign="left"
                                     verticalAlign="top"><p>Use to truncate text that won&rsquo;t fit in the desired space, or to indicate the user should wait while something completes.</p><p>Do not use on menu items or buttons.</p></Td>
                                 <Td textAlign="left"
@@ -115,7 +114,7 @@ class Punctuation extends PureComponent {
                             <tr>
                                 <Td textAlign="left"
                                     verticalAlign="top"><strong>Periods (full stops)</strong><br /><code>.</code></Td>
-                                <Td className="table-pars"
+                                <Td className="u-remove-vertical-spacing"
                                     textAlign="left"
                                     verticalAlign="top"><p>Place outside quotation marks and parentheses. Only place inside quotation marks if it&rsquo;s part of the actual quote. If the sentence ends with a quote that contains a period, don&rsquo;t put another period outside the quotation marks.</p><p>As a general rule, if you have two or more sentences, use periods. Don&rsquo;t use periods for headings, sentence fragments, or single sentences.</p></Td>
                                 <Td textAlign="left"
@@ -124,7 +123,7 @@ class Punctuation extends PureComponent {
                             <tr>
                                 <Td textAlign="left"
                                     verticalAlign="top"><strong>Quotation marks</strong><br />&ldquo;<br /><code>&amp;ldquo;<br />\u201C</code><br />&rdquo;<br /><code>&amp;rdquo;<br />\u201D</code><br />&lsquo;<br /><code>&amp;lsquo;<br />\u2018</code><br />&rsquo;<br /><code>&amp;rsquo;<br />\u2019</code></Td>
-                                <Td className="table-pars"
+                                <Td className="u-remove-vertical-spacing"
                                     textAlign="left"
                                     verticalAlign="top"><p>Use &ldquo;curly&rdquo; quotation marks in UX copy, except for code examples, which use straight quotes.</p><p>Use the right single quotation mark for apostrophes.</p><p>Depending on font and font-size, there may be no visible difference between the right and left angled quotes. They should still be used in case a font is changed in the future.</p></Td>
                                 <Td textAlign="left"

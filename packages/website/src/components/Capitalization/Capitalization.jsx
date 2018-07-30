@@ -3,7 +3,6 @@ import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
 import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
-import '../../DoDont.scss';
 
 class Capitalization extends PureComponent {
     constructor(props) {
@@ -37,45 +36,90 @@ class Capitalization extends PureComponent {
                     </ul>
 
                     <Banner appearance="info"
-                        className="cmds-spacing--outer-3x-large cmds-spacing--auto-large">
-                        <p>Certain UI elements may use all caps for the sake of readability. This is controlled by the CMDS element style, and copy should still be written in sentence case.</p>
+                        className="cmds-spacing--outer-3x-large cmds-spacing--inner-large">
+                        Certain UI elements may use all caps for the sake of readability. This is controlled by the CMDS element style, and copy should still be written in sentence case.
                     </Banner>
 
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <h3 className="margin-padding-reset">Import subscribers</h3>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
-                                <h3 className="margin-padding-reset">Import <span className="red-validate">S</span>ubscribers</h3>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                                <h3 className="margin-padding-reset">Import <span className="c-highlight-error">S</span>ubscribers</h3>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <Button>Create journey</Button>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
-                                <Button>Create&nbsp;<span className="red-validate">J</span>ourney</Button>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                                <Button>Create&nbsp;<span className="c-highlight-error">J</span>ourney</Button>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Open the email builder.</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
-                                <p>Open the <span className="red-validate">E</span>mail <span className="red-validate">B</span>uilder.</p>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                                <p>Open the <span className="c-highlight-error">E</span>mail <span className="c-highlight-error">B</span>uilder.</p>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -85,18 +129,34 @@ class Capitalization extends PureComponent {
                     <h2 id="positions">Positions and departments</h2>
                     <p>Positions and departments are spelled in title case. If you need to add the word &ldquo;team&rdquo; or &ldquo;department&rdquo;, they are spelled lower case.</p>
 
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>The Full Stack Developer is part of the Engineering team.</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>The full stack developer is part of the Engineering Team.</p>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>
+
                 </div>
 
                 <div className="c-section c-section--changelog cmds-spacing--auto-large">

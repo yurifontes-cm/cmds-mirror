@@ -2,7 +2,6 @@ import React, {PureComponent} from 'react';
 import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
 import {Banner} from '@cmds/banner';
-import '../../DoDont.scss';
 
 class Validation extends PureComponent {
     constructor(props) {
@@ -25,40 +24,87 @@ class Validation extends PureComponent {
 
                     <h2 id="specific">Be direct, be specific, and use an imperative voice</h2>
                     <p>We want users to be able to resolve issues as quickly as possible.</p>
-                    
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Enter an email address</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>It seems you forgot something here</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Passwords must be at least 8 characters in length</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Please use a longer password</p>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Use the <strong>MM/DD/YYYY</strong> date format</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>You&rsquo;ve used the wrong date format</p>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -66,42 +112,90 @@ class Validation extends PureComponent {
                     <hr />
 
                     <h2 id="no-sorry">Don&rsquo;t soften the tone unless it&rsquo;s our fault</h2>
-    
+
                     <p>With validation messaging, <em>sorry</em> and <em>please</em> get in the way of resolving the issue quickly.</p>
                     <p>If it&rsquo;s our fault, including issues with third party vendors, absolutely apologise. If the user caused the problem, simply be direct, without blaming them.</p>
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Passwords must be at least 8 characters in length</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Sorry, your password needs to be at least 8 characters long</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Enter a valid email address</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Please enter a valid email address</p>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Sorry, our server isn&rsquo;t responding. Please try again.</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Our server isn&rsquo;t responding. Try again.</p>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -1,7 +1,6 @@
 import React, {PureComponent} from 'react';
 import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
-import '../../DoDont.scss';
 
 class AcronymsInitialisms extends PureComponent {
     constructor(props) {
@@ -15,15 +14,30 @@ class AcronymsInitialisms extends PureComponent {
                     <h1 className="doc-h1">Acronyms and initialisms</h1>
                     <p>Acryonyms and initalisms are in all caps, with no periods.</p>
 
-                    <div className="do-dont">
-                        <div className="do">
-                            <div className="do-dont-content">
+                    <div className="cmds-grid cmds-grid--gutter-h">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Campaign Monitor is an ESP.</p>
                             </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="dont">
-                            <div className="do-dont-content">
+                        <div className="cmds-grid-6 cmds-grid__item">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <p>Campaign Monitor is an E.S.P.</p>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
                             </div>
                         </div>
                     </div>

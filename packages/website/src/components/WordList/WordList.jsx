@@ -4,7 +4,6 @@ import ReactMarkdown from 'react-markdown';
 import {Table, Th, Td} from '@cmds/table';
 import {Box} from '@cmds/box';
 import {Button} from '@cmds/button';
-import '../../DoDont.scss';
 
 class WordList extends PureComponent {
     constructor(props) {
@@ -27,21 +26,33 @@ class WordList extends PureComponent {
                 <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Word list</h1>
                     <p>What we call various things in the product. While names here are presented in sentence case, make sure to follow standard <a href="/#/capitalization">capitalization</a> rules when constructing your own sentences.</p>
-                    
+
                     <hr />
 
                     <Box appearance="dark"
-                        className="cmds-spacing--inner-x-small cmds-spacing--outer-3x-large cmds-spacing--auto-large alphanum-index">
-                        <div><span><Button appearance="link"
-                            onClick={this.handleClick('#a-e')}>A-E</Button></span></div>
-                        <div><span><Button appearance="link"
-                            onClick={this.handleClick('#f-j')}>F-J</Button></span></div>
-                        <div><span><Button appearance="link"
-                            onClick={this.handleClick('#k-o')}>K-O</Button></span></div>
-                        <div><span><Button appearance="link"
-                            onClick={this.handleClick('#p-t')}>P-T</Button></span></div>
-                        <div><span><Button appearance="link"
-                            onClick={this.handleClick('#u-z')}>U-Z</Button></span></div>
+                        className="cmds-spacing--inner-small cmds-spacing--outer-3x-large cmds-spacing--auto-large">
+                        <div className="cmds-grid cmds-grid--h-space-between">
+                            <div className="cmds-grid__item">
+                                <span><Button appearance="link"
+                                onClick={this.handleClick('#a-e')}>A-E</Button></span>
+                            </div>
+                            <div className="cmds-grid__item">
+                                <span><Button appearance="link"
+                                onClick={this.handleClick('#f-j')}>F-J</Button></span>
+                            </div>
+                            <div className="cmds-grid__item">
+                                <span><Button appearance="link"
+                                onClick={this.handleClick('#k-o')}>K-O</Button></span>
+                            </div>
+                            <div className="cmds-grid__item">
+                                <span><Button appearance="link"
+                                onClick={this.handleClick('#p-t')}>P-T</Button></span>
+                            </div>
+                            <div className="cmds-grid__item">
+                                <span><Button appearance="link"
+                                onClick={this.handleClick('#u-z')}>U-Z</Button></span>
+                            </div>
+                        </div>
                     </Box>
 
                     <Table>
@@ -54,7 +65,7 @@ class WordList extends PureComponent {
                         </thead>
                         <tbody>
                             <tr>
-                                <Td className="alphanum-header"
+                                <Td className="c-table-section-heading"
                                     colspan="3"
                                     id="a-e">A&ndash;E</Td>
                             </tr>
@@ -64,7 +75,7 @@ class WordList extends PureComponent {
                                 <Td></Td>
                             </tr>
                             <tr>
-                                <Td className="alphanum-header"
+                                <Td className="c-table-section-heading"
                                     colspan="3"
                                     id="f-j">F&ndash;J</Td>
                             </tr>
@@ -74,12 +85,12 @@ class WordList extends PureComponent {
                                 <Td></Td>
                             </tr>
                             <tr>
-                                <Td className="alphanum-header"
+                                <Td className="c-table-section-heading"
                                     colspan="3"
                                     id="k-o">K&ndash;O</Td>
                             </tr>
                             <tr>
-                                <Td className="alphanum-header"
+                                <Td className="c-table-section-heading"
                                     colspan="3"
                                     id="p-t">P&ndash;T</Td>
                             </tr>
@@ -89,7 +100,7 @@ class WordList extends PureComponent {
                                 <Td></Td>
                             </tr>
                             <tr>
-                                <Td className="alphanum-header"
+                                <Td className="c-table-section-heading"
                                     colspan="3"
                                     id="u-z">U&ndash;Z</Td>
                             </tr>
