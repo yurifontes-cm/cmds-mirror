@@ -21,7 +21,7 @@ class Punctuation extends PureComponent {
                         style={{height: 13 + 'px', padding: '0 3px 0 4px'}} />product comms</a></span>.</p>
 
                     <Banner appearance="info"
-                        className="cmds-spacing--outer-3x-large cmds-spacing--auto-large">
+                        className="cmds-spacing--outer-3x-large cmds-spacing--auto-large cmds-spacing--inner-large">
                         <p>These guidelines are for full sentences only. Data in tables and code examples will have their own requirements depending on the situation.</p>
                     </Banner>
                     <Table>

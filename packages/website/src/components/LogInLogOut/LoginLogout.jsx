@@ -96,7 +96,7 @@ class LogInLogOut extends PureComponent {
                     </div>
 
                     <Banner appearance="info"
-                        className="cmds-spacing--outer-3x-large cmds-spacing--auto-large">
+                        className="cmds-spacing--outer-3x-large cmds-spacing--auto-large cmds-spacing--inner-large">
                         <p>The phrase <em>signup form</em> is being phased out &mdash; it should be referred to as a <em>subscribe form</em>.</p>
                     </Banner>
                 </div>

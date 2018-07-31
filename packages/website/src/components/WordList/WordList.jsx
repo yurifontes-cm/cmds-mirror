@@ -33,24 +33,24 @@ class WordList extends PureComponent {
                         className="cmds-spacing--inner-small cmds-spacing--outer-3x-large cmds-spacing--auto-large">
                         <div className="cmds-grid cmds-grid--h-space-between">
                             <div className="cmds-grid__item">
-                                <span><Button appearance="link"
-                                onClick={this.handleClick('#a-e')}>A-E</Button></span>
+                                <Button appearance="link"
+                                onClick={this.handleClick('#a-e')}>A-E</Button>
                             </div>
                             <div className="cmds-grid__item">
-                                <span><Button appearance="link"
-                                onClick={this.handleClick('#f-j')}>F-J</Button></span>
+                                <Button appearance="link"
+                                onClick={this.handleClick('#f-j')}>F-J</Button>
                             </div>
                             <div className="cmds-grid__item">
-                                <span><Button appearance="link"
-                                onClick={this.handleClick('#k-o')}>K-O</Button></span>
+                                <Button appearance="link"
+                                onClick={this.handleClick('#k-o')}>K-O</Button>
                             </div>
                             <div className="cmds-grid__item">
-                                <span><Button appearance="link"
-                                onClick={this.handleClick('#p-t')}>P-T</Button></span>
+                                <Button appearance="link"
+                                onClick={this.handleClick('#p-t')}>P-T</Button>
                             </div>
                             <div className="cmds-grid__item">
-                                <span><Button appearance="link"
-                                onClick={this.handleClick('#u-z')}>U-Z</Button></span>
+                                <Button appearance="link"
+                                onClick={this.handleClick('#u-z')}>U-Z</Button>
                             </div>
                         </div>
                     </Box>

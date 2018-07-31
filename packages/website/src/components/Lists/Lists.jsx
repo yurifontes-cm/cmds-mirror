@@ -14,7 +14,7 @@ class Lists extends PureComponent {
                 <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Lists</h1>
                     <p>We follow the <a href="https://docs.microsoft.com/en-us/style-guide/scannable-content/lists">Microsoft guidelines</a> for lists. Parts of this standard are reproduced below.</p>
-        
+
                     <ul className="doc-margin-paragraph">
                         <li><strong>Ordered lists</strong> &mdash; Only use ordered lists for instructions.</li>
                         <li><strong>Number of items</strong> &mdash; Lists should contain two to seven items.</li>
@@ -36,7 +36,7 @@ class Lists extends PureComponent {
                     </ul>
 
                     <Banner appearance="info"
-                        className="cmds-spacing--outer-3x-large cmds-spacing--auto-large">
+                        className="cmds-spacing--outer-3x-large cmds-spacing--auto-large cmds-spacing--inner-large">
                         <p>If your content will be localized, avoid lists where an introductory fragment is completed by the list items below it. This can be difficult to translate.</p>
                     </Banner>
                 </div>
