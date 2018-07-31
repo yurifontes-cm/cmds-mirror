@@ -31,10 +31,12 @@ class LogInLogOut extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <Button>Log in</Button>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <Button>Log in</Button>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -43,10 +45,12 @@ class LogInLogOut extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <Button>Login</Button>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <Button>Login</Button>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -69,10 +73,12 @@ class LogInLogOut extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Edit the signup form.</p>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <p>Edit the signup form.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -81,10 +87,12 @@ class LogInLogOut extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Edit the sign up form.</p>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <p>Edit the sign up form.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">

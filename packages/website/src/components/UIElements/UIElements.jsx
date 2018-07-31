@@ -158,11 +158,13 @@ class UIElements extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <h3>Import subscribers</h3>
-                                <p>Import manually, or drag a CSV file into the box</p>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <h3>Import subscribers</h3>
+                                    <p>Import manually, or drag a CSV file into the box</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -171,11 +173,13 @@ class UIElements extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <h3>Import subscribers<span className="c-highlight-error">.</span></h3>
-                                <p>Import manually, or drag a CSV file into the box<span className="c-highlight-error">.</span></p>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <h3>Import subscribers<span className="c-highlight-error">.</span></h3>
+                                    <p>Import manually, or drag a CSV file into the box<span className="c-highlight-error">.</span></p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -193,10 +197,12 @@ class UIElements extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Import manually, or drag a CSV file into the box. <a href="#/ui-elements">Learn more</a></p>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <p>Import manually, or drag a CSV file into the box. <a href="#/ui-elements">Learn more</a></p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -205,10 +211,12 @@ class UIElements extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Import manually, or drag a CSV file into the box. <a href="#/ui-elements">Learn more</a><span className="c-highlight-error">.</span></p>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <p>Import manually, or drag a CSV file into the box. <a href="#/ui-elements">Learn more</a><span className="c-highlight-error">.</span></p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">

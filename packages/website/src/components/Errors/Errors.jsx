@@ -29,10 +29,12 @@ class Errors extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -41,10 +43,12 @@ class Errors extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <h3>Something broke!</h3>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <h3>Something broke!</h3>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -62,12 +66,14 @@ class Errors extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
-                                <p>Our transactional service is busy, and hasn&rsquo;t responded quickly enough. Wait a few moments, then try to <a href="#/errors">send your message again</a>.</p>
-                                <p>If you&rsquo;re still having trouble, check our <a href="https://status.campaignmonitor.com">status page</a> for known issues, or <a href="https://help.campaignmonitor.com/contact">contact support</a>.</p>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
+                                    <p>Our transactional service is busy, and hasn&rsquo;t responded quickly enough. Wait a few moments, then try to <a href="#/errors">send your message again</a>.</p>
+                                    <p>If you&rsquo;re still having trouble, check our <a href="https://status.campaignmonitor.com">status page</a> for known issues, or <a href="https://help.campaignmonitor.com/contact">contact support</a>.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -76,11 +82,13 @@ class Errors extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
-                                <p>They&rsquo;ll be back in a few minutes.</p>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
+                                    <p>They&rsquo;ll be back in a few minutes.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -98,12 +106,14 @@ class Errors extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
-                                <p>Our engineers have been notified and are working on the problem.</p>
-                                <p>Keep an eye on our <a href="https://status.campaignmonitor.com">status page</a> for the latest updates.</p>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
+                                    <p>Our engineers have been notified and are working on the problem.</p>
+                                    <p>Keep an eye on our <a href="https://status.campaignmonitor.com">status page</a> for the latest updates.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -112,11 +122,13 @@ class Errors extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <h3>Latency exceeded 1800ms</h3>
-                                <p>AWS cluster east has timed out [Err: AE32-436].</p>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <h3>Latency exceeded 1800ms</h3>
+                                    <p>AWS cluster east has timed out [Err: AE32-436].</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">

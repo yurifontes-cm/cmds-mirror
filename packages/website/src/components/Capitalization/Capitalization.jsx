@@ -42,10 +42,12 @@ class Capitalization extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <h3 className="margin-padding-reset">Import subscribers</h3>
+                                <div className="u-flex-grow">
+                                    <h3 className="margin-padding-reset">Import subscribers</h3>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -54,10 +56,12 @@ class Capitalization extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <h3 className="margin-padding-reset">Import <span className="c-highlight-error">S</span>ubscribers</h3>
+                                <div className="u-flex-grow">
+                                    <h3 className="margin-padding-reset">Import <span className="c-highlight-error">S</span>ubscribers</h3>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -70,10 +74,12 @@ class Capitalization extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <Button>Create journey</Button>
+                                <div className="u-flex-grow">
+                                    <Button>Create journey</Button>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -82,10 +88,12 @@ class Capitalization extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <Button>Create&nbsp;<span className="c-highlight-error">J</span>ourney</Button>
+                                <div className="u-flex-grow">
+                                    <Button>Create&nbsp;<span className="c-highlight-error">J</span>ourney</Button>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -98,10 +106,12 @@ class Capitalization extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Open the email builder.</p>
+                                <div className="u-flex-grow">
+                                    <p>Open the email builder.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -110,10 +120,12 @@ class Capitalization extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Open the <span className="c-highlight-error">E</span>mail <span className="c-highlight-error">B</span>uilder.</p>
+                                <div className="u-flex-grow">
+                                    <p>Open the <span className="c-highlight-error">E</span>mail <span className="c-highlight-error">B</span>uilder.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -131,10 +143,12 @@ class Capitalization extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>The Full Stack Developer is part of the Engineering team.</p>
+                                <div className="u-flex-grow">
+                                    <p>The Full Stack Developer is part of the Engineering team.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -143,10 +157,12 @@ class Capitalization extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>The full stack developer is part of the Engineering Team.</p>
+                                <div className="u-flex-grow">
+                                    <p>The full stack developer is part of the Engineering Team.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">

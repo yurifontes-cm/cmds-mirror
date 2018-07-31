@@ -45,10 +45,12 @@ class AddressingUsers extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Create amazing things with our email builder.</p>
+                                <div className="u-flex-grow">
+                                    <p>Create amazing things with our email builder.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -57,10 +59,12 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Our email builder lets you create amazing things.</p>
+                                <div className="u-flex-grow">
+                                    <p>Our email builder lets you create amazing things.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -78,7 +82,7 @@ class AddressingUsers extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide c-usage-guide--dialog u-remove-vertical-spacing cmds-spacing--inner-x-large">
                                 <Button>Sign up</Button>
@@ -91,7 +95,7 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide c-usage-guide--dialog u-remove-vertical-spacing cmds-spacing--inner-x-large">
                                 <Button>Sign up</Button>
@@ -116,10 +120,12 @@ class AddressingUsers extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Copy your templates to another account.</p>
+                                <div className="u-flex-grow">
+                                    <p>Copy your templates to another account.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -128,10 +134,12 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Copy the templates to another account.</p>
+                                <div className="u-flex-grow">
+                                    <p>Copy the templates to another account.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -160,10 +168,12 @@ class AddressingUsers extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Try these great new templates for your email campaigns.</p>
+                                <div className="u-flex-grow">
+                                    <p>Try these great new templates for your email campaigns.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -172,10 +182,12 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>We&rsquo;ve made these great new templates, just for you!</p>
+                                <div className="u-flex-grow">
+                                    <p>We&rsquo;ve made these great new templates, just for you!</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -193,7 +205,9 @@ class AddressingUsers extends PureComponent {
                         <div className="cmds-grid-12 cmds-grid__item">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Thanks! We&rsquo;ll review your approval information and respond within a few days.</p>
+                                <div className="u-flex-grow">
+                                    <p>Thanks! We&rsquo;ll review your approval information and respond within a few days.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -208,10 +222,12 @@ class AddressingUsers extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Campaign Monitor&rsquo;s email builder.</p>
+                                <div className="u-flex-grow">
+                                    <p>Campaign Monitor&rsquo;s email builder.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -220,10 +236,12 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Campaign Monitor&rsquo;s Email Builder.</p>
+                                <div className="u-flex-grow">
+                                    <p>Campaign Monitor&rsquo;s Email Builder.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">

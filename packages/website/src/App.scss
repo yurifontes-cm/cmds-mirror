@@ -476,3 +476,18 @@ p {
         margin-bottom: 0;
     }
 }
+
+/**
+ * Flexbox utility classes.
+ * Adding flexbox to grid for equal height components.
+ */
+
+.u-flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.u-flex-grow {
+    display: flex;
+    flex-grow: 1;
+}

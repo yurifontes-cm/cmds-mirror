@@ -16,10 +16,12 @@ class FileExtensions extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>GIF, PNG, XLS, CSV.</p>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <p>GIF, PNG, XLS, CSV.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -28,10 +30,12 @@ class FileExtensions extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>.gif, png, Xls, C.S.V.</p>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
+                                <div>
+                                    <p>.gif, png, Xls, C.S.V.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">

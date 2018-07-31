@@ -16,9 +16,9 @@ class AcronymsInitialisms extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>Campaign Monitor is an ESP.</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
@@ -28,9 +28,9 @@ class AcronymsInitialisms extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>Campaign Monitor is an E.S.P.</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">

@@ -27,9 +27,9 @@ class Validation extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>Enter an email address</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
@@ -39,9 +39,9 @@ class Validation extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>It seems you forgot something here</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
@@ -55,9 +55,9 @@ class Validation extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>Passwords must be at least 8 characters in length</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
@@ -67,9 +67,9 @@ class Validation extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>Please use a longer password</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
@@ -83,9 +83,9 @@ class Validation extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>Use the <strong>MM/DD/YYYY</strong> date format</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
@@ -95,9 +95,9 @@ class Validation extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>You&rsquo;ve used the wrong date format</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
@@ -118,9 +118,9 @@ class Validation extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>Passwords must be at least 8 characters in length</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
@@ -130,9 +130,9 @@ class Validation extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>Sorry, your password needs to be at least 8 characters long</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
@@ -146,9 +146,9 @@ class Validation extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>Enter a valid email address</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
@@ -158,9 +158,9 @@ class Validation extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>Please enter a valid email address</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
@@ -174,9 +174,9 @@ class Validation extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>Sorry, our server isn&rsquo;t responding. Please try again.</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
@@ -186,9 +186,9 @@ class Validation extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                            <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <p>Our server isn&rsquo;t responding. Try again.</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">

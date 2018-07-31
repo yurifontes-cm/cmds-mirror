@@ -16,10 +16,12 @@ class BrandsCompaniesProducts extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Google has released a new algorithm today. It claims it&rsquo;s the fastest yet.</p>
+                                <div className="u-flex-grow">
+                                    <p>Google has released a new algorithm today. It claims it&rsquo;s the fastest yet.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -28,10 +30,12 @@ class BrandsCompaniesProducts extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Google have released a new algorithm today. They claim it&rsquo;s the fastest yet.</p>
+                                <div className="u-flex-grow">
+                                    <p>Google have released a new algorithm today. They claim it&rsquo;s the fastest yet.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -57,10 +61,12 @@ class BrandsCompaniesProducts extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Apple iPhone, Google Authenticator.</p>
+                                <div className="u-flex-grow">
+                                    <p>Apple iPhone, Google Authenticator.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -69,10 +75,12 @@ class BrandsCompaniesProducts extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Apple Iphone, google authenticator.</p>
+                                <div className="u-flex-grow">
+                                    <p>Apple Iphone, google authenticator.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -85,10 +93,12 @@ class BrandsCompaniesProducts extends PureComponent {
 
                     <div className="cmds-grid cmds-grid--gutter-h">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Do:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Yahoo, Gigabyte, NERV.</p>
+                                <div className="u-flex-grow">
+                                    <p>Yahoo, Gigabyte, NERV.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
@@ -97,10 +107,12 @@ class BrandsCompaniesProducts extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <div className="cmds-grid-6 cmds-grid__item">
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <p>Yahoo!, GIGABYTE, N.E.R.V.</p>
+                                <div className="u-flex-grow">
+                                    <p>Yahoo!, GIGABYTE, N.E.R.V.</p>
+                                </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
