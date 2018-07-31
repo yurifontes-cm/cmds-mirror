@@ -130,7 +130,7 @@
     "fs-extra": "^4.0.2",
     "handlebars": "^4.0.11",
     "identity-obj-proxy": "^3.0.0",
-    "jest": "^23.1.0",
+    "jest": "^22.4.1",
     "jest-canvas-mock": "0.0.4",
     "jest-cli": "^22.4.4",
     "jest-teamcity-reporter": "^0.8.1",
@@ -169,7 +169,6 @@
     "jest-fetch-mock": "^1.6.5",
     "jest-image-snapshot": "^2.4.3",
     "jest-puppeteer": "^3.2.1",
-    "jsdom": "11.11.0",
     "puppeteer": "^1.5.0",
     "styled-components": "^3.3.2",
     "syncpack": "^2.0.1"
