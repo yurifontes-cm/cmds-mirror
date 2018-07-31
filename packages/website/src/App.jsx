@@ -8,7 +8,6 @@ import {Spacing} from '~components/Spacing';
 import {Typography} from '~components/Typography';
 import {Grid} from '~components/Grid';
 import {Motion} from '~components/Motion';
-import {ExampleKeyControls} from '~components/ExampleKeyControls';
 import {Visibility} from '~components/Visibility';
 import {VoiceTone} from '~components/VoiceTone';
 import {AcronymsInitialisms} from '~components/AcronymsInitialisms';
@@ -44,10 +43,6 @@ const App = () => (
             <Route exact={true}
                 path="/color"
                 render={() => <Color />}
-            />
-            <Route exact={true}
-                path="/key-controls"
-                render={() => <ExampleKeyControls />}
             />
             <Route exact={true}
                 path="/visibility"

@@ -34,7 +34,6 @@
     "@cmds/icon": "^3.5.0",
     "@cmds/input": "^2.1.7",
     "@cmds/input-select": "^1.0.3",
-    "@cmds/key-controls": "^1.1.0",
     "@cmds/lozenge": "^0.2.0",
     "@cmds/menu": "^1.1.0",
     "@cmds/modal": "^1.0.2",
