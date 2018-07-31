@@ -13,6 +13,10 @@ module.exports = {
                     test: /\.(ttf|eot|woff|woff2)$/,
                 },
                 {
+                    loader: 'url-loader?limit=2097152', //2MB file limit
+                    test: /\.(gif|png|jpg)$/,
+                },
+                {
                     include: path.resolve(__dirname, '../'),
                     test: /\.scss$/,
                     use: [

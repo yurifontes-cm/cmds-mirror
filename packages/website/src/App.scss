@@ -423,3 +423,71 @@ p {
     list-style-type: disc;
     margin-left: rem(20);
 }
+
+/**
+ * Guide to usage: Do/Don’t boxes.
+ */
+
+.c-usage-guide {
+    background-color: $cmds-g-color-grey-100;
+    border-left: 1px solid $cmds-g-color-grey-300;
+    border-right: 1px solid $cmds-g-color-grey-300;
+    border-top: 1px solid $cmds-g-color-grey-300;
+}
+
+.c-usage-guide--dialog {
+    text-align: center;
+}
+
+.c-usage-guide-correct {
+    border-top: 4px solid $cmds-g-color-green-400;
+}
+
+.c-usage-guide-incorrect {
+    border-top: 4px solid $cmds-g-color-red-400;
+}
+
+.c-highlight-error {
+    color: $cmds-g-color-red-600;
+    border-bottom: 1px dashed $cmds-g-color-red-200;
+}
+
+/**
+ * In-table headings:
+ * Used in some Copy pages.
+ */
+
+.c-table-section-heading {
+    background-color: $cmds-g-color-grey-100;
+    font-weight: 700;
+    padding: rem($cmds-g-spacing-small);
+}
+
+/**
+ * Paragraphs of tables.
+ */
+
+.u-remove-vertical-spacing {
+    p:first-child {
+        margin-top: 0;
+    }
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/**
+ * Flexbox utility classes.
+ * Adding flexbox to grid for equal height components.
+ */
+
+.u-flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.u-flex-grow {
+    display: flex;
+    flex-grow: 1;
+}

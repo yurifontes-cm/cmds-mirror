@@ -205,6 +205,14 @@ module.exports = function (env = 'dev') {
                     test: /\.jsx?$/,
                 },
                 {
+                    test: /\.md$/,
+                    use: 'raw-loader',
+                },
+                {
+                    loader: 'url-loader?limit=2097152', //2MB file limit
+                    test: /\.(gif|png|jpg)$/,
+                },
+                {
                     test: /\.scss$/,
                     use: [
                         MiniCssExtractPlugin.loader,

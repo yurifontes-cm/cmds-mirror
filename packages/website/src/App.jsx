@@ -10,11 +10,22 @@ import {Grid} from '~components/Grid';
 import {Motion} from '~components/Motion';
 import {ExampleKeyControls} from '~components/ExampleKeyControls';
 import {Visibility} from '~components/Visibility';
-import {VoiceAndTone} from '~components/VoiceAndTone';
-import {WritingForUsers} from '~components/WritingForUsers';
+import {VoiceTone} from '~components/VoiceTone';
+import {AcronymsInitialisms} from '~components/AcronymsInitialisms';
+import {AddressingUsers} from '~components/AddressingUsers';
+import {BrandsCompaniesProducts} from '~components/BrandsCompaniesProducts';
 import {Capitalization} from '~components/Capitalization';
+import {DatesTimes} from '~components/DatesTimes';
+import {Errors} from '~components/Errors';
+import {FileExtensions} from '~components/FileExtensions';
+import {Lists} from '~components/Lists';
+import {LogInLogOut} from '~components/LogInLogOut';
+import {Numbers} from '~components/Numbers';
 import {Punctuation} from '~components/Punctuation';
+import {UIElements} from '~components/UIElements';
+import {Validation} from '~components/Validation';
 import {WordList} from '~components/WordList';
+import {WordsPhrases} from '~components/WordsPhrases';
 import {Content} from '~components/Content';
 import {HomeContent} from '~components/HomeContent';
 import {Sidebar} from '~components/Sidebar';
@@ -63,24 +74,68 @@ const App = () => (
                 render={() => <Typography />}
             />
             <Route exact={true}
-                path="/voice"
-                render={() => <VoiceAndTone />}
+                path="/voice-tone"
+                render={() => <VoiceTone />}
             />
             <Route exact={true}
-                path="/writing"
-                render={() => <WritingForUsers />}
+                path="/acronyms"
+                render={() => <AcronymsInitialisms />}
+            />
+            <Route exact={true}
+                path="/addressing-users"
+                render={() => <AddressingUsers />}
+            />
+            <Route exact={true}
+                path="/brands-companies-products"
+                render={() => <BrandsCompaniesProducts />}
             />
             <Route exact={true}
                 path="/capitalization"
                 render={() => <Capitalization />}
             />
             <Route exact={true}
+                path="/dates-times"
+                render={() => <DatesTimes />}
+            />
+            <Route exact={true}
+                path="/errors"
+                render={() => <Errors />}
+            />
+            <Route exact={true}
+                path="/file-extensions"
+                render={() => <FileExtensions />}
+            />
+            <Route exact={true}
+                path="/lists"
+                render={() => <Lists />}
+            />
+            <Route exact={true}
+                path="/log-in-log-out"
+                render={() => <LogInLogOut />}
+            />
+            <Route exact={true}
+                path="/numbers"
+                render={() => <Numbers />}
+            />
+            <Route exact={true}
                 path="/punctuation"
                 render={() => <Punctuation />}
             />
             <Route exact={true}
+                path="/ui-elements"
+                render={() => <UIElements />}
+            />
+            <Route exact={true}
+                path="/validation"
+                render={() => <Validation />}
+            />
+            <Route exact={true}
                 path="/words"
                 render={() => <WordList />}
+            />
+            <Route exact={true}
+                path="/words-phrases"
+                render={() => <WordsPhrases />}
             />
             {docs.map((x, index) => {
                 return (
