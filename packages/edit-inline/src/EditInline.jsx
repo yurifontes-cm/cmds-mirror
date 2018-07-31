@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {Button} from '@cmds/button';
-import {ClickOutside} from '@cmds/click-outside';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
 
 import './EditInline.scss';
 
@@ -267,7 +267,7 @@ class EditInline extends PureComponent {
                         </button>
                     </div>
                 ) : (
-                    <ClickOutside callback={this.clickOutside}>
+                    <ReactClickOutside callback={this.clickOutside}>
                         <div onKeyDown={this.keyControls}>
                             <form {...props}
                                 className="cmds-edit-inline__form"
@@ -324,7 +324,7 @@ class EditInline extends PureComponent {
                                 )}
                             </form>
                         </div>
-                    </ClickOutside>
+                    </ReactClickOutside>
                 )}
             </div>
         );

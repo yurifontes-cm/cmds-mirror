@@ -23,8 +23,8 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/button": "^4.1.0",
-    "@cmds/click-outside": "^2.0.2"
+    "@cm-utils/react-click-outside": "^1.0.0",
+    "@cmds/button": "^4.1.0"
   },
   "peerDependencies": {
     "react": "^16.3.2"
