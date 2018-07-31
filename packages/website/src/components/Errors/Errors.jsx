@@ -19,7 +19,7 @@ class Errors extends PureComponent {
 
                     <Banner appearance="info"
                         className="cmds-spacing--outer-3x-large cmds-spacing--inner-large cmds-spacing--auto-large">
-                        <p>Red text or a red background worries people. For long sentences, they see the color and often don&rsquo;t read the content. If you have to use red, use it sparingly.</p>
+                        Red text or a red background worries people. For long sentences, they see the color and often don&rsquo;t read the content. If you have to use red, use it sparingly.
                     </Banner>
 
                     <hr />

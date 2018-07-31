@@ -22,7 +22,7 @@ class Punctuation extends PureComponent {
 
                     <Banner appearance="info"
                         className="cmds-spacing--outer-3x-large cmds-spacing--auto-large cmds-spacing--inner-large">
-                        <p>These guidelines are for full sentences only. Data in tables and code examples will have their own requirements depending on the situation.</p>
+                        These guidelines are for full sentences only. Data in tables and code examples will have their own requirements depending on the situation.
                     </Banner>
                     <Table>
                         <thead>

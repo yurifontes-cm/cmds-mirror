@@ -37,7 +37,7 @@ class Lists extends PureComponent {
 
                     <Banner appearance="info"
                         className="cmds-spacing--outer-3x-large cmds-spacing--auto-large cmds-spacing--inner-large">
-                        <p>If your content will be localized, avoid lists where an introductory fragment is completed by the list items below it. This can be difficult to translate.</p>
+                        If your content will be localized, avoid lists where an introductory fragment is completed by the list items below it. This can be difficult to translate.
                     </Banner>
                 </div>
 

@@ -17,7 +17,7 @@ class Validation extends PureComponent {
 
                     <Banner appearance="info"
                         className="cmds-spacing--outer-3x-large cmds-spacing--auto-large">
-                        <p>Red text worries people. For long sentences, they see the color and often don&rsquo;t read the content. If you have to use red, use it sparingly, and keep your validation messages short.</p>
+                        Red text worries people. For long sentences, they see the color and often don&rsquo;t read the content. If you have to use red, use it sparingly, and keep your validation messages short.
                     </Banner>
 
                     <hr />
