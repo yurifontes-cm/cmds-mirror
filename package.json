@@ -5,7 +5,7 @@
   "main": "dist/bundle.js",
   "scripts": {
     "coverage": "npm run audit && cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
-    "test": "npm run audit && cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand && cd ./packages/css-global && npm run test",
+    "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand && cd ./packages/css-global && npm run test",
     "prepub": "npm run audit && ./scripts/prepub.sh",
     "preview": "npm run audit && ./scripts/preview.sh",
     "prepub:css": "./scripts/prepubcss.sh",
