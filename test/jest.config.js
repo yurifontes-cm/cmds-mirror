@@ -2,6 +2,7 @@ const cwd = process.cwd();
 
 module.exports = {
     rootDir: cwd,
+    testURL: 'http://localhost',
     preset: 'jest-puppeteer',
     globals: {
         window: true,
