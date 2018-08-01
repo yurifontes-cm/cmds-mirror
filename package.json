@@ -132,7 +132,7 @@
     "identity-obj-proxy": "^3.0.0",
     "jest-canvas-mock": "0.0.4",
     "jest-teamcity-reporter": "^0.8.1",
-    "jsdom": "^11.11.0",
+    "jsdom": "11.11.0",
     "lerna": "^2.11.0",
     "lint-staged": "^5.0.0",
     "minimist": "^1.2.0",
