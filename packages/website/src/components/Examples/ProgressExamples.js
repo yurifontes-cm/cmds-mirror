@@ -38,21 +38,25 @@ class ProgressExamples extends PureComponent {
     }
 
     updateStep = progress => {
+        const {curStep, totalStep} = this.state;
+
         if (progress) {
-            if (this.state.curStep < this.state.totalStep) {
+            if (curStep < totalStep) {
                 this.setState(state => ({curStep: state.curStep + 1}));
             }
-        } else if (this.state.curStep > 0) {
+        } else if (curStep > 0) {
             this.setState(state => ({curStep: state.curStep - 1}));
         }
     };
 
     updateProgress = progress => {
+        const {percent} = this.state;
+
         if (progress) {
-            if (this.state.percent < 100) {
+            if (percent < 100) {
                 this.setState(state => ({percent: state.percent + 16.7}));
             }
-        } else if (this.state.percent > 0.5) {
+        } else if (percent > 0.5) {
             this.setState(state => ({percent: state.percent - 16.7}));
         }
 
@@ -60,7 +64,8 @@ class ProgressExamples extends PureComponent {
     };
 
     render() {
-        const text = `You have completed ${this.state.curStep} of ${this.state.totalStep} actions`;
+        const {curStep, totalStep, percent} = this.state;
+        const text = `You have completed ${curStep} of ${totalStep} actions`;
 
         return (
             <div>
@@ -81,7 +86,7 @@ class ProgressExamples extends PureComponent {
                         <div className="c-codeblock-target">
                             <CodeBlock>
                                 {`<ProgressInner>
-    <Progress percent={this.state.percent}
+    <Progress percent={percent}
         text={text}
     />
     <ProgressButton>
@@ -94,7 +99,7 @@ class ProgressExamples extends PureComponent {
                     </div>
                     <div className="cmds-grid--doc">
                         <ProgressInner>
-                            <Progress percent={this.state.percent}
+                            <Progress percent={percent}
                                 text={text}
                             />
                             <ProgressButton>
@@ -121,7 +126,9 @@ class ProgressExamples extends PureComponent {
                         <div className="c-codeblock-target">
                             <CodeBlock>
                                 {`<ProgressInner>
-    <Progress percent={this.state.percent}
+    <Progress 
+        appearance="line-top"
+        percent={percent}
         text={text}
     />
     <ProgressButton>
@@ -134,14 +141,14 @@ class ProgressExamples extends PureComponent {
                     </div>
                     <div className="cmds-grid--doc">
                         <ProgressInner>
-                            <Progress appearance='line-to'
+                            <Progress appearance="line-top"
                                 percent={percent}
-                                stepMax={stepMax}
-                                stepNow={stepNow}
+                                stepMax={totalStep}
+                                stepNow={curStep}
                             />
                             <ProgressButton>
-                                <button onClick={() => updateProgress(false)}>-5</button>
-                                <button onClick={() => updateProgress(true)}>+5</button>
+                                <button onClick={() => this.updateProgress(false)}>-5</button>
+                                <button onClick={() => this.updateProgress(true)}>+5</button>
                             </ProgressButton>
                         </ProgressInner>
                     </div>
