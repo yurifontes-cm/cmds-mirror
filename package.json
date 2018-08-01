@@ -136,7 +136,7 @@
     "lerna": "^2.11.0",
     "lint-staged": "^5.0.0",
     "minimist": "^1.2.0",
-    "node-sass": "^4.9.0",
+    "node-sass": "4.8.3",
     "postcss-loader": "^2.1.5",
     "prettier": "^1.13.5",
     "prettier-eslint": "^8.2.2",
