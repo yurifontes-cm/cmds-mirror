@@ -127,9 +127,6 @@ const Sidebar = ({docs}) => {
                     <h4 className="cmds-heading-sub-title">Utilities</h4>
                     <ul>
                         <li>
-                            <Link to="/key-controls">Key controls</Link>
-                        </li>
-                        <li>
                             <Link to="/visibility">Visibility</Link>
                         </li>
                     </ul>
