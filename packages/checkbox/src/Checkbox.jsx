@@ -23,10 +23,6 @@ class Checkbox extends PureComponent {
          */
         className: PropTypes.string,
         /**
-         * Allows the user to extend the classes of the container.
-         */
-        containerClassName: PropTypes.string,
-        /**
          * Adds text under a checkbox control to further explain its purpose.
          */
         description: PropTypes.string,
@@ -65,7 +61,11 @@ class Checkbox extends PureComponent {
         /**
          * Display the required star. If `required` prop is true, this prop will be true too.
          */
-        requiredStar: PropTypes.bool,
+        showRequiredStar: PropTypes.bool,
+        /**
+         * Allows the user to extend the classes of the wrapper element.
+         */
+        wrapperClassName: PropTypes.string,
     };
 
     static defaultProps = {
@@ -74,7 +74,6 @@ class Checkbox extends PureComponent {
 
     render() {
         const {
-            containerClassName,
             description,
             disabled,
             errorMessage,
@@ -84,14 +83,15 @@ class Checkbox extends PureComponent {
             isInvalid,
             label,
             required,
-            requiredStar,
+            showRequiredStar,
             type,
+            wrapperClassName,
             ...props
         } = this.props;
 
         const containerClassList = classNames({
             'cmds-checkbox': true,
-        }, containerClassName);
+        }, wrapperClassName);
 
         return (
             <div className={containerClassList}>
@@ -119,7 +119,7 @@ class Checkbox extends PureComponent {
                     >
                         {label}
                     </label>
-                    {Boolean(required || requiredStar) && (
+                    {Boolean(required || showRequiredStar) && (
                         <span className="cmds-input-help-text--error"> *</span>
                     )}
                 </div>
