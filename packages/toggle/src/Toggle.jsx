@@ -4,18 +4,19 @@ import classNames from 'classnames';
 import uuid from 'uuid';
 import './Toggle.scss';
 
-/**
- * Write your component purpose here.
- */
+const isNullOrUndefined = value => value === null || value === undefined;
 
+/**
+ * A toggle with two options. One of the options is always selected and the user can switch between the two options.
+ */
 const inputStates = {
     On: 'On',
     Off: 'Off',
 };
  class Toggle extends PureComponent {
     static propTypes = {
-        /** Adds the checked state */
-        defaultChecked: PropTypes.bool,
+        /** Signals that the toggle is in a checked state. */
+        checked: PropTypes.bool,
         /** customID, otherwise it will randomly generate */
         id: PropTypes.string,
         /** Adds a name to checkbox */
@@ -32,7 +33,7 @@ const inputStates = {
         super(props, context);
 
         this.state = {
-            inputAriaLabel: this.defaultChecked ? inputStates.On : inputStates.Off,
+            inputAriaLabel: this.checked ? inputStates.On : inputStates.Off,
         };
     }
 
@@ -43,9 +44,13 @@ const inputStates = {
     };
 
     render() {
+        const conditionalProps = {
+            ...(!isNullOrUndefined(checked) ? {checked} : {}),
+        };
+
         const {
             children,
-            defaultChecked,
+            checked,
             id,
             inputName,
             title,
@@ -65,6 +70,7 @@ const inputStates = {
                                 type="checkbox"
                                 aria-label={this.state.inputAriaLabel}
                                 onChange={this.updateAriaLabel}
+                                {...conditionalProps}
                             />
                             <label className="c-toggle__label" htmlFor={id}>
                                 <span className="c-toggle__text c-toggle__on">{inputStates.On}</span>

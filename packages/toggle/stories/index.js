@@ -12,7 +12,7 @@ storiesOf('Toggle', module)
   .add('default', () => (
     <form>
       <Toggle
-        defaultChecked="true"
+        checked="true"
         title="Journey"
         inputName="journey-switch"
       />
