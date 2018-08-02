@@ -23,7 +23,7 @@ const ToggleExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Toggle
-  defaultChecked="true"
+  checked="true"
   title="Journey"
   inputName="journey-switch"
 />`}
@@ -32,7 +32,7 @@ const ToggleExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <form>
-                    <Toggle defaultChecked="true"
+                    <Toggle checked="true"
                         inputName="journey-switch"
                         title="Journey"
                     />

@@ -124,7 +124,7 @@ const RadioExamples = () => (
         name="songs-pre-selected"
     />
     <Radio
-        defaultChecked={true}
+        checked={true}
         id="songs-pre-selected_2"
         label="Video Killed the Radio Star 📼"
         name="songs-pre-selected"
@@ -151,7 +151,7 @@ const RadioExamples = () => (
                         name="songs-pre-selected"
                     />
                     <Radio
-                        defaultChecked={true}
+                        checked={true}
                         id="songs-pre-selected_2"
                         label="Video Killed the Radio Star 📼"
                         name="songs-pre-selected"

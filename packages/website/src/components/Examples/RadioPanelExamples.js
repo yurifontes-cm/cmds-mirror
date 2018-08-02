@@ -32,7 +32,7 @@ const RadioPanelExamples = () => (
     </div>
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
         <RadioPanel
-            defaultChecked="true"
+            checked="true"
             groupName="story"
             heading="Heading here"
             id={uuid.v4()}
@@ -77,7 +77,7 @@ const RadioPanelExamples = () => (
                     </div>
                     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
                         <RadioPanel
-                            defaultChecked="true"
+                            checked="true"
                             groupName="story"
                             heading="Heading here"
                             id={uuid.v4()}
@@ -134,7 +134,7 @@ const RadioPanelExamples = () => (
     </div>
     <div className="cmds-grid-12 cmds-grid cmds-grid--fluid cmds-grid__item">
         <RadioPanel
-            defaultChecked="true"
+            checked="true"
             groupName="story"
             heading="11 - 100"
             id={uuid.v4()}
@@ -169,7 +169,7 @@ const RadioPanelExamples = () => (
                     </div>
                     <div className="cmds-grid-12 cmds-grid cmds-grid--fluid cmds-grid__item">
                         <RadioPanel
-                            defaultChecked="true"
+                            checked="true"
                             groupName="story"
                             heading="11 - 100"
                             id={uuid.v4()}

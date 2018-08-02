@@ -15,7 +15,7 @@ const inputStates = {
 };
  class Toggle extends PureComponent {
     static propTypes = {
-        /** Adds the checked state */
+        /** Signals that the toggle is in a checked state. */
         checked: PropTypes.bool,
         /** customID, otherwise it will randomly generate */
         id: PropTypes.string,
