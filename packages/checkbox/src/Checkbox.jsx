@@ -62,10 +62,6 @@ class Checkbox extends PureComponent {
          * Display the required star. If `required` prop is true, this prop will be true too.
          */
         showRequiredStar: PropTypes.bool,
-        /**
-         * Allows the user to extend the classes of the wrapper element.
-         */
-        wrapperClassName: PropTypes.string,
     };
 
     static defaultProps = {
@@ -74,6 +70,7 @@ class Checkbox extends PureComponent {
 
     render() {
         const {
+            className,
             description,
             disabled,
             errorMessage,
@@ -85,25 +82,23 @@ class Checkbox extends PureComponent {
             required,
             showRequiredStar,
             type,
-            wrapperClassName,
             ...props
         } = this.props;
 
-        const containerClassList = classNames({
-            'cmds-checkbox': true,
-        }, wrapperClassName);
-
         return (
-            <div className={containerClassList}>
+            <div className="cmds-checkbox">
                 <div className="cmds-checkbox__inner">
                     <input
                         aria-describedby={description || isInvalid ? `${id}-helper` : null}
                         aria-invalid={isInvalid || null}
                         aria-required={required}
-                        className={classNames({
-                            'cmds-checkbox-control': true,
-                            'is-invalid': isInvalid,
-                        })}
+                        className={classNames(
+                            {
+                                'cmds-checkbox-control': true,
+                                'is-invalid': isInvalid,
+                            },
+                            className
+                        )}
                         disabled={disabled}
                         id={id}
                         required={required}
