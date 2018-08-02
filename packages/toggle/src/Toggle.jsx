@@ -15,7 +15,7 @@ const inputStates = {
  class Toggle extends PureComponent {
     static propTypes = {
         /** Adds the checked state */
-        defaultChecked: PropTypes.bool,
+        checked: PropTypes.bool,
         /** customID, otherwise it will randomly generate */
         id: PropTypes.string,
         /** Adds a name to checkbox */
@@ -32,7 +32,7 @@ const inputStates = {
         super(props, context);
 
         this.state = {
-            inputAriaLabel: this.defaultChecked ? inputStates.On : inputStates.Off,
+            inputAriaLabel: this.checked ? inputStates.On : inputStates.Off,
         };
     }
 
@@ -45,7 +45,7 @@ const inputStates = {
     render() {
         const {
             children,
-            defaultChecked,
+            checked,
             id,
             inputName,
             title,
