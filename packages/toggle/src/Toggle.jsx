@@ -6,13 +6,14 @@ import './Toggle.scss';
 
 const isNullOrUndefined = value => value === null || value === undefined;
 
-/**
- * A toggle with two options. One of the options is always selected and the user can switch between the two options.
- */
 const inputStates = {
     On: 'On',
     Off: 'Off',
 };
+
+/**
+ * A toggle with two options. One of the options is always selected and the user can switch between the two options.
+ */
  class Toggle extends PureComponent {
     static propTypes = {
         /** Signals that the toggle is in a checked state. */
