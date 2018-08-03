@@ -1,3 +1,7 @@
+#### 4.0.0 (3 Aug 2018)
+* Remove ability to extend the component’s wrapper. `className` can still be used to extend the classes of the checkbox input itself.
+* Rename `requiredStar` to `showRequiredStar`.
+
 #### 2.0.0 (11 Jan 2018)
 * CSS dependencies updated.
 
