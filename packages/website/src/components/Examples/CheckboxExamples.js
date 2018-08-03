@@ -245,7 +245,7 @@ const CheckboxExamples = () => (
                     id="required-star"
                     type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
-                    <h3 className="doc-h3">required: false, but requiredStar: true</h3>
+                    <h3 className="doc-h3">required: false, but showRequiredStar: true</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
                             htmlFor="required-star">
@@ -260,7 +260,7 @@ const CheckboxExamples = () => (
     id="description"
     label="Chocolate"
     required={false}
-    requiredStar={true}
+    showRequiredStar={true}
 />`}
                     </CodeBlock>
                 </div>
@@ -271,7 +271,7 @@ const CheckboxExamples = () => (
                     id="description"
                     label="Chocolate"
                     required={false}
-                    requiredStar={true}
+                    showRequiredStar={true}
                 />
             </div>
         </div>

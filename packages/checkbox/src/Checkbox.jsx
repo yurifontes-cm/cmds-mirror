@@ -23,10 +23,6 @@ class Checkbox extends PureComponent {
          */
         className: PropTypes.string,
         /**
-         * Allows the user to extend the classes of the container.
-         */
-        containerClassName: PropTypes.string,
-        /**
          * Adds text under a checkbox control to further explain its purpose.
          */
         description: PropTypes.string,
@@ -65,7 +61,7 @@ class Checkbox extends PureComponent {
         /**
          * Display the required star. If `required` prop is true, this prop will be true too.
          */
-        requiredStar: PropTypes.bool,
+        showRequiredStar: PropTypes.bool,
     };
 
     static defaultProps = {
@@ -74,7 +70,7 @@ class Checkbox extends PureComponent {
 
     render() {
         const {
-            containerClassName,
+            className,
             description,
             disabled,
             errorMessage,
@@ -84,26 +80,25 @@ class Checkbox extends PureComponent {
             isInvalid,
             label,
             required,
-            requiredStar,
+            showRequiredStar,
             type,
             ...props
         } = this.props;
 
-        const containerClassList = classNames({
-            'cmds-checkbox': true,
-        }, containerClassName);
-
         return (
-            <div className={containerClassList}>
+            <div className="cmds-checkbox">
                 <div className="cmds-checkbox__inner">
                     <input
                         aria-describedby={description || isInvalid ? `${id}-helper` : null}
                         aria-invalid={isInvalid || null}
                         aria-required={required}
-                        className={classNames({
-                            'cmds-checkbox-control': true,
-                            'is-invalid': isInvalid,
-                        })}
+                        className={classNames(
+                            {
+                                'cmds-checkbox-control': true,
+                                'is-invalid': isInvalid,
+                            },
+                            className
+                        )}
                         disabled={disabled}
                         id={id}
                         required={required}
@@ -119,7 +114,7 @@ class Checkbox extends PureComponent {
                     >
                         {label}
                     </label>
-                    {Boolean(required || requiredStar) && (
+                    {Boolean(required || showRequiredStar) && (
                         <span className="cmds-input-help-text--error"> *</span>
                     )}
                 </div>
