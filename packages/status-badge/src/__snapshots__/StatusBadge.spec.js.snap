@@ -26,28 +26,25 @@ exports[`StatusBadge should show result and status 1`] = `
 
 exports[`StatusBadge should show status and value 1`] = `
 <strong
-  className="cmds-status-badge cmds-status-badge--positive"
+  className="cmds-status-badge cmds-status-badge--positive cmds-status-badge--empty"
 >
-  <span
-    aria-hidden="true"
-    className="cmds-status-badge__inner"
+  <t
+    cssControlled={true}
+    id="help-tip"
+    position="right-middle"
   >
     <span
-      className="cmds-g-visuallyhidden"
-    >
-      positive
-       change
-    </span>
-    <span
       aria-hidden="true"
+      className="cmds-status-badge__inner"
     >
-      —
+      <span>
+        —
+      </span>
     </span>
-    <span>
-      3.5
-      %
-    </span>
-  </span>
+    <div>
+      Not enough data to compare
+    </div>
+  </t>
 </strong>
 `;
 
