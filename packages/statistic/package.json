@@ -28,7 +28,7 @@
     "prop-types": "^15.6.1"
   },
   "devDependencies": {
-    "@cmds/css-internal": "*",
+    "@cmds/css-internal": "*"
   },
   "peerDependencies": {
     "react": "^16.3.2"
