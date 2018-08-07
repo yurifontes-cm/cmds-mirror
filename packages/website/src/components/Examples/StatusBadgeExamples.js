@@ -44,12 +44,12 @@ const StatusBadgeExamples = () => (
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {'<StatusBadge value="0.0" />'}
+                        {'<StatusBadge badgeValue={0.0} />'}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <StatusBadge value="0.0" />
+                <StatusBadge badgeValue={0.0} />
             </div>
         </div>
         <div>
@@ -129,18 +129,18 @@ const StatusBadgeExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<StatusBadge
+    badgeValue={16.4}
     result="growth"
     status="positive"
-    value="16.4"
 />`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
                 <StatusBadge
+                    badgeValue={16.4}
                     result="growth"
                     status="positive"
-                    value="16.4"
                 />
             </div>
         </div>
@@ -161,18 +161,18 @@ const StatusBadgeExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<StatusBadge
+    badgeValue={32.99}
     result="reduction"
     status="positive"
-    value="32.99"
 />`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
                 <StatusBadge
+                    badgeValue={32.99}
                     result="reduction"
                     status="positive"
-                    value="32.99"
                 />
             </div>
         </div>
@@ -253,18 +253,18 @@ const StatusBadgeExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<StatusBadge
+    badgeValue={24.6}
     result="growth"
     status="negative"
-    value="24.6"
 />`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
                 <StatusBadge
+                    badgeValue={24.6}
                     result="growth"
                     status="negative"
-                    value="24.6"
                 />
             </div>
         </div>
@@ -285,18 +285,18 @@ const StatusBadgeExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<StatusBadge
+    badgeValue={8.6}
     result="reduction"
     status="negative"
-    value="8.6"
 />`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
                 <StatusBadge
+                    badgeValue={8.6}
                     result="reduction"
                     status="negative"
-                    value="8.6"
                 />
             </div>
         </div>
