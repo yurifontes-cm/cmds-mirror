@@ -139,9 +139,9 @@ class Statistic extends PureComponent {
                     {
                         statusBadgeStatus ?
                             <StatusBadge
+                                badgeValue={statusBadgeValue}
                                 result={statusBadgeResult}
                                 status={statusBadgeStatus}
-                                value={statusBadgeValue}
                             /> : null
                     }
                 </div>
