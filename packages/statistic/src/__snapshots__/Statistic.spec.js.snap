@@ -73,9 +73,9 @@ exports[`Statistic should render with Status badge 1`] = `
         21%
       </span>
       <t
+        badgeValue={4}
         result="reduction"
         status="positive"
-        value={4}
       >
         <strong
           className="cmds-status-badge cmds-status-badge--positive"
