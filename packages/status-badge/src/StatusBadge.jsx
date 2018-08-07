@@ -27,6 +27,10 @@ const formatValue = num => (Math.abs(num)).toFixed(1);
 class StatusBadge extends PureComponent {
     static propTypes = {
         /**
+         * The value of the growth or reduction, if any.
+         */
+        badgeValue: PropTypes.number,
+        /**
          * What type of change the result suggests.
          */
         result: PropTypes.oneOf([
@@ -41,10 +45,6 @@ class StatusBadge extends PureComponent {
             'neutral',
             'positive',
         ]),
-        /**
-         * The value of the growth or reduction, if any.
-         */
-        value: PropTypes.number,
     };
 
     static defaultProps = {
@@ -53,12 +53,12 @@ class StatusBadge extends PureComponent {
 
     render() {
         const {
+            badgeValue,
             result = 'neutral',
             status,
-            value,
         } = this.props;
 
-        const valueDefined = !isNil(value);
+        const valueDefined = !isNil(badgeValue);
 
         return (
             <strong
@@ -74,7 +74,7 @@ class StatusBadge extends PureComponent {
                     >
                         <span className="cmds-g-visuallyhidden">{CHANGE_TEXT[status]} change</span>
                         <span aria-hidden="true">{STATUS_SYMBOL[result]}</span>
-                        <span>{formatValue(value)}%</span>
+                        <span>{formatValue(badgeValue)}%</span>
                     </span>
                 ) : (
                     <Tooltip
