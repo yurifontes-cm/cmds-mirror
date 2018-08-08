@@ -46,12 +46,14 @@ class Statistic extends PureComponent {
          */
         statusBadgeResult: PropTypes.oneOf([
             'growth',
+            'neutral',
             'reduction',
         ]),
         /**
          * What type of change the Status badge result suggests.
          */
         statusBadgeStatus: PropTypes.oneOf([
+            'empty',
             'negative',
             'neutral',
             'positive',
