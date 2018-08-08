@@ -202,9 +202,9 @@ class ActivityGauge extends PureComponent {
                                             {percentageValue(valuePercentage, true)}
                                         </span>
                                         <StatusBadge
+                                            badgeValue={statusBadgeValue}
                                             result={statusBadgeResult}
                                             status={statusBadgeStatus}
-                                            value={statusBadgeValue}
                                         />
                                     </div>
                                     <div>

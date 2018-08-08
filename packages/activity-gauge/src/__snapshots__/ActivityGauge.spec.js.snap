@@ -173,9 +173,9 @@ exports[`ActivityGauge should render with props 1`] = `
                   50%
                 </span>
                 <t
+                  badgeValue={4.99}
                   result="reduction"
                   status="positive"
-                  value={4.99}
                 >
                   <strong
                     className="cmds-status-badge cmds-status-badge--positive"
