@@ -21,13 +21,13 @@
     padding: rem(4);
 }
 
-.cmds-status-badge--empty .cmds-status-badge__inner {
-    justify-content: center;
-}
-
-.cmds-status-badge--neutral .cmds-status-badge__inner {
+.cmds-status-badge__inner {
     background-color: $cmds-g-color-grey-200;
     color: $cmds-g-color-grey-900;
+}
+
+.cmds-status-badge--empty .cmds-status-badge__inner {
+    justify-content: center;
 }
 
 .cmds-status-badge--negative .cmds-status-badge__inner {

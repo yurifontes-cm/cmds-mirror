@@ -35,12 +35,14 @@ class StatusBadge extends PureComponent {
          */
         result: PropTypes.oneOf([
             'growth',
+            'neutral',
             'reduction',
         ]),
         /**
          * What type of change the result suggests.
          */
         status: PropTypes.oneOf([
+            'empty',
             'negative',
             'neutral',
             'positive',
@@ -48,13 +50,14 @@ class StatusBadge extends PureComponent {
     };
 
     static defaultProps = {
-        status: 'neutral',
+        result: 'neutral',
+        status: 'empty',
     };
 
     render() {
         const {
             badgeValue,
-            result = 'neutral',
+            result,
             status,
         } = this.props;
 
@@ -65,7 +68,7 @@ class StatusBadge extends PureComponent {
                 className={classNames({
                     'cmds-status-badge': true,
                     [`cmds-status-badge--${status}`]: true,
-                    'cmds-status-badge--empty': !valueDefined,
+                    'cmds-status-badge--empty': !valueDefined && ({status} !== 'empty'),
                 })}
             >
                 {valueDefined ? (
