@@ -50,7 +50,7 @@ exports[`StatusBadge should show status and value 1`] = `
 
 exports[`StatusBadge should work 1`] = `
 <strong
-  className="cmds-status-badge cmds-status-badge--neutral cmds-status-badge--empty"
+  className="cmds-status-badge cmds-status-badge--empty"
 >
   <t
     cssControlled={true}
