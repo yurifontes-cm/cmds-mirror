@@ -1,4 +1,4 @@
-#### 1.2.0 (7 Aug 2018)
+#### 1.2.0 (8 Aug 2018)
 * Add new `neutral` value for `statusBadgeResult` property.
 * Add new `empty` value for `statusBadgeStatus` property.
 
