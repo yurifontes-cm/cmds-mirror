@@ -127,9 +127,9 @@ const TableExamples = () => (
                 <Table>
                     <thead>
                         <tr>
-                            <Th widthValue={30} widthUnit="%">Table heading, 30%</Th>
-                            <Th widthValue={250} widthUnit="px">Table heading, 250px</Th>
-                            <Th widthValue={10} widthUnit="rem">Table heading, 10rem</Th>
+                            <Th width="30%">Table heading, 30%</Th>
+                            <Th width="250px">Table heading, 250px</Th>
+                            <Th width="10rem">Table heading, 10rem</Th>
                         </tr>
                     </thead>
                     <tbody>
