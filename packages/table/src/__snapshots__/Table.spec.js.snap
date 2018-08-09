@@ -14,6 +14,11 @@ exports[`Table should render 1`] = `
           <th
             className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
             scope="col"
+            style={
+              Object {
+                "width": "undefined",
+              }
+            }
           >
             Table heading
           </th>
@@ -25,6 +30,11 @@ exports[`Table should render 1`] = `
           <th
             className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
             scope="col"
+            style={
+              Object {
+                "width": "undefined",
+              }
+            }
           >
             Table heading
           </th>
@@ -36,6 +46,11 @@ exports[`Table should render 1`] = `
           <th
             className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
             scope="col"
+            style={
+              Object {
+                "width": "undefined",
+              }
+            }
           >
             Table heading
           </th>
@@ -158,6 +173,11 @@ exports[`Table should render all table cells with correct alignment if \`textAli
           <th
             className="cmds-th cmds-th--text-align-left cmds-th--vertical-align-top"
             scope="col"
+            style={
+              Object {
+                "width": "undefined",
+              }
+            }
           >
             Table heading
           </th>
@@ -169,6 +189,11 @@ exports[`Table should render all table cells with correct alignment if \`textAli
           <th
             className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
             scope="col"
+            style={
+              Object {
+                "width": "undefined",
+              }
+            }
           >
             Table heading
           </th>
@@ -180,6 +205,11 @@ exports[`Table should render all table cells with correct alignment if \`textAli
           <th
             className="cmds-th cmds-th--text-align-right cmds-th--vertical-align-top"
             scope="col"
+            style={
+              Object {
+                "width": "undefined",
+              }
+            }
           >
             Table heading
           </th>
@@ -302,6 +332,11 @@ exports[`Table should render content of table cells vertically centred if \`vert
           <th
             className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
             scope="col"
+            style={
+              Object {
+                "width": "undefined",
+              }
+            }
           >
             Table heading
           </th>
@@ -313,6 +348,11 @@ exports[`Table should render content of table cells vertically centred if \`vert
           <th
             className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
             scope="col"
+            style={
+              Object {
+                "width": "undefined",
+              }
+            }
           >
             Table heading
           </th>
@@ -324,6 +364,11 @@ exports[`Table should render content of table cells vertically centred if \`vert
           <th
             className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
             scope="col"
+            style={
+              Object {
+                "width": "undefined",
+              }
+            }
           >
             Table heading
           </th>
@@ -478,6 +523,11 @@ exports[`Table should render table headers left aligned if \`textAlign\` value o
           <th
             className="cmds-th cmds-th--text-align-left cmds-th--vertical-align-top"
             scope="col"
+            style={
+              Object {
+                "width": "undefined",
+              }
+            }
           >
             Table heading
           </th>
@@ -489,6 +539,11 @@ exports[`Table should render table headers left aligned if \`textAlign\` value o
           <th
             className="cmds-th cmds-th--text-align-left cmds-th--vertical-align-top"
             scope="col"
+            style={
+              Object {
+                "width": "undefined",
+              }
+            }
           >
             Table heading
           </th>
@@ -500,8 +555,175 @@ exports[`Table should render table headers left aligned if \`textAlign\` value o
           <th
             className="cmds-th cmds-th--text-align-left cmds-th--vertical-align-top"
             scope="col"
+            style={
+              Object {
+                "width": "undefined",
+              }
+            }
           >
             Table heading
+          </th>
+        </Th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+      </tr>
+      <tr>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+      </tr>
+      <tr>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+      </tr>
+    </tbody>
+  </table>
+</Table>
+`;
+
+exports[`Table should render table headers with fixed widths 1`] = `
+<Table>
+  <table
+    className="cmds-table"
+  >
+    <thead>
+      <tr>
+        <Th
+          textAlign="center"
+          verticalAlign="top"
+          width="30%"
+        >
+          <th
+            className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
+            scope="col"
+            style={
+              Object {
+                "width": "30%",
+              }
+            }
+          >
+            Table heading, 30%
+          </th>
+        </Th>
+        <Th
+          textAlign="center"
+          verticalAlign="top"
+          width="250px"
+        >
+          <th
+            className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
+            scope="col"
+            style={
+              Object {
+                "width": "250px",
+              }
+            }
+          >
+            Table heading, 250px
+          </th>
+        </Th>
+        <Th
+          textAlign="center"
+          verticalAlign="top"
+          width="10rem"
+        >
+          <th
+            className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
+            scope="col"
+            style={
+              Object {
+                "width": "10rem",
+              }
+            }
+          >
+            Table heading, 10rem
           </th>
         </Th>
       </tr>

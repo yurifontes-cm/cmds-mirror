@@ -8,7 +8,7 @@ import {Table, Th, Td} from '../src/index.js';
 
 storiesOf('Table', module)
     .add('Default', () => (
-        <Table onClick={action('clicked')}>
+        <Table>
             <thead>
                 <tr>
                     <Th>Table heading</Th>
@@ -35,8 +35,36 @@ storiesOf('Table', module)
             </tbody>
         </Table>
     ))
+    .add('Fixed headers', () => (
+        <Table>
+            <thead>
+                <tr>
+                    <Th width="30%">Table heading, 30%</Th>
+                    <Th width="250px">Table heading, 250px</Th>
+                    <Th width="10rem">Table heading, 10rem</Th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <Td>Table data cell</Td>
+                    <Td>Table data cell</Td>
+                    <Td>Table data cell</Td>
+                </tr>
+                <tr>
+                    <Td>Table data cell</Td>
+                    <Td>Table data cell</Td>
+                    <Td>Table data cell</Td>
+                </tr>
+                <tr>
+                    <Td>Table data cell</Td>
+                    <Td>Table data cell</Td>
+                    <Td>Table data cell</Td>
+                </tr>
+            </tbody>
+        </Table>
+    ))
     .add('left-aligned headers', () => (
-        <Table onClick={action('clicked')}>
+        <Table>
             <thead>
                 <tr>
                     <Th textAlign="left">Table heading</Th>
@@ -64,7 +92,7 @@ storiesOf('Table', module)
         </Table>
     ))
     .add('all text centered', () => (
-        <Table onClick={action('clicked')}>
+        <Table>
             <thead>
                 <tr>
                     <Th textAlign="center">Table heading</Th>
@@ -92,7 +120,7 @@ storiesOf('Table', module)
         </Table>
     ))
     .add('symmetrical appearance', () => (
-        <Table onClick={action('clicked')}>
+        <Table>
             <thead>
                 <tr>
                     <Th textAlign="left">Table heading</Th>
@@ -120,7 +148,7 @@ storiesOf('Table', module)
         </Table>
     ))
     .add('large amount of text', () => (
-        <Table onClick={action('clicked')}>
+        <Table>
             <thead>
                 <tr>
                     <Th>Table heading</Th>
@@ -166,7 +194,7 @@ storiesOf('Table', module)
         </Table>
     ))
     .add('vertical alignment middle', () => (
-        <Table onClick={action('clicked')}>
+        <Table>
             <thead>
                 <tr>
                     <Th>Table heading</Th>

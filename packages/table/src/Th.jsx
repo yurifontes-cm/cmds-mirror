@@ -20,6 +20,10 @@ class Th extends PureComponent {
          * Vertical alignment of text in a table header cell. The default is **top**.
          */
         verticalAlign: PropTypes.string,
+        /**
+         * A fixed width for the table cell.
+         */
+        width: PropTypes.string,
     };
 
     static defaultProps = {
@@ -33,6 +37,7 @@ class Th extends PureComponent {
             className,
             textAlign,
             verticalAlign,
+            width,
             ...props
         } = this.props;
 
@@ -42,10 +47,15 @@ class Th extends PureComponent {
             [`cmds-th--vertical-align-${verticalAlign}`]: true,
         }, className);
 
+        const cellWidth = {
+            width: `${width}`
+        };
+
         return (
             <th
                 className={classList}
                 scope="col"
+                style={cellWidth}
                 {...props}
             >
                 {children}
