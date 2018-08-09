@@ -1,4 +1,4 @@
-#### 2.0.0 (8 Aug 2018)
+#### 2.0.0 (9 Aug 2018)
 * Reduce the number of different chart colors.
 * Update the order in which the chart colors appear.
 
