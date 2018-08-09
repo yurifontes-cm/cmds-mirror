@@ -1,3 +1,7 @@
+#### 2.0.0 (8 Aug 2018)
+* Reduce the number of different chart colors.
+* Update the order in which the chart colors appear.
+
 #### 1.0.1 (12 Jun 2018)
 * Remove child prop.
 
