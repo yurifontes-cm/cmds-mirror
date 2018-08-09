@@ -38,6 +38,39 @@ describe('Table', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
+    it('should render table headers with fixed widths', () => {
+        const wrapper = mount(
+            <Table>
+                <thead>
+                    <tr>
+                        <Th widthValue={30} widthUnit="%">Table heading, 30%</Th>
+                        <Th widthValue={250} widthUnit="px">Table heading, 250px</Th>
+                        <Th widthValue={10} widthUnit="rem">Table heading, 10rem</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <Td>Table data cell</Td>
+                        <Td>Table data cell</Td>
+                        <Td>Table data cell</Td>
+                    </tr>
+                    <tr>
+                        <Td>Table data cell</Td>
+                        <Td>Table data cell</Td>
+                        <Td>Table data cell</Td>
+                    </tr>
+                    <tr>
+                        <Td>Table data cell</Td>
+                        <Td>Table data cell</Td>
+                        <Td>Table data cell</Td>
+                    </tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
     it('should render table headers left aligned if `textAlign` value on `Th` is `left`', () => {
         const wrapper = mount(
             <Table>

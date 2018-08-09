@@ -667,3 +667,168 @@ exports[`Table should render table headers left aligned if \`textAlign\` value o
   </table>
 </Table>
 `;
+
+exports[`Table should render table headers with fixed widths 1`] = `
+<Table>
+  <table
+    className="cmds-table"
+  >
+    <thead>
+      <tr>
+        <Th
+          textAlign="center"
+          verticalAlign="top"
+          widthUnit="%"
+          widthValue={30}
+        >
+          <th
+            className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
+            scope="col"
+            style={
+              Object {
+                "width": "30%",
+              }
+            }
+          >
+            Table heading, 30%
+          </th>
+        </Th>
+        <Th
+          textAlign="center"
+          verticalAlign="top"
+          widthUnit="px"
+          widthValue={250}
+        >
+          <th
+            className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
+            scope="col"
+            style={
+              Object {
+                "width": "250px",
+              }
+            }
+          >
+            Table heading, 250px
+          </th>
+        </Th>
+        <Th
+          textAlign="center"
+          verticalAlign="top"
+          widthUnit="rem"
+          widthValue={10}
+        >
+          <th
+            className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
+            scope="col"
+            style={
+              Object {
+                "width": "10rem",
+              }
+            }
+          >
+            Table heading, 10rem
+          </th>
+        </Th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+      </tr>
+      <tr>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+      </tr>
+      <tr>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+        <Td
+          textAlign="left"
+          verticalAlign="top"
+        >
+          <td
+            className="cmds-td cmds-td--text-align-left cmds-td--vertical-align-top"
+          >
+            Table data cell
+          </td>
+        </Td>
+      </tr>
+    </tbody>
+  </table>
+</Table>
+`;

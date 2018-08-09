@@ -78,7 +78,80 @@ const TableExamples = () => (
                 </Table>
             </div>
         </div>
-
+        <div>
+            <div className="doc-o-container">
+                <input className="c-codeblock-action"
+                    id="fixed-width"
+                    type="checkbox" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Fixed table header widths</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="fixed-width">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Table>
+    <thead>
+        <tr>
+            <Th widthValue={30} widthUnit="%">Table heading, 30%</Th>
+            <Th widthValue={250} widthUnit="px">Table heading, 250px</Th>
+            <Th widthValue={10} widthUnit="rem">Table heading, 10rem</Th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <Td>Table data cell</Td>
+            <Td>Table data cell</Td>
+            <Td>Table data cell</Td>
+        </tr>
+        <tr>
+            <Td>Table data cell</Td>
+            <Td>Table data cell</Td>
+            <Td>Table data cell</Td>
+        </tr>
+        <tr>
+            <Td>Table data cell</Td>
+            <Td>Table data cell</Td>
+            <Td>Table data cell</Td>
+        </tr>
+    </tbody>
+</Table>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Table>
+                    <thead>
+                        <tr>
+                            <Th widthValue={30} widthUnit="%">Table heading, 30%</Th>
+                            <Th widthValue={250} widthUnit="px">Table heading, 250px</Th>
+                            <Th widthValue={10} widthUnit="rem">Table heading, 10rem</Th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <Td>Table data cell</Td>
+                            <Td>Table data cell</Td>
+                            <Td>Table data cell</Td>
+                        </tr>
+                        <tr>
+                            <Td>Table data cell</Td>
+                            <Td>Table data cell</Td>
+                            <Td>Table data cell</Td>
+                        </tr>
+                        <tr>
+                            <Td>Table data cell</Td>
+                            <Td>Table data cell</Td>
+                            <Td>Table data cell</Td>
+                        </tr>
+                    </tbody>
+                </Table>
+            </div>
+        </div>
         <div>
             <div className="doc-o-container">
                 <input className="c-codeblock-action"

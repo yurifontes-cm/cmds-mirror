@@ -17,6 +17,16 @@ import './Table.scss';
  * * center
  * * right
  *
+ * The **Th** component allows for a fixed width to be specified for the corresponding column, using `widthValue` as a number:
+ *
+ * ```html
+ * <Th widthValue={10} widthUnit="rem">Table heading</Th>
+ * ```
+ *
+ * The property `widthUnit` can take one of the following values:
+ * * `%` (percent)
+ * * `px` (pixels)
+ * * `rem`
  */
 
 class Table extends PureComponent {
