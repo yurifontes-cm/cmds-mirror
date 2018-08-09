@@ -49,7 +49,7 @@ exports[`BarChart should render 1`] = `
       key="b"
     >
       <span
-        className="cmds-bar-chart__item-value cmds-bar-chart__item-value--grey-900"
+        className="cmds-bar-chart__item-value cmds-bar-chart__item-value--blue-500"
         style={
           Object {
             "transform": "scaleX(0.8)",
@@ -62,7 +62,7 @@ exports[`BarChart should render 1`] = `
       key="c"
     >
       <span
-        className="cmds-bar-chart__item-value cmds-bar-chart__item-value--orange-400"
+        className="cmds-bar-chart__item-value cmds-bar-chart__item-value--grey-900"
         style={
           Object {
             "transform": "scaleX(0.05)",
@@ -75,7 +75,7 @@ exports[`BarChart should render 1`] = `
       key="d"
     >
       <span
-        className="cmds-bar-chart__item-value cmds-bar-chart__item-value--blue-500"
+        className="cmds-bar-chart__item-value cmds-bar-chart__item-value--orange-400"
         style={
           Object {
             "transform": "scaleX(0.23)",

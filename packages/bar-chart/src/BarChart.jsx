@@ -5,11 +5,9 @@ import './BarChart.scss';
 
 const colourMap = Object.freeze([
     'green-300',
+    'blue-500',
     'grey-900',
     'orange-400',
-    'blue-500',
-    'red-400',
-    'grey-800',
 ]);
 
 /**
