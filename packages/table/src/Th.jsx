@@ -17,21 +17,13 @@ class Th extends PureComponent {
          */
         textAlign: PropTypes.string,
         /**
-         * The unit of `widthValue`.
-         */
-        widthUnit: PropTypes.oneOf([
-            '%',
-            'px',
-            'rem',
-        ]),
-        /**
-         * A fixed width for the table cell. Use `widthUnit` to specify the unit.
-         */
-        widthValue: PropTypes.number,
-        /**
          * Vertical alignment of text in a table header cell. The default is **top**.
          */
         verticalAlign: PropTypes.string,
+        /**
+         * A fixed width for the table cell.
+         */
+        width: PropTypes.string,
     };
 
     static defaultProps = {
@@ -44,9 +36,8 @@ class Th extends PureComponent {
             children,
             className,
             textAlign,
-            widthUnit,
-            widthValue,
             verticalAlign,
+            width,
             ...props
         } = this.props;
 
@@ -57,7 +48,7 @@ class Th extends PureComponent {
         }, className);
 
         const cellWidth = {
-            width: `${widthValue}` + `${widthUnit}`
+            width: `${width}`
         };
 
         return (

@@ -16,7 +16,7 @@ exports[`Table should render 1`] = `
             scope="col"
             style={
               Object {
-                "width": "undefinedundefined",
+                "width": "undefined",
               }
             }
           >
@@ -32,7 +32,7 @@ exports[`Table should render 1`] = `
             scope="col"
             style={
               Object {
-                "width": "undefinedundefined",
+                "width": "undefined",
               }
             }
           >
@@ -48,7 +48,7 @@ exports[`Table should render 1`] = `
             scope="col"
             style={
               Object {
-                "width": "undefinedundefined",
+                "width": "undefined",
               }
             }
           >
@@ -175,7 +175,7 @@ exports[`Table should render all table cells with correct alignment if \`textAli
             scope="col"
             style={
               Object {
-                "width": "undefinedundefined",
+                "width": "undefined",
               }
             }
           >
@@ -191,7 +191,7 @@ exports[`Table should render all table cells with correct alignment if \`textAli
             scope="col"
             style={
               Object {
-                "width": "undefinedundefined",
+                "width": "undefined",
               }
             }
           >
@@ -207,7 +207,7 @@ exports[`Table should render all table cells with correct alignment if \`textAli
             scope="col"
             style={
               Object {
-                "width": "undefinedundefined",
+                "width": "undefined",
               }
             }
           >
@@ -334,7 +334,7 @@ exports[`Table should render content of table cells vertically centred if \`vert
             scope="col"
             style={
               Object {
-                "width": "undefinedundefined",
+                "width": "undefined",
               }
             }
           >
@@ -350,7 +350,7 @@ exports[`Table should render content of table cells vertically centred if \`vert
             scope="col"
             style={
               Object {
-                "width": "undefinedundefined",
+                "width": "undefined",
               }
             }
           >
@@ -366,7 +366,7 @@ exports[`Table should render content of table cells vertically centred if \`vert
             scope="col"
             style={
               Object {
-                "width": "undefinedundefined",
+                "width": "undefined",
               }
             }
           >
@@ -525,7 +525,7 @@ exports[`Table should render table headers left aligned if \`textAlign\` value o
             scope="col"
             style={
               Object {
-                "width": "undefinedundefined",
+                "width": "undefined",
               }
             }
           >
@@ -541,7 +541,7 @@ exports[`Table should render table headers left aligned if \`textAlign\` value o
             scope="col"
             style={
               Object {
-                "width": "undefinedundefined",
+                "width": "undefined",
               }
             }
           >
@@ -557,7 +557,7 @@ exports[`Table should render table headers left aligned if \`textAlign\` value o
             scope="col"
             style={
               Object {
-                "width": "undefinedundefined",
+                "width": "undefined",
               }
             }
           >
@@ -678,8 +678,7 @@ exports[`Table should render table headers with fixed widths 1`] = `
         <Th
           textAlign="center"
           verticalAlign="top"
-          widthUnit="%"
-          widthValue={30}
+          width="30%"
         >
           <th
             className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
@@ -696,8 +695,7 @@ exports[`Table should render table headers with fixed widths 1`] = `
         <Th
           textAlign="center"
           verticalAlign="top"
-          widthUnit="px"
-          widthValue={250}
+          width="250px"
         >
           <th
             className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
@@ -714,8 +712,7 @@ exports[`Table should render table headers with fixed widths 1`] = `
         <Th
           textAlign="center"
           verticalAlign="top"
-          widthUnit="rem"
-          widthValue={10}
+          width="10rem"
         >
           <th
             className="cmds-th cmds-th--text-align-center cmds-th--vertical-align-top"
