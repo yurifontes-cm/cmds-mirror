@@ -7,7 +7,7 @@ class DownloadIcon extends PureComponent {
         const {color = 'currentColor'} = this.props;
 
         return (
-            <Icon viewBox="0 0 10 14"
+            <Icon viewBox="0 0 12 14"
                 {...this.props}
             >
                 <path
