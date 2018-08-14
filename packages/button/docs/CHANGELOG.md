@@ -1,3 +1,6 @@
+#### 5.0.0
+* Update the design of CMDS secondary button, this is now a white button.
+
 #### 3.1.1
 * Chained selector patch for `link-secondary` due to compiler reordering CSS selectors.
 
