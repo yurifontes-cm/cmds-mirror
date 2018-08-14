@@ -9,6 +9,7 @@ import '../../../storybook/common.scss';
 import {Button} from '../src/Button';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 
+
 storiesOf('Button', module)
     .add('Default', () => <Button>Hello Button</Button>)
     .add('With some emoji', () => <Button>😀 😎 👍 💯</Button>)
@@ -42,20 +43,20 @@ storiesOf('Button', module)
     ))
     .add('Button with icon (left)', () => (
         <Button>
-            <AddIcon />
+            <AddIcon size="16" />
             Hello Button
         </Button>
     ))
     .add('Button with icon (right)', () => (
         <Button>
             Hello Button
-            <AddIcon />
+            <AddIcon size="16" />
         </Button>
     ))
     .add('Button with icon only', () => (
         <Button appearance="none"
             iconTitle="Add icon"
-            isIconOnly="true"
+            isIconOnly={true}
         >
             <CloseCircleIcon size="32" />
         </Button>
