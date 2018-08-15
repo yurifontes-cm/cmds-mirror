@@ -259,7 +259,7 @@ class ActivityGauge extends PureComponent {
                         xmlns="http://www.w3.org/2000/svg"
                     >
                         {shadowRing}
-                        {comparisonPercentage && ring}
+                        {(comparisonPercentage != undefined) && ring}
                     </svg>
                     {Boolean(comparisonPercentage) && comparisonRing}
                 </div>
