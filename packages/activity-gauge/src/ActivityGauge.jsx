@@ -107,7 +107,7 @@ class ActivityGauge extends PureComponent {
         );
 
         const formatValuePercentage = val => convertToDecimal(val, 1);
-        const percentageValue = val => appendPercentageSymbol(convertToDecimal(val, 1));
+        const percentageValue = (val = 0) => appendPercentageSymbol(convertToDecimal(val, 1));
 
         const numberWithCommas = num => Number(num).toLocaleString();
         const formatValue = (val, isPercentage = false) => (
@@ -244,7 +244,7 @@ class ActivityGauge extends PureComponent {
                                         aria-hidden={true}
                                         className="cmds-activity-gauge__info-value"
                                     >
-                                        {percentageValue(0, true)}
+                                        {percentageValue(valuePercentage, true)}
                                     </span>
                                     <StatusBadge status="neutral" />
                                 </span>

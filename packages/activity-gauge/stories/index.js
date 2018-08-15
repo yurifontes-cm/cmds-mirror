@@ -41,4 +41,18 @@ storiesOf('ActivityGauge', module)
             value={34567890}
             valuePercentage={99}
         />
+    ))
+    .add('small number', () => (
+        <ActivityGauge
+            comparisonPercentage={0}
+            comparisonValue={0}
+            periodOfTime="30 days"
+            heading="New subscribers"
+            id="default"
+            statusBadgeResult="reduction"
+            statusBadgeStatus="positive"
+            statusBadgeValue={0}
+            value={140086}
+            valuePercentage={0.17700655912117125}
+        />
     ));
