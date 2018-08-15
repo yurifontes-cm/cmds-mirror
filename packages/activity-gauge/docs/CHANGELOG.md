@@ -1,3 +1,6 @@
+#### 1.2.1 (15 Aug 2018)
+* Fix percentage rounding for `valuePercentage`.
+
 #### 1.2.0 (8 Aug 2018)
 * Add new `neutral` value for `statusBadgeResult` property.
 * Add new `empty` value for `statusBadgeStatus` property.
