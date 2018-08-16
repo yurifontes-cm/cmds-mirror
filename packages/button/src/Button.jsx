@@ -42,38 +42,30 @@ class Button extends PureComponent {
         appearance: 'primary',
         isDisabled: false,
         isIconOnly: false,
-    }
-
+    };
+    /* eslint-disable-next-line complexity */
     render() {
-        const {
-            appearance,
-            ariaLabel,
-            children,
-            className,
-            href,
-            iconTitle,
-            isDisabled,
-            isIconOnly,
-            size,
-            target,
-            ...props,
-        } = this.props;
+        const {appearance, ariaLabel, children, className, href, iconTitle, isDisabled, isIconOnly, size, target, ...props} = this.props;
 
         // Tag needs to be uppercase to work
         const Tag = href ? 'a' : 'button';
 
-        const classList = classNames({
-            'cmds-button': true,
-            [`cmds-button--${appearance}`]: true,
-            [`cmds-button--${size}`]: size,
-            'is-disabled': isDisabled && href,
-            'cmds-button--icon-only': isIconOnly,
-        }, className);
+        const classList = classNames(
+            {
+                'cmds-button': true,
+                [`cmds-button--${appearance}`]: true,
+                [`cmds-button--${size}`]: size,
+                'is-disabled': isDisabled && href,
+                'cmds-button--icon-only': isIconOnly,
+            },
+            className
+        );
 
         const childrenArray = React.Children.toArray(this.props.children);
 
         return (
-            <Tag {...props}
+            <Tag
+                {...props}
                 aria-disabled={isDisabled && href ? true : null}
                 aria-label={isIconOnly ? ariaLabel : null}
                 className={classList}
@@ -84,15 +76,16 @@ class Button extends PureComponent {
                 target={href && target ? target : null}
             >
                 <span className="cmds-button__inner">
-                    {isIconOnly &&
-                        <span className="cmds-button__svg-title">
-                            {iconTitle}
-                        </span>
-                    }
+                    {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
 
                     {childrenArray.map((element, index) => {
-                        if(typeof element === 'string') {
-                            return <span key={index} className="cmds-button__text">{element}</span>
+                        if (typeof element === 'string') {
+                            return (
+                                <span className="cmds-button__text"
+                                    key={index}>
+                                    {element}
+                                </span>
+                            );
                         }
 
                         return element;
@@ -101,6 +94,6 @@ class Button extends PureComponent {
             </Tag>
         );
     }
-};
+}
 
 export {Button};

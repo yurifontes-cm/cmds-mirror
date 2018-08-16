@@ -1,6 +1,6 @@
 {
   "name": "@cmds/button",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "description": "",
   "main": "dist",
   "scripts": {
@@ -32,7 +32,7 @@
   "devDependencies": {},
   "dependencies": {
     "@cmds/css-internal": "*",
-    "@cmds/icon": "^3.5.0",
+    "@cmds/icon": "^3.5.1",
     "prop-types": "^15.6.1"
   }
 }

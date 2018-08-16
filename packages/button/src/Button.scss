@@ -19,8 +19,9 @@ $cmds-button-primary-box-shadow-color-active: $cmds-g-color-black;
 $cmds-button-primary-text-shadow-color: $cmds-g-legacy-color-green-800;
 
 // Secondary colours
-$cmds-button-secondary-foreground-color: $cmds-g-color-text-supplementary;
-$cmds-button-secondary-background-color: $cmds-g-color-grey-50;
+$cmds-button-secondary-foreground-color: $cmds-g-color-grey-900;
+$cmds-button-secondary-background-color: $cmds-g-color-white;
+$cmds-button-secondary-background-hover-color: $cmds-g-color-grey-50;
 $cmds-button-secondary-gradient-top-color: $cmds-button-secondary-background-color;
 $cmds-button-secondary-gradient-bottom-color: $cmds-g-color-grey-100;
 $cmds-button-secondary-border-color: $cmds-g-color-grey-300;
@@ -137,23 +138,20 @@ $cmds-button-icon-margin: 12;
  * Secondary, this modifier does not have any hover/focus state changes.
  */
 
+
+
 .cmds-button--secondary {
+    background-color: $cmds-button-secondary-background-color;
     border-color: $cmds-button-secondary-border-color;
     // stylelint-disable-next-line max-line-length
     box-shadow: inset $cmds-button-box-shadow-props
         $cmds-button-secondary-box-shadow-color;
+    color: $cmds-button-secondary-foreground-color;
     text-shadow: none;
 
-    &,
     &:hover,
     &:focus {
-        background-color: $cmds-button-secondary-background-color;
-        background-image: linear-gradient(
-            to bottom,
-            $cmds-button-secondary-gradient-top-color,
-            $cmds-button-secondary-gradient-bottom-color
-        );
-        color: $cmds-button-secondary-foreground-color;
+        background-color: $cmds-button-secondary-background-hover-color;
     }
 
     &:active {

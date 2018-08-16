@@ -109,7 +109,7 @@ describe('Button component', () => {
         const wrapper = shallow(
             <Button appearance="danger"
                 iconTitle="Add icon"
-                isIconOnly="true"
+                isIconOnly={true}
             >
                 <AddIcon />
             </Button>

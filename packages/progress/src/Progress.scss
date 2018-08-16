@@ -53,3 +53,8 @@
         stroke: $cmds-g-legacy-color-green-600;
     }
 }
+
+.cmds-progress__placeholder {
+  height: 1px;
+  opacity: 0;
+}
