@@ -9,7 +9,7 @@
     "prepub": "./scripts/prepub.sh",
     "preview": "npm run audit && ./scripts/preview.sh",
     "prepub:css": "./scripts/prepubcss.sh",
-    "storybook": "./scripts/storybook.sh",
+    "storybook": "sh ./scripts/storybook.sh",
     "generate": "node ./scripts/generate.js",
     "help": "node ./scripts/help.js",
     "lint": "esw packages --color",

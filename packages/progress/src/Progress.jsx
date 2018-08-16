@@ -61,6 +61,10 @@ class Progress extends PureComponent {
             strokeDashoffset: this.reversePercent(percent),
         };
 
+        const random = () => {
+            return Math.random();
+        }
+
         return (
             <div {...props}
                 className={classList}
@@ -85,6 +89,7 @@ class Progress extends PureComponent {
                             style={progressStyle}
                         />
                     </svg>
+                    <div className="cmds-progress__placeholder">{random()}</div>
                 </div>
             </div>
         );
