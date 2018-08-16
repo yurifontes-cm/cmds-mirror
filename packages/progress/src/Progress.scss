@@ -30,12 +30,6 @@
     height: 100%;
     width: 100%;
 
-    position: relative;
-    &::after {
-        content: '';
-        position: absolute;
-    }
-
     .cmds-progress--line-top & {
         border-radius: 0;
     }
