@@ -46,15 +46,10 @@
 
 .cmds-progress__fg {
     stroke-dasharray: 100;
-    stroke-width: 10;
+    stroke-width: 4;
     transition: stroke-dashoffset $cmds-g-transition-base $cmds-g-transition-ease-in-out;
 
     .cmds-progress--green & {
         stroke: $cmds-g-legacy-color-green-600;
     }
-}
-
-.cmds-progress__placeholder {
-  height: 1px;
-  opacity: 0;
 }
