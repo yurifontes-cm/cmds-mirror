@@ -1,3 +1,6 @@
+#### 1.2.2 (16 Aug 2018)
+* Update conditional to ignore `comparisonPercentage` if undefined, thus fixing UI.
+
 #### 1.2.1 (15 Aug 2018)
 * Fix percentage rounding for `valuePercentage`.
 
