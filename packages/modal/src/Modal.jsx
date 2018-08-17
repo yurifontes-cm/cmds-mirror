@@ -15,8 +15,12 @@ class Modal extends PureComponent {
         actions: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
         /** Adds the aria-label. By default, the title will be added if not provided. */
         ariaLabel: PropTypes.string,
+        /** Child elements. */
+        children: PropTypes.node.isRequired,
         /** Allows you to extend the classes. */
         className: PropTypes.string,
+        /** Adds footer text. */
+        footerText: PropTypes.string,
         /** Adds a modal heading. If not provided, no heading will appear. */
         heading: PropTypes.string,
         /**
@@ -73,7 +77,7 @@ class Modal extends PureComponent {
     };
 
     render() {
-        const {actions, ariaLabel, children, className, heading, height, toggleActive, width, ...props} = this.props;
+        const {actions, ariaLabel, children, className, footerText, heading, height, toggleActive, width, ...props} = this.props;
 
         const classList = classNames(
             {
@@ -89,7 +93,7 @@ class Modal extends PureComponent {
         };
 
         return (
-            <React.Fragment>
+            <div>
                 <div className="cmds-modal__overlay" />
                 <FocusTrap>
                     <div
@@ -124,7 +128,7 @@ class Modal extends PureComponent {
 
                         <footer className="cmds-modal__footer">
                             {actions.map((action, index) => (
-                                <React.Fragment key={index}>
+                                <span key={index}>
                                     {Boolean(index) && (
                                         <span className="cmds-modal__or">
                                             or
@@ -137,12 +141,16 @@ class Modal extends PureComponent {
                                     >
                                         {action.text}
                                     </Button>
-                                </React.Fragment>
+                                </span>
                             ))}
                         </footer>
+
+                        {footerText && (
+                            <p className="cmds-modal__footer-text">{footerText}</p>
+                        )}
                     </div>
                 </FocusTrap>
-            </React.Fragment>
+            </div>
         );
     }
 }

@@ -1,3 +1,5 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Modal opens modal when button is clicked 1`] = `undefined`;
+
+exports[`Modal opens modal with footer text 1`] = `undefined`;

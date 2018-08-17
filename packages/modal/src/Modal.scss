@@ -106,6 +106,13 @@
     }
 }
 
+.cmds-modal__footer-text {
+    @extend %cmds-modal-padding-side;
+    color: $cmds-g-color-grey-700;
+    font-size: rem($cmds-g-font-size-x-small);
+    padding-top: rem($cmds-g-spacing-x-large);
+}
+
 @keyframes modal-animation {
     0% {
         opacity: 0;
