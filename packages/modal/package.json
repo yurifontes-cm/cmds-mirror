@@ -24,7 +24,7 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/button": "^4.1.0",
-    "@cmds/css-internal": "*",
+    "@cmds/css-internal": "^1.0.2",
     "prop-types": "^15.6.1",
     "react-focus-trap": "^2.5.0"
   },

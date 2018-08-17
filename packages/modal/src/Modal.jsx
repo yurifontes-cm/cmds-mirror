@@ -89,7 +89,7 @@ class Modal extends PureComponent {
         };
 
         return (
-            <React.Fragment>
+            <div>
                 <div className="cmds-modal__overlay" />
                 <FocusTrap>
                     <div
@@ -142,7 +142,7 @@ class Modal extends PureComponent {
                         </footer>
                     </div>
                 </FocusTrap>
-            </React.Fragment>
+            </div>
         );
     }
 }
