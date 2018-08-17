@@ -128,7 +128,7 @@ class Modal extends PureComponent {
 
                         <footer className="cmds-modal__footer">
                             {actions.map((action, index) => (
-                                <React.Fragment key={index}>
+                                <span key={index}>
                                     {Boolean(index) && (
                                         <span className="cmds-modal__or">
                                             or
@@ -141,7 +141,7 @@ class Modal extends PureComponent {
                                     >
                                         {action.text}
                                     </Button>
-                                </React.Fragment>
+                                </span>
                             ))}
                         </footer>
 
