@@ -15,6 +15,8 @@ class Modal extends PureComponent {
         actions: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
         /** Adds the aria-label. By default, the title will be added if not provided. */
         ariaLabel: PropTypes.string,
+        /** Child elements. */
+        children: PropTypes.node.isRequired,
         /** Allows you to extend the classes. */
         className: PropTypes.string,
         /** Adds a modal heading. If not provided, no heading will appear. */
