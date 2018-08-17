@@ -52,8 +52,6 @@ class Modal extends PureComponent {
     }
 
     componentDidMount() {
-        this.setState(state => ({isActive: !state.isActive}));
-
         document.addEventListener('keydown', this.escModal, false);
     }
 
