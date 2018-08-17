@@ -10,4 +10,10 @@ describe('Modal', () => {
 
         expect(wrapper.prop('className')).toMatchSnapshot();
     });
+
+    it('opens modal with footer text', () => {
+        const wrapper = shallow(<Modal footerText="testing footer text">Button</Modal>);
+
+        expect(wrapper.prop('className')).toMatchSnapshot();
+    });
 });

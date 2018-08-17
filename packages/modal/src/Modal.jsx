@@ -19,7 +19,7 @@ class Modal extends PureComponent {
         children: PropTypes.node.isRequired,
         /** Allows you to extend the classes. */
         className: PropTypes.string,
-        /** Adds a footer text. */
+        /** Adds footer text. */
         footerText: PropTypes.string,
         /** Adds a modal heading. If not provided, no heading will appear. */
         heading: PropTypes.string,
