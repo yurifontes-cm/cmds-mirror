@@ -59,3 +59,23 @@ storiesOf('Modal', module).add('Default', () => (
         )}
     </ModalContainer>
 ));
+
+storiesOf('Modal', module).add('Footer text', () => (
+    <ModalContainer>
+        {({actions, isActive, toggleActive}) => (
+            <div>
+                <Button onClick={toggleActive}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal actions={actions}
+                        footerText="Note: this is footer text."
+                        heading="Are you sure you want to skip?"
+                        toggleActive={toggleActive}
+                        width="665"
+                    >
+                        <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+));

@@ -19,6 +19,8 @@ class Modal extends PureComponent {
         children: PropTypes.node.isRequired,
         /** Allows you to extend the classes. */
         className: PropTypes.string,
+        /** Adds a footer text. */
+        footerText: PropTypes.string,
         /** Adds a modal heading. If not provided, no heading will appear. */
         heading: PropTypes.string,
         /**
@@ -75,7 +77,7 @@ class Modal extends PureComponent {
     };
 
     render() {
-        const {actions, ariaLabel, children, className, heading, height, toggleActive, width, ...props} = this.props;
+        const {actions, ariaLabel, children, className, footerText, heading, height, toggleActive, width, ...props} = this.props;
 
         const classList = classNames(
             {
@@ -142,6 +144,10 @@ class Modal extends PureComponent {
                                 </React.Fragment>
                             ))}
                         </footer>
+
+                        {footerText && (
+                            <p className="cmds-modal__footer-text">{footerText}</p>
+                        )}
                     </div>
                 </FocusTrap>
             </div>
