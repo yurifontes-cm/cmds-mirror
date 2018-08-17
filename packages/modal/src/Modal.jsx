@@ -47,7 +47,7 @@ class Modal extends PureComponent {
         super(props, context);
 
         this.state = {
-            isActive: false,
+            isActive: true,
         };
     }
 
