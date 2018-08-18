@@ -43,14 +43,6 @@ class Modal extends PureComponent {
         toggleActive: () => {},
     };
 
-    constructor(props, context) {
-        super(props, context);
-
-        this.state = {
-            isActive: true,
-        };
-    }
-
     componentDidMount() {
         document.addEventListener('keydown', this.escModal, false);
     }
@@ -80,7 +72,7 @@ class Modal extends PureComponent {
         const classList = classNames(
             {
                 'cmds-modal': true,
-                'is-active': this.state.isActive,
+                'is-active': true,
             },
             className
         );
