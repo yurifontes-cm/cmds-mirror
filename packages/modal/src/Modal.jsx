@@ -50,8 +50,6 @@ class Modal extends PureComponent {
     };
 
     componentDidMount() {
-        this.setState(state => ({isActive: !state.isActive}));
-
         if (this.props.position === 'absolute') {
             document.querySelector('body').style.overflow = 'hidden';
         }
