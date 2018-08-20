@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
 import {Banner} from '@cmds/banner';
-
+import {Feedback} from '~components/Feedback';
 class Errors extends PureComponent {
     constructor(props) {
         super(props);
@@ -147,6 +147,10 @@ class Errors extends PureComponent {
                         <ReactMarkdown className="c-changelog__content"
                             source={changelog} />
                     </div>
+                </div>
+
+                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
+                    <Feedback componentName="Errors" />
                 </div>
 
             </div>

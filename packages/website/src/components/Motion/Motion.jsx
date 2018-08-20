@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {Feedback} from '~components/Feedback';
 import {CodeBlock} from '../CodeBlock';
 import './Motion.scss';
 
@@ -64,7 +65,7 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                             {`animation: cmds-scale-x $cmds-g-transition-base;`}
                     </CodeBlock>
                 </div>
-                <div>
+                <div className="cmds-spacing--outer-4x-large">
                     <div className="doc-c-example">
                         <div className="doc-o-container">
                             <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small">
@@ -74,6 +75,9 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                             </div>
                         </div>
                     </div>
+                </div>
+                <div className="doc-o-container doc-o-container--wider  cmds-spacing--outer-4x-large">
+                    <Feedback componentName="Grid" />
                 </div>
             </div>
         );

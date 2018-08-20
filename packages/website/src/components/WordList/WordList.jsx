@@ -4,7 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import {Table, Th, Td} from '@cmds/table';
 import {Box} from '@cmds/box';
 import {Button} from '@cmds/button';
-
+import {Feedback} from '~components/Feedback';
 class WordList extends PureComponent {
     constructor(props) {
         super(props);
@@ -116,6 +116,10 @@ class WordList extends PureComponent {
                         <ReactMarkdown className="c-changelog__content"
                             source={changelog} />
                     </div>
+                </div>
+
+                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
+                    <Feedback componentName="Word-list" />
                 </div>
 
             </div>

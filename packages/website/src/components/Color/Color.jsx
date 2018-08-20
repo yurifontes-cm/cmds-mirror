@@ -1,5 +1,6 @@
 import React, {PureComponent} from 'react';
-import { ColorPalette } from './ColorPalette';
+import {ColorPalette} from './ColorPalette';
+import {Feedback} from '~components/Feedback';
 import './Color.scss';
 
 class Color extends PureComponent {
@@ -238,8 +239,8 @@ class Color extends PureComponent {
                 <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Color</h1>
                     <p>
-                        The number scale works like the standard typography numbering system, lower numbers represent lighter
-                        shades of the colour, with the higher numbers representing the darker shades.
+                        The number scale works like the standard typography numbering system, lower numbers represent lighter shades of the
+                        colour, with the higher numbers representing the darker shades.
                     </p>
                     <ul className="doc-margin-paragraph">
                         <li>
@@ -276,34 +277,38 @@ class Color extends PureComponent {
 
                     <h2>Accessibility - Contrast Ratio</h2>
                     <p>
-                        <strong><a href="https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html#larger-scaledef"
-                            target="_blank"
-                        >WCAG 2.0</a> level AA</strong> requires a contrast ratio of at least <em>4.5:1</em> for normal text and <em>3:1</em> for large text.
+                        <strong>
+                            <a
+                                href="https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html#larger-scaledef"
+                                target="_blank"
+                            >
+                                WCAG 2.0
+                            </a>{' '}
+                            level AA
+                        </strong>{' '}
+                        requires a contrast ratio of at least <em>4.5:1</em> for normal text and <em>3:1</em> for large text.
                     </p>
                     <p>
-                        <strong>Level AAA</strong> requires a contrast ratio of at least <em>7:1</em> for normal text and <em>4.5:1</em> for large text.
+                        <strong>Level AAA</strong> requires a contrast ratio of at least <em>7:1</em> for normal text and <em>4.5:1</em> for
+                        large text.
                     </p>
-                    <p>
-                        Large text is defined as 14 point (typically 18.66px) and bold or larger, or 18 point (typically 24px) or larger.
-                    </p>
-                    <p>
-                        To switch the color between the background and foreground, click on the color area for each color palette.
-                    </p>
+                    <p>Large text is defined as 14 point (typically 18.66px) and bold or larger, or 18 point (typically 24px) or larger.</p>
+                    <p>To switch the color between the background and foreground, click on the color area for each color palette.</p>
                 </div>
 
-                <div className="doc-o-container doc-o-container--wider">
+                <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
                     {this.state.map(color => (
                         <React.Fragment>
                             <h2 className="doc-h2">{color.name}</h2>
                             <ul className="c-color">
-                                {color.colors.map(colorVal => (
-                                    <ColorPalette colorSass={color.sass}
-                                        colorVal={colorVal}
-                                    />
-                                ))}
+                                {color.colors.map(colorVal => (<ColorPalette colorSass={color.sass}
+                                    colorVal={colorVal} />))}
                             </ul>
                         </React.Fragment>
                     ))}
+                </div>
+                <div className="doc-o-container doc-o-container--wider  cmds-spacing--outer-4x-large">
+                    <Feedback componentName="Color" />
                 </div>
             </div>
         );

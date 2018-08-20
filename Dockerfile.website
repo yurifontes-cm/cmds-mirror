@@ -1,10 +1,10 @@
-FROM node:9.2-alpine
+FROM node:9.7-alpine
 
 ENV TEAMCITY_VERSION 2017.1.1
 ENV NPM_CONFIG_LOGLEVEL warn
 
 COPY github_creds.pem /tmp/
-RUN npm install -g lerna
+RUN yarn global add lerna@2.9.0
 RUN apk add --update bash \
     && apk add openssh \
     && apk add git \
@@ -21,14 +21,14 @@ WORKDIR /build
 
 COPY . .
 
-RUN npm install
+RUN yarn install
 
 RUN lerna bootstrap
 
-RUN npm run coverage
+RUN yarn run coverage
 
 WORKDIR ./packages/website
-RUN npm run build
+RUN yarn run build
 
 RUN export GIT_SSH=/tmp/.git_ssh.tmp && git clone git@git.campmon.com:CMDS/cmds-website.git cmds-website
 
