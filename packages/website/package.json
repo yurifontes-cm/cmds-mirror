@@ -23,7 +23,7 @@
     "@cmds/bar-chart": "^2.0.0",
     "@cmds/box": "^0.2.1",
     "@cmds/breadcrumbs": "^1.0.0",
-    "@cmds/button": "^4.1.0",
+    "@cmds/button": "^5.0.0",
     "@cmds/chart-legend": "^1.0.0",
     "@cmds/checkbox": "^3.2.1",
     "@cmds/css-global": "*",

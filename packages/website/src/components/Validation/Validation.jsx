@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
 import {Banner} from '@cmds/banner';
-
+import {Feedback} from '~components/Feedback';
 class Validation extends PureComponent {
     constructor(props) {
         super(props);
@@ -202,13 +202,17 @@ class Validation extends PureComponent {
 
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large">
+                <div className="c-section c-section--changelog cmds-spacing--auto-large  cmds-spacing--outer-4x-large">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>
                     <div className="c-changelog">
                         <ReactMarkdown className="c-changelog__content"
                             source={changelog} />
                     </div>
+                </div>
+
+                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
+                    <Feedback componentName="Validation" />
                 </div>
 
             </div>

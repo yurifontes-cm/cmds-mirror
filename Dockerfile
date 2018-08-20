@@ -1,17 +1,17 @@
-FROM node:9.2-alpine
+FROM node:9.7-alpine
 
 ENV TEAMCITY_VERSION 2017.1.1
 ENV NPM_CONFIG_LOGLEVEL warn
 
-RUN npm install -g lerna
+RUN yarn global add lerna@2.9.0
 RUN apk add --update bash && rm -rf /var/cache/apk/*
 
 WORKDIR /build
 
 COPY . .
 
-RUN npm install
+RUN yarn install
 
 RUN lerna bootstrap
 
-RUN npm run coverage
+RUN yarn run coverage

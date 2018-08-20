@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {Feedback} from '~components/Feedback';
 import {CodeBlock} from '../CodeBlock';
 import './Typography.scss';
 
@@ -173,7 +174,7 @@ class Typography extends PureComponent {
                     <CodeBlock>line-height: 1.5;</CodeBlock>
                 </div>
 
-                <div>
+                <div className="cmds-spacing--outer-4x-large">
                     <div className="doc-o-container">
                         <h2 className="doc-h2">Headings</h2>
                     </div>
@@ -258,6 +259,9 @@ class Typography extends PureComponent {
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                        <Feedback componentName="Typography" />
                     </div>
                 </div>
 

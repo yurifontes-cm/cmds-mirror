@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {Feedback} from '~components/Feedback';
 
 class Spacing extends PureComponent {
     constructor(props) {
@@ -75,7 +76,7 @@ class Spacing extends PureComponent {
                     <div className="doc-o-container">
                         <h3 className="doc-h3">Spacing outer</h3>
                     </div>
-                    <div className="doc-o-container doc-o-container--wider">
+                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
                         <div className="cmds-spacing--inner doc-c-bg-grey-box cmds-spacing--outer-2x-small">
                             <div className="doc-c-bg-white">.cmds-spacing--outer-2x-small</div>
                         </div>
@@ -110,6 +111,10 @@ class Spacing extends PureComponent {
                             <div className="doc-c-bg-white">.cmds-spacing--outer-6x-large</div>
                         </div>
                     </div>
+                </div>
+
+                <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                    <Feedback componentName="Spacing" />
                 </div>
             </div>
         );
