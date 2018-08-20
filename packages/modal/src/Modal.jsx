@@ -44,7 +44,7 @@ class Modal extends PureComponent {
 
     static defaultProps = {
         actions: [],
-        closeButton: false,
+        closeButton: true,
         position: 'fixed',
         toggleActive: () => {},
     };
@@ -52,6 +52,7 @@ class Modal extends PureComponent {
     componentDidMount() {
         if (this.props.position === 'absolute') {
             document.querySelector('body').style.overflow = 'hidden';
+            window.scroll(0, 0);
         }
 
         document.addEventListener('keydown', this.escModal, false);
