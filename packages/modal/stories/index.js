@@ -79,3 +79,46 @@ storiesOf('Modal', module).add('Footer text', () => (
         )}
     </ModalContainer>
 ));
+
+storiesOf('Modal', module).add('No close button', () => (
+    <ModalContainer>
+        {({actions, isActive, toggleActive}) => (
+            <div>
+                <Button onClick={toggleActive}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal actions={actions}
+                        closeButton={false}
+                        footerText="Note: this is footer text."
+                        heading="Are you sure you want to skip?"
+                        toggleActive={toggleActive}
+                        width="665"
+                    >
+                        <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+));
+
+storiesOf('Modal', module).add('Absolute pos for overlay', () => (
+    <ModalContainer>
+        {({actions, isActive, toggleActive}) => (
+            <div>
+                <Button onClick={toggleActive}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal actions={actions}
+                        closeButton={false}
+                        position="absolute"
+                        footerText="Note: this is footer text."
+                        heading="Are you sure you want to skip?"
+                        toggleActive={toggleActive}
+                        width="665"
+                    >
+                        <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+));

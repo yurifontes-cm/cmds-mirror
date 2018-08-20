@@ -19,6 +19,8 @@ class Modal extends PureComponent {
         children: PropTypes.node.isRequired,
         /** Allows you to extend the classes. */
         className: PropTypes.string,
+        /** Turns on/off close button */
+        closeButton: PropTypes.bool,
         /** Adds footer text. */
         footerText: PropTypes.string,
         /** Adds a modal heading. If not provided, no heading will appear. */
@@ -29,6 +31,8 @@ class Modal extends PureComponent {
          * If the modal dialog gets taller than the window size, the content area will be scrollable.
          */
         height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+        /** Decides the CSS position value for overlay */
+        position: PropTypes.oneOf(['fixed', 'absolute']),
         /** Requires to set this function in the parent component. */
         toggleActive: PropTypes.func.isRequired,
         /**
@@ -40,10 +44,16 @@ class Modal extends PureComponent {
 
     static defaultProps = {
         actions: [],
+        closeButton: false,
+        position: 'fixed',
         toggleActive: () => {},
     };
 
     componentDidMount() {
+        if (this.props.position === 'absolute') {
+            document.querySelector('body').style.overflow = 'hidden';
+        }
+
         document.addEventListener('keydown', this.escModal, false);
     }
 
@@ -67,7 +77,7 @@ class Modal extends PureComponent {
     };
 
     render() {
-        const {actions, ariaLabel, children, className, footerText, heading, height, toggleActive, width, ...props} = this.props;
+        const {actions, ariaLabel, children, className, closeButton, position, footerText, heading, height, toggleActive, width, ...props} = this.props;
 
         const classList = classNames(
             {
@@ -82,9 +92,16 @@ class Modal extends PureComponent {
             width: width ? this.convertPxToRem(width) : 'auto',
         };
 
+        const overlayStyle = {
+            position: position,
+        };
+
         return (
             <div>
-                <div className="cmds-modal__overlay" />
+                <div
+                    className="cmds-modal__overlay"
+                    style={overlayStyle}
+                />
                 <FocusTrap>
                     <div
                         {...props}
@@ -97,21 +114,23 @@ class Modal extends PureComponent {
                     >
                         <header className="cmds-modal__header">
                             {heading && <h1 className="cmds-modal__heading">{heading}</h1>}
-                            <button className="cmds-modal__close"
-                                onClick={toggleActive}
-                            >
-                                <svg focusable="false"
-                                    height="24"
-                                    role="presentation"
-                                    viewBox="0 0 24 24"
-                                    width="24"
+                            {closeButton &&
+                                <button className="cmds-modal__close"
+                                    onClick={toggleActive}
                                 >
-                                    <path
-                                        d="M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z"
-                                        fill="currentColor"
-                                    />
-                                </svg>
-                            </button>
+                                    <svg focusable="false"
+                                        height="24"
+                                        role="presentation"
+                                        viewBox="0 0 24 24"
+                                        width="24"
+                                    >
+                                        <path
+                                            d="M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z"
+                                            fill="currentColor"
+                                        />
+                                    </svg>
+                                </button>
+                            }
                         </header>
 
                         <div className="cmds-modal__content">{children}</div>

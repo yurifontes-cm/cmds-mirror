@@ -10,4 +10,16 @@ describe('Modal', () => {
 
         expect(wrapper).toMatchSnapshot();
     });
+
+    it('opens modal without button', () => {
+        const wrapper = shallow(<Modal closeButton={false}>Button</Modal>);
+
+        expect(wrapper.prop('className')).toMatchSnapshot();
+    });
+
+    it('opens modal with absolute pos for overlay', () => {
+        const wrapper = shallow(<Modal position="absolute">Button</Modal>);
+
+        expect(wrapper.prop('className')).toMatchSnapshot();
+    });
 });
