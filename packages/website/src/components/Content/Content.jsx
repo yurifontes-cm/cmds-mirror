@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import {CodeBlock} from '~components/CodeBlock';
 import {ChangelogPanel} from '~components/ChangelogPanel';
 import {Table, Th, Td} from '@cmds/table';
-
+import {Feedback} from '~components/Feedback';
 import {exampleRegister} from '~components/Examples';
 
 const defaultText =
@@ -14,11 +14,9 @@ const renderProps = props => {
         <React.Fragment>
             <div className="c-section">
                 <h1 className="cmds-heading-headline--large"
-                    id="props"
-                >
+                    id="props">
                     <a className="c-anchor-link"
-                        href="#props"
-                    >
+                        href="#props">
                         Props
                     </a>
                 </h1>
@@ -72,9 +70,7 @@ const renderProps = props => {
     );
 };
 
-
 export const Content = ({data}) => {
-
     const {folderName, name, props, description, changelog, changelogData} = data;
     const ExampleMarkup = exampleRegister[name];
 
@@ -84,8 +80,7 @@ export const Content = ({data}) => {
                 <div className="c-section c-section--description cmds-spacing--auto-large">
                     <h1 className="cmds-heading-headline--large">
                         <a className="c-anchor-link"
-                            href={`/${folderName}`}
-                        >
+                            href={`/${folderName}`}>
                             {name}
                         </a>
                     </h1>
@@ -95,11 +90,9 @@ export const Content = ({data}) => {
                 </div>
                 <div className="c-section c-section--examples">
                     <h1 className="cmds-heading-headline--large"
-                        id="examples"
-                    >
+                        id="examples">
                         <a className="c-anchor-link"
-                            href="#examples"
-                        >
+                            href="#examples">
                             Examples
                         </a>
                     </h1>
@@ -111,11 +104,9 @@ export const Content = ({data}) => {
                 </div>
                 <div className="c-section c-section--instructions cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
-                        id="instructions"
-                    >
+                        id="instructions">
                         <a className="c-anchor-link"
-                            href="#instructions"
-                        >
+                            href="#instructions">
                             Instructions for usage
                         </a>
                     </h2>
@@ -126,8 +117,7 @@ export const Content = ({data}) => {
                     <div className="c-tag">
                         <label className="c-tag-label">Source: </label>
                         <a className="c-tag-link"
-                            href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}
-                        >
+                            href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>
                             Github
                         </a>
                     </div>
@@ -146,15 +136,16 @@ import {${name}} from '@cmds/${folderName}';`}
                         <CodeBlock>{`@import '~@cmds/${folderName}/dist/component';`}</CodeBlock>
                     </div>
                 </div>
+                <div className="c-section c-section--instructions cmds-spacing--auto-large">
+                    <Feedback componentName={folderName} />
+                </div>
                 <div className="c-section--properties cmds-spacing--auto-large">{props && renderProps(props)}</div>
 
                 <div className="c-section c-section--changelog cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
-                        id="changelog"
-                    >
+                        id="changelog">
                         <a className="c-anchor-link"
-                            href="#changelog"
-                        >
+                            href="#changelog">
                             Changelog
                         </a>
                     </h2>

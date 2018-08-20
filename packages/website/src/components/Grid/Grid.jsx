@@ -1,5 +1,6 @@
 import React, {PureComponent} from 'react';
 import {CodeBlock} from '../CodeBlock';
+import {Feedback} from '~components/Feedback';
 import './Grid.scss';
 
 class Grid extends PureComponent {
@@ -221,7 +222,7 @@ class Grid extends PureComponent {
                     </div>
                 </div>
 
-                <div className="doc-o-container">
+                <div className="doc-o-container  cmds-spacing--outer-4x-large">
                     <div class="cmds-spacing--auto">
                         <h3 className="doc-h3">Debug</h3>
                         <p>To display the grid guideline, locate to @cmds/css-global/src/imports/grid.scss and change to:</p>
@@ -229,6 +230,10 @@ class Grid extends PureComponent {
                             $cmds-grid: ( debug: true, );
                         </CodeBlock>
                     </div>
+                </div>
+
+                <div className="doc-o-container doc-o-container--wider  cmds-spacing--outer-4x-large">
+                    <Feedback componentName="Grid" />
                 </div>
 
             </div>
