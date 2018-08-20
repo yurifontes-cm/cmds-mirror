@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import {Button} from '@cmds/button';
 import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
-
+import {Feedback} from '~components/Feedback';
 class AddressingUsers extends PureComponent {
     constructor(props) {
         super(props);
@@ -261,6 +261,10 @@ class AddressingUsers extends PureComponent {
                         <ReactMarkdown className="c-changelog__content"
                             source={changelog} />
                     </div>
+                </div>
+
+                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
+                    <Feedback componentName="addressing-users" />
                 </div>
 
             </div>
