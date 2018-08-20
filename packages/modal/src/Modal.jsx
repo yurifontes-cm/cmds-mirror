@@ -21,8 +21,6 @@ class Modal extends PureComponent {
         className: PropTypes.string,
         /** Turns on/off close button */
         closeButton: PropTypes.bool,
-        /** Decides the CSS position value for overlay */
-        customOverlayPos: PropTypes.oneOf(['fixed', 'absolute']),
         /** Adds footer text. */
         footerText: PropTypes.string,
         /** Adds a modal heading. If not provided, no heading will appear. */
@@ -33,6 +31,8 @@ class Modal extends PureComponent {
          * If the modal dialog gets taller than the window size, the content area will be scrollable.
          */
         height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+        /** Decides the CSS position value for overlay */
+        position: PropTypes.oneOf(['fixed', 'absolute']),
         /** Requires to set this function in the parent component. */
         toggleActive: PropTypes.func.isRequired,
         /**
@@ -45,7 +45,7 @@ class Modal extends PureComponent {
     static defaultProps = {
         actions: [],
         closeButton: false,
-        customOverlayPos: 'fixed',
+        position: 'fixed',
         toggleActive: () => {},
     };
 
@@ -59,6 +59,10 @@ class Modal extends PureComponent {
 
     componentDidMount() {
         this.setState(state => ({isActive: !state.isActive}));
+
+        if (this.props.position === 'absolute') {
+            document.querySelector('body').style.overflow = 'hidden';
+        }
 
         document.addEventListener('keydown', this.escModal, false);
     }
@@ -83,7 +87,7 @@ class Modal extends PureComponent {
     };
 
     render() {
-        const {actions, ariaLabel, children, className, closeButton, customOverlayPos, footerText, heading, height, toggleActive, width, ...props} = this.props;
+        const {actions, ariaLabel, children, className, closeButton, position, footerText, heading, height, toggleActive, width, ...props} = this.props;
 
         const classList = classNames(
             {
@@ -99,7 +103,7 @@ class Modal extends PureComponent {
         };
 
         const overlayStyle = {
-            position: customOverlayPos,
+            position: position,
         };
 
         return (

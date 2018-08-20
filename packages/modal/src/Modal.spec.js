@@ -24,7 +24,7 @@ describe('Modal', () => {
     });
 
     it('opens modal with absolute pos for overlay', () => {
-        const wrapper = shallow(<Modal customOverlayPos="absolute">Button</Modal>);
+        const wrapper = shallow(<Modal position="absolute">Button</Modal>);
 
         expect(wrapper.prop('className')).toMatchSnapshot();
     });

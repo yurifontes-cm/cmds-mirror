@@ -109,7 +109,7 @@ storiesOf('Modal', module).add('Absolute pos for overlay', () => (
                 {isActive && (
                     <Modal actions={actions}
                         closeButton={false}
-                        customOverlayPos="absolute"
+                        position="absolute"
                         footerText="Note: this is footer text."
                         heading="Are you sure you want to skip?"
                         toggleActive={toggleActive}
