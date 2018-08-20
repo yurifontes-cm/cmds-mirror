@@ -2,4 +2,8 @@
 
 exports[`Modal opens modal when button is clicked 1`] = `undefined`;
 
+exports[`Modal opens modal with absolute pos for overlay 1`] = `undefined`;
+
 exports[`Modal opens modal with footer text 1`] = `undefined`;
+
+exports[`Modal opens modal without button 1`] = `undefined`;
