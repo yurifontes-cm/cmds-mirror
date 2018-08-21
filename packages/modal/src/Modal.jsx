@@ -1,7 +1,6 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import FocusTrap from 'react-focus-trap';
 import './Modal.scss';
 
 import {Button} from '@cmds/button';
@@ -75,6 +74,8 @@ class Modal extends PureComponent {
 
         e.stopPropagation();
 
+        if (!this.props.closeButton) return;
+
         if (e.key === 'Esc' || e.key === 'Escape') {
             toggleActive();
         }
@@ -86,7 +87,7 @@ class Modal extends PureComponent {
     };
 
     render() {
-        const {actions, ariaLabel, children, className, closeButton, position, footerText, heading, height, onOpen, toggleActive, width, ...props} = this.props;
+        const {actions, ariaLabel, children, className, closeButton, disableFocusTrap, position, footerText, heading, height, onOpen, toggleActive, width, ...props} = this.props;
 
         const classList = classNames(
             {
@@ -102,7 +103,7 @@ class Modal extends PureComponent {
         };
 
         const overlayStyle = {
-            position: position,
+            position,
         };
 
         return (
@@ -111,63 +112,61 @@ class Modal extends PureComponent {
                     className="cmds-modal__overlay"
                     style={overlayStyle}
                 />
-                <FocusTrap>
-                    <div
-                        {...props}
-                        aria-label={ariaLabel || heading}
-                        aria-modal="true"
-                        className={classList}
-                        role="dialog"
-                        style={modalStyle}
-                        tabIndex="0"
-                    >
-                        <header className="cmds-modal__header">
-                            {heading && <h1 className="cmds-modal__heading">{heading}</h1>}
-                            {closeButton &&
-                                <button className="cmds-modal__close"
-                                    onClick={toggleActive}
+                <div
+                    {...props}
+                    aria-label={ariaLabel || heading}
+                    aria-modal="true"
+                    className={classList}
+                    role="dialog"
+                    style={modalStyle}
+                    tabIndex="0"
+                >
+                    <header className="cmds-modal__header">
+                        {heading && <h1 className="cmds-modal__heading">{heading}</h1>}
+                        {closeButton &&
+                            <button className="cmds-modal__close"
+                                onClick={toggleActive}
+                            >
+                                <svg focusable="false"
+                                    height="24"
+                                    role="presentation"
+                                    viewBox="0 0 24 24"
+                                    width="24"
                                 >
-                                    <svg focusable="false"
-                                        height="24"
-                                        role="presentation"
-                                        viewBox="0 0 24 24"
-                                        width="24"
-                                    >
-                                        <path
-                                            d="M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z"
-                                            fill="currentColor"
-                                        />
-                                    </svg>
-                                </button>
-                            }
-                        </header>
+                                    <path
+                                        d="M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </button>
+                        }
+                    </header>
 
-                        <div className="cmds-modal__content">{children}</div>
+                    <div className="cmds-modal__content">{children}</div>
 
-                        <footer className="cmds-modal__footer">
-                            {actions.map((action, index) => (
-                                <span key={index}>
-                                    {Boolean(index) && (
-                                        <span className="cmds-modal__or">
-                                            or
-                                        </span>
-                                    )}
-                                    <Button appearance={action.appearance}
-                                        className="cmds-modal__btn"
-                                        key={index}
-                                        onClick={action.onClick}
-                                    >
-                                        {action.text}
-                                    </Button>
-                                </span>
-                            ))}
-                        </footer>
+                    <footer className="cmds-modal__footer">
+                        {actions.map((action, index) => (
+                            <span key={index}>
+                                {Boolean(index) && (
+                                    <span className="cmds-modal__or">
+                                        or
+                                    </span>
+                                )}
+                                <Button appearance={action.appearance}
+                                    className="cmds-modal__btn"
+                                    key={index}
+                                    onClick={action.onClick}
+                                >
+                                    {action.text}
+                                </Button>
+                            </span>
+                        ))}
+                    </footer>
 
-                        {footerText && (
-                            <p className="cmds-modal__footer-text">{footerText}</p>
-                        )}
-                    </div>
-                </FocusTrap>
+                    {footerText && (
+                        <p className="cmds-modal__footer-text">{footerText}</p>
+                    )}
+                </div>
             </div>
         );
     }
