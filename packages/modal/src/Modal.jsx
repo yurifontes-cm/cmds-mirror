@@ -87,7 +87,7 @@ class Modal extends PureComponent {
     };
 
     render() {
-        const {actions, ariaLabel, children, className, closeButton, disableFocusTrap, position, footerText, heading, height, onOpen, toggleActive, width, ...props} = this.props;
+        const {actions, ariaLabel, children, className, closeButton, position, footerText, heading, height, toggleActive, width, ...props} = this.props;
 
         const classList = classNames(
             {
