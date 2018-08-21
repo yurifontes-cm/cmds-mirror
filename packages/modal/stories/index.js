@@ -21,6 +21,10 @@ class ModalContainer extends React.PureComponent {
         this.setState((state, props) => ({isActive: !state.isActive}));
     };
 
+    scrollToTop = () => {
+        window.scroll(0, 0);
+    }
+
     secondaryAction = () => {
         alert('You clicked secondary action');
     };
@@ -36,6 +40,7 @@ class ModalContainer extends React.PureComponent {
         return render({
             actions,
             isActive: this.state.isActive,
+            scrollToTop: this.scrollToTop,
             toggleActive: this.toggleActive,
         });
     }
@@ -103,7 +108,7 @@ storiesOf('Modal', module).add('No close button', () => (
 
 storiesOf('Modal', module).add('Absolute pos for overlay', () => (
     <ModalContainer>
-        {({actions, isActive, toggleActive}) => (
+        {({actions, isActive, scrollToTop, toggleActive}) => (
             <div>
                 <div>
                     <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a consequuntur asperiores quam?</p>
@@ -117,6 +122,7 @@ storiesOf('Modal', module).add('Absolute pos for overlay', () => (
                         position="absolute"
                         footerText="Note: this is footer text."
                         heading="Are you sure you want to skip?"
+                        onOpen={scrollToTop}
                         toggleActive={toggleActive}
                         width="665"
                     >
