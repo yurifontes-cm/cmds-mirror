@@ -31,6 +31,8 @@ class Modal extends PureComponent {
          * If the modal dialog gets taller than the window size, the content area will be scrollable.
          */
         height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+        /** Triggers when the modal is open */
+        onOpen: PropTypes.func,
         /** Decides the CSS position value for overlay */
         position: PropTypes.oneOf(['fixed', 'absolute']),
         /** Requires to set this function in the parent component. */
@@ -44,8 +46,9 @@ class Modal extends PureComponent {
 
     static defaultProps = {
         actions: [],
-        closeButton: false,
+        closeButton: true,
         position: 'fixed',
+        onOpen: () => {},
         toggleActive: () => {},
     };
 
@@ -55,9 +58,15 @@ class Modal extends PureComponent {
         }
 
         document.addEventListener('keydown', this.escModal, false);
+
+        this.props.onOpen();
     }
 
     componentWillUnmount() {
+        if (this.props.position === 'absolute') {
+            document.querySelector('body').style.overflow = 'visible';
+        }
+
         document.removeEventListener('keydown', this.escModal, false);
     }
 
