@@ -1,9 +1,67 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Modal opens modal when button is clicked 1`] = `undefined`;
-
 exports[`Modal opens modal with absolute pos for overlay 1`] = `undefined`;
 
-exports[`Modal opens modal with footer text 1`] = `undefined`;
-
 exports[`Modal opens modal without button 1`] = `undefined`;
+
+exports[`Modal renders correctly 1`] = `
+<div>
+  <div
+    className="cmds-modal__overlay"
+    style={
+      Object {
+        "position": "fixed",
+      }
+    }
+  />
+  <FocusTrap
+    active={true}
+    className="focus-trap"
+    onExit={[Function]}
+  >
+    <div
+      aria-modal="true"
+      className="cmds-modal is-active"
+      onOpen={[Function]}
+      role="dialog"
+      style={
+        Object {
+          "height": "auto",
+          "width": "auto",
+        }
+      }
+      tabIndex="0"
+    >
+      <header
+        className="cmds-modal__header"
+      >
+        <button
+          className="cmds-modal__close"
+          onClick={[Function]}
+        >
+          <svg
+            focusable="false"
+            height="24"
+            role="presentation"
+            viewBox="0 0 24 24"
+            width="24"
+          >
+            <path
+              d="M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+      </header>
+      <div
+        className="cmds-modal__content"
+      >
+        Button
+      </div>
+      <footer
+        className="cmds-modal__footer"
+      />
+    </div>
+  </FocusTrap>
+</div>
+`;
