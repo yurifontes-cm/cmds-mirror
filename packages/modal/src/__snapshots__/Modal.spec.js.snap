@@ -22,7 +22,6 @@ exports[`Modal renders correctly 1`] = `
     <div
       aria-modal="true"
       className="cmds-modal is-active"
-      onOpen={[Function]}
       role="dialog"
       style={
         Object {
