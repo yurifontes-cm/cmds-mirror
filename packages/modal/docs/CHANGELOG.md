@@ -1,3 +1,9 @@
+#### 3.0.0
+- Remove: Focus Trap from Modal - due to stability issues around Focus trap and its interaction with Insights, we will restore this when we can garauntee there aren't major side effects
+
+### 2.2.0
+- Feature: Add onOpen callback, a function that will be passed when the modal first mounts.
+
 #### 1.0.0
 
 * 🎉 Initial Release
