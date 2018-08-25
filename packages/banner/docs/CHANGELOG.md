@@ -1,3 +1,6 @@
+#### 2.0.0
+* Change the way the appearance prop works for Banner, instead of a boolean this now accepts a string.
+
 #### 1.1.0 (1 Mar 2018)
 * Add `error` appearance styles to component.
 
