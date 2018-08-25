@@ -1,0 +1,9 @@
+#### 2.0.2
+* Added a fix to handle the css position of the form-hint, block is a boolean which will determine if the form-hint has block-spacing or is positioned absolute and does not add to the block spacing.
+
+#### 2.0.0
+* Remove `errorPlacement` and replace with a className overload
+
+#### 1.0.0
+
+* 🎉 Initial Release
