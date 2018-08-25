@@ -1,5 +1,7 @@
-#### 3.1.1
+#### 3.2.0
 * Add required star - this allows an option to show an asterisk when a field is required
+
+#### 3.1.0
 * Add aria-invalid
 
 #### 3.0.0
