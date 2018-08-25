@@ -1,3 +1,9 @@
+#### 2.0.1
+* Change the check for presence of `checked` attribute to check for null and undefined instead of truthy
+
+#### 2.0.0
+* Replace the defaultChecked prop with checked, checked will only apply if it is truthy
+
 #### 1.0.0
 
 * 🎉 Initial Release
