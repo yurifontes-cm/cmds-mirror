@@ -7,7 +7,7 @@ const HomeContent = () => {
                 <h1 className="doc-h1">CMDS</h1>
                 <p>
                     <strong>CMDS</strong> stands for Campaign Monitor Design Systems built with 💙.
-                    CMDS is also the name of Campaign Monitor's React component library.
+                    CMDS is also the name of the Campaign Monitor component library.
                 </p>
 
                 <h2 className="doc-h2">Getting Started</h2>

@@ -29,7 +29,7 @@ export const getInputText = (localText, editableText) => {
  *
  * ## Accessibility
  *
- * The `editableTextAssistive` prop should be provided in order for the screen reader to announce 
+ * The `editableTextAssistive` prop should be provided in order for the screen reader to announce
  * the full description of what `editableTextTitle` does.
  */
 
