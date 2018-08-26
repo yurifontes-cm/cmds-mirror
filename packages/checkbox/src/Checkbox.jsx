@@ -11,9 +11,11 @@ import './Checkbox.scss';
  *
  * ## Accessibility
  *
- * `aria-describedby` is used to indicate the IDs of the elements that describe the object for **Invalid with error message** and **With description** checkboxes.
+ * `aria-describedby` is used to indicate the IDs of the elements that describe the object for
+ * **Invalid with error message** and **With description** checkboxes.
  *
- * Furthermore, `aria-invalid` is used for **Invalid with error message** to indicate that the value entered into an input field does not conform to the format expected by the application.
+ * Furthermore, `aria-invalid` is used for **Invalid with error message**
+ * to indicate that the value entered into an input field does not conform to the format expected by the application.
  */
 
 class Checkbox extends PureComponent {

@@ -11,7 +11,6 @@ class Visibility extends PureComponent {
     }
 
     render() {
-        const {display} = this.state;
 
         return (
             <div className="doc-o-content">
@@ -20,10 +19,12 @@ class Visibility extends PureComponent {
                     <p>CSS classes that are used to modify the visibility of an existing element.</p>
 
                     <h2 className="doc-h2">Visually hidden</h2>
-                    <p className="cmds-spacing--outer-large">Prevent an element from being displayed on the screen. When the element is focussed, it will be visible.</p>
+                    <p className="cmds-spacing--outer-large">
+                        Prevent an element from being displayed on the screen. When the element is focussed, it will be visible.
+                    </p>
                     <div>
                         <CodeBlock>
-                            {`.cmds-g-visuallyhidden`}
+                            {'.cmds-g-visuallyhidden'}
                         </CodeBlock>
                     </div>
 
@@ -31,7 +32,7 @@ class Visibility extends PureComponent {
                     <p className="cmds-spacing--outer-large">Hide an element from both screenreaders and browsers.</p>
                     <div>
                         <CodeBlock>
-                            {`.cmds-g-hidden`}
+                            {'.cmds-g-hidden'}
                         </CodeBlock>
                     </div>
 
@@ -39,7 +40,7 @@ class Visibility extends PureComponent {
                     <p className="cmds-spacing--outer-large">Hide an element visually and from screenreaders, but maintain layout.</p>
                     <div>
                         <CodeBlock>
-                            {`.cmds-g-invisible`}
+                            {'.cmds-g-invisible'}
                         </CodeBlock>
                     </div>
                 </div>

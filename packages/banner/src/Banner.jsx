@@ -9,7 +9,8 @@ import './Banner.scss';
  *
  * ## Accessibility
  *
- * The CMDS banner boxes will add the alert role which will send out an accessible alert event to assistive technology products which can then notify the user about it.
+ * The CMDS banner boxes will add the alert role which will send out an accessible alert event
+ * to assistive technology products which can then notify the user about it.
  *
  * Using the alert role on an element implies that element has `aria-live="assertive"`.
  */

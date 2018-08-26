@@ -51,10 +51,6 @@ class SkeletonLoader extends PureComponent {
             children,
         } = this.props;
 
-        const sectionClassList = classNames({
-            'cmds-skeleton-loader__section': true,
-        });
-
         return (
             <div className="cmds-skeleton-loader">
                 <p

@@ -21,7 +21,7 @@ class Menu extends PureComponent {
         const {
             ariaLabel,
             children,
-            ...props,
+            ...props
         } = this.props;
 
         return (

@@ -38,7 +38,6 @@ class Breadcrumbs extends PureComponent {
 
     render() {
         const {
-            children,
             className,
             data,
         } = this.props;

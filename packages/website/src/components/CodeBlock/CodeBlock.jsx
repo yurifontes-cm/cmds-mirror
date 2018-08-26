@@ -35,28 +35,24 @@ class CodeBlock extends PureComponent {
             overflowY: !isAccordionToggled ? 'scroll' : 'none',
         };
 
+        const prismHTML = {
+            __html: Prism.highlight(children, Prism.languages.jsx),
+        };
+
         return (
             <div className="cmds-spacing--auto">
-                {title && (
-                    <h2 className="cmds-heading-title">{title}</h2>
-                )}
-                <div
-                    className="c-codeblock"
+                {title && <h2 className="cmds-heading-title">{title}</h2>}
+                <div className="c-codeblock"
                     ref={elem => (this.divElement = elem)}
-                    style={contentStyle}
-                >
+                    style={contentStyle}>
                     <pre>
-                        <code
-                            dangerouslySetInnerHTML={{
-                                __html: Prism.highlight(children, Prism.languages.jsx),
-                            }}
-                        />
+                        {/* eslint-disable-next-line react/no-danger */}
+                        <code dangerouslySetInnerHTML={prismHTML} />
                     </pre>
                 </div>
                 {height >= MAX_CODEBLOCK_HEIGHT && (
                     <span className="c-accordion-link"
-                        onClick={this.toggleAccordion}
-                    >
+                        onClick={this.toggleAccordion}>
                         {isAccordionToggled ? '- collapse code' : '+ expand code'}
                     </span>
                 )}

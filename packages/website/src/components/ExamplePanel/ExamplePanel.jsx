@@ -1,8 +1,7 @@
 import React from 'react';
-import {CodeBlock} from '../CodeBlock';
 import './ExamplePanel.scss';
 
-const ExamplePanel = ({title, render: ExampleRender, source}) => {
+const ExamplePanel = ({render: ExampleRender}) => {
     return (
         <div className="c-example">
             <div className="c-example-content cmds-spacing--auto-large">

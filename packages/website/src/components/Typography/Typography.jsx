@@ -3,6 +3,8 @@ import {Feedback} from '~components/Feedback';
 import {CodeBlock} from '../CodeBlock';
 import './Typography.scss';
 
+const cmdsFontStack = '$cmds-g-font-family: \'Helvetica Neue\', sans-serif;';
+
 class Typography extends PureComponent {
     constructor(props) {
         super(props);
@@ -73,7 +75,7 @@ class Typography extends PureComponent {
 
                 <div className="doc-o-container">
                     <h2 className="doc-h2">Font stacks</h2>
-                    <CodeBlock>$cmds-g-font-family: 'Helvetica Neue', sans-serif;</CodeBlock>
+                    <CodeBlock>{cmdsFontStack}</CodeBlock>
                 </div>
 
                 <div>

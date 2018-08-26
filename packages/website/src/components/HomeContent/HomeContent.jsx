@@ -6,8 +6,8 @@ const HomeContent = () => {
             <div className="doc-o-container doc-o-paragraph">
                 <h1 className="doc-h1">CMDS</h1>
                 <p>
-                    <strong>CMDS</strong> stands for Campaign Monitor Design Systems built with 💙. CMDS is also the name of Campaign
-                    Monitor's React component library.
+                    <strong>CMDS</strong> stands for Campaign Monitor Design Systems built with 💙.
+                    CMDS is also the name of Campaign Monitor's React component library.
                 </p>
 
                 <h2 className="doc-h2">Getting Started</h2>

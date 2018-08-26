@@ -79,7 +79,7 @@ class Confetti extends PureComponent {
     }
 
     setCanvasSize = () => {
-        const {canvas, dpr} = this;
+        const {canvas} = this;
         const {innerWidth, innerHeight} = window;
 
         canvas.width = innerWidth;

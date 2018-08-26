@@ -36,7 +36,9 @@ const SiteNavigation = ({accountType, clientId, permissions, active}) => {
                                 title={name}
                             >
                                 <span>{name}</span>
-                                {shouldShowIndicator(permissions, id, active) && <span className="c-indicator c-indicator--red qa-indicator" />}
+                                {shouldShowIndicator(permissions, id, active) && (
+                                    <span className="c-indicator c-indicator--red qa-indicator" />
+                                )}
                             </a>
                         </li>
                     ))}

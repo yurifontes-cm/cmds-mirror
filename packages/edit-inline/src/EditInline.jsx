@@ -29,8 +29,11 @@ export const getInputText = (localText, editableText) => {
  *
  * ## Accessibility
  *
- * The `editableTextAssistive` prop should be provided in order for the screen reader to announce the full description of what `editableTextTitle` does.
+ * The `editableTextAssistive` prop should be provided in order for the screen reader to announce 
+ * the full description of what `editableTextTitle` does.
  */
+
+// eslint-disable-next-line react/no-deprecated
 class EditInline extends PureComponent {
     static propTypes = {
         /**
@@ -214,6 +217,7 @@ class EditInline extends PureComponent {
         this.onSubmit();
     };
 
+    // eslint-disable-next-line complexity
     render() {
         const {
             disabledCondition,
@@ -250,11 +254,9 @@ class EditInline extends PureComponent {
             <div className="cmds-edit-inline">
                 {!inEditMode ? (
                     <div className="cmds-edit-inline__content">
-                        <Tag
-                            aria-live="assertive"
+                        <Tag aria-live="assertive"
                             className="cmds-edit-inline__value"
-                            onClick={this.onClick}
-                        >
+                            onClick={this.onClick}>
                             {getInputText(localText, editableText)}
                         </Tag>
                         <button
@@ -272,8 +274,7 @@ class EditInline extends PureComponent {
                             <form {...props}
                                 className="cmds-edit-inline__form"
                                 noValidate={true}
-                                onSubmit={this.onSubmit}
-                            >
+                                onSubmit={this.onSubmit}>
                                 <div className="cmds-edit-inline__pseudo-fieldset">
                                     <fieldset>
                                         <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">Edit name</legend>
@@ -295,8 +296,7 @@ class EditInline extends PureComponent {
                                             value={getInputText(localText, editableText)}
                                         />
                                         <span aria-hidden="true"
-                                            className="cmds-edit-inline__underline"
-                                        />
+                                            className="cmds-edit-inline__underline" />
                                     </fieldset>
                                 </div>
                                 {showSaveButton && (
@@ -316,8 +316,7 @@ class EditInline extends PureComponent {
 
                                         <Button appearance="link"
                                             onClick={this.cancelEdit}
-                                            type="button"
-                                        >
+                                            type="button">
                                             {i18n['en-us'].cancel}
                                         </Button>
                                     </div>

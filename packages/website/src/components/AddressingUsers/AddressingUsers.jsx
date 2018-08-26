@@ -8,7 +8,7 @@ class AddressingUsers extends PureComponent {
         super(props);
     }
 
-    handleClick = targetId => e => {
+    handleClick = targetId => () => {
         const scrollPos = document.querySelector(targetId).offsetTop;
         const scrollPad = 50;
 

@@ -12,20 +12,19 @@ const I18N = {
     },
 };
 
-const appendPercentageSymbol = num => `${num}%`;
-
-const convertToDecimal = (num, decCount = 0, hasTrailZero = false) => (
-    hasTrailZero ? num.toFixed(decCount) : Number(num.toFixed(decCount))
-);
-
-const formatValue = (value, type) => (
-    type ? appendPercentageSymbol(convertToDecimal(value, Object.freeze(1))) : numberWithCommas(convertToDecimal(value))
-);
-
 const numberWithCommas = num => Number(num).toLocaleString();
 
+const appendPercentageSymbol = num => `${num}%`;
+
+const convertToDecimal = (num, decCount = 0, hasTrailZero = false) =>
+    (hasTrailZero ? num.toFixed(decCount) : Number(num.toFixed(decCount)));
+
+const formatValue = (value, type) =>
+    (type ? appendPercentageSymbol(convertToDecimal(value, Object.freeze(1))) : numberWithCommas(convertToDecimal(value)));
+
 /**
- * The Statistic component displays a statistic with a label, optional subtext, and optional inclusion of the [Status badge](/#/status-badge).
+ * The Statistic component displays a statistic with a label, optional subtext,
+ * and optional inclusion of the [Status badge](/#/status-badge).
  */
 class Statistic extends PureComponent {
     static propTypes = {
@@ -44,20 +43,11 @@ class Statistic extends PureComponent {
         /**
          * What type of result should display on the Status badge.
          */
-        statusBadgeResult: PropTypes.oneOf([
-            'growth',
-            'neutral',
-            'reduction',
-        ]),
+        statusBadgeResult: PropTypes.oneOf(['growth', 'neutral', 'reduction']),
         /**
          * What type of change the Status badge result suggests.
          */
-        statusBadgeStatus: PropTypes.oneOf([
-            'empty',
-            'negative',
-            'neutral',
-            'positive',
-        ]),
+        statusBadgeStatus: PropTypes.oneOf(['empty', 'negative', 'neutral', 'positive']),
         /**
          * A value for the Status badge. Will be rounded up to one decimal place.
          */
@@ -81,7 +71,7 @@ class Statistic extends PureComponent {
 
     static defaultProps = {
         isValuePercentage: true,
-    }
+    };
 
     render() {
         const {
@@ -97,72 +87,58 @@ class Statistic extends PureComponent {
             value,
         } = this.props;
 
-        const classList = classNames({
-            'cmds-statistic': true,
-        }, className);
+        const classList = classNames(
+            {
+                'cmds-statistic': true,
+            },
+            className
+        );
 
         return (
             <div className={classList}>
-                {
-                    labelDescription ?
-                        <Tooltip
-                            position="top-center"
-                        >
-                            <strong className="cmds-statistic__label">
-                                <span className="cmds-g-visuallyhidden">
-                                    {I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}
-                                </span>
-                                {label}
-                            </strong>
-                            <div>{labelDescription}</div>
-                        </Tooltip> :
+                {labelDescription ? (
+                    <Tooltip position="top-center">
                         <strong className="cmds-statistic__label">
-                            <span className="cmds-g-visuallyhidden">
-                                {I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}
-                            </span>
+                            <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}</span>
                             {label}
                         </strong>
-                }
+                        <div>{labelDescription}</div>
+                    </Tooltip>
+                ) : (
+                    <strong className="cmds-statistic__label">
+                        <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}</span>
+                        {label}
+                    </strong>
+                )}
                 <div className="cmds-statistic__value-wrapper">
                     <span className="cmds-statistic__value">
-                        {
-                            value ?
-                                formatValue(value, isValuePercentage) :
-                                <span>
-                                    <span className="cmds-g-visuallyhidden">
-                                        {I18N.ASSISTIVE_TEXT.STATISTIC_VALUE}
-                                    </span>
-                                    <span aria-hidden={true}>
-                                        {formatValue(0, isValuePercentage)}
-                                    </span>
-                                </span>
-                        }
+                        {value ? (
+                            formatValue(value, isValuePercentage)
+                        ) : (
+                            <span>
+                                <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_VALUE}</span>
+                                <span aria-hidden={true}>{formatValue(0, isValuePercentage)}</span>
+                            </span>
+                        )}
                     </span>
-                    {
-                        statusBadgeStatus ?
-                            <StatusBadge
-                                badgeValue={statusBadgeValue}
-                                result={statusBadgeResult}
-                                status={statusBadgeStatus}
-                            /> : null
-                    }
+                    {statusBadgeStatus ? (
+                        <StatusBadge badgeValue={statusBadgeValue}
+                            result={statusBadgeResult}
+                            status={statusBadgeStatus} />
+                    ) : null}
                 </div>
-                {
-                    Boolean(supplementaryLabel) && isValuePercentage &&
-                        <p className="cmds-statistic__supplementary-label">
-                            {
-                                supplementaryValue ?
-                                    <span>
-                                        {
-                                            numberWithCommas(convertToDecimal(supplementaryValue))
-                                        } {supplementaryLabel}
-                                    </span> :
-                                    <span>
-                                        0 {supplementaryLabel}
-                                    </span>
-                            }
-                        </p>
-                }
+                {Boolean(supplementaryLabel) &&
+                    isValuePercentage && (
+                    <p className="cmds-statistic__supplementary-label">
+                        {supplementaryValue ? (
+                            <span>
+                                {numberWithCommas(convertToDecimal(supplementaryValue))} {supplementaryLabel}
+                            </span>
+                        ) : (
+                            <span>0 {supplementaryLabel}</span>
+                        )}
+                    </p>
+                )}
             </div>
         );
     }

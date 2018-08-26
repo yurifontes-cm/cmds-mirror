@@ -43,11 +43,17 @@ class ColorPalette extends PureComponent {
         let g = parseInt(result[2], 16);
         let b = parseInt(result[3], 16);
 
-        r /= 255, g /= 255, b /= 255;
+        r /= 255;
+        g /= 255;
+        b /= 255;
 
         const max = Math.max(r, g, b);
         const min = Math.min(r, g, b);
-        let h, s, l = (max + min) / 2;
+        // eslint-disable-next-line init-declarations
+        let h;
+        // eslint-disable-next-line init-declarations
+        let s;
+        const l = (max + min) / 2;
 
         if (max === min) {
             h = s = 0;
@@ -60,6 +66,7 @@ class ColorPalette extends PureComponent {
                 case r: h = (g - b) / d + (g < b ? 6 : 0); break;
                 case g: h = (b - r) / d + 2; break;
                 case b: h = (r - g) / d + 4; break;
+                // eslint-disable-next-line no-console
                 default: console.log('Something went wrong');
             }
 
