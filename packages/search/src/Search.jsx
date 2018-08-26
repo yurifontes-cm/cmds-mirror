@@ -69,7 +69,8 @@ class Search extends PureComponent {
                     >
                         {label}
                     </label>
-                    <SearchIcon size="32" className="cmds-search__icon" />
+                    <SearchIcon className="cmds-search__icon"
+                        size="32" />
                     <div>
                         <input
                             aria-describedby={description || isInvalid ? `${id}-helper` : null}

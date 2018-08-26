@@ -41,7 +41,7 @@ class DatesTimes extends PureComponent {
                         <li>About two weeks ago</li>
                         <li>Last month</li>
                     </ul>
-                    
+
                     <hr />
 
                     <h2>Time zones</h2>
@@ -51,9 +51,9 @@ class DatesTimes extends PureComponent {
                         <li>(UTC+11:00) Canberra, Melbourne, Sydney</li>
                         <li>(UTC+10:00) Canberra, Melbourne, Sydney</li>
                     </ul>
-                    
+
                     <hr />
-                    
+
                     <h2>Date and time combinations</h2>
                     <p>For combinations of date and time, try to minimise the commas used.</p>
 

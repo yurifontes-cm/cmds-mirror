@@ -41,7 +41,7 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                     </p>
                     <h3 className="doc-h3">Slight fade</h3>
                     <CodeBlock>
-                            {`animation: cmds-slightfade $cmds-g-transition-slow;`}
+                        {`animation: cmds-slightfade $cmds-g-transition-slow;`}
                     </CodeBlock>
                 </div>
                 <div>
@@ -49,10 +49,10 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                         <div className="doc-o-container">
                             <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small">
                                 <div className="cmds-grid__item">
-                                    <div className="c-motion__circle"></div>
+                                    <div className="c-motion__circle" />
                                 </div>
                                 <div className="cmds-grid__item">
-                                    <div className="c-motion__circle c-motion__circle--alt"></div>
+                                    <div className="c-motion__circle c-motion__circle--alt" />
                                 </div>
                             </div>
                         </div>
@@ -62,7 +62,7 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                 <div className="doc-o-container">
                     <h3 className="doc-h3">Scale horizontally</h3>
                     <CodeBlock>
-                            {`animation: cmds-scale-x $cmds-g-transition-base;`}
+                        {`animation: cmds-scale-x $cmds-g-transition-base;`}
                     </CodeBlock>
                 </div>
                 <div className="cmds-spacing--outer-4x-large">
@@ -70,7 +70,7 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                         <div className="doc-o-container">
                             <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small">
                                 <div className="cmds-grid__item">
-                                    <div className="c-motion__box"></div>
+                                    <div className="c-motion__box" />
                                 </div>
                             </div>
                         </div>

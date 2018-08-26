@@ -48,7 +48,7 @@ class Th extends PureComponent {
         }, className);
 
         const cellWidth = {
-            width: `${width}`
+            width: `${width}`,
         };
 
         return (

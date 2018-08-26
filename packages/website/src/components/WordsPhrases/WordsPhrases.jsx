@@ -74,7 +74,7 @@ class WordsPhrases extends PureComponent {
                         <li><strong>Very</strong></li>
                     </ul>
                 </div>
-                
+
                 <div className="c-section c-section--changelog cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>

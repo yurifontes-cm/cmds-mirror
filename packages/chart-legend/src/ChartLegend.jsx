@@ -76,8 +76,8 @@ class ChartLegend extends PureComponent {
                     ))
                 }
             </ul>
-        )
+        );
     }
-};
+}
 
-export { ChartLegend };
+export {ChartLegend};

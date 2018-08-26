@@ -4,7 +4,7 @@
   "description": "",
   "main": "dist/bundle.js",
   "scripts": {
-    "coverage": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
+    "coverage": "npm run lint && cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand && cd ./packages/css-global && npm run test",
     "prepub": "./scripts/prepub.sh",
     "preview": "npm run audit && ./scripts/preview.sh",
@@ -12,7 +12,7 @@
     "storybook": "./scripts/storybook.sh",
     "generate": "node ./scripts/generate.js",
     "help": "node ./scripts/help.js",
-    "lint": "esw packages --color",
+    "lint": "eslint --ext .jsx,.js packages/ --quiet",
     "lint:watch": "npm run lint -- --watch",
     "lint:fix": "npm run lint -- --fix",
     "syncpack": "syncpack",

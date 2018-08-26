@@ -27,7 +27,7 @@ class VoiceTone extends PureComponent {
                     </ul>
 
                 </div>
-                
+
                 <div className="c-section c-section--changelog cmds-spacing--auto-large cmds-spacing--outer-4x-large">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>

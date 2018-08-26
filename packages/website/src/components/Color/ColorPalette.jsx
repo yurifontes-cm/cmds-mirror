@@ -95,7 +95,7 @@ class ColorPalette extends PureComponent {
 
         return {
             ratio: ratio.toFixed(2),
-            level: level,
+            level,
         };
     };
 

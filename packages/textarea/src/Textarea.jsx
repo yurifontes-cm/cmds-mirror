@@ -121,8 +121,8 @@ class Textarea extends PureComponent {
                     />
                 )}
             </div>
-        )
+        );
     }
-};
+}
 
-export { Textarea };
+export {Textarea};

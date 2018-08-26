@@ -6,7 +6,7 @@ import './Breadcrumbs.scss';
 const I18N = {
     ASSISTIVE_TEXT: {
         BREADCRUMBS: 'You are here: ',
-    }
+    },
 };
 
 /**
@@ -87,8 +87,8 @@ class Breadcrumbs extends PureComponent {
                     </ol>
                 </nav>
             </div>
-        )
+        );
     }
-};
+}
 
-export { Breadcrumbs };
+export {Breadcrumbs};

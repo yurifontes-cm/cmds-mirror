@@ -14,7 +14,7 @@ class Grid extends PureComponent {
                 <div className="doc-o-container">
                     <h1 className="doc-h1">Grid</h1>
                     <p>
-                        The CMDS grid system is based on a 12-column grid.  
+                        The CMDS grid system is based on a 12-column grid.
                     </p>
                     <p>
                         By default the grid columns are of fixed size (i.e. columns set to pixel values). To get a fluid and fractional grid that fills your container, you can use the `cmds-grid--fluid` class modifier.
@@ -28,11 +28,14 @@ class Grid extends PureComponent {
                 <div>
                     <div className="doc-c-example">
                         <div className="doc-o-container">
-                            <input type="checkbox" className="c-codeblock-action" id="2col" />
+                            <input className="c-codeblock-action"
+                                id="2col"
+                                type="checkbox" />
                             <div className="cmds-grid cmds-grid--v-center">
                                 <h3 className="doc-h3">2 Columns</h3>
                                 <div className="cmds-grid--split">
-                                    <label className="c-codeblock-trigger" htmlFor="2col">
+                                    <label className="c-codeblock-trigger"
+                                        htmlFor="2col">
                                         ＜<span>⁄</span>＞
                                     </label>
                                 </div>
@@ -54,11 +57,14 @@ class Grid extends PureComponent {
 
                     <div className="doc-c-example">
                         <div className="doc-o-container">
-                            <input type="checkbox" className="c-codeblock-action" id="2col-h" />
+                            <input className="c-codeblock-action"
+                                id="2col-h"
+                                type="checkbox" />
                             <div className="cmds-grid cmds-grid--v-center">
                                 <h3 className="doc-h3">2 Columns - horizontally center</h3>
                                 <div className="cmds-grid--split">
-                                    <label className="c-codeblock-trigger" htmlFor="2col-h">
+                                    <label className="c-codeblock-trigger"
+                                        htmlFor="2col-h">
                                         ＜<span>⁄</span>＞
                                     </label>
                                 </div>
@@ -80,11 +86,14 @@ class Grid extends PureComponent {
 
                     <div className="doc-c-example">
                         <div className="doc-o-container">
-                            <input type="checkbox" className="c-codeblock-action" id="split-col" />
+                            <input className="c-codeblock-action"
+                                id="split-col"
+                                type="checkbox" />
                             <div className="cmds-grid cmds-grid--v-center">
                                 <h3 className="doc-h3">Split Columns</h3>
                                 <div className="cmds-grid--split">
-                                    <label className="c-codeblock-trigger" htmlFor="split-col">
+                                    <label className="c-codeblock-trigger"
+                                        htmlFor="split-col">
                                         ＜<span>⁄</span>＞
                                     </label>
                                 </div>
@@ -110,11 +119,14 @@ class Grid extends PureComponent {
 
                     <div className="doc-c-example">
                         <div className="doc-o-container">
-                            <input type="checkbox" className="c-codeblock-action" id="card-grid" />
+                            <input className="c-codeblock-action"
+                                id="card-grid"
+                                type="checkbox" />
                             <div className="cmds-grid cmds-grid--v-center">
                                 <h3 className="doc-h3">Card grid with fluid layout - 3 columns</h3>
                                 <div className="cmds-grid--split">
-                                    <label className="c-codeblock-trigger" htmlFor="card-grid">
+                                    <label className="c-codeblock-trigger"
+                                        htmlFor="card-grid">
                                         ＜<span>⁄</span>＞
                                     </label>
                                 </div>
@@ -223,7 +235,7 @@ class Grid extends PureComponent {
                 </div>
 
                 <div className="doc-o-container  cmds-spacing--outer-4x-large">
-                    <div class="cmds-spacing--auto">
+                    <div className="cmds-spacing--auto">
                         <h3 className="doc-h3">Debug</h3>
                         <p>To display the grid guideline, locate to @cmds/css-global/src/imports/grid.scss and change to:</p>
                         <CodeBlock>

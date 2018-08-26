@@ -33,7 +33,8 @@ class Validation extends PureComponent {
                                 <p>Enter an email address</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -45,7 +46,8 @@ class Validation extends PureComponent {
                                 <p>It seems you forgot something here</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>
@@ -61,7 +63,8 @@ class Validation extends PureComponent {
                                 <p>Passwords must be at least 8 characters in length</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -73,7 +76,8 @@ class Validation extends PureComponent {
                                 <p>Please use a longer password</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>
@@ -89,7 +93,8 @@ class Validation extends PureComponent {
                                 <p>Use the <strong>MM/DD/YYYY</strong> date format</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -101,7 +106,8 @@ class Validation extends PureComponent {
                                 <p>You&rsquo;ve used the wrong date format</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>
@@ -124,7 +130,8 @@ class Validation extends PureComponent {
                                 <p>Passwords must be at least 8 characters in length</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -136,7 +143,8 @@ class Validation extends PureComponent {
                                 <p>Sorry, your password needs to be at least 8 characters long</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>
@@ -152,7 +160,8 @@ class Validation extends PureComponent {
                                 <p>Enter a valid email address</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -164,7 +173,8 @@ class Validation extends PureComponent {
                                 <p>Please enter a valid email address</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>
@@ -180,7 +190,8 @@ class Validation extends PureComponent {
                                 <p>Sorry, our server isn&rsquo;t responding. Please try again.</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -192,7 +203,8 @@ class Validation extends PureComponent {
                                 <p>Our server isn&rsquo;t responding. Try again.</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>

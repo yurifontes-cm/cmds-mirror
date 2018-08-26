@@ -164,8 +164,8 @@ class Statistic extends PureComponent {
                         </p>
                 }
             </div>
-        )
+        );
     }
-};
+}
 
-export { Statistic };
+export {Statistic};

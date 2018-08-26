@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sample } from '@cmds/Sample';
+import {Sample} from '@cmds/Sample';
 import {CodeBlock} from '~components/CodeBlock';
 
 const SampleExamples = () => (
@@ -8,11 +8,14 @@ const SampleExamples = () => (
             <div className="c-example-content cmds-spacing--auto-large">
                 <div>
                     <div className="doc-o-container">
-                        <input type="checkbox" className="c-codeblock-action" id="default" />
+                        <input className="c-codeblock-action"
+                            id="default"
+                            type="checkbox" />
                         <div className="cmds-grid cmds-grid--v-center">
                             <h3 className="doc-h3">Default</h3>
                             <div className="cmds-grid--split">
-                                <label className="c-codeblock-trigger" htmlFor="default">
+                                <label className="c-codeblock-trigger"
+                                    htmlFor="default">
                                     ＜<span>⁄</span>＞
                                 </label>
                             </div>
@@ -32,4 +35,4 @@ const SampleExamples = () => (
     </React.Fragment>
 );
 
-export { SampleExamples };
+export {SampleExamples};

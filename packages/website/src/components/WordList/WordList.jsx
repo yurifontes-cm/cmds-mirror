@@ -34,23 +34,23 @@ class WordList extends PureComponent {
                         <div className="cmds-grid cmds-grid--h-space-between">
                             <div className="cmds-grid__item">
                                 <Button appearance="link"
-                                onClick={this.handleClick('#a-e')}>A-E</Button>
+                                    onClick={this.handleClick('#a-e')}>A-E</Button>
                             </div>
                             <div className="cmds-grid__item">
                                 <Button appearance="link"
-                                onClick={this.handleClick('#f-j')}>F-J</Button>
+                                    onClick={this.handleClick('#f-j')}>F-J</Button>
                             </div>
                             <div className="cmds-grid__item">
                                 <Button appearance="link"
-                                onClick={this.handleClick('#k-o')}>K-O</Button>
+                                    onClick={this.handleClick('#k-o')}>K-O</Button>
                             </div>
                             <div className="cmds-grid__item">
                                 <Button appearance="link"
-                                onClick={this.handleClick('#p-t')}>P-T</Button>
+                                    onClick={this.handleClick('#p-t')}>P-T</Button>
                             </div>
                             <div className="cmds-grid__item">
                                 <Button appearance="link"
-                                onClick={this.handleClick('#u-z')}>U-Z</Button>
+                                    onClick={this.handleClick('#u-z')}>U-Z</Button>
                             </div>
                         </div>
                     </Box>
@@ -72,7 +72,7 @@ class WordList extends PureComponent {
                             <tr>
                                 <Td>Email builder</Td>
                                 <Td>Email Builder, email designer</Td>
-                                <Td></Td>
+                                <Td />
                             </tr>
                             <tr>
                                 <Td className="c-table-section-heading"
@@ -82,7 +82,7 @@ class WordList extends PureComponent {
                             <tr>
                                 <Td>Journey designer</Td>
                                 <Td>Journey builder</Td>
-                                <Td></Td>
+                                <Td />
                             </tr>
                             <tr>
                                 <Td className="c-table-section-heading"
@@ -97,7 +97,7 @@ class WordList extends PureComponent {
                             <tr>
                                 <Td>Subscribe page</Td>
                                 <Td>Hosted subscribe form</Td>
-                                <Td></Td>
+                                <Td />
                             </tr>
                             <tr>
                                 <Td className="c-table-section-heading"

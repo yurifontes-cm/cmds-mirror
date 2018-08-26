@@ -21,7 +21,7 @@ class List extends PureComponent {
 </ul>`}
                         </CodeBlock>
                         <h3 className="doc-h3">Example 1</h3>
-                        <ul class="c-list">
+                        <ul className="c-list">
                             <li>Red</li>
                             <li>Orange</li>
                             <li>Yellow</li>
@@ -31,7 +31,7 @@ class List extends PureComponent {
                             <li>Violet</li>
                         </ul>
                         <h3 className="doc-h3">Example 2</h3>
-                        <ul class="c-list">
+                        <ul className="c-list">
                             <li>Bacon ipsum dolor amet chicken capicola t-bone, turkey sausage ball tip jerky. Bacon pork chop chicken, salami tri-tip tenderloin short ribs short loin jowl.</li>
                             <li>Shank landjaeger kevin biltong tri-tip drumstick chicken pork t-bone pork chop leberkas. Jerky porchetta landjaeger, cow corned beef strip steak frankfurter pork loin jowl tri-tip shoulder meatloaf sausage pastrami.</li>
                             <li>Rump prosciutto bresaola meatball porchetta. Ribeye turducken porchetta, boudin landjaeger frankfurter spare ribs kielbasa fatback rump shoulder meatball biltong.</li>
@@ -48,7 +48,7 @@ class List extends PureComponent {
 </ol>`}
                         </CodeBlock>
                         <h3 className="doc-h3">Example 1</h3>
-                        <ol class="c-numbered-list">
+                        <ol className="c-numbered-list">
                             <li>Red</li>
                             <li>Orange</li>
                             <li>Yellow</li>
@@ -58,7 +58,7 @@ class List extends PureComponent {
                             <li>Violet</li>
                         </ol>
                         <h3 className="doc-h3">Example 2</h3>
-                        <ol class="c-numbered-list">
+                        <ol className="c-numbered-list">
                             <li>Bacon ipsum dolor amet chicken capicola t-bone, turkey sausage ball tip jerky. Bacon pork chop chicken, salami tri-tip tenderloin short ribs short loin jowl.</li>
                             <li>Shank landjaeger kevin biltong tri-tip drumstick chicken pork t-bone pork chop leberkas. Jerky porchetta landjaeger, cow corned beef strip steak frankfurter pork loin jowl tri-tip shoulder meatloaf sausage pastrami.</li>
                             <li>Rump prosciutto bresaola meatball porchetta. Ribeye turducken porchetta, boudin landjaeger frankfurter spare ribs kielbasa fatback rump shoulder meatball biltong.</li>
@@ -79,35 +79,35 @@ class List extends PureComponent {
     </li>
 </ul>`}
                         </CodeBlock>
-                        <ul class="c-list">
+                        <ul className="c-list">
                             <li>Red</li>
                             <li>Orange
-                                <ul class="c-list">
+                                <ul className="c-list">
                                     <li>Tangerine</li>
                                     <li>Peach</li>
                                 </ul>
                             </li>
                             <li>Yellow
-                                <ul class="c-list">
+                                <ul className="c-list">
                                     <li>Lemon</li>
                                 </ul>
                             </li>
                             <li>Green
-                                <ul class="c-list">
+                                <ul className="c-list">
                                     <li>Chartreuse</li>
                                     <li>Emerald</li>
                                     <li>Lime</li>
                                 </ul>
                             </li>
                             <li>Blue
-                                <ul class="c-list">
+                                <ul className="c-list">
                                     <li>Azure</li>
                                     <li>Cobalt</li>
                                     <li>Cerulean</li>
                                 </ul></li>
                             <li>Indigo</li>
                             <li>Violet
-                                <ul class="c-list">
+                                <ul className="c-list">
                                     <li>Lavender</li>
                                     <li>Mauve</li>
                                     <li>Plum</li>
@@ -128,15 +128,15 @@ class List extends PureComponent {
     </li>
 </ul>`}
                         </CodeBlock>
-                        <ul class="c-list">
+                        <ul className="c-list">
                             <li>Red</li>
                             <li>Orange
-                                <ol class="c-numbered-list">
+                                <ol className="c-numbered-list">
                                     <li>Amber</li>
                                     <li>Apricot</li>
                                     <li>Champagne</li>
                                     <li>Coral
-                                        <ul class="c-list">
+                                        <ul className="c-list">
                                             <li>Hex: #FF7F50</li>
                                             <li>RGB: (255, 127, 80)</li>
                                             <li>CMYK: (0, 50, 69, 0)</li>
@@ -149,7 +149,7 @@ class List extends PureComponent {
                                     <li>Pumpkin</li>
                                     <li>Rust</li>
                                     <li>Salmon
-                                        <ul class="c-list">
+                                        <ul className="c-list">
                                             <li>Hex: #FA8072</li>
                                             <li>RGB: (250, 128, 114)</li>
                                             <li>CMYK: (0, 45, 69, 0)</li>
@@ -159,7 +159,7 @@ class List extends PureComponent {
                                 </ol>
                             </li>
                             <li>Yellow
-                                <ul class="c-list">
+                                <ul className="c-list">
                                     <li>Lemon</li>
                                 </ul>
                             </li>
@@ -174,9 +174,9 @@ class List extends PureComponent {
     </li>
 </ol>`}
                         </CodeBlock>
-                        <ol class="c-numbered-list">
+                        <ol className="c-numbered-list">
                             <li>Bacon ipsum dolor amet chicken capicola t-bone, turkey sausage ball tip jerky. Bacon pork chop chicken, salami tri-tip tenderloin short ribs short loin jowl.
-                                <ul class="c-list">
+                                <ul className="c-list">
                                     <li>turkey</li>
                                     <li>sausage</li>
                                     <li>short ribs</li>
@@ -184,7 +184,7 @@ class List extends PureComponent {
                             </li>
                             <li>Shank landjaeger kevin biltong tri-tip drumstick chicken pork t-bone pork chop leberkas. Jerky porchetta landjaeger, cow corned beef strip steak frankfurter pork loin jowl tri-tip shoulder meatloaf sausage pastrami.</li>
                             <li>Rump prosciutto bresaola meatball porchetta. Ribeye turducken porchetta, boudin landjaeger frankfurter spare ribs kielbasa fatback rump shoulder meatball biltong.
-                                <ul class="c-list">
+                                <ul className="c-list">
                                     <li>prosciutto</li>
                                     <li>porchetta</li>
                                     <li>spare ribs</li>
@@ -202,9 +202,9 @@ class List extends PureComponent {
     </li>
 </ol>`}
                         </CodeBlock>
-                        <ol class="c-numbered-list">
+                        <ol className="c-numbered-list">
                             <li>Alfa
-                                <ol class="c-numbered-list">
+                                <ol className="c-numbered-list">
                                     <li>One</li>
                                     <li>Two</li>
                                     <li>Three</li>
@@ -214,7 +214,7 @@ class List extends PureComponent {
                             <li>Charlie</li>
                             <li>Delta</li>
                             <li>Echo
-                                <ol class="c-numbered-list">
+                                <ol className="c-numbered-list">
                                     <li>Four</li>
                                     <li>Five</li>
                                     <li>Six</li>
@@ -224,7 +224,7 @@ class List extends PureComponent {
                             <li>Golf</li>
                             <li>Hotel</li>
                             <li>India
-                                <ol class="c-numbered-list">
+                                <ol className="c-numbered-list">
                                     <li>Seven</li>
                                     <li>Eight</li>
                                     <li>Nine</li>

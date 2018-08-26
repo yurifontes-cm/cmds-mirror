@@ -37,7 +37,8 @@ class Errors extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -51,7 +52,8 @@ class Errors extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>
@@ -76,7 +78,8 @@ class Errors extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -91,7 +94,8 @@ class Errors extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>
@@ -116,7 +120,8 @@ class Errors extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -131,7 +136,8 @@ class Errors extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>

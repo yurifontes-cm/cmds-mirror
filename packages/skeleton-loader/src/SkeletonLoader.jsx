@@ -68,8 +68,8 @@ class SkeletonLoader extends PureComponent {
                     {children}
                 </div>
             </div>
-        )
+        );
     }
-};
+}
 
-export { SkeletonLoader };
+export {SkeletonLoader};

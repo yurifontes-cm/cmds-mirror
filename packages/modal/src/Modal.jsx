@@ -74,7 +74,9 @@ class Modal extends PureComponent {
 
         e.stopPropagation();
 
-        if (!this.props.closeButton) return;
+        if (!this.props.closeButton) {
+            return;
+        }
 
         if (e.key === 'Esc' || e.key === 'Escape') {
             toggleActive();

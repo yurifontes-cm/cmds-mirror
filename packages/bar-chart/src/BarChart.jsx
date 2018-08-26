@@ -65,8 +65,8 @@ class BarChart extends PureComponent {
                     ))
                 }
             </div>
-        )
+        );
     }
-};
+}
 
-export { BarChart };
+export {BarChart};

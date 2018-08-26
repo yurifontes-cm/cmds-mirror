@@ -65,7 +65,8 @@ class Progress extends PureComponent {
             <div {...props}
                 className={classList}
             >
-                {children && <div aria-live="polite" className="cmds-progress__heading">{children}</div>}
+                {children && <div aria-live="polite"
+                    className="cmds-progress__heading">{children}</div>}
                 <div aria-valuemax={stepMax}
                     aria-valuemin="0"
                     aria-valuenow={stepNow || percent}

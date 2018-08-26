@@ -53,7 +53,8 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -67,7 +68,8 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>
@@ -89,7 +91,8 @@ class AddressingUsers extends PureComponent {
                                 <p>Skip</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -102,7 +105,8 @@ class AddressingUsers extends PureComponent {
                                 <p>Nope, I don&rsquo;t wanna be cool</p>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>
@@ -128,7 +132,8 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -142,7 +147,8 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>
@@ -176,7 +182,8 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -190,7 +197,8 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>
@@ -210,7 +218,8 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -230,7 +239,8 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✔</div>
                                     <div className="cmds-grid__item">Do</div>
                                 </div>
@@ -244,7 +254,8 @@ class AddressingUsers extends PureComponent {
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h" role="presentation">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
                                     <div className="cmds-grid__item">✘</div>
                                     <div className="cmds-grid__item">Don’t</div>
                                 </div>
