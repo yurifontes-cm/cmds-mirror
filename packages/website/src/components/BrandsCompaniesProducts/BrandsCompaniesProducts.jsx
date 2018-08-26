@@ -13,7 +13,9 @@ class BrandsCompaniesProducts extends PureComponent {
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Brands, companies, and products</h1>
-                    <p>Companies are singular, not plural. Refer to a company as &ldquo;it&rdquo;, not &ldquo;they&rdquo;. Likewise, use &ldquo;has&rdquo; and not &ldquo;have&rdquo;.</p>
+                    <p>
+                        Companies are singular, not plural. Refer to a company as &ldquo;it&rdquo;, not &ldquo;they&rdquo;. Likewise, use &ldquo;has&rdquo; and not &ldquo;have&rdquo;.
+                    </p>
 
                     <div className="cmds-grid cmds-grid--gutter-h">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>

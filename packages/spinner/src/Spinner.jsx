@@ -10,9 +10,11 @@ import './Spinner.scss';
  *
  * When the spinner is loaded, the screenreaders will announce, "Loading, please wait".
  *
- * However, when the spinner is removed after the loading has completed, the screenreaders will not know of the change and will not announce any message.
+ * However, when the spinner is removed after the loading has completed,
+ * the screenreaders will not know of the change and will not announce any message.
  *
- * To indicate new content is available, when the spinner gets removed, make a focus on an element which contains `aria-label` with the new information.
+ * To indicate new content is available, when the spinner gets removed,
+ * make a focus on an element which contains `aria-label` with the new information.
  */
 class Spinner extends PureComponent {
     static propTypes = {

@@ -5,8 +5,12 @@ import './Modal.scss';
 
 import {Button} from '@cmds/button';
 
+// eslint-disable-next-line max-len
+const closeSVGPath = 'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
+
 /**
- * A secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.
+ * A secondary window with information that catches the attention of the user and temporarily covers the content of the page,
+ * but is still within the context of the task.
  */
 class Modal extends PureComponent {
     static propTypes = {
@@ -89,7 +93,20 @@ class Modal extends PureComponent {
     };
 
     render() {
-        const {actions, ariaLabel, children, className, closeButton, position, footerText, heading, height, toggleActive, width, ...props} = this.props;
+        const {
+            actions,
+            ariaLabel,
+            children,
+            className,
+            closeButton,
+            position,
+            footerText,
+            heading,
+            height,
+            toggleActive,
+            width,
+            ...props
+        } = this.props;
 
         const classList = classNames(
             {
@@ -110,10 +127,8 @@ class Modal extends PureComponent {
 
         return (
             <div>
-                <div
-                    className="cmds-modal__overlay"
-                    style={overlayStyle}
-                />
+                <div className="cmds-modal__overlay"
+                    style={overlayStyle} />
                 <div
                     {...props}
                     aria-label={ariaLabel || heading}
@@ -125,23 +140,20 @@ class Modal extends PureComponent {
                 >
                     <header className="cmds-modal__header">
                         {heading && <h1 className="cmds-modal__heading">{heading}</h1>}
-                        {closeButton &&
+                        {closeButton && (
                             <button className="cmds-modal__close"
-                                onClick={toggleActive}
-                            >
+                                onClick={toggleActive}>
                                 <svg focusable="false"
                                     height="24"
                                     role="presentation"
                                     viewBox="0 0 24 24"
-                                    width="24"
-                                >
-                                    <path
-                                        d="M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z"
+                                    width="24">
+                                    <path d={closeSVGPath}
                                         fill="currentColor"
                                     />
                                 </svg>
                             </button>
-                        }
+                        )}
                     </header>
 
                     <div className="cmds-modal__content">{children}</div>
@@ -149,25 +161,18 @@ class Modal extends PureComponent {
                     <footer className="cmds-modal__footer">
                         {actions.map((action, index) => (
                             <span key={index}>
-                                {Boolean(index) && (
-                                    <span className="cmds-modal__or">
-                                        or
-                                    </span>
-                                )}
+                                {Boolean(index) && <span className="cmds-modal__or">or</span>}
                                 <Button appearance={action.appearance}
                                     className="cmds-modal__btn"
                                     key={index}
-                                    onClick={action.onClick}
-                                >
+                                    onClick={action.onClick}>
                                     {action.text}
                                 </Button>
                             </span>
                         ))}
                     </footer>
 
-                    {footerText && (
-                        <p className="cmds-modal__footer-text">{footerText}</p>
-                    )}
+                    {footerText && <p className="cmds-modal__footer-text">{footerText}</p>}
                 </div>
             </div>
         );

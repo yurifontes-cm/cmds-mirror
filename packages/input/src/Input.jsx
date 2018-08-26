@@ -16,7 +16,10 @@ import './Input.scss';
  *
  * ### Use of `isFocused={true}`
  *
- * Focus should only be set **once** in a document, i.e. for one element only. The resulting behaviour is that on load, the page will automatically take the user to the element with focus without prior notification. Use this property with caution, and consider the effect this will have on a screen reader. There is an example of a focused input on this page – refresh this page and you can see it in action.
+ * Focus should only be set **once** in a document, i.e. for one element only.
+ * The resulting behaviour is that on load, the page will automatically take the user to the element with focus without prior notification.
+ * Use this property with caution, and consider the effect this will have on a screen reader.
+ * There is an example of a focused input on this page – refresh this page and you can see it in action.
  */
 class Input extends PureComponent {
     static propTypes = {

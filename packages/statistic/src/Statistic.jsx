@@ -57,13 +57,16 @@ class Statistic extends PureComponent {
          */
         supplementaryLabel: PropTypes.string,
         /**
-         * A whole number version of a percentage statistic, used when `isValuePercentage` is `true`. The value is formatted to have commas as
+         * A whole number version of a percentage statistic, used when `isValuePercentage` is `true`.
+         * The value is formatted to have commas as
          * thousand separators and is rounded up to no decimal places.
          */
         supplementaryValue: PropTypes.number,
         /**
-         * A value for the statistic, e.g. **2.3**, or **345,450**, or **6**. A percentage value is rounded up to one decimal place. A whole
-         * number value has commas as thousand separators with no decimals and will be rounded up if necessary. Not providing a `value` makes
+         * A value for the statistic, e.g. **2.3**, or **345,450**, or **6**.
+         * A percentage value is rounded up to one decimal place. A whole
+         * number value has commas as thousand separators with no decimals and will be rounded up if necessary.
+         * Not providing a `value` makes
          * the component render in its empty state.
          */
         value: PropTypes.number,

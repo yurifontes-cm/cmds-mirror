@@ -3,9 +3,6 @@ import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
 import {Feedback} from '~components/Feedback';
 class AcronymsInitialisms extends PureComponent {
-    constructor(props) {
-        super(props);
-    }
 
     render() {
         return (
@@ -44,7 +41,10 @@ class AcronymsInitialisms extends PureComponent {
                         </div>
                     </div>
 
-                    <p>If the acronym or initialism begins with a vowel, whether you prefix it with <em>a</em> or <em>an</em> depends on pronunciation.</p>
+                    <p>
+                        If the acronym or initialism begins with a vowel, whether you prefix it with
+                        <em>a</em> or <em>an</em> depends on pronunciation.
+                    </p>
 
                     <ul className="doc-margin-paragraph">
                         <li>An ESP</li>

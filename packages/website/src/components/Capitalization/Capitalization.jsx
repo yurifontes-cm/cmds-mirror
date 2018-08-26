@@ -25,7 +25,10 @@ class Capitalization extends PureComponent {
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Capitalization</h1>
-                    <p>Use sentence case everywhere, including headings, buttons, navigation, menu items and regular copy. This includes features found within Campaign Monitor. When in doubt, don&rsquo;t capitalize.</p>
+                    <p>
+                        Use sentence case everywhere, including headings, buttons, navigation, menu items and regular copy. 
+                        This includes features found within Campaign Monitor. When in doubt, don&rsquo;t capitalize.
+                    </p>
 
                     <p>There are only a few situations where sentence case isn&rsquo;t used:</p>
 
@@ -33,12 +36,17 @@ class Capitalization extends PureComponent {
                         <li><Button appearance="link"
                             onClick={this.handleClick('#positions')}>Positions and departments</Button></li>
                         <li><a href="/#/brands-companies-products">Brands, companies, and products</a></li>
-                        <li>The title for a piece of work. For this, you should use title case. For example, &ldquo;The Wind in the Willows&rdquo;, or &ldquo;Don&rsquo;t Be a Menace to South Central While Drinking Your Juice in the Hood&rdquo;.</li>
+                        <li>
+                            The title for a piece of work. For this, you should use title case.
+                            For example, &ldquo;The Wind in the Willows&rdquo;, or &ldquo;Don&rsquo;t
+                            Be a Menace to South Central While Drinking Your Juice in the Hood&rdquo;.
+                        </li>
                     </ul>
 
                     <Banner appearance="info"
                         className="cmds-spacing--outer-3x-large cmds-spacing--inner-large">
-                        Certain UI elements may use all caps for the sake of readability. This is controlled by the CMDS element style, and copy should still be written in sentence case.
+                        Certain UI elements may use all caps for the sake of readability.
+                        This is controlled by the CMDS element style, and copy should still be written in sentence case.
                     </Banner>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">

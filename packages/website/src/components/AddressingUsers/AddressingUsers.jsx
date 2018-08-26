@@ -40,7 +40,9 @@ class AddressingUsers extends PureComponent {
 
                     <hr />
                     <h2 id="user-focused">Focus on what the user can do</h2>
-                    <p>When addressing a user, focus on what they can achieve with our product, rather than what our product does for them.</p>
+                    <p>
+                        When addressing a user, focus on what they can achieve with our product, rather than what our product does for them.
+                    </p>
 
 
                     <div className="cmds-grid cmds-grid--gutter-h">
@@ -170,7 +172,10 @@ class AddressingUsers extends PureComponent {
                     <hr />
 
                     <h2 id="cm-features">Referring to Campaign Monitor and its features</h2>
-                    <p>Avoid the word &lsquo;we&rsquo; &mdash; focus on what a user can do with Campaign Monitor, rather than what we&rsquo;re doing for them.</p>
+                    <p>
+                        Avoid the word &lsquo;we&rsquo; &mdash; focus on what a user can do with Campaign Monitor,
+                        rather than what we&rsquo;re doing for them.
+                    </p>
 
                     <div className="cmds-grid cmds-grid--gutter-h">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>

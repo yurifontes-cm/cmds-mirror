@@ -3,13 +3,17 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Toast.scss';
 
+// eslint-disable-next-line max-len
+const closeSVGPath = 'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
+
 /**
  * The Toast component is a notification-style component that can be dismissed by the user. Unlike the [Banner](/banner) component, the
  * Toast component is usually in a corner of the user interface, and sits on top of elements rather than inline.
  *
  * ## Accessibility
  *
- * The CMDS banner boxes will add the alert role which will send out an accessible alert event to assistive technology products which can then notify the user about it.
+ * The CMDS banner boxes will add the alert role which will send out an accessible alert event
+ * to assistive technology products which can then notify the user about it.
  *
  * Using the alert role on an element implies that element has `aria-live="assertive"`.
  */
@@ -65,7 +69,7 @@ class Toast extends PureComponent {
                             width="8"
                         >
                             <path
-                                d="M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z"
+                                d={closeSVGPath}
                                 fill="currentColor"
                             />
                         </svg>
