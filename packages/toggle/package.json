@@ -23,6 +23,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
+    "@cm-utils/is-nil": "^3.0.0",
     "@cmds/css-internal": "*",
     "prop-types": "^15.6.1"
   },

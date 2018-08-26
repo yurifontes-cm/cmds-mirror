@@ -13,12 +13,19 @@ class WordsPhrases extends PureComponent {
                 <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Words and phrases to avoid</h1>
 
-                    <p>In addition to words that are discriminatory or offensive, there are certain words and phrases that should be avoided when writing UX copy. Usually this is related to promising too much, but sometimes there may be certain connotations attached to a word that should be avoided.</p>
+                    <p>In addition to words that are discriminatory or offensive,
+                        there are certain words and phrases that should be avoided when writing UX copy.
+                        Usually this is related to promising too much,
+                        but sometimes there may be certain connotations attached to a word that should be avoided.
+                    </p>
 
                     <h2 id="esp">ESP-specific</h2>
                     <ul className="doc-margin-paragraph">
-                        <li><strong>Clean</strong> &mdash; specifically to do with lists. There are &ldquo;list cleaning&rdquo; services that are illegitimate operators. Use &ldquo;list health&rdquo; instead.</li>
-                        <li><strong>Received</strong> &mdash; we can&rsquo;t always guarantee someone will receive an email. Use &ldquo;sent&rdquo; instead.</li>
+                        <li><strong>Clean</strong> &mdash; specifically to do with lists.
+                        There are &ldquo;list cleaning&rdquo; services that are illegitimate operators.
+                        Use &ldquo;list health&rdquo; instead.</li>
+                        <li><strong>Received</strong> &mdash; we can&rsquo;t always guarantee someone will receive an email.
+                        Use &ldquo;sent&rdquo; instead.</li>
                     </ul>
 
                     <h2 id="absolutes">Absolutes</h2>
