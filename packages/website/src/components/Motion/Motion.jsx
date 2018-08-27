@@ -14,7 +14,9 @@ class Motion extends PureComponent {
                 <div className="doc-o-container">
                     <h1 className="doc-h1">Motion</h1>
                     <p>
-                        Motion should support UI and guide the user through their experience. Motion should be subtle, reflect movements in the physical world, set tone and bring personality to UI, at the same time being predictable.
+                        Motion should support UI and guide the user through their experience.
+                        Motion should be subtle, reflect movements in the physical world,
+                        set tone and bring personality to UI, at the same time being predictable.
                     </p>
                     <h2 className="doc-h2">Timing</h2>
                     <CodeBlock>
@@ -37,11 +39,13 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                 <div className="doc-o-container">
                     <h2 className="doc-h2">Animation</h2>
                     <p>
-                        Animation duration should be relatively quick and should feel responsive. The examples on this page repeat after a short delay, and can be paused by hovering over the element.
+                        Animation duration should be relatively quick and should feel responsive.
+                        The examples on this page repeat after a short delay,
+                        and can be paused by hovering over the element.
                     </p>
                     <h3 className="doc-h3">Slight fade</h3>
                     <CodeBlock>
-                        {`animation: cmds-slightfade $cmds-g-transition-slow;`}
+                        {'animation: cmds-slightfade $cmds-g-transition-slow;'}
                     </CodeBlock>
                 </div>
                 <div>
@@ -62,7 +66,7 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                 <div className="doc-o-container">
                     <h3 className="doc-h3">Scale horizontally</h3>
                     <CodeBlock>
-                        {`animation: cmds-scale-x $cmds-g-transition-base;`}
+                        {'animation: cmds-scale-x $cmds-g-transition-base;'}
                     </CodeBlock>
                 </div>
                 <div className="cmds-spacing--outer-4x-large">

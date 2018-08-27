@@ -13,11 +13,10 @@ class Grid extends PureComponent {
             <div className="doc-o-content">
                 <div className="doc-o-container">
                     <h1 className="doc-h1">Grid</h1>
+                    <p>The CMDS grid system is based on a 12-column grid.</p>
                     <p>
-                        The CMDS grid system is based on a 12-column grid.
-                    </p>
-                    <p>
-                        By default the grid columns are of fixed size (i.e. columns set to pixel values). To get a fluid and fractional grid that fills your container, you can use the `cmds-grid--fluid` class modifier.
+                        By default the grid columns are of fixed size (i.e. columns set to pixel values). To get a fluid and fractional grid
+                        that fills your container, you can use the `cmds-grid--fluid` class modifier.
                     </p>
                 </div>
 
@@ -182,7 +181,8 @@ class Grid extends PureComponent {
                                     <td>.cmds-grid-#</td>
                                     <td>
                                         Used for the grid items. It ranges from 1 to 12.<br />
-                                        <strong>N.B.</strong> at the moment, mixing different grid items (e.g., cmds-grid-2 along with cmds-grid-4) may break the grid layout.
+                                        <strong>N.B.</strong> at the moment, mixing different grid items (e.g., cmds-grid-2 along with
+                                        cmds-grid-4) may break the grid layout.
                                     </td>
                                 </tr>
                             </tbody>
@@ -203,11 +203,16 @@ class Grid extends PureComponent {
                                 </tr>
                                 <tr>
                                     <td>.cmds-grid--split</td>
-                                    <td><strong>Should be used in the grid item.</strong> The positive free space will be taken up to the left dimension and the last flex item(s) will be pushed to the right.</td>
+                                    <td>
+                                        <strong>Should be used in the grid item.</strong> The positive free space will be taken up to the
+                                        left dimension and the last flex item(s) will be pushed to the right.
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>.cmds-grid--fluid</td>
-                                    <td>Set the grid container to 100% width with no max-width. The width can be set in the component level.</td>
+                                    <td>
+                                        Set the grid container to 100% width with no max-width. The width can be set in the component level.
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>.cmds-grid--v-center</td>
@@ -238,16 +243,13 @@ class Grid extends PureComponent {
                     <div className="cmds-spacing--auto">
                         <h3 className="doc-h3">Debug</h3>
                         <p>To display the grid guideline, locate to @cmds/css-global/src/imports/grid.scss and change to:</p>
-                        <CodeBlock>
-                            $cmds-grid: ( debug: true, );
-                        </CodeBlock>
+                        <CodeBlock>$cmds-grid: ( debug: true, );</CodeBlock>
                     </div>
                 </div>
 
                 <div className="doc-o-container doc-o-container--wider  cmds-spacing--outer-4x-large">
                     <Feedback componentName="Grid" />
                 </div>
-
             </div>
         );
     }

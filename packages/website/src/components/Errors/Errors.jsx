@@ -13,19 +13,31 @@ class Errors extends PureComponent {
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Errors</h1>
-                    <p>How we handle errors defines our personality as a company. Here more than anywhere, it&rsquo;s important to be human and understanding, while not insulting the reader&rsquo;s intelligence. Depending on the severity of the error, sometimes the copy will need to reassure the reader as well.</p>
+                    <p>
+                        How we handle errors defines our personality as a company. Here more than anywhere, it&rsquo;s important to be human
+                        and understanding, while not insulting the reader&rsquo;s intelligence. Depending on the severity of the error,
+                        sometimes the copy will need to reassure the reader as well.
+                    </p>
 
-                    <p>Most importantly, <strong>be honest</strong>. Things break on the internet, and the more up front we are, the better our reputation will be with customers. If we&rsquo;re trying to hide why something broke, we&rsquo;ve built the feature incorrectly.</p>
+                    <p>
+                        Most importantly, <strong>be honest</strong>. Things break on the internet, and the more up front we are, the better
+                        our reputation will be with customers. If we&rsquo;re trying to hide why something broke, we&rsquo;ve built the
+                        feature incorrectly.
+                    </p>
 
                     <Banner appearance="info"
                         className="cmds-spacing--outer-3x-large cmds-spacing--inner-large cmds-spacing--auto-large">
-                        Red text or a red background worries people. For long sentences, they see the color and often don&rsquo;t read the content. If you have to use red, use it sparingly.
+                        Red text or a red background worries people. For long sentences, they see the color and often don&rsquo;t read the
+                        content. If you have to use red, use it sparingly.
                     </Banner>
 
                     <hr />
 
                     <h2 id="specific">Be specific, be sincere</h2>
-                    <p>Non-specific, or &ldquo;humorous&rdquo; error messages can quickly become infuriating, especially after seeing them multiple times.</p>
+                    <p>
+                        Non-specific, or &ldquo;humorous&rdquo; error messages can quickly become infuriating, especially after seeing them
+                        multiple times.
+                    </p>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
@@ -64,7 +76,10 @@ class Errors extends PureComponent {
                     <hr />
 
                     <h2 id="actionable">Give the reader something to do</h2>
-                    <p>If a reader can possibly resolve an issue themselves, give them the agency to do so. If not, show respect for their time and let them know we&rsquo;re aware of the problem.</p>
+                    <p>
+                        If a reader can possibly resolve an issue themselves, give them the agency to do so. If not, show respect for their
+                        time and let them know we&rsquo;re aware of the problem.
+                    </p>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
@@ -73,8 +88,15 @@ class Errors extends PureComponent {
                             <div className="c-usage-guide cmds-spacing--inner-x-large u-flex-grow">
                                 <div>
                                     <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
-                                    <p>Our transactional service is busy, and hasn&rsquo;t responded quickly enough. Wait a few moments, then try to <a href="#/errors">send your message again</a>.</p>
-                                    <p>If you&rsquo;re still having trouble, check our <a href="https://status.campaignmonitor.com">status page</a> for known issues, or <a href="https://help.campaignmonitor.com/contact">contact support</a>.</p>
+                                    <p>
+                                        Our transactional service is busy, and hasn&rsquo;t responded quickly enough. Wait a few moments,
+                                        then try to <a href="#/errors">send your message again</a>.
+                                    </p>
+                                    <p>
+                                        If you&rsquo;re still having trouble, check our{' '}
+                                        <a href="https://status.campaignmonitor.com">status page</a> for known issues, or{' '}
+                                        <a href="https://help.campaignmonitor.com/contact">contact support</a>.
+                                    </p>
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
@@ -106,7 +128,11 @@ class Errors extends PureComponent {
                     <hr />
 
                     <h2 id="precise">Don&rsquo;t be too technical, but don&rsquo;t insult their intelligence</h2>
-                    <p>There&rsquo;s no point getting down to the nitty gritty of how our system is architected &mdash; leave that for logs. But non-specific, or intentionally obscure error messages only lead to frustration. Give users the information they need not only to understand, but to be able to troubleshoot, or feel useful.</p>
+                    <p>
+                        There&rsquo;s no point getting down to the nitty gritty of how our system is architected &mdash; leave that for
+                        logs. But non-specific, or intentionally obscure error messages only lead to frustration. Give users the information
+                        they need not only to understand, but to be able to troubleshoot, or feel useful.
+                    </p>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
@@ -116,7 +142,10 @@ class Errors extends PureComponent {
                                 <div>
                                     <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
                                     <p>Our engineers have been notified and are working on the problem.</p>
-                                    <p>Keep an eye on our <a href="https://status.campaignmonitor.com">status page</a> for the latest updates.</p>
+                                    <p>
+                                        Keep an eye on our <a href="https://status.campaignmonitor.com">status page</a>
+                                        for the latest updates.
+                                    </p>
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-correct">
@@ -148,7 +177,9 @@ class Errors extends PureComponent {
 
                 <div className="c-section c-section--changelog cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
-                        id="changelog">Changelog</h2>
+                        id="changelog">
+                        Changelog
+                    </h2>
                     <div className="c-changelog">
                         <ReactMarkdown className="c-changelog__content"
                             source={changelog} />
@@ -158,7 +189,6 @@ class Errors extends PureComponent {
                 <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
                     <Feedback componentName="Errors" />
                 </div>
-
             </div>
         );
     }

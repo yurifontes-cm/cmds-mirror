@@ -14,12 +14,17 @@ class LogInLogOut extends PureComponent {
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Log in, log out, sign up</h1>
-                    <p>Or is it login, logout, signup? Grammar mistakes are frequently made around login and signup elements. Here&rsquo;s how to make sure you get things right every time.</p>
+                    <p>
+                        Or is it login, logout, signup? Grammar mistakes are frequently made around login and signup elements.
+                        Here&rsquo;s how to make sure you get things right every time.
+                    </p>
 
                     <hr />
 
                     <h2 id="verb">Buttons, menu items</h2>
-                    <p>If the user is performing the action, by clicking a button, menu item or otherwise, you want the verb form:</p>
+                    <p>
+                        If the user is performing the action, by clicking a button, menu item or otherwise, you want the verb form:
+                    </p>
 
                     <ul className="doc-margin-paragraph">
                         <li>Log in</li>
@@ -27,7 +32,10 @@ class LogInLogOut extends PureComponent {
                         <li>Sign up</li>
                     </ul>
 
-                    <p>If you&rsquo;re still unsure, ask yourself &ldquo;what is the user doing?&rdquo; If the answer is &ldquo;logging in&rdquo;, &ldquo;logging out&rdquo;, or &ldquo;signing up&rdquo;, then you want the verb form.</p>
+                    <p>If you&rsquo;re still unsure, ask yourself &ldquo;what is the user doing?&rdquo;
+                        If the answer is &ldquo;logging in&rdquo;, &ldquo;logging out&rdquo;, or &ldquo;signing up&rdquo;,
+                        then you want the verb form.
+                    </p>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>

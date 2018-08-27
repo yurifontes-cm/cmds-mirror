@@ -12,7 +12,11 @@ class DatesTimes extends PureComponent {
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Dates and times</h1>
-                    <p>Dates can be formatted in several ways, depending on where they&rsquo;re being displayed, space available, and dropdown requirements. Standard formats are:</p>
+                    <p>
+                        Dates can be formatted in several ways, depending on where they&rsquo;re being displayed,
+                        space available, and dropdown requirements.
+                        Standard formats are:
+                    </p>
 
                     <ul className="doc-margin-paragraph">
                         <li>23 Sep 2018</li>
@@ -25,7 +29,11 @@ class DatesTimes extends PureComponent {
                         <li>2 Sep &ndash; 8 Oct</li>
                     </ul>
 
-                    <p>Times should always include minutes, and am or pm indicators. Ranges are indicated by an <code>&amp;ndash;</code> &mdash; see <a href="/#/punctuation">punctuation</a> for proper formatting with En dashes.</p>
+                    <p>
+                        Times should always include minutes, and am or pm indicators.
+                        Ranges are indicated by an <code>&amp;ndash;</code> &mdash; see
+                        <a href="/#/punctuation">punctuation</a> for proper formatting with En dashes.
+                    </p>
 
                     <ul className="doc-margin-paragraph">
                         <li>7:00pm</li>
@@ -45,7 +53,10 @@ class DatesTimes extends PureComponent {
                     <hr />
 
                     <h2>Time zones</h2>
-                    <p>For time zones, use UTC. Make sure to respect daylight saving shifts. Formatting may change depending on dropdown requirements. Standard formats are:</p>
+                    <p>
+                        For time zones, use UTC. Make sure to respect daylight saving shifts.
+                        Formatting may change depending on dropdown requirements. Standard formats are:
+                    </p>
                     <ul className="doc-margin-paragraph">
                         <li>6:00am AEDST (UTC+11:00)</li>
                         <li>(UTC+11:00) Canberra, Melbourne, Sydney</li>

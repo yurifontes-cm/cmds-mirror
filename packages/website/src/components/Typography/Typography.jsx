@@ -95,7 +95,9 @@ class Typography extends PureComponent {
                                     </div>
                                     <div className="doc-c-subtitle">
                                         <div className="doc-c-subtitle__heading">SASS token:</div>
-                                        <div className="doc-c-subtitle__value">$cmds-g-font-size{font.token && <span>-{font.token}</span>}</div>
+                                        <div className="doc-c-subtitle__value">
+                                            $cmds-g-font-size{font.token && <span>-{font.token}</span>}
+                                        </div>
                                     </div>
                                 </div>
                             </div>

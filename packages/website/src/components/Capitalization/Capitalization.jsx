@@ -26,7 +26,7 @@ class Capitalization extends PureComponent {
                 <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Capitalization</h1>
                     <p>
-                        Use sentence case everywhere, including headings, buttons, navigation, menu items and regular copy. 
+                        Use sentence case everywhere, including headings, buttons, navigation, menu items and regular copy.
                         This includes features found within Campaign Monitor. When in doubt, don&rsquo;t capitalize.
                     </p>
 
@@ -138,7 +138,10 @@ class Capitalization extends PureComponent {
                             <span className="cmds-g-visuallyhidden">Don’t:</span>
                             <div className="c-usage-guide cmds-spacing--inner-x-large">
                                 <div className="u-flex-grow">
-                                    <p>Open the <span className="c-highlight-error">E</span>mail <span className="c-highlight-error">B</span>uilder.</p>
+                                    <p>
+                                        Open the <span className="c-highlight-error">E</span>mail
+                                        <span className="c-highlight-error">B</span>uilder.
+                                    </p>
                                 </div>
                             </div>
                             <div className="cmds-spacing--inner c-usage-guide-incorrect">
@@ -154,7 +157,10 @@ class Capitalization extends PureComponent {
                     <hr />
 
                     <h2 id="positions">Positions and departments</h2>
-                    <p>Positions and departments are spelled in title case. If you need to add the word &ldquo;team&rdquo; or &ldquo;department&rdquo;, they are spelled lower case.</p>
+                    <p>
+                        Positions and departments are spelled in title case.
+                        If you need to add the word &ldquo;team&rdquo; or &ldquo;department&rdquo;, they are spelled lower case.
+                    </p>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
