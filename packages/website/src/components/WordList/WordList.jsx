@@ -18,14 +18,18 @@ class WordList extends PureComponent {
             top: scrollPos - scrollPad,
             behavior: 'smooth',
         });
-    }
+    };
 
     render() {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Word list</h1>
-                    <p>What we call various things in the product. While names here are presented in sentence case, make sure to follow standard <a href="/#/capitalization">capitalization</a> rules when constructing your own sentences.</p>
+                    <p>
+                        What we call various things in the product. While names here are presented in sentence case, make sure to follow
+                        standard
+                        <a href="/#/capitalization">capitalization</a> rules when constructing your own sentences.
+                    </p>
 
                     <hr />
 
@@ -34,23 +38,33 @@ class WordList extends PureComponent {
                         <div className="cmds-grid cmds-grid--h-space-between">
                             <div className="cmds-grid__item">
                                 <Button appearance="link"
-                                    onClick={this.handleClick('#a-e')}>A-E</Button>
+                                    onClick={this.handleClick('#a-e')}>
+                                    A-E
+                                </Button>
                             </div>
                             <div className="cmds-grid__item">
                                 <Button appearance="link"
-                                    onClick={this.handleClick('#f-j')}>F-J</Button>
+                                    onClick={this.handleClick('#f-j')}>
+                                    F-J
+                                </Button>
                             </div>
                             <div className="cmds-grid__item">
                                 <Button appearance="link"
-                                    onClick={this.handleClick('#k-o')}>K-O</Button>
+                                    onClick={this.handleClick('#k-o')}>
+                                    K-O
+                                </Button>
                             </div>
                             <div className="cmds-grid__item">
                                 <Button appearance="link"
-                                    onClick={this.handleClick('#p-t')}>P-T</Button>
+                                    onClick={this.handleClick('#p-t')}>
+                                    P-T
+                                </Button>
                             </div>
                             <div className="cmds-grid__item">
                                 <Button appearance="link"
-                                    onClick={this.handleClick('#u-z')}>U-Z</Button>
+                                    onClick={this.handleClick('#u-z')}>
+                                    U-Z
+                                </Button>
                             </div>
                         </div>
                     </Box>
@@ -67,7 +81,9 @@ class WordList extends PureComponent {
                             <tr>
                                 <Td className="c-table-section-heading"
                                     colspan="3"
-                                    id="a-e">A&ndash;E</Td>
+                                    id="a-e">
+                                    A&ndash;E
+                                </Td>
                             </tr>
                             <tr>
                                 <Td>Email builder</Td>
@@ -77,7 +93,9 @@ class WordList extends PureComponent {
                             <tr>
                                 <Td className="c-table-section-heading"
                                     colspan="3"
-                                    id="f-j">F&ndash;J</Td>
+                                    id="f-j">
+                                    F&ndash;J
+                                </Td>
                             </tr>
                             <tr>
                                 <Td>Journey designer</Td>
@@ -87,12 +105,16 @@ class WordList extends PureComponent {
                             <tr>
                                 <Td className="c-table-section-heading"
                                     colspan="3"
-                                    id="k-o">K&ndash;O</Td>
+                                    id="k-o">
+                                    K&ndash;O
+                                </Td>
                             </tr>
                             <tr>
                                 <Td className="c-table-section-heading"
                                     colspan="3"
-                                    id="p-t">P&ndash;T</Td>
+                                    id="p-t">
+                                    P&ndash;T
+                                </Td>
                             </tr>
                             <tr>
                                 <Td>Subscribe page</Td>
@@ -102,16 +124,19 @@ class WordList extends PureComponent {
                             <tr>
                                 <Td className="c-table-section-heading"
                                     colspan="3"
-                                    id="u-z">U&ndash;Z</Td>
+                                    id="u-z">
+                                    U&ndash;Z
+                                </Td>
                             </tr>
                         </tbody>
                     </Table>
-
                 </div>
 
                 <div className="c-section c-section--changelog cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
-                        id="changelog">Changelog</h2>
+                        id="changelog">
+                        Changelog
+                    </h2>
                     <div className="c-changelog">
                         <ReactMarkdown className="c-changelog__content"
                             source={changelog} />
@@ -121,7 +146,6 @@ class WordList extends PureComponent {
                 <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
                     <Feedback componentName="Word-list" />
                 </div>
-
             </div>
         );
     }

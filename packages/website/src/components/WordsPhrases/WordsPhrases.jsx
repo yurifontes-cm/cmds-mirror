@@ -41,11 +41,13 @@ class WordsPhrases extends PureComponent {
                         <li><strong>Every time</strong></li>
                         <li><strong>Never</strong></li>
                         <li><strong>Worst</strong></li>
-                        <li><strong>Will</strong> &mdash; This is a maybe, depending on context. If you can&rsquo;t guarantee something will happen, don&rsquo;t use it.</li>
+                        <li><strong>Will</strong> &mdash; This is a maybe, depending on context.
+                        If you can&rsquo;t guarantee something will happen, don&rsquo;t use it.</li>
                     </ul>
 
                     <h2 id="exclusion">Exclusionaries</h2>
-                    <p>Speak to the reader as if they&rsquo;re an equal. The following words and phrases run the risk of sounding condescending.</p>
+                    <p>Speak to the reader as if they&rsquo;re an equal.
+                        The following words and phrases run the risk of sounding condescending.</p>
 
                     <ul className="doc-margin-paragraph">
                         <li><strong>Clearly</strong></li>

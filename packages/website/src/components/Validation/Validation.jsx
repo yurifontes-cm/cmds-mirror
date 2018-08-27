@@ -13,11 +13,15 @@ class Validation extends PureComponent {
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Validation</h1>
-                    <p>Validation is performed as a result of user input. When the user misses something, or doesn’t get a format correct, the message should be direct, specific, in an imperative voice, and non-blaming. The goal is to resolve the issue as quickly as possible.</p>
+                    <p>Validation is performed as a result of user input. When the user misses something, or doesn’t get a format correct,
+                         the message should be direct, specific, in an imperative voice, and non-blaming.
+                         The goal is to resolve the issue as quickly as possible.
+                    </p>
 
                     <Banner appearance="info"
                         className="cmds-spacing--outer-3x-large cmds-spacing--auto-large">
-                        Red text worries people. For long sentences, they see the color and often don&rsquo;t read the content. If you have to use red, use it sparingly, and keep your validation messages short.
+                        Red text worries people. For long sentences, they see the color and often don&rsquo;t read the content.
+                        If you have to use red, use it sparingly, and keep your validation messages short.
                     </Banner>
 
                     <hr />
@@ -120,7 +124,8 @@ class Validation extends PureComponent {
                     <h2 id="no-sorry">Don&rsquo;t soften the tone unless it&rsquo;s our fault</h2>
 
                     <p>With validation messaging, <em>sorry</em> and <em>please</em> get in the way of resolving the issue quickly.</p>
-                    <p>If it&rsquo;s our fault, including issues with third party vendors, absolutely apologise. If the user caused the problem, simply be direct, without blaming them.</p>
+                    <p>If it&rsquo;s our fault, including issues with third party vendors, absolutely apologise.
+                        If the user caused the problem, simply be direct, without blaming them.</p>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
                         <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
