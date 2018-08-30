@@ -1,3 +1,6 @@
+#### 2.1.0
+* Add: css `break-word` to all labels
+
 #### 2.0.0
 * Replace the defaultChecked prop with checked, checked will only apply if it is true
 

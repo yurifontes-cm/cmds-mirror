@@ -1,3 +1,6 @@
+#### 1.1.0
+* Add the ability to extend the props of the input, this will now pass any extra attributes and pass them to the input.
+
 #### 1.0.3
 * Adjustments to make the input-select work better when next to a button
 

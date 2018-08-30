@@ -1,3 +1,6 @@
+#### 7.8.0
+* Add `cmds-g-word-break` which allows us to hyphenated and break words in a cross browser compatible way
+
 #### 7.7.0 (29 May 2018)
 * Add list styling (`cmds-list` and `cmds-numbered-list`).
 
