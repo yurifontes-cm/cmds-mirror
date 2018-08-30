@@ -1,6 +1,6 @@
 {
   "name": "@cmds/status-badge",
-  "version": "2.1.0",
+  "version": "2.1.1-0",
   "description": "",
   "main": "dist",
   "scripts": {
