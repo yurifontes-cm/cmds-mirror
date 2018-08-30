@@ -302,7 +302,6 @@ class EditInline extends PureComponent {
                                 {showSaveButton && (
                                     <Button
                                         appearance="secondary"
-                                        className="cmds-button"
                                         disabled={(emptyInput && isRequired) || isSaving || disabledCondition}
                                         size="small"
                                         type="submit"

@@ -13,6 +13,17 @@ storiesOf('EditInline', module).add('basic', () => (
         <EditInline editableText="My new Segment"
             editableTextTitle="Edit"
             onSave={() => {}}
+            showSaveButton={false}
+            textValue="Save"
+        />
+    </div>
+));
+
+storiesOf('EditInline', module).add('show save button', () => (
+    <div style={{padding: '2rem'}}>
+        <EditInline editableText="My new Segment"
+            editableTextTitle="Edit"
+            onSave={() => {}}
             showSaveButton={true}
             textValue="Save"
         />
