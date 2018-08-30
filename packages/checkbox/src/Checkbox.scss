@@ -23,7 +23,7 @@
 
 .cmds-checkbox-control {
     position: relative; // [1]
-    top: 0.975rem; // [2]
+    top: 0.0975rem; // [2]
 
     &:disabled {
         opacity: $cmds-g-opacity-disabled;
