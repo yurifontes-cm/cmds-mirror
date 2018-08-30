@@ -1,6 +1,6 @@
 #### 5.0.0
 * Add `display: flex` to checkbox inner to allow for wrapping scenarios of the checkbox label
-* Add: `top: 0.975rem` to allow the checkbox to sit lined up with the first line of text
+* Add: `top: 0.0975rem` to allow the checkbox to sit lined up with the first line of text
 * Add: css `break-word` capability to the label to handle extremely long strings
 
 #### 4.0.0 (3 Aug 2018)
