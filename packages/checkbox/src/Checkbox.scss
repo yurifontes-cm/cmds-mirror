@@ -7,6 +7,10 @@
     }
 }
 
+.cmds-checkbox__inner {
+    display: flex;
+}
+
 /**
  * Checkbox
  *
@@ -14,10 +18,12 @@
  *    due to the label’s line height.
  * 2. Apply a gutter between the input and the label using `padding` not
  *    `margin` so we don’t have any non-interactive gaps.
+ * 3. Apply a slight offset to the checkbox control
  */
 
 .cmds-checkbox-control {
     position: relative; // [1]
+    top: 0.975rem; // [2]
 
     &:disabled {
         opacity: $cmds-g-opacity-disabled;

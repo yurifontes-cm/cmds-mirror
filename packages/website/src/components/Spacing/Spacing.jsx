@@ -11,21 +11,41 @@ class Spacing extends PureComponent {
             <div className="doc-o-content">
                 <div className="doc-o-container">
                     <h1 className="doc-h1">Spacing</h1>
-                    <p>
-                        The scale is based on 16:
-                    </p>
+                    <p>The scale is based on 16:</p>
                     <ul className="doc-margin-paragraph">
-                        <li><strong>2x-small</strong> - 4px</li>
-                        <li><strong>x-small</strong> - 8px (Vertical space between form label & form input)</li>
-                        <li><strong>small</strong> - 12px (Button component top and bottom padding)</li>
-                        <li><strong>base</strong> - 16px</li>
-                        <li><strong>large</strong> - 24px (Button component left and right padding)</li>
-                        <li><strong>x-large</strong> - 32px</li>
-                        <li><strong>2x-large</strong> - 40px</li>
-                        <li><strong>3x-large</strong> - 48px</li>
-                        <li><strong>4x-large</strong> - 56px</li>
-                        <li><strong>5x-large</strong> - 72px</li>
-                        <li><strong>6x-large</strong> - 96px</li>
+                        <li>
+                            <strong>2x-small</strong> - 4px
+                        </li>
+                        <li>
+                            <strong>x-small</strong> - 8px (Vertical space between form label & form input)
+                        </li>
+                        <li>
+                            <strong>small</strong> - 12px (Button component top and bottom padding)
+                        </li>
+                        <li>
+                            <strong>base</strong> - 16px
+                        </li>
+                        <li>
+                            <strong>large</strong> - 24px (Button component left and right padding)
+                        </li>
+                        <li>
+                            <strong>x-large</strong> - 32px
+                        </li>
+                        <li>
+                            <strong>2x-large</strong> - 40px
+                        </li>
+                        <li>
+                            <strong>3x-large</strong> - 48px
+                        </li>
+                        <li>
+                            <strong>4x-large</strong> - 56px
+                        </li>
+                        <li>
+                            <strong>5x-large</strong> - 72px
+                        </li>
+                        <li>
+                            <strong>6x-large</strong> - 96px
+                        </li>
                     </ul>
                 </div>
 
@@ -109,6 +129,56 @@ class Spacing extends PureComponent {
                         </div>
                         <div className="cmds-spacing--inner doc-c-bg-grey-box cmds-spacing--outer-6x-large">
                             <div className="doc-c-bg-white">.cmds-spacing--outer-6x-large</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="doc-c-example">
+                    <div className="doc-o-container">
+                        <h3 className="doc-h3">Spacing auto</h3>
+                    </div>
+                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                        <div className="cmds-spacing--auto">
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--auto (set on parent)</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--auto (set on parent)</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--auto (set on parent)</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--auto (set on parent)</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--auto (set on parent)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="doc-c-example">
+                    <div className="doc-o-container">
+                        <h3 className="doc-h3">Spacing auto-large</h3>
+                    </div>
+                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                        <div className="cmds-spacing--auto-large">
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--auto-large (set on parent)</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--auto-large (set on parent)</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--auto-large (set on parent)</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--auto-large (set on parent)</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--auto-large (set on parent)</div>
+                            </div>
                         </div>
                     </div>
                 </div>

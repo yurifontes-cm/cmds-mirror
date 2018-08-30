@@ -64,6 +64,7 @@ class InputSelect extends PureComponent {
             required,
             placeholderText,
             selectPlaceHolderText,
+            ...extendedProps
         } = this.props;
 
         const selectProps = {
@@ -101,6 +102,7 @@ class InputSelect extends PureComponent {
                             placeholder={placeholderText}
                             required={required}
                             {...ref}
+                            {...extendedProps}
                         />
                     </div>
                     <div className="cmds-input-select__inner">

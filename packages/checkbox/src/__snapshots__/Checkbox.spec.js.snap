@@ -31,7 +31,7 @@ exports[`Checkbox should render 1`] = `
         type="checkbox"
       />
       <label
-        className="cmds-checkbox-label"
+        className="cmds-checkbox-label cmds-g-break-word"
         htmlFor="book-copy"
       >
         Please send me a copy of the book

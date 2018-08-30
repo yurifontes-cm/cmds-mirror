@@ -56,7 +56,7 @@ storiesOf('Checkbox', module)
         <Checkbox description="A hauntingly beautiful flavour that will melt in your mouth"
             id="description"
             label="Chocolate"
-            required={false}
+            required={true}
             requiredStar={true}
         />
     ));

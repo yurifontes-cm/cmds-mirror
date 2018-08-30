@@ -110,6 +110,7 @@ class Checkbox extends PureComponent {
                     <label
                         className={classNames({
                             'cmds-checkbox-label': true,
+                            'cmds-g-break-word': true,
                             'cmds-checkbox-label--hidden': hideLabel,
                         })}
                         htmlFor={id}

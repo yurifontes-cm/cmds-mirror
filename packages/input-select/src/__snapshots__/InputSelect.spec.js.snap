@@ -21,7 +21,7 @@ exports[`InputSelect render correctly 1`] = `
       <div
         className="cmds-input-select__inner"
       >
-        <r
+        <t
           errorBlock={false}
           hideLabel={true}
           id="test-input"
@@ -49,7 +49,7 @@ exports[`InputSelect render correctly 1`] = `
               type="text"
             />
           </div>
-        </r>
+        </t>
       </div>
       <div
         className="cmds-input-select__inner"
@@ -157,7 +157,7 @@ exports[`InputSelect render disabled 1`] = `
       <div
         className="cmds-input-select__inner"
       >
-        <r
+        <t
           disabled={true}
           errorBlock={false}
           hideLabel={true}
@@ -187,7 +187,7 @@ exports[`InputSelect render disabled 1`] = `
               type="text"
             />
           </div>
-        </r>
+        </t>
       </div>
       <div
         className="cmds-input-select__inner"
@@ -297,7 +297,7 @@ exports[`InputSelect render errors 1`] = `
       <div
         className="cmds-input-select__inner"
       >
-        <r
+        <t
           errorBlock={false}
           hideLabel={true}
           id="test-input"
@@ -325,7 +325,7 @@ exports[`InputSelect render errors 1`] = `
               maxLength={255}
               type="text"
             />
-            <r
+            <t
               block={false}
               id="test-input-hint"
               isInvalid={true}
@@ -334,9 +334,9 @@ exports[`InputSelect render errors 1`] = `
                 className="cmds-form-hint cmds-form-hint--no-block is-invalid"
                 id="test-input-hint-hint"
               />
-            </r>
+            </t>
           </div>
-        </r>
+        </t>
       </div>
       <div
         className="cmds-input-select__inner"
@@ -472,7 +472,7 @@ exports[`InputSelect render with button 1`] = `
         <div
           className="cmds-input-select__inner"
         >
-          <r
+          <t
             errorBlock={false}
             hideLabel={true}
             id="test2-input"
@@ -500,7 +500,7 @@ exports[`InputSelect render with button 1`] = `
                 type="text"
               />
             </div>
-          </r>
+          </t>
         </div>
         <div
           className="cmds-input-select__inner"
@@ -639,12 +639,13 @@ exports[`InputSelect render with placeholder 1`] = `
       <div
         className="cmds-input-select__inner"
       >
-        <r
+        <t
           errorBlock={false}
           hideLabel={true}
           id="test-input"
           label="label"
           maxLength={255}
+          noop="yep"
           placeholder="You should write something"
           showRequiredStar={false}
           type="text"
@@ -665,11 +666,12 @@ exports[`InputSelect render with placeholder 1`] = `
               className="cmds-input"
               id="test-input"
               maxLength={255}
+              noop="yep"
               placeholder="You should write something"
               type="text"
             />
           </div>
-        </r>
+        </t>
       </div>
       <div
         className="cmds-input-select__inner"

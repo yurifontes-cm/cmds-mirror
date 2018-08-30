@@ -88,6 +88,7 @@ class Radio extends PureComponent {
                 <label
                     className={classNames({
                         'cmds-radio-label': true,
+                        'cmds-g-break-word': true,
                     })}
                     htmlFor={id}
                 >

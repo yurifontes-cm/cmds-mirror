@@ -1,6 +1,6 @@
 {
   "name": "@cmds/css-global",
-  "version": "7.7.0",
+  "version": "7.8.0-0",
   "description": "",
   "main": "dist/cmds.css",
   "webpack:entry": "src/index.js",
@@ -10,7 +10,6 @@
     "node_modules"
   ],
   "scripts": {
-    "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub:css @cmds/css-global",
     "storybook": "cd ../../ && npm run storybook css-global",
     "build-storybook": "build-storybook",

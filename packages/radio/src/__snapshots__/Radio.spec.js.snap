@@ -10,7 +10,7 @@ exports[`Radio should render 1`] = `
     className="cmds-radio"
   >
     <label
-      className="cmds-radio-label"
+      className="cmds-radio-label cmds-g-break-word"
       htmlFor="choice"
     >
       Video Killed the Radio Star 📼
@@ -38,7 +38,7 @@ exports[`Radio should render a group of radio buttons 1`] = `
       className="cmds-radio"
     >
       <label
-        className="cmds-radio-label"
+        className="cmds-radio-label cmds-g-break-word"
         htmlFor="songs_1"
       >
         Island in the Sun 🌴
@@ -63,7 +63,7 @@ exports[`Radio should render a group of radio buttons 1`] = `
       className="cmds-radio"
     >
       <label
-        className="cmds-radio-label"
+        className="cmds-radio-label cmds-g-break-word"
         htmlFor="songs_2"
       >
         Video Killed the Radio Star 📼
@@ -88,7 +88,7 @@ exports[`Radio should render a group of radio buttons 1`] = `
       className="cmds-radio"
     >
       <label
-        className="cmds-radio-label"
+        className="cmds-radio-label cmds-g-break-word"
         htmlFor="songs_3"
       >
         Lightning Crashes 🌩
@@ -113,7 +113,7 @@ exports[`Radio should render a group of radio buttons 1`] = `
       className="cmds-radio"
     >
       <label
-        className="cmds-radio-label"
+        className="cmds-radio-label cmds-g-break-word"
         htmlFor="songs_4"
       >
         The Ballad of John and Yoko 🎶
@@ -143,7 +143,7 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
       className="cmds-radio"
     >
       <label
-        className="cmds-radio-label"
+        className="cmds-radio-label cmds-g-break-word"
         htmlFor="songs_1"
       >
         Island in the Sun 🌴
@@ -169,7 +169,7 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
       className="cmds-radio"
     >
       <label
-        className="cmds-radio-label"
+        className="cmds-radio-label cmds-g-break-word"
         htmlFor="songs_2"
       >
         Video Killed the Radio Star 📼
@@ -195,7 +195,7 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
       className="cmds-radio"
     >
       <label
-        className="cmds-radio-label"
+        className="cmds-radio-label cmds-g-break-word"
         htmlFor="songs_3"
       >
         Lightning Crashes 🌩
@@ -220,7 +220,7 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
       className="cmds-radio"
     >
       <label
-        className="cmds-radio-label"
+        className="cmds-radio-label cmds-g-break-word"
         htmlFor="songs_4"
       >
         The Ballad of John and Yoko 🎶
