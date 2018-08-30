@@ -109,3 +109,19 @@ storiesOf('StatusBadge', module).add('negative with reduction value', () => (
         />
     </BadgeWrapper>
 ));
+
+storiesOf('StatusBadge', module).add('change tooltip position (only when there is no value)', () => (
+    <div
+        style={
+            {
+                margin: '15rem',
+            }
+        }
+    >
+        <BadgeWrapper>
+            <StatusBadge
+                tooltipPosition="top-center"
+            />
+        </BadgeWrapper>
+    </div>
+));

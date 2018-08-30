@@ -47,11 +47,25 @@ class StatusBadge extends PureComponent {
             'neutral',
             'positive',
         ]),
+        /**
+         * Specifies the position of the tooltip inside the component (displays when there is no `badgeValue`). Defaults to `right-middle`.
+         */
+        tooltipPosition: PropTypes.oneOf([
+            'bottom-center',
+            'bottom-left',
+            'bottom-right',
+            'left-middle',
+            'right-middle',
+            'top-center',
+            'top-left',
+            'top-right',
+        ]),
     };
 
     static defaultProps = {
         result: 'neutral',
         status: 'empty',
+        tooltipPosition: 'right-middle',
     };
 
     render() {
@@ -59,6 +73,7 @@ class StatusBadge extends PureComponent {
             badgeValue,
             result,
             status,
+            tooltipPosition,
         } = this.props;
 
         const valueDefined = !isNil(badgeValue);
@@ -82,7 +97,7 @@ class StatusBadge extends PureComponent {
                 ) : (
                     <Tooltip
                         id="help-tip"
-                        position="right-middle"
+                        position={tooltipPosition}
                     >
                         <span aria-hidden="true"
                             className="cmds-status-badge__inner"

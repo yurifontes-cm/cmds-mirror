@@ -27,4 +27,12 @@ describe('StatusBadge', () => {
 
         expect(testComponent).toMatchSnapshot();
     });
+    it('should show tooltip in specified position', () => {
+        const testComponent = shallow(
+            <StatusBadge
+                tooltipPosition="top-center"
+            />);
+
+        expect(testComponent).toMatchSnapshot();
+    });
 });
