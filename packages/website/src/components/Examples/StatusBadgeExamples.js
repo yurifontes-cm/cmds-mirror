@@ -300,6 +300,34 @@ const StatusBadgeExamples = () => (
                 />
             </div>
         </div>
+        <div>
+            <div className="doc-o-container">
+                <input className="c-codeblock-action"
+                    id="tooltip-position"
+                    type="checkbox" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Tooltip position specified</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="tooltip-position">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<StatusBadge
+    tooltipPosition="top-center"
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <StatusBadge
+                    tooltipPosition="top-center"
+                />
+            </div>
+        </div>
     </React.Fragment>
 );
 

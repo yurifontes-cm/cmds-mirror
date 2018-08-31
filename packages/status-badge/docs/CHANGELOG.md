@@ -1,3 +1,6 @@
+#### 2.2.0 (30 Aug 2018)
+* Add `tooltipPosition` property.
+
 #### 2.1.0 (8 Aug 2018)
 * Add new `neutral` value for `result` property.
 * Add new `empty` value for `status` property.

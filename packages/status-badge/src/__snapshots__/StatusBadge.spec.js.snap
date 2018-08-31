@@ -48,6 +48,30 @@ exports[`StatusBadge should show status and value 1`] = `
 </strong>
 `;
 
+exports[`StatusBadge should show tooltip in specified position 1`] = `
+<strong
+  className="cmds-status-badge cmds-status-badge--empty"
+>
+  <t
+    cssControlled={true}
+    id="help-tip"
+    position="top-center"
+  >
+    <span
+      aria-hidden="true"
+      className="cmds-status-badge__inner"
+    >
+      <span>
+        —
+      </span>
+    </span>
+    <div>
+      Not enough data to compare
+    </div>
+  </t>
+</strong>
+`;
+
 exports[`StatusBadge should work 1`] = `
 <strong
   className="cmds-status-badge cmds-status-badge--empty"
