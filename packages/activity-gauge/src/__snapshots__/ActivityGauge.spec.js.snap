@@ -40,6 +40,7 @@ exports[`ActivityGauge should render (default with heading) 1`] = `
           <t
             result="neutral"
             status="neutral"
+            tooltipPosition="right-middle"
           >
             <strong
               className="cmds-status-badge cmds-status-badge--neutral cmds-status-badge--empty"
@@ -177,6 +178,7 @@ exports[`ActivityGauge should render with props 1`] = `
                   badgeValue={4.99}
                   result="reduction"
                   status="positive"
+                  tooltipPosition="right-middle"
                 >
                   <strong
                     className="cmds-status-badge cmds-status-badge--positive"
