@@ -66,6 +66,7 @@ class InputSelect extends PureComponent {
             selectPlaceHolderText,
             selectValue,
             inputValue,
+            className,
             ...extendedProps
         } = this.props;
 
@@ -84,7 +85,9 @@ class InputSelect extends PureComponent {
         };
 
         return (
-            <div className="cmds-input__wrapper">
+            <div className={classNames({
+                'cmds-input__wrapper': true,
+            }, className)}>
                 <legend className="cmds-label">{label}</legend>
                 <div
                     className={classNames({
