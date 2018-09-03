@@ -64,6 +64,8 @@ class InputSelect extends PureComponent {
             required,
             placeholderText,
             selectPlaceHolderText,
+            selectValue,
+            inputValue,
             ...extendedProps
         } = this.props;
 
@@ -92,6 +94,7 @@ class InputSelect extends PureComponent {
                 >
                     <div className="cmds-input-select__inner">
                         <Input
+                            {...extendedProps}
                             disabled={disabled}
                             errorBlock={false}
                             hideLabel={true}
@@ -101,8 +104,8 @@ class InputSelect extends PureComponent {
                             onChange={onInputChange}
                             placeholder={placeholderText}
                             required={required}
+                            value={inputValue}
                             {...ref}
-                            {...extendedProps}
                         />
                     </div>
                     <div className="cmds-input-select__inner">
@@ -114,6 +117,7 @@ class InputSelect extends PureComponent {
                             isInvalid={isInvalid}
                             onChange={onSelectChange}
                             placeholderText={selectPlaceHolderText}
+                            value={selectValue}
                             {...selectProps}
                         >
                             {children}

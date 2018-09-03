@@ -11,11 +11,28 @@ import '../../../storybook/common.scss';
 
 storiesOf('InputSelect', module).add('default', () => (
     <div style={{padding: '2rem'}}>
-        <InputSelect defaultValue="" label="Hello, is it me you're looking for?">
+        <InputSelect defaultValue=""
+            label="Hello, is it me you're looking for?">
             <option>minutes</option>
-            <option value="hours" selected={true}>hours</option>
+            <option selected={true}
+                value="hours">
+                hours
+            </option>
             <option>days</option>
             <option>months</option>
+        </InputSelect>
+    </div>
+));
+
+storiesOf('InputSelect', module).add('controlled select', () => (
+    <div style={{padding: '2rem'}}>
+        <InputSelect defaultValue=""
+            label="Hello, is it me you're looking for?"
+            selectValue="days">
+            <option value="minutes">minutes</option>
+            <option value="hours">hours</option>
+            <option value="days">days</option>
+            <option value="months">months</option>
         </InputSelect>
     </div>
 ));
@@ -23,8 +40,7 @@ storiesOf('InputSelect', module).add('default', () => (
 storiesOf('InputSelect', module).add('placeholder', () => (
     <div style={{padding: '2rem'}}>
         <InputSelect label="Hello, is it me you're looking for?"
-            placeholderText="You should write something"
-        >
+            placeholderText="You should write something">
             <option>minutes</option>
             <option selected={true}>hours</option>
             <option>days</option>
@@ -37,8 +53,7 @@ storiesOf('InputSelect', module).add('Error', () => (
     <div style={{padding: '2rem'}}>
         <InputSelect errorMessage="Uh oh! Spaghettio"
             isInvalid={true}
-            label="Standard with error"
-        >
+            label="Standard with error">
             <option>is this</option>
             <option>real life</option>
             <option>is this just</option>
@@ -50,11 +65,10 @@ storiesOf('InputSelect', module).add('Error', () => (
 
 storiesOf('InputSelect', module).add('Disabled', () => (
     <div style={{padding: '2rem'}}>
-        <InputSelect disabled={true}
+        <InputSelect defaultValue=""
+            disabled={true}
             label="Disabled"
-            selectPlaceHolderText="Please..."
-            defaultValue=""
-        >
+            selectPlaceHolderText="Please...">
             <option>is this</option>
             <option>real life</option>
             <option>is this just</option>
@@ -67,11 +81,9 @@ storiesOf('InputSelect', module).add('Disabled', () => (
 storiesOf('InputSelect', module).add('With button', () => (
     <div style={{padding: '2rem'}}>
         <div className="cmds-grid cmds-grid--fluid">
-            <InputSelect
+            <InputSelect defaultValue=""
                 label="With button"
-                selectPlaceHolderText="Please..."
-                defaultValue=""
-            >
+                selectPlaceHolderText="Please...">
                 <option>is this</option>
                 <option>real life</option>
                 <option>is this just</option>

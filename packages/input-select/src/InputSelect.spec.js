@@ -100,4 +100,53 @@ describe('InputSelect', () => {
 
         expect(testComponent).toMatchSnapshot();
     });
+
+    it('should render the selected value on the select box', () => {
+        const testComponent = mount(
+            <InputSelect defaultValue=""
+                disabled={true}
+                id="test"
+                label="Disabled"
+                selectPlaceHolderText="Please..."
+                selectValue="1"
+            >
+                <option value="0">is this</option>
+                <option value="1">real life</option>
+                <option value="2">is this just</option>
+                <option value="3">fantasy</option>
+                <option value="4">caught in a landslide</option>
+            </InputSelect>
+        );
+
+        const selectbox = testComponent.find('select');
+        const input = testComponent.find('input');
+
+        expect(selectbox.props().value).toEqual('1');
+        expect(input.props().value).toEqual(undefined);
+
+    });
+
+    it('should render the inputValue on the input', () => {
+        const testComponent = mount(
+            <InputSelect defaultValue=""
+                disabled={true}
+                id="test"
+                inputValue="bob"
+                label="Disabled"
+                selectPlaceHolderText="Please..."
+            >
+                <option value="0">is this</option>
+                <option value="1">real life</option>
+                <option value="2">is this just</option>
+                <option value="3">fantasy</option>
+                <option value="4">caught in a landslide</option>
+            </InputSelect>
+        );
+
+        const selectbox = testComponent.find('select');
+        const input = testComponent.find('input');
+
+        expect(selectbox.props().value).toEqual(undefined);
+        expect(input.props().value).toEqual('bob');
+    });
 });
