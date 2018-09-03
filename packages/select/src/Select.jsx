@@ -68,7 +68,7 @@ class Select extends PureComponent {
 
 
         return (
-            <div>
+            <div className={className}>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
@@ -85,7 +85,7 @@ class Select extends PureComponent {
                         className={classNames({
                             'cmds-select__control': true,
                             'is-invalid': isInvalid,
-                        }, className)}
+                        })}
                         disabled={disabled}
                         id={id}
                     >
