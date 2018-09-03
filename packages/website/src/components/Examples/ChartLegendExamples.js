@@ -50,7 +50,7 @@ const ChartLegendExamples = () => (
             shade: '900'
         }
     ]
-}></ChartLegend>`}
+} />`}
                     </CodeBlock>
                 </div>
             </div>
@@ -132,7 +132,8 @@ const ChartLegendExamples = () => (
             shade: '900'
         }
     ]
-}></ChartLegend>`}
+}
+isStacked={true} />`}
                     </CodeBlock>
                 </div>
             </div>
