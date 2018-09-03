@@ -22,35 +22,37 @@ const ChartLegendExamples = () => (
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<ChartLegend data={
-    [
-        {
-            displayValue: 'Item 1',
-            id: 'a',
-            shade: '100'
-        },
-        {
-            displayValue: 'Item 2',
-            id: 'b',
-            shade: '300'
-        },
-        {
-            displayValue: 'Item 3',
-            id: 'c',
-            shade: '500'
-        },
-        {
-            displayValue: 'Item 4',
-            id: 'd',
-            shade: '700'
-        },
-        {
-            displayValue: 'Item 5',
-            id: 'e',
-            shade: '900'
-        }
-    ]
-} />`}
+                        {`<ChartLegend
+    data={
+        [
+            {
+                displayValue: 'Item 1',
+                id: 'a',
+                shade: '100'
+            },
+            {
+                displayValue: 'Item 2',
+                id: 'b',
+                shade: '300'
+            },
+            {
+                displayValue: 'Item 3',
+                id: 'c',
+                shade: '500'
+            },
+            {
+                displayValue: 'Item 4',
+                id: 'd',
+                shade: '700'
+            },
+            {
+                displayValue: 'Item 5',
+                id: 'e',
+                shade: '900'
+            }
+        ]
+    }
+/>`}
                     </CodeBlock>
                 </div>
             </div>
@@ -104,36 +106,38 @@ const ChartLegendExamples = () => (
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<ChartLegend data={
-    [
-        {
-            displayValue: 'Item 1',
-            id: 'a',
-            shade: '100'
-        },
-        {
-            displayValue: 'Item 2',
-            id: 'b',
-            shade: '300'
-        },
-        {
-            displayValue: 'Item 3',
-            id: 'c',
-            shade: '500'
-        },
-        {
-            displayValue: 'Item 4',
-            id: 'd',
-            shade: '700'
-        },
-        {
-            displayValue: 'Item 5',
-            id: 'e',
-            shade: '900'
-        }
-    ]
-}
-isStacked={true} />`}
+                        {`<ChartLegend
+    data={
+        [
+            {
+                displayValue: 'Item 1',
+                id: 'a',
+                shade: '100'
+            },
+            {
+                displayValue: 'Item 2',
+                id: 'b',
+                shade: '300'
+            },
+            {
+                displayValue: 'Item 3',
+                id: 'c',
+                shade: '500'
+            },
+            {
+                displayValue: 'Item 4',
+                id: 'd',
+                shade: '700'
+            },
+            {
+                displayValue: 'Item 5',
+                id: 'e',
+                shade: '900'
+            }
+        ]
+    }
+    isStacked={true}
+/>`}
                     </CodeBlock>
                 </div>
             </div>
