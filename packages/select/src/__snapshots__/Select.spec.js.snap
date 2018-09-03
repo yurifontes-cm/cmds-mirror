@@ -12,7 +12,9 @@ exports[`Select should display a description 1`] = `
   placeholderText="Select..."
   showRequiredStar={false}
 >
-  <div>
+  <div
+    className=""
+  >
     <label
       className="cmds-label"
       htmlFor="yep"
@@ -95,7 +97,9 @@ exports[`Select should display an error 1`] = `
   placeholderText="Select..."
   showRequiredStar={false}
 >
-  <div>
+  <div
+    className=""
+  >
     <label
       className="cmds-label"
       htmlFor="yep"
@@ -178,7 +182,9 @@ exports[`Select should render a hidden label 1`] = `
   placeholderText="Select..."
   showRequiredStar={false}
 >
-  <div>
+  <div
+    className=""
+  >
     <label
       className="cmds-g-visuallyhidden cmds-label"
       htmlFor="yep"
@@ -247,7 +253,9 @@ exports[`Select should render correctly 1`] = `
   placeholderText="Select..."
   showRequiredStar={false}
 >
-  <div>
+  <div
+    className=""
+  >
     <label
       className="cmds-label"
       htmlFor="yep"
@@ -319,7 +327,9 @@ exports[`Select should render without the placeholder 1`] = `
   placeholderText="Select..."
   showRequiredStar={false}
 >
-  <div>
+  <div
+    className=""
+  >
     <label
       className="cmds-label"
       htmlFor="yep"
@@ -382,7 +392,9 @@ exports[`Select should work with an optGroup 1`] = `
   placeholderText="Select..."
   showRequiredStar={false}
 >
-  <div>
+  <div
+    className=""
+  >
     <label
       className="cmds-label"
       htmlFor="yep"

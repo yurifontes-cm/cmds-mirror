@@ -1,3 +1,6 @@
+#### 4.0.0
+* Move: className extension to the top level of the component, this is in order for the className to have access to the entire component structure
+
 #### 3.2.0
 * Add required star - this allows an option to show an asterisk when a field is required
 
