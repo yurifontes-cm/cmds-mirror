@@ -1,3 +1,6 @@
+#### 2.0.0
+* Change the way in which we use value, inputValue and selectValue now pass their values to the select box and the input. Extendedprops are now added to the beginning of `<Input>` so that we don't sledgehammer the properties.
+
 #### 1.1.0
 * Add the ability to extend the props of the input, this will now pass any extra attributes and pass them to the input.
 
