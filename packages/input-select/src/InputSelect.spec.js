@@ -149,4 +149,25 @@ describe('InputSelect', () => {
         expect(selectbox.props().value).toEqual(undefined);
         expect(input.props().value).toEqual('bob');
     });
+
+    it('should have extendable class names', () => {
+        const testComponent = shallow(
+            <InputSelect defaultValue=""
+                className="yay"
+                disabled={true}
+                id="test"
+                inputValue="bob"
+                label="Disabled"
+                selectPlaceHolderText="Please..."
+            >
+                <option value="0">is this</option>
+                <option value="1">real life</option>
+                <option value="2">is this just</option>
+                <option value="3">fantasy</option>
+                <option value="4">caught in a landslide</option>
+            </InputSelect>
+        );
+
+        expect(testComponent.find('.yay').length).toEqual(1);
+    })
 });
