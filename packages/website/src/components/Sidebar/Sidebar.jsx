@@ -77,6 +77,9 @@ const Sidebar = ({docs}) => {
                             <Link to="/capitalization">Capitalization</Link>
                         </li>
                         <li>
+                            <Link to="/currency">Currency</Link>
+                        </li>
+                        <li>
                             <Link to="/dates-times">Dates and times</Link>
                         </li>
                         <li>

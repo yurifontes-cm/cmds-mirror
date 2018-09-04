@@ -47,7 +47,7 @@ class VoiceTone extends PureComponent {
                         </li>
                         <li>
                             <strong>UX first</strong> &mdash; If you&rsquo;re writing too much,
-                            the solution is in the design, not the copy. Don&rsquo;t fall prey to the &ldquo;copy is cheap&rdquo; fallacy.
+                            the solution is in the design, not the copy. Consider redoing the flow.
                         </li>
                     </ul>
 
