@@ -1,3 +1,6 @@
+#### 2.1.0
+* Update input-select's select dependency.
+
 #### 2.0.0
 * Change the way in which we use value, inputValue and selectValue now pass their values to the select box and the input. Extendedprops are now added to the beginning of `<Input>` so that we don't sledgehammer the properties.
 
