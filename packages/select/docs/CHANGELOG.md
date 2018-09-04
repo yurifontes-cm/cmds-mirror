@@ -1,3 +1,6 @@
+#### 4.1.0
+* Add: qa-hook by default to the select box `qa-select-${id}`
+
 #### 4.0.0
 * Move: className extension to the top level of the component, this is in order for the className to have access to the entire component structure
 

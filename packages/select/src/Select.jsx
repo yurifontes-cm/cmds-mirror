@@ -84,6 +84,7 @@ class Select extends PureComponent {
                         aria-invalid={isInvalid && true}
                         className={classNames({
                             'cmds-select__control': true,
+                            [`qa-select-${id}`]: true,
                             'is-invalid': isInvalid,
                         })}
                         disabled={disabled}
