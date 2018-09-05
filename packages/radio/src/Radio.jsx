@@ -67,6 +67,7 @@ class Radio extends PureComponent {
 
     render() {
         const {
+            className,
             checked,
             description,
             disabled,
@@ -84,7 +85,11 @@ class Radio extends PureComponent {
         };
 
         return (
-            <div className="cmds-radio">
+            <div className={
+                classNames({
+                    'cmds-radio': true,
+                }, className)
+            }>
                 <label
                     className={classNames({
                         'cmds-radio-label': true,
@@ -95,19 +100,20 @@ class Radio extends PureComponent {
                     {label}
                 </label>
                 <input
+                    {...conditionalProps}
+                    {...inputProps}
                     aria-describedby={description || isInvalid ? `${id}-helper` : null}
                     aria-invalid={isInvalid || null}
                     aria-required={required}
                     className={classNames({
                         'cmds-radio-control': true,
                         'is-invalid': isInvalid,
+                        [`qa-input-${id}`]: true,
                     })}
                     disabled={disabled}
                     id={id}
                     name={name}
                     type="radio"
-                    {...conditionalProps}
-                    {...inputProps}
                 />
                 {Boolean(description || isInvalid) && (
                     <div
