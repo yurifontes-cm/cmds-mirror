@@ -1,3 +1,6 @@
+#### 2.2.0
+* Update input dependency.
+
 #### 2.1.0
 * Update input-select's select dependency.
 
