@@ -43,7 +43,7 @@ exports[`InputSelect render correctly 1`] = `
             <input
               aria-describedby={null}
               aria-invalid={null}
-              className="cmds-input"
+              className="cmds-input qa-input-test-input"
               id="test-input"
               maxLength={255}
               type="text"
@@ -182,7 +182,7 @@ exports[`InputSelect render disabled 1`] = `
             <input
               aria-describedby={null}
               aria-invalid={null}
-              className="cmds-input"
+              className="cmds-input qa-input-test-input"
               disabled={true}
               id="test-input"
               maxLength={255}
@@ -324,7 +324,7 @@ exports[`InputSelect render errors 1`] = `
             <input
               aria-describedby="test-input-hint"
               aria-invalid={true}
-              className="cmds-input is-invalid"
+              className="cmds-input qa-input-test-input is-invalid"
               id="test-input"
               maxLength={255}
               type="text"
@@ -500,7 +500,7 @@ exports[`InputSelect render with button 1`] = `
               <input
                 aria-describedby={null}
                 aria-invalid={null}
-                className="cmds-input"
+                className="cmds-input qa-input-test2-input"
                 id="test2-input"
                 maxLength={255}
                 type="text"
@@ -671,7 +671,7 @@ exports[`InputSelect render with placeholder 1`] = `
             <input
               aria-describedby={null}
               aria-invalid={null}
-              className="cmds-input"
+              className="cmds-input qa-input-test-input"
               id="test-input"
               maxLength={255}
               noop="yep"
