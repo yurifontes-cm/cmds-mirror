@@ -88,9 +88,12 @@ class Checkbox extends PureComponent {
         } = this.props;
 
         return (
-            <div className="cmds-checkbox">
+            <div className={classNames({
+                'cmds-checkbox': true,
+            }, className)}>
                 <div className="cmds-checkbox__inner">
                     <input
+                        {...props}
                         aria-describedby={description || isInvalid ? `${id}-helper` : null}
                         aria-invalid={isInvalid || null}
                         aria-required={required}
@@ -98,14 +101,13 @@ class Checkbox extends PureComponent {
                             {
                                 'cmds-checkbox-control': true,
                                 'is-invalid': isInvalid,
-                            },
-                            className
+                                [`qa-input-${id}`]: true,
+                            }
                         )}
                         disabled={disabled}
                         id={id}
                         required={required}
                         type="checkbox"
-                        {...props}
                     />
                     <label
                         className={classNames({

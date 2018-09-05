@@ -1,3 +1,8 @@
+#### 6.0.0
+* Change: extended props are now moved to the beginning, so they can't sledgehammer controlled props
+* Add: qa-hook by default
+* Change: class name extension has been moved to the very top level of the component
+
 #### 5.0.0
 * Add `display: flex` to checkbox inner to allow for wrapping scenarios of the checkbox label
 * Add: `top: 0.0975rem` to allow the checkbox to sit lined up with the first line of text
