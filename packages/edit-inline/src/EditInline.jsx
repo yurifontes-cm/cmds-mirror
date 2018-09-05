@@ -220,6 +220,7 @@ class EditInline extends PureComponent {
     // eslint-disable-next-line complexity
     render() {
         const {
+            className,
             disabledCondition,
             editableText,
             editableTextTitle,
@@ -251,7 +252,10 @@ class EditInline extends PureComponent {
         const Tag = editableTextElement;
 
         return (
-            <div className="cmds-edit-inline">
+            <div className={
+                classNames({
+                    'cmds-edit-inline': true,
+                }, className)}>
                 {!inEditMode ? (
                     <div className="cmds-edit-inline__content">
                         <Tag aria-live="assertive"
@@ -285,6 +289,7 @@ class EditInline extends PureComponent {
                                             autoFocus={true}
                                             className={classNames({
                                                 'cmds-edit-inline__input': true,
+                                                [`qa-input-editable-${id}`]: true,
                                                 'is-invalid': (isRequired && emptyInput) || error,
                                             })}
                                             id={id}
@@ -303,6 +308,7 @@ class EditInline extends PureComponent {
                                     <Button
                                         appearance="secondary"
                                         disabled={(emptyInput && isRequired) || isSaving || disabledCondition}
+                                        id="save-edit"
                                         size="small"
                                         type="submit"
                                     >
@@ -314,6 +320,7 @@ class EditInline extends PureComponent {
                                         {showSaveButton && <span>{i18n['en-us'].or}</span>}
 
                                         <Button appearance="link"
+                                            id="cancel-edit"
                                             onClick={this.cancelEdit}
                                             type="button">
                                             {i18n['en-us'].cancel}

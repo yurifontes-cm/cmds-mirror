@@ -1,3 +1,7 @@
+#### 3.2.0
+* Add qa hook by default
+* Add className extension at the top level of the component
+
 #### 3.1.0
 * Update `minWidth` property from `number` to `string`.
 
