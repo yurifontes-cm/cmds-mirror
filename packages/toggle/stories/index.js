@@ -8,11 +8,17 @@ import { Toggle } from '../src/index.js';
 import 'cm-polyfill';
 import '../../../storybook/common.scss';
 
+const logFn = () => {
+  console.log('weee');
+}
+
+const isChecked = true;
+
 storiesOf('Toggle', module)
   .add('default', () => (
     <form>
       <Toggle
-        checked="true"
+        onChange={logFn}
         title="Journey"
         inputName="journey-switch"
       />
