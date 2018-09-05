@@ -1,3 +1,8 @@
+#### 2.0.0
+* Change: move props extension to before controlled props to prevent sledgehammering
+* Add: qa hook by default
+* Change: move className extension to the top level
+ 
 #### 1.0.2 (10 May 2018)
 * Update dependencies.
 
