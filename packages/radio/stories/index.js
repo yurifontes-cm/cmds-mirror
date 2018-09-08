@@ -3,6 +3,7 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 
 import {Radio} from '../src/index.js';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 storiesOf('Radio', module)

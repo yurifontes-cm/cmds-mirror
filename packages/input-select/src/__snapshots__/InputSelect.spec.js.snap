@@ -43,7 +43,7 @@ exports[`InputSelect render correctly 1`] = `
             <input
               aria-describedby={null}
               aria-invalid={null}
-              className="cmds-input"
+              className="cmds-input qa-input-test-input"
               id="test-input"
               maxLength={255}
               type="text"
@@ -65,7 +65,9 @@ exports[`InputSelect render correctly 1`] = `
           placeholderText="Select..."
           showRequiredStar={false}
         >
-          <div>
+          <div
+            className=""
+          >
             <label
               className="cmds-g-visuallyhidden cmds-label"
               htmlFor="test-select"
@@ -77,7 +79,7 @@ exports[`InputSelect render correctly 1`] = `
               className="cmds-select"
             >
               <select
-                className="cmds-select__control"
+                className="cmds-select__control qa-select-test-select"
                 defaultValue=""
                 disabled={false}
                 id="test-select"
@@ -180,7 +182,7 @@ exports[`InputSelect render disabled 1`] = `
             <input
               aria-describedby={null}
               aria-invalid={null}
-              className="cmds-input"
+              className="cmds-input qa-input-test-input"
               disabled={true}
               id="test-input"
               maxLength={255}
@@ -203,7 +205,9 @@ exports[`InputSelect render disabled 1`] = `
           placeholderText="Please..."
           showRequiredStar={false}
         >
-          <div>
+          <div
+            className=""
+          >
             <label
               className="cmds-g-visuallyhidden cmds-label"
               htmlFor="test-select"
@@ -215,7 +219,7 @@ exports[`InputSelect render disabled 1`] = `
               className="cmds-select"
             >
               <select
-                className="cmds-select__control"
+                className="cmds-select__control qa-select-test-select"
                 defaultValue=""
                 disabled={true}
                 id="test-select"
@@ -320,7 +324,7 @@ exports[`InputSelect render errors 1`] = `
             <input
               aria-describedby="test-input-hint"
               aria-invalid={true}
-              className="cmds-input is-invalid"
+              className="cmds-input qa-input-test-input is-invalid"
               id="test-input"
               maxLength={255}
               type="text"
@@ -352,7 +356,9 @@ exports[`InputSelect render errors 1`] = `
           placeholderText="Select..."
           showRequiredStar={false}
         >
-          <div>
+          <div
+            className=""
+          >
             <label
               className="cmds-g-visuallyhidden cmds-label"
               htmlFor="test-select"
@@ -365,7 +371,7 @@ exports[`InputSelect render errors 1`] = `
             >
               <select
                 aria-invalid={true}
-                className="cmds-select__control is-invalid"
+                className="cmds-select__control qa-select-test-select is-invalid"
                 disabled={false}
                 id="test-select"
               >
@@ -494,7 +500,7 @@ exports[`InputSelect render with button 1`] = `
               <input
                 aria-describedby={null}
                 aria-invalid={null}
-                className="cmds-input"
+                className="cmds-input qa-input-test2-input"
                 id="test2-input"
                 maxLength={255}
                 type="text"
@@ -516,7 +522,9 @@ exports[`InputSelect render with button 1`] = `
             placeholderText="Please..."
             showRequiredStar={false}
           >
-            <div>
+            <div
+              className=""
+            >
               <label
                 className="cmds-g-visuallyhidden cmds-label"
                 htmlFor="test2-select"
@@ -528,7 +536,7 @@ exports[`InputSelect render with button 1`] = `
                 className="cmds-select"
               >
                 <select
-                  className="cmds-select__control"
+                  className="cmds-select__control qa-select-test2-select"
                   defaultValue=""
                   disabled={false}
                   id="test2-select"
@@ -663,7 +671,7 @@ exports[`InputSelect render with placeholder 1`] = `
             <input
               aria-describedby={null}
               aria-invalid={null}
-              className="cmds-input"
+              className="cmds-input qa-input-test-input"
               id="test-input"
               maxLength={255}
               noop="yep"
@@ -687,7 +695,9 @@ exports[`InputSelect render with placeholder 1`] = `
           placeholderText="Select..."
           showRequiredStar={false}
         >
-          <div>
+          <div
+            className=""
+          >
             <label
               className="cmds-g-visuallyhidden cmds-label"
               htmlFor="test-select"
@@ -699,7 +709,7 @@ exports[`InputSelect render with placeholder 1`] = `
               className="cmds-select"
             >
               <select
-                className="cmds-select__control"
+                className="cmds-select__control qa-select-test-select"
                 defaultValue=""
                 disabled={false}
                 id="test-select"

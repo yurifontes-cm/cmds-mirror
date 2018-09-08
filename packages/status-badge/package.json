@@ -1,6 +1,6 @@
 {
   "name": "@cmds/status-badge",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "description": "",
   "main": "dist",
   "scripts": {
@@ -25,10 +25,13 @@
   "dependencies": {
     "@cm-utils/is-nil": "^1.0.2",
     "@cmds/css-internal": "*",
-    "@cmds/tooltip": "*",
     "prop-types": "^15.6.1"
   },
   "peerDependencies": {
-    "react": "^16.3.2"
+    "react": "^16.3.2",
+    "@cmds/tooltip": "^2.1.1"
+  },
+  "devDependencies": {
+    "@cmds/tooltip": "^2.1.1"
   }
 }

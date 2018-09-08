@@ -97,6 +97,7 @@ class Input extends PureComponent {
                     className={classNames(
                         {
                             'cmds-input': true,
+                            [`qa-input-${id}`]: true,
                             'is-invalid': isInvalid,
                         },
                         className

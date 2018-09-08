@@ -1,3 +1,11 @@
+#### 3.0.0
+* Change: extract CMDS dependency as peer dependency to prevent CSS overlap
+
+#### 2.2.0
+* Add: classname extension
+* Add: qa hook by default
+* Add: id to be passed to input
+
 #### 2.1.1
 * Typeahead now uses CMDS form hint and cmds input css
 

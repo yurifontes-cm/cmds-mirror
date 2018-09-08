@@ -6,6 +6,7 @@ import '../../css-global/src/index.scss';
 
 import {Lozenge} from '../src/index.js';
 import 'cm-polyfill';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 storiesOf('Lozenge', module)

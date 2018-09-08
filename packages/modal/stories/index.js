@@ -5,9 +5,11 @@ import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 import 'cm-polyfill';
 
-import {Button} from '../../button/src/Button';
+import {Button} from '@cmds/button';
 import {Modal} from '../src/index.js';
-import '../../css-global/src/index.scss';
+
+import './stories.scss';
+import '../../../storybook/common.scss';
 
 class ModalContainer extends React.PureComponent {
     constructor() {

@@ -6,6 +6,7 @@ import 'cm-polyfill';
 import {Input} from '../src/index.js';
 import {Button} from '../../button/src/index.js';
 
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 storiesOf('Input', module).add('Standard', () => <Input label="Standard input" />);

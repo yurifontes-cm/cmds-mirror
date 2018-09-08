@@ -28,6 +28,8 @@ class Button extends PureComponent {
         href: PropTypes.string,
         /** Add icon title and, if isIconOnly prop is set to true */
         iconTitle: PropTypes.string,
+        /** Unique identifier for the button */
+        id: PropTypes.string,
         /** Disable the button. */
         isDisabled: PropTypes.bool,
         /** Display an icon only */
@@ -45,7 +47,20 @@ class Button extends PureComponent {
     };
     /* eslint-disable-next-line complexity */
     render() {
-        const {appearance, ariaLabel, children, className, href, iconTitle, isDisabled, isIconOnly, size, target, ...props} = this.props;
+        const {
+            appearance,
+            ariaLabel,
+            children,
+            className,
+            href,
+            id,
+            iconTitle,
+            isDisabled,
+            isIconOnly,
+            size,
+            target,
+            ...props
+        } = this.props;
 
         // Tag needs to be uppercase to work
         const Tag = href ? 'a' : 'button';
@@ -57,6 +72,7 @@ class Button extends PureComponent {
                 [`cmds-button--${size}`]: size,
                 'is-disabled': isDisabled && href,
                 'cmds-button--icon-only': isIconOnly,
+                [`qa-button-${id}`]: id,
             },
             className
         );
@@ -71,6 +87,7 @@ class Button extends PureComponent {
                 className={classList}
                 disabled={isDisabled && !href}
                 href={href && !isDisabled ? href : null}
+                id={id}
                 role={href ? 'button' : null}
                 tabIndex={href && isDisabled ? '-1' : null}
                 target={href && target ? target : null}

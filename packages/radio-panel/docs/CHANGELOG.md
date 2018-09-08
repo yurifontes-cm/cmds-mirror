@@ -1,3 +1,11 @@
+#### 4.0.0
+Change: extract CMDS icon dependency to a peer dependency to prevent CSS overlap
+
+#### 3.0.0
+* Change: props extension to be before controlled props to prevent sledgehammering
+* Add: qa-hook by default
+* Add: dependency to @cm-utils/is-nil
+
 #### 2.0.1
 * Change the check for presence of `checked` attribute to check for null and undefined instead of truthy
 

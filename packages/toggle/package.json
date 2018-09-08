@@ -25,6 +25,7 @@
   "dependencies": {
     "@cm-utils/is-nil": "^3.0.0",
     "@cmds/css-internal": "*",
+    "classnames": "^2.2.6",
     "prop-types": "^15.6.1"
   },
   "peerDependencies": {

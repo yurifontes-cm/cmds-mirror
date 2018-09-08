@@ -1,6 +1,8 @@
-#### 2.1.5 (10 May 2018)
-* Update dependencies.
-* Update snapshot test.
+#### 3.0.0
+* Extract CMDS dependencies as peer dependencies
+
+#### 2.2.0 
+* Add qa hook by default to input
 
 #### 2.1.4 (10 May 2018)
 * Update focus for error state to make appearance clearer and more obvious.

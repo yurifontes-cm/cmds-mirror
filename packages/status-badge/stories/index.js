@@ -6,6 +6,7 @@ import {linkTo} from '@storybook/addon-links';
 
 import {StatusBadge} from '../src/index.js';
 import 'cm-polyfill';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 const BadgeWrapper = ({children}) => (

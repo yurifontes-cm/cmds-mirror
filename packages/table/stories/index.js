@@ -3,7 +3,7 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import 'cm-polyfill';
-
+import './stories.scss';
 import {Table, Th, Td} from '../src/index.js';
 
 storiesOf('Table', module)

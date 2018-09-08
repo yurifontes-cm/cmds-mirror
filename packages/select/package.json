@@ -1,6 +1,6 @@
 {
   "name": "@cmds/select",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "",
   "main": "dist",
   "scripts": {
@@ -22,14 +22,15 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "^16.3.2",
     "@cmds/form-hint": "^2.0.2",
     "@cmds/icon": "^3.5.0"
   },
-  "peerDependencies": {
-    "react": "^16.3.2"
-  },
   "devDependencies": {
-    "@cmds/css-internal": "*"
+    "@cmds/css-internal": "*",
+    "@cmds/form-hint": "^2.0.2",
+    "@cmds/icon": "^3.5.0"
   }
 }

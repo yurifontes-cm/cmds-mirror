@@ -1,3 +1,9 @@
+#### 6.0.0
+* Breaking change: make Icon dependency a peer dependency to prevent CSS overlap and reduce overall file size
+
+#### 5.1.0
+* Update the button to have a qa hook by default
+
 #### 5.0.0
 * Update the design of CMDS secondary button, this is now a white button.
 

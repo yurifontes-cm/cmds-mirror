@@ -52,13 +52,17 @@ class Search extends PureComponent {
         };
 
         return (
-            <div className="cmds-input__wrapper">
+            <div className={
+                classNames({
+                    'cmds-input__wrapper': true,
+                }, className)
+
+            }>
                 <div
                     className={classNames(
                         {
                             'cmds-search': true,
-                        },
-                        className
+                        }
                     )}
                 >
                     <label
@@ -73,6 +77,7 @@ class Search extends PureComponent {
                         size="32" />
                     <div>
                         <input
+                            {...props}
                             aria-describedby={description || isInvalid ? `${id}-helper` : null}
                             aria-invalid={isInvalid || null}
                             className={classNames(
@@ -80,14 +85,12 @@ class Search extends PureComponent {
                                     'cmds-input': true,
                                     'cmds-search__input': true,
                                     'is-invalid': isInvalid,
-                                },
-                                className
-                            )}
+                                    [`qa-input-${id}`]: true,
+                                })}
                             id={id}
                             maxLength={maxLength}
                             type="text"
                             {...ref}
-                            {...props}
                         />
                     </div>
                 </div>

@@ -1,3 +1,42 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Toggle should render \`c-toggle\` class 1`] = `"c-toggle"`;
+exports[`Toggle should render the Toggle 1`] = `
+<div
+  className="c-toggle"
+>
+  <fieldset>
+    <div
+      className="c-toggle__container"
+    >
+      <legend />
+      <div
+        className="c-toggle__box"
+      >
+        <input
+          aria-label="Off"
+          className="cmds-g-visuallyhidden c-toggle__checkbox qa-input-yep"
+          id="yep"
+          name="nodejs"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        <label
+          className="c-toggle__label"
+          htmlFor="yep"
+        >
+          <span
+            className="c-toggle__text c-toggle__on"
+          >
+            On
+          </span>
+          <span
+            className="c-toggle__text c-toggle__off"
+          >
+            Off
+          </span>
+        </label>
+      </div>
+    </div>
+  </fieldset>
+</div>
+`;

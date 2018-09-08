@@ -26,7 +26,7 @@ exports[`Checkbox should render 1`] = `
       <input
         aria-describedby={null}
         aria-invalid={null}
-        className="cmds-checkbox-control"
+        className="cmds-checkbox-control qa-input-book-copy"
         id="book-copy"
         type="checkbox"
       />

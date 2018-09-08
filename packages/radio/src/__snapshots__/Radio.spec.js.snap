@@ -18,7 +18,7 @@ exports[`Radio should render 1`] = `
     <input
       aria-describedby={null}
       aria-invalid={null}
-      className="cmds-radio-control"
+      className="cmds-radio-control qa-input-choice"
       id="choice"
       type="radio"
     />
@@ -46,7 +46,7 @@ exports[`Radio should render a group of radio buttons 1`] = `
       <input
         aria-describedby={null}
         aria-invalid={null}
-        className="cmds-radio-control"
+        className="cmds-radio-control qa-input-songs_1"
         id="songs_1"
         name="songs"
         type="radio"
@@ -71,7 +71,7 @@ exports[`Radio should render a group of radio buttons 1`] = `
       <input
         aria-describedby={null}
         aria-invalid={null}
-        className="cmds-radio-control"
+        className="cmds-radio-control qa-input-songs_2"
         id="songs_2"
         name="songs"
         type="radio"
@@ -96,7 +96,7 @@ exports[`Radio should render a group of radio buttons 1`] = `
       <input
         aria-describedby={null}
         aria-invalid={null}
-        className="cmds-radio-control"
+        className="cmds-radio-control qa-input-songs_3"
         id="songs_3"
         name="songs"
         type="radio"
@@ -121,7 +121,7 @@ exports[`Radio should render a group of radio buttons 1`] = `
       <input
         aria-describedby={null}
         aria-invalid={null}
-        className="cmds-radio-control"
+        className="cmds-radio-control qa-input-songs_4"
         id="songs_4"
         name="songs"
         type="radio"
@@ -151,7 +151,7 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
       <input
         aria-describedby={null}
         aria-invalid={null}
-        className="cmds-radio-control"
+        className="cmds-radio-control qa-input-songs_1"
         id="songs_1"
         name="songs-pre-selected"
         type="radio"
@@ -177,7 +177,7 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
       <input
         aria-describedby={null}
         aria-invalid={null}
-        className="cmds-radio-control"
+        className="cmds-radio-control qa-input-songs_2"
         defaultChecked={true}
         id="songs_2"
         name="songs-pre-selected"
@@ -203,7 +203,7 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
       <input
         aria-describedby={null}
         aria-invalid={null}
-        className="cmds-radio-control"
+        className="cmds-radio-control qa-input-songs_3"
         id="songs_3"
         name="songs-pre-selected"
         type="radio"
@@ -228,7 +228,7 @@ exports[`Radio should render a group of radio buttons with a pre-selected option
       <input
         aria-describedby={null}
         aria-invalid={null}
-        className="cmds-radio-control"
+        className="cmds-radio-control qa-input-songs_4"
         id="songs_4"
         name="songs-pre-selected"
         type="radio"

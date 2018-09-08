@@ -128,10 +128,11 @@ console.log(chalk.blue(`New component: ${formattedComponentName} created. Settin
 
 // Copy storybook config
 shell.cp('-R', './templates/storybook/config/', `${DEST_DIR}/${componentName.toLowerCase()}/config`);
-
 shell.mv(`${DEST_DIR}/${componentName.toLowerCase()}/config`, `${DEST_DIR}/${componentName.toLowerCase()}/.storybook`);
 
 copyStories();
+
+shell.cp('-R', './templates/storybook/stories/stories.scss', `${DEST_DIR}/${componentName.toLowerCase()}/stories`);
 
 // Copy npm RC
 shell.cp('-R', './templates/npmrc/npmrc.txt', `${DEST_DIR}/${componentName.toLowerCase()}/.npmrc`);

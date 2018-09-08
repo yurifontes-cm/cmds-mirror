@@ -4,6 +4,7 @@ import {storiesOf} from '@storybook/react';
 import 'cm-polyfill';
 import {Checkbox} from '../src/index.js';
 
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 storiesOf('Checkbox', module)

@@ -84,7 +84,11 @@ class Textarea extends PureComponent {
         } = this.props;
 
         return (
-            <div>
+            <div className={
+                classNames({
+                    'cmds-textarea-wrapper': true,
+                }, className)
+            }>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
@@ -95,6 +99,7 @@ class Textarea extends PureComponent {
                     {label} {showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <textarea
+                    {...props}
                     aria-describedby={description || isInvalid ? `${id}-hint` : null}
                     aria-invalid={isInvalid || null}
                     autoFocus={isFocused}
@@ -102,12 +107,11 @@ class Textarea extends PureComponent {
                         {
                             'cmds-textarea': true,
                             'is-invalid': isInvalid,
-                        },
-                        className
+                            [`qa-textarea-${id}`]: true,
+                        }
                     )}
                     id={id}
                     required={required}
-                    {...props}
                 >
                     {children}
                 </textarea>

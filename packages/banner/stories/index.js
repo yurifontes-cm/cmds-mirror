@@ -4,6 +4,7 @@ import {storiesOf} from '@storybook/react';
 
 import {Banner} from '../src/index.js';
 import 'cm-polyfill';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 storiesOf('Banner', module)

@@ -1,3 +1,8 @@
+#### 3.0.0
+* Change: props extension is now before controlled props so we don't sledgehammer intentional props
+* Add: qa hook by default
+* Add: className extension at top level of component
+
 #### 2.1.0
 * Add: css `break-word` to all labels
 

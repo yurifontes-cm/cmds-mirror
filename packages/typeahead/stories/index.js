@@ -5,7 +5,7 @@ import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 import 'cm-polyfill';
 import {Typeahead} from '../src/Typeahead';
-import {Button} from '../../button/src/index.js';
+import {Button} from '@cmds/button';
 import '../../../storybook/common.scss';
 
 storiesOf('Typeahead', module)

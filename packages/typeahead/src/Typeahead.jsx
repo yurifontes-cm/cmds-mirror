@@ -2,7 +2,6 @@ import React from 'react';
 import Downshift from 'downshift';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-
 import {Input} from '@cmds/input';
 
 import './Typeahead.scss';
@@ -12,6 +11,8 @@ import './Typeahead.scss';
  */
 class Typeahead extends React.PureComponent {
     static propTypes = {
+        /** className extension */
+        className: PropTypes.string,
         /** Adds validation error text, which is shown under a text input control. Only shown if isInvalid is true. */
         errorMessage: PropTypes.string,
         /** Visually hides the label */
@@ -26,6 +27,8 @@ class Typeahead extends React.PureComponent {
         itemToString: PropTypes.func,
         /** Text to be displayed above typeahead */
         label: PropTypes.string,
+        /** Unique identifier for this component */
+        id: PropTypes.string,
         /** Handler that is called with an object when the item has changed. */
         onChange: PropTypes.func,
         /** Handler that is called with an object when the item has been selected regardless of the previous selectedItem. */
@@ -57,8 +60,7 @@ class Typeahead extends React.PureComponent {
 
                     return (
                         <div {...getItemProps({className: optionClass(index === highlightedIndex), item})}
-                            key={`items-${index}`}
-                        >
+                            key={`items-${index}`}>
                             {item}
                         </div>
                     );
@@ -68,16 +70,28 @@ class Typeahead extends React.PureComponent {
     };
 
     render() {
-        const {onChange, onSelect, isDisabled, isInvalid, hideLabel, label, errorMessage, placeholder} = this.props;
+        const {className, onChange, onSelect, isDisabled, isInvalid, hideLabel, id, label, errorMessage, placeholder} = this.props;
 
         return (
             <Downshift defaultHighlightedIndex={0}
                 onChange={onChange}
-                onSelect={onSelect}
-            >
+                onSelect={onSelect}>
                 {({getInputProps, getItemProps, isOpen, inputValue, highlightedIndex}) => (
-                    <div className="cmds-typeahead cmds-input__wrapper">
-                        <Input {...getInputProps({disabled: isDisabled, errorMessage, hideLabel, isInvalid, label, placeholder})} />
+                    <div className={classNames({
+                        'cmds-typeahead': true,
+                        'cmds-input__wrapper': true,
+                    }, className)}>
+                        <Input
+                            {...getInputProps({
+                                disabled: isDisabled,
+                                errorMessage,
+                                id: `typeahead-${id}`,
+                                hideLabel,
+                                isInvalid,
+                                label,
+                                placeholder,
+                            })}
+                        />
                         {isOpen ? (
                             <div className="cmds-typeahead-droplist">
                                 {this.renderOptions({getItemProps, highlightedIndex, inputValue})}

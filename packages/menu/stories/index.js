@@ -6,6 +6,7 @@ import {linkTo} from '@storybook/addon-links';
 
 import {Menu} from '../src/index.js';
 import 'cm-polyfill';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 storiesOf('Menu', module).add('default', () => (
