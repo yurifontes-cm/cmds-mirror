@@ -1,6 +1,6 @@
 {
   "name": "@cmds/input",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "description": "",
   "main": "dist",
   "scripts": {
@@ -22,8 +22,7 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {
-  },
+  "dependencies": {},
   "peerDependencies": {
     "react": "^16.3.2",
     "@cmds/form-hint": "^2.0.2"
