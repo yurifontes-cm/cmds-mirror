@@ -7,6 +7,7 @@ import {linkTo} from '@storybook/addon-links';
 import { RadioPanel } from '../src/index.js';
 import uuid from 'uuid';
 import 'cm-polyfill';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 import styled from 'styled-components';

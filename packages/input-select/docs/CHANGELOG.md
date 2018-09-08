@@ -1,3 +1,6 @@
+#### 3.0.0
+* Change: all dependencies to be peer dependencies to prevent CSS overlap
+
 #### 2.2.0
 * Update input dependency.
 

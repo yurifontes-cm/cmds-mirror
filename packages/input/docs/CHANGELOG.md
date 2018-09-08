@@ -1,3 +1,6 @@
+#### 3.0.0
+* Extract CMDS dependencies as peer dependencies
+
 #### 2.2.0 
 * Add qa hook by default to input
 

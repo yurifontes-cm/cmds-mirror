@@ -6,6 +6,7 @@ import {linkTo} from '@storybook/addon-links';
 
 import { SkeletonLoader } from '../src/index.js';
 import 'cm-polyfill';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 storiesOf('SkeletonLoader', module)

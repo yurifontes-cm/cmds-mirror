@@ -1,3 +1,6 @@
+#### 3.0.0
+* Change: extract CMDS dependency as peer dependency to prevent CSS overlap
+
 #### 2.2.0
 * Add: classname extension
 * Add: qa hook by default

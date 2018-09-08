@@ -1,3 +1,6 @@
+#### 3.0.0
+* Change: extract CMDS dependencies as peerDependency to prevent CSS overlap
+
 #### 2.0.0
 * Change: move props extension to before controlled props to prevent sledgehammering
 * Add: qa hook by default

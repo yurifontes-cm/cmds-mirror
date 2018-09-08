@@ -7,6 +7,7 @@ import {linkTo} from '@storybook/addon-links';
 import {InputSelect} from '../src/index.js';
 import {Button} from '../../button/src/index.js';
 import 'cm-polyfill';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 storiesOf('InputSelect', module).add('default', () => (

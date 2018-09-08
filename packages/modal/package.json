@@ -1,6 +1,6 @@
 {
   "name": "@cmds/modal",
-  "version": "3.0.1",
+  "version": "4.0.0-1",
   "description": "",
   "main": "dist",
   "scripts": {
@@ -23,12 +23,15 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/button": "^5.0.0",
-    "@cmds/css-internal": "*",
     "prop-types": "^15.6.1",
     "react-focus-trap": "^2.5.0"
   },
+  "devDependencies": {
+    "@cmds/button": "^5.0.0",
+    "@cmds/css-internal": "*"
+  },
   "peerDependencies": {
+    "@cmds/button": "^5.0.0",
     "react": "^16.3.2"
   }
 }

@@ -1,3 +1,6 @@
+#### 4.0.0
+* Change: all CMDS dependencies to peer dependencies to prevent CSS overlap
+
 #### 3.2.0
 * Add qa hook by default
 * Add className extension at the top level of the component

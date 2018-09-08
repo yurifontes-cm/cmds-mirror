@@ -93,6 +93,16 @@ module.exports = function(env = 'dev') {
             react: 'react',
             'react-dom': 'react-dom',
             moment: 'moment',
+            // add internally required dependencies
+            // to reduce file size
+            '@cmds/button': '@cmds/button',
+            '@cmds/form-hint': '@cmds/form-hint',
+            '@cmds/divider': '@cmds/divider',
+            '@cmds/status-badge': '@cmds/status-badge',
+            '@cmds/icon': '@cmds/icon',
+            '@cmds/input': '@cmds/input',
+            '@cmds/select': '@cmds/select',
+            '@cmds/tooltip': '@cmds/tooltip',
         },
 
         resolve: {

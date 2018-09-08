@@ -1,6 +1,6 @@
 {
   "name": "@cmds/button",
-  "version": "5.1.0",
+  "version": "6.0.0-1",
   "description": "",
   "main": "dist",
   "scripts": {
@@ -27,12 +27,14 @@
   "private": false,
   "license": "ISC",
   "peerDependencies": {
-    "react": "^16.3.2"
+    "react": "^16.3.2",
+    "@cmds/icon": "^3.5.1"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "@cmds/icon": "^3.5.1"
+  },
   "dependencies": {
     "@cmds/css-internal": "*",
-    "@cmds/icon": "^3.5.1",
     "prop-types": "^15.6.1"
   }
 }

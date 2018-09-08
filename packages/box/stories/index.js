@@ -5,6 +5,7 @@ import {storiesOf} from '@storybook/react';
 import {Box} from '../src/index.js';
 
 import 'cm-polyfill';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 storiesOf('Box', module)

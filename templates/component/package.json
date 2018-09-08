@@ -24,6 +24,8 @@
         "@cmds/css-internal": "*",
         "prop-types": "^15.6.0"
     },
+    "devDependencies": {
+    },
     "peerDependencies": {
         "react": "^16.0.0"
     }

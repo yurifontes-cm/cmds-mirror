@@ -5,8 +5,9 @@ import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
 import {Search} from '../src/index.js';
-import {Button} from '../../button/src/index.js';
+import {Button} from '@cmds/button';
 import 'cm-polyfill';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 const Restrict = ({children}) => (

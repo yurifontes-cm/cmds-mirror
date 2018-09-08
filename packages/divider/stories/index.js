@@ -6,6 +6,7 @@ import {linkTo} from '@storybook/addon-links';
 
 import {Divider} from '../src/index.js';
 import 'cm-polyfill';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 storiesOf('Divider', module).add('default (2x large)', () => (

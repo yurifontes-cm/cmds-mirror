@@ -7,6 +7,7 @@ import {linkTo} from '@storybook/addon-links';
 import moment from 'moment';
 import 'cm-polyfill';
 import {RangeDatePicker} from '../src/index.js';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 const startDate = moment('2017-05-01');

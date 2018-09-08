@@ -23,9 +23,12 @@
   "private": false,
   "license": "ISC",
   "peerDependencies": {
-    "react": "^16.3.2"
+    "react": "^16.3.2",
+    "@cmds/form-hint": "^2.0.2"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "@cmds/form-hint": "^2.0.2"
+  },
   "dependencies": {
     "@cmds/css-internal": "*"
   }

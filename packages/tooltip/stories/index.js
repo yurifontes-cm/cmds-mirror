@@ -4,6 +4,7 @@ import {storiesOf} from '@storybook/react';
 
 import {Tooltip} from '../src/index.js';
 import 'cm-polyfill';
+import './stories.scss';
 import '../../../storybook/common.scss';
 
 storiesOf('Tooltip', module)

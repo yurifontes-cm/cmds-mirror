@@ -1,3 +1,6 @@
+#### 2.0.0
+* Breaking change: move all dependencies to be peer dependencies to prevent CSS overlap and reduce file size
+
 #### 1.2.2 (16 Aug 2018)
 * Update conditional to ignore `comparisonPercentage` if undefined, thus fixing UI.
 

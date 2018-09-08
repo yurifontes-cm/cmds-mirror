@@ -1,3 +1,6 @@
+#### 7.0.0
+* Change: externalize peer dependencies within CMDS to prevent CSS overlap
+
 #### 6.0.0
 * Change: extended props are now moved to the beginning, so they can't sledgehammer controlled props
 * Add: qa-hook by default

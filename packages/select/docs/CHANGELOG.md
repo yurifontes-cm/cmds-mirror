@@ -1,3 +1,6 @@
+#### 5.0.0
+* Change: remove CMDS dependencies and make peer dependency to prevent CSS overlap
+
 #### 4.1.0
 * Add: qa-hook by default to the select box `qa-select-${id}`
 

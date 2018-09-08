@@ -47,7 +47,7 @@
   version "0.1.2"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-0.1.2.tgz#213a0532cac8eab7b6f894a9b95d70057d7a9ec8"
 
-"@cmds/form-hint@^2.0.2":
+"@cmds/form-hint@^2.0.1", "@cmds/form-hint@^2.0.2":
   version "2.0.2"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/form-hint/-/form-hint-2.0.2.tgz#3e8d0677aa666409e424033c7474ae3107013281"
 
@@ -105,12 +105,29 @@
   version "1.0.1"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/radio/-/radio-1.0.1.tgz#7c3189ea834c921d30df80a362eda147a8b50f8d"
 
+"@cmds/search@^1.1.1":
+  version "1.1.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/search/-/search-1.1.1.tgz#947d0dcac45e9c32503551682cdd910d29269a10"
+  dependencies:
+    "@cmds/css-internal" "^1.0.2"
+    "@cmds/form-hint" "^2.0.2"
+    "@cmds/icon" "^3.5.0"
+    "@cmds/input" "^2.1.7"
+    prop-types "^15.6.1"
+
 "@cmds/select@^3.2.2":
   version "3.2.2"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/select/-/select-3.2.2.tgz#e581ff7e281417171d872722574e42b775fce411"
   dependencies:
     "@cmds/form-hint" "^2.0.2"
     "@cmds/icon" "^1.3.0"
+
+"@cmds/textarea@^1.0.2":
+  version "1.0.2"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/textarea/-/textarea-1.0.2.tgz#cbd60706784c99b60654295c5822140e3e952738"
+  dependencies:
+    "@cmds/form-hint" "^2.0.1"
+    prop-types "^15.6.0"
 
 "@cmds/toggle@^1.0.0":
   version "1.0.0"

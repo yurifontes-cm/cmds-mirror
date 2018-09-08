@@ -23,13 +23,14 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/form-hint": "^2.0.2",
     "prop-types": "^15.6.1"
   },
   "peerDependencies": {
-    "react": "^16.3.2"
+    "react": "^16.3.2",
+    "@cmds/form-hint": "^2.0.2"
   },
   "devDependencies": {
-    "@cmds/css-internal": "*"
+    "@cmds/css-internal": "*",
+    "@cmds/form-hint": "^2.0.2"
   }
 }

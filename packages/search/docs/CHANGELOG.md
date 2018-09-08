@@ -1,3 +1,6 @@
+#### 3.0.0
+* Change: extract CMDS input and icon dependencies to prevent CSS overlap
+
 #### 2.0.0
 * Change: extended props to before controlled props so that we don't sledgehammer
 * Change: extensible class name at the top level of the component

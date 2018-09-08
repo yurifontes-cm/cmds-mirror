@@ -5,7 +5,7 @@ import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 import 'cm-polyfill';
 import '../../../storybook/common.scss';
-
+import './stories.scss';
 import {Button} from '../src/Button';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 

@@ -1,3 +1,6 @@
+#### 4.0.0
+Change: extract CMDS icon dependency to a peer dependency to prevent CSS overlap
+
 #### 3.0.0
 * Change: props extension to be before controlled props to prevent sledgehammering
 * Add: qa-hook by default

@@ -1,3 +1,6 @@
+#### 3.0.0 
+* Change: extract CMDS dependencies as peerDependency to prevent CSS overlap
+
 #### 2.2.0 (30 Aug 2018)
 * Add `tooltipPosition` property.
 
