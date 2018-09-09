@@ -81,7 +81,7 @@ ${dependencyString}`;
 };
 
 export const Content = ({data}) => {
-    const {folderName, name, props, cssDependencies, description, changelog, changelogData} = data;
+    const {folderName, version, name, props, cssDependencies, description, changelog, changelogData} = data;
     const ExampleMarkup = exampleRegister[name];
 
     return (
@@ -93,6 +93,7 @@ export const Content = ({data}) => {
                             href={`/${folderName}`}>
                             {name}
                         </a>
+                        <p style={{'font-size': '14px', margin: '0px'}}>{version}</p>
                     </h1>
                     <div>
                         <ReactMarkdown source={`${description || defaultText}`} />
