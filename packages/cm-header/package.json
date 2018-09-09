@@ -31,18 +31,19 @@
     "@cm-utils/react-element-filter": "^1.0.0",
     "@cm-utils/react-key-controls": "^1.0.0",
     "@cm-utils/react-toggle-active": "^1.0.0",
-    "@cmds/icon": "^3.5.0",
     "md5": "^2.2.1",
     "prop-types": "^15.6.1"
   },
   "peerDependencies": {
-    "react": "^16.4.1"
+    "react": "^16.4.1",
+    "@cmds/icon": "^3.5.0"
   },
   "devDependencies": {
     "@cmds/css-internal": "*",
     "@cm-tools/proxyrep": "^1.0.0",
     "@cm-utils/react-preview-app": "^1.0.1",
     "@cmds/css-global": "^7.7.0",
+    "@cmds/icon": "^3.5.0",
     "react": "^16.4.1",
     "react-dom": "^16.4.1",
     "react-hot-loader": "^4.3.3"
