@@ -130,7 +130,7 @@ export const Content = ({data}) => {
                     <div className="c-tag">
                         <label className="c-tag-label">Source: </label>
                         <a className="c-tag-link"
-                            href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>
+                            href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${folderName}`}>
                             Github
                         </a>
                     </div>
