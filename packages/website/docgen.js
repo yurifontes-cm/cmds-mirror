@@ -3,21 +3,29 @@ const path = require('path');
 const docGen = require('react-docgen');
 const babel = require('babel-core');
 const makeBabelOptions = require('babylon-options');
-// const packages = [{ name: 'button' }];
 
 const packages = fs.readdirSync('..').map(key => {
     // If not dir or if dir has no package.json, leave
-    if (!fs.statSync(path.resolve('..', key)).isDirectory()) return false;
-    let package;
+    if (!fs.statSync(path.resolve('..', key)).isDirectory()) {
+        return false;
+    }
+
+    let packageFile = {};
+
     try {
-        package = require(path.resolve('..', key, 'package.json'));
+        packageFile = require(path.resolve('..', key, 'package.json'));
     } catch (e) {
         return false;
     }
-    if (!package['cmds:component']) return false;
+    if (!packageFile['cmds:component']) {
+        return false;
+    }
 
-    const name = package['cmds:component'] || key;
-    const menuName = package['cmds:menuname'] || name;
+    const name = packageFile['cmds:component'] || key;
+    const menuName = packageFile['cmds:menuname'] || name;
+    // if any @cmds peer dependencies are declared, we'll include these in documentation
+    const cssDependencies = packageFile.peerDependencies ? Object.keys(packageFile.peerDependencies)
+        .filter(dependency => dependency.includes('@cmds')) : null;
     const folderName = key;
     const docPath = path.resolve(__dirname, '../../packages/', key, 'docs');
     const sources = path.join(docPath, 'sources.js');
@@ -25,8 +33,10 @@ const packages = fs.readdirSync('..').map(key => {
     const changelog = fs.existsSync(changelogFile) && fs.statSync(changelogFile).isFile();
 
     const docs = require(sources).map(src => {
-        const {file, name} = src;
+        const {file} = src;
+
         const code = fs.readFileSync(file).toString();
+
         const transformed = babel.transform(code, {
             babelrc: false,
             parserOpts: makeBabelOptions({
@@ -34,20 +44,25 @@ const packages = fs.readdirSync('..').map(key => {
                 plugins: ['jsx'],
             }),
         }).code;
+
         const changelogData = changelog ? fs.readFileSync(changelogFile).toString() : '';
+
         return Object.assign(docGen.parse(transformed), {
             name: menuName,
+            cssDependencies,
             folderName,
             changelog,
             changelogData,
         });
     });
+
     return docs;
 });
 
 const sortByName = (a, b) => {
     const nameA = a.name.toLowerCase();
     const nameB = b.name.toLowerCase();
+
     if (nameA < nameB) {
         return -1;
     }
