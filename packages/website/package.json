@@ -18,6 +18,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
+    "@cm-utils/react-toggle-active": "^2.0.0",
     "@cmds/activity-gauge": "^2.0.0",
     "@cmds/banner": "^3.0.0",
     "@cmds/bar-chart": "^2.0.0",
