@@ -1,6 +1,6 @@
 import React from 'react';
 import {Checkbox} from '@cmds/checkbox';
-import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
+import {CodeBlockExample} from '~components/CodeBlock';
 
 const CheckboxExamples = () => (
     <React.Fragment>

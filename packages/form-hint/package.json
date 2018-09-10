@@ -13,6 +13,8 @@
   "files": [
     "dist"
   ],
+  "cmds:component": "form-hint",
+  "cmds:menuname": "FormHint",
   "component": "form-hint",
   "webpack:entry": "src/index.js",
   "publishConfig": {

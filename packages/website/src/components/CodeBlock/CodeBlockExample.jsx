@@ -18,7 +18,7 @@ const CodeBlockExample = ({id, title, codeString, children}) => (
             </div>
             <div className="c-codeblock-target">
                 <CodeBlock>
-{codeString}
+                    {codeString}
                 </CodeBlock>
             </div>
         </div>
