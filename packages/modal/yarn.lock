@@ -2,24 +2,16 @@
 # yarn lockfile v1
 
 
-"@cmds/button@^5.0.0":
-  version "5.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-5.0.0.tgz#745b3d332f65252ace7502d30445069a05eb2201"
+"@cmds/button@^6.0.0":
+  version "6.0.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-6.0.1.tgz#0dbc7a3b6382cbcd9f71045223f603b1fb04005c"
   dependencies:
     "@cmds/css-internal" "*"
-    "@cmds/icon" "^3.5.1"
     prop-types "^15.6.1"
 
 "@cmds/css-internal@*":
   version "1.0.2"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-1.0.2.tgz#1f0a819a0ecddc191e7bd25034dd5c5d8c33fcf4"
-
-"@cmds/icon@^3.5.1":
-  version "3.5.1"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/icon/-/icon-3.5.1.tgz#eac2c4ae014e1a46e1477c36dd625c41dc492fa8"
-  dependencies:
-    "@cmds/css-internal" "*"
-    prop-types "^15.6.1"
 
 babel-helper-builder-react-jsx@^6.24.1:
   version "6.26.0"
