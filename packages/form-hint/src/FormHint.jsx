@@ -3,6 +3,10 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './FormHint.scss';
 
+/**
+ * An additional piece of text to help describe form elements, or their error states.
+ */
+
 class FormHint extends PureComponent {
     static propTypes = {
         /** Sets the form hint to be a block or be positioned absolutely */
