@@ -2,6 +2,18 @@ import {mount, shallow} from 'enzyme';
 import React from 'react';
 import { Textarea } from './Textarea';
 
+/**
+ * TESTS
+ * it should accept extensible classes
+ * it should accept a description
+ * it should accept the CSS position for the error block
+ * it should accept the errorMessage but only render if isInvalid is true
+ * it should hide the label
+ * it should accept the focused state
+ * it should accept a label
+ * it should show the required star if it is set to true
+ * 
+ */
 describe('Textarea', () => {
     it('should render correctly', () => {
         const wrapper = shallow(<Textarea

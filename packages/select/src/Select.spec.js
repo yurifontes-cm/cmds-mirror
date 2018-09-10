@@ -2,6 +2,18 @@ import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Select} from './Select';
 
+/**
+ * TESTS
+ * it should have extensible classes
+ * it should accept description text
+ * it should accept the disabled attribute
+ * it should set the css position of the error block
+ * it should accept the error message, but only show if its invalid
+ * it should allow you to hide the label
+ * it should show the placeholder if hasPlaceHolderText is true
+ * it should set the placeholder text
+ * it should show the required star if showRequiredStar is true
+ */
 describe('Select', () => {
     it('should render correctly', () => {
         const wrapper = mount(

@@ -2,6 +2,20 @@ import {mount, shallow} from 'enzyme';
 import React from 'react';
 import { Statistic } from './Statistic';
 
+/**
+ * TESTS
+ * it should accept a statistic as a percentage
+ * it should show whole number if false
+ * it should accept a label
+ * it should accept a description of a label
+ * it should accept the different types of status badge: growth, neutral, reduction
+ * it should show the status badge result suggestion: 'empty', 'negative', 'neutral', 'positive'
+ * it should round up the status badge value to one decimal place
+ * it should render the supplementary label
+ * it should render the supplementary value
+ * it should render the value
+ * it should render in its empty state if value isn't provided
+ */
 describe('Statistic', () => {
     it('should render', () => {
         const wrapper = mount(

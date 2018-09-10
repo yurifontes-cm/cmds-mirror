@@ -2,6 +2,14 @@ import {mount, shallow} from 'enzyme';
 import React from 'react';
 import { Toggle } from './Toggle';
 
+/**
+ * TESTS
+ * it should render correctly (snapshot)
+ * it should accept checked
+ * it should add the name to the checkbox
+ * it should add the label to the toggle 
+ */
+
 describe('Toggle', () => {
     it('should render the Toggle', () => {
         const wrapper = shallow(

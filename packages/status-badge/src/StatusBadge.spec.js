@@ -2,6 +2,14 @@ import {shallow} from 'enzyme';
 import React from 'react';
 import {StatusBadge} from './StatusBadge';
 
+/**
+ * TESTS
+ * it should render the value of the growth or reduction
+ * it should render the different types of results: growth, neutral, reduction
+ * it should show the type of change: empty, negative, neutral, positive
+ * 
+*/
+
 describe('StatusBadge', () => {
     it('should work', () => {
         const testComponent = shallow(

@@ -4,6 +4,18 @@ import {Table} from './Table';
 import {Td} from './Td';
 import {Th} from './Th';
 
+/**
+ * TESTS:
+ * it should render correctly
+ * it should accept children
+ * TD's should accept vertical alignment
+ * TD's should accept children
+ * TD's should accept text alignment
+ * TH should accept children
+ * TH should accept text alignment
+ * TH should accept width
+ * TH should accept vertical alignment
+ */
 describe('Table', () => {
     it('should render', () => {
         const wrapper = mount(

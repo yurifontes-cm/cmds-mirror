@@ -2,6 +2,15 @@ import {mount, shallow} from 'enzyme';
 import React from 'react';
 import { ChartLegend } from './ChartLegend';
 
+/**
+ * TESTS
+ * it should render with data provided
+ * it should render with different shade values
+ * it should use the display value to show the legend
+ * it should hide the legend if isHidden is true
+ * it should stack the items if isStacked is true
+ * 
+ */
 describe('ChartLegend', () => {
     it('should render', () => {
         const wrapper = mount(

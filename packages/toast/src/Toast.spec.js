@@ -2,6 +2,13 @@ import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Toast} from './Toast';
 
+/**
+ * TESTS
+ * it should render correctly
+ * it should show the different appearances: notification, suggestion
+ * it should accept the function for toggle active
+ * it should accept children
+ */
 describe('Toast', () => {
     it('should render correctly', () => {
         const wrapper = shallow(
