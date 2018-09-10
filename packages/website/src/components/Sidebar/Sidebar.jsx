@@ -1,6 +1,6 @@
 import React from 'react';
 import {Menu} from '@cmds/menu';
-import {Link, NavLink} from 'react-router-dom';
+import {NavLink} from 'react-router-dom';
 
 const staticComponents = [
     {
@@ -48,13 +48,22 @@ const Sidebar = ({docs}) => {
                             </NavLink>
                         </li>
                         <li>
-                            <Link to="/motion">Motion</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/motion"
+                            >Motion</NavLink>
                         </li>
                         <li>
-                            <Link to="/spacing">Spacing</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/spacing"
+                            >Spacing</NavLink>
                         </li>
                         <li>
-                            <Link to="/typography">Typography</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/typography"
+                            >Typography</NavLink>
                         </li>
                     </ul>
                 </div>
@@ -62,52 +71,100 @@ const Sidebar = ({docs}) => {
                     <h4 className="cmds-heading-sub-title">Copy</h4>
                     <ul>
                         <li>
-                            <Link to="/voice-tone">Voice and tone</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/voice-tone"
+                            >Voice and tone</NavLink>
                         </li>
                         <li>
-                            <Link to="/acronyms">Acronyms and initialisms</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/acronyms"
+                            >Acronyms and initialisms</NavLink>
                         </li>
                         <li>
-                            <Link to="/addressing-users">Addressing users</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/addressing-users"
+                            >Addressing users</NavLink>
                         </li>
                         <li>
-                            <Link to="/brands-companies-products">Brands, companies, and products</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/brands-companies-products"
+                            >Brands, companies, and products</NavLink>
                         </li>
                         <li>
-                            <Link to="/capitalization">Capitalization</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/capitalization"
+                            >Capitalization</NavLink>
                         </li>
                         <li>
-                            <Link to="/dates-times">Dates and times</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/dates-times"
+                            >Dates and times</NavLink>
                         </li>
                         <li>
-                            <Link to="/errors">Errors</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/errors"
+                            >Errors</NavLink>
                         </li>
                         <li>
-                            <Link to="/file-extensions">File extensions</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/file-extensions"
+                            >File extensions</NavLink>
                         </li>
                         <li>
-                            <Link to="/lists">Lists</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/lists"
+                            >Lists</NavLink>
                         </li>
                         <li>
-                            <Link to="/log-in-log-out">Log in, log out, sign up</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/log-in-log-out"
+                            >Log in, log out, sign up</NavLink>
                         </li>
                         <li>
-                            <Link to="/numbers">Numbers</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/numbers"
+                            >Numbers</NavLink>
                         </li>
                         <li>
-                            <Link to="/punctuation">Punctuation</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/punctuation"
+                            >Punctuation</NavLink>
                         </li>
                         <li>
-                            <Link to="/ui-elements">UI elements</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/ui-elements"
+                            >UI elements</NavLink>
                         </li>
                         <li>
-                            <Link to="/validation">Validation</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/validation"
+                            >Validation</NavLink>
                         </li>
                         <li>
-                            <Link to="/words">Word list</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/words"
+                            >Word list</NavLink>
                         </li>
                         <li>
-                            <Link to="/words-phrases">Words and phrases to avoid</Link>
+                            <NavLink
+                                activeClassName="is-active"
+                                to="/words-phrases"
+                            >Words and phrases to avoid</NavLink>
                         </li>
                     </ul>
                 </div>
@@ -117,7 +174,10 @@ const Sidebar = ({docs}) => {
                         {sortedComponents.map((x, index) => {
                             return (
                                 <li key={`nav-menu-${index}`}>
-                                    <Link to={`/${x.folderName}`}>{x.name}</Link>
+                                    <NavLink activeClassName="is-active"
+                                        to={`/${x.folderName}`}>
+                                        {x.name}
+                                    </NavLink>
                                 </li>
                             );
                         })}
@@ -127,11 +187,17 @@ const Sidebar = ({docs}) => {
                     <h4 className="cmds-heading-sub-title">CSS Utilities</h4>
                     <ul>
                         <li>
-                            <Link to="/visibility">Visibility</Link>
+                            <NavLink activeClassName="is-active"
+                                to="/visibility">
+                                Visibility
+                            </NavLink>
                         </li>
 
                         <li>
-                            <Link to="/break-word">Break word</Link>
+                            <NavLink activeClassName="is-active"
+                                to="/break-word">
+                                Break word
+                            </NavLink>
                         </li>
                     </ul>
                 </div>
