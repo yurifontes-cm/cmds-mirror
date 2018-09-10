@@ -36,7 +36,8 @@ const Sidebar = ({docs}) => {
                                 <div>
                                     <h4 className="cmds-heading-sub-title">
                                         <button
-                                            ariaControls="designKey"
+                                            aria-controls="designKey"
+                                            aria-expanded={!activeKey.designKey}
                                             onClick={toggleActive('designKey')}
                                             style={{color: 'currentColor'}}
                                         >
@@ -92,7 +93,9 @@ const Sidebar = ({docs}) => {
                             return (
                                 <div>
                                     <h4 className="cmds-heading-sub-title">
-                                        <button ariaControls="copyKey"
+                                        <button
+                                            aria-controls="copyKey"
+                                            aria-expanded={!activeKey.copyKey}
                                             onClick={toggleActive('copyKey')}
                                             style={{color: 'currentColor'}}>
                                             Copy
@@ -210,7 +213,8 @@ const Sidebar = ({docs}) => {
                                 <div>
                                     <h4 className="cmds-heading-sub-title">
                                         <button
-                                            ariaControls="componentKey"
+                                            aria-controls="componentKey"
+                                            aria-expanded={!activeKey.componentKey}
                                             onClick={toggleActive('componentKey')}
                                             style={{color: 'currentColor'}}
                                         >
@@ -243,7 +247,8 @@ const Sidebar = ({docs}) => {
                                 <div>
                                     <h4 className="cmds-heading-sub-title">
                                         <button
-                                            ariaControls="utilityKey"
+                                            aria-controls="utilityKey"
+                                            aria-expanded={!activeKey.utilityKey}
                                             onClick={toggleActive('utilityKey')}
                                             style={{color: 'currentColor'}}
                                         >
