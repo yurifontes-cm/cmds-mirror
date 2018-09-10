@@ -27,16 +27,16 @@
     "uuid": "^3.2.1"
   },
   "devDependencies": {
-    "@cmds/button": "^4.1.0",
+    "@cmds/button": "^6.0.0",
     "@cmds/css-internal": "*",
     "@cmds/form-hint": "^2.0.2",
     "@cmds/input": "^2.2.0",
     "@cmds/select": "^4.1.0"
   },
   "peerDependencies": {
-    "react": "^16.3.2",
-    "@cmds/form-hint": "^2.0.2",
-    "@cmds/input": "^2.2.0",
-    "@cmds/select": "^4.1.0"
+    "react": ">=16.0.0",
+    "@cmds/form-hint": ">=2.0.2",
+    "@cmds/input": ">=2.2.0",
+    "@cmds/select": ">=4.1.0"
   }
 }
