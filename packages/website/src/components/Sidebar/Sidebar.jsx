@@ -30,43 +30,61 @@ const Sidebar = ({docs}) => {
                     </h4>
                 </div>
                 <div>
-                    <h4 className="cmds-heading-sub-title">Design</h4>
-                    <ul>
-                        <li>
-                            <NavLink activeClassName="is-active"
-                                className="normal"
-                                exact={true}
-                                to="/color">
-                                Color
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink activeClassName="is-active"
-                                className="normal"
-                                exact={true}
-                                to="/grid">
-                                Grid
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink activeClassName="is-active"
-                                to="/motion">
-                                Motion
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink activeClassName="is-active"
-                                to="/spacing">
-                                Spacing
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink activeClassName="is-active"
-                                to="/typography">
-                                Typography
-                            </NavLink>
-                        </li>
-                    </ul>
+                    <ReactToggleActive>
+                        {({activeKey, toggleActive}) => {
+                            return (
+                                <div>
+                                    <h4 className="cmds-heading-sub-title">
+                                        <button
+                                            ariaControls="designKey"
+                                            onClick={toggleActive('designKey')}
+                                            style={{color: 'currentColor'}}
+                                        >
+                                            Design
+                                        </button>
+                                    </h4>
+                                    {!activeKey.designKey && (
+                                        <ul id="designKey">
+                                            <li>
+                                                <NavLink activeClassName="is-active"
+                                                    className="normal"
+                                                    exact={true}
+                                                    to="/color">
+                                                    Color
+                                                </NavLink>
+                                            </li>
+                                            <li>
+                                                <NavLink activeClassName="is-active"
+                                                    className="normal"
+                                                    exact={true}
+                                                    to="/grid">
+                                                    Grid
+                                                </NavLink>
+                                            </li>
+                                            <li>
+                                                <NavLink activeClassName="is-active"
+                                                    to="/motion">
+                                                    Motion
+                                                </NavLink>
+                                            </li>
+                                            <li>
+                                                <NavLink activeClassName="is-active"
+                                                    to="/spacing">
+                                                    Spacing
+                                                </NavLink>
+                                            </li>
+                                            <li>
+                                                <NavLink activeClassName="is-active"
+                                                    to="/typography">
+                                                    Typography
+                                                </NavLink>
+                                            </li>
+                                        </ul>
+                                    )}
+                                </div>
+                            );
+                        }}
+                    </ReactToggleActive>
                 </div>
                 <div>
                     <ReactToggleActive>
@@ -74,10 +92,14 @@ const Sidebar = ({docs}) => {
                             return (
                                 <div>
                                     <h4 className="cmds-heading-sub-title">
-                                        <button onClick={toggleActive('copyKey')}>Copy</button>
+                                        <button ariaControls="copyKey"
+                                            onClick={toggleActive('copyKey')}
+                                            style={{color: 'currentColor'}}>
+                                            Copy
+                                        </button>
                                     </h4>
                                     {!activeKey.copyKey && (
-                                        <ul>
+                                        <ul id="copyKey">
                                             <li>
                                                 <NavLink activeClassName="is-active"
                                                     to="/voice-tone">
@@ -187,10 +209,16 @@ const Sidebar = ({docs}) => {
                             return (
                                 <div>
                                     <h4 className="cmds-heading-sub-title">
-                                        <button onClick={toggleActive('componentKey')}>Components</button>
+                                        <button
+                                            ariaControls="componentKey"
+                                            onClick={toggleActive('componentKey')}
+                                            style={{color: 'currentColor'}}
+                                        >
+                                            Components
+                                        </button>
                                     </h4>
                                     {!activeKey.componentKey && (
-                                        <ul>
+                                        <ul id="componentKey">
                                             {sortedComponents.map((x, index) => {
                                                 return (
                                                     <li key={`nav-menu-${index}`}>
@@ -209,22 +237,40 @@ const Sidebar = ({docs}) => {
                     </ReactToggleActive>
                 </div>
                 <div>
-                    <h4 className="cmds-heading-sub-title">CSS Utilities</h4>
-                    <ul>
-                        <li>
-                            <NavLink activeClassName="is-active"
-                                to="/visibility">
-                                Visibility
-                            </NavLink>
-                        </li>
+                    <ReactToggleActive>
+                        {({activeKey, toggleActive}) => {
+                            return (
+                                <div>
+                                    <h4 className="cmds-heading-sub-title">
+                                        <button
+                                            ariaControls="utilityKey"
+                                            onClick={toggleActive('utilityKey')}
+                                            style={{color: 'currentColor'}}
+                                        >
+                                            CSS Utilities
+                                        </button>
+                                    </h4>
+                                    {!activeKey.utilityKey && (
+                                        <ul id="utilityKey">
+                                            <li>
+                                                <NavLink activeClassName="is-active"
+                                                    to="/visibility">
+                                                    Visibility
+                                                </NavLink>
+                                            </li>
 
-                        <li>
-                            <NavLink activeClassName="is-active"
-                                to="/break-word">
-                                Break word
-                            </NavLink>
-                        </li>
-                    </ul>
+                                            <li>
+                                                <NavLink activeClassName="is-active"
+                                                    to="/break-word">
+                                                    Break word
+                                                </NavLink>
+                                            </li>
+                                        </ul>
+                                    )}
+                                </div>
+                            );
+                        }}
+                    </ReactToggleActive>
                 </div>
             </Menu>
         </div>
