@@ -120,7 +120,7 @@ class Checkbox extends PureComponent {
                         {label}
                     </label>
                     {Boolean(required && showRequiredStar) && (
-                        <span className="cmds-input-help-text--error"> *</span>
+                        <span className="cmds-checkbox__required-star cmds-checkbox-help-text--error"> *</span>
                     )}
                 </div>
                 {Boolean(description || isInvalid) && (
