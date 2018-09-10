@@ -5,6 +5,7 @@ import './FormHint.scss';
 
 /**
  * An additional piece of text to help describe form elements, or their error states.
+ * This is typically a component used internally by our form components.
  */
 
 class FormHint extends PureComponent {
