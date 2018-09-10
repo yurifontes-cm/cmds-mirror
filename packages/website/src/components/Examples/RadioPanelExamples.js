@@ -52,7 +52,7 @@ const RadioPanelExamples = () => (
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
         <RadioPanel
             description="This is a description"
-            groupName="story"
+            groupName="default"
             heading="Heading here"
             id={uuid.v4()}
         />
@@ -60,7 +60,7 @@ const RadioPanelExamples = () => (
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
         <RadioPanel
             checked="true"
-            groupName="story"
+            groupName="default"
             heading="Heading here"
             id={uuid.v4()}
         />
@@ -68,7 +68,7 @@ const RadioPanelExamples = () => (
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
         <RadioPanel
             description="This is a description"
-            groupName="story"
+            groupName="default"
             heading="Heading here"
             id={uuid.v4()}
         />
@@ -76,7 +76,7 @@ const RadioPanelExamples = () => (
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
         <RadioPanel
             description="This is a description"
-            groupName="story"
+            groupName="default"
             heading="Heading here"
             id={uuid.v4()}
         />
@@ -84,7 +84,7 @@ const RadioPanelExamples = () => (
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
         <RadioPanel
             description="This is a description"
-            groupName="story"
+            groupName="default"
             heading="Heading here"
         />
     </div>
@@ -100,7 +100,7 @@ const RadioPanelExamples = () => (
                                 <RadioPanel
                                     checked={radioKey === 'one'}
                                     description="This is a description"
-                                    groupName="story"
+                                    groupName="default"
                                     heading="Heading here"
                                     id={uuid.v4()}
                                     onChange={toggleRadio('one')}
@@ -110,7 +110,7 @@ const RadioPanelExamples = () => (
                                 <RadioPanel
                                     checked="true"
                                     checked={radioKey === 'two'}
-                                    groupName="story"
+                                    groupName="default"
                                     heading="Heading here"
                                     id={uuid.v4()}
                                     onChange={toggleRadio('two')}
@@ -120,7 +120,7 @@ const RadioPanelExamples = () => (
                                 <RadioPanel
                                     checked={radioKey === 'three'}
                                     description="This is a description"
-                                    groupName="story"
+                                    groupName="default"
                                     heading="Heading here"
                                     id={uuid.v4()}
                                     onChange={toggleRadio('three')}
@@ -130,7 +130,7 @@ const RadioPanelExamples = () => (
                                 <RadioPanel
                                     checked={radioKey === 'four'}
                                     description="This is a description"
-                                    groupName="story"
+                                    groupName="default"
                                     heading="Heading here"
                                     id={uuid.v4()}
                                     onChange={toggleRadio('four')}
@@ -140,7 +140,7 @@ const RadioPanelExamples = () => (
                                 <RadioPanel
                                     checked={radioKey === 'five'}
                                     description="This is a description"
-                                    groupName="story"
+                                    groupName="default"
                                     heading="Heading here"
                                     onChange={toggleRadio('five')}
                                 />
