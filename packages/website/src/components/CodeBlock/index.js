@@ -1,3 +1,2 @@
-import {CodeBlock} from './CodeBlock.jsx';
-
-export {CodeBlock};
+export {CodeBlock} from './CodeBlock.jsx';
+export {CodeBlockExample} from './CodeBlockExample';

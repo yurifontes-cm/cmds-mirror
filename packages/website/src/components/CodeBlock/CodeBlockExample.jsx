@@ -1,0 +1,30 @@
+import React from 'react';
+import {CodeBlock} from './CodeBlock';
+
+const CodeBlockExample = ({id, title, codeString, children}) => (
+    <div>
+        <div className="doc-o-container">
+            <input className="c-codeblock-action"
+                id={`codeblock-${id}`}
+                type="checkbox" />
+            <div className="cmds-grid cmds-grid--v-center">
+                <h3 className="doc-h3">{title}</h3>
+                <div className="cmds-grid--split">
+                    <label className="c-codeblock-trigger"
+                        htmlFor={`codeblock-${id}`}>
+                        ＜<span>⁄</span>＞
+                    </label>
+                </div>
+            </div>
+            <div className="c-codeblock-target">
+                <CodeBlock>
+{codeString}
+                </CodeBlock>
+            </div>
+        </div>
+        <div className="cmds-grid--doc">{children}</div>
+    </div>
+);
+
+export {CodeBlockExample};
+
