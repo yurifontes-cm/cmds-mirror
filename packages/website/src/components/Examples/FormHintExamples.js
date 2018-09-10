@@ -19,8 +19,8 @@ const FormHintExamples = () => (
         <CodeBlockExample
             codeString={`<FormHint 
 description="this would be under an input" />`}
-            id="error"
-            title="Error style"
+            id="description"
+            title="Description"
         >
             <FormHint description="this would be under an input" />
         </CodeBlockExample>
