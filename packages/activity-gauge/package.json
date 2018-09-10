@@ -31,9 +31,9 @@
     "@cmds/css-internal": "^1.0.2"
   },
   "peerDependencies": {
-    "react": "^16.3.2",
-    "@cmds/divider": "^1.0.0",
-    "@cmds/status-badge": "^2.2.0",
-    "@cmds/tooltip": "^2.1.1"
+    "react": ">=16.0.0",
+    "@cmds/divider": ">=1.0.0",
+    "@cmds/status-badge": ">=2.2.0",
+    "@cmds/tooltip": ">=2.1.1"
   }
 }
