@@ -2,6 +2,7 @@ import React from 'react';
 import {Menu} from '@cmds/menu';
 import {NavLink} from 'react-router-dom';
 import {ReactToggleActive} from '@cm-utils/react-toggle-active';
+import {SiteSearch} from '~components/SiteSearch';
 
 const staticComponents = [
     {
@@ -29,6 +30,9 @@ const Sidebar = ({docs}) => {
                         </NavLink>
                     </h4>
                 </div>
+
+                <SiteSearch docs={docs} />
+
                 <div>
                     <ReactToggleActive>
                         {({activeKey, toggleActive}) => {
