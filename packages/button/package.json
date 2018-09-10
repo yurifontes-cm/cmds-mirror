@@ -27,8 +27,8 @@
   "private": false,
   "license": "ISC",
   "peerDependencies": {
-    "react": "^16.3.2",
-    "@cmds/icon": "^3.5.1"
+    "react": ">=16.0.0",
+    "@cmds/icon": ">=3.5.1"
   },
   "devDependencies": {
     "@cmds/icon": "^3.5.1"
