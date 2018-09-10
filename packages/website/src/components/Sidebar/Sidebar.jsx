@@ -124,10 +124,14 @@ const Sidebar = ({docs}) => {
                     </ul>
                 </div>
                 <div>
-                    <h4 className="cmds-heading-sub-title">Utilities</h4>
+                    <h4 className="cmds-heading-sub-title">CSS Utilities</h4>
                     <ul>
                         <li>
                             <Link to="/visibility">Visibility</Link>
+                        </li>
+
+                        <li>
+                            <Link to="/break-word">Break word</Link>
                         </li>
                     </ul>
                 </div>

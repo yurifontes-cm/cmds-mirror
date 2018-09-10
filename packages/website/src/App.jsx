@@ -8,7 +8,7 @@ import {Spacing} from '~components/Spacing';
 import {Typography} from '~components/Typography';
 import {Grid} from '~components/Grid';
 import {Motion} from '~components/Motion';
-import {Visibility} from '~components/Visibility';
+import {Visibility, BreakWord} from '~components/Utilities';
 import {VoiceTone} from '~components/VoiceTone';
 import {AcronymsInitialisms} from '~components/AcronymsInitialisms';
 import {AddressingUsers} from '~components/AddressingUsers';
@@ -47,6 +47,10 @@ const App = () => (
             <Route exact={true}
                 path="/visibility"
                 render={() => <Visibility />}
+            />
+            <Route exact={true}
+                path="/break-word"
+                render={() => <BreakWord />}
             />
             <Route exact={true}
                 path="/grid"
