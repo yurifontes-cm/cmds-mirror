@@ -1,7 +1,7 @@
 {
   "name": "@cmds/form-hint",
   "version": "2.0.2",
-  "description": "",
+  "description": "An additional piece of text to help describe form elements, or their error states",
   "main": "dist",
   "scripts": {
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
@@ -15,7 +15,6 @@
   ],
   "cmds:component": "form-hint",
   "cmds:menuname": "FormHint",
-  "component": "form-hint",
   "webpack:entry": "src/index.js",
   "publishConfig": {
     "access": "public",

@@ -93,7 +93,7 @@ export const Content = ({data}) => {
                             href={`/${folderName}`}>
                             {name}
                         </a>
-                        <p style={{'font-size': '14px', margin: '0px'}}>{version}</p>
+                        <p style={{'fontSize': '14px', margin: '0px'}}>{version}</p>
                     </h1>
                     <div>
                         <ReactMarkdown source={`${description || defaultText}`} />
