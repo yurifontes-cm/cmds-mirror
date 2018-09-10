@@ -2,6 +2,28 @@ import {mount} from 'enzyme';
 import React from 'react';
 import {Tooltip} from './Tooltip';
 
+/**
+ * TESTS
+ * it should accept children
+ * it should accept a cssControlled hover prop
+ * it should accept an isActive prop
+ * it should set if it's inline (within a paragraph of text)
+ * it should set the tooltip positions to each of the following
+ * 'bottom-center',
+    'bottom-left',
+    'bottom-right',
+    'left-middle',
+    'right-middle',
+    'top-center',
+    'top-left',
+    'top-right',
+    it should set the width of the tooltip and accept a string or number
+
+    it should set css controlled by default to true
+    it should set the position bottom-center by default
+ * 
+ */
+
 describe('Tooltip', () => {
     it('should render', () => {
         const wrapper = mount(

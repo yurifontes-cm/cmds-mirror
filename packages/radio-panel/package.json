@@ -1,6 +1,6 @@
 {
   "name": "@cmds/radio-panel",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "description": "",
   "main": "dist",
   "scripts": {
@@ -32,8 +32,8 @@
     "@cmds/icon": "^3.5.0"
   },
   "peerDependencies": {
-    "react": "^16.3.2",
-    "@cmds/form-hint": "^2.0.2",
-    "@cmds/icon": "^3.5.0"
+    "react": ">=16.0.0",
+    "@cmds/form-hint": ">=2.0.2",
+    "@cmds/icon": ">=3.5.0"
   }
 }

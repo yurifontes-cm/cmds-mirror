@@ -2,6 +2,12 @@ import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Spinner} from './Spinner';
 
+/**
+ * TESTS
+ * it should have extensible classes
+ * it should accept alignment options
+ * it should accept size options
+ */
 describe('Spinner', () => {
     it('render correctly', () => {
         const wrapper = shallow(<Spinner />);

@@ -70,8 +70,18 @@ const renderProps = props => {
     );
 };
 
+const createCSSCodeBlock = (folderName, dependencies) => {
+
+    const dependencyString = dependencies ? dependencies.map(dependency => `
+@import '~${dependency}/dist/component';`) : '';
+    const importString = `@import '~@cmds/${folderName}/dist/component';`;
+
+    return `${importString}
+${dependencyString}`;
+};
+
 export const Content = ({data}) => {
-    const {folderName, name, props, description, changelog, changelogData} = data;
+    const {folderName, version, name, props, cssDependencies, description, changelog, changelogData} = data;
     const ExampleMarkup = exampleRegister[name];
 
     return (
@@ -83,6 +93,7 @@ export const Content = ({data}) => {
                             href={`/${folderName}`}>
                             {name}
                         </a>
+                        <p style={{'fontSize': '14px', margin: '0px'}}>{version}</p>
                     </h1>
                     <div>
                         <ReactMarkdown source={`${description || defaultText}`} />
@@ -112,12 +123,15 @@ export const Content = ({data}) => {
                     </h2>
                     <div className="c-tag">
                         <label className="c-tag-label">Install: </label>
-                        <code>npm install @cmds/{folderName}</code>
+                        <code>
+                            npm install @cmds/
+                            {folderName}
+                        </code>
                     </div>
                     <div className="c-tag">
                         <label className="c-tag-label">Source: </label>
                         <a className="c-tag-link"
-                            href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${name.toLowerCase()}`}>
+                            href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${folderName}`}>
                             Github
                         </a>
                     </div>
@@ -133,7 +147,9 @@ import {${name}} from '@cmds/${folderName}';`}
                         <div className="c-tag">
                             <label className="c-tag-label">SASS: </label>
                         </div>
-                        <CodeBlock>{`@import '~@cmds/${folderName}/dist/component';`}</CodeBlock>
+                        <CodeBlock>
+                            {createCSSCodeBlock(folderName, cssDependencies)}
+                        </CodeBlock>
                     </div>
                 </div>
                 <div className="c-section c-section--instructions cmds-spacing--auto-large">

@@ -2,6 +2,11 @@ import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Menu} from './Menu';
 
+/**
+ * TESTS
+ * it should render with an aria label
+ * it should render its children
+ */
 describe('Menu', () => {
     it('should render correctly', () => {
         const testComponent = mount(

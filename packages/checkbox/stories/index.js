@@ -58,6 +58,6 @@ storiesOf('Checkbox', module)
             id="description"
             label="Chocolate"
             required={true}
-            requiredStar={true}
+            showRequiredStar={true}
         />
     ));

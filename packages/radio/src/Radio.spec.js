@@ -3,6 +3,18 @@ import {mount, shallow} from 'enzyme';
 import React from 'react';
 import { Radio } from './Radio';
 
+/**
+ * TESTS
+ * it should have extensible class
+ * it should accept checked
+ * it should accept disabled
+ * it should set the error message, only if invalid
+ * it shouldn't show the error message if its valid
+ * it should render the label
+ * it should use required
+ * it should accept the name prop
+ * 
+ */
 describe('Radio', () => {
     it('should render', () => {
         const wrapper = mount(

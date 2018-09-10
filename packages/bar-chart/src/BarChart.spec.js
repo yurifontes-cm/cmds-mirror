@@ -2,6 +2,23 @@ import {mount, shallow} from 'enzyme';
 import React from 'react';
 import { BarChart } from './BarChart';
 
+/**
+ *  /**
+
+        data: PropTypes.arrayOf(
+            PropTypes.shape({
+                id: PropTypes.string.isRequired,
+                maxValue: PropTypes.number.isRequired,
+                value: PropTypes.number.isRequired,
+            })
+        ).isRequired,
+
+    TESTS
+
+    // it should render with the data provided
+    // it should show the value vs maxValue
+    // if the maxvalue is less than the value, it should handle it
+ */
 describe('BarChart', () => {
     it('should render', () => {
         const wrapper = mount(
