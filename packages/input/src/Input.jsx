@@ -91,6 +91,7 @@ class Input extends PureComponent {
                     {label} {showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <input
+                    {...props}
                     aria-describedby={description || isInvalid ? `${id}-hint` : null}
                     aria-invalid={isInvalid || null}
                     autoFocus={isFocused}
@@ -106,7 +107,6 @@ class Input extends PureComponent {
                     maxLength={maxLength}
                     required={required}
                     type={type}
-                    {...props}
                 />
                 {Boolean(description || isInvalid) && (
                     <FormHint
