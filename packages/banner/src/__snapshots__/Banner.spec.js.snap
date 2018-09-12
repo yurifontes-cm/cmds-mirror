@@ -12,18 +12,3 @@ exports[`Banner should render 1`] = `
   </div>
 </Banner>
 `;
-
-exports[`Banner should render with correct appearance 1`] = `
-<Banner
-  appearance="info"
->
-  <div
-    className="cmds-banner cmds-banner--info"
-    role="alert"
-  >
-    <p>
-      Campaign Monitor
-    </p>
-  </div>
-</Banner>
-`;
