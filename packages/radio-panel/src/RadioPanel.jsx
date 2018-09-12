@@ -44,10 +44,17 @@ class RadioPanel extends PureComponent {
             ...(!isNil(checked) ? {checked} : {}),
         };
 
+        const appearanceTypes = {
+            compact: 'compact',
+            none: 'none',
+        };
+
+        const appearanceType = appearanceTypes[appearance];
+
         const classList = classNames(
             {
                 'cmds-radio-panel': true,
-                [`cmds-radio-panel--${appearance}`]: true,
+                [`cmds-radio-panel--${appearanceType}`]: appearanceType,
             },
             className
         );

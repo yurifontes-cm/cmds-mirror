@@ -25,14 +25,13 @@
       "packages/icon/src/**/*.{js}",
       "!packages/confetti/src/**/*.{js, jsx}",
       "!packages/**/preview/*",
-      "!packages/input/src/**/*.{js, jsx}",
       "!packages/website/**/**/*.{js, jsx}",
       "!packages/css-global/**",
       "!**/templates/**"
     ],
     "coverageThreshold": {
       "global": {
-        "functions": 60
+        "functions": 70
       }
     },
     "coveragePathIgnorePatterns": [
@@ -46,7 +45,6 @@
       "/templates/",
       "/packages/website/",
       "/packages/heading/",
-      "/packages/input/src/",
       "/packages/css-global/src/"
     ],
     "transformIgnorePatterns": [
