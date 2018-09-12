@@ -1,0 +1,328 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ActivityGauge should render (default with heading) 1`] = `
+<ActivityGauge
+  heading="Heading text"
+>
+  <div
+    className="cmds-activity-gauge"
+  >
+    <h3
+      className="cmds-activity-gauge__heading"
+    >
+      <span
+        className="cmds-g-visuallyhidden"
+      >
+        Metrics for: 
+      </span>
+      Heading text
+    </h3>
+    <div
+      className="cmds-activity-gauge__inner"
+    >
+      <div
+        className="cmds-activity-gauge__info-wrapper"
+      >
+        <span
+          className="cmds-activity-gauge__info"
+        >
+          <span
+            className="cmds-g-visuallyhidden"
+          >
+            Currently no data available.
+          </span>
+          <span
+            aria-hidden={true}
+            className="cmds-activity-gauge__info-value"
+          >
+            0%
+          </span>
+          <t
+            result="neutral"
+            status="neutral"
+            tooltipPosition="right-middle"
+          >
+            <strong
+              className="cmds-status-badge cmds-status-badge--neutral cmds-status-badge--empty"
+            >
+              <t
+                cssControlled={true}
+                id="help-tip"
+                position="right-middle"
+              >
+                <dfn
+                  className="cmds-tooltip cmds-tooltip--right-middle"
+                >
+                  <span
+                    aria-describedby="help-tip"
+                    className="cmds-tooltip__trigger"
+                    key=".0"
+                    tabIndex="0"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="cmds-status-badge__inner"
+                    >
+                      <span>
+                        —
+                      </span>
+                    </span>
+                  </span>
+                  <span
+                    className="cmds-tooltip__inner"
+                    key=".1"
+                    style={null}
+                  >
+                    <span
+                      className="cmds-tooltip__box"
+                      id="help-tip"
+                      role="tooltip"
+                      style={
+                        Object {
+                          "width": "NaNrem",
+                        }
+                      }
+                    >
+                      <span
+                        aria-hidden={true}
+                        className="cmds-tooltip__arrow"
+                      />
+                      <div>
+                        Not enough data to compare
+                      </div>
+                    </span>
+                  </span>
+                </dfn>
+              </t>
+            </strong>
+          </t>
+        </span>
+      </div>
+      <svg
+        aria-hidden={true}
+        className="cmds-activity-gauge__ring"
+        height="160"
+        viewBox="0 0 160 160"
+        width="160"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          className="cmds-activity-gauge__ring-meter"
+          cx="80"
+          cy="80"
+          r="76"
+          strokeWidth="8"
+        />
+      </svg>
+    </div>
+  </div>
+</ActivityGauge>
+`;
+
+exports[`ActivityGauge should render with props 1`] = `
+<ActivityGauge
+  comparisonPercentage={40}
+  comparisonValue={160009}
+  heading="New subscribers"
+  id="default"
+  periodOfTime="30 days"
+  statusBadgeResult="reduction"
+  statusBadgeStatus="positive"
+  statusBadgeValue={4.99}
+  value={156608}
+  valuePercentage={50}
+>
+  <div
+    className="cmds-activity-gauge"
+  >
+    <h3
+      className="cmds-activity-gauge__heading"
+    >
+      <span
+        className="cmds-g-visuallyhidden"
+      >
+        Metrics for: 
+      </span>
+      New subscribers
+    </h3>
+    <div
+      className="cmds-activity-gauge__inner"
+    >
+      <div
+        className="cmds-activity-gauge__info-wrapper"
+      >
+        <t
+          cssControlled={true}
+          id="default-tip"
+          position="right-middle"
+          width={144}
+        >
+          <dfn
+            className="cmds-tooltip cmds-tooltip--right-middle"
+          >
+            <span
+              aria-describedby="default-tip"
+              className="cmds-tooltip__trigger"
+              key=".0"
+              tabIndex="0"
+            >
+              <div
+                className="cmds-activity-gauge__info"
+              >
+                <span
+                  className="cmds-activity-gauge__info-value"
+                >
+                  50%
+                </span>
+                <t
+                  badgeValue={4.99}
+                  result="reduction"
+                  status="positive"
+                  tooltipPosition="right-middle"
+                >
+                  <strong
+                    className="cmds-status-badge cmds-status-badge--positive"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="cmds-status-badge__inner"
+                    >
+                      <span
+                        className="cmds-g-visuallyhidden"
+                      >
+                        positive
+                         change
+                      </span>
+                      <span
+                        aria-hidden="true"
+                      >
+                        –
+                      </span>
+                      <span>
+                        5.0
+                        %
+                      </span>
+                    </span>
+                  </strong>
+                </t>
+              </div>
+            </span>
+            <span
+              className="cmds-tooltip__inner"
+              key=".1"
+              style={null}
+            >
+              <span
+                className="cmds-tooltip__box"
+                id="default-tip"
+                role="tooltip"
+                style={
+                  Object {
+                    "width": "9.00rem",
+                  }
+                }
+              >
+                <span
+                  aria-hidden={true}
+                  className="cmds-tooltip__arrow"
+                />
+                <div>
+                  <div
+                    className="cmds-activity-gauge__additional-info-label"
+                  >
+                    New subscribers
+                  </div>
+                  <div
+                    className="cmds-activity-gauge__additional-info-value"
+                  >
+                    <span
+                      className="cmds-g-visuallyhidden"
+                    />
+                    156,608
+                  </div>
+                  <r
+                    spacing="small"
+                  >
+                    <div
+                      className="cmds-divider cmds-divider--spacing-small"
+                    />
+                  </r>
+                  <div
+                    className="cmds-activity-gauge__additional-info-condensed"
+                  >
+                    <div
+                      className="cmds-activity-gauge__additional-info-label"
+                    >
+                      Prior
+                       
+                      30 days
+                    </div>
+                    <div>
+                      <span
+                        className="cmds-g-visuallyhidden"
+                      >
+                        40
+                        , in addition, here is the whole number: 
+                      </span>
+                      <span
+                        className="cmds-activity-gauge__additional-info-value"
+                      >
+                        160,009
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </span>
+            </span>
+          </dfn>
+        </t>
+      </div>
+      <svg
+        aria-hidden={true}
+        className="cmds-activity-gauge__ring"
+        height="160"
+        viewBox="0 0 160 160"
+        width="160"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          className="cmds-activity-gauge__ring-meter"
+          cx="80"
+          cy="80"
+          r="76"
+          strokeWidth="8"
+        />
+        <circle
+          className="cmds-activity-gauge__ring-value"
+          cx="80"
+          cy="80"
+          r="76"
+          size="160"
+          strokeDasharray={477.5220833456485}
+          strokeDashoffset={238.76104167282426}
+          strokeWidth="8"
+        />
+      </svg>
+      <svg
+        aria-hidden={true}
+        className="cmds-activity-gauge__ring cmds-activity-gauge__ring--compared-to"
+        height="144"
+        viewBox="0 0 144 144"
+        width="144"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          className="cmds-activity-gauge__ring-value"
+          cx="72"
+          cy="72"
+          r="68"
+          size="144"
+          strokeDasharray={427.2566008882119}
+          strokeDashoffset={256.35396053292715}
+          strokeWidth="8"
+        />
+      </svg>
+    </div>
+  </div>
+</ActivityGauge>
+`;
