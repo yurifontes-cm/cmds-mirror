@@ -23,6 +23,7 @@
       "packages/**/src/*.{jsx}",
       "packages/css-global/src/*.{js, jsx}",
       "packages/icon/src/**/*.{js}",
+      "!packages/confetti/src/**/*.{js, jsx}",
       "!packages/**/preview/*",
       "!packages/input/src/**/*.{js, jsx}",
       "!packages/website/**/**/*.{js, jsx}",
@@ -38,7 +39,8 @@
       "/node_modules/",
       "/templates/",
       "/packages/website/",
-      "/packages/heading/"
+      "/packages/heading/",
+      "/packages/confetti/"
     ],
     "testPathIgnorePatterns": [
       "/templates/",
