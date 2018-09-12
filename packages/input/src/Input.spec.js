@@ -1,7 +1,6 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Input} from './Input';
-import {Button} from '../../Button';
 
 describe('Input', () => {
     it('should render correctly', () => {
@@ -75,20 +74,6 @@ describe('Input', () => {
             id="hide"
             label="Hide me!"
         />);
-
-        expect(wrapper).toMatchSnapshot();
-    });
-
-    it('should render with a button', () => {
-        const wrapper = mount(<React.Fragment>
-            <Input
-                id="input-required"
-                label="Your alias"
-                required={true}
-                showRequiredStar={true}
-            />
-            <Button>Search</Button>
-        </React.Fragment>);
 
         expect(wrapper).toMatchSnapshot();
     });
