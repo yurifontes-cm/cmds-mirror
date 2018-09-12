@@ -62,6 +62,7 @@ class Select extends PureComponent {
             id,
             children,
             disabled,
+            required,
             showRequiredStar,
             ...props
         } = this.props;
@@ -76,7 +77,7 @@ class Select extends PureComponent {
                     })}
                     htmlFor={id}
                 >
-                    {label} {showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
+                    {label} {required && showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <span className={classNames('cmds-select')}>
                     <select

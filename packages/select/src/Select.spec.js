@@ -4,8 +4,6 @@ import {Select} from './Select';
 
 /**
  * TESTS
- * it should have extensible classes
- * it should accept description text
  * it should accept the disabled attribute
  * it should set the css position of the error block
  * it should accept the error message, but only show if its invalid
@@ -27,7 +25,19 @@ describe('Select', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
-    it('should display an error', () => {
+    it('should have extensible classes', () => {
+        const wrapper = shallow(
+            <Select id="yep" className="what">
+                <option>wat</option>
+                <option>hokay</option>
+                <option>yeaaay</option>
+            </Select>
+        );
+
+        expect(wrapper.find('.what').length).toEqual(1);
+    });
+
+    it('should display an error if it is invalid and has an error message', () => {
         const wrapper = mount(
             <Select errorMessage="this is really invalid"
                 id="yep"
@@ -38,7 +48,7 @@ describe('Select', () => {
             </Select>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.cmds-form-hint.is-invalid').text()).toEqual('this is really invalid');
     });
 
     it('should display a description', () => {
@@ -51,7 +61,9 @@ describe('Select', () => {
             </Select>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.cmds-form-hint').length).toEqual(1);
+        expect(wrapper.find('.cmds-form-hint').text()).toEqual('help meeeee');
+
     });
 
     it('should work with an optGroup', () => {
@@ -74,7 +86,7 @@ describe('Select', () => {
             </Select>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('optgroup').length).toBeGreaterThan(0);
     });
 
     it('should render a hidden label', () => {
@@ -87,7 +99,7 @@ describe('Select', () => {
             </Select>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.cmds-label.cmds-g-visuallyhidden').length).toEqual(1);
     });
 
     it('should render without the placeholder', () => {
@@ -100,6 +112,6 @@ describe('Select', () => {
             </Select>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('option[disabled]').length).toEqual(0);
     });
 });
