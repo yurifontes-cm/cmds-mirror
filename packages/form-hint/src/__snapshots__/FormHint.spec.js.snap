@@ -1,45 +1,13 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`FormHint should display an error if its invalid 1`] = `
-<FormHint
-  block={true}
-  errorMessage="noooo"
-  id="yep"
-  isInvalid={true}
->
-  <div
-    className="cmds-form-hint is-invalid"
-    id="yep-hint"
-  >
-    noooo
-  </div>
-</FormHint>
-`;
-
-exports[`FormHint should use the no block class if no block is specified 1`] = `
-<FormHint
-  block={false}
-  errorMessage="noooo"
-  id="yep"
-  isInvalid={true}
->
-  <div
-    className="cmds-form-hint cmds-form-hint--no-block is-invalid"
-    id="yep-hint"
-  >
-    noooo
-  </div>
-</FormHint>
-`;
-
-exports[`FormHint should work 1`] = `
+exports[`FormHint should render correctly 1`] = `
 <FormHint
   block={true}
   description="this would be under an input"
   id="yep"
 >
   <div
-    className="cmds-form-hint"
+    className="cmds-form-hint qa-form-hint-yep"
     id="yep-hint"
   >
     this would be under an input
