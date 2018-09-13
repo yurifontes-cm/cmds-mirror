@@ -84,7 +84,7 @@ describe('Button component', () => {
     it('should render `href` attribute when a `<button>` element', () => {
         const wrapper = shallow(<Button href="http://campaignmonitor.com">Button</Button>);
 
-        expect(wrapper.prop('href')).toMatchSnapshot();
+        expect(wrapper.prop('href')).toEqual('http://campaignmonitor.com');
     });
 
     it('should render `target` attribute and `href` must be provided', () => {
@@ -95,9 +95,8 @@ describe('Button component', () => {
             </Button>
         );
 
-        const {href, target} = wrapper.props();
-
-        expect({href, target}).toMatchSnapshot();
+        expect(wrapper.prop('href')).toEqual('http://campaignmonitor.com');
+        expect(wrapper.prop('target')).toEqual('_blank');
     });
 
     it('should render `disabled` attribute but no `href` attribute', () => {
@@ -108,20 +107,19 @@ describe('Button component', () => {
             </Button>
         );
 
-        const {href, className} = wrapper.props();
-
-        expect({href, className}).toMatchSnapshot();
+        expect(wrapper.find('.is-disabled').length).toEqual(1);
     });
 
-    it('should render additional classes', () => {
+    it('should apply the qa hook', () => {
         const wrapper = shallow(
             <Button appearance="danger"
+                id="testymctest"
                 className="qa-button-hook myclass">
                 Hello Button
             </Button>
         );
 
-        expect(wrapper.prop('className')).toMatchSnapshot();
+        expect(wrapper.find('.qa-button-testymctest').length).toEqual(1);
     });
 
     it('should render children when passed in', () => {
@@ -132,7 +130,7 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.contains(<AddIcon />)).toMatchSnapshot();
+        expect(wrapper.contains(<AddIcon />)).toEqual(true);
     });
 
     it('should render children when passed in', () => {
@@ -143,7 +141,7 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.contains(<AddIcon />)).toMatchSnapshot();
+        expect(wrapper.contains(<AddIcon />)).toEqual(true);
     });
 
     it('should render children when passed in', () => {
