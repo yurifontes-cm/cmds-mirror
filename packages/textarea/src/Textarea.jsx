@@ -96,7 +96,7 @@ class Textarea extends PureComponent {
                     })}
                     htmlFor={id}
                 >
-                    {label} {showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
+                    {label} {required && showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <textarea
                     {...props}

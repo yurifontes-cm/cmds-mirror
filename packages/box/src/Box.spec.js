@@ -18,4 +18,55 @@ describe('Box', () => {
 
         expect(wrapper).toMatchSnapshot();
     });
+
+    it('should render its children', () => {
+        const wrapper = mount(
+            <Box>
+                <p className="qa-box-test">Campaign Monitor</p>
+            </Box>
+        );
+
+        expect(wrapper.find('.qa-box-test').length).toEqual(1);
+
+    });
+
+    it('should render with the dark appearance', () => {
+        const wrapper = mount(
+            <Box appearance="dark">
+                <p>Campaign Monitor</p>
+            </Box>
+        );
+
+        expect(wrapper.find('.cmds-box--dark').length).toEqual(1);
+    });
+
+    it('should render with the light appearance', () => {
+        const wrapper = mount(
+            <Box appearance="light">
+                <p>Campaign Monitor</p>
+            </Box>
+        );
+
+        expect(wrapper.find('.cmds-box--light').length).toEqual(1);
+    });
+
+    it('should default to the light appearance', () => {
+        const wrapper = mount(
+            <Box>
+                <p>Campaign Monitor</p>
+            </Box>
+        );
+
+        expect(wrapper.find('.cmds-box--light').length).toEqual(1);
+    });
+
+    it('should not render an appearance we have not defined', () => {
+        const wrapper = mount(
+            <Box appearance="clown">
+                <p>Campaign Monitor</p>
+            </Box>
+        );
+
+        expect(wrapper.find('.cmds-box--clown').length).toEqual(0);
+    });
 });

@@ -20,27 +20,6 @@ exports[`Textarea should render correctly 1`] = `
 </div>
 `;
 
-exports[`Textarea should render disabled 1`] = `
-<div
-  className="cmds-textarea-wrapper"
->
-  <label
-    className="cmds-label"
-    htmlFor="disabled"
-  >
-    Standard disabled textarea
-     
-  </label>
-  <textarea
-    aria-describedby={null}
-    aria-invalid={null}
-    className="cmds-textarea qa-textarea-disabled"
-    disabled={true}
-    id="disabled"
-  />
-</div>
-`;
-
 exports[`Textarea should render focused 1`] = `
 <div
   className="cmds-textarea-wrapper"
@@ -59,31 +38,6 @@ exports[`Textarea should render focused 1`] = `
     className="cmds-textarea qa-textarea-focus"
     id="focus"
     placeholder="Placeholder text"
-  />
-</div>
-`;
-
-exports[`Textarea should render with a description 1`] = `
-<div
-  className="cmds-textarea-wrapper"
->
-  <label
-    className="cmds-label"
-    htmlFor="description"
-  >
-    Standard with description
-     
-  </label>
-  <textarea
-    aria-describedby="description-hint"
-    aria-invalid={null}
-    className="cmds-textarea qa-textarea-description"
-    id="description"
-  />
-  <t
-    block={true}
-    description="Type something in the textarea"
-    id="description-hint"
   />
 </div>
 `;
@@ -146,54 +100,6 @@ exports[`Textarea should render with a placeholder and pre-filled text 1`] = `
     className="cmds-textarea qa-textarea-placeholder-pre-filled"
     id="placeholder-pre-filled"
     placeholder="Fill me out!"
-  >
-    Hello!
-  </textarea>
-</div>
-`;
-
-exports[`Textarea should render with an error 1`] = `
-<div
-  className="cmds-textarea-wrapper"
->
-  <label
-    className="cmds-label"
-    htmlFor="error-message"
-  >
-    Standard with error
-     
-  </label>
-  <textarea
-    aria-describedby="error-message-hint"
-    aria-invalid={true}
-    className="cmds-textarea is-invalid qa-textarea-error-message"
-    id="error-message"
-  />
-  <t
-    block={true}
-    errorMessage="Oh dear"
-    id="error-message-hint"
-    isInvalid={true}
-  />
-</div>
-`;
-
-exports[`Textarea should render with pre-filled text 1`] = `
-<div
-  className="cmds-textarea-wrapper"
->
-  <label
-    className="cmds-label"
-    htmlFor="pre-filled"
-  >
-    Standard with pre-filled text
-     
-  </label>
-  <textarea
-    aria-describedby={null}
-    aria-invalid={null}
-    className="cmds-textarea qa-textarea-pre-filled"
-    id="pre-filled"
   >
     Hello!
   </textarea>

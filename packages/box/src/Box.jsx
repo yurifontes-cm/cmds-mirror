@@ -13,11 +13,19 @@ class Box extends PureComponent {
         /**
          * Adds styling to the box.
          */
-        appearance: PropTypes.oneOf(['dark']),
+        appearance: PropTypes.oneOf(['dark', 'light']),
         /**
          * Child elements.
          */
         children: PropTypes.node.isRequired,
+        /**
+         * Extensible class.
+         */
+        className: PropTypes.string,
+    };
+
+    static defaultProps = {
+        appearance: 'light',
     };
 
     render() {
@@ -27,9 +35,16 @@ class Box extends PureComponent {
             className,
         } = this.props;
 
+        const appearanceTypes = {
+            light: 'light',
+            dark: 'dark',
+        };
+
+        const appearanceType = appearanceTypes[appearance];
+
         const classList = classNames({
             'cmds-box': true,
-            [`cmds-box--${appearance}`]: appearance,
+            [`cmds-box--${appearanceType}`]: appearanceType,
         }, className);
 
         return (

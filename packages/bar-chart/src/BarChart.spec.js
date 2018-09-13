@@ -1,6 +1,6 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
-import { BarChart } from './BarChart';
+import {BarChart} from './BarChart';
 
 /**
  *  /**
@@ -17,13 +17,15 @@ import { BarChart } from './BarChart';
 
     // it should render with the data provided
     // it should show the value vs maxValue
+    // it shouldn't render if the data structure is incorrect
     // if the maxvalue is less than the value, it should handle it
  */
+
 describe('BarChart', () => {
     it('should render', () => {
         const wrapper = mount(
-            <BarChart data={
-                [
+            <BarChart
+                data={[
                     {
                         id: 'a',
                         maxValue: 100,
@@ -44,8 +46,8 @@ describe('BarChart', () => {
                         maxValue: 100,
                         value: 23,
                     },
-                ]
-            }></BarChart>
+                ]}
+            />
         );
 
         expect(wrapper).toMatchSnapshot();

@@ -38,6 +38,7 @@ class FormHint extends PureComponent {
                         'cmds-form-hint': true,
                         'cmds-form-hint--no-block': !block,
                         'is-invalid': isInvalid,
+                        [`qa-form-hint-${id}`]: true,
                     }
                 )}
                 id={`${id}-hint`}

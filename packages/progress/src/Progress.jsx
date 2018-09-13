@@ -3,6 +3,10 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Progress.scss';
 
+const reversePercent = percent => {
+    return 100 - percent;
+};
+
 /**
  * The progress displaying the current progress of an operation flow.
  *
@@ -16,6 +20,8 @@ class Progress extends PureComponent {
     static propTypes = {
         /** Adds a base styling to the progress bar */
         appearance: PropTypes.oneOf(['line', 'line-top']),
+        /** Progress accepts children. */
+        children: PropTypes.node,
         /** Allows you to extend the classes. */
         className: PropTypes.string,
         /** Adds a color to the progress bar */
@@ -37,18 +43,28 @@ class Progress extends PureComponent {
         stepMax: 100,
     };
 
-    reversePercent = percent => {
-        return 100 - percent;
-    };
-
     render() {
         const {appearance, children, className, color, percent, stepMax, stepNow, text, ...props} = this.props;
+
+
+        const appearanceTypes = {
+            line: 'line',
+            'line-top': 'line-top',
+        };
+
+        const appearanceType = appearanceTypes[appearance];
+
+        const colorTypes = {
+            green: 'green',
+        };
+
+        const colorType = colorTypes[color];
 
         const classList = classNames(
             {
                 'cmds-progress': true,
-                [`cmds-progress--${appearance}`]: true,
-                [`cmds-progress--${color}`]: true,
+                [`cmds-progress--${appearanceType}`]: appearanceType,
+                [`cmds-progress--${color}`]: colorType,
             },
             className
         );
@@ -58,7 +74,7 @@ class Progress extends PureComponent {
         };
 
         const progressStyle = {
-            strokeDashoffset: this.reversePercent(percent),
+            strokeDashoffset: reversePercent(percent),
         };
 
         return (

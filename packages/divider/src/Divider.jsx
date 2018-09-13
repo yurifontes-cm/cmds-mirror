@@ -27,9 +27,19 @@ class Divider extends PureComponent {
     render() {
         const {spacing} = this.props;
 
+        const spacingTypes = {
+            small: 'small',
+            base: 'base',
+            large: 'large',
+            'x-large': 'x-large',
+            '2x-large': '2x-large',
+        };
+
+        const spacingType = spacingTypes[spacing];
+
         const classList = classNames({
             'cmds-divider': true,
-            [`cmds-divider--spacing-${spacing}`]: spacing,
+            [`cmds-divider--spacing-${spacingType}`]: spacingType,
         });
 
         return (

@@ -79,8 +79,22 @@ class Input extends PureComponent {
             ...props
         } = this.props;
 
+        const inputTypes = {
+            text: 'text',
+            number: 'number',
+            password: 'password',
+            email: 'email',
+            tel: 'tel',
+            search: 'search',
+        };
+
+        const inputType = inputTypes[type] || 'text';
+
         return (
-            <div className="cmds-input__wrapper">
+            <div className={
+                classNames({
+                    'cmds-input__wrapper': true,
+                }, className)}>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
@@ -88,9 +102,10 @@ class Input extends PureComponent {
                     })}
                     htmlFor={id}
                 >
-                    {label} {showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
+                    {label} {required && showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <input
+                    {...props}
                     aria-describedby={description || isInvalid ? `${id}-hint` : null}
                     aria-invalid={isInvalid || null}
                     autoFocus={isFocused}
@@ -99,14 +114,12 @@ class Input extends PureComponent {
                             'cmds-input': true,
                             [`qa-input-${id}`]: true,
                             'is-invalid': isInvalid,
-                        },
-                        className
+                        }
                     )}
                     id={id}
                     maxLength={maxLength}
                     required={required}
-                    type={type}
-                    {...props}
+                    type={inputType}
                 />
                 {Boolean(description || isInvalid) && (
                     <FormHint

@@ -131,7 +131,7 @@ class InputSelect extends PureComponent {
                     <FormHint
                         block={true}
                         errorMessage={errorMessage}
-                        id={`${id}-helper`}
+                        id={`${id}-input-select-helper`}
                         isInvalid={isInvalid}
                     />
                 }

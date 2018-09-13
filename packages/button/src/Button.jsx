@@ -65,10 +65,21 @@ class Button extends PureComponent {
         // Tag needs to be uppercase to work
         const Tag = href ? 'a' : 'button';
 
+        const appearanceTypes = {
+            primary: 'primary',
+            secondary: 'secondary',
+            danger: 'danger',
+            link: 'link',
+            'link-secondary': 'link-secondary',
+            none: 'none',
+        };
+
+        const appearanceType = appearanceTypes[appearance] || 'primary';
+
         const classList = classNames(
             {
                 'cmds-button': true,
-                [`cmds-button--${appearance}`]: true,
+                [`cmds-button--${appearanceType}`]: true,
                 [`cmds-button--${size}`]: size,
                 'is-disabled': isDisabled && href,
                 'cmds-button--icon-only': isIconOnly,

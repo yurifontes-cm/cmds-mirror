@@ -27,7 +27,7 @@ class Menu extends PureComponent {
         return (
             <nav {...props}
                 aria-label={ariaLabel}
-                className="cmds-menu"
+                className="cmds-menu qa-menu"
                 id="menu-section"
                 role="navigation"
             >
