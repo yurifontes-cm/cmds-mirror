@@ -81,7 +81,6 @@ describe('Textarea', () => {
 
         expect(wrapper.find('.cmds-textarea').text()).toEqual('Hello!');
 
-        // expect(wrapper).toMatchSnapshot();
     });
 
     it('should render with a placeholder and pre-filled text', () => {

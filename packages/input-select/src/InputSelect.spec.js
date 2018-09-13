@@ -8,32 +8,28 @@ describe('InputSelect', () => {
         const testComponent = mount(
             <InputSelect defaultValue=""
                 id="test"
-                label="Hello, is it me you're looking for?"
-            >
+                label="Hello, is it me you're looking for?">
                 <option>minutes</option>
-                <option>
-                    hours
-                </option>
+                <option>hours</option>
                 <option>days</option>
                 <option>months</option>
             </InputSelect>
         );
 
-        expect(testComponent).toMatchSnapshot();
+        expect(testComponent.find('.cmds-input-select').length).toEqual(1);
     });
 
     it('render with placeholder', () => {
         const testComponent = mount(
-            <InputSelect defaultValue=""
+            <InputSelect
+                defaultValue=""
                 id="test"
-                noop="yep"
                 label="Hello, is it me you're looking for?"
+                noop="yep"
                 placeholderText="You should write something"
             >
                 <option>minutes</option>
-                <option>
-                    hours
-                </option>
+                <option>hours</option>
                 <option>days</option>
                 <option>months</option>
             </InputSelect>
@@ -47,8 +43,7 @@ describe('InputSelect', () => {
             <InputSelect errorMessage="Uh oh! Spaghettio"
                 id="test"
                 isInvalid={true}
-                label="Standard with error"
-            >
+                label="Standard with error">
                 <option>is this</option>
                 <option>real life</option>
                 <option>is this just</option>
@@ -57,7 +52,9 @@ describe('InputSelect', () => {
             </InputSelect>
         );
 
-        expect(testComponent).toMatchSnapshot();
+        // todo: use qa-hook
+
+        expect(testComponent.find('#test-input-select-helper').text()).toEqual('Uh oh! Spaghettio');
     });
 
     it('render disabled', () => {
@@ -66,8 +63,7 @@ describe('InputSelect', () => {
                 disabled={true}
                 id="test"
                 label="Disabled"
-                selectPlaceHolderText="Please..."
-            >
+                selectPlaceHolderText="Please...">
                 <option>is this</option>
                 <option>real life</option>
                 <option>is this just</option>
@@ -76,29 +72,8 @@ describe('InputSelect', () => {
             </InputSelect>
         );
 
-        expect(testComponent).toMatchSnapshot();
-    });
-
-    it('render with button', () => {
-        const testComponent = mount(
-            <div className="cmds-grid cmds-grid--fluid">
-                <InputSelect
-                    label="With button"
-                    selectPlaceHolderText="Please..."
-                    defaultValue=""
-                    id="test2"
-                >
-                    <option>is this</option>
-                    <option>real life</option>
-                    <option>is this just</option>
-                    <option>fantasy</option>
-                    <option>caught in a landslide</option>
-                </InputSelect>
-                <Button>Search</Button>
-            </div>
-        );
-
-        expect(testComponent).toMatchSnapshot();
+        expect(testComponent.find('.cmds-input').props().disabled).toEqual(true);
+        expect(testComponent.find('select').props().disabled).toEqual(true);
     });
 
     it('should render the selected value on the select box', () => {
@@ -108,8 +83,7 @@ describe('InputSelect', () => {
                 id="test"
                 label="Disabled"
                 selectPlaceHolderText="Please..."
-                selectValue="1"
-            >
+                selectValue="1">
                 <option value="0">is this</option>
                 <option value="1">real life</option>
                 <option value="2">is this just</option>
@@ -123,7 +97,6 @@ describe('InputSelect', () => {
 
         expect(selectbox.props().value).toEqual('1');
         expect(input.props().value).toEqual(undefined);
-
     });
 
     it('should render the inputValue on the input', () => {
@@ -133,8 +106,7 @@ describe('InputSelect', () => {
                 id="test"
                 inputValue="bob"
                 label="Disabled"
-                selectPlaceHolderText="Please..."
-            >
+                selectPlaceHolderText="Please...">
                 <option value="0">is this</option>
                 <option value="1">real life</option>
                 <option value="2">is this just</option>
@@ -152,8 +124,9 @@ describe('InputSelect', () => {
 
     it('should have extendable class names', () => {
         const testComponent = shallow(
-            <InputSelect defaultValue=""
+            <InputSelect
                 className="yay"
+                defaultValue=""
                 disabled={true}
                 id="test"
                 inputValue="bob"
@@ -169,5 +142,5 @@ describe('InputSelect', () => {
         );
 
         expect(testComponent.find('.yay').length).toEqual(1);
-    })
+    });
 });
