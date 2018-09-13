@@ -113,8 +113,8 @@ describe('Button component', () => {
     it('should apply the qa hook', () => {
         const wrapper = shallow(
             <Button appearance="danger"
-                id="testymctest"
-                className="qa-button-hook myclass">
+                className="qa-button-hook myclass"
+                id="testymctest">
                 Hello Button
             </Button>
         );
@@ -133,38 +133,7 @@ describe('Button component', () => {
         expect(wrapper.contains(<AddIcon />)).toEqual(true);
     });
 
-    it('should render children when passed in', () => {
-        const wrapper = shallow(
-            <Button>
-                <AddIcon />
-                Hello Button
-            </Button>
-        );
-
-        expect(wrapper.contains(<AddIcon />)).toEqual(true);
-    });
-
-    it('should render children when passed in', () => {
-        const wrapper = shallow(
-            <Button appearance="danger"
-                iconTitle="Add icon"
-                isIconOnly={true}>
-                <AddIcon />
-            </Button>
-        );
-
-        const {isIconOnly, iconTitle, className} = wrapper.props();
-
-        expect({isIconOnly, iconTitle, className}).toMatchSnapshot();
-    });
-
-    it('should render link class', () => {
-        const wrapper = shallow(<Button appearance="link">Hello Button</Button>);
-
-        expect(wrapper.prop('className')).toMatchSnapshot();
-    });
-
-    it('should render link class and `disabled` attribut', () => {
+    it('should render link class and `disabled` attribute', () => {
         const wrapper = shallow(
             <Button appearance="link"
                 isDisabled={true}>
@@ -172,8 +141,9 @@ describe('Button component', () => {
             </Button>
         );
 
-        const {disabled, className} = wrapper.props();
+        expect(wrapper.find('.cmds-button[disabled]').length).toEqual(1);
 
-        expect({disabled, className}).toMatchSnapshot();
+        expect(wrapper.find('.cmds-button--link').length).toEqual(1);
+
     });
 });
