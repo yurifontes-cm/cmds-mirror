@@ -2,10 +2,6 @@ import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Select} from './Select';
 
-/**
- * TESTS
- * it should show the required star if showRequiredStar is true
- */
 describe('Select', () => {
     it('should render correctly', () => {
         const wrapper = mount(
