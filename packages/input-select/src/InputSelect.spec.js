@@ -1,7 +1,6 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {InputSelect} from './InputSelect';
-import {Button} from '@cmds/button';
 
 describe('InputSelect', () => {
     it('render correctly', () => {
