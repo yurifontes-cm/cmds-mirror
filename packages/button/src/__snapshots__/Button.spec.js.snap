@@ -1,21 +1,11 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Button component should render \`cmds-button--danger\` class 1`] = `"cmds-button cmds-button--danger"`;
-
-exports[`Button component should render \`cmds-button--none\` class 1`] = `"cmds-button cmds-button--none"`;
-
-exports[`Button component should render \`cmds-button--primary\` class 1`] = `"cmds-button cmds-button--primary"`;
-
-exports[`Button component should render \`cmds-button--secondary\` class 1`] = `"cmds-button cmds-button--secondary"`;
-
 exports[`Button component should render \`disabled\` attribute but no \`href\` attribute 1`] = `
 Object {
   "className": "cmds-button cmds-button--primary is-disabled",
   "href": null,
 }
 `;
-
-exports[`Button component should render \`disabled\` attribute when a \`<button>\` element 1`] = `true`;
 
 exports[`Button component should render \`href\` attribute when a \`<button>\` element 1`] = `"http://campaignmonitor.com"`;
 
