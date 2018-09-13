@@ -4,12 +4,6 @@ import {Select} from './Select';
 
 /**
  * TESTS
- * it should accept the disabled attribute
- * it should set the css position of the error block
- * it should accept the error message, but only show if its invalid
- * it should allow you to hide the label
- * it should show the placeholder if hasPlaceHolderText is true
- * it should set the placeholder text
  * it should show the required star if showRequiredStar is true
  */
 describe('Select', () => {
@@ -35,6 +29,51 @@ describe('Select', () => {
         );
 
         expect(wrapper.find('.what').length).toEqual(1);
+    });
+
+    it('should show required star if its required and showRequired star is true', () => {
+        const wrapper = shallow(
+            <Select id="yep" required={true} showRequiredStar={true}>
+                <option>wat</option>
+                <option>hokay</option>
+                <option>yeaaay</option>
+            </Select>
+        );
+
+        const wrapperNoRequired = shallow(
+            <Select id="yep" required={false} showRequiredStar={true}>
+                <option>wat</option>
+                <option>hokay</option>
+                <option>yeaaay</option>
+            </Select>
+        );
+
+        expect(wrapper.find('.cmds-input-help-text--error').text()).toEqual('*');
+        expect(wrapperNoRequired.find('.cmds-input-help-text--error').length).toEqual(0);
+    });
+
+    it('should accept the errorBlock attribute to set the position of the form-hint', () => {
+        const wrapper = mount(
+            <Select id="yep" errorBlock={false} errorMessage="fark" isInvalid={true}>
+                <option>wat</option>
+                <option>hokay</option>
+                <option>yeaaay</option>
+            </Select>
+        );
+
+        expect(wrapper.find('.cmds-form-hint--no-block').length).toEqual(1);
+    });
+
+    it('should accept disabled', () => {
+        const wrapper = shallow(
+            <Select id="yep" disabled={true}>
+                <option>wat</option>
+                <option>hokay</option>
+                <option>yeaaay</option>
+            </Select>
+        );
+
+        expect(wrapper.find('select[disabled]').length).toEqual(1);
     });
 
     it('should display an error if it is invalid and has an error message', () => {
