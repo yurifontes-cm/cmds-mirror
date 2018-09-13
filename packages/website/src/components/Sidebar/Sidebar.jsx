@@ -139,9 +139,9 @@ const Sidebar = ({docs}) => {
                                             </li>
                                             <li>
                                                 <NavLink
-                                                  activeClassName="is-active"
-                                                  to="/currency"
-                                                 >Currency
+                                                    activeClassName="is-active"
+                                                    to="/currency"
+                                                >Currency
                                                 </NavLink>
                                             </li>
                                             <li>
