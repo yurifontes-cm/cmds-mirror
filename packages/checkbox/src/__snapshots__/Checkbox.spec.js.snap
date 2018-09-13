@@ -1,17 +1,5 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Checkbox should render \`disabled\` attribute when \`disabled\` is \`true\` 1`] = `
-Object {
-  "disabled": true,
-}
-`;
-
-exports[`Checkbox should render \`label\` attribute 1`] = `
-Object {
-  "label": "Please send me a copy of the book",
-}
-`;
-
 exports[`Checkbox should render 1`] = `
 <Checkbox
   id="book-copy"

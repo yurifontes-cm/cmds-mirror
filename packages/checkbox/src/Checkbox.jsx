@@ -76,9 +76,7 @@ class Checkbox extends PureComponent {
             description,
             disabled,
             errorMessage,
-            hideLabel,
             id,
-            isChecked,
             isInvalid,
             label,
             required,
@@ -113,7 +111,6 @@ class Checkbox extends PureComponent {
                         className={classNames({
                             'cmds-checkbox-label': true,
                             'cmds-g-break-word': true,
-                            'cmds-checkbox-label--hidden': hideLabel,
                         })}
                         htmlFor={id}
                     >
