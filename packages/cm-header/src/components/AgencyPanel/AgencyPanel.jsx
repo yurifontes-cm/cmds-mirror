@@ -4,12 +4,14 @@ import {AgencyAdminNavigation} from '../AgencyAdminNavigation';
 import {AgencyClientNavigation} from '../AgencyClientNavigation';
 import {MemberNavigation} from '../MemberNavigation';
 
+const appendHashToHex = color => (color.startsWith('#') ? color : `#${color}`);
+
 const AgencyPanel = agencyProps => {
     const {active, backgroundColor, email, isAgencyAdmin, name} = agencyProps;
 
     return (
         <div className="c-site-header__agency-admin qa-agency-panel"
-            style={{backgroundColor}}>
+            style={{backgroundColor: appendHashToHex(backgroundColor)}}>
             <div className="l-container">
                 <div className="l-grid l-grid--space-between l-grid--align-middle">
                     <nav className="l-grid__item">
