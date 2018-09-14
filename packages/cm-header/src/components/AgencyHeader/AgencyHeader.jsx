@@ -66,9 +66,9 @@ const AgencyHeader = ({
                         className="l-grid__item qa-agency-secondary-links"
                         role="navigation">
                         <ul className="c-nav-main">
-                            {createAgencySiteNavigationSecondaryLinks(clientId).map(({name: linkName, link, qaHook}) => {
+                            {createAgencySiteNavigationSecondaryLinks(clientId).map(({name: linkName, link, qaHook}, index) => {
                                 return (
-                                    <li>
+                                    <li key={`agencySiteNavigation-${index}`}>
                                         <a
                                             className={classNames({
                                                 'c-nav-main__link': true,
