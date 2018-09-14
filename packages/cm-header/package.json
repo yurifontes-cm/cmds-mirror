@@ -1,6 +1,6 @@
 {
   "name": "@cmds/cm-header",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "",
   "main": "dist",
   "scripts": {
@@ -35,14 +35,14 @@
     "prop-types": "^15.6.1"
   },
   "peerDependencies": {
-    "react": ">=16.0.0",
-    "@cmds/icon": ">=3.5.0"
+    "@cmds/icon": ">=3.5.0",
+    "react": ">=16.0.0"
   },
   "devDependencies": {
-    "@cmds/css-internal": "*",
     "@cm-tools/proxyrep": "^1.0.0",
     "@cm-utils/react-preview-app": "^1.0.1",
     "@cmds/css-global": "^7.7.0",
+    "@cmds/css-internal": "*",
     "@cmds/icon": "^3.5.0",
     "react": "^16.4.1",
     "react-dom": "^16.4.1",
