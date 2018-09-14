@@ -105,6 +105,7 @@ class Modal extends PureComponent {
             height,
             toggleActive,
             width,
+            onOpen,
             ...props
         } = this.props;
 
