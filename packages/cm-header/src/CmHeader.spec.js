@@ -774,7 +774,7 @@ describe('CMHeader', () => {
 
             const panel = agencyTest.find('.qa-agency-panel');
 
-            expect(panel.props().style.backgroundColor).toEqual('FF00FF');
+            expect(panel.props().style.backgroundColor).toEqual('#FF00FF');
         });
 
         it('should react to the background colour being light and provide high contrast', () => {
