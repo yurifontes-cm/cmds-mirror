@@ -1,3 +1,8 @@
+#### 5.0.0
+* Change: component to be entirely props based, accept a child component
+* Change: Full control given to parent, as though this is just a normal input
+* Change: Parent can control its non editable/editable state
+
 #### 4.0.0
 * Change: all CMDS dependencies to peer dependencies to prevent CSS overlap
 

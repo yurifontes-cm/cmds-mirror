@@ -1,195 +1,69 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {Button} from '@cmds/button';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 
 import './EditInline.scss';
 
-const i18n = {
-    'en-us': {
-        cancel: 'cancel',
-        edit: 'Edit',
-        or: 'or',
-        save: 'Save',
-        saving: 'Saving…',
-    },
-};
-
-export const getButtonText = isSaving => {
-    return !isSaving ? i18n['en-us'].save : i18n['en-us'].saving;
-};
-
-export const getInputText = (localText, editableText) => {
-    return localText !== null ? localText : editableText;
-};
-
-/**
- * A component that allows text to be edited and saved inline.
- *
- * ## Accessibility
- *
- * The `editableTextAssistive` prop should be provided in order for the screen reader to announce
- * the full description of what `editableTextTitle` does.
- */
-
-// eslint-disable-next-line react/no-deprecated
 class EditInline extends PureComponent {
     static propTypes = {
         /**
-         * Signals if the input is disabled.
+         * Extensible class names
          */
-        disabledCondition: PropTypes.bool,
+        className: PropTypes.string,
         /**
-         * The text that is editable.
+         *  Signals if the input is required
          */
-        editableText: PropTypes.string,
+        label: PropTypes.string,
         /**
-         * Assistive text for the input.
+         *  Signals if the editInline is in an invalid state
          */
-        editableTextAssistive: PropTypes.string,
+        isInvalid: PropTypes.bool,
         /**
-         * The HTML element used for the editable text.
-         */
-        editableTextElement: PropTypes.string,
-        /**
-         * A label for the component.
-         */
-        editableTextLabel: PropTypes.string,
-        /**
-         * A title for the button that activates the editable mode.
-         */
-        editableTextTitle: PropTypes.string,
-        /**
-         * Specify a callback for when the component is in the editable mode.
-         */
-        editCallback: PropTypes.func,
-        /**
-         * An object that specifies error messages.
-         */
-        error: PropTypes.object,
-        /**
-         * Identifier for the error message element.
-         */
-        errorDescribedById: PropTypes.string,
-        /**
-         * Allows you to specify an id.
+         *  Unique id for the inline edit component
          */
         id: PropTypes.string,
         /**
-         * State can be controlled outside of CMDS.
-         */
-        isRequired: PropTypes.bool,
-        /**
-         * Signals if the input is currently saving.
-         */
-        isSaving: PropTypes.bool,
-        /**
-         * Signals if the input was just saved.
-         */
-        justSaved: PropTypes.bool,
-        /**
-         * A label for the component.
-         */
-        labelText: PropTypes.string,
-        /**
-         * Legend text for the component, visually hidden but available to screen readers.
-         */
-        legendText: PropTypes.string,
-        /**
-         * Specifies the maximum number of characters allowed in the text input.
-         */
-        maxLength: PropTypes.number,
-        /**
-         * Specifies the minimum width of the text input.
-         */
-        minWidth: PropTypes.string,
-        /**
-         * Specify a function for the cancel action.
-         */
-        onCancel: PropTypes.func,
-        /**
-         * Specify a function on change.
+         *  onChange event listener for the input
          */
         onChange: PropTypes.func,
         /**
-         * Specify a function for the save action.
+         *  Event for clicking on the non-editable version of the text
          */
-        onSave: PropTypes.func,
+        onEnterEditable: PropTypes.func,
         /**
-         * Signals if the Save button is present.
+         *  Event for cancelling the editable version, ties into a click outside event.
          */
-        showSaveButton: PropTypes.bool,
+        onCancelEditable: PropTypes.func,
         /**
-         * The value of the text inside the text input once in editable mode.
+         *  Sets the component into its edit mode.
          */
-        textValue: PropTypes.string,
+        isEditable: PropTypes.bool,
+        /**
+         * Additional children to be added to the component, such as a button or cancel link
+         */
+        children: PropTypes.node,
+        /**
+         * Input type of the edit mode input
+         */
+        type: PropTypes.string,
     };
 
     static defaultProps = {
-        disabledCondition: false,
-        editableTextElement: 'span',
-        editableTextTitle: i18n['en-us'].edit,
-        editCallback: () => {},
-        maxLength: 50,
-        showSaveButton: false,
-    };
-
-    constructor(props) {
-        super(props);
-
-        this.state = {
-            inEditMode: false,
-            localText: null,
-        };
-    }
-
-    componentWillReceiveProps(nextProps) {
-        if (nextProps.justSaved) {
-            this.setState({inEditMode: false});
-        }
-    }
-
-    onClick = () => {
-        const {editCallback, editableText} = this.props;
-
-        editCallback(true);
-
-        this.setState({
-            inEditMode: true,
-            localText: editableText,
-        });
-    };
-
-    onChange = e => {
-        const {value} = e.target;
-
-        this.setState({
-            localText: value,
-        });
-    };
-
-    onFocus = e => {
-        e.target.select();
-    };
-
-    cancelEdit = () => {
-        const {editableText, editCallback} = this.props;
-
-        editCallback(true);
-
-        this.setState({
-            inEditMode: false,
-            localText: editableText,
-        });
+        isInvalid: false,
+        onChange: () => {},
+        onEnterEditable: () => {},
+        onCancelEditable: () => {},
+        type: 'text',
     };
 
     keyControls = e => {
+        const {onCancelEditable} = this.props;
         const {key} = e;
 
         switch (key) {
             case 'Escape': {
-                return this.cancelEdit();
+                return onCancelEditable();
             }
             default: {
                 return null;
@@ -197,139 +71,84 @@ class EditInline extends PureComponent {
         }
     };
 
-    onSubmit = () => {
-        const {editableText, editCallback, onSave} = this.props;
-
-        const {localText} = this.state;
-
-        this.setState({
-            inEditMode: false,
-            localText: localText === '' ? editableText : localText,
-        });
-
-        editCallback(true);
-        if (localText !== '') {
-            onSave(localText);
-        }
-    };
-
-    clickOutside = () => {
-        this.onSubmit();
-    };
-
-    // eslint-disable-next-line complexity
     render() {
         const {
             className,
-            disabledCondition,
-            editableText,
-            editableTextTitle,
-            editableTextElement,
-            editableTextLabel,
-            editableTextAssistive,
-            showSaveButton,
-            error,
-            errorDescribedById,
-            maxLength,
-            id,
-            isRequired,
-            isSaving,
-            justSaved,
-            labelText,
-            legendText,
-            onChange,
-            onCancel,
-            onSave,
+            required,
             textValue,
-            minWidth,
+            label,
+            id,
+            isInvalid,
+            isEditable,
+            onCancelEditable,
+            editButtonText,
+            onEnterEditable,
+            onChange,
+            type,
+            children,
             ...props
         } = this.props;
 
-        const {inEditMode, localText} = this.state;
+        const inputTypes = {
+            text: 'text',
+        };
 
-        const emptyInput = !editableText;
-
-        const Tag = editableTextElement;
+        const inputType = inputTypes[type] || inputTypes.text;
 
         return (
-            <div className={
-                classNames({
-                    'cmds-edit-inline': true,
-                }, className)}>
-                {!inEditMode ? (
-                    <div className="cmds-edit-inline__content">
-                        <Tag aria-live="assertive"
-                            className="cmds-edit-inline__value"
-                            onClick={this.onClick}>
-                            {getInputText(localText, editableText)}
-                        </Tag>
-                        <button
-                            aria-label={editableTextAssistive}
-                            className="cmds-edit-inline__button"
-                            onClick={this.onClick}
-                            type="button"
-                        >
-                            {editableTextTitle}
-                        </button>
-                    </div>
-                ) : (
-                    <ReactClickOutside callback={this.clickOutside}>
-                        <div onKeyDown={this.keyControls}>
-                            <form {...props}
-                                className="cmds-edit-inline__form"
-                                noValidate={true}
-                                onSubmit={this.onSubmit}>
-                                <div className="cmds-edit-inline__pseudo-fieldset">
-                                    <fieldset>
-                                        <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">Edit name</legend>
+            <div
+                className={classNames(
+                    {
+                        'cmds-edit-inline': true,
+                    },
+                    className
+                )}
+            >
+                {isEditable ? (
+                    <ReactClickOutside callback={onCancelEditable}>
+                        <div className="cmds-edit-inline__pseudo-fieldset"
+                            onKeyDown={this.keyControls}>
+                            <fieldset>
+                                <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{label}</legend>
 
-                                        <input
-                                            {...props}
-                                            aria-invalid={error ? true : null}
-                                            autoFocus={true}
-                                            className={classNames({
-                                                'cmds-edit-inline__input': true,
-                                                [`qa-input-editable-${id}`]: true,
-                                                'is-invalid': (isRequired && emptyInput) || error,
-                                            })}
-                                            id={id}
-                                            maxLength={maxLength}
-                                            onChange={this.onChange}
-                                            onFocus={this.onFocus}
-                                            style={minWidth ? {minWidth} : null}
-                                            type="text"
-                                            value={getInputText(localText, editableText)}
-                                        />
-                                        <span aria-hidden="true"
-                                            className="cmds-edit-inline__underline" />
-                                    </fieldset>
-                                </div>
-                                {showSaveButton && (
-                                    <Button
-                                        appearance="secondary"
-                                        disabled={(emptyInput && isRequired) || isSaving || disabledCondition}
-                                        id="save-edit"
-                                        size="small"
-                                        type="submit"
-                                    >
-                                        {getButtonText(isSaving)}
-                                    </Button>
-                                )}
-                                {!isSaving && (
-                                    <div className="cmds-cancel-inline">
-                                        {showSaveButton && <span>{i18n['en-us'].or}</span>}
-
-                                        <Button appearance="link"
-                                            id="cancel-edit"
-                                            onClick={this.cancelEdit}
-                                            type="button">
-                                            {i18n['en-us'].cancel}
-                                        </Button>
-                                    </div>
-                                )}
-                            </form>
+                                <input
+                                    {...props}
+                                    autoFocus={true}
+                                    className={classNames({
+                                        'cmds-edit-inline__input': true,
+                                        [`qa-input-editable-${id}`]: true,
+                                        'is-invalid': isInvalid,
+                                    })}
+                                    id={id}
+                                    onChange={onChange}
+                                    type={inputType}
+                                    value={textValue}
+                                />
+                                <span aria-hidden="true"
+                                    className="cmds-edit-inline__underline" />
+                            </fieldset>
+                            {children}
                         </div>
                     </ReactClickOutside>
+                ) : (
+                    <div className="cmds-edit-inline__content">
+                        <h1 aria-live="assertive"
+                            className="cmds-edit-inline__value"
+                            onClick={onEnterEditable}>
+                            {textValue}
+                        </h1>
+                        <button aria-label={label}
+                            className={
+                                classNames({
+                                    'cmds-edit-inline__button': true,
+                                    [`qa-edit-inline-button-${id}`]: true,
+                                })
+                            }
+                            onClick={onEnterEditable}
+                            type="button">
+                            {editButtonText}
+                        </button>
+                    </div>
                 )}
             </div>
         );
