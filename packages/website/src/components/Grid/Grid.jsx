@@ -11,13 +11,15 @@ class Grid extends PureComponent {
     render() {
         return (
             <div className="doc-o-content">
-                <div className="doc-o-container">
+                <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Grid</h1>
                     <p>The CMDS grid system is based on a 12-column grid.</p>
                     <p>
                         By default the grid columns are of fixed size (i.e. columns set to pixel values). To get a fluid and fractional grid
-                        that fills your container, you can use the `cmds-grid--fluid` class modifier.
+                        that fills your container, you can use the <code>cmds-grid--fluid</code> class modifier.
                     </p>
+                    <p>All direct children in a grid container – that is, the grid items – must have the class <code>cmds-grid__item</code>, and this should behave as the outermost wrapper of the content of that grid item.</p>
+                    <p>Nested grids can be created by adding a new grid directly inside of a <code>cmds-grid__item</code>.</p>
                 </div>
 
                 <div className="doc-o-container">

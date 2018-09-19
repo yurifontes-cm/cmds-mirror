@@ -60,7 +60,6 @@ pre[class*='language-'] {
     margin-bottom: 2rem;
     margin-top: 2rem;
 }
-
 .c-main {
     display: flex;
 }
@@ -129,6 +128,18 @@ pre[class*='language-'] {
         font-size: rem(25);
         margin-bottom: 1.5rem;
         margin-top: 1.5rem;
+    }
+
+    p {
+        margin: rem($cmds-g-spacing) 0;
+    }
+
+    code {
+        background-color: $cmds-g-color-grey-200;
+        border-radius: rem($cmds-g-spacing-2x-small);
+        color: $cmds-g-color-black;
+        font-size: 1.1em;
+        padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-x-small) !important;
     }
 }
 

@@ -19,7 +19,7 @@ class Spacing extends PureComponent {
                     </p>
                     <ul className="doc-margin-paragraph">
                         <li>
-                            <strong>$cmds-g-spacing-small</strong> - 4px / 0.25rem
+                            <strong>$cmds-g-spacing-2x-small</strong> - 4px / 0.25rem
                         </li>
                         <li>
                             <strong>$cmds-g-spacing-x-small</strong> - 8px (Vertical space between form label & form input) / 0.5rem
