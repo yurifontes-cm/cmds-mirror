@@ -135,7 +135,7 @@
     "jest-canvas-mock": "0.0.4",
     "jest-teamcity-reporter": "^0.8.1",
     "jsdom": "11.10.0",
-    "lerna": "^2.9.0",
+    "lerna": "^2.8.0",
     "lint-staged": "^5.0.0",
     "minimist": "^1.2.0",
     "node-sass": "4.8.3",
