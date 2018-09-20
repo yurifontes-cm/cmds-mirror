@@ -18,7 +18,8 @@ class Grid extends PureComponent {
                         By default the grid columns are of fixed size (i.e. columns set to pixel values). To get a fluid and fractional grid
                         that fills your container, you can use the <code>cmds-grid--fluid</code> class modifier.
                     </p>
-                    <p>All direct children in a grid container – that is, the grid items – must have the class <code>cmds-grid__item</code>, and this should behave as the outermost wrapper of the content of that grid item.</p>
+                    <p>All direct children in a grid container – that is, the grid items – must have the class
+                        <code>cmds-grid__item</code>, and this should behave as the outermost wrapper of the content of that grid item.</p>
                     <p>Nested grids can be created by adding a new grid directly inside of a <code>cmds-grid__item</code>.</p>
                 </div>
 
