@@ -6,6 +6,10 @@
   version "7.0.0-beta.53"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@babel/parser/-/parser-7.0.0-beta.53.tgz#1f45eb617bf9463d482b2c04d349d9e4edbf4892"
 
+"@cmds/css-internal@*":
+  version "1.0.2"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-1.0.2.tgz#1f0a819a0ecddc191e7bd25034dd5c5d8c33fcf4"
+
 "@storybook/addon-actions@3.4.10":
   version "3.4.10"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@storybook/addon-actions/-/addon-actions-3.4.10.tgz#b90ca8ccbad925dcbb4af02d2d24cc2c60bcec3f"
