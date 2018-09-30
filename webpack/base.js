@@ -13,6 +13,7 @@ const paths = {
 };
 
 module.exports = function(env = 'dev') {
+
     const {ifProd, ifNotProd, ifDev} = getIfUtils(env);
     const fileHash = function(type = 'chunkhash', ext = 'js') {
         return ifNotProd() ? `[name].${ext}` : `[name]-[${type}:8].${ext}`;
@@ -114,6 +115,7 @@ module.exports = function(env = 'dev') {
             filename: 'index.js',
             libraryTarget: 'umd',
             path: paths.dist,
+            pathinfo: false,
         },
 
         plugins: [

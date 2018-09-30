@@ -4,7 +4,7 @@ import {ReactToggleActive} from '@cm-utils/react-toggle-active';
 import {ReactKeyControls} from '@cm-utils/react-key-controls';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {Avatar} from '../Avatar';
-import {ArrowDownIcon} from '@cmds/icon';
+
 import {MemberMenu} from '../MemberMenu';
 import {I18N, ACCOUNT_TYPES} from '../../CmHeader.constants';
 import {Pill} from '../Pill';
@@ -17,7 +17,8 @@ const MEMBER_MENU_ID = {
 
 const MemberNavigation = ({active, accountType, billingPlanSelected, billingPlanSource, email, name}) => (
     <ul className="c-nav-main c-nav-main--sub">
-        {!billingPlanSelected && ACCOUNT_TYPES.direct === accountType && (
+        {!billingPlanSelected &&
+            ACCOUNT_TYPES.direct === accountType && (
             <li>
                 <Pill link={`${GENERAL_LINKS.BILLING_PLAN}${billingPlanSource}`}
                     text={I18N.UPGRADE} />
@@ -43,22 +44,11 @@ const MemberNavigation = ({active, accountType, billingPlanSelected, billingPlan
                     return (
                         <div className="c-drop-down-menu-container js-menu-button"
                             id={MEMBER_MENU_ID[accountType]}>
-                            <button
-                                aria-expanded="false"
-                                aria-haspopup="true"
-                                className={classNames({
-                                    'c-user-name-avatar': true,
-                                    'c-drop-down-menu-container__trigger': true,
-                                    'qa-member-menu-trigger': true,
-                                    'is-visible': !activeKey.default,
-                                })}
-                                onClick={toggleActive()}
-                            >
-                                <Avatar email={email}
-                                    name={name} />
-                                <span className="h-hide-visually">{I18N.MENU_ASSISTANCE_TEXT}</span>
-                                <ArrowDownIcon className="c-user-name-avatar__arrow" />
-                            </button>
+                            <Avatar email={email}
+                                isActive={!activeKey.default}
+                                name={name}
+                                onClick={toggleActive()} />
+
                             {!activeKey.default && (
                                 <ReactClickOutside callback={toggleActive()}
                                     excludeIds={[MEMBER_MENU_ID[accountType]]}>

@@ -27,10 +27,9 @@
   "dependencies": {
     "@cm-utils/hex-to-rgb": "^2.0.0",
     "@cm-utils/is-color-dark": "^2.0.0",
-    "@cm-utils/react-click-outside": "^1.0.0",
-    "@cm-utils/react-element-filter": "^1.0.0",
-    "@cm-utils/react-key-controls": "^1.0.0",
-    "@cm-utils/react-toggle-active": "^1.0.0",
+    "@cm-utils/react-click-outside": "^2.0.0",
+    "@cm-utils/react-key-controls": "^2.0.0",
+    "@cm-utils/react-toggle-active": "^2.0.0",
     "md5": "^2.2.1",
     "prop-types": "^15.6.1"
   },
