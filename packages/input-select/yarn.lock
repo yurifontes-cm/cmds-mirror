@@ -2,6 +2,13 @@
 # yarn lockfile v1
 
 
+"@cmds/button@^6.0.0":
+  version "6.0.2"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/button/-/button-6.0.2.tgz#a888dffeb44e7af2ef72f8d30cfe5c0514c65da6"
+  dependencies:
+    "@cmds/css-internal" "*"
+    prop-types "^15.6.1"
+
 "@cmds/css-internal@*":
   version "1.0.2"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-1.0.2.tgz#1f0a819a0ecddc191e7bd25034dd5c5d8c33fcf4"
