@@ -6,9 +6,16 @@
   version "1.0.2"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/is-nil/-/is-nil-1.0.2.tgz#8e5905eedcafa5d8e82e6ee6081f29968b93c612"
 
-"@cmds/css-internal@*":
+"@cmds/css-internal@*", "@cmds/css-internal@^1.0.2":
   version "1.0.2"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-internal/-/css-internal-1.0.2.tgz#1f0a819a0ecddc191e7bd25034dd5c5d8c33fcf4"
+
+"@cmds/divider@^1.0.0":
+  version "1.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/divider/-/divider-1.0.0.tgz#11d9e4953b0ab0e73139ce3e4c3e5047b9134788"
+  dependencies:
+    "@cmds/css-internal" "*"
+    prop-types "^15.6.0"
 
 "@cmds/status-badge@^2.2.0":
   version "2.2.0"
@@ -19,7 +26,7 @@
     "@cmds/tooltip" "*"
     prop-types "^15.6.1"
 
-"@cmds/tooltip@*":
+"@cmds/tooltip@*", "@cmds/tooltip@^2.1.1":
   version "2.1.1"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/tooltip/-/tooltip-2.1.1.tgz#41de3433d1a3ea3fff1a8cf5a271af153f182706"
   dependencies:
