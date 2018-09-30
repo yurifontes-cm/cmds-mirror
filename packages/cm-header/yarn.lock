@@ -19,17 +19,13 @@
   version "2.0.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/is-color-dark/-/is-color-dark-2.0.0.tgz#40a6acc6dbdde9fabde0ea7fd829b7dc1974e5d5"
 
-"@cm-utils/react-click-outside@^1.0.0":
-  version "1.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-click-outside/-/react-click-outside-1.0.0.tgz#efffd685487eefc334e53d982133f74aeb548507"
+"@cm-utils/react-click-outside@^2.0.0":
+  version "2.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-click-outside/-/react-click-outside-2.0.0.tgz#38017820aeb8533d840caa58c41a0fa50f2d2e65"
 
-"@cm-utils/react-element-filter@^1.0.0":
-  version "1.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-element-filter/-/react-element-filter-1.0.0.tgz#387f9df7faa3fc550cc72895c4af85802928733e"
-
-"@cm-utils/react-key-controls@^1.0.0":
-  version "1.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-key-controls/-/react-key-controls-1.0.0.tgz#716a8d21768e9e7d07e70f1ac09d21a00d440c2a"
+"@cm-utils/react-key-controls@^2.0.0":
+  version "2.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-key-controls/-/react-key-controls-2.0.0.tgz#0fd82b7710d907244e600fa5abf268901971197f"
 
 "@cm-utils/react-preview-app@^1.0.1":
   version "1.0.1"
@@ -37,9 +33,9 @@
   dependencies:
     react-router-dom "^4.3.1"
 
-"@cm-utils/react-toggle-active@^1.0.0":
-  version "1.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-toggle-active/-/react-toggle-active-1.0.0.tgz#7aee06d1b78dda9bdd58da04269e7064d0ff2f4c"
+"@cm-utils/react-toggle-active@^2.0.0":
+  version "2.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-toggle-active/-/react-toggle-active-2.0.0.tgz#094f634874f1921bdfe2a2b65e73d8c4e7601b31"
 
 "@cmds/css-global@^7.7.0":
   version "7.8.0"
@@ -699,8 +695,8 @@ safe-buffer@5.1.1:
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/safer-buffer/-/safer-buffer-2.1.2.tgz#44fa161b0187b9549dd84bb91802f9bd8385cd6a"
 
 schedule@^0.4.0:
-  version "0.3.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/schedule/-/schedule-0.3.0.tgz#1be2ab2fc2e768536269ce7326efb478d6c045e8"
+  version "0.4.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/schedule/-/schedule-0.4.0.tgz#fa20cfd0bfbf91c47d02272fd7096780d3170bbb"
   dependencies:
     object-assign "^4.1.1"
 
