@@ -8,7 +8,8 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/tooltip",
     "storybook": "cd ../../ && npm run storybook tooltip",
     "build-storybook": "build-storybook",
-    "start": "npm run storybook"
+    "start": "npm run storybook",
+    "release": "np --tag=\"tooltip\""
   },
   "files": [
     "dist"
