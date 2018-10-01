@@ -7,7 +7,6 @@
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/button",
     "storybook": "cd ../../ && npm run storybook button",
-    "release": "np --tag=\"button\"",
     "build-storybook": "build-storybook",
     "start": "npm run storybook"
   },
