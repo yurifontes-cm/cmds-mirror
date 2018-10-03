@@ -1,0 +1,76 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`DropMenu should match snapshot style 1`] = `
+<DropMenu
+  isOpen={true}
+>
+  <div
+    className="cmds-drop-menu"
+  >
+    <div
+      onClick={[Function]}
+    />
+    <div
+      className="cmds-drop-menu__inner"
+    >
+      <ul
+        className="cmds-drop-menu__box"
+        onBlur={[Function]}
+        role="tooltip"
+        style={
+          Object {
+            "width": undefined,
+          }
+        }
+      >
+        <Item
+          key=".0"
+          onClick={[Function]}
+        >
+          <li
+            className="cmds-drop-menu__item"
+            onClick={[Function]}
+          >
+            Duplicate
+          </li>
+        </Item>
+        <Item
+          isDisabled={true}
+          key=".1"
+          onClick={[Function]}
+        >
+          <li
+            className="cmds-drop-menu__item cmds-drop-menu__item--disabled"
+            onClick={[Function]}
+          >
+            Move
+          </li>
+        </Item>
+        <Item
+          isHidden={true}
+          key=".2"
+          onClick={[Function]}
+        >
+          <li
+            className="cmds-drop-menu__item cmds-drop-menu__item--hidden"
+            onClick={[Function]}
+          >
+            Hide me
+          </li>
+        </Item>
+        <Item
+          key=".3"
+          onClick={[Function]}
+        >
+          <li
+            className="cmds-drop-menu__item"
+            onClick={[Function]}
+          >
+            Delete
+          </li>
+        </Item>
+      </ul>
+    </div>
+  </div>
+</DropMenu>
+`;

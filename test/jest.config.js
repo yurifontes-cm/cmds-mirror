@@ -15,5 +15,5 @@ module.exports = {
     },
     transformIgnorePatterns: ['/.+/.+/node_modules/(?!(@cm-utils/.+/.*?\\.js$))'],
     setupTestFrameworkScriptFile: '../../test/testSetup.js',
-    snapshotSerializers: ['enzyme-to-json/serializer'],
+    snapshotSerializers: ['enzyme-to-json/serializer']
 };

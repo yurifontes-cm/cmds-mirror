@@ -1,0 +1,34 @@
+{
+    "name": "@cmds/drop-menu",
+    "version": "0.5.0",
+    "description": "",
+    "main": "dist",
+    "scripts": {
+        "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "prepublish": "cd ../.. && npm run prepub @cmds/drop-menu",
+        "storybook": "cd ../../ && npm run storybook drop-menu",
+        "build-storybook": "build-storybook",
+        "start": "npm run storybook"
+    },
+    "files": [
+        "dist"
+    ],
+    "cmds:component": "drop-menu",
+    "cmds:menuname": "DropMenu",
+    "webpack:entry": "src/index.js",
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "@cm-utils/dom-click-outside": "^2.0.0",
+        "@cmds/css-internal": "*",
+        "prop-types": "^15.6.0"
+    },
+    "devDependencies": {},
+    "peerDependencies": {
+        "react": "^16.0.0"
+    }
+}
