@@ -21,7 +21,7 @@ storiesOf('DropMenu', module)
     .add('with toggle', () => (
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
             <DropMenu id="menu-1"
-                onChanged={selected => action(selected)}
+                onChanged={selected => alert(selected)}
                 position="bottom-left"
                 toggle={<button>... Bottom Left</button>}>
                 <Item>Duplicate</Item>

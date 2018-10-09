@@ -98,11 +98,11 @@ class DropMenu extends PureComponent {
         });
     };
 
-    onItemSelected = child => () => {
+    onItemSelected = itemContent => () => {
         const {onChanged} = this.props;
 
         if (onChanged) {
-            onChanged(React.Children.only(child));
+            onChanged(React.Children.toArray(itemContent)[0]);
         }
         this.toggleMenu();
     };
@@ -130,8 +130,8 @@ class DropMenu extends PureComponent {
                             className="cmds-drop-menu__box"
                             role="menu"
                             style={{width}}>
-                            {React.Children.map(children, child => {
-                                return React.cloneElement(child, {onClick: this.onItemSelected(child.props.children), tabIndex: 0});
+                            {React.Children.map(children, item => {
+                                return React.cloneElement(item, {onClick: this.onItemSelected(item.props.children), tabIndex: 0});
                             })}
                         </ul>
                     )}
