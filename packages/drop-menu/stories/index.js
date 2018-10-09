@@ -20,19 +20,24 @@ storiesOf('DropMenu', module)
     ))
     .add('with toggle', () => (
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-            <DropMenu onChanged={selected => action(selected)}
+            <DropMenu id="menu-1"
+                onChanged={selected => action(selected)}
                 position="bottom-left"
                 toggle={<button>... Bottom Left</button>}>
                 <Item>Duplicate</Item>
                 <Item>Delete</Item>
             </DropMenu>
-            <DropMenu onChanged={selected => action(selected)}
+            <DropMenu
+                id="menu-2"
+                onChanged={selected => action(selected)}
                 position="bottom-right"
-                toggle={<button>... Bottom Right</button>}>
+                toggle={<button>... Bottom Right</button>}
+            >
                 <Item>Duplicate</Item>
                 <Item>Delete</Item>
             </DropMenu>
-            <DropMenu onChanged={selected => action(selected)}
+            <DropMenu id="menu-3"
+                onChanged={selected => action(selected)}
                 position="top-right"
                 toggle={<button>... Top Right</button>}>
                 <Item>Duplicate</Item>

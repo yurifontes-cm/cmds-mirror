@@ -1,0 +1,34 @@
+@import '~@cmds/css-internal/index';
+
+/**
+ *  DropMenu Item
+ */
+
+.cmds-drop-menu__item {
+    padding: rem($cmds-g-spacing-x-small) rem($cmds-g-spacing);
+}
+
+.cmds-drop-menu__item:hover,
+.cmds-drop-menu__item:focus {
+    background-color: $cmds-g-color-blue-500;
+    color: $cmds-g-color-white;
+    cursor: pointer;
+    outline: none;
+}
+
+.cmds-drop-menu__item--disabled {
+    color: $cmds-g-color-grey-700;
+    opacity: $cmds-g-opacity-disabled;
+    cursor: not-allowed;
+}
+
+.cmds-drop-menu__item--disabled:hover {
+    opacity: $cmds-g-opacity-disabled;
+    background: $cmds-g-color-white;
+    color: $cmds-g-color-grey-700;
+    cursor: not-allowed;
+}
+
+.cmds-drop-menu__item--hidden {
+    display: none;
+}

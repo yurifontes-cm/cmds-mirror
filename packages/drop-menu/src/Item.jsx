@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
-import './DropMenu.scss';
+import './Item.scss';
 
 class Item extends PureComponent {
     static propTypes = {
@@ -14,10 +14,14 @@ class Item extends PureComponent {
          * Disables the item.
          */
         isDisabled: PropTypes.bool,
+        /**
+         * The tabindex of the item.
+         */
+        tabIndex: PropTypes.number,
     };
 
     render = () => {
-        const {children, onClick, isDisabled, isHidden, className} = this.props;
+        const {children, onClick, isDisabled, isHidden, className, tabIndex} = this.props;
 
         const classList = classNames(
             {
@@ -30,7 +34,9 @@ class Item extends PureComponent {
 
         return (
             <li className={classList}
-                onClick={onClick}>
+                onClick={onClick}
+                onKeyPress={onClick}
+                tabIndex={tabIndex}>
                 {children}
             </li>
         );

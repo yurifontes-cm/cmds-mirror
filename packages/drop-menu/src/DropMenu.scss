@@ -25,47 +25,15 @@
     flex-direction: column;
     font-size: rem($cmds-g-font-size-small);
     font-weight: normal;
-    padding: rem($cmds-g-spacing-x-small) 0;
+    padding: rem($cmds-g-spacing-2x-small) 0;
     position: relative;
     text-align: left;
     text-transform: none;
-    transform: translateY(0.15rem);
     width: rem(250);
 }
 
 /**
- *  DropMenu Item
- */
-
-.cmds-drop-menu__item {
-    padding: rem($cmds-g-spacing-x-small) rem($cmds-g-spacing);
-}
-
-.cmds-drop-menu__item:hover {
-    background-color: $cmds-g-color-blue-500;
-    color: $cmds-g-color-white;
-    cursor: pointer;
-}
-
-.cmds-drop-menu__item--disabled {
-    color: $cmds-g-color-grey-700;
-    opacity: $cmds-g-opacity-disabled;
-    cursor: not-allowed;
-}
-
-.cmds-drop-menu__item--disabled:hover {
-    opacity: $cmds-g-opacity-disabled;
-    background: $cmds-g-color-white;
-    color: $cmds-g-color-grey-700;
-    cursor: not-allowed;
-}
-
-.cmds-drop-menu__item--hidden {
-    display: none;
-}
-
-/**
- * Position of tooltip.
+ * Position of drop-menu.
  */
 
 .cmds-drop-menu--bottom-center .cmds-drop-menu__inner {
@@ -121,7 +89,7 @@
 }
 
 /**
- * Show tooltip on hover.
+ * Show drop-menu on hover.
  */
 
 .cmds-drop-menu *:first-child:hover + .cmds-drop-menu__inner {

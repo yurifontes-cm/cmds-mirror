@@ -8,15 +8,18 @@ exports[`DropMenu should match snapshot style 1`] = `
     className="cmds-drop-menu"
   >
     <div
-      onClick={[Function]}
-    />
-    <div
       className="cmds-drop-menu__inner"
+      style={
+        Object {
+          "left": undefined,
+          "right": undefined,
+        }
+      }
     >
       <ul
+        aria-labelledby="menu-trigger"
         className="cmds-drop-menu__box"
-        onBlur={[Function]}
-        role="tooltip"
+        role="menu"
         style={
           Object {
             "width": undefined,
@@ -26,10 +29,13 @@ exports[`DropMenu should match snapshot style 1`] = `
         <Item
           key=".0"
           onClick={[Function]}
+          tabIndex={0}
         >
           <li
             className="cmds-drop-menu__item"
             onClick={[Function]}
+            onKeyPress={[Function]}
+            tabIndex={0}
           >
             Duplicate
           </li>
@@ -38,10 +44,13 @@ exports[`DropMenu should match snapshot style 1`] = `
           isDisabled={true}
           key=".1"
           onClick={[Function]}
+          tabIndex={0}
         >
           <li
             className="cmds-drop-menu__item cmds-drop-menu__item--disabled"
             onClick={[Function]}
+            onKeyPress={[Function]}
+            tabIndex={0}
           >
             Move
           </li>
@@ -50,10 +59,13 @@ exports[`DropMenu should match snapshot style 1`] = `
           isHidden={true}
           key=".2"
           onClick={[Function]}
+          tabIndex={0}
         >
           <li
             className="cmds-drop-menu__item cmds-drop-menu__item--hidden"
             onClick={[Function]}
+            onKeyPress={[Function]}
+            tabIndex={0}
           >
             Hide me
           </li>
@@ -61,10 +73,13 @@ exports[`DropMenu should match snapshot style 1`] = `
         <Item
           key=".3"
           onClick={[Function]}
+          tabIndex={0}
         >
           <li
             className="cmds-drop-menu__item"
             onClick={[Function]}
+            onKeyPress={[Function]}
+            tabIndex={0}
           >
             Delete
           </li>

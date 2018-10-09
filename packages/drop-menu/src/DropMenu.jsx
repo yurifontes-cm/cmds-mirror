@@ -1,13 +1,13 @@
 import React, {PureComponent} from 'react';
 import {domClickOutside} from '@cm-utils/dom-click-outside';
 import {Item} from './Item';
+import './DropMenu.scss';
 
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import './DropMenu.scss';
 
 /**
- * DropMenbu
+ * DropMenu
  */
 class DropMenu extends PureComponent {
     static propTypes = {
@@ -19,8 +19,8 @@ class DropMenu extends PureComponent {
             let error = null;
 
             React.Children.forEach(prop, child => {
-                if (child.type !== Item.type) {
-                    error = new Error('`' + componentName + '` children should be of type `Item`.');
+                if (child.type !== Item) {
+                    error = new Error(`'${componentName}' children is ${child.type} should be of type '${Item.type}'.`);
                 }
             });
             return error;
@@ -29,6 +29,11 @@ class DropMenu extends PureComponent {
          * Renderable toggle element which opens the menu. (Usually a button)
          */
         toggle: PropTypes.node.isRequired,
+        /**
+         * The id of this element. Set this when you have multiple drop-menus in a page.
+         * So that clicking outside will be able to identify the specific drop menu.
+         */
+        id: PropTypes.string,
         /**
          * Setting this prop will turn this to be an uncontrolled component.
          */
@@ -47,6 +52,14 @@ class DropMenu extends PureComponent {
             'top-right',
         ]),
         /**
+         * If position is not defined, this will set the left position of the dropdown (similar to left style).
+         */
+        left: PropTypes.string,
+        /**
+         * If position is not defined, this will set the right position of the dropdown (similar to right style).
+         */
+        right: PropTypes.string,
+        /**
          * Handler which is called when the user selects an item from the menu. optional.
          */
         onChanged: PropTypes.func,
@@ -64,7 +77,9 @@ class DropMenu extends PureComponent {
     }
 
     clickOutside = e => {
-        domClickOutside(['.cmds-tooltip__inner'], this.closeMenu)(e);
+        const {id} = this.props;
+
+        domClickOutside(id ? [`#${id}`] : ['.cmds-drop-menu__inner', '.cmds-drop-menu'], this.closeMenu)(e);
     };
 
     closeMenu = () => {
@@ -87,13 +102,13 @@ class DropMenu extends PureComponent {
         const {onChanged} = this.props;
 
         if (onChanged) {
-            onChanged(child);
+            onChanged(React.Children.only(child));
         }
         this.toggleMenu();
     };
 
     render() {
-        const {children, className, position, width, toggle, isOpen: propOpen} = this.props;
+        const {children, id, className, position, width, left, right, toggle, isOpen: propOpen} = this.props;
         const isOpen = propOpen || this.state.isOpen;
 
         const classList = classNames(
@@ -105,16 +120,18 @@ class DropMenu extends PureComponent {
         );
 
         return (
-            <div className={classList}>
-                <div onClick={this.toggleMenu}>{toggle}</div>
-                <div className="cmds-drop-menu__inner">
+            <div className={classList}
+                id={id}>
+                {toggle && React.cloneElement(toggle, {onClick: this.toggleMenu})}
+                <div className="cmds-drop-menu__inner"
+                    style={{left, right}}>
                     {isOpen && (
-                        <ul className="cmds-drop-menu__box"
-                            onBlur={this.toggleMenu}
-                            role="tooltip"
+                        <ul aria-labelledby="menu-trigger"
+                            className="cmds-drop-menu__box"
+                            role="menu"
                             style={{width}}>
                             {React.Children.map(children, child => {
-                                return React.cloneElement(child, {onClick: this.onItemSelected(child.props.children)});
+                                return React.cloneElement(child, {onClick: this.onItemSelected(child.props.children), tabIndex: 0});
                             })}
                         </ul>
                     )}
