@@ -5,7 +5,7 @@ import {DropMenu, Item} from './';
 describe('DropMenu', () => {
     it('should match snapshot style', () => {
         const wrapper = mount(
-            <DropMenu isOpen={true}>
+            <DropMenu isActive={true}>
                 <Item>Duplicate</Item>
                 <Item isDisabled={true}>Move</Item>
                 <Item isHidden={true}>Hide me</Item>
@@ -16,9 +16,9 @@ describe('DropMenu', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
-    it('should made the component uncontrolled and show box if isOpen is set', () => {
+    it('should made the component uncontrolled and show box if isActive is set', () => {
         const wrapper = mount(
-            <DropMenu isOpen={true}>
+            <DropMenu isActive={true}>
                 <Item>Duplicate</Item>
                 <Item isDisabled={true}>Move</Item>
                 <Item isHidden={true}>Hide me</Item>
@@ -29,7 +29,7 @@ describe('DropMenu', () => {
         expect(wrapper.render().find('.cmds-drop-menu__inner').length).toEqual(1);
     });
 
-    it('should hide by default if is controlled mode (isOpen is not set)', () => {
+    it('should hide by default if is controlled mode (isActive is not set)', () => {
         const wrapper = mount(
             <DropMenu>
                 <Item>Duplicate</Item>
@@ -44,7 +44,7 @@ describe('DropMenu', () => {
 
     it('should hide hidden items', () => {
         const wrapper = mount(
-            <DropMenu isOpen={true}>
+            <DropMenu isActive={true}>
                 <Item isHidden={true}>bla</Item>
             </DropMenu>
         );
@@ -54,7 +54,7 @@ describe('DropMenu', () => {
 
     it('should disable disabled items', () => {
         const wrapper = mount(
-            <DropMenu isOpen={true}>
+            <DropMenu isActive={true}>
                 <Item isDisabled={true}>bla</Item>
             </DropMenu>
         );
@@ -62,10 +62,10 @@ describe('DropMenu', () => {
         expect(wrapper.render().find('.cmds-drop-menu__item--disabled').length).toEqual(1);
     });
 
-    it('should toggle the menu on/off when clicking toggle', () => {
+    it('should toggle the menu on/off when clicking trigger', () => {
         const wrapper = mount(
             <div>
-                <DropMenu toggle={<div id="toggle">...</div>}>
+                <DropMenu trigger={<div id="trigger">...</div>}>
                     <Item>Do Stuff</Item>
                 </DropMenu>
             </div>
@@ -74,18 +74,18 @@ describe('DropMenu', () => {
         expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(0);
 
         // Menu opened
-        wrapper.find('[id="toggle"]').simulate('click');
+        wrapper.find('[id="trigger"]').simulate('click');
         expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(1);
 
-        // Menu closed when clicking toggle
-        wrapper.find('[id="toggle"]').simulate('click');
+        // Menu closed when clicking trigger
+        wrapper.find('[id="trigger"]').simulate('click');
         expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(0);
     });
 
     it('should toggle the menu on/off when clicking one of the menu item', () => {
         const wrapper = mount(
             <div>
-                <DropMenu toggle={<div id="toggle">...</div>}>
+                <DropMenu trigger={<div id="trigger">...</div>}>
                     <Item>Do Stuff</Item>
                 </DropMenu>
             </div>
@@ -93,8 +93,8 @@ describe('DropMenu', () => {
 
         expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(0);
 
-        // Menu toggled
-        wrapper.find('[id="toggle"]').simulate('click');
+        // Menu triggered
+        wrapper.find('[id="trigger"]').simulate('click');
         expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(1);
 
         // Clicking the menu
@@ -106,9 +106,9 @@ describe('DropMenu', () => {
         const wrapper = mount(
             <div>
                 <DropMenu
-                    toggle={
+                    trigger={
                         <div
-                            id="toggle"
+                            id="trigger"
                             onChange={t => {
                                 expect(t).toEqual('Do Stuff');
                             }}
@@ -124,19 +124,19 @@ describe('DropMenu', () => {
 
         expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(0);
 
-        // Menu toggled
-        wrapper.find('[id="toggle"]').simulate('click');
+        // Menu triggered
+        wrapper.find('[id="trigger"]').simulate('click');
         expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(1);
 
         // Clicking the menu
         wrapper.find('.cmds-drop-menu__item').simulate('click');
     });
 
-    it('should register event listener to detect click outside on toggle', () => {
+    it('should register event listener to detect click outside on trigger', () => {
         const wrapper = mount(
             <div>
                 <div id="outside" />
-                <DropMenu toggle={<div id="toggle">...</div>}>
+                <DropMenu trigger={<div id="trigger">...</div>}>
                     <Item>Do Stuff</Item>
                 </DropMenu>
             </div>
@@ -148,8 +148,8 @@ describe('DropMenu', () => {
         document.addEventListener = mockAddEventListener;
         expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(0);
 
-        // Menu toggled
-        wrapper.find('[id="toggle"]').simulate('click');
+        // Menu triggered
+        wrapper.find('[id="trigger"]').simulate('click');
         expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(1);
 
         // Clicking the menu

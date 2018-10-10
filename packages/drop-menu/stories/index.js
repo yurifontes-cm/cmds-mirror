@@ -11,35 +11,35 @@ import '../../../storybook/common.scss';
 
 storiesOf('DropMenu', module)
     .add('default', () => (
-        <DropMenu isOpen={true}>
+        <DropMenu isActive={true}>
             <Item>Duplicate</Item>
             <Item isDisabled={true}>Move</Item>
             <Item isHidden={true}>Hide me</Item>
             <Item>Delete</Item>
         </DropMenu>
     ))
-    .add('with toggle', () => (
+    .add('with trigger', () => (
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
             <DropMenu id="menu-1"
-                onChanged={selected => alert(selected)}
+                onChange={selected => action(selected)}
                 position="bottom-left"
-                toggle={<button>... Bottom Left</button>}>
+                trigger={<button>... Bottom Left</button>}>
                 <Item>Duplicate</Item>
                 <Item>Delete</Item>
             </DropMenu>
             <DropMenu
                 id="menu-2"
-                onChanged={selected => action(selected)}
+                onChange={selected => action(selected)}
                 position="bottom-right"
-                toggle={<button>... Bottom Right</button>}
+                trigger={<button>... Bottom Right</button>}
             >
                 <Item>Duplicate</Item>
                 <Item>Delete</Item>
             </DropMenu>
             <DropMenu id="menu-3"
-                onChanged={selected => action(selected)}
+                onChange={selected => action(selected)}
                 position="top-right"
-                toggle={<button>... Top Right</button>}>
+                trigger={<button>... Top Right</button>}>
                 <Item>Duplicate</Item>
                 <Item>Delete</Item>
             </DropMenu>

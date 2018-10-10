@@ -2,19 +2,13 @@
 
 exports[`DropMenu should match snapshot style 1`] = `
 <DropMenu
-  isOpen={true}
+  isActive={true}
 >
   <div
     className="cmds-drop-menu"
   >
     <div
       className="cmds-drop-menu__inner"
-      style={
-        Object {
-          "left": undefined,
-          "right": undefined,
-        }
-      }
     >
       <ul
         aria-labelledby="menu-trigger"
