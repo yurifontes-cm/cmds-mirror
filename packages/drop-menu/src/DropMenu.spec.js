@@ -215,7 +215,7 @@ describe('DropMenu', () => {
         expect(
             wrapper
                 .render()
-                .find('a.cmds-drop-menu__item--highlighted')
+                .find('li.cmds-drop-menu__item--highlighted')
                 .html()
         ).toBe('<a role="menuitem">Do Stuff 2</a>');
     });

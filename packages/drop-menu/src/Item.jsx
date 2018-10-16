@@ -10,6 +10,7 @@ class Item extends PureComponent {
          * Highlights the item.
          */
         isHighlighted: PropTypes.bool,
+
         /**
          * The tabindex of the item.
          */
