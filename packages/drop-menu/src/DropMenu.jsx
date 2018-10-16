@@ -167,6 +167,7 @@ class DropMenu extends PureComponent {
                     React.cloneElement(trigger, {
                         ref: this.triggerRef,
                         onClick: this.toggleMenu,
+                        'qa-hook': `qa-hook-${triggerId}`,
                         'aria-haspopup': true,
                         'aria-controls': triggerId,
                         'aria-expanded': isActive,

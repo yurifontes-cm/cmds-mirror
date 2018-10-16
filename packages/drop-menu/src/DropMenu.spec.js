@@ -56,7 +56,6 @@ describe('DropMenu', () => {
         // Menu opened
         wrapper.find('[id="trigger"]').simulate('click');
         expect(wrapper.render().find('[role="menuitem"]').length).toEqual(1);
-        // expect(wrapper.find('.cmds-drop-menu__item').length).toEqual(1);
 
         // Menu closed when clicking trigger
         wrapper.find('[id="trigger"]').simulate('click');
@@ -216,7 +215,7 @@ describe('DropMenu', () => {
         expect(
             wrapper
                 .render()
-                .find('li.cmds-drop-menu__item--highlighted')
+                .find('a.cmds-drop-menu__item--highlighted')
                 .html()
         ).toBe('<a role="menuitem">Do Stuff 2</a>');
     });
