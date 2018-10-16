@@ -34,6 +34,7 @@
 }
 
 .cmds-radio-panel__input:focus + .cmds-radio-panel__label {
+    border: 1px solid $cmds-g-color-blue-400;
     box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3),
     0 0 2px rgba($cmds-g-color-blue-500, 0.5);
 }
