@@ -7,27 +7,27 @@ import './Item.scss';
 class Item extends PureComponent {
     static propTypes = {
         /**
-         * Hides the item.
+         * Highlights the item.
          */
-        isHidden: PropTypes.bool,
-        /**
-         * Disables the item.
-         */
-        isDisabled: PropTypes.bool,
+        isHighlighted: PropTypes.bool,
         /**
          * The tabindex of the item.
          */
         tabIndex: PropTypes.number,
+
+        /**
+         * Behaviour for on mouse enter
+         */
+        onMouseEnter: PropTypes.func,
     };
 
     render = () => {
-        const {children, onClick, isDisabled, isHidden, className, tabIndex} = this.props;
+        const {children, onClick, isHighlighted, className, tabIndex, onMouseEnter} = this.props;
 
         const classList = classNames(
             {
                 'cmds-drop-menu__item': true,
-                'cmds-drop-menu__item--disabled': isDisabled,
-                'cmds-drop-menu__item--hidden': isHidden,
+                'cmds-drop-menu__item--highlighted': isHighlighted,
             },
             className
         );
@@ -36,8 +36,10 @@ class Item extends PureComponent {
             <li className={classList}
                 onClick={onClick}
                 onKeyPress={onClick}
+                onMouseEnter={onMouseEnter}
+                role="none"
                 tabIndex={tabIndex}>
-                {children}
+                <a role="menuitem">{children}</a>
             </li>
         );
     };

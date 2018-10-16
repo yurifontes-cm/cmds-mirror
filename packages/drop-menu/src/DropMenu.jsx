@@ -30,10 +30,10 @@ class DropMenu extends PureComponent {
          */
         trigger: PropTypes.node.isRequired,
         /**
-         * The id of this element. Set this when you have multiple drop-menus in a page.
-         * So that clicking outside will be able to identify the specific drop menu.
+         * The id of this element. Set this especially when you have multiple drop-menus in a page.
+         * for qa-hook and click outside.
          */
-        id: PropTypes.string,
+        id: PropTypes.string.isRequired,
         /**
          * Setting this prop will turn this to be an uncontrolled component.
          */
@@ -65,8 +65,11 @@ class DropMenu extends PureComponent {
         super(props);
         this.state = {
             isActive: false,
+            highlightedIndex: 0,
         };
     }
+
+    triggerRef = React.createRef();
 
     clickOutside = e => {
         const {id} = this.props;
@@ -79,15 +82,22 @@ class DropMenu extends PureComponent {
         document.removeEventListener('click', this.clickOutside);
     };
 
+    openMenu = () => {
+        this.setState({isActive: true, highlightedIndex: 0});
+        document.addEventListener('click', this.clickOutside);
+    };
+
     toggleMenu = () => {
-        this.setState(({isActive}) => {
-            if (isActive) {
-                document.removeEventListener('click', this.clickOutside);
-            } else {
-                document.addEventListener('click', this.clickOutside);
-            }
-            return {isActive: !isActive};
-        });
+        if (this.triggerRef.current) {
+            this.triggerRef.current.focus();
+        }
+        const isActive = this.props.isActive || this.state.isActive;
+
+        if (isActive) {
+            this.closeMenu();
+        } else {
+            this.openMenu();
+        }
     };
 
     onItemSelected = itemContent => () => {
@@ -99,30 +109,81 @@ class DropMenu extends PureComponent {
         this.toggleMenu();
     };
 
+    handleKeyDown = itemCount => event => {
+        const code = event.key || event.code;
+        const isActive = this.props.isActive || this.state.isActive;
+
+        if (!isActive) {
+            return;
+        }
+
+        switch (code) {
+            case 'ArrowUp':
+                this.setState(({highlightedIndex}) => ({
+                    highlightedIndex: highlightedIndex - 1 >= 0 ? highlightedIndex - 1 : itemCount - 1,
+                }));
+                event.preventDefault();
+                break;
+            case 'ArrowDown':
+                this.setState(({highlightedIndex}) => ({
+                    highlightedIndex: (highlightedIndex + 1) % itemCount,
+                }));
+                event.preventDefault();
+                break;
+            case 'Escape':
+            case 'Tab':
+                this.closeMenu();
+                break;
+            default:
+        }
+    };
+
+    handleMouseEnter = index => () => {
+        this.setState({highlightedIndex: index});
+    };
+
     render() {
         const {children, id, className, position, width, trigger, isActive: propActive} = this.props;
+        const {highlightedIndex} = this.state;
         const isActive = propActive || this.state.isActive;
+        const triggerId = `drop-menu-trigger-${id}`;
+        const itemCount = React.Children.count(children);
 
         const classList = classNames(
             {
                 'cmds-drop-menu': true,
                 [`cmds-drop-menu--${position}`]: position,
+                [`qa-drop-menu-${id}`]: true,
             },
             className
         );
 
         return (
             <div className={classList}
-                id={id}>
-                {trigger && React.cloneElement(trigger, {onClick: this.toggleMenu})}
+                id={id}
+                onKeyDown={this.handleKeyDown(itemCount)}
+                qa-hook={`qa-hook-drop-menu-${id}`}>
+                {trigger &&
+                    React.cloneElement(trigger, {
+                        ref: this.triggerRef,
+                        onClick: this.toggleMenu,
+                        'aria-haspopup': true,
+                        'aria-controls': triggerId,
+                        'aria-expanded': isActive,
+                    })}
                 <div className="cmds-drop-menu__inner">
                     {isActive && (
-                        <ul aria-labelledby="menu-trigger"
+                        <ul aria-labelledby={triggerId}
                             className="cmds-drop-menu__box"
                             role="menu"
                             style={{width}}>
-                            {React.Children.map(children, item => {
-                                return React.cloneElement(item, {onClick: this.onItemSelected(item.props.children), tabIndex: 0});
+                            {React.Children.map(children, (item, index) => {
+                                return React.cloneElement(item, {
+                                    onMouseEnter: this.handleMouseEnter(index),
+                                    isHighlighted: index === highlightedIndex,
+                                    onClick: this.onItemSelected(item.props.children),
+                                    tabIndex: -1,
+                                });
                             })}
                         </ul>
                     )}

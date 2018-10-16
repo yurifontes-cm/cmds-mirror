@@ -26,7 +26,7 @@ describe('DropMenu', () => {
             </DropMenu>
         );
 
-        expect(wrapper.render().find('.cmds-drop-menu__inner').length).toEqual(1);
+        expect(wrapper.render().find('.cmds-drop-menu__box').length).toEqual(1);
     });
 
     it('should hide by default if is controlled mode (isActive is not set)', () => {
@@ -39,27 +39,7 @@ describe('DropMenu', () => {
             </DropMenu>
         );
 
-        expect(wrapper.render().find('.cmds-drop-menu__inner').length).toEqual(1);
-    });
-
-    it('should hide hidden items', () => {
-        const wrapper = mount(
-            <DropMenu isActive={true}>
-                <Item isHidden={true}>bla</Item>
-            </DropMenu>
-        );
-
-        expect(wrapper.render().find('.cmds-drop-menu__item--hidden').length).toEqual(1);
-    });
-
-    it('should disable disabled items', () => {
-        const wrapper = mount(
-            <DropMenu isActive={true}>
-                <Item isDisabled={true}>bla</Item>
-            </DropMenu>
-        );
-
-        expect(wrapper.render().find('.cmds-drop-menu__item--disabled').length).toEqual(1);
+        expect(wrapper.render().find('.cmds-drop-menu__box').length).toEqual(0);
     });
 
     it('should toggle the menu on/off when clicking trigger', () => {
@@ -75,7 +55,8 @@ describe('DropMenu', () => {
 
         // Menu opened
         wrapper.find('[id="trigger"]').simulate('click');
-        expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(1);
+        expect(wrapper.render().find('[role="menuitem"]').length).toEqual(1);
+        // expect(wrapper.find('.cmds-drop-menu__item').length).toEqual(1);
 
         // Menu closed when clicking trigger
         wrapper.find('[id="trigger"]').simulate('click');
@@ -95,10 +76,10 @@ describe('DropMenu', () => {
 
         // Menu triggered
         wrapper.find('[id="trigger"]').simulate('click');
-        expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(1);
+        expect(wrapper.render().find('[role="menuitem"]').length).toEqual(1);
 
         // Clicking the menu
-        wrapper.find('.cmds-drop-menu__item').simulate('click');
+        wrapper.find('[role="menuitem"]').simulate('click');
         expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(0);
     });
 
@@ -126,13 +107,13 @@ describe('DropMenu', () => {
 
         // Menu triggered
         wrapper.find('[id="trigger"]').simulate('click');
-        expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(1);
+        expect(wrapper.render().find('[role="menuitem"]').length).toEqual(1);
 
         // Clicking the menu
-        wrapper.find('.cmds-drop-menu__item').simulate('click');
+        wrapper.find('[role="menuitem"]').simulate('click');
     });
 
-    it('should register event listener to detect click outside on trigger', () => {
+    it('should register event listener when triger triggered for click outside', () => {
         const wrapper = mount(
             <div>
                 <div id="outside" />
@@ -150,10 +131,142 @@ describe('DropMenu', () => {
 
         // Menu triggered
         wrapper.find('[id="trigger"]').simulate('click');
-        expect(wrapper.render().find('.cmds-drop-menu__item').length).toEqual(1);
+        expect(wrapper.render().find('[role="menuitem"]').length).toEqual(1);
 
         // Clicking the menu
         wrapper.find('[id="outside"]').simulate('click');
         expect(mockAddEventListener.mock.calls.length).toBe(1);
+    });
+
+    it('should collapse menu if tab is pressed', () => {
+        const wrapper = mount(
+            <div>
+                <DropMenu id="menu-1"
+                    trigger={<div id="trigger">...</div>}>
+                    <Item>Do Stuff 1</Item>
+                    <Item>Do Stuff 2</Item>
+                </DropMenu>
+            </div>
+        );
+
+        wrapper.find('[id="trigger"]').simulate('click');
+
+        expect(wrapper.render().find('.cmds-drop-menu__box').length).toBe(1);
+        wrapper.find('[id="trigger"]').simulate('keyDown', {key: 'Tab'});
+        expect(wrapper.render().find('.cmds-drop-menu__box').length).toBe(0);
+    });
+
+    it('should collapse menu if escape is pressed', () => {
+        const wrapper = mount(
+            <div>
+                <DropMenu id="menu-1"
+                    trigger={<div id="trigger">...</div>}>
+                    <Item>Do Stuff 1</Item>
+                    <Item>Do Stuff 2</Item>
+                </DropMenu>
+            </div>
+        );
+
+        wrapper.find('[id="trigger"]').simulate('click');
+
+        expect(wrapper.render().find('.cmds-drop-menu__box').length).toBe(1);
+        wrapper.find('[id="trigger"]').simulate('keyDown', {key: 'Escape'});
+        expect(wrapper.render().find('.cmds-drop-menu__box').length).toBe(0);
+    });
+
+    it('should hightlight first menu item when first opened', () => {
+        const wrapper = mount(
+            <div>
+                <DropMenu id="menu-1"
+                    trigger={<div id="trigger">...</div>}>
+                    <Item>Do Stuff 1</Item>
+                    <Item>Do Stuff 2</Item>
+                </DropMenu>
+            </div>
+        );
+
+        wrapper.find('[id="trigger"]').simulate('click');
+
+        expect(wrapper.render().find('.cmds-drop-menu__box').length).toBe(1);
+        expect(
+            wrapper
+                .render()
+                .find('li.cmds-drop-menu__item--highlighted')
+                .html()
+        ).toBe('<a role="menuitem">Do Stuff 1</a>');
+    });
+
+    it('should hightlight second menu arrow down is pressed', () => {
+        const wrapper = mount(
+            <div>
+                <DropMenu id="menu-1"
+                    trigger={<div id="trigger">...</div>}>
+                    <Item>Do Stuff 1</Item>
+                    <Item>Do Stuff 2</Item>
+                </DropMenu>
+            </div>
+        );
+
+        wrapper.find('[id="trigger"]').simulate('click');
+
+        expect(wrapper.render().find('.cmds-drop-menu__box').length).toBe(1);
+        wrapper.find('[id="trigger"]').simulate('keyDown', {
+            key: 'ArrowDown',
+        });
+        expect(
+            wrapper
+                .render()
+                .find('li.cmds-drop-menu__item--highlighted')
+                .html()
+        ).toBe('<a role="menuitem">Do Stuff 2</a>');
+    });
+
+    it('should wrap around menu if index goes over the menu length (when keying up and down)', () => {
+        const wrapper = mount(
+            <div>
+                <DropMenu id="menu-1"
+                    trigger={<div id="trigger">...</div>}>
+                    <Item>Do Stuff 1</Item>
+                    <Item>Do Stuff 2</Item>
+                </DropMenu>
+            </div>
+        );
+
+        wrapper.find('[id="trigger"]').simulate('click');
+
+        expect(wrapper.render().find('.cmds-drop-menu__box').length).toBe(1);
+
+        // Down once
+        wrapper.find('[id="trigger"]').simulate('keyDown', {
+            key: 'ArrowDown',
+        });
+        expect(
+            wrapper
+                .render()
+                .find('li.cmds-drop-menu__item--highlighted')
+                .html()
+        ).toBe('<a role="menuitem">Do Stuff 2</a>');
+
+        // Down another should wrap to the first item now
+        wrapper.find('[id="trigger"]').simulate('keyDown', {
+            key: 'ArrowDown',
+        });
+        expect(
+            wrapper
+                .render()
+                .find('li.cmds-drop-menu__item--highlighted')
+                .html()
+        ).toBe('<a role="menuitem">Do Stuff 1</a>');
+
+        // Up should wrap to the second (last) item
+        wrapper.find('[id="trigger"]').simulate('keyDown', {
+            key: 'ArrowUp',
+        });
+        expect(
+            wrapper
+                .render()
+                .find('li.cmds-drop-menu__item--highlighted')
+                .html()
+        ).toBe('<a role="menuitem">Do Stuff 2</a>');
     });
 });

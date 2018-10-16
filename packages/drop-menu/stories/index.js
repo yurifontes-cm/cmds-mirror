@@ -11,10 +11,11 @@ import '../../../storybook/common.scss';
 
 storiesOf('DropMenu', module)
     .add('default', () => (
-        <DropMenu isActive={true}>
+        <DropMenu isActive={true}
+            onChange={selected => action(selected)}>
             <Item>Duplicate</Item>
             <Item isDisabled={true}>Move</Item>
-            <Item isHidden={true}>Hide me</Item>
+            <Item>Click me</Item>
             <Item>Delete</Item>
         </DropMenu>
     ))
@@ -41,6 +42,12 @@ storiesOf('DropMenu', module)
                 position="top-right"
                 trigger={<button>... Top Right</button>}>
                 <Item>Duplicate</Item>
+                <Item>Delete</Item>
+            </DropMenu>
+            <DropMenu id="menu-4"
+                onChange={selected => action(selected)}
+                position="top-right"
+                trigger={<button>... Top Right 2</button>}>
                 <Item>Delete</Item>
             </DropMenu>
         </div>

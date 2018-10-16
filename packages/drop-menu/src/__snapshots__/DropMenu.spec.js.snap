@@ -5,13 +5,14 @@ exports[`DropMenu should match snapshot style 1`] = `
   isActive={true}
 >
   <div
-    className="cmds-drop-menu"
+    className="cmds-drop-menu qa-drop-menu-undefined"
+    onKeyDown={[Function]}
   >
     <div
       className="cmds-drop-menu__inner"
     >
       <ul
-        aria-labelledby="menu-trigger"
+        aria-labelledby="drop-menu-trigger-undefined"
         className="cmds-drop-menu__box"
         role="menu"
         style={
@@ -21,61 +22,93 @@ exports[`DropMenu should match snapshot style 1`] = `
         }
       >
         <Item
+          isHighlighted={true}
           key=".0"
           onClick={[Function]}
-          tabIndex={0}
+          onMouseEnter={[Function]}
+          tabIndex={-1}
         >
           <li
-            className="cmds-drop-menu__item"
+            className="cmds-drop-menu__item cmds-drop-menu__item--highlighted"
             onClick={[Function]}
             onKeyPress={[Function]}
-            tabIndex={0}
+            onMouseEnter={[Function]}
+            role="none"
+            tabIndex={-1}
           >
-            Duplicate
+            <a
+              role="menuitem"
+            >
+              Duplicate
+            </a>
           </li>
         </Item>
         <Item
           isDisabled={true}
+          isHighlighted={false}
           key=".1"
           onClick={[Function]}
-          tabIndex={0}
-        >
-          <li
-            className="cmds-drop-menu__item cmds-drop-menu__item--disabled"
-            onClick={[Function]}
-            onKeyPress={[Function]}
-            tabIndex={0}
-          >
-            Move
-          </li>
-        </Item>
-        <Item
-          isHidden={true}
-          key=".2"
-          onClick={[Function]}
-          tabIndex={0}
-        >
-          <li
-            className="cmds-drop-menu__item cmds-drop-menu__item--hidden"
-            onClick={[Function]}
-            onKeyPress={[Function]}
-            tabIndex={0}
-          >
-            Hide me
-          </li>
-        </Item>
-        <Item
-          key=".3"
-          onClick={[Function]}
-          tabIndex={0}
+          onMouseEnter={[Function]}
+          tabIndex={-1}
         >
           <li
             className="cmds-drop-menu__item"
             onClick={[Function]}
             onKeyPress={[Function]}
-            tabIndex={0}
+            onMouseEnter={[Function]}
+            role="none"
+            tabIndex={-1}
           >
-            Delete
+            <a
+              role="menuitem"
+            >
+              Move
+            </a>
+          </li>
+        </Item>
+        <Item
+          isHidden={true}
+          isHighlighted={false}
+          key=".2"
+          onClick={[Function]}
+          onMouseEnter={[Function]}
+          tabIndex={-1}
+        >
+          <li
+            className="cmds-drop-menu__item"
+            onClick={[Function]}
+            onKeyPress={[Function]}
+            onMouseEnter={[Function]}
+            role="none"
+            tabIndex={-1}
+          >
+            <a
+              role="menuitem"
+            >
+              Hide me
+            </a>
+          </li>
+        </Item>
+        <Item
+          isHighlighted={false}
+          key=".3"
+          onClick={[Function]}
+          onMouseEnter={[Function]}
+          tabIndex={-1}
+        >
+          <li
+            className="cmds-drop-menu__item"
+            onClick={[Function]}
+            onKeyPress={[Function]}
+            onMouseEnter={[Function]}
+            role="none"
+            tabIndex={-1}
+          >
+            <a
+              role="menuitem"
+            >
+              Delete
+            </a>
           </li>
         </Item>
       </ul>
