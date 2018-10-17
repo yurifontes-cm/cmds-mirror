@@ -27,8 +27,7 @@ class WordList extends PureComponent {
                     <h1 className="doc-h1">Word list</h1>
                     <p>
                         What we call various things in the product. While names here are presented in sentence case, make sure to follow
-                        standard
-                        <a href="/#/capitalization">capitalization</a> rules when constructing your own sentences.
+                        standard <a href="/#/capitalization">capitalization</a> rules when constructing your own sentences.
                     </p>
 
                     <hr />
@@ -88,6 +87,11 @@ class WordList extends PureComponent {
                             <tr>
                                 <Td>Email builder</Td>
                                 <Td>Email Builder, email designer</Td>
+                                <Td />
+                            </tr>
+                            <tr>
+                                <Td>Ecommerce</Td>
+                                <Td>E-commerce, eCommerce</Td>
                                 <Td />
                             </tr>
                             <tr>

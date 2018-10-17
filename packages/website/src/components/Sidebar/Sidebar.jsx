@@ -138,6 +138,13 @@ const Sidebar = ({docs}) => {
                                                 </NavLink>
                                             </li>
                                             <li>
+                                                <NavLink
+                                                    activeClassName="is-active"
+                                                    to="/currency"
+                                                >Currency
+                                                </NavLink>
+                                            </li>
+                                            <li>
                                                 <NavLink activeClassName="is-active"
                                                     to="/dates-times">
                                                     Dates and times

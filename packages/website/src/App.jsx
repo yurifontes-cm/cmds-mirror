@@ -14,6 +14,7 @@ import {AcronymsInitialisms} from '~components/AcronymsInitialisms';
 import {AddressingUsers} from '~components/AddressingUsers';
 import {BrandsCompaniesProducts} from '~components/BrandsCompaniesProducts';
 import {Capitalization} from '~components/Capitalization';
+import {Currency} from '~components/Currency';
 import {DatesTimes} from '~components/DatesTimes';
 import {Errors} from '~components/Errors';
 import {FileExtensions} from '~components/FileExtensions';
@@ -91,6 +92,10 @@ const App = () => (
             <Route exact={true}
                 path="/capitalization"
                 render={() => <Capitalization />}
+            />
+            <Route exact={true}
+                path="/currency"
+                render={() => <Currency />}
             />
             <Route exact={true}
                 path="/dates-times"
