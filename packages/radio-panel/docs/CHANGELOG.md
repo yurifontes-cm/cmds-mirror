@@ -1,5 +1,8 @@
+#### 4.1.0
+* Add: blue outline to the grid box to improve accessibility
+
 #### 4.0.0
-Change: extract CMDS icon dependency to a peer dependency to prevent CSS overlap
+* Change: extract CMDS icon dependency to a peer dependency to prevent CSS overlap
 
 #### 3.0.0
 * Change: props extension to be before controlled props to prevent sledgehammering
