@@ -1,6 +1,6 @@
 {
     "name": "@cmds/drop-menu",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "",
     "main": "dist",
     "scripts": {
@@ -24,7 +24,6 @@
     "license": "ISC",
     "dependencies": {
         "@cm-utils/dom-click-outside": "^2.0.0",
-        "@cm-utils/react-click-outside": "^2.0.0",
         "@cmds/css-internal": "*",
         "prop-types": "^15.6.0"
     },
