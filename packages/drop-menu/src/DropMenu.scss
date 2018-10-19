@@ -11,7 +11,7 @@
 
 .cmds-drop-menu__inner {
     position: absolute;
-    z-index: 3;
+    z-index: $cmds-g-layer-3;
 }
 
 .cmds-drop-menu__box {
