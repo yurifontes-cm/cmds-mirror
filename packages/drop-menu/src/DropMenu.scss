@@ -1,0 +1,97 @@
+@import '~@cmds/css-internal/index';
+
+/**
+ *  DropMenu
+ */
+
+.cmds-drop-menu {
+    display: inline-block;
+    position: relative;
+}
+
+.cmds-drop-menu__inner {
+    position: absolute;
+    z-index: $cmds-g-layer-3;
+}
+
+.cmds-drop-menu__box {
+    animation: $cmds-g-animation-slight-fade;
+    background-color: $cmds-g-color-white;
+    border: 1px solid $cmds-g-color-grey-300;
+    border-radius: rem(4);
+    box-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
+    color: $cmds-g-color-grey-900;
+    display: flex;
+    flex-direction: column;
+    font-size: rem($cmds-g-font-size-small);
+    font-weight: normal;
+    padding: rem($cmds-g-spacing-2x-small) 0;
+    position: relative;
+    text-align: left;
+    text-transform: none;
+    width: rem(250);
+}
+
+/**
+ * Position of drop-menu.
+ */
+
+.cmds-drop-menu--bottom-center .cmds-drop-menu__inner {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.cmds-drop-menu--top-center .cmds-drop-menu__inner {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.cmds-drop-menu--bottom-right .cmds-drop-menu__inner {
+    left: auto;
+    right: 0;
+}
+
+.cmds-drop-menu--top-right .cmds-drop-menu__inner {
+    left: auto;
+    right: 0;
+}
+
+.cmds-drop-menu--top-left .cmds-drop-menu__inner {
+    left: 0;
+    right: auto;
+}
+
+.cmds-drop-menu--bottom-left .cmds-drop-menu__inner {
+    left: 0;
+    right: auto;
+}
+
+.cmds-drop-menu--right-middle .cmds-drop-menu__inner {
+    left: 100%;
+    margin-left: rem($cmds-g-spacing);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.cmds-drop-menu--left-middle .cmds-drop-menu__inner {
+    margin-right: rem($cmds-g-spacing);
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.cmds-drop-menu[class*='bottom-'] .cmds-drop-menu__inner {
+    top: 100%;
+}
+
+.cmds-drop-menu[class*='top-'] .cmds-drop-menu__inner {
+    bottom: 100%;
+}
+
+/**
+ * Show drop-menu on hover.
+ */
+
+.cmds-drop-menu *:first-child:hover + .cmds-drop-menu__inner {
+    display: block;
+}
