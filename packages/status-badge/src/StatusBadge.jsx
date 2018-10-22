@@ -31,6 +31,10 @@ class StatusBadge extends PureComponent {
          */
         badgeValue: PropTypes.number,
         /**
+         * A unique identifier for the component.
+         */
+        id: PropTypes.string.isRequired,
+        /**
          * What type of change the result suggests.
          */
         result: PropTypes.oneOf([
@@ -71,6 +75,7 @@ class StatusBadge extends PureComponent {
     render() {
         const {
             badgeValue,
+            id,
             result,
             status,
             tooltipPosition,
@@ -96,7 +101,7 @@ class StatusBadge extends PureComponent {
                     </span>
                 ) : (
                     <Tooltip
-                        id="help-tip"
+                        id={id}
                         position={tooltipPosition}
                     >
                         <span aria-hidden="true"

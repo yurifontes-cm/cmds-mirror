@@ -23,7 +23,7 @@ storiesOf('StatusBadge', module).add('default (empty)', () => (
                 }
             }
         >
-        <BadgeWrapper><StatusBadge /></BadgeWrapper>
+        <BadgeWrapper><StatusBadge id="default" /></BadgeWrapper>
     </div>
 ));
 
@@ -31,6 +31,7 @@ storiesOf('StatusBadge', module).add('neutral with value', () => (
     <BadgeWrapper>
         <StatusBadge
             badgeValue={0}
+            id="neutral-value"
         />
     </BadgeWrapper>
 ));
@@ -38,6 +39,7 @@ storiesOf('StatusBadge', module).add('neutral with value', () => (
 storiesOf('StatusBadge', module).add('positive with growth', () => (
     <BadgeWrapper>
         <StatusBadge
+            id="positive-growth"
             result="growth"
             status="positive"
         />
@@ -47,6 +49,7 @@ storiesOf('StatusBadge', module).add('positive with growth', () => (
 storiesOf('StatusBadge', module).add('positive with reduction', () => (
     <BadgeWrapper>
         <StatusBadge
+            id="positive-reduction"
             result="reduction"
             status="positive"
         />
@@ -56,6 +59,7 @@ storiesOf('StatusBadge', module).add('positive with reduction', () => (
 storiesOf('StatusBadge', module).add('positive with growth value', () => (
     <BadgeWrapper>
         <StatusBadge
+            id="positive-growth-value"
             result="growth"
             status="positive"
             badgeValue={3.999}
@@ -66,6 +70,7 @@ storiesOf('StatusBadge', module).add('positive with growth value', () => (
 storiesOf('StatusBadge', module).add('positive with reduction value', () => (
     <BadgeWrapper>
         <StatusBadge
+            id="positive-reduction-value"
             result="reduction"
             status="positive"
             badgeValue={3.5}
@@ -76,6 +81,7 @@ storiesOf('StatusBadge', module).add('positive with reduction value', () => (
 storiesOf('StatusBadge', module).add('negative with growth', () => (
     <BadgeWrapper>
         <StatusBadge
+            id="negative-growth"
             result="growth"
             status="negative"
         />
@@ -85,6 +91,7 @@ storiesOf('StatusBadge', module).add('negative with growth', () => (
 storiesOf('StatusBadge', module).add('negative with reduction', () => (
     <BadgeWrapper>
         <StatusBadge
+            id="negative-reduction"
             result="reduction"
             status="negative"
         />
@@ -94,6 +101,7 @@ storiesOf('StatusBadge', module).add('negative with reduction', () => (
 storiesOf('StatusBadge', module).add('negative with growth value', () => (
     <BadgeWrapper>
         <StatusBadge
+            id="negative-growth-value"
             result="growth"
             status="negative"
             badgeValue={50.3}
@@ -104,6 +112,7 @@ storiesOf('StatusBadge', module).add('negative with growth value', () => (
 storiesOf('StatusBadge', module).add('negative with reduction value', () => (
     <BadgeWrapper>
         <StatusBadge
+            id="negative-reduction-value"
             result="reduction"
             status="negative"
             badgeValue={50.3}
@@ -121,6 +130,7 @@ storiesOf('StatusBadge', module).add('change tooltip position (only when there i
     >
         <BadgeWrapper>
             <StatusBadge
+                id="tooltip-position"
                 tooltipPosition="top-center"
             />
         </BadgeWrapper>
