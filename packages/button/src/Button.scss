@@ -22,6 +22,7 @@ $cmds-button-primary-text-shadow-color: $cmds-g-legacy-color-green-800;
 $cmds-button-secondary-foreground-color: $cmds-g-color-grey-900;
 $cmds-button-secondary-background-color: $cmds-g-color-white;
 $cmds-button-secondary-background-hover-color: $cmds-g-color-grey-50;
+$cmds-button-secondary-background-focus-color: $cmds-g-color-grey-200;
 $cmds-button-secondary-gradient-top-color: $cmds-button-secondary-background-color;
 $cmds-button-secondary-gradient-bottom-color: $cmds-g-color-grey-100;
 $cmds-button-secondary-border-color: $cmds-g-color-grey-300;
@@ -149,9 +150,13 @@ $cmds-button-icon-margin: 12;
     color: $cmds-button-secondary-foreground-color;
     text-shadow: none;
 
-    &:hover,
-    &:focus {
+    &:hover {
         background-color: $cmds-button-secondary-background-hover-color;
+    }
+
+    &:focus {
+        background-color: $cmds-button-secondary-background-focus-color;
+        box-shadow: none;
     }
 
     &:active {
