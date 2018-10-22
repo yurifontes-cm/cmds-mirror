@@ -6,7 +6,7 @@ exports[`StatusBadge should show result and status 1`] = `
 >
   <t
     cssControlled={true}
-    id="help-tip"
+    id="example-3"
     position="right-middle"
   >
     <span
@@ -30,7 +30,7 @@ exports[`StatusBadge should show status and value 1`] = `
 >
   <t
     cssControlled={true}
-    id="help-tip"
+    id="example-2"
     position="right-middle"
   >
     <span
@@ -54,7 +54,7 @@ exports[`StatusBadge should show tooltip in specified position 1`] = `
 >
   <t
     cssControlled={true}
-    id="help-tip"
+    id="example-4"
     position="top-center"
   >
     <span
@@ -78,7 +78,7 @@ exports[`StatusBadge should work 1`] = `
 >
   <t
     cssControlled={true}
-    id="help-tip"
+    id="example-1"
     position="right-middle"
   >
     <span

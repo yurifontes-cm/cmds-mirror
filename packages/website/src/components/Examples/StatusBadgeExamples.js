@@ -20,12 +20,12 @@ const StatusBadgeExamples = () => (
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {'<StatusBadge />'}
+                        {'<StatusBadge id="default" />'}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <StatusBadge />
+                <StatusBadge id="default" />
             </div>
         </div>
         <div>
@@ -44,12 +44,18 @@ const StatusBadgeExamples = () => (
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {'<StatusBadge badgeValue={0.0} />'}
+                        {`<StatusBadge
+    id="neutral"
+    badgeValue={0.0}
+/>`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <StatusBadge badgeValue={0.0} />
+                <StatusBadge
+                    id="neutral"
+                    badgeValue={0.0}
+                />
             </div>
         </div>
         <div>
@@ -69,6 +75,7 @@ const StatusBadgeExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<StatusBadge
+    id="positive-growth"
     result="growth"
     status="positive"
 />`}
@@ -77,6 +84,7 @@ const StatusBadgeExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <StatusBadge
+                    id="positive-growth"
                     result="growth"
                     status="positive"
                 />
@@ -99,6 +107,7 @@ const StatusBadgeExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<StatusBadge
+    id="positive-reduction"
     result="reduction"
     status="positive"
 />`}
@@ -107,6 +116,7 @@ const StatusBadgeExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <StatusBadge
+                    id="positive-reduction"
                     result="reduction"
                     status="positive"
                 />
@@ -130,6 +140,7 @@ const StatusBadgeExamples = () => (
                     <CodeBlock>
                         {`<StatusBadge
     badgeValue={16.4}
+    id="positive-growth-value"
     result="growth"
     status="positive"
 />`}
@@ -139,6 +150,7 @@ const StatusBadgeExamples = () => (
             <div className="cmds-grid--doc">
                 <StatusBadge
                     badgeValue={16.4}
+                    id="positive-growth-value"
                     result="growth"
                     status="positive"
                 />
@@ -162,6 +174,7 @@ const StatusBadgeExamples = () => (
                     <CodeBlock>
                         {`<StatusBadge
     badgeValue={32.99}
+    id="positive-reduction-value"
     result="reduction"
     status="positive"
 />`}
@@ -171,6 +184,7 @@ const StatusBadgeExamples = () => (
             <div className="cmds-grid--doc">
                 <StatusBadge
                     badgeValue={32.99}
+                    id="positive-reduction-value"
                     result="reduction"
                     status="positive"
                 />
@@ -193,6 +207,7 @@ const StatusBadgeExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<StatusBadge
+    id="negative-growth"
     result="growth"
     status="negative"
 />`}
@@ -201,6 +216,7 @@ const StatusBadgeExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <StatusBadge
+                    id="negative-growth"
                     result="growth"
                     status="negative"
                 />
@@ -223,6 +239,7 @@ const StatusBadgeExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<StatusBadge
+    id="negative-reduction"
     result="reduction"
     status="negative"
 />`}
@@ -231,6 +248,7 @@ const StatusBadgeExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <StatusBadge
+                    id="negative-reduction"
                     result="reduction"
                     status="negative"
                 />
@@ -254,6 +272,7 @@ const StatusBadgeExamples = () => (
                     <CodeBlock>
                         {`<StatusBadge
     badgeValue={24.6}
+    id="negative-growth-value"
     result="growth"
     status="negative"
 />`}
@@ -263,6 +282,7 @@ const StatusBadgeExamples = () => (
             <div className="cmds-grid--doc">
                 <StatusBadge
                     badgeValue={24.6}
+                    id="negative-growth-value"
                     result="growth"
                     status="negative"
                 />
@@ -285,6 +305,7 @@ const StatusBadgeExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<StatusBadge
+    id="negative-reduction-value"
     badgeValue={8.6}
     result="reduction"
     status="negative"
@@ -295,6 +316,7 @@ const StatusBadgeExamples = () => (
             <div className="cmds-grid--doc">
                 <StatusBadge
                     badgeValue={8.6}
+                    id="negative-reduction-value"
                     result="reduction"
                     status="negative"
                 />
@@ -317,6 +339,7 @@ const StatusBadgeExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<StatusBadge
+    id="custom-tooltip-position"
     tooltipPosition="top-center"
 />`}
                     </CodeBlock>
@@ -324,6 +347,7 @@ const StatusBadgeExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <StatusBadge
+                    id="custom-tooltip-position"
                     tooltipPosition="top-center"
                 />
             </div>

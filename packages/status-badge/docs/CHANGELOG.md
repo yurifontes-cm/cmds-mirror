@@ -1,4 +1,7 @@
-#### 3.0.0 
+#### 3.1.0 (22 Oct 2018)
+* Add `id` property.
+
+#### 3.0.0
 * Change: extract CMDS dependencies as peerDependency to prevent CSS overlap
 
 #### 2.2.0 (30 Aug 2018)
