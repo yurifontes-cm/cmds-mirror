@@ -35,6 +35,7 @@
   },
   "dependencies": {
     "@cmds/css-internal": "*",
+    "np": "^3.0.4",
     "prop-types": "^15.6.1"
   }
 }
