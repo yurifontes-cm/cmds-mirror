@@ -7,7 +7,9 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
 /**
- * DropMenu
+ * A Drop Menu is a transient view that appears above other content onscreen when you tap a control or in an area.
+ * You can dismiss this view by pressing escape or clicking outside of the transient menu.
+ * A Drop menu is usually used to provide user with a list of available actions/menu at a given context.
  */
 class DropMenu extends PureComponent {
     static propTypes = {
