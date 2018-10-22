@@ -1,3 +1,6 @@
+#### 6.1.0
+* Minor change: update the bg color of the secondary button for better visibility on focus.
+
 #### 6.0.0
 * Breaking change: make Icon dependency a peer dependency to prevent CSS overlap and reduce overall file size
 
