@@ -31,7 +31,7 @@
     "@cmds/css-internal": "*",
     "@cmds/date-picker": "^1.0.0",
     "@cmds/divider": "^1.0.0",
-    "@cmds/drop-menu": "^0.6.0",
+    "@cmds/drop-menu": "^0.7.0",
     "@cmds/edit-inline": "^4.0.0",
     "@cmds/form-hint": "^2.0.3",
     "@cmds/icon": "^3.5.1",
