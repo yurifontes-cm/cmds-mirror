@@ -31,6 +31,7 @@ import {ToggleExamples} from './ToggleExamples';
 import {ToolTipExamples} from './ToolTipExamples';
 import {TypeaheadExamples} from './TypeaheadExamples';
 import {FormHintExamples} from './FormHintExamples';
+import {DropMenuExamples} from './DropMenuExamples';
 
 export const exampleRegister = {
     ActivityGauge: ActivityGaugeExamples,
@@ -43,6 +44,7 @@ export const exampleRegister = {
     Checkbox: CheckboxExamples,
     DatePicker: RangePickerExamples,
     Divider: DividerExamples,
+    DropMenu: DropMenuExamples,
     EditInline: EditInlineExamples,
     FormHint: FormHintExamples,
     Icon: IconExamples,
