@@ -45,16 +45,16 @@ const StatusBadgeExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<StatusBadge
-    id="neutral"
     badgeValue={0.0}
+    id="neutral"
 />`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
                 <StatusBadge
-                    id="neutral"
                     badgeValue={0.0}
+                    id="neutral"
                 />
             </div>
         </div>
