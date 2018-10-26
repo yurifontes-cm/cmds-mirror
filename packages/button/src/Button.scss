@@ -287,7 +287,7 @@ $cmds-button-icon-margin: 12;
 
 .cmds-button__inner {
     align-items: center;
-    display: inline-flex;
+    display: flex;
     pointer-events: none; // [1]
 }
 
