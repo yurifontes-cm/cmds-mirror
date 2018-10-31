@@ -18,11 +18,18 @@ import './Banner.scss';
 class Banner extends PureComponent {
     static propTypes = {
         /**
+         * Adds accent color at the left.
+         */
+        accentColor: PropTypes.oneOf([
+            'green',
+        ]),
+        /**
          * Adds styling to the banner.
          */
         appearance: PropTypes.oneOf([
             'error',
             'info',
+            'normal',
             'success',
         ]),
         /**
@@ -33,6 +40,7 @@ class Banner extends PureComponent {
 
     render() {
         const {
+            accentColor,
             appearance,
             children,
             className,
@@ -42,6 +50,7 @@ class Banner extends PureComponent {
             info: 'info',
             success: 'success',
             error: 'error',
+            normal: 'normal',
         };
 
         const appearanceType = appearanceTypes[appearance];
@@ -49,6 +58,7 @@ class Banner extends PureComponent {
         const classList = classNames({
             'cmds-banner': true,
             [`cmds-banner--${appearanceType}`]: appearanceType,
+            [`cmds-banner--accent-${accentColor}`]: accentColor,
         }, className);
 
         return (

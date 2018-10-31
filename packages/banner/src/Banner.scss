@@ -22,3 +22,39 @@
     border-color: $cmds-g-color-red-200;
     color: $cmds-g-color-red-800;
 }
+
+.cmds-banner--normal {
+    border-color: $cmds-g-color-grey-300;
+}
+
+%accent {
+    padding: rem($cmds-g-spacing-large) rem($cmds-g-spacing-x-large);
+    position: relative;
+
+    &::before {
+        content: '';
+        height: 100%;
+        left: 0;
+        position: absolute;
+        top: 0;
+        width: rem(11);
+    }
+}
+
+.cmds-banner--accent-green {
+    @extend %accent;
+
+    &::before {
+        background-color: $cmds-g-legacy-color-green-700;
+    }
+}
+
+.c-banner__content {
+    padding-left: rem($cmds-g-spacing-large);
+}
+
+.c-banner__heading {
+    font-size: rem($cmds-g-font-size-large);
+    font-weight: $cmds-g-font-weight-semi-bold;
+    margin-bottom: rem($cmds-g-spacing-x-small);
+}
