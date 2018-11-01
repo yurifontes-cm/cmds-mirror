@@ -19,7 +19,7 @@ class Punctuation extends PureComponent {
                         UX copy should be kept concise, reducing the punctuation required. For the most part, punctuation usage follows the
                         same standard as <a href="https://material.io/guidelines/style/writing.html">Google&rsquo;s Material Design</a>,
                         with some notable exceptions surrounding period and comma use with quotation marks and parentheses. If you&rsquo;re
-                        unsure how to use punctuation in a certain circumstance, ask{' '}
+                        unsure how to use punctuation in a certain circumstance, ask in{' '}
                         <span style={{whiteSpace: 'nowrap'}}>
                             <a href="https://slack.com/app_redirect?channel=C0EUL8SQ1">
                                 <img
@@ -27,7 +27,7 @@ class Punctuation extends PureComponent {
                                     className="inline"
                                     src={require('./slack.png')}
                                     style={{height: 13 + 'px', padding: '0 3px 0 4px'}}
-                                />product comms
+                                />technical-writing
                             </a>
                         </span>.
                     </p>
