@@ -4,9 +4,11 @@ import {
     ArrowDownIcon,
     ArrowRightIcon,
     CaretIcon,
+    CautionIcon,
     CloseCircleIcon,
     CloseIcon,
     Icon,
+    InfoIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
@@ -40,6 +42,12 @@ describe('Icon', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
+    it('should render CautionIcon', () => {
+        const wrapper = mount(<CautionIcon color="red" size="16" />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
     it('should render CloseCircleIcon', () => {
         const wrapper = mount(<CloseCircleIcon color="red" size="16" />);
 
@@ -48,6 +56,12 @@ describe('Icon', () => {
 
     it('should render CloseIcon', () => {
         const wrapper = mount(<CloseIcon color="red" size="16" />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
+    it('should render InfoIcon', () => {
+        const wrapper = mount(<InfoIcon color="red" size="16" />);
 
         expect(wrapper).toMatchSnapshot();
     });
