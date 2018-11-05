@@ -8,6 +8,28 @@ import 'cm-polyfill';
 import './stories.scss';
 import '../../../storybook/common.scss';
 
+class BannerContainer extends React.PureComponent {
+    constructor() {
+        super();
+        this.state = {
+            isActive: true,
+        };
+    }
+
+    toggleActive = () => {
+        this.setState((state, props) => ({isActive: !state.isActive}));
+    };
+
+    render() {
+        const {children: render} = this.props;
+
+        return render({
+            isActive: this.state.isActive,
+            toggleActive: this.toggleActive,
+        });
+    }
+}
+
 storiesOf('Banner', module)
     .add('default (unstyled)', () => (
         <Banner>
@@ -20,33 +42,113 @@ storiesOf('Banner', module)
         </Banner>
     ))
     .add('success', () => (
-        <Banner appearance="success">
-            Congratulations. You have won.
-        </Banner>
+        <BannerContainer>
+            {({isActive, toggleActive}) => (
+                <React.Fragment>
+                    {isActive && (
+                        <Banner appearance="success"
+                            toggleActive={toggleActive}
+                        >
+                            <div className="cmds-grid cmds-grid--fluid">
+                                <div className="cmds-banner__icon">
+                                    <TickIcon isActive={true} size="28" />
+                                </div>
+                                <div className="cmds-banner__content">
+                                    <h2 className="cmds-banner__heading">Your card has been saved</h2>
+                                    <div className="cmds-banner__text">
+                                        <p>We have made a small authorization on your new card, but no funds were taken</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </Banner>
+                    )}
+
+                    <br /><br /><br />
+
+                    <Banner appearance="success">
+                        <div className="cmds-grid cmds-grid--fluid">
+                            <div className="cmds-banner__icon">
+                                <TickIcon isActive={true} size="28" />
+                            </div>
+                            <div className="cmds-banner__content">
+                                <h2 className="cmds-banner__heading">Your card has been saved</h2>
+                            </div>
+                        </div>
+                    </Banner>
+
+                    <br /><br /><br />
+
+                    <Banner appearance="success">
+                        <div className="cmds-grid cmds-grid--fluid">
+                            <div className="cmds-banner__icon">
+                                <TickIcon isActive={true} size="28" />
+                            </div>
+                            <div className="cmds-banner__content">
+                                <div className="cmds-banner__text">
+                                    <p>We have made a small authorization on your new card, but no funds were taken</p>
+                                </div>
+                            </div>
+                        </div>
+                    </Banner>
+                </React.Fragment>
+            )}
+        </BannerContainer>
     ))
     .add('error', () => (
-        <Banner appearance="error">
-            Oh no, something has gone wrong.
-        </Banner>
+        <BannerContainer>
+            {({isActive, toggleActive}) => (
+                <React.Fragment>
+                    {isActive && (
+                        <Banner appearance="error"
+                            toggleActive={toggleActive}
+                        >
+                            <div className="cmds-grid cmds-grid--fluid">
+                                <div className="cmds-banner__icon">
+                                    <TickIcon isActive={true} size="28" />
+                                </div>
+                                <div className="cmds-banner__content">
+                                    <h2 className="cmds-banner__heading">Error</h2>
+                                    <div className="cmds-banner__text">
+                                        <p>Oh no, something has gone wrong.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </Banner>
+                    )}
+
+                    <br /><br /><br />
+
+                    <Banner appearance="error">
+                        <div className="cmds-grid cmds-grid--fluid">
+                            <div className="cmds-banner__icon">
+                                <TickIcon isActive={true} size="28" />
+                            </div>
+                            <div className="cmds-banner__content">
+                                <h2 className="cmds-banner__heading">Error.</h2>
+                            </div>
+                        </div>
+                    </Banner>
+
+                    <br /><br /><br />
+
+                    <Banner appearance="error">
+                        <div className="cmds-grid cmds-grid--fluid">
+                            <div className="cmds-banner__icon">
+                                <TickIcon isActive={true} size="28" />
+                            </div>
+                            <div className="cmds-banner__content">
+                                <div className="cmds-banner__text">
+                                    <p>Oh no, something has gone wrong.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </Banner>
+                </React.Fragment>
+            )}
+        </BannerContainer>
     ))
     .add('normal', () => (
         <Banner appearance="normal">
             What is lottery?
-        </Banner>
-    ))
-    .add('new banner', () => (
-        <Banner
-            appearance="normal"
-            accentColor="green"
-        >
-            <div className="cmds-grid cmds-grid--fluid">
-                <div style={{color: '#70a438'}}>
-                    <TickIcon isActive={true} size="28" />
-                </div>
-                <div className="c-banner__content">
-                    <h2 className="c-banner__heading">Your card has been saved</h2>
-                    <p>We have made a small authorization on your new card, but no funds were taken</p>
-                </div>
-            </div>
         </Banner>
     ));
