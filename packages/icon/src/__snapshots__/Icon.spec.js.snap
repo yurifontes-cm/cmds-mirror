@@ -120,12 +120,12 @@ exports[`Icon should render CautionIcon 1`] = `
         <circle
           cx="14"
           cy="14"
-          id="a"
+          id="caution-a"
           r="14"
         />
         <path
           d="M8 14a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM6.517 3.002A.923.923 0 0 1 7.45 2h1.003a.93.93 0 0 1 .933 1.002l-.37 5.662a1.081 1.081 0 0 1-1.064 1.003 1.09 1.09 0 0 1-1.066-1.003l-.37-5.662z"
-          id="c"
+          id="caution-c"
         />
       </defs>
       <g
@@ -134,10 +134,10 @@ exports[`Icon should render CautionIcon 1`] = `
       >
         <mask
           fill="#fff"
-          id="b"
+          id="caution-b"
         >
           <use
-            xlinkHref="#a"
+            xlinkHref="#caution-a"
           />
         </mask>
         <circle
@@ -148,14 +148,14 @@ exports[`Icon should render CautionIcon 1`] = `
           strokeWidth="2"
         />
         <g
-          mask="url(#b)"
+          mask="url(#caution-b)"
         >
           <g
             transform="translate(6 6)"
           >
             <mask
               fill="#fff"
-              id="d"
+              id="caution-d"
             >
               <use
                 xlinkHref="#c"
@@ -164,10 +164,10 @@ exports[`Icon should render CautionIcon 1`] = `
             <use
               fill="#434D5D"
               fillRule="nonzero"
-              xlinkHref="#c"
+              xlinkHref="#caution-c"
             />
             <g
-              mask="url(#d)"
+              mask="url(#caution-d)"
             >
               <path
                 d="M0 0h16v16H0z"
@@ -202,12 +202,12 @@ exports[`Icon should render CloseCircleIcon 1`] = `
         <circle
           cx="14"
           cy="14"
-          id="a"
+          id="close-circle-a"
           r="14"
         />
         <path
           d="M9.428 8.042l3.281 3.279c.944.942-.47 2.357-1.413 1.415L8.01 9.454l-3.275 3.261c-.944.941-2.356-.476-1.411-1.417L6.596 8.04 3.352 4.798c-.944-.942.47-2.357 1.413-1.414l3.248 3.245 3.3-3.288c.946-.94 2.357.476 1.412 1.417L9.428 8.042z"
-          id="c"
+          id="close-circle-c"
         />
       </defs>
       <g
@@ -216,10 +216,10 @@ exports[`Icon should render CloseCircleIcon 1`] = `
       >
         <mask
           fill="#fff"
-          id="b"
+          id="close-circle-b"
         >
           <use
-            xlinkHref="#a"
+            xlinkHref="#close-circle-a"
           />
         </mask>
         <circle
@@ -230,17 +230,17 @@ exports[`Icon should render CloseCircleIcon 1`] = `
           strokeWidth="2"
         />
         <g
-          mask="url(#b)"
+          mask="url(#close-circle-b)"
         >
           <g
             transform="translate(6 6)"
           >
             <mask
               fill="#fff"
-              id="d"
+              id="close-circle-d"
             >
               <use
-                xlinkHref="#c"
+                xlinkHref="#close-circle-c"
               />
             </mask>
             <use
@@ -249,7 +249,7 @@ exports[`Icon should render CloseCircleIcon 1`] = `
               xlinkHref="#c"
             />
             <g
-              mask="url(#d)"
+              mask="url(#close-circle-d)"
             >
               <path
                 d="M0 0h16v16H0z"
@@ -309,12 +309,12 @@ exports[`Icon should render InfoIcon 1`] = `
         <circle
           cx="14"
           cy="14"
-          id="a"
+          id="info-a"
           r="14"
         />
         <path
           d="M10.264 6l-1.89 5.74c-.415 1.094.296 1.231.618 1.094.298-.163.95-.525 1.312-1.026l.696.365C10.134 13.531 8.697 14 7.551 14c-2.37 0-1.057-2.26-1.057-2.26L7.82 7.344S6.12 7.034 6 7.04V6h4.264zM9 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"
-          id="c"
+          id="info-c"
         />
       </defs>
       <g
@@ -323,10 +323,10 @@ exports[`Icon should render InfoIcon 1`] = `
       >
         <mask
           fill="#fff"
-          id="b"
+          id="info-b"
         >
           <use
-            xlinkHref="#a"
+            xlinkHref="#info-a"
           />
         </mask>
         <circle
@@ -337,17 +337,17 @@ exports[`Icon should render InfoIcon 1`] = `
           strokeWidth="2"
         />
         <g
-          mask="url(#b)"
+          mask="url(#info-b)"
         >
           <g
             transform="translate(6 6)"
           >
             <mask
               fill="#fff"
-              id="d"
+              id="info-d"
             >
               <use
-                xlinkHref="#c"
+                xlinkHref="#info-c"
               />
             </mask>
             <use
@@ -356,7 +356,7 @@ exports[`Icon should render InfoIcon 1`] = `
               xlinkHref="#c"
             />
             <g
-              mask="url(#d)"
+              mask="url(#info-d)"
             >
               <path
                 d="M0 0h16v16H0z"
