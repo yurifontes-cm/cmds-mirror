@@ -6,10 +6,12 @@ import {
     ArrowRightIcon,
     ArrowDownIcon,
     CaretIcon,
+    CautionIcon,
     CheckIcon,
     CloseCircleIcon,
     CloseIcon,
     DownloadIcon,
+    InfoIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
@@ -104,10 +106,12 @@ import {
     ArrowRightIcon,
     ArrowDownIcon,
     CaretIcon,
+    CautionIcon,
     CheckIcon,
     CloseCircleIcon,
     CloseIcon,
     DownloadIcon,
+    InfoIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon
@@ -117,10 +121,12 @@ import {
 <ArrowDownIcon size="32" />
 <ArrowRightIcon size="32" />
 <CaretIcon size="32" />
+<CautionIcon size="32" />
 <CheckIcon size="32" />
 <CloseCircleIcon size="32" />
 <CloseIcon size="32" />
 <DownloadIcon size="32" />
+<InfoIcon size="32" />
 <RemoveIcon size="32" />
 <ResetIcon size="32" />
 <SearchIcon size="32" />`}
@@ -132,11 +138,13 @@ import {
                 <AddIcon size="32" />
                 <ArrowDownIcon size="32" />
                 <ArrowRightIcon size="32" />
+                <CautionIcon size="32" />
                 <CaretIcon size="32" />
                 <CheckIcon size="32" />
                 <CloseCircleIcon size="32" />
                 <CloseIcon size="32" />
                 <DownloadIcon size="32" />
+                <InfoIcon size="32" />
                 <RemoveIcon size="32" />
                 <ResetIcon size="32" />
                 <SearchIcon size="32" />

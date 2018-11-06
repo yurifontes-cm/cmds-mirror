@@ -13,19 +13,19 @@ class CloseCircleIcon extends PureComponent {
                 <defs>
                     <circle cx="14"
                         cy="14"
-                        id="a"
+                        id="close-circle-a"
                         r="14"/>
                     <path d="M9.428 8.042l3.281 3.279c.944.942-.47 2.357-1.413 1.415L8.01 9.454l-3.275 3.261c-.944.941-2.356-.476-1.411-1.417L6.596 8.04 3.352 4.798c-.944-.942.47-2.357 1.413-1.414l3.248 3.245 3.3-3.288c.946-.94 2.357.476 1.412 1.417L9.428 8.042z"
-                        id="c"
+                        id="close-circle-c"
                     />
                 </defs>
                 <g fill="none"
                     fillRule="evenodd"
                 >
                     <mask fill="#fff"
-                        id="b"
+                        id="close-circle-b"
                     >
-                        <use xlinkHref="#a"/>
+                        <use xlinkHref="#close-circle-a"/>
                     </mask>
                     <circle cx="14"
                         cy="14"
@@ -33,18 +33,18 @@ class CloseCircleIcon extends PureComponent {
                         stroke={color}
                         strokeWidth="2"
                     />
-                    <g mask="url(#b)">
+                    <g mask="url(#close-circle-b)">
                         <g transform="translate(6 6)">
                             <mask fill="#fff"
-                                id="d"
+                                id="close-circle-d"
                             >
-                                <use xlinkHref="#c"/>
+                                <use xlinkHref="#close-circle-c"/>
                             </mask>
                             <use fill="#434D5D"
                                 fillRule="nonzero"
                                 xlinkHref="#c"
                             />
-                            <g mask="url(#d)">
+                            <g mask="url(#close-circle-d)">
                                 <path d="M0 0h16v16H0z"
                                     fill={color}
                                 />
