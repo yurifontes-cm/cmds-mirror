@@ -9,7 +9,7 @@ const shouldShowIndicator = (permissions, pageId, active) =>
 
 class SiteNavigation extends PureComponent {
     render() {
-        const {accountType, clientId, permissions, active} = this.props;
+        const {accountType, clientId, permissions, active, theme} = this.props;
         const isDirectAccount = accountType === ACCOUNT_TYPES.direct;
 
         return (
@@ -19,7 +19,7 @@ class SiteNavigation extends PureComponent {
                     id="main-nav">
                     {isDirectAccount && (
                         <li>
-                            <DirectLogo />
+                            <DirectLogo theme={theme} />
                         </li>
                     )}
                     {createSiteNavigationLinks(clientId)

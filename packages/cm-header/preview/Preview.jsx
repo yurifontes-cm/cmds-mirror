@@ -101,6 +101,30 @@ const CmHeaderDirectBillingNotSelected = CmHeaderWithData({
     siteName: 'Campaign Monitor',
 });
 
+const CmHeaderDirectBillingNotSelectedPurpleTheme = CmHeaderWithData({
+    accountType: 'Direct',
+    backgroundColor: 'ffffff',
+    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+    billingPlanSelected: false,
+    clientName: 'chrisw',
+    clientId: '7A9C2FC7378FE3A5',
+    email: 'chrisw@campaignmonitor.com',
+    logoUrl: '',
+    name: 'Chris',
+    permissions: {
+        automation: true,
+        campaigns: true,
+        insights: true,
+        integrations: true,
+        overview: true,
+        subscribers: true,
+        transactional: true,
+    },
+    siteName: 'Campaign Monitor',
+    theme: 'purple',
+});
+
+
 const CmHeaderDirectAutomationActive = CmHeaderWithData({
     active: 'automation',
     accountType: 'Direct',
@@ -147,6 +171,30 @@ const CmHeaderDirectTeamActive = CmHeaderWithData({
     siteName: 'Campaign Monitor',
 });
 
+const CmHeaderDirectTeamActivePurple = CmHeaderWithData({
+    active: 'team',
+    accountType: 'Direct',
+    backgroundColor: 'ffffff',
+    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+    billingPlanSelected: true,
+    clientName: 'chrisw',
+    clientId: '7A9C2FC7378FE3A5',
+    email: 'chrisw@campaignmonitor.com',
+    logoUrl: '',
+    name: 'Chris',
+    permissions: {
+        automation: true,
+        campaigns: true,
+        insights: true,
+        integrations: true,
+        overview: true,
+        subscribers: true,
+        transactional: true,
+    },
+    siteName: 'Campaign Monitor',
+    theme: 'purple',
+});
+
 const CmHeaderDirectBillingSelected = CmHeaderWithData({
     accountType: 'Direct',
     backgroundColor: 'ffffff',
@@ -167,6 +215,29 @@ const CmHeaderDirectBillingSelected = CmHeaderWithData({
         transactional: true,
     },
     siteName: 'Campaign Monitor',
+});
+
+const CmHeaderDirectBillingSelectedPurple = CmHeaderWithData({
+    accountType: 'Direct',
+    backgroundColor: 'ffffff',
+    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+    billingPlanSelected: true,
+    clientName: 'chrisw',
+    clientId: '7A9C2FC7378FE3A5',
+    email: 'chrisw@campaignmonitor.com',
+    logoUrl: '',
+    name: 'Chris',
+    permissions: {
+        automation: true,
+        campaigns: true,
+        insights: true,
+        integrations: true,
+        overview: true,
+        subscribers: true,
+        transactional: true,
+    },
+    siteName: 'Campaign Monitor',
+    theme: 'purple',
 });
 
 const CmHeaderAgencyBillingNotSelected = CmHeaderWithData({
@@ -552,12 +623,24 @@ const examples = [
         component: CmHeaderDirectBillingNotSelected,
     },
     {
+        name: 'Direct upgrade purple',
+        component: CmHeaderDirectBillingNotSelectedPurpleTheme,
+    },
+    {
         name: 'Direct no upgrade',
         component: CmHeaderDirectBillingSelected,
     },
     {
+        name: 'Direct no upgrade purple',
+        component: CmHeaderDirectBillingSelectedPurple,
+    },
+    {
         name: 'Direct team active',
         component: CmHeaderDirectTeamActive,
+    },
+    {
+        name: 'Direct team active purple',
+        component: CmHeaderDirectTeamActivePurple,
     },
     {
         name: 'Direct automation active',

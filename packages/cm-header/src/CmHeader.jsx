@@ -35,6 +35,7 @@ class CmHeader extends Component {
             transactional: PropTypes.bool,
         }),
         siteName: PropTypes.string,
+        theme: PropTypes.string,
     };
 
     static defaultProps = {
@@ -56,6 +57,7 @@ class CmHeader extends Component {
             setupguide: false,
         },
         siteName: 'Site',
+        theme: 'blue',
     };
 
     render() {
