@@ -7,13 +7,14 @@ import {SiteNavigationPanel} from './SiteNavigationPanel';
 
 class DirectHeader extends PureComponent {
     render() {
-        const {active, clientId, permissions, billingPlanSelected, billingPlanSource, email, name} = this.props;
+        const {active, clientId, permissions, billingPlanSelected, billingPlanSource, email, name, theme} = this.props;
 
         return (
             <header
                 className={classNames({
                     'c-site-header': true,
                     'c-site-header--direct-customer': true,
+                    'c-site-header--theme-purple': theme === 'purple',
                     'qa-site-header': true,
                     'qa-site-header-direct': true,
                 })}
@@ -23,7 +24,8 @@ class DirectHeader extends PureComponent {
                     <SiteNavigation accountType={ACCOUNT_TYPES.direct}
                         active={active}
                         clientId={clientId}
-                        permissions={permissions} />
+                        permissions={permissions}
+                        theme={theme} />
 
                     <nav aria-label="Sub navigation"
                         className="l-grid__item"

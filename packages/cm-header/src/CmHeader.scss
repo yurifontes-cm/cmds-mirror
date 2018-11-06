@@ -601,3 +601,45 @@
     flex-basis: auto;
     padding-left: 1rem;
 }
+
+/** Purple theme **/
+
+$cm-brand-purple: #7856ff;
+$cm-brand-purple-highlight: #886aff;
+$cm-brand-navigation-background: #111324;
+
+.c-site-header--direct-customer.c-site-header--theme-purple {
+    background-color: $cm-brand-navigation-background;
+}
+
+.c-site-header--direct-customer.c-site-header--theme-purple .c-nav-main__link.is-active::after {
+    background-color: $cm-brand-purple;
+}
+
+.c-site-header--theme-purple .c-pill--primary {
+    background-color: $cm-brand-purple;
+
+    &:hover {
+        background-color: $cm-brand-purple-highlight;
+    }
+}
+
+.c-site-header--theme-purple .c-user-name-avatar.is-visible .c-user-name-avatar__avatar,
+.c-site-header--theme-purple .c-user-name-avatar:focus .c-user-name-avatar__avatar,
+.c-site-header--theme-purple .c-user-name-avatar:hover .c-user-name-avatar__avatar {
+    box-shadow: 0 0 0 2px $cm-brand-purple;
+}
+
+
+.c-site-header--theme-purple .c-drop-down-menu__link.is-active {
+    color: $cm-brand-purple-highlight;
+}
+
+.c-site-header--theme-purple .c-drop-down-menu__link.is-active:focus,
+.c-site-header--theme-purple .c-drop-down-menu__link.is-active:hover,
+.c-site-header--theme-purple .c-drop-down-menu__link.is-focused,
+.c-site-header--theme-purple .c-drop-down-menu__link:focus,
+.c-site-header--theme-purple .c-drop-down-menu__link:hover {
+    background-color: $cm-brand-purple-highlight;
+    color: #fff;
+}
