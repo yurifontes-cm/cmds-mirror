@@ -11,7 +11,8 @@
     "build-storybook": "build-storybook",
     "start": "npm run storybook",
     "proxyagency": "proxyrep --id agency",
-    "proxydirect": "proxyrep --id direct"
+    "proxydirect": "proxyrep --id direct",
+    "release": "release-it"
   },
   "files": [
     "dist"
