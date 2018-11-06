@@ -1,3 +1,9 @@
+#### 4.0.0
+
+* Added CautionIcon
+* Added InfoIcon
+* Updated CloseCircleIcon
+
 #### 3.1.0
 
 * Added download icon
