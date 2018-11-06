@@ -10,10 +10,12 @@ import {
     ArrowRightIcon,
     ArrowDownIcon,
     CaretIcon,
+    CautionIcon,
     CheckIcon,
     CloseCircleIcon,
     CloseIcon,
     DownloadIcon,
+    InfoIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
@@ -166,6 +168,41 @@ storiesOf('CaretIcon', module).add('All sizes', () => (
     </div>
 ));
 
+storiesOf('CautionIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <CautionIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <CautionIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <CautionIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <CautionIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <CautionIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
 storiesOf('CheckIcon', module).add('All sizes', () => (
     <div style={iconContainerStyle}>
         <div>
@@ -277,6 +314,41 @@ storiesOf('DownloadIcon', module).add('All sizes', () => (
             <div style={sizeStyle}>64</div>
             <div>
                 <DownloadIcon size="64" />
+            </div>
+        </div>
+    </div>
+));
+
+storiesOf('InfoIcon', module).add('All sizes', () => (
+    <div style={iconContainerStyle}>
+        <div>
+            <div style={sizeStyle}>8</div>
+            <div>
+                <InfoIcon size="8" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>16</div>
+            <div>
+                <InfoIcon size="16" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>24</div>
+            <div>
+                <InfoIcon size="24" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>32</div>
+            <div>
+                <InfoIcon size="32" />
+            </div>
+        </div>
+        <div>
+            <div style={sizeStyle}>64</div>
+            <div>
+                <InfoIcon size="64" />
             </div>
         </div>
     </div>

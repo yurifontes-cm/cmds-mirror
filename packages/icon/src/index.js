@@ -10,6 +10,9 @@ export {ArrowRightIcon};
 import {CaretIcon} from './CaretIcon';
 export {CaretIcon};
 
+import {CautionIcon} from './CautionIcon';
+export {CautionIcon};
+
 import {CheckIcon} from './CheckIcon';
 export {CheckIcon};
 
@@ -24,6 +27,9 @@ export {DownloadIcon};
 
 import {Icon} from './Icon';
 export {Icon};
+
+import {InfoIcon} from './InfoIcon';
+export {InfoIcon};
 
 import {RemoveIcon} from './RemoveIcon';
 export {RemoveIcon};
