@@ -1,0 +1,46 @@
+import React, {PureComponent} from 'react';
+import classNames from 'classnames';
+import {ACCOUNT_TYPES} from '../CmHeader.constants';
+import {SiteNavigation} from './SiteNavigation';
+import {MemberNavigation} from './MemberNavigation';
+import {SiteNavigationPanel} from './SiteNavigationPanel';
+
+class DirectHeader extends PureComponent {
+    render() {
+        const {active, clientId, permissions, billingPlanSelected, billingPlanSource, email, name} = this.props;
+
+        return (
+            <header
+                className={classNames({
+                    'c-site-header': true,
+                    'c-site-header--direct-customer': true,
+                    'qa-site-header': true,
+                    'qa-site-header-direct': true,
+                })}
+                role="banner"
+            >
+                <SiteNavigationPanel>
+                    <SiteNavigation accountType={ACCOUNT_TYPES.direct}
+                        active={active}
+                        clientId={clientId}
+                        permissions={permissions} />
+
+                    <nav aria-label="Sub navigation"
+                        className="l-grid__item"
+                        role="navigation">
+                        <MemberNavigation
+                            accountType={ACCOUNT_TYPES.direct}
+                            active={active}
+                            billingPlanSelected={billingPlanSelected}
+                            billingPlanSource={billingPlanSource}
+                            email={email}
+                            name={name}
+                        />
+                    </nav>
+                </SiteNavigationPanel>
+            </header>
+        );
+    }
+}
+
+export {DirectHeader};

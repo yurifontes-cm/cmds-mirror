@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
-import {DropDownMenu} from '../DropDownMenu';
+import {DropDownMenu} from './DropDownMenu';
 import classNames from 'classnames';
-import {CLIENT_FILTER_THRESHOLD} from '../../CmHeader.constants';
+import {CLIENT_FILTER_THRESHOLD} from '../CmHeader.constants';
 
 class AgencyClientMenu extends Component {
     constructor() {
