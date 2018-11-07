@@ -31,7 +31,7 @@ export const createSiteNavigationLinks = () => [
     },
     {
         id: 'insights',
-        link: '/insights',
+        link: '/insights/',
         name: 'Insights',
     },
     {
