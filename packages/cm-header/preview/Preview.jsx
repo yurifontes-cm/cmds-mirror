@@ -217,6 +217,29 @@ const CmHeaderDirectBillingSelected = CmHeaderWithData({
     siteName: 'Campaign Monitor',
 });
 
+const CmHeaderDirectInsightsSelected = CmHeaderWithData({
+  active: 'insights',
+  accountType: "Direct",
+  backgroundColor: "ffffff",
+  billingPlanSource: "87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A",
+  billingPlanSelected: true,
+  clientName: "chrisw",
+  clientId: "7A9C2FC7378FE3A5",
+  email: "chrisw@campaignmonitor.com",
+  logoUrl: "",
+  name: "Chris",
+  permissions: {
+    automation: true,
+    campaigns: true,
+    insights: true,
+    integrations: true,
+    overview: true,
+    subscribers: true,
+    transactional: true
+  },
+  siteName: "Campaign Monitor"
+});
+
 const CmHeaderDirectBillingSelectedPurple = CmHeaderWithData({
     accountType: 'Direct',
     backgroundColor: 'ffffff',
@@ -618,90 +641,94 @@ const CmHeaderAgencyBackgroundColorDark = CmHeaderWithData({
 });
 
 const examples = [
-    {
-        name: 'Direct upgrade',
-        component: CmHeaderDirectBillingNotSelected,
-    },
-    {
-        name: 'Direct upgrade purple',
-        component: CmHeaderDirectBillingNotSelectedPurpleTheme,
-    },
-    {
-        name: 'Direct no upgrade',
-        component: CmHeaderDirectBillingSelected,
-    },
-    {
-        name: 'Direct no upgrade purple',
-        component: CmHeaderDirectBillingSelectedPurple,
-    },
-    {
-        name: 'Direct team active',
-        component: CmHeaderDirectTeamActive,
-    },
-    {
-        name: 'Direct team active purple',
-        component: CmHeaderDirectTeamActivePurple,
-    },
-    {
-        name: 'Direct automation active',
-        component: CmHeaderDirectAutomationActive,
-    },
-    {
-        name: 'Direct some permissions',
-        component: CmHeaderDirectPermissions,
-    },
-    {
-        name: 'Direct no permissions',
-        component: CmHeaderDirectNoPermisisons,
-    },
-    {
-        name: 'Direct setupguide',
-        component: CmHeaderDirectSetupGuide,
-    },
-    {
-        name: 'Direct setupguide overview active',
-        component: CmHeaderDirectSetupGuideOverviewActive,
-    },
-    {
-        name: 'Agency upgrade',
-        component: CmHeaderAgencyBillingNotSelected,
-    },
-    {
-        name: 'Agency no upgrade',
-        component: CmHeaderAgencyBillingSelected,
-    },
-    {
-        name: 'Agency admin active',
-        component: CmHeaderAgencyAdmin,
-    },
-    {
-        name: 'Agency billing active',
-        component: CmHeaderAgencyAdminBilling,
-    },
-    {
-        name: 'Agency no logo',
-        component: CmHeaderAgencyNoLogo,
-    },
-    {
-        name: 'Agency no clients',
-        component: CmHeaderAgencyNoClients,
-    },
-    {
-        name: 'Agency many clients',
-        component: CmHeaderManyClients,
-    },
-    {
-        name: 'Agency bg color',
-        component: CmHeaderAgencyBackgroundColor,
-    },
-    {
-        name: 'Agency bg light',
-        component: CmHeaderAgencyBackgroundColorLight,
-    },
-    {
-        name: 'Agency bg dark',
-        component: CmHeaderAgencyBackgroundColorDark,
-    },
+  {
+    name: "Direct upgrade",
+    component: CmHeaderDirectBillingNotSelected
+  },
+  {
+    name: "Direct upgrade purple",
+    component: CmHeaderDirectBillingNotSelectedPurpleTheme
+  },
+  {
+    name: "Direct no upgrade",
+    component: CmHeaderDirectBillingSelected
+  },
+  {
+    name: "Direct insights active",
+    component: CmHeaderDirectInsightsSelected
+  },
+  {
+    name: "Direct no upgrade purple",
+    component: CmHeaderDirectBillingSelectedPurple
+  },
+  {
+    name: "Direct team active",
+    component: CmHeaderDirectTeamActive
+  },
+  {
+    name: "Direct team active purple",
+    component: CmHeaderDirectTeamActivePurple
+  },
+  {
+    name: "Direct automation active",
+    component: CmHeaderDirectAutomationActive
+  },
+  {
+    name: "Direct some permissions",
+    component: CmHeaderDirectPermissions
+  },
+  {
+    name: "Direct no permissions",
+    component: CmHeaderDirectNoPermisisons
+  },
+  {
+    name: "Direct setupguide",
+    component: CmHeaderDirectSetupGuide
+  },
+  {
+    name: "Direct setupguide overview active",
+    component: CmHeaderDirectSetupGuideOverviewActive
+  },
+  {
+    name: "Agency upgrade",
+    component: CmHeaderAgencyBillingNotSelected
+  },
+  {
+    name: "Agency no upgrade",
+    component: CmHeaderAgencyBillingSelected
+  },
+  {
+    name: "Agency admin active",
+    component: CmHeaderAgencyAdmin
+  },
+  {
+    name: "Agency billing active",
+    component: CmHeaderAgencyAdminBilling
+  },
+  {
+    name: "Agency no logo",
+    component: CmHeaderAgencyNoLogo
+  },
+  {
+    name: "Agency no clients",
+    component: CmHeaderAgencyNoClients
+  },
+  {
+    name: "Agency many clients",
+    component: CmHeaderManyClients
+  },
+  {
+    name: "Agency bg color",
+    component: CmHeaderAgencyBackgroundColor
+  },
+  {
+    name: "Agency bg light",
+    component: CmHeaderAgencyBackgroundColorLight
+  },
+  {
+    name: "Agency bg dark",
+    component: CmHeaderAgencyBackgroundColorDark
+  }
 ];
 
 class Preview extends Component {
