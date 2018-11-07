@@ -3,7 +3,7 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 
 import {Banner} from '../src/index.js';
-import {TickIcon} from '@cmds/icon';
+import {CloseCircleIcon, TickIcon} from '@cmds/icon';
 import 'cm-polyfill';
 import './stories.scss';
 import '../../../storybook/common.scss';
@@ -104,7 +104,7 @@ storiesOf('Banner', module)
                         >
                             <div className="cmds-grid cmds-grid--fluid">
                                 <div className="cmds-banner__icon">
-                                    <TickIcon isActive={true} size="28" />
+                                    <CloseCircleIcon isActive={true} size="28" />
                                 </div>
                                 <div className="cmds-banner__content">
                                     <h2 className="cmds-banner__heading">Error</h2>
@@ -121,7 +121,7 @@ storiesOf('Banner', module)
                     <Banner appearance="error">
                         <div className="cmds-grid cmds-grid--fluid">
                             <div className="cmds-banner__icon">
-                                <TickIcon isActive={true} size="28" />
+                                <CloseCircleIcon isActive={true} size="28" />
                             </div>
                             <div className="cmds-banner__content">
                                 <h2 className="cmds-banner__heading">Error.</h2>
@@ -134,7 +134,7 @@ storiesOf('Banner', module)
                     <Banner appearance="error">
                         <div className="cmds-grid cmds-grid--fluid">
                             <div className="cmds-banner__icon">
-                                <TickIcon isActive={true} size="28" />
+                                <CloseCircleIcon isActive={true} size="28" />
                             </div>
                             <div className="cmds-banner__content">
                                 <div className="cmds-banner__text">
