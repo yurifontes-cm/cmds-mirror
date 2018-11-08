@@ -602,6 +602,10 @@
     padding-left: 1rem;
 }
 
+.c-site-logo__image--cm {
+    color: #fff;
+}
+
 /** Purple theme **/
 
 $cm-brand-purple: #7856ff;
@@ -642,4 +646,8 @@ $cm-brand-navigation-background: #111324;
 .c-site-header--theme-purple .c-drop-down-menu__link:hover {
     background-color: $cm-brand-purple-highlight;
     color: #fff;
+}
+
+.c-site-header--theme-purple .c-site-logo__image--cm {
+    color: $cm-brand-purple;
 }
