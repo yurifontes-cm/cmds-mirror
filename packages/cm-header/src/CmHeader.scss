@@ -639,15 +639,38 @@ $cm-brand-navigation-background: #111324;
     color: $cm-brand-purple-highlight;
 }
 
-.c-site-header--theme-purple .c-drop-down-menu__link.is-active:focus,
-.c-site-header--theme-purple .c-drop-down-menu__link.is-active:hover,
-.c-site-header--theme-purple .c-drop-down-menu__link.is-focused,
-.c-site-header--theme-purple .c-drop-down-menu__link:focus,
-.c-site-header--theme-purple .c-drop-down-menu__link:hover {
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link.is-active:focus,
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link.is-active:hover,
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link.is-focused,
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link:focus,
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link:hover {
     background-color: $cm-brand-purple-highlight;
     color: #fff;
 }
 
 .c-site-header--theme-purple .c-site-logo__image--cm {
     color: $cm-brand-purple;
+}
+
+
+/** Bridging styles for design system context, we will remove these once it has been decomissioned */
+
+.microservice-header .c-user-name-avatar__arrow {
+    fill: #d8dee3;
+    height: .25rem;
+    margin-left: .5rem;
+    transform: rotate(180deg);
+    transition: fill .11s;
+    width: .4375rem;
+}
+
+.microservice-header .c-user-name-avatar.is-visible .c-user-name-avatar__arrow {
+    transform: rotate(0);
+    transform-origin: 50% 25%;
+}
+
+.microservice-header .c-user-name-avatar.is-visible .c-user-name-avatar__arrow, 
+.microservice-header .c-user-name-avatar:focus .c-user-name-avatar__arrow, 
+.microservice-header .c-user-name-avatar:hover .c-user-name-avatar__arrow {
+    fill: #fff;
 }
