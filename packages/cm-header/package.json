@@ -1,6 +1,6 @@
 {
   "name": "@cmds/cm-header",
-  "version": "1.0.7",
+  "version": "3.0.3",
   "description": "",
   "main": "dist",
   "scripts": {
@@ -11,7 +11,8 @@
     "build-storybook": "build-storybook",
     "start": "npm run storybook",
     "proxyagency": "proxyrep --id agency",
-    "proxydirect": "proxyrep --id direct"
+    "proxydirect": "proxyrep --id direct",
+    "release": "release-it"
   },
   "files": [
     "dist"

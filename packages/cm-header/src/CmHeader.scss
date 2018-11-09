@@ -601,3 +601,76 @@
     flex-basis: auto;
     padding-left: 1rem;
 }
+
+.c-site-logo__image--cm {
+    color: #fff;
+}
+
+/** Purple theme **/
+
+$cm-brand-purple: #7856ff;
+$cm-brand-purple-highlight: #886aff;
+$cm-brand-navigation-background: #111324;
+
+.c-site-header--direct-customer.c-site-header--theme-purple {
+    background-color: $cm-brand-navigation-background;
+}
+
+.c-site-header--direct-customer.c-site-header--theme-purple .c-nav-main__link.is-active::after {
+    background-color: $cm-brand-purple;
+}
+
+.c-site-header--theme-purple .c-pill--primary {
+    background-color: $cm-brand-purple;
+
+    &:hover {
+        background-color: $cm-brand-purple-highlight;
+    }
+}
+
+.c-site-header--theme-purple .c-user-name-avatar.is-visible .c-user-name-avatar__avatar,
+.c-site-header--theme-purple .c-user-name-avatar:focus .c-user-name-avatar__avatar,
+.c-site-header--theme-purple .c-user-name-avatar:hover .c-user-name-avatar__avatar {
+    box-shadow: 0 0 0 2px $cm-brand-purple;
+}
+
+
+.c-site-header--theme-purple .c-drop-down-menu__link.is-active {
+    color: $cm-brand-purple-highlight;
+}
+
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link.is-active:focus,
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link.is-active:hover,
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link.is-focused,
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link:focus,
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link:hover {
+    background-color: $cm-brand-purple-highlight;
+    color: #fff;
+}
+
+.c-site-header--theme-purple .c-site-logo__image--cm {
+    color: $cm-brand-purple;
+}
+
+
+/** Bridging styles for design system context, we will remove these once it has been decomissioned */
+
+.microservice-header .c-user-name-avatar__arrow {
+    fill: #d8dee3;
+    height: .25rem;
+    margin-left: .5rem;
+    transform: rotate(180deg);
+    transition: fill .11s;
+    width: .4375rem;
+}
+
+.microservice-header .c-user-name-avatar.is-visible .c-user-name-avatar__arrow {
+    transform: rotate(0);
+    transform-origin: 50% 25%;
+}
+
+.microservice-header .c-user-name-avatar.is-visible .c-user-name-avatar__arrow, 
+.microservice-header .c-user-name-avatar:focus .c-user-name-avatar__arrow, 
+.microservice-header .c-user-name-avatar:hover .c-user-name-avatar__arrow {
+    fill: #fff;
+}

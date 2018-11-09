@@ -1,11 +1,12 @@
-import React, {PureComponent} from 'react';
+import React, {Component} from 'react';
 import PropTypes from 'prop-types';
-import {SkipLinks} from './components/SkipLinks';
 import {AgencyHeader} from './components/AgencyHeader';
 import {DirectHeader} from './components/DirectHeader';
 import './CmHeader.scss';
+import {I18N} from './CmHeader.constants';
+import {LINKS_SKIP} from './CMHeader.links';
 
-class CmHeader extends PureComponent {
+class CmHeader extends Component {
     static propTypes = {
         accountType: PropTypes.string,
         active: PropTypes.string,
@@ -34,6 +35,7 @@ class CmHeader extends PureComponent {
             transactional: PropTypes.bool,
         }),
         siteName: PropTypes.string,
+        theme: PropTypes.string,
     };
 
     static defaultProps = {
@@ -55,23 +57,29 @@ class CmHeader extends PureComponent {
             setupguide: false,
         },
         siteName: 'Site',
+        theme: 'blue',
     };
 
     render() {
         const {accountType, ...headerProps} = this.props;
 
-        const HeaderComponents = {
-            Agency: AgencyHeader,
-            Direct: DirectHeader,
-        };
-
-        const Header = HeaderComponents[accountType] || HeaderComponents.Direct;
-
         return (
             <div>
-                <SkipLinks />
+                <ul className="h-hide-visually"
+                    id="skip-links"
+                    tabIndex="-1">
+                    <li>
+                        <a href={LINKS_SKIP.SKIP_PRIMARY_NAVIGATION}>{I18N.SKIP_PRIMARY_NAVIGATION}</a>
+                    </li>
+                    <li>
+                        <a href={LINKS_SKIP.SKIP_SECONDARY_NAVIGATION}>{I18N.SKIP_SECONDARY_NAVIGATION}</a>
+                    </li>
+                    <li>
+                        <a href={LINKS_SKIP.SKIP_MAIN_CONTENT}>{I18N.SKIP_MAIN_CONTENT}</a>
+                    </li>
+                </ul>
 
-                <Header {...headerProps} />
+                {accountType === 'Agency' ? <AgencyHeader {...headerProps} /> : <DirectHeader {...headerProps} />}
             </div>
         );
     }
