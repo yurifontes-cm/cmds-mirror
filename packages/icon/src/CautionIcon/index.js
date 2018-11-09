@@ -38,7 +38,7 @@ class CautionIcon extends PureComponent {
                             <mask fill="#fff"
                                 id="caution-d"
                             >
-                                <use xlinkHref="#c"/>
+                                <use xlinkHref="#caution-c"/>
                             </mask>
                             <use fill="#434D5D"
                                 fillRule="nonzero"
