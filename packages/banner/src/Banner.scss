@@ -29,8 +29,11 @@
 }
 
 .cmds-banner--info {
-    background-color: $cmds-g-color-grey-100;
-    border-color: $cmds-g-color-blue-100;
+    border-color: $cmds-g-color-grey-300;
+
+    &::before {
+        background-color: $cmds-g-color-blue-900;
+    }
 }
 
 .cmds-banner--error {
@@ -38,6 +41,14 @@
 
     &::before {
         background-color: $cmds-g-color-red-600;
+    }
+}
+
+.cmds-banner--caution {
+    border-color: $cmds-g-color-grey-300;
+
+    &::before {
+        background-color: $cmds-g-color-orange-400;
     }
 }
 
@@ -70,5 +81,13 @@
 
     .cmds-banner--error & {
         color: $cmds-g-color-red-600;
+    }
+
+    .cmds-banner--info & {
+        color: $cmds-g-color-blue-900;
+    }
+
+    .cmds-banner--caution & {
+        color: $cmds-g-color-orange-400;
     }
 }

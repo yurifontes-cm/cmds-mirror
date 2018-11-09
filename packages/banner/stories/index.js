@@ -3,7 +3,7 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 
 import {Banner} from '../src/index.js';
-import {CloseCircleIcon, TickIcon} from '@cmds/icon';
+import {CautionIcon, CloseCircleIcon, InfoIcon, TickIcon} from '@cmds/icon';
 import 'cm-polyfill';
 import './stories.scss';
 import '../../../storybook/common.scss';
@@ -37,9 +37,57 @@ storiesOf('Banner', module)
         </Banner>
     ))
     .add('info', () => (
-        <Banner appearance="info">
-            Make sure you purchase a ticket for the lottery.
-        </Banner>
+        <BannerContainer>
+            {({isActive, toggleActive}) => (
+                <React.Fragment>
+                    {isActive && (
+                        <Banner appearance="info"
+                            toggleActive={toggleActive}
+                        >
+                            <div className="cmds-grid cmds-grid--fluid">
+                                <div className="cmds-banner__icon">
+                                    <InfoIcon isActive={true} size="28" />
+                                </div>
+                                <div className="cmds-banner__content">
+                                    <h2 className="cmds-banner__heading">Your card has been saved</h2>
+                                    <div className="cmds-banner__text">
+                                        <p>Make sure you purchase a ticket for the lottery.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </Banner>
+                    )}
+
+                    <br /><br /><br />
+
+                    <Banner appearance="info">
+                        <div className="cmds-grid cmds-grid--fluid">
+                            <div className="cmds-banner__icon">
+                                <InfoIcon isActive={true} size="28" />
+                            </div>
+                            <div className="cmds-banner__content">
+                                <h2 className="cmds-banner__heading">Your card has been saved</h2>
+                            </div>
+                        </div>
+                    </Banner>
+
+                    <br /><br /><br />
+
+                    <Banner appearance="info">
+                        <div className="cmds-grid cmds-grid--fluid">
+                            <div className="cmds-banner__icon">
+                                <InfoIcon isActive={true} size="28" />
+                            </div>
+                            <div className="cmds-banner__content">
+                                <div className="cmds-banner__text">
+                                    <p>We have made a small authorization on your new card, but no funds were taken</p>
+                                </div>
+                            </div>
+                        </div>
+                    </Banner>
+                </React.Fragment>
+            )}
+        </BannerContainer>
     ))
     .add('success', () => (
         <BannerContainer>
@@ -147,8 +195,56 @@ storiesOf('Banner', module)
             )}
         </BannerContainer>
     ))
-    .add('normal', () => (
-        <Banner appearance="normal">
-            What is lottery?
-        </Banner>
+    .add('caution', () => (
+        <BannerContainer>
+            {({isActive, toggleActive}) => (
+                <React.Fragment>
+                    {isActive && (
+                        <Banner appearance="caution"
+                            toggleActive={toggleActive}
+                        >
+                            <div className="cmds-grid cmds-grid--fluid">
+                                <div className="cmds-banner__icon">
+                                    <CautionIcon isActive={true} size="28" />
+                                </div>
+                                <div className="cmds-banner__content">
+                                    <h2 className="cmds-banner__heading">Error</h2>
+                                    <div className="cmds-banner__text">
+                                        <p>Oh no, something has gone wrong.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </Banner>
+                    )}
+
+                    <br /><br /><br />
+
+                    <Banner appearance="caution">
+                        <div className="cmds-grid cmds-grid--fluid">
+                            <div className="cmds-banner__icon">
+                                <CautionIcon isActive={true} size="28" />
+                            </div>
+                            <div className="cmds-banner__content">
+                                <h2 className="cmds-banner__heading">Error.</h2>
+                            </div>
+                        </div>
+                    </Banner>
+
+                    <br /><br /><br />
+
+                    <Banner appearance="caution">
+                        <div className="cmds-grid cmds-grid--fluid">
+                            <div className="cmds-banner__icon">
+                                <CautionIcon isActive={true} size="28" />
+                            </div>
+                            <div className="cmds-banner__content">
+                                <div className="cmds-banner__text">
+                                    <p>Oh no, something has gone wrong.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </Banner>
+                </React.Fragment>
+            )}
+        </BannerContainer>
     ));

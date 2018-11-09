@@ -26,7 +26,7 @@ class Banner extends PureComponent {
         appearance: PropTypes.oneOf([
             'error',
             'info',
-            'normal',
+            'caution',
             'success',
         ]),
         /**
@@ -51,7 +51,7 @@ class Banner extends PureComponent {
             info: 'info',
             success: 'success',
             error: 'error',
-            normal: 'normal',
+            caution: 'caution',
         };
 
         const appearanceType = appearanceTypes[appearance];
