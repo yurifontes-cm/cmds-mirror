@@ -158,7 +158,7 @@ exports[`Icon should render CautionIcon 1`] = `
               id="caution-d"
             >
               <use
-                xlinkHref="#c"
+                xlinkHref="#caution-c"
               />
             </mask>
             <use
