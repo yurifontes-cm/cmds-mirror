@@ -119,6 +119,35 @@ const BannerExamples = () => (
                 </Banner>
             </div>
         </div>
+
+        <div>
+            <div className="doc-o-container">
+                <input className="c-codeblock-action"
+                    id="error"
+                    type="checkbox" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Caution banner</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="error">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Banner appearance="caution">
+    Oh no, something has gone wrong.
+</Banner>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Banner appearance="caution">
+                    Oh no, something has gone wrong.
+                </Banner>
+            </div>
+        </div>
     </React.Fragment>
 );
 

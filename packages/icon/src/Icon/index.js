@@ -15,7 +15,7 @@ class Icon extends PureComponent {
         /** String to describe the Icon */
         label: PropTypes.string,
         /** Allows you to choose one of the sizes: 8, 16, 24, 32, 64 for the Icon. */
-        size: PropTypes.oneOf(['8', '16', '24', '32', '64']),
+        size: PropTypes.oneOf(['8', '16', '24', '28', '32', '64']),
         /** SVG viewbox */
         viewBox: PropTypes.string,
         /** Custom SVG content for icon, optional. */

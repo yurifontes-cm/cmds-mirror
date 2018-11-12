@@ -1,24 +1,93 @@
 @import '~@cmds/css-internal/index';
 
 .cmds-banner {
-    border: 1px solid;
+    border: 1px solid transparent;
     border-radius: 3px;
-    padding: rem($cmds-g-spacing-small) rem($cmds-g-spacing);
+    padding: rem($cmds-g-spacing-large) rem($cmds-g-spacing-x-large);
+    position: relative;
+
+    &::before {
+        content: '';
+        height: 100%;
+        left: 0;
+        position: absolute;
+        top: 0;
+        width: rem(11);
+    }
+
+    svg {
+        display: block;
+    }
 }
 
 .cmds-banner--success {
-    background-color: $cmds-g-legacy-color-green-50;
-    border-color: $cmds-g-legacy-color-green-200;
-    color: $cmds-g-legacy-color-green-800;
+    border-color: $cmds-g-color-grey-300;
+
+    &::before {
+        background-color: $cmds-g-legacy-color-green-700;
+    }
 }
 
 .cmds-banner--info {
-    background-color: $cmds-g-color-grey-100;
-    border-color: $cmds-g-color-blue-100;
+    border-color: $cmds-g-color-grey-300;
+
+    &::before {
+        background-color: $cmds-g-color-blue-900;
+    }
 }
 
 .cmds-banner--error {
-    background-color: $cmds-g-color-red-50;
-    border-color: $cmds-g-color-red-200;
-    color: $cmds-g-color-red-800;
+    border-color: $cmds-g-color-grey-300;
+
+    &::before {
+        background-color: $cmds-g-color-red-600;
+    }
+}
+
+.cmds-banner--caution {
+    border-color: $cmds-g-color-grey-300;
+
+    &::before {
+        background-color: $cmds-g-color-orange-400;
+    }
+}
+
+.cmds-banner__content {
+    margin-top: 2px;
+    padding-left: rem($cmds-g-spacing-large);
+}
+
+.cmds-banner__heading {
+    font-size: rem($cmds-g-font-size-large);
+    font-weight: $cmds-g-font-weight-semi-bold;
+}
+
+.cmds-banner__text {
+    .cmds-banner__heading + & {
+        margin-top: rem($cmds-g-spacing-x-small);
+    }
+}
+
+.cmds-banner__close {
+    position: absolute;
+    right: rem(20);
+    top: rem(16);
+}
+
+.cmds-banner__icon {
+    .cmds-banner--success & {
+        color: $cmds-g-legacy-color-green-700;
+    }
+
+    .cmds-banner--error & {
+        color: $cmds-g-color-red-600;
+    }
+
+    .cmds-banner--info & {
+        color: $cmds-g-color-blue-900;
+    }
+
+    .cmds-banner--caution & {
+        color: $cmds-g-color-orange-400;
+    }
 }

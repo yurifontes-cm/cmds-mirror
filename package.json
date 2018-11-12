@@ -85,7 +85,7 @@
     "@cmds/css-internal": "^1.0.2",
     "@cmds/element-filter": "^1.0.0",
     "@cmds/form-hint": "^2.0.2",
-    "@cmds/icon": "^4.1.0",
+    "@cmds/icon": "^4.1.1",
     "@cmds/input": "^2.1.7",
     "@cmds/key-controls": "^1.1.0",
     "@cmds/select": "^3.2.2",
