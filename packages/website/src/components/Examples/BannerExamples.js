@@ -196,13 +196,13 @@ class BannerExamples extends PureComponent {
                 <div>
                     <div className="doc-o-container">
                         <input className="c-codeblock-action"
-                            id="error"
+                            id="caution"
                             type="checkbox" />
                         <div className="cmds-grid cmds-grid--v-center">
                             <h3 className="doc-h3">Caution banner</h3>
                             <div className="cmds-grid--split">
                                 <label className="c-codeblock-trigger"
-                                    htmlFor="error">
+                                    htmlFor="caution">
                                     ＜<span>⁄</span>＞
                                 </label>
                             </div>
