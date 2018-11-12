@@ -80,6 +80,7 @@
   },
   "dependencies": {
     "@cm-utils/is-nil": "^1.0.2",
+    "@cmds/banner": "^4.0.0",
     "@cmds/click-outside": "^2.0.2",
     "@cmds/css-global": "^7.7.0",
     "@cmds/css-internal": "^1.0.2",

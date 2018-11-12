@@ -1,3 +1,7 @@
+#### 4.0.0
+* Add Caution banner
+* Update Success, Info and Error banners
+
 #### 3.0.0
 * Banner spacing to match the case it originated from (Journeys)
 
