@@ -53,6 +53,16 @@ describe('Banner', () => {
         expect(bannerInfo.find('.cmds-banner--error').length).toEqual(1);
     });
 
+    it('should render the caution banner', () => {
+        const bannerInfo = mount(
+            <Banner appearance="caution">
+                <p>Campaign Monitor</p>
+            </Banner>
+        );
+
+        expect(bannerInfo.find('.cmds-banner--caution').length).toEqual(1);
+    });
+
 
     it('should not render a type we have not defined', () => {
         const bannerInfo = mount(
