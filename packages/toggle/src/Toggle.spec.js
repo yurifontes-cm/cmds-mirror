@@ -1,52 +1,67 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
-import { Toggle } from './Toggle';
-
-/**
- * TESTS
- * it should render correctly (snapshot)
- * it should accept checked
- * it should add the name to the checkbox
- * it should add the label to the toggle 
- */
+import {Toggle} from './Toggle';
 
 describe('Toggle', () => {
     it('should render the Toggle', () => {
-        const wrapper = shallow(
-            <Toggle name="bob" id="yep" inputName="journey-switch"/>
-        );
+        const wrapper = shallow(<Toggle id="yep"
+            name="bob" />);
 
         expect(wrapper).toMatchSnapshot();
     });
 
-    it('should trigger the onChange handler', () => {
+    it('should accept a label for the toggle', () => {
+        const wrapper = shallow(<Toggle label="hokay" id="yep"
+            name="bob" />);
 
+        expect(wrapper.find('.qa-toggle-legend').text()).toEqual('hokay');
+    });
+
+    it('should accept the checked attribute', () => {
+        const wrapper = shallow(<Toggle checked={true}
+            id="yep"
+            name="bob" />);
+
+        expect(wrapper.find('input[checked]').length).toEqual(1);
+    });
+
+    it('should trigger the onChange handler', () => {
         const testFn = jest.fn();
 
-        const wrapper = shallow(
-            <Toggle name="bob" id="yep" onChange={testFn} inputName="journey-switch"/>
-        );
+        const wrapper = shallow(<Toggle id="yep"
+            name="bob"
+            onChange={testFn} />);
 
         wrapper.find('.qa-input-yep').simulate('change', {});
 
         expect(testFn).toHaveBeenCalled();
+    });
 
+    it('should trigger the Click handler', () => {
+        const testFn = jest.fn();
+
+        const wrapper = shallow(<Toggle id="yep"
+            name="bob"
+            onClick={testFn} />);
+
+        wrapper.find('.qa-input-yep').simulate('click', {});
+
+        expect(testFn).toHaveBeenCalled();
     });
 
     it('should have extensible class name', () => {
-        const wrapper = shallow(
-            <Toggle className="hi" name="bob" id="yep" inputName="journey-switch"/>
-        );
+        const wrapper = shallow(<Toggle className="hi"
+            id="yep"
+            name="bob" />);
 
         expect(wrapper.find('.hi').length).toEqual(1);
     });
 
     it('should render a qa-hook', () => {
-        const wrapper = shallow(
-            <Toggle className="hi" name="bob" id="yep" inputName="journey-switch"/>
-        );
+        const wrapper = shallow(<Toggle className="hi"
+            id="yep"
+            name="bob" />);
 
         expect(wrapper.find('.qa-input-yep').length).toEqual(1);
     });
-
 });

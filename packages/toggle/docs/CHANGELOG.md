@@ -1,3 +1,8 @@
+#### 3.0.0
+* Remove: local state to manage aria label, instead tie it to checked attribute
+* Add: onClick handler to allow for a 'pending' state, when the toggle has clicked and needs to make a request.
+* Change: onChange no longer handles the checkbox internally, meaning its parent component will own the event which sets checked, removing the need for two sources of truth.
+
 #### 2.1.0
 * Add: onChange handler
 * Add: extensible className

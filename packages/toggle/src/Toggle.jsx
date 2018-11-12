@@ -23,56 +23,44 @@ class Toggle extends PureComponent {
         id: PropTypes.string,
         /** Adds a name to checkbox */
         name: PropTypes.string.isRequired,
+        /** On click event listener for the checkbox */
+        onClick: PropTypes.func,
         /** On change event listener for the checkbox */
         onChange: PropTypes.func,
         /** Adds a label of the toggle button */
-        title: PropTypes.string,
+        label: PropTypes.string,
     };
 
     static defaultProps = {
         id: uuid.v4(),
-    };
-
-    constructor() {
-        super();
-
-        this.state = {
-            inputAriaLabel: this.checked ? inputStates.On : inputStates.Off,
-        };
-    }
-
-    changeCheckboxState = event => {
-        const {onChange} = this.props;
-
-        onChange(event);
-
-        this.setState(() => {
-            return {
-                inputAriaLabel: this.state.inputAriaLabel === 'Off' ? inputStates.On : inputStates.Off,
-            };
-        });
+        onClick: () => {},
+        onChange: () => {},
     };
 
     render() {
-        const {children, className, checked, id, inputName, title, ...props} = this.props;
-        const {inputAriaLabel} = this.state;
+        const {className, onClick, onChange, checked, id, label, ...props} = this.props;
 
         const conditionalProps = {
             ...(!isNil(checked) ? {checked} : {}),
         };
 
         return (
-            <div className={classNames({
-                'c-toggle': true,
-            }, className)}>
+            <div
+                className={classNames(
+                    {
+                        'c-toggle': true,
+                    },
+                    className
+                )}
+            >
                 <fieldset>
                     <div className="c-toggle__container">
-                        <legend>{title}</legend>
+                        <legend className="qa-toggle-legend">{label}</legend>
                         <div className="c-toggle__box">
                             <input
                                 {...props}
                                 {...conditionalProps}
-                                aria-label={inputAriaLabel}
+                                aria-label={checked ? inputStates.On : inputStates.Off}
                                 className={classNames({
                                     'cmds-g-visuallyhidden': true,
                                     'c-toggle__checkbox': true,
@@ -80,10 +68,11 @@ class Toggle extends PureComponent {
                                 })}
                                 id={id}
                                 name={name}
-                                onChange={this.changeCheckboxState}
+                                onChange={onChange}
+                                onClick={onClick}
                                 type="checkbox"
                             />
-                            <label className="c-toggle__label"
+                            <label className="c-toggle__label qa-toggle-label"
                                 htmlFor={id}>
                                 <span className="c-toggle__text c-toggle__on">{inputStates.On}</span>
                                 <span className="c-toggle__text c-toggle__off">{inputStates.Off}</span>

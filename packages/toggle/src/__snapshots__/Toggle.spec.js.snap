@@ -8,7 +8,9 @@ exports[`Toggle should render the Toggle 1`] = `
     <div
       className="c-toggle__container"
     >
-      <legend />
+      <legend
+        className="qa-toggle-legend"
+      />
       <div
         className="c-toggle__box"
       >
@@ -18,10 +20,11 @@ exports[`Toggle should render the Toggle 1`] = `
           id="yep"
           name="nodejs"
           onChange={[Function]}
+          onClick={[Function]}
           type="checkbox"
         />
         <label
-          className="c-toggle__label"
+          className="c-toggle__label qa-toggle-label"
           htmlFor="yep"
         >
           <span
