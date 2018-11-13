@@ -8,7 +8,8 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/button",
     "storybook": "cd ../../ && npm run storybook button",
     "build-storybook": "build-storybook",
-    "start": "npm run storybook"
+    "start": "npm run storybook",
+    "release": "release-it"
   },
   "files": [
     "dist"
