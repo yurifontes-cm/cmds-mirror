@@ -1,3 +1,6 @@
+#### 6.2.0
+* Add 'full' to size prop, this gives the button a 100% width and aligns its text to the center.
+
 #### 6.1.0
 * Minor change: update the bg color of the secondary button for better visibility on focus.
 

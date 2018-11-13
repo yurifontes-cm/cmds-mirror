@@ -212,6 +212,18 @@ $cmds-button-icon-margin: 12;
 }
 
 /**
+ * Full size button.
+ */
+
+.cmds-button--full {
+    width: 100%;
+}
+
+.cmds-button--full .cmds-button__inner {
+    justify-content: center;
+}
+
+/**
  * Disabled state.
  *
  * 1. Needed for when a button is a link as a link doesn't have a `disabled`

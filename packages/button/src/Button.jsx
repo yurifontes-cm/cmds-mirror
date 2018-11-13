@@ -35,7 +35,7 @@ class Button extends PureComponent {
         /** Display an icon only */
         isIconOnly: PropTypes.bool,
         /** Add a size of the button. */
-        size: PropTypes.oneOf(['small', 'large']),
+        size: PropTypes.oneOf(['small', 'large', 'full']),
         /** Add target attribute to a link within the button component, if a href prop is provided. */
         target: PropTypes.string,
     };

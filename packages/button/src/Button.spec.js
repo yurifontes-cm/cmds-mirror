@@ -75,6 +75,13 @@ describe('Button component', () => {
         expect(wrapper.find('.cmds-button--none').length).toEqual(1);
     });
 
+    it('should render `cmds-button--full` class', () => {
+        const wrapper = shallow(<Button size="full">Button</Button>);
+
+        expect(wrapper.find('.cmds-button--full').length).toEqual(1);
+    });
+
+
     it('should render `disabled` attribute when a `<button>` element', () => {
         const wrapper = shallow(<Button isDisabled={true}>Button</Button>);
 
