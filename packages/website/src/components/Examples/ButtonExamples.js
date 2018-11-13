@@ -20,9 +20,7 @@ const ButtonExamples = () => (
                     </div>
                 </div>
                 <div className="c-codeblock-target">
-                    <CodeBlock>
-                        {'<Button>Hello Button</Button>'}
-                    </CodeBlock>
+                    <CodeBlock>{'<Button>Hello Button</Button>'}</CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
@@ -45,9 +43,7 @@ const ButtonExamples = () => (
                     </div>
                 </div>
                 <div className="c-codeblock-target">
-                    <CodeBlock>
-                        {'<Button appearance="primary">Primary button</Button>'}
-                    </CodeBlock>
+                    <CodeBlock>{'<Button appearance="primary">Primary button</Button>'}</CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
@@ -70,9 +66,7 @@ const ButtonExamples = () => (
                     </div>
                 </div>
                 <div className="c-codeblock-target">
-                    <CodeBlock>
-                        {'<Button appearance="secondary">This is another button</Button>'}
-                    </CodeBlock>
+                    <CodeBlock>{'<Button appearance="secondary">This is another button</Button>'}</CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
@@ -95,9 +89,7 @@ const ButtonExamples = () => (
                     </div>
                 </div>
                 <div className="c-codeblock-target">
-                    <CodeBlock>
-                        {'<Button appearance="danger">Adequate warning</Button>'}
-                    </CodeBlock>
+                    <CodeBlock>{'<Button appearance="danger">Adequate warning</Button>'}</CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
@@ -131,8 +123,7 @@ const ButtonExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <Button href="http://campaignmonitor.com"
-                    isDisabled={true}
-                >
+                    isDisabled={true}>
                     Disabled button
                 </Button>
             </div>
@@ -164,8 +155,7 @@ const ButtonExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <Button appearance="primary"
-                    href="http://campaignmonitor.com"
-                >
+                    href="http://campaignmonitor.com">
                     Campaign Monitor
                 </Button>
             </div>
@@ -199,8 +189,7 @@ const ButtonExamples = () => (
             <div className="cmds-grid--doc">
                 <Button appearance="primary"
                     href="http://campaignmonitor.com"
-                    target="_blank"
-                >
+                    target="_blank">
                     Campaign Monitor
                 </Button>
             </div>
@@ -283,9 +272,7 @@ const ButtonExamples = () => (
                     </div>
                 </div>
                 <div className="c-codeblock-target">
-                    <CodeBlock>
-                        {'<Button appearance="link">Hello Button</Button>'}
-                    </CodeBlock>
+                    <CodeBlock>{'<Button appearance="link">Hello Button</Button>'}</CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
@@ -308,13 +295,37 @@ const ButtonExamples = () => (
                     </div>
                 </div>
                 <div className="c-codeblock-target">
-                    <CodeBlock>
-                        {'<Button appearance="link-secondary">Hello Button</Button>'}
-                    </CodeBlock>
+                    <CodeBlock>{'<Button appearance="link-secondary">Hello Button</Button>'}</CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
                 <Button appearance="link-secondary">Hello Button</Button>
+            </div>
+        </div>
+
+        <div>
+            <div className="doc-o-container">
+                <input className="c-codeblock-action"
+                    id="btn-primary-size-full"
+                    type="checkbox" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Primary button full size</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="btn-primary-size-full">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>{'<Button appearance="primary" size="full">Primary button full size</Button>'}</CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Button appearance="primary"
+                    size="full">
+                    Primary button full size
+                </Button>
             </div>
         </div>
     </Fragment>
