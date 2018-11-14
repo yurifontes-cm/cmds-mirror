@@ -8,6 +8,8 @@
 
     &::before {
         content: '';
+        border-top-left-radius: 3px;
+        border-bottom-left-radius: 3px;
         height: 100%;
         left: 0;
         position: absolute;

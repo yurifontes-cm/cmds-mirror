@@ -28,7 +28,7 @@
   },
   "peerDependencies": {
     "react": "^16.3.2",
-    "@cmds/icon": ">=3.5.1"
+    "@cmds/icon": ">=4.1.1"
   },
   "devDependencies": {
     "jest": "^22.4.2"

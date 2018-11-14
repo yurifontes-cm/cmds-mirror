@@ -1,5 +1,8 @@
+#### 5.0.0
+* Update: Change the component markup to make it easier to use.
+
 #### 4.0.0
-* Change: extract CMDS button peer dependency to prevent css overlap
+* Change: Extract CMDS button peer dependency to prevent css overlap
 
 #### 3.0.0
 * Remove: Focus Trap from Modal - due to stability issues around Focus trap and its interaction with Insights, we will restore this when we can garauntee there aren't major side effects

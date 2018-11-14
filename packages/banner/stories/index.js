@@ -42,48 +42,23 @@ storiesOf('Banner', module)
                 <React.Fragment>
                     {isActive && (
                         <Banner appearance="info"
+                            heading="Your card has been saved"
                             toggleActive={toggleActive}
                         >
-                            <div className="cmds-grid cmds-grid--fluid">
-                                <div className="cmds-banner__icon">
-                                    <InfoIcon isActive={true} size="28" />
-                                </div>
-                                <div className="cmds-banner__content">
-                                    <h2 className="cmds-banner__heading">Your card has been saved</h2>
-                                    <div className="cmds-banner__text">
-                                        <p>Make sure you purchase a ticket for the lottery.</p>
-                                    </div>
-                                </div>
-                            </div>
+                            <p>Make sure you purchase a ticket for the lottery.</p>
                         </Banner>
                     )}
 
                     <br /><br /><br />
 
-                    <Banner appearance="info">
-                        <div className="cmds-grid cmds-grid--fluid">
-                            <div className="cmds-banner__icon">
-                                <InfoIcon isActive={true} size="28" />
-                            </div>
-                            <div className="cmds-banner__content">
-                                <h2 className="cmds-banner__heading">Your card has been saved</h2>
-                            </div>
-                        </div>
-                    </Banner>
+                    <Banner appearance="info"
+                        heading="Your card has been saved"
+                    />
 
                     <br /><br /><br />
 
                     <Banner appearance="info">
-                        <div className="cmds-grid cmds-grid--fluid">
-                            <div className="cmds-banner__icon">
-                                <InfoIcon isActive={true} size="28" />
-                            </div>
-                            <div className="cmds-banner__content">
-                                <div className="cmds-banner__text">
-                                    <p>We have made a small authorization on your new card, but no funds were taken</p>
-                                </div>
-                            </div>
-                        </div>
+                        <p>We have made a small authorization on your new card, but no funds were taken</p>
                     </Banner>
                 </React.Fragment>
             )}
@@ -95,48 +70,23 @@ storiesOf('Banner', module)
                 <React.Fragment>
                     {isActive && (
                         <Banner appearance="success"
+                            heading="Your card has been saved"
                             toggleActive={toggleActive}
                         >
-                            <div className="cmds-grid cmds-grid--fluid">
-                                <div className="cmds-banner__icon">
-                                    <TickIcon isActive={true} size="28" />
-                                </div>
-                                <div className="cmds-banner__content">
-                                    <h2 className="cmds-banner__heading">Your card has been saved</h2>
-                                    <div className="cmds-banner__text">
-                                        <p>We have made a small authorization on your new card, but no funds were taken</p>
-                                    </div>
-                                </div>
-                            </div>
+                            <p>We have made a small authorization on your new card, but no funds were taken</p>
                         </Banner>
                     )}
 
                     <br /><br /><br />
 
-                    <Banner appearance="success">
-                        <div className="cmds-grid cmds-grid--fluid">
-                            <div className="cmds-banner__icon">
-                                <TickIcon isActive={true} size="28" />
-                            </div>
-                            <div className="cmds-banner__content">
-                                <h2 className="cmds-banner__heading">Your card has been saved</h2>
-                            </div>
-                        </div>
-                    </Banner>
+                    <Banner appearance="success"
+                        heading="Your card has been saved"
+                    />
 
                     <br /><br /><br />
 
                     <Banner appearance="success">
-                        <div className="cmds-grid cmds-grid--fluid">
-                            <div className="cmds-banner__icon">
-                                <TickIcon isActive={true} size="28" />
-                            </div>
-                            <div className="cmds-banner__content">
-                                <div className="cmds-banner__text">
-                                    <p>We have made a small authorization on your new card, but no funds were taken</p>
-                                </div>
-                            </div>
-                        </div>
+                        <p>We have made a small authorization on your new card, but no funds were taken</p>
                     </Banner>
                 </React.Fragment>
             )}
@@ -148,48 +98,23 @@ storiesOf('Banner', module)
                 <React.Fragment>
                     {isActive && (
                         <Banner appearance="error"
+                            heading="Error"
                             toggleActive={toggleActive}
                         >
-                            <div className="cmds-grid cmds-grid--fluid">
-                                <div className="cmds-banner__icon">
-                                    <CloseCircleIcon isActive={true} size="28" />
-                                </div>
-                                <div className="cmds-banner__content">
-                                    <h2 className="cmds-banner__heading">Error</h2>
-                                    <div className="cmds-banner__text">
-                                        <p>Oh no, something has gone wrong.</p>
-                                    </div>
-                                </div>
-                            </div>
+                            <p>Oh no, something has gone wrong.</p>
                         </Banner>
                     )}
 
                     <br /><br /><br />
 
-                    <Banner appearance="error">
-                        <div className="cmds-grid cmds-grid--fluid">
-                            <div className="cmds-banner__icon">
-                                <CloseCircleIcon isActive={true} size="28" />
-                            </div>
-                            <div className="cmds-banner__content">
-                                <h2 className="cmds-banner__heading">Error.</h2>
-                            </div>
-                        </div>
-                    </Banner>
+                    <Banner appearance="error"
+                        heading="Error"
+                    />
 
                     <br /><br /><br />
 
                     <Banner appearance="error">
-                        <div className="cmds-grid cmds-grid--fluid">
-                            <div className="cmds-banner__icon">
-                                <CloseCircleIcon isActive={true} size="28" />
-                            </div>
-                            <div className="cmds-banner__content">
-                                <div className="cmds-banner__text">
-                                    <p>Oh no, something has gone wrong.</p>
-                                </div>
-                            </div>
-                        </div>
+                        <p>Oh no, something has gone wrong.</p>
                     </Banner>
                 </React.Fragment>
             )}
@@ -201,48 +126,23 @@ storiesOf('Banner', module)
                 <React.Fragment>
                     {isActive && (
                         <Banner appearance="caution"
+                            heading="Error"
                             toggleActive={toggleActive}
                         >
-                            <div className="cmds-grid cmds-grid--fluid">
-                                <div className="cmds-banner__icon">
-                                    <CautionIcon isActive={true} size="28" />
-                                </div>
-                                <div className="cmds-banner__content">
-                                    <h2 className="cmds-banner__heading">Error</h2>
-                                    <div className="cmds-banner__text">
-                                        <p>Oh no, something has gone wrong.</p>
-                                    </div>
-                                </div>
-                            </div>
+                            <p>Oh no, something has gone wrong.</p>
                         </Banner>
                     )}
 
                     <br /><br /><br />
 
-                    <Banner appearance="caution">
-                        <div className="cmds-grid cmds-grid--fluid">
-                            <div className="cmds-banner__icon">
-                                <CautionIcon isActive={true} size="28" />
-                            </div>
-                            <div className="cmds-banner__content">
-                                <h2 className="cmds-banner__heading">Error.</h2>
-                            </div>
-                        </div>
-                    </Banner>
+                    <Banner appearance="caution"
+                        heading="Error"
+                    />
 
                     <br /><br /><br />
 
                     <Banner appearance="caution">
-                        <div className="cmds-grid cmds-grid--fluid">
-                            <div className="cmds-banner__icon">
-                                <CautionIcon isActive={true} size="28" />
-                            </div>
-                            <div className="cmds-banner__content">
-                                <div className="cmds-banner__text">
-                                    <p>Oh no, something has gone wrong.</p>
-                                </div>
-                            </div>
-                        </div>
+                        <p>Oh no, something has gone wrong.</p>
                     </Banner>
                 </React.Fragment>
             )}
