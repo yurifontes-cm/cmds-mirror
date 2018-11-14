@@ -6,9 +6,21 @@ exports[`Banner should render 1`] = `
     className="cmds-banner"
     role="alert"
   >
-    <p>
-      Campaign Monitor
-    </p>
+    <div
+      className="cmds-grid cmds-grid--fluid"
+    >
+      <div
+        className="cmds-banner__content"
+      >
+        <div
+          className="cmds-banner__text"
+        >
+          <p>
+            Campaign Monitor
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
 </Banner>
 `;
