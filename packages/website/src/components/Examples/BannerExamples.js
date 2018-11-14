@@ -1,6 +1,5 @@
 import React, {PureComponent} from 'react';
 import {Banner} from '@cmds/banner';
-import {CautionIcon, CloseCircleIcon, InfoIcon, TickIcon} from '@cmds/icon';
 import {CodeBlock} from '~components/CodeBlock';
 /* eslint-disable max-len */
 class BannerExamples extends PureComponent {
