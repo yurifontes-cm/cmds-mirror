@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import {CautionIcon, CloseCircleIcon, InfoIcon, TickIcon} from '@cmds/icon';
 import './Banner.scss';
 
 /**
@@ -34,6 +35,10 @@ class Banner extends PureComponent {
          */
         children: PropTypes.node.isRequired,
         /**
+         * Heading.
+         */
+        heading: PropTypes.string,
+        /**
          * Requires to set this function in the parent component.
          */
         toggleActive: PropTypes.func.isRequired,
@@ -44,6 +49,7 @@ class Banner extends PureComponent {
             appearance,
             children,
             className,
+            heading,
             toggleActive,
         } = this.props;
 
@@ -61,12 +67,39 @@ class Banner extends PureComponent {
             [`cmds-banner--${appearanceType}`]: appearanceType,
         }, className);
 
+        const iconAppearanceTypes = {
+            info: InfoIcon,
+            success: TickIcon,
+            error: CloseCircleIcon,
+            caution: CautionIcon,
+        };
+
+        const AppearanceIcon = iconAppearanceTypes[appearance] || InfoIcon;
+
         return (
             <div
                 className={classList}
                 role="alert"
             >
-                {children}
+                <div className="cmds-grid cmds-grid--fluid">
+                    {appearanceType && (
+                        <div className="cmds-banner__icon">
+                            <AppearanceIcon isActive={true}
+                                size="28"
+                            />
+                        </div>
+                    )}
+                    <div className="cmds-banner__content">
+                        {heading && (
+                            <h2 className="cmds-banner__heading">{heading}</h2>
+                        )}
+                        {children && (
+                            <div className="cmds-banner__text">
+                                {children}
+                            </div>
+                        )}
+                    </div>
+                </div>
                 {toggleActive && (
                     <button className="cmds-banner__close"
                         onClick={toggleActive}

@@ -64,38 +64,18 @@ class BannerExamples extends PureComponent {
                         <div className="c-codeblock-target">
                             <CodeBlock>
                                 {`<Banner appearance="info"
-            toggleActive={toggleActive}
-        >
-            <div className="cmds-grid cmds-grid--fluid">
-                <div className="cmds-banner__icon">
-                    <InfoIcon isActive={true} size="28" />
-                </div>
-                <div className="cmds-banner__content">
-                    <h2 className="cmds-banner__heading">Your card has been saved</h2>
-                    <div className="cmds-banner__text">
-                        <p>Make sure you purchase a ticket for the lottery.</p>
-                    </div>
-                </div>
-            </div>
-        </Banner>`}
+    heading="Your card has been saved"
+>
+    <p>Make sure you purchase a ticket for the lottery.</p>
+</Banner>`}
                             </CodeBlock>
                         </div>
                     </div>
                     <div className="cmds-grid--doc">
-                        <Banner appearance="info">
-                            <div className="cmds-grid cmds-grid--fluid">
-                                <div className="cmds-banner__icon">
-                                    <InfoIcon isActive={true}
-                                        size="28"
-                                    />
-                                </div>
-                                <div className="cmds-banner__content">
-                                    <h2 className="cmds-banner__heading">Your card has been saved</h2>
-                                    <div className="cmds-banner__text">
-                                        <p>Make sure you purchase a ticket for the lottery.</p>
-                                    </div>
-                                </div>
-                            </div>
+                        <Banner appearance="info"
+                            heading="Your card has been saved"
+                        >
+                            <p>Make sure you purchase a ticket for the lottery.</p>
                         </Banner>
                     </div>
                 </div>
@@ -116,31 +96,16 @@ class BannerExamples extends PureComponent {
                         </div>
                         <div className="c-codeblock-target">
                             <CodeBlock>
-                                {`<Banner appearance="success">
-            <div className="cmds-grid cmds-grid--fluid">
-                <div className="cmds-banner__icon">
-                    <TickIcon isActive={true} size="28" />
-                </div>
-                <div className="cmds-banner__content">
-                    <h2 className="cmds-banner__heading">Your card has been saved</h2>
-                </div>
-            </div>
-        </Banner>`}
+                                {`<Banner appearance="success"
+    heading="Your card has been saved"
+/>`}
                             </CodeBlock>
                         </div>
                     </div>
                     <div className="cmds-grid--doc">
-                        <Banner appearance="success">
-                            <div className="cmds-grid cmds-grid--fluid">
-                                <div className="cmds-banner__icon">
-                                    <TickIcon isActive={true}
-                                        size="28" />
-                                </div>
-                                <div className="cmds-banner__content">
-                                    <h2 className="cmds-banner__heading">Your card has been saved</h2>
-                                </div>
-                            </div>
-                        </Banner>
+                        <Banner appearance="success"
+                            heading="Your card has been saved"
+                        />
                     </div>
                 </div>
 
@@ -161,34 +126,14 @@ class BannerExamples extends PureComponent {
                         <div className="c-codeblock-target">
                             <CodeBlock>
                                 {`<Banner appearance="error">
-            <div className="cmds-grid cmds-grid--fluid">
-                <div className="cmds-banner__icon">
-                    <CloseCircleIcon isActive={true} size="28" />
-                </div>
-                <div className="cmds-banner__content">
-                    <div className="cmds-banner__text">
-                        <p>Oh no, something has gone wrong.</p>
-                    </div>
-                </div>
-            </div>
-        </Banner>`}
+    <p>Oh no, something has gone wrong.</p>
+</Banner>`}
                             </CodeBlock>
                         </div>
                     </div>
                     <div className="cmds-grid--doc">
                         <Banner appearance="error">
-                            <div className="cmds-grid cmds-grid--fluid">
-                                <div className="cmds-banner__icon">
-                                    <CloseCircleIcon isActive={true}
-                                        size="28"
-                                    />
-                                </div>
-                                <div className="cmds-banner__content">
-                                    <div className="cmds-banner__text">
-                                        <p>Oh no, something has gone wrong.</p>
-                                    </div>
-                                </div>
-                            </div>
+                            <p>Oh no, something has gone wrong.</p>
                         </Banner>
                     </div>
                 </div>
@@ -210,40 +155,21 @@ class BannerExamples extends PureComponent {
                         <div className="c-codeblock-target">
                             <CodeBlock>
                                 {`<Banner appearance="caution"
-            toggleActive={toggleActive}
-        >
-            <div className="cmds-grid cmds-grid--fluid">
-                <div className="cmds-banner__icon">
-                    <CautionIcon isActive={true} size="28" />
-                </div>
-                <div className="cmds-banner__content">
-                    <h2 className="cmds-banner__heading">Error</h2>
-                    <div className="cmds-banner__text">
-                        <p>Oh no, something has gone wrong.</p>
-                    </div>
-                </div>
-            </div>
-        </Banner>`}
+    heading="Error"
+    toggleActive={this.toggleActive}
+>
+    <p>Oh no, something has gone wrong.</p>
+</Banner>`}
                             </CodeBlock>
                         </div>
                     </div>
                     <div className="cmds-grid--doc">
                         {this.state.isActive && (
                             <Banner appearance="caution"
+                                heading="Error"
                                 toggleActive={this.toggleActive}
                             >
-                                <div className="cmds-grid cmds-grid--fluid">
-                                    <div className="cmds-banner__icon">
-                                        <CautionIcon isActive={true}
-                                            size="28" />
-                                    </div>
-                                    <div className="cmds-banner__content">
-                                        <h2 className="cmds-banner__heading">Error</h2>
-                                        <div className="cmds-banner__text">
-                                            <p>Oh no, something has gone wrong.</p>
-                                        </div>
-                                    </div>
-                                </div>
+                                <p>Oh no, something has gone wrong.</p>
                             </Banner>
                         )}
                     </div>
