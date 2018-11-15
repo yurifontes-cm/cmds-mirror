@@ -77,6 +77,8 @@
 }
 
 .cmds-banner__icon {
+    min-width: rem(28);
+
     .cmds-banner--success & {
         color: $cmds-g-legacy-color-green-700;
     }
