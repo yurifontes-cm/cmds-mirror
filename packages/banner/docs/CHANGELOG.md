@@ -1,3 +1,9 @@
+#### 5.0.2
+* Fix the icon size having min-width so it will always have a proper size.
+
+#### 5.0.0
+* Update the markup to make it eaiser for engineers to implement.
+
 #### 4.0.0
 * Add Caution banner
 * Update Success, Info and Error banners
