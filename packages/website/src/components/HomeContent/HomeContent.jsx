@@ -6,7 +6,7 @@ const HomeContent = () => {
             <div className="doc-o-container doc-o-paragraph">
                 <h1 className="doc-h1">CMDS</h1>
                 <p>
-                    <strong>CMDS</strong> stands for Campaign Monitor Design Systems built with 💙.
+                    <strong>CMDS</strong> stands for the Campaign Monitor Design System, built with 💙.
                     CMDS is also the name of the Campaign Monitor component library.
                 </p>
 
@@ -15,23 +15,24 @@ const HomeContent = () => {
                     To learn how to get CMDS into your projects, check out the{' '}
                     <a href="https://git.campmon.com/CMDS/cmds"
                         target="_blank">
-                        instruction here
+                        instructions here
                     </a>.
                 </p>
                 <p>
-                    To start with CMDS Blueprint, check out the{' '}
-                    <a href="https://git.campmon.com/CMDS/blueprints/tree/master/packages/react-app"
+                    To start with the CMDS blueprint (includes recommended build tooling for a modern web app), check out the{' '}
+                    <a href="https://git.campmon.com/CMDS/cm-tools/tree/master/packages/blueprint-react-app"
                         target="_blank">
-                        instruction here
+                        instructions here
                     </a>.
                 </p>
 
                 <h2 className="doc-h2">Getting involved</h2>
                 <p>
-                    We welcome issue and code contributions. Please start by joining our slack channel{' '}
+                    We welcome issue and code contributions. Please start by joining our Slack channel{', '}
                     <strong>
-                        <em>#ui-cm</em>
-                    </strong>
+                        #ui-cm
+                    </strong>, and contributing on the <a href="https://git.campmon.com/CMDS/cmds"
+                        target="_blank">internal Github repository</a>.
                 </p>
             </div>
         </div>
