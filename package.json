@@ -6,10 +6,10 @@
   "scripts": {
     "coverage": "npm run lint && cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand && cd ./packages/css-global && npm run test",
-    "prepub": "./scripts/prepub.sh",
+    "prepub": "cross-env-shell ./scripts/prepub.sh",
     "preview": "npm run audit && ./scripts/preview.sh",
-    "prepub:css": "./scripts/prepubcss.sh",
-    "storybook": "./scripts/storybook.sh",
+    "prepub:css": "cross-env-shell ./scripts/prepubcss.sh",
+    "storybook": "cross-env-shell ./scripts/storybook.sh",
     "generate": "node ./scripts/generate.js",
     "help": "node ./scripts/help.js",
     "lint": "eslint --ext .jsx,.js packages/ --quiet",
