@@ -4,7 +4,7 @@
   "description": "",
   "main": "dist",
   "scripts": {
-    "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/activity-gauge",
     "storybook": "cd ../../ && npm run storybook activity-gauge",
     "build-storybook": "build-storybook",
@@ -28,6 +28,7 @@
     "@cmds/divider": "^1.0.0",
     "@cmds/status-badge": "^2.2.0",
     "@cmds/tooltip": "^2.1.1",
+    "cross-env": "^5.2.0",
     "prop-types": "^15.6.2"
   },
   "peerDependencies": {

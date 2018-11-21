@@ -10,6 +10,7 @@ logs
 npm-debug.log*
 lerna_debug.log*
 proxyrep.config.js
+yarn.lock
 
 # Packages specific
 packages/website/src/docs.js
