@@ -4,7 +4,7 @@
   "description": "",
   "main": "dist",
   "scripts": {
-    "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/search",
     "storybook": "cd ../../ && npm run storybook search",
     "build-storybook": "build-storybook",
