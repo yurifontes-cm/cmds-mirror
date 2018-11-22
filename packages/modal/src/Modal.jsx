@@ -6,7 +6,8 @@ import './Modal.scss';
 import {Button} from '@cmds/button';
 
 // eslint-disable-next-line max-len
-const closeSVGPath = 'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
+const closeSVGPath =
+    'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
 
 /**
  * A secondary window with information that catches the attention of the user and temporarily covers the content of the page,
@@ -38,7 +39,7 @@ class Modal extends PureComponent {
         onOpen: PropTypes.func,
         /** Decides the CSS position value for overlay */
         position: PropTypes.oneOf(['fixed', 'absolute']),
-        /** Requires to set this function in the parent component. */
+        /** A hook to fire when the close button is clicked. */
         toggleActive: PropTypes.func.isRequired,
         /**
          * Sets the width of the modal. Provide a pixel value and it will be converted to rem value automatically.
@@ -56,33 +57,37 @@ class Modal extends PureComponent {
     };
 
     componentDidMount() {
-        if (this.props.position === 'absolute') {
+        const {onOpen, position} = this.props;
+
+        if (position === 'absolute') {
             document.querySelector('body').style.overflow = 'hidden';
         }
 
         document.addEventListener('keydown', this.escModal, false);
 
-        this.props.onOpen();
+        onOpen();
     }
 
     componentWillUnmount() {
-        if (this.props.position === 'absolute') {
+        const {position} = this.props;
+
+        if (position === 'absolute') {
             document.querySelector('body').style.overflow = 'visible';
         }
 
         document.removeEventListener('keydown', this.escModal, false);
     }
 
-    escModal = e => {
+    escModal = event => {
         const {toggleActive} = this.props;
 
-        e.stopPropagation();
+        event.stopPropagation();
 
         if (!this.props.closeButton) {
             return;
         }
 
-        if (e.key === 'Esc' || e.key === 'Escape') {
+        if (event.key === 'Esc' || event.key === 'Escape') {
             toggleActive();
         }
     };
@@ -150,8 +155,7 @@ class Modal extends PureComponent {
                                     viewBox="0 0 24 24"
                                     width="24">
                                     <path d={closeSVGPath}
-                                        fill="currentColor"
-                                    />
+                                        fill="currentColor" />
                                 </svg>
                             </button>
                         )}
@@ -160,17 +164,24 @@ class Modal extends PureComponent {
                     <div className="cmds-modal__content">{children}</div>
 
                     <footer className="cmds-modal__footer">
-                        {actions.map((action, index) => (
-                            <span key={index}>
-                                {Boolean(index) && <span className="cmds-modal__or">or</span>}
-                                <Button appearance={action.appearance}
-                                    className="cmds-modal__btn"
-                                    key={index}
-                                    onClick={action.onClick}>
-                                    {action.text}
-                                </Button>
-                            </span>
-                        ))}
+                        {actions.map((action, index) => {
+                            const {appearance, text, onClick, ...actionProps} = action;
+
+                            return (
+                                <span className="cmds-modal__action"
+                                    key={index}>
+                                    <Button
+                                        {...actionProps}
+                                        appearance={appearance}
+                                        className="cmds-modal__btn"
+                                        key={index}
+                                        onClick={onClick}
+                                    >
+                                        {text}
+                                    </Button>
+                                </span>
+                            );
+                        })}
                     </footer>
 
                     {footerText && <p className="cmds-modal__footer-text">{footerText}</p>}

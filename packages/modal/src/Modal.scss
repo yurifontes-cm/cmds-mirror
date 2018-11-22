@@ -40,6 +40,10 @@
     z-index: $cmds-g-layer-8;
 }
 
+.cmds-modal__action + .cmds-modal__action {
+    margin-left: rem($cmds-g-spacing);
+}
+
 .cmds-modal__header {
     @extend %cmds-modal-padding-side;
     padding-bottom: rem($cmds-g-spacing-x-large);
@@ -80,7 +84,6 @@
 
 .cmds-modal__btn:not(.cmds-button--link) {
     font-weight: $cmds-g-font-weight-normal;
-    letter-spacing: rem(1);
 }
 
 .cmds-modal__or {
