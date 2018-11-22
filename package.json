@@ -176,7 +176,7 @@
     "jest-puppeteer": "^3.2.1",
     "np": "^3.0.4",
     "puppeteer": "^1.5.0",
-    "release-it": "^7.6.2",
+    "release-it": "^7.6.3",
     "styled-components": "^3.3.2",
     "syncpack": "^2.0.1"
   }
