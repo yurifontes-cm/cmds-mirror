@@ -1,6 +1,6 @@
 {
   "name": "@cmds/cm-header",
-  "version": "3.0.4",
+  "version": "4.0.0",
   "description": "",
   "main": "dist",
   "scripts": {
