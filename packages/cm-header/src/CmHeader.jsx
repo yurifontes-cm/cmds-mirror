@@ -57,7 +57,7 @@ class CmHeader extends Component {
             setupguide: false,
         },
         siteName: 'Site',
-        theme: 'blue',
+        theme: 'purple',
     };
 
     render() {
