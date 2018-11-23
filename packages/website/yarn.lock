@@ -98,10 +98,10 @@
   dependencies:
     "@cmds/css-internal" "*"
 
-"@cmds/css-global@^7.8.0":
-  version "7.8.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-7.8.0.tgz#e7ef047d553ab134542ee4728d609a34562b7ace"
-  integrity sha512-agMwhqheOic8OKVpn4ZJmf5L137F60zpmfcftKBUFEqENCEIEvz+9MrTmI7rKXcxI0gARp+Bdjo0FJJQ+ZFADg==
+"@cmds/css-global@^8.0.0":
+  version "8.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/css-global/-/css-global-8.0.0.tgz#10e5dc1b3300e958236035a4ecc9899eb16901d9"
+  integrity sha512-aw0zu7FBxD4Bxj8sBPIT6a2S0NJb2mkynNyy9iV6wiPvX59PQzZBOgfI/xpYD42I9EdS6/J6ealILZThoKJfXg==
   dependencies:
     "@cmds/css-internal" "*"
 
@@ -190,10 +190,10 @@
     "@cmds/css-internal" "*"
     prop-types "^15.6.0"
 
-"@cmds/modal@^4.0.0":
-  version "4.0.3"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/modal/-/modal-4.0.3.tgz#fc5deadf0923cb0545b8e7c7b5fc446146971844"
-  integrity sha512-AhmrtN4pkV2uw3sZeRYE9c4cRbk1Mwy1WbfCJgn0ZHYlJkvL1ImZIyCufL4yn413x2ungQvcCS7fpXy9qJQihQ==
+"@cmds/modal@^4.1.0":
+  version "4.1.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/modal/-/modal-4.1.0.tgz#1a2b57d0be9da297305dc9c200a774390640aa64"
+  integrity sha512-UJlXwLhXjhy7yqa7Yr0tzyJJS98iBdaPzfIlUgJCM0LsXciJ4+hHZWELs/Xg8R/ksZQPoNHrlfB67SFdoXgQYQ==
   dependencies:
     prop-types "^15.6.1"
     react-focus-trap "^2.5.0"
