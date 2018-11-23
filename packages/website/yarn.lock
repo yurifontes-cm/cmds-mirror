@@ -136,10 +136,10 @@
     "@cmds/css-internal" "*"
     prop-types "^15.6.0"
 
-"@cmds/edit-inline@^4.0.1":
-  version "4.0.1"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/edit-inline/-/edit-inline-4.0.1.tgz#47b65ce2a3e0ad655aa0b1670e02d3cce0f9210b"
-  integrity sha512-iS1Dmn8Tdb5NlmodBbyviC3KOLszdw+N0ZzOY4Oik9hfBKK63E/Sq6rZwr5rmJphI44d3lA8tXhaDHR3J390Vg==
+"@cmds/edit-inline@^4.1.0":
+  version "4.1.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/edit-inline/-/edit-inline-4.1.0.tgz#d821d4b35b2f15cf510009f501e3bcfe45c86b01"
+  integrity sha512-nrLsHnbuhfx0+P5kCmRVy/YRPnxuBMGyTsArlXPcj3Vmx+SUzjWqVK+3IDbr/cwutht/AcHEarB6584NRB2YqA==
   dependencies:
     "@cm-utils/react-click-outside" "^1.0.0"
 
@@ -283,7 +283,7 @@
     "@cmds/css-internal" "*"
     prop-types "^15.6.0"
 
-"@cmds/toggle@^2.0.1":
+"@cmds/toggle@^2.0.4":
   version "2.0.4"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/toggle/-/toggle-2.0.4.tgz#9101bd7de9aa17a1b8a3809f7ddc4a0080407e7e"
   integrity sha512-54uvAOXUEwZLdaLuc3TxccRyLN7xFNLwFjQbOMDZzLyT3qfMkozbh8viOqtwibUXHhP3fYJYf7gVtTieRKtpCQ==

@@ -52,7 +52,7 @@
     "@cmds/table": "^2.2.0",
     "@cmds/textarea": "^3.0.0",
     "@cmds/toast": "^1.0.0",
-    "@cmds/toggle": "^2.0.1",
+    "@cmds/toggle": "^2.0.4",
     "@cmds/tooltip": "^2.1.1",
     "@cmds/typeahead": "^3.0.0",
     "babel-core": "^6.26.3",
