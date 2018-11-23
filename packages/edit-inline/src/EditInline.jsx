@@ -62,6 +62,9 @@ class EditInline extends PureComponent {
         const {key} = e;
 
         switch (key) {
+            case 'Enter': {
+                return onCancelEditable();
+            }
             case 'Escape': {
                 return onCancelEditable();
             }
@@ -137,15 +140,15 @@ class EditInline extends PureComponent {
                             onClick={onEnterEditable}>
                             {textValue}
                         </h1>
-                        <button aria-label={label}
-                            className={
-                                classNames({
-                                    'cmds-edit-inline__button': true,
-                                    [`qa-edit-inline-button-${id}`]: true,
-                                })
-                            }
+                        <button
+                            aria-label={label}
+                            className={classNames({
+                                'cmds-edit-inline__button': true,
+                                [`qa-edit-inline-button-${id}`]: true,
+                            })}
                             onClick={onEnterEditable}
-                            type="button">
+                            type="button"
+                        >
                             {editButtonText}
                         </button>
                     </div>
