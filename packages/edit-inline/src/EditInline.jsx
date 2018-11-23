@@ -57,16 +57,16 @@ class EditInline extends PureComponent {
         type: 'text',
     };
 
-    keyControls = e => {
+    keyControls = event => {
         const {onCancelEditable} = this.props;
-        const {key} = e;
+        const {key} = event;
 
         switch (key) {
             case 'Enter': {
-                return onCancelEditable();
+                return onCancelEditable(event);
             }
             case 'Escape': {
-                return onCancelEditable();
+                return onCancelEditable(event);
             }
             default: {
                 return null;
