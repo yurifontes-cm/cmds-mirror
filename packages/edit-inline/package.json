@@ -9,7 +9,7 @@
     "storybook": "cd ../../ && npm run storybook edit-inline",
     "build-storybook": "build-storybook",
     "start": "npm run storybook",
-    "release": "npm run release-it"
+    "release": "release-it"
   },
   "files": [
     "dist"
