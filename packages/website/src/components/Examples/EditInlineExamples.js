@@ -71,15 +71,19 @@ const EditInlineExamples = () => (
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<EditInline 
-editButtonText="Rename"
-id="default"
-isEditable={isEditable}
-onCancelEditable={exitEditMode}
-onChange={editTextValue}
-onEnterEditable={enterEditMode}
-textValue={textValue}
-/>`}
+                        {`<StateContainer>
+{({textValue, editTextValue, isEditable, enterEditMode}) => (
+<EditInline 
+    editButtonText="Rename"
+    id="default"
+    isEditable={isEditable}
+    onCancelEditable={exitEditMode}
+    onChange={editTextValue}
+    onEnterEditable={enterEditMode}
+    textValue={textValue}
+/>)}
+</StateContainer>
+`}
                     </CodeBlock>
                 </div>
             </div>
