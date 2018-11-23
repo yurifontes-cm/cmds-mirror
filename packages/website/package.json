@@ -32,7 +32,7 @@
     "@cmds/date-picker": "^1.0.0",
     "@cmds/divider": "^1.0.0",
     "@cmds/drop-menu": "^0.7.0",
-    "@cmds/edit-inline": "^4.0.1",
+    "@cmds/edit-inline": "^4.0.5",
     "@cmds/form-hint": "^2.0.3",
     "@cmds/icon": "^4.1.1",
     "@cmds/input": "^3.0.0",
