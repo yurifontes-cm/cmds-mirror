@@ -42,10 +42,10 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/activity-gauge/-/activity-gauge-2.0.3.tgz#c7c2860f7e17c2fa18038ad263efdd53eb529e1c"
   integrity sha1-x8KGD34XwvoYA4rSY+/dU+tSnhw=
 
-"@cmds/banner@^5.0.0":
-  version "5.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-5.0.0.tgz#761ce164c3a40acad45cce8e32340a4d99d13daa"
-  integrity sha512-3sgL1S/nFp5CueWjvdnW4EBg5ulnkTk/0BQH87x4r2dRmOHPTEgVuEDW521eThimvctqKJsVke0vPzvZo5nZtQ==
+"@cmds/banner@^5.0.2":
+  version "5.0.2"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-5.0.2.tgz#5d5b47ff4dd00003f8acfe5b2fc1aea8ee607d50"
+  integrity sha512-6Se8kd0Qb2pNP4i1HYgIx4fE4ZGqAutDGVWgjpBsxAW2MLDv+rSotP4N0mdJBxv286nean31uSvm98h37RsWtA==
   dependencies:
     "@cmds/css-internal" "*"
     prop-types "^15.6.1"
