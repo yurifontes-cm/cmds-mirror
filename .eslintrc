@@ -4,6 +4,7 @@
         "immutable/no-mutation": 0,
         "complexity": ["error", 10],
         "react/no-deprecated": 1,
+        "react/jsx-sort-props": 0,
         "react/prefer-stateless-function": [
             0,
             {
