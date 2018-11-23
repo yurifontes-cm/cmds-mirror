@@ -8,7 +8,8 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/select",
     "storybook": "cd ../../ && npm run storybook select",
     "build-storybook": "build-storybook",
-    "start": "npm run storybook"
+    "start": "npm run storybook",
+    "release": "release-it"
   },
   "files": [
     "dist"
@@ -31,6 +32,7 @@
   "devDependencies": {
     "@cmds/css-internal": "*",
     "@cmds/form-hint": "^2.0.2",
-    "@cmds/icon": "^3.5.0"
+    "@cmds/icon": "^3.5.0",
+    "release-it": "^8.0.1"
   }
 }
