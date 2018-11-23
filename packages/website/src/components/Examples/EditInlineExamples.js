@@ -71,11 +71,14 @@ const EditInlineExamples = () => (
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<EditInline editableText="My new Segment"
-    editableTextTitle="Edit"
-    onSave={() => {}}
-    showSaveButton={true}
-    textValue="Save"
+                        {`<EditInline 
+editButtonText="Rename"
+id="default"
+isEditable={isEditable}
+onCancelEditable={exitEditMode}
+onChange={editTextValue}
+onEnterEditable={enterEditMode}
+textValue={textValue}
 />`}
                     </CodeBlock>
                 </div>
@@ -90,7 +93,7 @@ const EditInlineExamples = () => (
                             onCancelEditable={exitEditMode}
                             onChange={editTextValue}
                             onEnterEditable={enterEditMode}
-                            textValue={textValue || 'wat is this?'}
+                            textValue={textValue}
                         />
                     )}
                 </StateContainer>
