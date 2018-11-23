@@ -1,7 +1,8 @@
-#### 5.0.0
-* Update: Change the component markup to make it easier to use.
+#### 4.1.0
+* Change: make actions extensible
 
 #### 4.0.0
+* Update: Change the component markup to make it easier to use.
 * Change: Extract CMDS button peer dependency to prevent css overlap
 
 #### 3.0.0
