@@ -63,7 +63,7 @@ class ModalExamples extends PureComponent {
                     <div className="cmds-grid--doc">
                         <Button onClick={this.toggleActive}>Open modal dialog</Button>
                         {this.state.isActive && (
-                            <Modal actions={extendedActions}
+                            <Modal actions={actions}
                                 heading="Are you sure you want to skip?"
                                 toggleActive={this.toggleActive}
                                 width="665">
@@ -104,7 +104,7 @@ class ModalExamples extends PureComponent {
                     <div className="cmds-grid--doc">
                         <Button onClick={this.toggleActive}>Open modal dialog</Button>
                         {this.state.isActive && (
-                            <Modal actions={actions}
+                            <Modal actions={extendedActions}
                                 heading="Are you sure you want to skip?"
                                 toggleActive={this.toggleActive}
                                 width="665">
