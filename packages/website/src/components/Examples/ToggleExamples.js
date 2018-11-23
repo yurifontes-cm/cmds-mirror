@@ -69,11 +69,11 @@ const ToggleExamples = () => (
                 <form>
                     <form>
                         <Toggle
+                            id="toggle1"
                             inputName="journey-switch"
                             onChange={() => {
                                 console.log('woo');
                             }}
-                            id="toggle1"
                             title="Journey"
                         />
                     </form>
@@ -111,12 +111,14 @@ const ToggleExamples = () => (
                     <form>
                         <StateContainer>
                             {({handleClick, isActive}) => (
-                                <Toggle checked={isActive}
+                                <Toggle
+                                    checked={isActive}
                                     id="toggle2"
                                     inputName="journey-switch"
                                     onChange={() => {}}
                                     onClick={handleClick}
-                                    title="Journey" />
+                                    title="Journey"
+                                />
                             )}
                         </StateContainer>
                         This will fire five seconds after clicking (handleClick has a timeout)
