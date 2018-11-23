@@ -1,6 +1,5 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
-import uuid from 'uuid';
 import './Toggle.scss';
 import {isNil} from '@cm-utils/is-nil';
 import classNames from 'classnames';
@@ -19,8 +18,8 @@ class Toggle extends PureComponent {
         className: PropTypes.string,
         /** Signals that the toggle is in a checked state. */
         checked: PropTypes.bool,
-        /** customID, otherwise it will randomly generate */
-        id: PropTypes.string,
+        /** Id, must be supplied */
+        id: PropTypes.string.isRequired,
         /** Adds a name to checkbox */
         name: PropTypes.string.isRequired,
         /** On click event listener for the checkbox */
@@ -32,13 +31,12 @@ class Toggle extends PureComponent {
     };
 
     static defaultProps = {
-        id: uuid.v4(),
         onClick: () => {},
         onChange: () => {},
     };
 
     render() {
-        const {className, onClick, onChange, checked, id, label, ...props} = this.props;
+        const {className, onClick, onChange = () => {}, checked, id, label, ...props} = this.props;
 
         const conditionalProps = {
             ...(!isNil(checked) ? {checked} : {}),
