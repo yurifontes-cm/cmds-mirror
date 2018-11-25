@@ -68,6 +68,7 @@ class Checkbox extends PureComponent {
 
     static defaultProps = {
         label: 'label',
+        hideLabel: false,
     }
 
     render() {
@@ -76,6 +77,7 @@ class Checkbox extends PureComponent {
             description,
             disabled,
             errorMessage,
+            hideLabel,
             id,
             isInvalid,
             label,
@@ -111,6 +113,7 @@ class Checkbox extends PureComponent {
                         className={classNames({
                             'cmds-checkbox-label': true,
                             'cmds-g-break-word': true,
+                            'cmds-g-visuallyhidden': hideLabel,
                         })}
                         htmlFor={id}
                     >
