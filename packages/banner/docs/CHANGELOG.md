@@ -1,3 +1,6 @@
+#### 6.0.0
+* Rename `toggleActive` to `onClose`.
+
 #### 5.0.2
 * Fix the icon size having min-width so it will always have a proper size.
 

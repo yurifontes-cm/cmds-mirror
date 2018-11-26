@@ -16,7 +16,7 @@ class BannerContainer extends React.PureComponent {
         };
     }
 
-    toggleActive = () => {
+    onClose = () => {
         this.setState((state, props) => ({isActive: !state.isActive}));
     };
 
@@ -25,7 +25,7 @@ class BannerContainer extends React.PureComponent {
 
         return render({
             isActive: this.state.isActive,
-            toggleActive: this.toggleActive,
+            onClose: this.onClose,
         });
     }
 }
@@ -38,12 +38,12 @@ storiesOf('Banner', module)
     ))
     .add('info', () => (
         <BannerContainer>
-            {({isActive, toggleActive}) => (
+            {({isActive, onClose}) => (
                 <React.Fragment>
                     {isActive && (
                         <Banner appearance="info"
                             heading="Your card has been saved"
-                            toggleActive={toggleActive}
+                            onClose={onClose}
                         >
                             <p>Make sure you purchase a ticket for the lottery.</p>
                         </Banner>
@@ -66,12 +66,12 @@ storiesOf('Banner', module)
     ))
     .add('success', () => (
         <BannerContainer>
-            {({isActive, toggleActive}) => (
+            {({isActive, onClose}) => (
                 <React.Fragment>
                     {isActive && (
                         <Banner appearance="success"
                             heading="Your card has been saved"
-                            toggleActive={toggleActive}
+                            onClose={onClose}
                         >
                             <p>We have made a small authorization on your new card, but no funds were taken</p>
                         </Banner>
@@ -94,12 +94,12 @@ storiesOf('Banner', module)
     ))
     .add('error', () => (
         <BannerContainer>
-            {({isActive, toggleActive}) => (
+            {({isActive, onClose}) => (
                 <React.Fragment>
                     {isActive && (
                         <Banner appearance="error"
                             heading="Error"
-                            toggleActive={toggleActive}
+                            onClose={onClose}
                         >
                             <p>Oh no, something has gone wrong.</p>
                         </Banner>
@@ -122,12 +122,12 @@ storiesOf('Banner', module)
     ))
     .add('caution', () => (
         <BannerContainer>
-            {({isActive, toggleActive}) => (
+            {({isActive, onClose}) => (
                 <React.Fragment>
                     {isActive && (
                         <Banner appearance="caution"
                             heading="Error"
-                            toggleActive={toggleActive}
+                            onClose={onClose}
                         >
                             <p>Oh no, something has gone wrong.</p>
                         </Banner>
