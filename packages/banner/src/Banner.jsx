@@ -4,9 +4,11 @@ import classNames from 'classnames';
 import {CautionIcon, CloseCircleIcon, InfoIcon, TickIcon} from '@cmds/icon';
 import './Banner.scss';
 
+// eslint-disable-next-line max-len
+const closeSVGPath = 'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
+
 /**
- * The banner is a box, usually with a background and border colour, that is colour coded based on its purpose. Blue generally represents
- * information, whereas green is often displayed following a successful action.
+ * The banner is a box displaying information that is colour coded based on its purpose.
  *
  * ## Accessibility
  *
@@ -15,10 +17,6 @@ import './Banner.scss';
  *
  * Using the alert role on an element implies that element has `aria-live="assertive"`.
  */
-
-// eslint-disable-next-line max-len
-const closeSVGPath = 'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
-
 class Banner extends PureComponent {
     static propTypes = {
         /**
