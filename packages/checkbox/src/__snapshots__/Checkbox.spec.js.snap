@@ -2,6 +2,7 @@
 
 exports[`Checkbox should render 1`] = `
 <Checkbox
+  hideLabel={false}
   id="book-copy"
   label="Please send me a copy of the book"
 >
