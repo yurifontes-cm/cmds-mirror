@@ -36,4 +36,16 @@ describe('Modal', () => {
 
         expect(wrapper.prop('className')).toMatchSnapshot();
     });
+
+    it('opens modal with correct heading text', () => {
+        const wrapper = mount(<Modal heading="Are you sure you want to skip?">Button</Modal>);
+
+        expect(wrapper.find('.cmds-modal__heading').text()).toEqual('Are you sure you want to skip?');
+    });
+
+    it('opens modal with correct footer text if footer text is provided', () => {
+        const wrapper = mount(<Modal footerText="Note: this is footer text.">Button</Modal>);
+
+        expect(wrapper.find('.cmds-modal__footer-text').text()).toEqual('Note: this is footer text.');
+    });
 });
