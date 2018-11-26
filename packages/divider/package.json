@@ -8,7 +8,8 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/divider",
     "storybook": "cd ../../ && npm run storybook divider",
     "build-storybook": "build-storybook",
-    "start": "npm run storybook"
+    "start": "npm run storybook",
+    "release": "release-it"
   },
   "files": [
     "dist"
@@ -28,5 +29,9 @@
   },
   "peerDependencies": {
     "react": "^16.3.2"
+  },
+  "devDependencies": {
+    "cross-env": "^5.2.0",
+    "release-it": "^8.0.1"
   }
 }
