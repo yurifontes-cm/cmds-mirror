@@ -31,6 +31,7 @@
   "devDependencies": {
     "@cmds/button": "^6.2.0",
     "@cmds/css-internal": "*",
+    "cross-env": "^5.2.0",
     "release-it": "^8.0.1"
   },
   "peerDependencies": {
