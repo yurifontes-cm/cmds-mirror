@@ -39,7 +39,7 @@
     "@cmds/input-select": "^3.0.0",
     "@cmds/lozenge": "^1.0.0",
     "@cmds/menu": "^1.1.0",
-    "@cmds/modal": "^4.1.0",
+    "@cmds/modal": "^5.0.0",
     "@cmds/progress": "^2.3.0",
     "@cmds/radio": "^3.0.0",
     "@cmds/radio-panel": "^4.0.1",

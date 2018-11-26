@@ -11,18 +11,18 @@ class ModalExamples extends PureComponent {
         };
     }
 
-    toggleActive = () => {
+    onClose = () => {
         this.setState(state => ({isActive: !state.isActive}));
     };
 
     render() {
         const actions = [
-            {appearance: 'primary', text: 'Take me back', onClick: this.toggleActive},
+            {appearance: 'primary', text: 'Take me back', onClick: this.onClose},
             {appearance: 'link', text: 'skip', onClick: this.secondaryAction},
         ];
 
         const extendedActions = [
-            {appearance: 'primary', text: 'Take me back', onClick: this.toggleActive, isDisabled: true},
+            {appearance: 'primary', text: 'Take me back', onClick: this.onClose, isDisabled: true},
             {appearance: 'link', text: 'skip', onClick: this.secondaryAction},
         ];
 
@@ -44,14 +44,14 @@ class ModalExamples extends PureComponent {
                         </div>
                         <div className="c-codeblock-target">
                             <CodeBlock>
-                                {`<Button onClick={this.toggleActive}>Open modal dialog</Button>
+                                {`<Button onClick={this.onClose}>Open modal dialog</Button>
 {this.state.isActive && (
     <Modal actions={[
-            {appearance: 'primary', text: 'I am disabled', onClick: this.toggleActive, isDisabled: true},
+            {appearance: 'primary', text: 'I am disabled', onClick: this.onClose, isDisabled: true},
             {appearance: 'link', text: 'skip', onClick: this.secondaryAction},
         ]}
         heading="Are you sure you want to skip?"
-        toggleActive={this.toggleActive}
+        onClose={this.onClose}
         width="665"
     >
         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
@@ -61,11 +61,11 @@ class ModalExamples extends PureComponent {
                         </div>
                     </div>
                     <div className="cmds-grid--doc">
-                        <Button onClick={this.toggleActive}>Open modal dialog</Button>
+                        <Button onClick={this.onClose}>Open modal dialog</Button>
                         {this.state.isActive && (
                             <Modal actions={actions}
                                 heading="Are you sure you want to skip?"
-                                toggleActive={this.toggleActive}
+                                onClose={this.onClose}
                                 width="665">
                                 <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
                             </Modal>
@@ -88,11 +88,11 @@ class ModalExamples extends PureComponent {
                         </div>
                         <div className="c-codeblock-target">
                             <CodeBlock>
-                                {`<Button onClick={this.toggleActive}>Open modal dialog</Button>
+                                {`<Button onClick={this.onClose}>Open modal dialog</Button>
 {this.state.isActive && (
     <Modal actions={actions}
         heading="Are you sure you want to skip?"
-        toggleActive={this.toggleActive}
+        onClose={this.onClose}
         width="665"
     >
         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
@@ -102,11 +102,11 @@ class ModalExamples extends PureComponent {
                         </div>
                     </div>
                     <div className="cmds-grid--doc">
-                        <Button onClick={this.toggleActive}>Open modal dialog</Button>
+                        <Button onClick={this.onClose}>Open modal dialog</Button>
                         {this.state.isActive && (
                             <Modal actions={extendedActions}
                                 heading="Are you sure you want to skip?"
-                                toggleActive={this.toggleActive}
+                                onClose={this.onClose}
                                 width="665">
                                 <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
                             </Modal>
