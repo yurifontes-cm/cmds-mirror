@@ -7,7 +7,8 @@ import {FormHint} from '@cmds/form-hint';
 import uuid from 'uuid';
 
 /**
- * A dropdown menu of options. This is the styled version of the `select` element and should only be used in forms. For a menu of actions that appears above other content, see [DropMenu](/#/drop-menu).
+ * A dropdown menu of options. This is the styled version of the `select` element and should only be used in forms. For a menu of actions
+ * that appears above other content, see [DropMenu](/#/drop-menu).
  */
 class Select extends PureComponent {
     static propTypes = {

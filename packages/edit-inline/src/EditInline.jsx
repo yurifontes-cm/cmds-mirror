@@ -6,7 +6,8 @@ import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import './EditInline.scss';
 
 /**
- * A component that allows text to be edited inline. The functionality becomes available when the non-editable version of the text is clicked. This component accepts additional children so that a button or “cancel” link can be added.
+ * A component that allows text to be edited inline. The functionality becomes available when the non-editable version of the text is
+ * clicked. This component accepts additional children so that a button or “cancel” link can be added.
  */
 
 class EditInline extends PureComponent {
