@@ -1,3 +1,6 @@
+#### 5.0.0
+* Change: Rename `toggleActive` to `onClose`.
+
 #### 4.1.0
 * Change: make actions extensible
 

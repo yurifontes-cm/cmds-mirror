@@ -1,6 +1,6 @@
 {
   "name": "@cmds/modal",
-  "version": "4.1.0",
+  "version": "5.0.0-0",
   "description": "",
   "main": "dist",
   "scripts": {
@@ -28,7 +28,7 @@
     "react-focus-trap": "^2.5.0"
   },
   "devDependencies": {
-    "@cmds/button": "^6.0.0",
+    "@cmds/button": "^6.2.0",
     "@cmds/css-internal": "*",
     "cross-env": "^5.2.0",
     "release-it": "^8.0.1"
