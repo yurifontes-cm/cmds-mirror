@@ -36,12 +36,12 @@ class Modal extends PureComponent {
          * If the modal dialog gets taller than the window size, the content area will be scrollable.
          */
         height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+        /** A hook to fire when the close button is clicked. */
+        onClose: PropTypes.func.isRequired,
         /** Triggers when the modal is open */
         onOpen: PropTypes.func,
         /** Decides the CSS position value for overlay */
         position: PropTypes.oneOf(['fixed', 'absolute']),
-        /** A hook to fire when the close button is clicked. */
-        toggleActive: PropTypes.func.isRequired,
         /**
          * Sets the width of the modal. Provide a pixel value and it will be converted to rem value automatically.
          * If not provided, will be as wide as the content within.
@@ -52,9 +52,9 @@ class Modal extends PureComponent {
     static defaultProps = {
         actions: [],
         closeButton: true,
-        position: 'fixed',
+        onClose: () => {},
         onOpen: () => {},
-        toggleActive: () => {},
+        position: 'fixed',
     };
 
     componentDidMount() {
@@ -80,7 +80,7 @@ class Modal extends PureComponent {
     }
 
     escModal = event => {
-        const {toggleActive} = this.props;
+        const {onClose} = this.props;
 
         event.stopPropagation();
 
@@ -89,7 +89,7 @@ class Modal extends PureComponent {
         }
 
         if (event.key === 'Esc' || event.key === 'Escape') {
-            toggleActive();
+            onClose();
         }
     };
 
@@ -109,9 +109,9 @@ class Modal extends PureComponent {
             footerText,
             heading,
             height,
-            toggleActive,
-            width,
+            onClose,
             onOpen,
+            width,
             ...props
         } = this.props;
 
@@ -149,7 +149,7 @@ class Modal extends PureComponent {
                         {heading && <h1 className="cmds-modal__heading">{heading}</h1>}
                         {closeButton && (
                             <button className="cmds-modal__close"
-                                onClick={toggleActive}>
+                                onClick={onClose}>
                                 <svg focusable="false"
                                     height="24"
                                     role="presentation"
