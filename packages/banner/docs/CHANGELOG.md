@@ -1,4 +1,4 @@
-#### 6.0.0
+#### 6.0.0 (26 Nov 2018)
 * Rename `toggleActive` to `onClose`.
 
 #### 5.0.2
