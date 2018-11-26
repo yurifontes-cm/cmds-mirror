@@ -24,7 +24,6 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/icon": "^4.1.1",
     "prop-types": "^15.6.1",
     "react-focus-trap": "^2.5.0"
   },
