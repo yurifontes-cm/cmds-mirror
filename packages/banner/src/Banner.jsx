@@ -41,9 +41,9 @@ class Banner extends PureComponent {
          */
         heading: PropTypes.string,
         /**
-         * Requires to set this function in the parent component.
+         * A hook to fire when the close button is clicked. To be set in the parent component.
          */
-        toggleActive: PropTypes.func.isRequired,
+        onClose: PropTypes.func.isRequired,
     };
 
     render() {
@@ -52,7 +52,7 @@ class Banner extends PureComponent {
             children,
             className,
             heading,
-            toggleActive,
+            onClose,
         } = this.props;
 
         const appearanceTypes = {
@@ -102,9 +102,9 @@ class Banner extends PureComponent {
                         )}
                     </div>
                 </div>
-                {toggleActive && (
+                {onClose && (
                     <button className="cmds-banner__close"
-                        onClick={toggleActive}
+                        onClick={onClose}
                     >
                         <svg focusable="false"
                             height="16"

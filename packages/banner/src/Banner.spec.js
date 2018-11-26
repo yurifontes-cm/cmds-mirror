@@ -13,6 +13,16 @@ describe('Banner', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
+    it('should render with correct heading text', () => {
+        const wrapper = mount(
+            <Banner heading="Your card has been saved">
+                <p>Campaign Monitor</p>
+            </Banner>
+        );
+
+        expect(wrapper.find('.cmds-banner__heading').text()).toEqual('Your card has been saved');
+    });
+
     it('should render its children correctly', () => {
         const wrapper = mount(
             <Banner appearance="info">

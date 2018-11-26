@@ -10,7 +10,7 @@ class BannerExamples extends PureComponent {
         };
     }
 
-    toggleActive = () => {
+    onClose = () => {
         this.setState(state => ({isActive: !state.isActive}));
     };
 
@@ -155,7 +155,7 @@ class BannerExamples extends PureComponent {
                             <CodeBlock>
                                 {`<Banner appearance="caution"
     heading="Error"
-    toggleActive={this.toggleActive}
+    onClose={this.onClose}
 >
     <p>Oh no, something has gone wrong.</p>
 </Banner>`}
@@ -166,7 +166,7 @@ class BannerExamples extends PureComponent {
                         {this.state.isActive && (
                             <Banner appearance="caution"
                                 heading="Error"
-                                toggleActive={this.toggleActive}
+                                onClose={this.onClose}
                             >
                                 <p>Oh no, something has gone wrong.</p>
                             </Banner>
