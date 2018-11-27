@@ -52,9 +52,39 @@ const optionList = [
     },
 ];
 
-storiesOf('Select', module).add('with a defaultValue', () => (
+storiesOf('Select', module).add('with an empty defaultValue', () => (
     <div className="example">
         <Select defaultValue="">
+            {optionList.map(v => {
+                return <option>{v.value}</option>;
+            })}
+        </Select>
+    </div>
+));
+
+storiesOf('Select', module).add('with a defaultValue of hokay', () => (
+    <div className="example">
+        <Select defaultValue="hokay">
+            {optionList.map(v => {
+                return <option>{v.value}</option>;
+            })}
+        </Select>
+    </div>
+));
+
+storiesOf('Select', module).add('with an empty placeholder (ooh wow)', () => (
+    <div className="example">
+        <Select value="" placeholderText="">
+            {optionList.map(v => {
+                return <option>{v.value}</option>;
+            })}
+        </Select>
+    </div>
+));
+
+storiesOf('Select', module).add('with a Choose... placeholder', () => (
+    <div className="example">
+        <Select value="" placeholderText="Choose...">
             {optionList.map(v => {
                 return <option>{v.value}</option>;
             })}
