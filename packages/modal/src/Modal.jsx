@@ -36,7 +36,7 @@ class Modal extends PureComponent {
          * If the modal dialog gets taller than the window size, the content area will be scrollable.
          */
         height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-        /** A hook to fire when the close button is clicked. */
+        /** A hook to fire when the close button is clicked. To be set in the parent component. */
         onClose: PropTypes.func.isRequired,
         /** Triggers when the modal is open */
         onOpen: PropTypes.func,
