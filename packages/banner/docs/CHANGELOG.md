@@ -1,3 +1,6 @@
+#### 6.0.1 (27 Nov 2018)
+* Change `onClose` prop to not be required.
+
 #### 6.0.0 (26 Nov 2018)
 * Rename `toggleActive` to `onClose`.
 

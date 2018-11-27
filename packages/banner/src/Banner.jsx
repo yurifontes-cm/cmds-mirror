@@ -8,12 +8,11 @@ import './Banner.scss';
 const closeSVGPath = 'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
 
 /**
- * The banner is a box displaying information that is colour coded based on its purpose.
+ * The Banner is a box displaying information that is colour coded based on its purpose. The Banner can also be dismissed if `onClose` is specified.
  *
  * ## Accessibility
  *
- * The CMDS banner boxes will add the alert role which will send out an accessible alert event
- * to assistive technology products which can then notify the user about it.
+ * This component uses `role="alert"` which will send out an accessible alert event to assistive technologies, which notifies the user.
  *
  * Using the alert role on an element implies that element has `aria-live="assertive"`.
  */
@@ -43,7 +42,7 @@ class Banner extends PureComponent {
         /**
          * A hook to fire when the close button is clicked. To be set in the parent component.
          */
-        onClose: PropTypes.func.isRequired,
+        onClose: PropTypes.func,
     };
 
     render() {
