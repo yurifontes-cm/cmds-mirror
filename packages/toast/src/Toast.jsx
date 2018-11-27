@@ -7,13 +7,12 @@ import './Toast.scss';
 const closeSVGPath = 'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
 
 /**
- * The Toast component is a notification-style component that can be dismissed by the user. Unlike the [Banner](/banner) component, the
+ * The Toast component is a notification-style component that can be dismissed by the user. Unlike the [Banner](/#/banner) component, the
  * Toast component is usually in a corner of the user interface, and sits on top of elements rather than inline.
  *
  * ## Accessibility
  *
- * The CMDS banner boxes will add the alert role which will send out an accessible alert event
- * to assistive technology products which can then notify the user about it.
+ * This component uses `role="alert"` which will send out an accessible alert event to assistive technologies, which notifies the user.
  *
  * Using the alert role on an element implies that element has `aria-live="assertive"`.
  */
@@ -27,14 +26,14 @@ class Toast extends PureComponent {
             'suggestion',
         ]),
         /**
-         * This function should be specified in the parent component.
+         * A hook to fire when the close button is clicked. To be set in the parent component.
          */
-        toggleActive: PropTypes.func.isRequired,
+        onClose: PropTypes.func.isRequired,
     };
 
     static defaultProps = {
         appearance: 'notification',
-        toggleActive: () => {},
+        onClose: () => {},
     }
 
     render() {
@@ -42,7 +41,7 @@ class Toast extends PureComponent {
             appearance,
             children,
             className,
-            toggleActive,
+            onClose,
         } = this.props;
 
         const classList = classNames(
@@ -60,7 +59,7 @@ class Toast extends PureComponent {
             >
                 <div className="cmds-toast__inner cmds-spacing--inner-x-large">
                     <button className="cmds-toast__close"
-                        onClick={toggleActive}
+                        onClick={onClose}
                     >
                         <svg focusable="false"
                             height="8"
