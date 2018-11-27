@@ -26,7 +26,7 @@
     "@cmds/breadcrumbs": "^1.0.0",
     "@cmds/button": "^6.2.0",
     "@cmds/chart-legend": "^1.0.0",
-    "@cmds/checkbox": "^7.0.6",
+    "@cmds/checkbox": "^8.0.0",
     "@cmds/css-global": "^8.0.0",
     "@cmds/css-internal": "*",
     "@cmds/date-picker": "^1.0.0",

@@ -1,4 +1,4 @@
-#### 7.0.6 (27 Nov 2018)
+#### 8.0.0 (27 Nov 2018)
 * Update CSS for improved browser consistency.
 
 #### 7.0.0
