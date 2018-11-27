@@ -20,7 +20,7 @@
   "dependencies": {
     "@cm-utils/react-toggle-active": "^2.0.0",
     "@cmds/activity-gauge": "^2.0.0",
-    "@cmds/banner": "^6.0.0",
+    "@cmds/banner": "^6.0.1",
     "@cmds/bar-chart": "^2.0.0",
     "@cmds/box": "^1.0.0",
     "@cmds/breadcrumbs": "^1.0.0",
