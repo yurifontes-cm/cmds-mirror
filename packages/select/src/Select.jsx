@@ -9,6 +9,9 @@ import uuid from 'uuid';
 /**
  * A dropdown menu of options. This is the styled version of the `select` element and should only be used in forms. For a menu of actions
  * that appears above other content, see [DropMenu](/#/drop-menu).
+ *
+ * ## Placeholders
+ * When using `placeholderText`, you also need to apply an empty value attribute: `value=""`. See the corresponding example below.
  */
 class Select extends PureComponent {
     static propTypes = {

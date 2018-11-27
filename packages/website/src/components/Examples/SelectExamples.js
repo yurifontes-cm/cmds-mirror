@@ -45,6 +45,48 @@ const SelectExamples = () => (
         <div>
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
+                    id="placeholder"
+                    type="checkbox" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Select with placeholder</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="placeholder">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Select
+    label="What is your preferred fruit?"
+    name="q-fruit"
+    placeholderText="Choose a fruit"
+    value=""
+>
+    <option>Apples</option>
+    <option>Bananas</option>
+    <option>Oranges</option>
+</Select>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Select
+                    label="What is your preferred fruit?"
+                    name="q-fruit"
+                    placeholderText="Choose a fruit"
+                    value=""
+                >
+                    <option>Apples</option>
+                    <option>Bananas</option>
+                    <option>Oranges</option>
+                </Select>
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input className="c-codeblock-action"
                     id="error"
                     type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
