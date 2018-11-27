@@ -10,7 +10,20 @@ import '../../../storybook/common.scss';
 storiesOf('Checkbox', module)
     .add('default', () => (<Checkbox id="book-copy"
         label="Please send me a copy of the book" />))
-    .add('hide label', () => (<Checkbox id="book-copy"
+    .add('multi line', () => (
+        <div
+            style={
+                {
+                    width: '15rem',
+                }
+            }
+        >
+            <Checkbox id="lyrics"
+            label="You said love is a lie, it will stay lest you try, you said I don’t love you that’s not true" />
+        </div>
+        )
+    )
+    .add('hide label', () => (<Checkbox id="book-copy2"
         label="Please send me a copy of the book"
         hideLabel={true} />))
     .add('disabled', () => (<Checkbox disabled={true}
