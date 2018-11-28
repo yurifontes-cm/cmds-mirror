@@ -106,6 +106,12 @@ pre[class*='language-'] {
     display: flex;
     justify-content: space-between;
 
+    div:first-child {
+        @media (max-width: 60rem) {
+            margin-top: 1.5rem;
+        }
+    }
+
     @media (min-width: 60rem) {
         display: block;
     }
