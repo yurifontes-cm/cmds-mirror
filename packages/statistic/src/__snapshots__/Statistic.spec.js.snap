@@ -2,6 +2,7 @@
 
 exports[`Statistic should render 1`] = `
 <Statistic
+  id="type"
   isEmpty={false}
   isValuePercentage={true}
   label="Type of statistic"
@@ -45,6 +46,7 @@ exports[`Statistic should render 1`] = `
 
 exports[`Statistic should render with Status badge 1`] = `
 <Statistic
+  id="status-badge"
   isEmpty={false}
   isValuePercentage={true}
   label="Emails sent"
@@ -76,6 +78,7 @@ exports[`Statistic should render with Status badge 1`] = `
       </span>
       <t
         badgeValue={4}
+        id="status-badge"
         result="reduction"
         status="positive"
         tooltipPosition="right-middle"
@@ -112,6 +115,7 @@ exports[`Statistic should render with Status badge 1`] = `
 
 exports[`Statistic should render with label description 1`] = `
 <Statistic
+  id="label-desc"
   isEmpty={false}
   isValuePercentage={true}
   label="Emails sent"
@@ -125,12 +129,14 @@ exports[`Statistic should render with label description 1`] = `
   >
     <t
       cssControlled={true}
+      id="label-desc-tip"
       position="top-center"
     >
       <dfn
         className="cmds-tooltip cmds-tooltip--top-center"
       >
         <span
+          aria-describedby="label-desc-tip"
           className="cmds-tooltip__trigger"
           key=".0"
           tabIndex="0"
@@ -153,6 +159,7 @@ exports[`Statistic should render with label description 1`] = `
         >
           <span
             className="cmds-tooltip__box"
+            id="label-desc-tip"
             role="tooltip"
             style={
               Object {
@@ -195,6 +202,7 @@ exports[`Statistic should render with label description 1`] = `
 
 exports[`Statistic should render with supplementary label 1`] = `
 <Statistic
+  id="supp-label"
   isEmpty={false}
   isValuePercentage={true}
   label="Emails sent"
@@ -239,6 +247,7 @@ exports[`Statistic should render with supplementary label 1`] = `
 
 exports[`Statistic should render with value 1`] = `
 <Statistic
+  id="value"
   isEmpty={false}
   isValuePercentage={false}
   label="Emails sent"

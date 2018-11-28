@@ -12,45 +12,52 @@ import '../../../storybook/common.scss';
 storiesOf('Statistic', module)
     .add('default', () => (
         <Statistic
+            id="type"
             label="Type of statistic"
         />
     ))
     .add('empty state', () => (
         <Statistic
-            label="Emails sent"
+            id="empty-state"
             isEmpty={true}
+            label="Emails sent"
         />
     ))
     .add('whole number empty state', () => (
         <Statistic
-            label="Emails sent"
+            id="empty-value"
             isValuePercentage={false}
+            label="Emails sent"
         />
     ))
     .add('percentage value', () => (
         <Statistic
+            id="percentage-value"
             label="Delivery rate"
             value={34.312}
         />
     ))
     .add('whole number value', () => (
         <Statistic
-            label="Emails sent"
+            id="whole-number-value"
             isValuePercentage={false}
+            label="Emails sent"
             value={354855.9999}
         />
     ))
     .add('supplementary label empty state', () => (
         <Statistic
-            label="Emails sent"
+            id="supp-label-empty-state"
             isValuePercentage={true}
+            label="Emails sent"
             supplementaryLabel="emails"
         />
     ))
     .add('supplementary label', () => (
         <Statistic
-            label="Emails sent"
+            id="supp-label"
             isValuePercentage={true}
+            label="Emails sent"
             supplementaryLabel="emails"
             supplementaryValue={489}
             value={22}
@@ -65,9 +72,10 @@ storiesOf('Statistic', module)
             }
         >
             <Statistic
+                id="label-desc"
+                isValuePercentage={true}
                 label="Emails sent"
                 labelDescription="ok cool"
-                isValuePercentage={true}
                 supplementaryLabel="emails"
                 supplementaryValue={489}
                 value={22}
@@ -76,8 +84,9 @@ storiesOf('Statistic', module)
     ))
     .add('with status badge (positive reduction)', () => (
         <Statistic
-            label="Emails sent"
+            id="status-badge-positive-reduction"
             isValuePercentage={true}
+            label="Emails sent"
             statusBadgeResult="reduction"
             statusBadgeStatus="positive"
             statusBadgeValue={8.49}
@@ -86,8 +95,9 @@ storiesOf('Statistic', module)
     ))
     .add('with status badge (positive growth)', () => (
         <Statistic
-            label="Emails sent"
+            id="status-badge-positive-growth"
             isValuePercentage={true}
+            label="Emails sent"
             statusBadgeResult="growth"
             statusBadgeStatus="positive"
             statusBadgeValue={2.76}
@@ -96,8 +106,9 @@ storiesOf('Statistic', module)
     ))
     .add('with status badge (negative reduction)', () => (
         <Statistic
-            label="Emails sent"
+            id="status-badge-negative-reduction"
             isValuePercentage={true}
+            label="Emails sent"
             statusBadgeResult="reduction"
             statusBadgeStatus="negative"
             statusBadgeValue={1}
@@ -106,18 +117,20 @@ storiesOf('Statistic', module)
     ))
     .add('with status badge (negative growth)', () => (
         <Statistic
-            label="Emails sent"
+            id="status-badge-negative-growth"
             isValuePercentage={true}
-            statusBadgeResult="reduction"
-            statusBadgeStatus="positive"
+            label="Emails sent"
+            statusBadgeResult="growth"
+            statusBadgeStatus="negative"
             statusBadgeValue={4}
             value={21}
         />
     ))
     .add('with status badge (neutral)', () => (
         <Statistic
-            label="Emails sent"
+            id="status-badge-neutral"
             isValuePercentage={true}
+            label="Emails sent"
             statusBadgeStatus="neutral"
             statusBadgeValue={0}
             value={89.23}
@@ -125,8 +138,9 @@ storiesOf('Statistic', module)
     ))
     .add('with status badge (empty)', () => (
         <Statistic
-            label="Emails sent"
+            id="status-badge-empty"
             isValuePercentage={true}
+            label="Emails sent"
             statusBadgeStatus="neutral"
         />
     ));

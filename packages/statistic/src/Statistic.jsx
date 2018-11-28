@@ -29,6 +29,10 @@ const formatValue = (value, type) =>
 class Statistic extends PureComponent {
     static propTypes = {
         /**
+        * A unique identifier for the component.
+        */
+        id: PropTypes.string.isRequired,
+        /**
          * Signals if the state is empty (will display no numeric value).
          */
         isEmpty: PropTypes.bool,
@@ -84,6 +88,7 @@ class Statistic extends PureComponent {
     render() {
         const {
             className,
+            id,
             isEmpty,
             isValuePercentage,
             label,
@@ -107,7 +112,10 @@ class Statistic extends PureComponent {
         return (
             <div className={classList}>
                 {labelDescription ? (
-                    <Tooltip position="top-center">
+                    <Tooltip
+                        id={`${id}-tip`}
+                        position="top-center"
+                    >
                         <strong className="cmds-statistic__label">
                             <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}</span>
                             {label}
@@ -138,7 +146,9 @@ class Statistic extends PureComponent {
                         )}
                     </span>
                     {statusBadgeStatus ? (
-                        <StatusBadge badgeValue={statusBadgeValue}
+                        <StatusBadge
+                            badgeValue={statusBadgeValue}
+                            id={id}
                             result={statusBadgeResult}
                             status={statusBadgeStatus} />
                     ) : null}

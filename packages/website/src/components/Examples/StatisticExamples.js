@@ -23,13 +23,17 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
+    id="type"
     label="Type of statistic"
 />`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Statistic label="Type of statistic" />
+                <Statistic
+                    id="type"
+                    label="Type of statistic"
+                />
             </div>
         </div>
         <div>
@@ -51,13 +55,19 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
+    id="empty-state"
     isEmpty={true}
+    label="Delivery rate"
 />`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Statistic isEmpty={true} />
+                <Statistic
+                    id="empty-state"
+                    isEmpty={true}
+                    label="Delivery rate"
+                />
             </div>
         </div>
         <div>
@@ -79,14 +89,17 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
-    label="Emails sent"
+    id="whole-number-empty-state"
     isValuePercentage={false}
+    label="Emails sent"
 />`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Statistic isValuePercentage={false}
+                <Statistic
+                    id="whole-number-empty-state"
+                    isValuePercentage={false}
                     label="Emails sent"
                 />
             </div>
@@ -110,6 +123,7 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
+    id="percentage-value"
     label="Delivery rate"
     value={34.312}
 />`}
@@ -117,7 +131,9 @@ const StatisticExamples = () => (
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Statistic label="Delivery rate"
+                <Statistic
+                    id="percentage-value"
+                    label="Delivery rate"
                     value={34.312}
                 />
             </div>
@@ -141,15 +157,18 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
-    label="Emails sent"
+    id="whole-number-value"
     isValuePercentage={false}
+    label="Emails sent"
     value={354855.9999}
 />`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Statistic isValuePercentage={false}
+                <Statistic
+                    id="whole-number-value"
+                    isValuePercentage={false}
                     label="Emails sent"
                     value={354855.9999}
                 />
@@ -174,15 +193,18 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
-    label="Emails sent"
+    id="supp-label-empty-state"
     isValuePercentage={true}
+    label="Emails sent"
     supplementaryLabel="emails"
 />`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Statistic isValuePercentage={true}
+                <Statistic
+                    id="supp-label-empty-state"
+                    isValuePercentage={true}
                     label="Emails sent"
                     supplementaryLabel="emails"
                 />
@@ -207,8 +229,9 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
-    label="Emails sent"
+    id="supp-label"
     isValuePercentage={true}
+    label="Emails sent"
     supplementaryLabel="emails"
     supplementaryValue={489}
     value={22}
@@ -217,7 +240,9 @@ const StatisticExamples = () => (
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Statistic isValuePercentage={true}
+                <Statistic
+                    id="supp-label"
+                    isValuePercentage={true}
                     label="Emails sent"
                     supplementaryLabel="emails"
                     supplementaryValue={489}
@@ -244,9 +269,10 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
+    id="label-desc"
+    isValuePercentage={true}
     label="Emails sent"
     labelDescription="The number of emails that were successfully sent"
-    isValuePercentage={true}
     supplementaryLabel="emails"
     supplementaryValue={489}
     value={22}
@@ -256,6 +282,7 @@ const StatisticExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <Statistic
+                    id="label-desc"
                     isValuePercentage={true}
                     label="Emails sent"
                     labelDescription="The number of emails that were successfully sent"
@@ -284,8 +311,9 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
-    label="Emails sent"
+    id="status-badge-positive-reduction"
     isValuePercentage={true}
+    label="Emails sent"
     statusBadgeResult="reduction"
     statusBadgeStatus="positive"
     statusBadgeValue={8.49}
@@ -296,6 +324,7 @@ const StatisticExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <Statistic
+                    id="status-badge-positive-reduction"
                     isValuePercentage={true}
                     label="Emails sent"
                     statusBadgeResult="reduction"
@@ -324,8 +353,9 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
-    label="Emails sent"
+    id="status-badge-positive-growth"
     isValuePercentage={true}
+    label="Emails sent"
     statusBadgeResult="growth"
     statusBadgeStatus="positive"
     statusBadgeValue={2.76}
@@ -336,6 +366,7 @@ const StatisticExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <Statistic
+                    id="status-badge-positive-growth"
                     isValuePercentage={true}
                     label="Emails sent"
                     statusBadgeResult="growth"
@@ -364,8 +395,9 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
-    label="Emails sent"
+    id="status-badge-negative-reduction"
     isValuePercentage={true}
+    label="Emails sent"
     statusBadgeResult="reduction"
     statusBadgeStatus="negative"
     statusBadgeValue={1}
@@ -376,6 +408,7 @@ const StatisticExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <Statistic
+                    id="status-badge-negative-reduction"
                     isValuePercentage={true}
                     label="Emails sent"
                     statusBadgeResult="reduction"
@@ -404,10 +437,11 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
-    label="Emails sent"
+    id="status-badge-negative-growth"
     isValuePercentage={true}
-    statusBadgeResult="reduction"
-    statusBadgeStatus="positive"
+    label="Emails sent"
+    statusBadgeResult="growth"
+    statusBadgeStatus="negative"
     statusBadgeValue={4}
     value={21}
 />`}
@@ -416,10 +450,11 @@ const StatisticExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <Statistic
+                    id="status-badge-negative-growth"
                     isValuePercentage={true}
                     label="Emails sent"
-                    statusBadgeResult="reduction"
-                    statusBadgeStatus="positive"
+                    statusBadgeResult="growth"
+                    statusBadgeStatus="negative"
                     statusBadgeValue={4}
                     value={21}
                 />
@@ -432,7 +467,7 @@ const StatisticExamples = () => (
                     type="checkbox"
                 />
                 <div className="cmds-grid cmds-grid--v-center">
-                    <h3 className="doc-h3">With Status badge (empty)</h3>
+                    <h3 className="doc-h3">With Status badge (neutral)</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
                             htmlFor="statistic-status-badge-neutral"
@@ -444,8 +479,9 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
-    label="Emails sent"
+    id="status-badge-neutral"
     isValuePercentage={true}
+    label="Emails sent"
     statusBadgeResult="neutral"
     statusBadgeStatus="neutral"
     statusBadgeValue={0}
@@ -456,6 +492,7 @@ const StatisticExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <Statistic
+                    id="status-badge-neutral"
                     isValuePercentage={true}
                     label="Emails sent"
                     statusBadgeResult="neutral"
@@ -484,6 +521,7 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
+    id="status-badge-neutral"
     label="Emails sent"
     isValuePercentage={true}
     statusBadgeStatus="neutral"
@@ -492,7 +530,9 @@ const StatisticExamples = () => (
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Statistic isValuePercentage={true}
+                <Statistic
+                    id="status-badge-neutral"
+                    isValuePercentage={true}
                     label="Emails sent"
                     statusBadgeStatus="neutral"
                 />
