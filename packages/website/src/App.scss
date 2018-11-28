@@ -61,23 +61,54 @@ pre[class*='language-'] {
     margin-bottom: 2rem;
     margin-top: 2rem;
 }
+
 .c-main {
     display: flex;
 }
 
 .c-sidebar {
-    background-color: $cmds-g-color-grey-100;
-    border-right: 1px solid $cmds-g-color-grey-300;
-    flex-grow: 1;
-    flex-shrink: 0;
+    background: linear-gradient($cmds-g-color-grey-100 rem(176), $cmds-g-color-grey-300);
+    border-bottom: rem(24) solid $cmds-g-color-sky-blue-500;
     font-size: rem($cmds-g-font-size-small);
-    height: 100vh;
-    min-width: 12rem;
-    overflow: auto;
-    padding: 1.5rem 2rem;
-    position: fixed;
-    width: 20vw;
-    z-index: 5;
+    height: rem(320);
+    left: 0;
+    overflow: scroll;
+    padding: rem(32);
+    position: absolute;
+    top: rem(-296);
+    transition: top 0.5s ease;
+    width: 100%;
+    z-index: 1;
+
+    &:hover {
+        top: 0;
+    }
+
+    @media (min-width: 60rem) {
+        background: $cmds-g-color-grey-100;
+        border-bottom: 0;
+        border-right: 1px solid $cmds-g-color-grey-300;
+        flex-grow: 1;
+        flex-shrink: 0;
+        height: 100vh;
+        min-width: rem(192);
+        overflow: auto;
+        padding: 1.5rem 2rem;
+        position: fixed;
+        top: auto;
+        width: 20vw;
+        z-index: 5;
+    }
+}
+
+.c-sidebar__menus {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+
+    @media (min-width: 60rem) {
+        display: block;
+    }
 }
 
 .c-tag-link {
@@ -102,13 +133,16 @@ pre[class*='language-'] {
     font-size: rem($cmds-g-font-size);
     height: 100vh;
     line-height: 1.7;
-    margin-left: 17vw;
     padding: 1rem 2rem;
     max-width: 100%;
 
     .c-anchor-link {
         color: $primary;
         text-decoration: none;
+    }
+
+    @media (min-width: 60rem) {
+        margin-left: 20vw;
     }
 }
 
@@ -238,17 +272,24 @@ pre[class*='language-'] {
     background-color: hsla(0, 0%, 100%, 1); // #fff
     font-size: rem(16);
     line-height: 1.7;
-    margin-left: 20vw;
-    min-height: 100vh;
-    padding: rem(16) rem(32);
-    width: calc(100% - 20vw);
+    padding: rem(48) rem(32) rem(16);
+
+    @media (min-width: 60rem) {
+        margin-left: 20vw;
+        min-height: 100vh;
+        padding-top: rem(16);
+        width: calc(100% - 20vw);
+    }
 }
 
 .doc-o-container {
     margin-left: auto;
     margin-right: auto;
     max-width: rem(700);
-    width: rem(700);
+
+    @media (min-width: 60rem) {
+        width: rem(700);
+    }
 }
 
 .doc-o-container--wider {

@@ -33,260 +33,262 @@ const Sidebar = ({docs}) => {
 
                 <SiteSearch docs={docs} />
 
-                <div>
-                    <ReactToggleActive>
-                        {({activeKey, toggleActive}) => {
-                            return (
-                                <div>
-                                    <h4 className="cmds-heading-sub-title">
-                                        <button
-                                            aria-controls="designKey"
-                                            aria-expanded={!activeKey.designKey}
-                                            onClick={toggleActive('designKey')}
-                                            style={{color: 'currentColor'}}
-                                        >
-                                            Design
-                                        </button>
-                                    </h4>
-                                    {!activeKey.designKey && (
-                                        <ul id="designKey">
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    className="normal"
-                                                    exact={true}
-                                                    to="/color">
-                                                    Color
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    className="normal"
-                                                    exact={true}
-                                                    to="/grid">
-                                                    Grid
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/motion">
-                                                    Motion
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/spacing">
-                                                    Spacing
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/typography">
-                                                    Typography
-                                                </NavLink>
-                                            </li>
-                                        </ul>
-                                    )}
-                                </div>
-                            );
-                        }}
-                    </ReactToggleActive>
-                </div>
-                <div>
-                    <ReactToggleActive>
-                        {({activeKey, toggleActive}) => {
-                            return (
-                                <div>
-                                    <h4 className="cmds-heading-sub-title">
-                                        <button
-                                            aria-controls="copyKey"
-                                            aria-expanded={!activeKey.copyKey}
-                                            onClick={toggleActive('copyKey')}
-                                            style={{color: 'currentColor'}}>
-                                            Copy
-                                        </button>
-                                    </h4>
-                                    {!activeKey.copyKey && (
-                                        <ul id="copyKey">
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/voice-tone">
-                                                    Voice and tone
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/acronyms">
-                                                    Acronyms and initialisms
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/addressing-users">
-                                                    Addressing users
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/brands-companies-products">
-                                                    Brands, companies, and products
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/capitalization">
-                                                    Capitalization
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink
-                                                    activeClassName="is-active"
-                                                    to="/currency"
-                                                >Currency
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/dates-times">
-                                                    Dates and times
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/errors">
-                                                    Errors
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/file-extensions">
-                                                    File extensions
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/lists">
-                                                    Lists
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/log-in-log-out">
-                                                    Log in, log out, sign up
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/numbers">
-                                                    Numbers
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/punctuation">
-                                                    Punctuation
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/ui-elements">
-                                                    UI elements
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/validation">
-                                                    Validation
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/words">
-                                                    Word list
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/words-phrases">
-                                                    Words and phrases to avoid
-                                                </NavLink>
-                                            </li>
-                                        </ul>
-                                    )}
-                                </div>
-                            );
-                        }}
-                    </ReactToggleActive>
-                </div>
-                <div>
-                    <ReactToggleActive>
-                        {({activeKey, toggleActive}) => {
-                            return (
-                                <div>
-                                    <h4 className="cmds-heading-sub-title">
-                                        <button
-                                            aria-controls="componentKey"
-                                            aria-expanded={!activeKey.componentKey}
-                                            onClick={toggleActive('componentKey')}
-                                            style={{color: 'currentColor'}}
-                                        >
-                                            Components
-                                        </button>
-                                    </h4>
-                                    {!activeKey.componentKey && (
-                                        <ul id="componentKey">
-                                            {sortedComponents.map((x, index) => {
-                                                return (
-                                                    <li key={`nav-menu-${index}`}>
-                                                        <NavLink activeClassName="is-active"
-                                                            to={`/${x.folderName}`}>
-                                                            {x.name}
-                                                        </NavLink>
-                                                    </li>
-                                                );
-                                            })}
-                                        </ul>
-                                    )}
-                                </div>
-                            );
-                        }}
-                    </ReactToggleActive>
-                </div>
-                <div>
-                    <ReactToggleActive>
-                        {({activeKey, toggleActive}) => {
-                            return (
-                                <div>
-                                    <h4 className="cmds-heading-sub-title">
-                                        <button
-                                            aria-controls="utilityKey"
-                                            aria-expanded={!activeKey.utilityKey}
-                                            onClick={toggleActive('utilityKey')}
-                                            style={{color: 'currentColor'}}
-                                        >
-                                            CSS Utilities
-                                        </button>
-                                    </h4>
-                                    {!activeKey.utilityKey && (
-                                        <ul id="utilityKey">
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/visibility">
-                                                    Visibility
-                                                </NavLink>
-                                            </li>
+                <div className="c-sidebar__menus cmds-spacing--auto-large">
+                    <div>
+                        <ReactToggleActive>
+                            {({activeKey, toggleActive}) => {
+                                return (
+                                    <div>
+                                        <h4 className="cmds-heading-sub-title">
+                                            <button
+                                                aria-controls="designKey"
+                                                aria-expanded={!activeKey.designKey}
+                                                onClick={toggleActive('designKey')}
+                                                style={{color: 'currentColor'}}
+                                            >
+                                                Design
+                                            </button>
+                                        </h4>
+                                        {!activeKey.designKey && (
+                                            <ul id="designKey">
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        className="normal"
+                                                        exact={true}
+                                                        to="/color">
+                                                        Color
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        className="normal"
+                                                        exact={true}
+                                                        to="/grid">
+                                                        Grid
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/motion">
+                                                        Motion
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/spacing">
+                                                        Spacing
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/typography">
+                                                        Typography
+                                                    </NavLink>
+                                                </li>
+                                            </ul>
+                                        )}
+                                    </div>
+                                );
+                            }}
+                        </ReactToggleActive>
+                    </div>
+                    <div>
+                        <ReactToggleActive>
+                            {({activeKey, toggleActive}) => {
+                                return (
+                                    <div>
+                                        <h4 className="cmds-heading-sub-title">
+                                            <button
+                                                aria-controls="copyKey"
+                                                aria-expanded={!activeKey.copyKey}
+                                                onClick={toggleActive('copyKey')}
+                                                style={{color: 'currentColor'}}>
+                                                Copy
+                                            </button>
+                                        </h4>
+                                        {!activeKey.copyKey && (
+                                            <ul id="copyKey">
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/voice-tone">
+                                                        Voice and tone
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/acronyms">
+                                                        Acronyms and initialisms
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/addressing-users">
+                                                        Addressing users
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/brands-companies-products">
+                                                        Brands, companies, and products
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/capitalization">
+                                                        Capitalization
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink
+                                                        activeClassName="is-active"
+                                                        to="/currency"
+                                                    >Currency
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/dates-times">
+                                                        Dates and times
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/errors">
+                                                        Errors
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/file-extensions">
+                                                        File extensions
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/lists">
+                                                        Lists
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/log-in-log-out">
+                                                        Log in, log out, sign up
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/numbers">
+                                                        Numbers
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/punctuation">
+                                                        Punctuation
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/ui-elements">
+                                                        UI elements
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/validation">
+                                                        Validation
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/words">
+                                                        Word list
+                                                    </NavLink>
+                                                </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/words-phrases">
+                                                        Words and phrases to avoid
+                                                    </NavLink>
+                                                </li>
+                                            </ul>
+                                        )}
+                                    </div>
+                                );
+                            }}
+                        </ReactToggleActive>
+                    </div>
+                    <div>
+                        <ReactToggleActive>
+                            {({activeKey, toggleActive}) => {
+                                return (
+                                    <div>
+                                        <h4 className="cmds-heading-sub-title">
+                                            <button
+                                                aria-controls="componentKey"
+                                                aria-expanded={!activeKey.componentKey}
+                                                onClick={toggleActive('componentKey')}
+                                                style={{color: 'currentColor'}}
+                                            >
+                                                Components
+                                            </button>
+                                        </h4>
+                                        {!activeKey.componentKey && (
+                                            <ul id="componentKey">
+                                                {sortedComponents.map((x, index) => {
+                                                    return (
+                                                        <li key={`nav-menu-${index}`}>
+                                                            <NavLink activeClassName="is-active"
+                                                                to={`/${x.folderName}`}>
+                                                                {x.name}
+                                                            </NavLink>
+                                                        </li>
+                                                    );
+                                                })}
+                                            </ul>
+                                        )}
+                                    </div>
+                                );
+                            }}
+                        </ReactToggleActive>
+                    </div>
+                    <div>
+                        <ReactToggleActive>
+                            {({activeKey, toggleActive}) => {
+                                return (
+                                    <div>
+                                        <h4 className="cmds-heading-sub-title">
+                                            <button
+                                                aria-controls="utilityKey"
+                                                aria-expanded={!activeKey.utilityKey}
+                                                onClick={toggleActive('utilityKey')}
+                                                style={{color: 'currentColor'}}
+                                            >
+                                                CSS Utilities
+                                            </button>
+                                        </h4>
+                                        {!activeKey.utilityKey && (
+                                            <ul id="utilityKey">
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/visibility">
+                                                        Visibility
+                                                    </NavLink>
+                                                </li>
 
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/break-word">
-                                                    Break word
-                                                </NavLink>
-                                            </li>
-                                        </ul>
-                                    )}
-                                </div>
-                            );
-                        }}
-                    </ReactToggleActive>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/break-word">
+                                                        Break word
+                                                    </NavLink>
+                                                </li>
+                                            </ul>
+                                        )}
+                                    </div>
+                                );
+                            }}
+                        </ReactToggleActive>
+                    </div>
                 </div>
             </Menu>
         </div>
