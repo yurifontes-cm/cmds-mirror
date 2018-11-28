@@ -29,6 +29,10 @@ const formatValue = (value, type) =>
 class Statistic extends PureComponent {
     static propTypes = {
         /**
+         * Signals if the state is empty (will display no numeric value).
+         */
+        isEmpty: PropTypes.bool,
+        /**
          * Makes a statistic be a percentage, if `false` it will be a whole number.
          */
         isValuePercentage: PropTypes.bool,
@@ -73,12 +77,14 @@ class Statistic extends PureComponent {
     };
 
     static defaultProps = {
+        isEmpty: false,
         isValuePercentage: true,
     };
 
     render() {
         const {
             className,
+            isEmpty,
             isValuePercentage,
             label,
             labelDescription,
@@ -93,6 +99,7 @@ class Statistic extends PureComponent {
         const classList = classNames(
             {
                 'cmds-statistic': true,
+                'cmds-statistic--empty': isEmpty,
             },
             className
         );
@@ -117,6 +124,12 @@ class Statistic extends PureComponent {
                     <span className="cmds-statistic__value">
                         {value ? (
                             formatValue(value, isValuePercentage)
+                        ) :
+                        isEmpty ? (
+                            <span>
+                                <span className="cmds-g-visuallyhidden">No results at this time</span>
+                                <span aria-hidden={true}>—</span>
+                            </span>
                         ) : (
                             <span>
                                 <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_VALUE}</span>

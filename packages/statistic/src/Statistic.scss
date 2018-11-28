@@ -4,6 +4,10 @@
  *  Statistic
  */
 
+.cmds-statistic--empty {
+    color: $cmds-g-color-grey-700;
+}
+
 .cmds-statistic__label {
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-small);

@@ -15,6 +15,12 @@ storiesOf('Statistic', module)
             label="Type of statistic"
         />
     ))
+    .add('empty state', () => (
+        <Statistic
+            label="Emails sent"
+            isEmpty={true}
+        />
+    ))
     .add('whole number empty state', () => (
         <Statistic
             label="Emails sent"

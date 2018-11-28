@@ -2,6 +2,7 @@
 
 exports[`Statistic should render 1`] = `
 <Statistic
+  isEmpty={false}
   isValuePercentage={true}
   label="Type of statistic"
 >
@@ -44,6 +45,7 @@ exports[`Statistic should render 1`] = `
 
 exports[`Statistic should render with Status badge 1`] = `
 <Statistic
+  isEmpty={false}
   isValuePercentage={true}
   label="Emails sent"
   statusBadgeResult="reduction"
@@ -110,6 +112,7 @@ exports[`Statistic should render with Status badge 1`] = `
 
 exports[`Statistic should render with label description 1`] = `
 <Statistic
+  isEmpty={false}
   isValuePercentage={true}
   label="Emails sent"
   labelDescription="The number of emails that were successfully sent"
@@ -192,6 +195,7 @@ exports[`Statistic should render with label description 1`] = `
 
 exports[`Statistic should render with supplementary label 1`] = `
 <Statistic
+  isEmpty={false}
   isValuePercentage={true}
   label="Emails sent"
   supplementaryLabel="emails"
@@ -235,6 +239,7 @@ exports[`Statistic should render with supplementary label 1`] = `
 
 exports[`Statistic should render with value 1`] = `
 <Statistic
+  isEmpty={false}
   isValuePercentage={false}
   label="Emails sent"
 >

@@ -1,3 +1,6 @@
+#### 2.1.0
+* Add new `isEmpty` property for empty state.
+
 #### 2.0.0
 * Change: remove CMDS dependencies and include as peer dependency only
 

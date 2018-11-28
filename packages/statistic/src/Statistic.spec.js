@@ -4,6 +4,7 @@ import { Statistic } from './Statistic';
 
 /**
  * TESTS
+ * it should show an empty state if isEmpty is true
  * it should accept a statistic as a percentage
  * it should show whole number if false
  * it should accept a label
@@ -24,6 +25,14 @@ describe('Statistic', () => {
             />
         );
         expect(wrapper).toMatchSnapshot();
+    });
+    it('should render with empty state if isEmpty is true', () => {
+        const wrapper = mount(
+            <Statistic
+                isEmpty={true}
+            />
+        );
+        expect(wrapper.find('.cmds-statistic__value').text()).toEqual('No results at this time—');
     });
     it('should render with value', () => {
         const wrapper = mount(

@@ -35,6 +35,34 @@ const StatisticExamples = () => (
         <div>
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
+                    id="statistic-empty-state"
+                    type="checkbox"
+                />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Empty state (no numeric value)</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="statistic-empty-state"
+                        >
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Statistic
+    isEmpty={true}
+/>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Statistic isEmpty={true} />
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input className="c-codeblock-action"
                     id="statistic-whole-number-empty-state"
                     type="checkbox"
                 />
