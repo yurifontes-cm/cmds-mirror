@@ -1,3 +1,7 @@
+#### 0.7.1 (28 Nov 2018)
+
+- Used old react ref instead of React.createRef() for preact-compat to play along 
+
 #### 0.7.0 (23 Oct 2018)
 
 -   Updated documentation

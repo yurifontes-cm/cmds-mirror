@@ -71,7 +71,7 @@ class DropMenu extends PureComponent {
         };
     }
 
-    triggerRef = React.createRef();
+    triggerRef = null;
 
     clickOutside = e => {
         const {id} = this.props;
@@ -167,7 +167,9 @@ class DropMenu extends PureComponent {
                 qa-hook={`qa-hook-drop-menu-${id}`}>
                 {trigger &&
                     React.cloneElement(trigger, {
-                        ref: this.triggerRef,
+                        ref: node => {
+                            this.triggerRef = node;
+                        },
                         onClick: this.toggleMenu,
                         'qa-hook': `qa-hook-${triggerId}`,
                         'aria-haspopup': true,
