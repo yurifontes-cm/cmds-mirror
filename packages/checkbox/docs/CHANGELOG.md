@@ -1,3 +1,6 @@
+#### 8.0.0 (27 Nov 2018)
+* Update CSS for improved browser consistency.
+
 #### 7.0.0
 * Change: externalize peer dependencies within CMDS to prevent CSS overlap
 

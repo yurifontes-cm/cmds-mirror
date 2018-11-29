@@ -6,23 +6,30 @@
     }
 }
 
+/**
+ * 1. Align checkbox with label in Firefox.
+ * 2. Don’t allow the checkbox to change size because of flex, particularly if the label
+ *    is multi-line.
+ * 3. Apply `width` and `height` to the checkbox control for browser consistency
+ *    due to `font: inherit` normalisation on `input` being different across different
+ *    browsers.
+ * 4. Nudge down the control a bit to get it vertically aligned with its label
+ *    due to the label’s line height.
+ * 5. Apply a gutter between the input and the label using `padding` not
+ *    `margin` so we don’t have any non-interactive gaps.
+ */
+
 .cmds-checkbox__inner {
+    align-items: flex-start; // [1]
     display: flex;
 }
 
-/**
- * Checkbox
- *
- * 1. Nudge down the control a bit to get it vertically aligned with its label
- *    due to the label’s line height.
- * 2. Apply a gutter between the input and the label using `padding` not
- *    `margin` so we don’t have any non-interactive gaps.
- * 3. Apply a slight offset to the checkbox control
- */
-
 .cmds-checkbox-control {
-    position: relative; // [1]
-    top: 0.0975rem; // [2]
+    flex-shrink: 0; // [2]
+    height: 1rem; // [3]
+    position: relative; // [4]
+    top: 0.08rem; // [4]
+    width: 1rem; // [3]
 
     &:disabled {
         opacity: $cmds-g-opacity-disabled;
@@ -31,7 +38,7 @@
 
 .cmds-checkbox-label {
     font-size: rem($cmds-g-font-size-small);
-    padding-left: rem($cmds-g-spacing-x-small); // [2]
+    padding-left: rem($cmds-g-spacing-x-small); // [5]
 }
 
 .cmds-checkbox-help-text {
@@ -41,7 +48,7 @@
 
 .cmds-checkbox-help-text--error {
     color: $cmds-g-color-form-validation-error;
-    font-style: $cmds-g-font-weight-normal;
+    font-weight: $cmds-g-font-weight-normal;
 }
 
 .cmds-checkbox__required-star {
