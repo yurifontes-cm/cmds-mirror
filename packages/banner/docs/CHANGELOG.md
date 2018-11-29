@@ -1,3 +1,6 @@
+#### 6.0.2 (29 Nov 2018)
+* Add `toggleActive` back to provide backward compatibility until next major version.
+
 #### 6.0.1 (27 Nov 2018)
 * Change `onClose` prop to not be required.
 

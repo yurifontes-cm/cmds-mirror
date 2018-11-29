@@ -5,7 +5,8 @@ import {CautionIcon, CloseCircleIcon, InfoIcon, TickIcon} from '@cmds/icon';
 import './Banner.scss';
 
 // eslint-disable-next-line max-len
-const closeSVGPath = 'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
+const closeSVGPath =
+    'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
 
 /**
  * The Banner is a box displaying information that is colour coded based on its purpose. The Banner can also be dismissed if `onClose` is
@@ -22,12 +23,7 @@ class Banner extends PureComponent {
         /**
          * Adds styling to the banner.
          */
-        appearance: PropTypes.oneOf([
-            'error',
-            'info',
-            'caution',
-            'success',
-        ]),
+        appearance: PropTypes.oneOf(['error', 'info', 'caution', 'success']),
         /**
          * Child elements.
          */
@@ -47,13 +43,7 @@ class Banner extends PureComponent {
     };
 
     render() {
-        const {
-            appearance,
-            children,
-            className,
-            heading,
-            onClose,
-        } = this.props;
+        const {appearance, children, className, heading, onClose, toggleActive} = this.props;
 
         const appearanceTypes = {
             info: 'info',
@@ -62,12 +52,18 @@ class Banner extends PureComponent {
             caution: 'caution',
         };
 
+        // added for backward compat
+        const callBackFn = onClose || toggleActive;
+
         const appearanceType = appearanceTypes[appearance];
 
-        const classList = classNames({
-            'cmds-banner': true,
-            [`cmds-banner--${appearanceType}`]: appearanceType,
-        }, className);
+        const classList = classNames(
+            {
+                'cmds-banner': true,
+                [`cmds-banner--${appearanceType}`]: appearanceType,
+            },
+            className
+        );
 
         const iconAppearanceTypes = {
             info: InfoIcon,
@@ -79,41 +75,30 @@ class Banner extends PureComponent {
         const AppearanceIcon = iconAppearanceTypes[appearance] || InfoIcon;
 
         return (
-            <div
-                className={classList}
-                role="alert"
-            >
+            <div className={classList}
+                role="alert">
                 <div className="cmds-grid cmds-grid--fluid">
                     {appearanceType && (
                         <div className="cmds-banner__icon">
                             <AppearanceIcon isActive={true}
-                                size="28"
-                            />
+                                size="28" />
                         </div>
                     )}
                     <div className="cmds-banner__content">
-                        {heading && (
-                            <h2 className="cmds-banner__heading">{heading}</h2>
-                        )}
-                        {children && (
-                            <div className="cmds-banner__text">
-                                {children}
-                            </div>
-                        )}
+                        {heading && <h2 className="cmds-banner__heading">{heading}</h2>}
+                        {children && <div className="cmds-banner__text">{children}</div>}
                     </div>
                 </div>
-                {onClose && (
+                {callBackFn && (
                     <button className="cmds-banner__close"
-                        onClick={onClose}
-                    >
+                        onClick={callBackFn}>
                         <svg focusable="false"
                             height="16"
                             role="presentation"
                             viewBox="0 0 24 24"
                             width="16">
                             <path d={closeSVGPath}
-                                fill="#8e9aad"
-                            />
+                                fill="#8e9aad" />
                         </svg>
                     </button>
                 )}
