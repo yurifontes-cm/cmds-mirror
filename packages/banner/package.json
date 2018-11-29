@@ -8,7 +8,8 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/banner",
     "storybook": "cd ../../ && npm run storybook banner",
     "build-storybook": "build-storybook",
-    "start": "npm run storybook"
+    "start": "npm run storybook",
+    "release": "release-it"
   },
   "files": [
     "dist"
@@ -27,11 +28,12 @@
     "prop-types": "^15.6.1"
   },
   "peerDependencies": {
-    "react": "^16.3.2",
-    "@cmds/icon": ">=4.1.1"
+    "@cmds/icon": ">=4.1.1",
+    "react": ">=16.0.0"
   },
   "devDependencies": {
     "cross-env": "^5.2.0",
-    "jest": "^22.4.2"
+    "jest": "^22.4.2",
+    "release-it": "^8.2.0"
   }
 }
