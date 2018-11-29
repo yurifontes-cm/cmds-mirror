@@ -61,7 +61,12 @@ class Spacing extends PureComponent {
                             </Button>: outer spacing applied vertically to the child elements of a given element
                         </li>
                     </ul>
-                    <h2 id="single-equal-inner" className="doc-h2">Single element equal inner spacing</h2>
+                    <h2
+                        className="doc-h2"
+                        id="single-equal-inner"
+                    >
+                        Single element equal inner spacing
+                    </h2>
                     <p>Applies equal padding to all sides of an element.</p>
                     <h3 className="doc-h3">Usage</h3>
                     <p>Use the class as an additional one on the element that requires the inner spacing.</p>
@@ -107,11 +112,16 @@ class Spacing extends PureComponent {
                     </div>
                 </div>
                 <div className="doc-o-container c-section--description">
-                    <h2 id="single-custom-inner" className="doc-h2">Single element custom inner spacing</h2>
+                    <h2
+                        className="doc-h2"
+                        id="single-custom-inner"
+                    >
+                        Single element custom inner spacing
+                    </h2>
                     <p>
                         Single element custom inner spacing is for cases where spacing needs to be added to an individual element, and
-                        spacing on all four sides is not the same. For vertical spacing patterns across multiple elements, or groups of elements,
-                        see <Button
+                        spacing on all four sides is not the same. For vertical spacing patterns across multiple elements, or groups of
+                        elements, see <Button
                             appearance="link"
                             onClick={this.handleClick('#multiple')}
                         >
@@ -164,7 +174,12 @@ class Spacing extends PureComponent {
                     </ul>
                 </div>
                 <div className="doc-o-container c-section--description">
-                    <h2 id="single-outer" className="doc-h2">Single element outer spacing</h2>
+                    <h2
+                        className="doc-h2"
+                        id="single-outer"
+                    >
+                        Single element outer spacing
+                    </h2>
                     <p>Applies downward margin on the element where the class is added.</p>
                     <h3 className="doc-h3">Usage</h3>
                     <p>Use the class as an additional one on the element that requires the outer spacing.</p>
@@ -213,7 +228,12 @@ class Spacing extends PureComponent {
                     </div>
                 </div>
                 <div className="doc-o-container c-section--description">
-                    <h2 id="multiple" className="doc-h2">Spacing for multiple elements</h2>
+                    <h2
+                        className="doc-h2"
+                        id="multiple"
+                    >
+                        Spacing for multiple elements
+                    </h2>
                     <p>
                         Applied equally to all direct descendant elements, in a single downward direction to prevent collisions. This is
                         generally useful for typography.
