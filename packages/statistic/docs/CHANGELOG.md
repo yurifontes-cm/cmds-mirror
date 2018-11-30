@@ -1,4 +1,4 @@
-#### 2.1.0
+#### 2.1.0 (30 Nov 2018)
 * Add `isEmpty` property for empty state.
 * Add `id` property.
 

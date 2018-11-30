@@ -47,7 +47,7 @@
     "@cmds/select": "^5.0.0",
     "@cmds/skeleton-loader": "^1.0.0",
     "@cmds/spinner": "^2.1.1",
-    "@cmds/statistic": "^2.0.0",
+    "@cmds/statistic": "^2.1.0",
     "@cmds/status-badge": "^3.1.0",
     "@cmds/table": "^2.2.0",
     "@cmds/textarea": "^3.0.0",
