@@ -23,7 +23,7 @@ storiesOf('Statistic', module)
             label="Emails sent"
         />
     ))
-    .add('whole number empty state', () => (
+    .add('whole number empty value', () => (
         <Statistic
             id="empty-value"
             isValuePercentage={false}
@@ -45,9 +45,9 @@ storiesOf('Statistic', module)
             value={354855.9999}
         />
     ))
-    .add('supplementary label empty state', () => (
+    .add('supplementary label empty value', () => (
         <Statistic
-            id="supp-label-empty-state"
+            id="supp-label-empty-value"
             isValuePercentage={true}
             label="Emails sent"
             supplementaryLabel="emails"
@@ -136,9 +136,9 @@ storiesOf('Statistic', module)
             value={89.23}
         />
     ))
-    .add('with status badge (empty)', () => (
+    .add('with status badge (empty value)', () => (
         <Statistic
-            id="status-badge-empty"
+            id="status-badge-empty-value"
             isValuePercentage={true}
             label="Emails sent"
             statusBadgeStatus="neutral"

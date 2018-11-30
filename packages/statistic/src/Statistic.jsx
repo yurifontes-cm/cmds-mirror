@@ -130,15 +130,16 @@ class Statistic extends PureComponent {
                 )}
                 <div className="cmds-statistic__value-wrapper">
                     <span className="cmds-statistic__value">
-                        {value ? (
-                            formatValue(value, isValuePercentage)
-                        ) :
-                        isEmpty ? (
+                        {isEmpty && (
                             <span>
                                 <span className="cmds-g-visuallyhidden">No results at this time</span>
                                 <span aria-hidden={true}>—</span>
                             </span>
-                        ) : (
+                        )}
+                        {value && (
+                            formatValue(value, isValuePercentage)
+                        )}
+                        {!value && !isEmpty && (
                             <span>
                                 <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_VALUE}</span>
                                 <span aria-hidden={true}>{formatValue(0, isValuePercentage)}</span>

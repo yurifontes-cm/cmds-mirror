@@ -43,7 +43,7 @@ const StatisticExamples = () => (
                     type="checkbox"
                 />
                 <div className="cmds-grid cmds-grid--v-center">
-                    <h3 className="doc-h3">Empty state (no numeric value)</h3>
+                    <h3 className="doc-h3">Empty state</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
                             htmlFor="statistic-empty-state"
@@ -73,14 +73,14 @@ const StatisticExamples = () => (
         <div>
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
-                    id="statistic-whole-number-empty-state"
+                    id="statistic-whole-number-empty-value"
                     type="checkbox"
                 />
                 <div className="cmds-grid cmds-grid--v-center">
-                    <h3 className="doc-h3">Whole number empty state</h3>
+                    <h3 className="doc-h3">Whole number empty value</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="statistic-whole-number-empty-state"
+                            htmlFor="statistic-whole-number-empty-value"
                         >
                             ＜<span>⁄</span>＞
                         </label>
@@ -89,7 +89,7 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
-    id="whole-number-empty-state"
+    id="whole-number-empty-value"
     isValuePercentage={false}
     label="Emails sent"
 />`}
@@ -98,7 +98,7 @@ const StatisticExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <Statistic
-                    id="whole-number-empty-state"
+                    id="whole-number-empty-value"
                     isValuePercentage={false}
                     label="Emails sent"
                 />
@@ -177,14 +177,14 @@ const StatisticExamples = () => (
         <div>
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
-                    id="statistic-supplementary-label-empty"
+                    id="statistic-supplementary-label-empty-value"
                     type="checkbox"
                 />
                 <div className="cmds-grid cmds-grid--v-center">
-                    <h3 className="doc-h3">Supplementary label empty state</h3>
+                    <h3 className="doc-h3">Supplementary label empty value</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="statistic-supplementary-label-empty"
+                            htmlFor="statistic-supplementary-label-empty-value"
                         >
                             ＜<span>⁄</span>＞
                         </label>
@@ -193,7 +193,7 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
-    id="supp-label-empty-state"
+    id="supp-label-empty-value"
     isValuePercentage={true}
     label="Emails sent"
     supplementaryLabel="emails"
@@ -203,7 +203,7 @@ const StatisticExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <Statistic
-                    id="supp-label-empty-state"
+                    id="supp-label-empty-value"
                     isValuePercentage={true}
                     label="Emails sent"
                     supplementaryLabel="emails"
@@ -253,14 +253,14 @@ const StatisticExamples = () => (
         <div>
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
-                    id="statistic-supplementary-label"
+                    id="statistic-supplementary-label-description"
                     type="checkbox"
                 />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">With label description (in Tooltip)</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="statistic-supplementary-label"
+                            htmlFor="statistic-supplementary-label-description"
                         >
                             ＜<span>⁄</span>＞
                         </label>
@@ -505,14 +505,14 @@ const StatisticExamples = () => (
         <div>
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
-                    id="statistic-status-badge-empty"
+                    id="statistic-status-badge-empty-state"
                     type="checkbox"
                 />
                 <div className="cmds-grid cmds-grid--v-center">
-                    <h3 className="doc-h3">With Status badge (empty)</h3>
+                    <h3 className="doc-h3">With Status badge empty state</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="statistic-status-badge-empty"
+                            htmlFor="statistic-status-badge-empty-state"
                         >
                             ＜<span>⁄</span>＞
                         </label>
@@ -521,7 +521,7 @@ const StatisticExamples = () => (
                 <div className="c-codeblock-target">
                     <CodeBlock>
                         {`<Statistic
-    id="status-badge-neutral"
+    id="status-badge-empty-state"
     label="Emails sent"
     isValuePercentage={true}
     statusBadgeStatus="neutral"
@@ -531,7 +531,7 @@ const StatisticExamples = () => (
             </div>
             <div className="cmds-grid--doc">
                 <Statistic
-                    id="status-badge-neutral"
+                    id="status-badge-empty-state"
                     isValuePercentage={true}
                     label="Emails sent"
                     statusBadgeStatus="neutral"
