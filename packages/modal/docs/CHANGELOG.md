@@ -1,3 +1,6 @@
+#### 5.0.1 (28 Nov 2018)
+* Fix: an issue where the layout of actions weren't positioned well cross browser (particularly IE11).
+
 #### 5.0.0 (26 Nov 2018)
 * Change: Rename `toggleActive` to `onClose`.
 
