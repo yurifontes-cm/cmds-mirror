@@ -41,14 +41,14 @@ const Sidebar = ({docs}) => {
                                     <h4 className="cmds-heading-sub-title">
                                         <button
                                             aria-controls="designKey"
-                                            aria-expanded={!activeKey.designKey}
+                                            aria-expanded={activeKey.designKey}
                                             onClick={toggleActive('designKey')}
                                             style={{color: 'currentColor'}}
                                         >
                                             Design
                                         </button>
                                     </h4>
-                                    {!activeKey.designKey && (
+                                    {activeKey.designKey && (
                                         <ul id="designKey">
                                             <li>
                                                 <NavLink activeClassName="is-active"
@@ -97,13 +97,13 @@ const Sidebar = ({docs}) => {
                                     <h4 className="cmds-heading-sub-title">
                                         <button
                                             aria-controls="copyKey"
-                                            aria-expanded={!activeKey.copyKey}
+                                            aria-expanded={activeKey.copyKey}
                                             onClick={toggleActive('copyKey')}
                                             style={{color: 'currentColor'}}>
                                             Copy
                                         </button>
                                     </h4>
-                                    {!activeKey.copyKey && (
+                                    {activeKey.copyKey && (
                                         <ul id="copyKey">
                                             <li>
                                                 <NavLink activeClassName="is-active"
@@ -221,14 +221,14 @@ const Sidebar = ({docs}) => {
                                     <h4 className="cmds-heading-sub-title">
                                         <button
                                             aria-controls="componentKey"
-                                            aria-expanded={!activeKey.componentKey}
+                                            aria-expanded={activeKey.componentKey}
                                             onClick={toggleActive('componentKey')}
                                             style={{color: 'currentColor'}}
                                         >
                                             Components
                                         </button>
                                     </h4>
-                                    {!activeKey.componentKey && (
+                                    {activeKey.componentKey && (
                                         <ul id="componentKey">
                                             {sortedComponents.map((x, index) => {
                                                 return (
@@ -253,14 +253,14 @@ const Sidebar = ({docs}) => {
                                     <h4 className="cmds-heading-sub-title">
                                         <button
                                             aria-controls="utilityKey"
-                                            aria-expanded={!activeKey.utilityKey}
+                                            aria-expanded={activeKey.utilityKey}
                                             onClick={toggleActive('utilityKey')}
                                             style={{color: 'currentColor'}}
                                         >
                                             CSS Utilities
                                         </button>
                                     </h4>
-                                    {!activeKey.utilityKey && (
+                                    {activeKey.utilityKey && (
                                         <ul id="utilityKey">
                                             <li>
                                                 <NavLink activeClassName="is-active"
