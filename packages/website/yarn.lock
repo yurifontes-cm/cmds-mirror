@@ -27,6 +27,15 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/is-nil/-/is-nil-3.0.0.tgz#7a4044a24fe743d05254ac2f4ef56a55f417339b"
   integrity sha512-nHiI85iX3ylff6EDaT10R5WethqaZkotOIxJNX/Tj0/Wu4/BDPxAvIeTa3wbVu+oC1Vou/M99gw3AVbQ46fjPw==
 
+"@cm-utils/polyfills@^3.0.1":
+  version "3.0.1"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/polyfills/-/polyfills-3.0.1.tgz#a2a75ffde3583bcdce654bab40a7703a62fd0e51"
+  integrity sha512-YiIvv30J3kLZtZ7ZOns0U7m/LgzqPVycldIVlDFJsigaIgGp/JK7bz/qUIaBcQiD4RuvUcVNFMlCXxfMh2zF0A==
+  dependencies:
+    es6-object-assign "^1.1.0"
+    es6-promise "^4.2.4"
+    whatwg-fetch "^3.0.0"
+
 "@cm-utils/react-click-outside@^1.0.0":
   version "1.0.0"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cm-utils/react-click-outside/-/react-click-outside-1.0.0.tgz#efffd685487eefc334e53d982133f74aeb548507"
@@ -42,10 +51,10 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/activity-gauge/-/activity-gauge-2.0.3.tgz#c7c2860f7e17c2fa18038ad263efdd53eb529e1c"
   integrity sha1-x8KGD34XwvoYA4rSY+/dU+tSnhw=
 
-"@cmds/banner@^5.0.2":
-  version "5.0.2"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-5.0.2.tgz#5d5b47ff4dd00003f8acfe5b2fc1aea8ee607d50"
-  integrity sha512-6Se8kd0Qb2pNP4i1HYgIx4fE4ZGqAutDGVWgjpBsxAW2MLDv+rSotP4N0mdJBxv286nean31uSvm98h37RsWtA==
+"@cmds/banner@^6.0.1":
+  version "6.0.2"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/banner/-/banner-6.0.2.tgz#ed5c6d5d3627460c27209866abd161fc25bf46c0"
+  integrity sha512-DMqdDtTBGMORALKU7RlmztfsuiuNeB/xWB7eMroVfKeXgB0DMsb7Ufa5g3JQLDhwNH5CjPikLGJ5QBbraOaLig==
   dependencies:
     "@cmds/css-internal" "*"
     prop-types "^15.6.1"
@@ -91,10 +100,10 @@
     "@cmds/css-internal" "*"
     prop-types "^15.6.1"
 
-"@cmds/checkbox@^7.0.1":
-  version "7.0.4"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/checkbox/-/checkbox-7.0.4.tgz#ecc72adb49307928028d8a9db88352090b2fc808"
-  integrity sha512-lbxEuaO3W4b2okRYg69A1pSsF0fHuF3Cqyy54CEz9P7qpoaItltjZQv1zvVrhm0XrS4cXn/nPrxuomEpE4SXnA==
+"@cmds/checkbox@^8.0.0":
+  version "8.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/checkbox/-/checkbox-8.0.0.tgz#f80e47b3a471365716cf5629582a7cf7e21a275e"
+  integrity sha512-9ABOGWUDzqJc8M4EGxfg2kgieaYTF2DgTlYYN6g0XOH8F7srB7FAy/WGHoY+zsyrh3Y1WL6Gqo/9x4uLRWRegw==
   dependencies:
     "@cmds/css-internal" "*"
 
@@ -190,10 +199,10 @@
     "@cmds/css-internal" "*"
     prop-types "^15.6.0"
 
-"@cmds/modal@^4.1.0":
-  version "4.1.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/modal/-/modal-4.1.0.tgz#1a2b57d0be9da297305dc9c200a774390640aa64"
-  integrity sha512-UJlXwLhXjhy7yqa7Yr0tzyJJS98iBdaPzfIlUgJCM0LsXciJ4+hHZWELs/Xg8R/ksZQPoNHrlfB67SFdoXgQYQ==
+"@cmds/modal@^5.0.0":
+  version "5.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/modal/-/modal-5.0.0.tgz#641d54780c61fbc8617a537fc60fb7ca9bfce52a"
+  integrity sha512-CSrhgiVGlJmpNQmH7OTkzIVuwUHEfwzlabCPKcGQ6LhQAz/RIIeN+TlrwviLRYCzznI5yueizAkv5tMp1Bzvkw==
   dependencies:
     prop-types "^15.6.1"
     react-focus-trap "^2.5.0"
@@ -245,10 +254,10 @@
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/spinner/-/spinner-2.1.1.tgz#8019014540d08689cf73ec9d8fe77d071e4195a5"
   integrity sha512-Mar8Pi9vsb5YI57BAqspAblRY97nRHisYCdMvBluoQnBcsygQ4h+4KiwB9xGJd2+Q8nb1+FcsHF0zBmo+aHhDw==
 
-"@cmds/statistic@^2.0.0":
-  version "2.0.1"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/statistic/-/statistic-2.0.1.tgz#97431373fa4a6a410280d80692e232e02e4e011e"
-  integrity sha512-Gw5ZhgqpccL8Ivyj09HSSQeU5qmFPpyMWquM8jjzUTsZ0hcYb120fz9L/OmtJBlJ7um3wrJp17BnypjfoPUBXA==
+"@cmds/statistic@^2.1.0":
+  version "2.1.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/statistic/-/statistic-2.1.0.tgz#8b86262eda21ee96acedaa88cd39bc12cfc8875c"
+  integrity sha512-DuOS263v0LZ+n8CHGVI7VsUMaEen5YztWjLqI6Y+QkIBvL3QY3aESGxGN6+fnlM2hpGeo4RSBFJrgUUNjan61w==
   dependencies:
     prop-types "^15.6.1"
 
@@ -275,13 +284,13 @@
   dependencies:
     prop-types "^15.6.1"
 
-"@cmds/toast@^1.0.0":
-  version "1.0.0"
-  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/toast/-/toast-1.0.0.tgz#14627d1754306ed9c7c21fa5a3c32447e959f412"
-  integrity sha512-6TT+Lxsdu1dAWS8xB0fqRxKb77q5cPe86XiF7lF6b7jtb/DSyvzN2dPtHMwSFCz7HXV8tS8brxgEg8SQgug+rQ==
+"@cmds/toast@^2.0.0":
+  version "2.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/@cmds/toast/-/toast-2.0.0.tgz#9f04307a2ae989f47616fb6ce7db33d041c9bdb1"
+  integrity sha512-cij5OzhCuKbaMR1jhb6qEykQ7KxHodhD1hcUrDhJ4B3qYix5osgqT4URLF4gm5CD8K1VUfWfJDdmoH2Re7kX9g==
   dependencies:
     "@cmds/css-internal" "*"
-    prop-types "^15.6.0"
+    prop-types "^15.6.1"
 
 "@cmds/toggle@^3.0.2":
   version "3.0.2"
@@ -3096,6 +3105,16 @@ es-to-primitive@^1.1.1:
     is-callable "^1.1.1"
     is-date-object "^1.0.1"
     is-symbol "^1.0.1"
+
+es6-object-assign@^1.1.0:
+  version "1.1.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/es6-object-assign/-/es6-object-assign-1.1.0.tgz#c2c3582656247c39ea107cb1e6652b6f9f24523c"
+  integrity sha1-wsNYJlYkfDnqEHyx5mUrb58kUjw=
+
+es6-promise@^4.2.4:
+  version "4.2.5"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/es6-promise/-/es6-promise-4.2.5.tgz#da6d0d5692efb461e082c14817fe2427d8f5d054"
+  integrity sha512-n6wvpdE43VFtJq+lUDYDBFUwV8TZbuGXLV4D6wKafg13ldznKsyEvatubnmUe31zcvelSzOHF+XbaT+Bl9ObDg==
 
 es6-templates@^0.2.3:
   version "0.2.3"
@@ -9185,6 +9204,11 @@ whatwg-fetch@>=0.10.0:
   version "2.0.4"
   resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/whatwg-fetch/-/whatwg-fetch-2.0.4.tgz#dde6a5df315f9d39991aa17621853d720b85566f"
   integrity sha512-dcQ1GWpOD/eEQ97k66aiEVpNnapVj90/+R+SXTPYGHpYBBypfKJEQjLrvMZ7YXbKm21gXd4NcuxUTjiv1YtLng==
+
+whatwg-fetch@^3.0.0:
+  version "3.0.0"
+  resolved "http://nexus.dev.engr.cm/nexus/repository/npm-all/whatwg-fetch/-/whatwg-fetch-3.0.0.tgz#fc804e458cc460009b1a2b966bc8817d2578aefb"
+  integrity sha512-9GSJUgz1D4MfyKU7KRqwOjXCXTqWdFNvEr7eUBYchQiVc744mqK/MzXPNR2WsPkmkOa4ywfg8C2n8h+13Bey1Q==
 
 whatwg-mimetype@^2.1.0:
   version "2.1.0"

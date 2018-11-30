@@ -10,7 +10,7 @@
                         "useBuiltIns": true,
                         "targets": {
                             "uglify": false,
-                            "browsers": ["Chrome >= 60", "Safari >= 10", "iOS >= 10", "Firefox >= 54", "Edge >= 15"]
+                            "browsers": ["ie 11"]
                         }
                     }
                 ],
@@ -62,7 +62,7 @@
                 "useBuiltIns": true,
                 "targets": {
                     "uglify": false,
-                    "browsers": ["Chrome >= 60", "Safari >= 10", "iOS >= 10", "Firefox >= 54", "Edge >= 15"]
+                    "browsers": ["ie 11"]
                 }
             }
         ],
