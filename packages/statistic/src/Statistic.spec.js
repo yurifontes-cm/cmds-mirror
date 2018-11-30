@@ -4,6 +4,7 @@ import { Statistic } from './Statistic';
 
 /**
  * TESTS
+ * it should show an empty state if isEmpty is true
  * it should accept a statistic as a percentage
  * it should show whole number if false
  * it should accept a label
@@ -20,16 +21,27 @@ describe('Statistic', () => {
     it('should render', () => {
         const wrapper = mount(
             <Statistic
+                id="type"
                 label="Type of statistic"
             />
         );
         expect(wrapper).toMatchSnapshot();
     });
+    it('should render with empty state if isEmpty is true', () => {
+        const wrapper = mount(
+            <Statistic
+                id="empty-value"
+                isEmpty={true}
+            />
+        );
+        expect(wrapper.find('.cmds-statistic__value').text()).toEqual('No results at this time—');
+    });
     it('should render with value', () => {
         const wrapper = mount(
             <Statistic
-                label="Emails sent"
+                id="value"
                 isValuePercentage={false}
+                label="Emails sent"
             />
         );
         expect(wrapper).toMatchSnapshot();
@@ -37,8 +49,9 @@ describe('Statistic', () => {
     it('should render with supplementary label', () => {
         const wrapper = mount(
             <Statistic
-                label="Emails sent"
+                id="supp-label"
                 isValuePercentage={true}
+                label="Emails sent"
                 supplementaryLabel="emails"
                 supplementaryValue={489}
                 value={22}
@@ -49,9 +62,10 @@ describe('Statistic', () => {
     it('should render with label description', () => {
         const wrapper = mount(
             <Statistic
+                id="label-desc"
+                isValuePercentage={true}
                 label="Emails sent"
                 labelDescription="The number of emails that were successfully sent"
-                isValuePercentage={true}
                 supplementaryLabel="emails"
                 supplementaryValue={489}
                 value={22}
@@ -62,8 +76,9 @@ describe('Statistic', () => {
     it('should render with Status badge', () => {
         const wrapper = mount(
             <Statistic
-                label="Emails sent"
+                id="status-badge"
                 isValuePercentage={true}
+                label="Emails sent"
                 statusBadgeResult="reduction"
                 statusBadgeStatus="positive"
                 statusBadgeValue={4}

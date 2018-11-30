@@ -29,6 +29,14 @@ const formatValue = (value, type) =>
 class Statistic extends PureComponent {
     static propTypes = {
         /**
+        * A unique identifier for the component.
+        */
+        id: PropTypes.string.isRequired,
+        /**
+         * Signals if the state is empty (will display no numeric value).
+         */
+        isEmpty: PropTypes.bool,
+        /**
          * Makes a statistic be a percentage, if `false` it will be a whole number.
          */
         isValuePercentage: PropTypes.bool,
@@ -73,12 +81,15 @@ class Statistic extends PureComponent {
     };
 
     static defaultProps = {
+        isEmpty: false,
         isValuePercentage: true,
     };
 
     render() {
         const {
             className,
+            id,
+            isEmpty,
             isValuePercentage,
             label,
             labelDescription,
@@ -93,6 +104,7 @@ class Statistic extends PureComponent {
         const classList = classNames(
             {
                 'cmds-statistic': true,
+                'cmds-statistic--empty': isEmpty,
             },
             className
         );
@@ -100,7 +112,10 @@ class Statistic extends PureComponent {
         return (
             <div className={classList}>
                 {labelDescription ? (
-                    <Tooltip position="top-center">
+                    <Tooltip
+                        id={`${id}-tip`}
+                        position="top-center"
+                    >
                         <strong className="cmds-statistic__label">
                             <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}</span>
                             {label}
@@ -115,9 +130,16 @@ class Statistic extends PureComponent {
                 )}
                 <div className="cmds-statistic__value-wrapper">
                     <span className="cmds-statistic__value">
-                        {value ? (
+                        {isEmpty && (
+                            <span>
+                                <span className="cmds-g-visuallyhidden">No results at this time</span>
+                                <span aria-hidden={true}>—</span>
+                            </span>
+                        )}
+                        {value && (
                             formatValue(value, isValuePercentage)
-                        ) : (
+                        )}
+                        {!value && !isEmpty && (
                             <span>
                                 <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_VALUE}</span>
                                 <span aria-hidden={true}>{formatValue(0, isValuePercentage)}</span>
@@ -125,7 +147,9 @@ class Statistic extends PureComponent {
                         )}
                     </span>
                     {statusBadgeStatus ? (
-                        <StatusBadge badgeValue={statusBadgeValue}
+                        <StatusBadge
+                            badgeValue={statusBadgeValue}
+                            id={id}
                             result={statusBadgeResult}
                             status={statusBadgeStatus} />
                     ) : null}
