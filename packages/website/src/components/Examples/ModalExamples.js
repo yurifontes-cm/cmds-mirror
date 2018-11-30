@@ -8,14 +8,43 @@ class ModalExamples extends PureComponent {
         super();
         this.state = {
             isActive: false,
+            active: {
+                standardModal: false,
+                extendedModal: false,
+            },
         };
     }
 
+    openModal = key => () => {
+        this.setState(currentState => {
+
+            const {active} = currentState;
+
+            return {
+                active: {
+                    ...active,
+                    [key]: true,
+                },
+            };
+        });
+    };
+
     onClose = () => {
-        this.setState(state => ({isActive: !state.isActive}));
+        this.setState(() => {
+            return {
+                active: {
+                    standardModal: false,
+                    extendedModal: false,
+                },
+            };
+        });
     };
 
     render() {
+        const {active} = this.state;
+
+        const {standardModal, extendedModal} = active;
+
         const actions = [
             {appearance: 'primary', text: 'Take me back', onClick: this.onClose},
             {appearance: 'link', text: 'skip', onClick: this.secondaryAction},
@@ -47,7 +76,7 @@ class ModalExamples extends PureComponent {
                                 {`<Button onClick={this.onClose}>Open modal dialog</Button>
 {this.state.isActive && (
     <Modal actions={[
-            {appearance: 'primary', text: 'I am disabled', onClick: this.onClose, isDisabled: true},
+            {appearance: 'primary', text: 'I am disabled', onClick: this.onClose},
             {appearance: 'link', text: 'skip', onClick: this.secondaryAction},
         ]}
         heading="Are you sure you want to skip?"
@@ -61,8 +90,8 @@ class ModalExamples extends PureComponent {
                         </div>
                     </div>
                     <div className="cmds-grid--doc">
-                        <Button onClick={this.onClose}>Open modal dialog</Button>
-                        {this.state.isActive && (
+                        <Button onClick={this.openModal('standardModal')}>Open modal dialog</Button>
+                        {standardModal && (
                             <Modal actions={actions}
                                 heading="Are you sure you want to skip?"
                                 onClose={this.onClose}
@@ -102,8 +131,8 @@ class ModalExamples extends PureComponent {
                         </div>
                     </div>
                     <div className="cmds-grid--doc">
-                        <Button onClick={this.onClose}>Open modal dialog</Button>
-                        {this.state.isActive && (
+                        <Button onClick={this.openModal('extendedModal')}>Open modal dialog</Button>
+                        {extendedModal && (
                             <Modal actions={extendedActions}
                                 heading="Are you sure you want to skip?"
                                 onClose={this.onClose}
