@@ -95,7 +95,10 @@
 
 .cmds-modal__footer {
     @extend %cmds-modal-padding-side;
+    align-items: center;
+    display: flex;
     padding-top: rem($cmds-g-spacing-x-large);
+    width: 100%;
 
     // overwrite button component
     .cmds-button--link {
