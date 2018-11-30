@@ -565,3 +565,12 @@ p {
     min-height: 1.8125rem;
     padding: 0.5rem 1rem;
 }
+
+/**
+ * Checkbox override
+ */
+
+.doc-o-content .cmds-checkbox,
+.c-content .cmds-checkbox {
+    line-height: 1.5;
+}
