@@ -5,8 +5,7 @@ import {CautionIcon, CloseCircleIcon, InfoIcon, TickIcon} from '@cmds/icon';
 import './Banner.scss';
 
 // eslint-disable-next-line max-len
-const closeSVGPath =
-    'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
+const closeSVGPath = 'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
 
 /**
  * The Banner is a box displaying information that is colour coded based on its purpose. The Banner can also be dismissed if `onClose` is
