@@ -25,7 +25,7 @@ RUN yarn install
 
 RUN lerna bootstrap
 
-RUN yarn run coverage
+RUN yarn deploy:website
 
 WORKDIR ./packages/website
 RUN yarn run build
