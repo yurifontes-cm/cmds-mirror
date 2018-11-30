@@ -173,100 +173,13 @@ class Typography extends PureComponent {
                     </div>
                 </div>
 
-                <div className="doc-o-container">
+                <div className="doc-o-container cmds-spacing--outer-4x-large">
                     <h2 className="doc-h2">Leading</h2>
                     <CodeBlock>line-height: 1.5;</CodeBlock>
                 </div>
 
-                <div className="cmds-spacing--outer-4x-large">
-                    <div className="doc-o-container">
-                        <h2 className="doc-h2">Headings</h2>
-                    </div>
-                    <div className="doc-o-container doc-o-container--wider doc-c-zebra">
-                        <div className="doc-c-samplebox">
-                            <h3 className="doc-c-samplebox_example cmds-heading-headline">
-                                Headline
-                            </h3>
-                            <div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                    <div className="doc-c-subtitle__value">.cmds-heading-headline</div>
-                                </div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">Font size:</div>
-                                    <div className="doc-c-subtitle__value">$cmds-g-font-size-x-large</div>
-                                </div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">Font weight:</div>
-                                    <div className="doc-c-subtitle__value">$cmds-g-font-weight-bold</div>
-                                </div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">Color:</div>
-                                    <div className="doc-c-subtitle__value">$cmds-g-color-text</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="doc-c-samplebox">
-                            <h3 className="doc-c-samplebox_example cmds-heading-headline--large">
-                                Headline Large
-                            </h3>
-                            <div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                    <div className="doc-c-subtitle__value">.cmds-heading-headline--large</div>
-                                </div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">Font size:</div>
-                                    <div className="doc-c-subtitle__value">$cmds-g-font-size-2x-large</div>
-                                </div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">Font weight:</div>
-                                    <div className="doc-c-subtitle__value"><em>inherit</em></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="doc-c-samplebox">
-                            <h3 className="doc-c-samplebox_example cmds-heading-title">
-                                Title
-                            </h3>
-                            <div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                    <div className="doc-c-subtitle__value">.cmds-heading-title</div>
-                                </div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">Font size:</div>
-                                    <div className="doc-c-subtitle__value">$cmds-g-font-size-large</div>
-                                </div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">Font weight:</div>
-                                    <div className="doc-c-subtitle__value"><em>inherit</em></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="doc-c-samplebox">
-                            <h3 className="doc-c-samplebox_example cmds-heading-sub-title">
-                                Subtitle
-                            </h3>
-                            <div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                    <div className="doc-c-subtitle__value">.cmds-heading-sub-title</div>
-                                </div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">Font size:</div>
-                                    <div className="doc-c-subtitle__value"><em>inherit</em></div>
-                                </div>
-                                <div className="doc-c-subtitle">
-                                    <div className="doc-c-subtitle__heading">Font weight:</div>
-                                    <div className="doc-c-subtitle__value">$cmds-g-font-weight-bold</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
-                        <Feedback componentName="Typography" />
-                    </div>
+                <div className="doc-o-container cmds-spacing--outer-4x-large">
+                    <Feedback componentName="Typography" />
                 </div>
 
             </div>
