@@ -1,13 +1,5 @@
 @import '~@cmds/css-internal/index';
 
-$cmds-spinner-background-color: $cmds-g-color-white;
-$cmds-spinner-box-shadow-size: 2px;
-$cmds-spinner-box-shadow-props: inset 0 0 0;
-$cmds-spinner-skew-deg: 80deg;
-// stylelint-disable-next-line max-line-length
-$cmds-spinner-shape-shift-animation-properties: 1066.4ms cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
-$cmds-spinner-shape-shift-animation-skew-deg: 45deg;
-
 .cmds-spinner--center {
     text-align: center;
 }
