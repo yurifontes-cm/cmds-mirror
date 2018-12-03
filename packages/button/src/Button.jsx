@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Button.scss';
 
+import {Spinner} from '@cmds/spinner';
+
 /**
  * The main button that is used as Call to Actions (CTAs) or form submit buttons.
  *
@@ -34,6 +36,8 @@ class Button extends PureComponent {
         isDisabled: PropTypes.bool,
         /** Display an icon only */
         isIconOnly: PropTypes.bool,
+        /** Applies a loading state to the button. */
+        isLoading: PropTypes.bool,
         /** Add a size of the button. */
         size: PropTypes.oneOf(['small', 'large', 'full']),
         /** Add target attribute to a link within the button component, if a href prop is provided. */
@@ -44,6 +48,7 @@ class Button extends PureComponent {
         appearance: 'primary',
         isDisabled: false,
         isIconOnly: false,
+        isLoading: false,
     };
     /* eslint-disable-next-line complexity */
     render() {
@@ -57,6 +62,7 @@ class Button extends PureComponent {
             iconTitle,
             isDisabled,
             isIconOnly,
+            isLoading,
             size,
             target,
             ...props
@@ -106,18 +112,22 @@ class Button extends PureComponent {
                 <span className="cmds-button__inner">
                     {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
 
-                    {childrenArray.map((element, index) => {
-                        if (typeof element === 'string') {
-                            return (
-                                <span className="cmds-button__text"
-                                    key={index}>
-                                    {element}
-                                </span>
-                            );
-                        }
+                    {isLoading ? (
+                        <Spinner align="center" />
+                    ) : (
+                        childrenArray.map((element, index) => {
+                            if (typeof element === 'string') {
+                                return (
+                                    <span className="cmds-button__text"
+                                        key={index}>
+                                        {element}
+                                    </span>
+                                );
+                            }
 
-                        return element;
-                    })}
+                            return element;
+                        })
+                    )}
                 </span>
             </Tag>
         );

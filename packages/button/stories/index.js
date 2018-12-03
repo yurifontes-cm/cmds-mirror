@@ -7,6 +7,7 @@ import 'cm-polyfill';
 import '../../../storybook/common.scss';
 import './stories.scss';
 import {Button} from '../src/Button';
+import {Spinner} from '@cmds/spinner';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 
 
@@ -18,6 +19,9 @@ storiesOf('Button', module)
     .add('Danger', () => <Button appearance="danger">Hello Button</Button>)
     .add('None', () => <Button appearance="none">Good for icon only button</Button>)
     .add('disabled', () => <Button isDisabled={true}>Hello Button</Button>)
+    .add('Primary button with loading state', () => <Button appearance="primary" isLoading={true} />)
+    .add('Secondary button with loading state', () => <Button appearance="secondary" isLoading={true} />)
+    .add('Disabled button with loading state', () => <Button isDisabled={true} isLoading={true} />)
     .add('Full size', () => <Button appearance="primary" size="full">Hello Button</Button>)
     .add('Button link', () => <Button href="http://campaignmonitor.com">Hello Button</Button>)
     .add('Button link (_blank)', () => (

@@ -229,6 +229,61 @@ const ButtonExamples = () => (
         <div>
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
+                    id="btn-loading"
+                    type="checkbox" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Button with loading state</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="btn-loading">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Button isLoading={true} />`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Button isLoading={true} />
+            </div>
+        </div>
+
+        <div>
+            <div className="doc-o-container">
+                <input className="c-codeblock-action"
+                    id="btn-disabled-loading"
+                    type="checkbox" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Disabled button with loading state</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="btn-disabled-loading">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<Button
+    isDisabled={true}
+    isLoading={true} />`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <Button
+                    isDisabled={true}
+                    isLoading={true}
+                />
+            </div>
+        </div>
+
+        <div>
+            <div className="doc-o-container">
+                <input className="c-codeblock-action"
                     id="btn-icon-only"
                     type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">

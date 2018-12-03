@@ -1,3 +1,6 @@
+#### 6.3.0
+* Add `isLoading` property for applying a loading state.
+
 #### 6.2.0
 * Add 'full' to size prop, this gives the button a 100% width and aligns its text to the center.
 

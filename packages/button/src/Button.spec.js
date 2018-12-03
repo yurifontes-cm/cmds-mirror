@@ -45,6 +45,18 @@ describe('Button component', () => {
         expect(wrapper.find('.cmds-button--primary').length).toEqual(1);
     });
 
+    it('should render Spinner if `isLoading`', () => {
+        const wrapper = mount(<Button isLoading={true} />);
+
+        expect(wrapper.find('.cmds-spinner').length).toEqual(1);
+    });
+
+    it('should not render text if `isLoading`', () => {
+        const wrapper = mount(<Button isLoading={true} />);
+
+        expect(wrapper.find('.cmds-button__text').length).toEqual(0);
+    });
+
     it('should render `cmds-button--secondary` class', () => {
         const wrapper = shallow(<Button appearance="secondary">Button</Button>);
 
