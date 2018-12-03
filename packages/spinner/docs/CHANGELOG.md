@@ -1,3 +1,6 @@
+#### 2.1.2 (3 Dec 2018)
+* Update styles.
+
 #### 2.1.1
 * Update dependencies.
 
