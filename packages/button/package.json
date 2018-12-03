@@ -39,7 +39,6 @@
   },
   "dependencies": {
     "@cmds/css-internal": "*",
-    "@cmds/spinner": "^2.1.3",
     "np": "^3.0.4",
     "prop-types": "^15.6.1"
   }
