@@ -1,4 +1,4 @@
-#### 8.1.0
+#### 8.1.0 (4 Dec 2018)
 * Add spacing utilities `cmds-spacing--horizontal-only` and `cmds-spacing--vertical-only` to apply spacing to only one axis.
 
 #### 7.8.0
