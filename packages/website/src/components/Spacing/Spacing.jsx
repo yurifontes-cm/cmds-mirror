@@ -60,6 +60,14 @@ class Spacing extends PureComponent {
                                 Spacing for multiple elements
                             </Button>: outer spacing applied vertically to the child elements of a given element
                         </li>
+                        <li>
+                            <Button
+                                appearance="link"
+                                onClick={this.handleClick('#horizontal-vertical')}
+                            >
+                                Horizontal and vertical spacing only
+                            </Button>: utility classes to apply only horizontal or vertical spacing
+                        </li>
                     </ul>
                     <h2
                         className="doc-h2"
@@ -302,6 +310,74 @@ class Spacing extends PureComponent {
                     </div>
                 </div>
 
+                <div className="doc-o-container c-section--description">
+                    <h2
+                        className="doc-h2"
+                        id="horizontal-vertical"
+                    >
+                        Horizontal and vertical spacing only
+                    </h2>
+                    <p>
+                        Applies padding to only the top and bottom of an element (vertical only), or only the left and right sides of an
+                        element (horizontal-only).
+                    </p>
+                    <h3 className="doc-h3">Usage</h3>
+                    <p>
+                        Use the class as an additional one on the element. The two available classes are
+                        <code>cmds-spacing--horizontal-only</code> and <code>cmds-spacing--vertical-only</code>.
+                    </p>
+                    <CodeBlock>
+                        {`<div class="cmds-spacing--inner cmds-spacing--horizontal-only"></div>`}
+                    </CodeBlock>
+                </div>
+                <div className="doc-c-example">
+                    <div className="doc-o-container">
+                        <h4 className="doc-h3">Horizontal only example</h4>
+                    </div>
+                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                        <div className="cmds-spacing--auto-large">
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--horizontal-only</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--horizontal-only</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--horizontal-only</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--horizontal-only</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--horizontal-only</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="doc-c-example">
+                    <div className="doc-o-container">
+                        <h4 className="doc-h3">Vertical only example</h4>
+                    </div>
+                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                        <div className="cmds-spacing--auto-large">
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--vertical-only</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--vertical-only</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--vertical-only</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--vertical-only</div>
+                            </div>
+                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                                <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--vertical-only</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
                     <Feedback componentName="Spacing" />
                 </div>

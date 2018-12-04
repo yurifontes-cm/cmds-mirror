@@ -1,3 +1,6 @@
+#### 8.1.0
+* Add spacing utilities `cmds-spacing--horizontal-only` and `cmds-spacing--vertical-only` to apply spacing to only one axis.
+
 #### 7.8.0
 * Add `cmds-g-word-break` which allows us to hyphenated and break words in a cross browser compatible way
 
