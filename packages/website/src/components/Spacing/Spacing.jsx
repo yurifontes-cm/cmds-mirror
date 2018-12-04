@@ -336,19 +336,19 @@ class Spacing extends PureComponent {
                     </div>
                     <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
                         <div className="cmds-spacing--auto-large">
-                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                            <div className="cmds-spacing--inner cmds-spacing--horizontal-only doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--horizontal-only</div>
                             </div>
-                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                            <div className="cmds-spacing--inner cmds-spacing--horizontal-only doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--horizontal-only</div>
                             </div>
-                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                            <div className="cmds-spacing--inner cmds-spacing--horizontal-only doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--horizontal-only</div>
                             </div>
-                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                            <div className="cmds-spacing--inner cmds-spacing--horizontal-only doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--horizontal-only</div>
                             </div>
-                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                            <div className="cmds-spacing--inner cmds-spacing--horizontal-only doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--horizontal-only</div>
                             </div>
                         </div>
@@ -360,19 +360,19 @@ class Spacing extends PureComponent {
                     </div>
                     <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
                         <div className="cmds-spacing--auto-large">
-                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                            <div className="cmds-spacing--inner cmds-spacing--vertical-only doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--vertical-only</div>
                             </div>
-                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                            <div className="cmds-spacing--inner cmds-spacing--vertical-only doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--vertical-only</div>
                             </div>
-                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                            <div className="cmds-spacing--inner cmds-spacing--vertical-only doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--vertical-only</div>
                             </div>
-                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                            <div className="cmds-spacing--inner cmds-spacing--vertical-only doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--vertical-only</div>
                             </div>
-                            <div className="cmds-spacing--inner doc-c-bg-grey-box">
+                            <div className="cmds-spacing--inner cmds-spacing--vertical-only doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--vertical-only</div>
                             </div>
                         </div>
