@@ -4,7 +4,7 @@ import {docs} from './docs';
 import {ContentErrorBoundary} from '~components/ContentErrorBoundary';
 import {Color} from '~components/Color';
 import {List} from '~components/List';
-import {Spacing} from '~components/Spacing';
+import {SpacingLegacy} from '~components/SpacingLegacy';
 import {Typography} from '~components/Typography';
 import {Headings} from '~components/Headings';
 import {Grid} from '~components/Grid';
@@ -69,6 +69,10 @@ const App = () => (
             <Route exact={true}
                 path="/spacing"
                 render={() => <Spacing />}
+            />
+            <Route exact={true}
+                path="/spacing-legacy"
+                render={() => <SpacingLegacy />}
             />
             <Route exact={true}
                 path="/typography"

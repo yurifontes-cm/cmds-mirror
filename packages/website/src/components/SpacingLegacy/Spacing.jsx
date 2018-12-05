@@ -3,7 +3,7 @@ import {Feedback} from '~components/Feedback';
 import {Button} from '@cmds/button';
 import {CodeBlock} from '../CodeBlock';
 
-class Spacing extends PureComponent {
+class SpacingLegacy extends PureComponent {
     constructor(props) {
         super(props);
     }
@@ -386,4 +386,4 @@ class Spacing extends PureComponent {
     }
 }
 
-export {Spacing};
+export {SpacingLegacy};
