@@ -30,6 +30,10 @@ class AgencyHeader extends PureComponent {
             name,
         } = this.props;
 
+        const {chromeOptions} = permissions;
+
+        const isTabsMode = chromeOptions === 'Tabs';
+
         const isAgencyAdmin = AGENCY_ADMIN_PAGES.includes(active);
 
         return (
@@ -44,19 +48,21 @@ class AgencyHeader extends PureComponent {
                 })}
                 role="banner"
             >
-                <AgencyPanel
-                    accountType={accountType}
-                    active={active}
-                    backgroundColor={backgroundColor}
-                    clientId={clientId}
-                    clientName={clientName}
-                    clients={clients}
-                    email={email}
-                    isAgencyAdmin={isAgencyAdmin}
-                    logoUrl={logoUrl}
-                    name={name}
-                    siteName={siteName}
-                />
+                {!isTabsMode &&
+                    <AgencyPanel
+                        accountType={accountType}
+                        active={active}
+                        backgroundColor={backgroundColor}
+                        clientId={clientId}
+                        clientName={clientName}
+                        clients={clients}
+                        email={email}
+                        isAgencyAdmin={isAgencyAdmin}
+                        logoUrl={logoUrl}
+                        name={name}
+                        siteName={siteName}
+                    />
+                }
                 {!isAgencyAdmin && (
                     <SiteNavigationPanel accountType={ACCOUNT_TYPES.agency}>
                         <SiteNavigation accountType={ACCOUNT_TYPES.agency}
