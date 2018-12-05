@@ -34,3 +34,14 @@ $cmds-g-spacing-3x-large: ceil($cmds-g-spacing / 2 * 6);
 $cmds-g-spacing-4x-large: ceil($cmds-g-spacing / 2 * 7);
 $cmds-g-spacing-5x-large: ceil($cmds-g-spacing / 2 * 9);
 $cmds-g-spacing-6x-large: ceil($cmds-g-spacing / 2 * 12);
+
+
+/**
+ * Spacing component tokens
+ */
+
+$cmds-g-space-tiny: 8;
+$cmds-g-space-small: 16;
+$cmds-g-space-base: 24;
+$cmds-g-space-large: 48;
+$cmds-g-space-x-large: 64;
