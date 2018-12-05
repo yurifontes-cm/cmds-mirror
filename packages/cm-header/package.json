@@ -1,7 +1,7 @@
 {
   "name": "@cmds/cm-header",
   "version": "4.0.0",
-  "description": "",
+  "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
   "scripts": {
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js --testURL=\"http://localhost\"",
