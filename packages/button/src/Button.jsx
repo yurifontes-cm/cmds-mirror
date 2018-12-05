@@ -88,6 +88,7 @@ class Button extends PureComponent {
                 [`cmds-button--${appearanceType}`]: true,
                 [`cmds-button--${size}`]: size,
                 'is-disabled': isDisabled && href,
+                'is-loading': isLoading,
                 'cmds-button--icon-only': isIconOnly,
                 [`qa-button-${id}`]: id,
             },
@@ -111,11 +112,11 @@ class Button extends PureComponent {
             >
                 <span className="cmds-button__inner">
                     {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
-
-                    {isLoading ? (
-                        <Spinner align="center" />
-                    ) : (
-                        childrenArray.map((element, index) => {
+                    {isLoading && <span className="cmds-button__loading-wrapper"><Spinner align="center" /></span>}
+                    <span className={classNames({
+                        'cmds-button__text-wrapper': true,
+                    })}>
+                        {childrenArray.map((element, index) => {
                             if (typeof element === 'string') {
                                 return (
                                     <span className="cmds-button__text"
@@ -126,8 +127,8 @@ class Button extends PureComponent {
                             }
 
                             return element;
-                        })
-                    )}
+                        })}
+                    </span>
                 </span>
             </Tag>
         );
