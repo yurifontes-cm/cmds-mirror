@@ -1,0 +1,32 @@
+{
+    "name": "@cmds/spacing",
+    "version": "0.1.0",
+    "description": "",
+    "main": "dist",
+    "component": "spacing",
+    "scripts": {
+        "test": "../../node_modules/.bin/cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "prepublish": "cd ../.. && npm run prepub @cmds/spacing",
+        "storybook": "cd ../../ && npm run storybook spacing",
+        "build-storybook": "build-storybook",
+        "start": "npm run storybook"
+    },
+    "files": [
+        "dist"
+    ],
+    "webpack:entry": "src/index.js",
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "@cmds/css-internal": "^1.2.0",
+        "prop-types": "^15.6.0"
+    },
+    "devDependencies": {},
+    "peerDependencies": {
+        "react": "^16.0.0"
+    }
+}
