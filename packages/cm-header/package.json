@@ -1,7 +1,7 @@
 {
   "name": "@cmds/cm-header",
-  "version": "4.0.0",
-  "description": "",
+  "version": "4.1.0",
+  "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
   "scripts": {
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js --testURL=\"http://localhost\"",
@@ -46,6 +46,7 @@
     "@cmds/icon": "^3.5.0",
     "react": "^16.4.1",
     "react-dom": "^16.4.1",
-    "react-hot-loader": "^4.3.3"
+    "react-hot-loader": "^4.3.3",
+    "release-it": "^8.2.0"
   }
 }

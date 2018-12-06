@@ -836,6 +836,131 @@ describe('CMHeader', () => {
         });
     });
 
+    describe('ChromeOptions', () => {
+        it('should display no Ageny panel if chromeOptions is set to Tabs', () => {
+            const AgencyChromeOptionsTabs = CmHeaderWithData({
+                accountType: 'Agency',
+                backgroundColor: '4967de',
+                billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                billingPlanSelected: true,
+                clientName: 'Why not zoidberg',
+                clientId: '900647BE60FD78D9',
+                email: 'hello@chriswrightdesign.com',
+                logoUrl: 'abc.png',
+                name: 'Chris Wright',
+                permissions: {
+                    automation: true,
+                    campaigns: true,
+                    insights: true,
+                    integrations: true,
+                    overview: true,
+                    subscribers: true,
+                    transactional: true,
+                    chromeOptions: 'Tabs',
+                },
+                siteName: 'Chris Wright design',
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
+            });
+
+            const chromeOptionsTest = mount(<AgencyChromeOptionsTabs />);
+
+            expect(chromeOptionsTest.find('.qa-agency-panel').length).toEqual(0);
+            expect(chromeOptionsTest.find('.qa-site-navigation-panel').length).toEqual(1);
+        });
+
+        it('should completely hide the navigation if chromeOptions is set to None', () => {
+            const AgencyChromeOptionsNone = CmHeaderWithData({
+                accountType: 'Agency',
+                backgroundColor: '4967de',
+                billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                billingPlanSelected: true,
+                clientName: 'Why not zoidberg',
+                clientId: '900647BE60FD78D9',
+                email: 'hello@chriswrightdesign.com',
+                logoUrl: 'abc.png',
+                name: 'Chris Wright',
+                permissions: {
+                    automation: true,
+                    campaigns: true,
+                    insights: true,
+                    integrations: true,
+                    overview: true,
+                    subscribers: true,
+                    transactional: true,
+                    chromeOptions: 'None',
+                },
+                siteName: 'Chris Wright design',
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
+            });
+
+            const chromeOptionsTest = mount(<AgencyChromeOptionsNone />);
+
+            expect(chromeOptionsTest.find('.qa-agency-panel').length).toEqual(0);
+            expect(chromeOptionsTest.find('.qa-site-navigation-panel').length).toEqual(0);
+        });
+
+        it('should show everything if chromeOptions is set to All', () => {
+            const AgencyChromeOptionsAll = CmHeaderWithData({
+                accountType: 'Agency',
+                backgroundColor: '4967de',
+                billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                billingPlanSelected: true,
+                clientName: 'Why not zoidberg',
+                clientId: '900647BE60FD78D9',
+                email: 'hello@chriswrightdesign.com',
+                logoUrl: 'abc.png',
+                name: 'Chris Wright',
+                permissions: {
+                    automation: true,
+                    campaigns: true,
+                    insights: true,
+                    integrations: true,
+                    overview: true,
+                    subscribers: true,
+                    transactional: true,
+                    chromeOptions: 'All',
+                },
+                siteName: 'Chris Wright design',
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
+            });
+
+            const chromeOptionsTest = mount(<AgencyChromeOptionsAll />);
+
+            expect(chromeOptionsTest.find('.qa-agency-panel').length).toEqual(1);
+            expect(chromeOptionsTest.find('.qa-site-navigation-panel').length).toEqual(1);
+        });
+
+        it('should have chromeOptions set to All by default', () => {
+            const AgencyChromeOptionsDefault = CmHeaderWithData({
+                accountType: 'Agency',
+                backgroundColor: '4967de',
+                billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                billingPlanSelected: true,
+                clientName: 'Why not zoidberg',
+                clientId: '900647BE60FD78D9',
+                email: 'hello@chriswrightdesign.com',
+                logoUrl: 'abc.png',
+                name: 'Chris Wright',
+                permissions: {
+                    automation: true,
+                    campaigns: true,
+                    insights: true,
+                    integrations: true,
+                    overview: true,
+                    subscribers: true,
+                    transactional: true,
+                },
+                siteName: 'Chris Wright design',
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
+            });
+
+            const chromeOptionsTest = mount(<AgencyChromeOptionsDefault />);
+
+            expect(chromeOptionsTest.find('.qa-agency-panel').length).toEqual(1);
+            expect(chromeOptionsTest.find('.qa-site-navigation-panel').length).toEqual(1);
+        });
+    });
+
     describe('Billing', () => {
         const BillingComponent = CmHeaderWithData({
             accountType: 'Direct',
@@ -906,7 +1031,6 @@ describe('CMHeader', () => {
         });
 
         it('should contain a base64 encoded version of email address in the image source', () => {
-            
             expect(avatarProps.src).toContain('avatar/c44f47e1f9bcc969d1b873aca4211c46');
         });
 
