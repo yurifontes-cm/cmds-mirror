@@ -308,6 +308,58 @@ storiesOf('Spacing', module).add('Spacing auto large', () => (
     </div>
 ));
 
+storiesOf('Spacing', module).add('Spacing utility vertical only', () => (
+    <div>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+        </BackgroundElement>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+        </BackgroundElement>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+        </BackgroundElement>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+        </BackgroundElement>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+        </BackgroundElement>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+        </BackgroundElement>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
+        </BackgroundElement>
+    </div>
+));
+
+storiesOf('Spacing', module).add('Spacing utility horizontal only', () => (
+    <div>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+        </BackgroundElement>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+        </BackgroundElement>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+        </BackgroundElement>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+        </BackgroundElement>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+        </BackgroundElement>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+        </BackgroundElement>
+        <BackgroundElement>
+            <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
+        </BackgroundElement>
+    </div>
+));
+
 storiesOf('Grid', module).add('Gutter horizontal x small', () => (
     <div className="cmds-grid cmds-grid--gutter-h-x-small">
         <div className="cmds-grid__item">
