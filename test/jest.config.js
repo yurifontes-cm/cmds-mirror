@@ -4,7 +4,6 @@ module.exports = {
     rootDir: cwd,
     testURL: 'http://localhost',
     testEnvironment: 'node',
-    preset: 'jest-puppeteer',
     globals: {
         window: true,
         page: true,
