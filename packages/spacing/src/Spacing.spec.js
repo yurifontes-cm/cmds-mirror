@@ -57,4 +57,24 @@ describe('Spacing', () => {
 
         expect(wrapper.find('button').prop('className')).toEqual('cmds-button');
     });
+
+    it('should not render a size we have not defined', () => {
+        const wrapper = mount(
+            <Spacing size="humungous-af">
+                hello
+            </Spacing>
+        );
+
+        expect(wrapper.find('.cmds-spacing--humungous-af-base').length).toEqual(0);
+    });
+
+    it('should not render a type we have not defined', () => {
+        const wrapper = mount(
+            <Spacing type="everywhere">
+                hello
+            </Spacing>
+        );
+
+        expect(wrapper.find('.cmds-spacing--inside-everywhere').length).toEqual(0);
+    });
 });
