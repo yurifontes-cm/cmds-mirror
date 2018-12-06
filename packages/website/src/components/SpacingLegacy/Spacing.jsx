@@ -1,5 +1,6 @@
 import React, {PureComponent} from 'react';
 import {Feedback} from '~components/Feedback';
+import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
 import {CodeBlock} from '../CodeBlock';
 
@@ -21,66 +22,79 @@ class SpacingLegacy extends PureComponent {
     render() {
         return (
             <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+                <div className="doc-o-container">
                     <h1 className="doc-h1">Spacing</h1>
-                    <p>
-                        Spacing can be applied within the boundaries of an element (“inner spacing” or padding), or between elements
-                        (“outer spacing” or margin). Spacing in CMDS currently covers the following scenarios:
-                    </p>
-                    <ul className="doc-margin-paragraph">
-                        <li>
-                            <Button
-                                appearance="link"
-                                onClick={this.handleClick('#single-equal-inner')}
-                            >
-                                Single element equal inner spacing
-                            </Button>: equal inner spacing on all four sides of an element
-                        </li>
-                        <li>
-                            <Button
-                                appearance="link"
-                                onClick={this.handleClick('#single-custom-inner')}
-                            >
-                                Single element custom inner spacing
-                            </Button>: inner spacing on an element that may vary across top/bottom and right/left sides
-                        </li>
-                        <li>
-                            <Button
-                                appearance="link"
-                                onClick={this.handleClick('#single-outer')}
-                            >
-                                Single element outer spacing
-                            </Button>: outer spacing applied to the bottom of an element
-                        </li>
-                        <li>
-                            <Button
-                                appearance="link"
-                                onClick={this.handleClick('#multiple')}
-                            >
-                                Spacing for multiple elements
-                            </Button>: outer spacing applied vertically to the child elements of a given element
-                        </li>
-                        <li>
-                            <Button
-                                appearance="link"
-                                onClick={this.handleClick('#horizontal-vertical')}
-                            >
-                                Horizontal and vertical spacing only
-                            </Button>: utility classes to apply only horizontal or vertical spacing
-                        </li>
-                    </ul>
-                    <h2
-                        className="doc-h2"
-                        id="single-equal-inner"
+                    <Banner
+                        appearance="info"
+                        heading="This page reflects the legacy Spacing documentation"
                     >
-                        Single element equal inner spacing
-                    </h2>
-                    <p>Applies equal padding to all sides of an element.</p>
-                    <h3 className="doc-h3">Usage</h3>
-                    <p>Use the class as an additional one on the element that requires the inner spacing.</p>
-                    <CodeBlock>
-                        {`<div class="c-sample cmds-spacing--inner-large"></div>`}
-                    </CodeBlock>
+                        <p>
+                            <Button
+                                appearance="link"
+                                href="/#/spacing"
+                            >Visit new Spacing documentation</Button>
+                        </p>
+                    </Banner>
+                    <div className="c-section--description">
+                        <p>
+                            Spacing can be applied within the boundaries of an element (“inner spacing” or padding), or between elements
+                            (“outer spacing” or margin). Spacing in CMDS currently covers the following scenarios:
+                        </p>
+                        <ul className="doc-margin-paragraph">
+                            <li>
+                                <Button
+                                    appearance="link"
+                                    onClick={this.handleClick('#single-equal-inner')}
+                                >
+                                    Single element equal inner spacing
+                                </Button>: equal inner spacing on all four sides of an element
+                            </li>
+                            <li>
+                                <Button
+                                    appearance="link"
+                                    onClick={this.handleClick('#single-custom-inner')}
+                                >
+                                    Single element custom inner spacing
+                                </Button>: inner spacing on an element that may vary across top/bottom and right/left sides
+                            </li>
+                            <li>
+                                <Button
+                                    appearance="link"
+                                    onClick={this.handleClick('#single-outer')}
+                                >
+                                    Single element outer spacing
+                                </Button>: outer spacing applied to the bottom of an element
+                            </li>
+                            <li>
+                                <Button
+                                    appearance="link"
+                                    onClick={this.handleClick('#multiple')}
+                                >
+                                    Spacing for multiple elements
+                                </Button>: outer spacing applied vertically to the child elements of a given element
+                            </li>
+                            <li>
+                                <Button
+                                    appearance="link"
+                                    onClick={this.handleClick('#horizontal-vertical')}
+                                >
+                                    Horizontal and vertical spacing only
+                                </Button>: utility classes to apply only horizontal or vertical spacing
+                            </li>
+                        </ul>
+                        <h2
+                            className="doc-h2"
+                            id="single-equal-inner"
+                        >
+                            Single element equal inner spacing
+                        </h2>
+                        <p>Applies equal padding to all sides of an element.</p>
+                        <h3 className="doc-h3">Usage</h3>
+                        <p>Use the class as an additional one on the element that requires the inner spacing.</p>
+                        <CodeBlock>
+                            {`<div class="c-sample cmds-spacing--inner-large"></div>`}
+                        </CodeBlock>
+                    </div>
                 </div>
                 <div className="doc-c-example">
                     <div className="doc-o-container">
@@ -379,7 +393,7 @@ class SpacingLegacy extends PureComponent {
                     </div>
                 </div>
                 <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Spacing" />
+                    <Feedback componentName="SpacingLegacy" />
                 </div>
             </div>
         );
