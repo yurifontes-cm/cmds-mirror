@@ -38,6 +38,7 @@ $cmds-button-danger-gradient-bottom-color: $cmds-button-danger-background-color;
 
 // Link colours
 $cmds-button-link-foreground-color: $cmds-g-color-blue-500;
+$cmds-button-link-focus-color: $cmds-g-color-grey-900;
 
 // stylelint-disable-next-line max-line-length
 $cmds-button-danger-gradient-bottom-color-hover: $cmds-button-danger-background-color-hover;
@@ -267,6 +268,7 @@ $cmds-button-icon-margin: 12;
         transform: translateY(0);
     }
 
+    &:focus,
     &:hover {
         text-decoration: none;
     }
