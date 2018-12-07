@@ -8,7 +8,7 @@ exports[`Menu should render correctly 1`] = `
     role="navigation"
   >
     <div
-      className="cmds-spacing--auto-large"
+      className="cmds-menu__inner"
     >
       <div>
         <h2
