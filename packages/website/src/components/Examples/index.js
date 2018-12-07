@@ -21,6 +21,7 @@ import {SelectExamples} from './SelectExamples';
 import {RadioPanelExamples} from './RadioPanelExamples';
 import {SkeletonLoaderExamples} from './SkeletonLoaderExamples';
 import {SearchExamples} from './SearchExamples';
+import {SpacingExamples} from './SpacingExamples';
 import {SpinnerExamples} from './SpinnerExamples';
 import {StatisticExamples} from './StatisticExamples';
 import {StatusBadgeExamples} from './StatusBadgeExamples';
@@ -59,6 +60,7 @@ export const exampleRegister = {
     Search: SearchExamples,
     Select: SelectExamples,
     SkeletonLoader: SkeletonLoaderExamples,
+    Spacing: SpacingExamples,
     Spinner: SpinnerExamples,
     Statistic: StatisticExamples,
     StatusBadge: StatusBadgeExamples,

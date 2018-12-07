@@ -57,7 +57,7 @@ class Toast extends PureComponent {
                 className={classList}
                 role="alert"
             >
-                <div className="cmds-toast__inner cmds-spacing--inner-x-large">
+                <div className="cmds-toast__inner">
                     <button className="cmds-toast__close"
                         onClick={onClose}
                     >

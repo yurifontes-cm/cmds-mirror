@@ -24,6 +24,10 @@ $cmds-menu-spacing-large: $cmds-menu-spacing * 2;
     }
 }
 
+.cmds-menu__inner > * + * {
+    margin-top: rem($cmds-g-spacing-large);
+}
+
 .cmds-menu .cmds-heading-sub-title {
     margin-bottom: rem($cmds-menu-spacing);
 }

@@ -14,12 +14,7 @@ const renderProps = props => {
         <React.Fragment>
             <div className="c-section">
                 <h1 className="cmds-heading-headline--large"
-                    id="props">
-                    <a className="c-anchor-link"
-                        href="#props">
-                        Props
-                    </a>
-                </h1>
+                    id="props">Props</h1>
             </div>
             <div className="c-section c-section--wider">
                 <Table>
@@ -89,11 +84,8 @@ export const Content = ({data}) => {
             <div className="c-details">
                 <div className="c-section c-section--description cmds-spacing--auto-large">
                     <h1 className="cmds-heading-headline--large">
-                        <a className="c-anchor-link"
-                            href={`/${folderName}`}>
-                            {name}
-                        </a>
-                        <p style={{'fontSize': '14px', margin: '0px'}}>{version}</p>
+                        {name}
+                        <span className="c-component-version">{version}</span>
                     </h1>
                     <div>
                         <ReactMarkdown source={`${description || defaultText}`} />
@@ -102,10 +94,7 @@ export const Content = ({data}) => {
                 <div className="c-section c-section--examples">
                     <h1 className="cmds-heading-headline--large"
                         id="examples">
-                        <a className="c-anchor-link"
-                            href="#examples">
-                            Examples
-                        </a>
+                        Examples
                     </h1>
                     <div className="c-example">
                         <div className="c-example-content cmds-spacing--auto-large">
@@ -116,10 +105,7 @@ export const Content = ({data}) => {
                 <div className="c-section c-section--instructions cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
                         id="instructions">
-                        <a className="c-anchor-link"
-                            href="#instructions">
-                            Instructions for usage
-                        </a>
+                        Instructions for usage
                     </h2>
                     <div className="c-tag">
                         <label className="c-tag-label">Install: </label>
@@ -160,10 +146,7 @@ import {${name}} from '@cmds/${folderName}';`}
                 <div className="c-section c-section--changelog cmds-spacing--auto-large">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">
-                        <a className="c-anchor-link"
-                            href="#changelog">
-                            Changelog
-                        </a>
+                        Changelog
                     </h2>
                     {Boolean(changelog) && <ChangelogPanel source={changelogData} />}
                 </div>

@@ -4,6 +4,7 @@ import Prism from 'prismjs';
 import 'prismjs/components/prism-jsx';
 import 'prismjs/themes/prism-tomorrow.css';
 import './CodeBlock.scss';
+import '@cmds/spacing/dist/component.css';
 
 const MAX_CODEBLOCK_HEIGHT = 250;
 
@@ -40,7 +41,7 @@ class CodeBlock extends PureComponent {
         };
 
         return (
-            <div className="cmds-spacing--auto">
+            <div className="cmds-spacing--children-small">
                 {title && <h2 className="cmds-heading-title">{title}</h2>}
                 <div className="c-codeblock"
                     ref={elem => (this.divElement = elem)}

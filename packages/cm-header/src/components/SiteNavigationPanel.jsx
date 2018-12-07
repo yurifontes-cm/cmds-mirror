@@ -11,6 +11,7 @@ class SiteNavigationPanel extends PureComponent {
                 className={classNames({
                     'c-site-header__agency-client': accountType === ACCOUNT_TYPES.agency,
                     'c-site-header__direct-agency-client': true,
+                    'qa-site-navigation-panel': true,
                 })}
             >
                 <div className="l-container">

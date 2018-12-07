@@ -6,7 +6,7 @@ exports[`Toast should render correctly 1`] = `
   role="alert"
 >
   <div
-    className="cmds-toast__inner cmds-spacing--inner-x-large"
+    className="cmds-toast__inner"
   >
     <button
       className="cmds-toast__close"
@@ -46,7 +46,7 @@ exports[`Toast should render when appearance prop is specified 1`] = `
   role="alert"
 >
   <div
-    className="cmds-toast__inner cmds-spacing--inner-x-large"
+    className="cmds-toast__inner"
   >
     <button
       className="cmds-toast__close"

@@ -31,7 +31,7 @@ class Menu extends PureComponent {
                 id="menu-section"
                 role="navigation"
             >
-                <div className="cmds-spacing--auto-large">
+                <div className="cmds-menu__inner">
                     {children}
                 </div>
             </nav>
