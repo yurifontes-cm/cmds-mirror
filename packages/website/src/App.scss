@@ -333,6 +333,11 @@ p {
  * Components
  */
 
+.c-component-version {
+    display: block;
+    font-size: rem($cmds-g-font-size-small);
+}
+
 .c-example {
     margin-bottom: 2rem;
 }

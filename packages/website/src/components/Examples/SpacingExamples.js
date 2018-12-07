@@ -8,7 +8,10 @@ import {CodeBlock} from '~components/CodeBlock';
 const SpacingExamples = () => (
     <div class="doc-o-content">
         <div class="doc-o-container">
-            <h1 class="doc-h1">Spacing</h1>
+            <h1 class="doc-h1">
+                Spacing
+                <span className="c-component-version">0.2.0</span>
+            </h1>
             <Banner
                 appearance="info"
                 heading="This page reflects the new Spacing documentation"

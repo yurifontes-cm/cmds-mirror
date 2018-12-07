@@ -85,7 +85,7 @@ export const Content = ({data}) => {
                 <div className="c-section c-section--description cmds-spacing--auto-large">
                     <h1 className="cmds-heading-headline--large">
                         {name}
-                        <p style={{'fontSize': '14px', margin: '0px'}}>{version}</p>
+                        <span className="c-component-version">{version}</span>
                     </h1>
                     <div>
                         <ReactMarkdown source={`${description || defaultText}`} />
