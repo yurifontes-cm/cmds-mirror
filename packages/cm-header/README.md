@@ -1,94 +1,37 @@
 # CM Header
 
-Example implementation
+The header provides you with the raw component for you to set up, and a helper called the `HeaderDataProvider` which handles the data fetching.
+
 ```jsx
+import {Component} from 'React';
+import {HeaderDataProvider, CmHeader} from '@cmds/cm-header';
 
-const BASE_HEADER_URL = 'header';
-const CLIENTS_SUFFIX_URL = 'clients';
-
-class HeaderContainer extends Component {
-    constructor() {
-        super();
-        this.state = {
-            hasLoaded: false,
-            clients: [],
-        };
-    }
-
-    componentDidMount() {
-        const {clientId, callback = () => {}} = this.props;
-        // the callback here allows an app to know when the header is ready
-        this.fetchHeader(clientId, callback);
-    }
-
-    fetchHeader = (clientId, callback) => {
-        fetch(`/${BASE_HEADER_URL}/${clientId}`)
-            .then(response => response.json())
-            .then(response => {
-                const {data} = response;
-
-                const {accountType} = data;
-
-                this.setState(() => {
-                        return {
-                            headerData: {
-                                ...data,
-                            },
-                            isLoaded: true,
-                        };
-                    },
-                    () => {
-                        if (accountType === 'Agency') {
-                            this.fetchClients();
-                        }
-                    }
-                );
-            })
-            .then(callback);
-    };
-
-    fetchClients = () => {
-        fetch(`/${BASE_HEADER_URL}/${CLIENTS_SUFFIX_URL}`)
-            .then(response => response.json())
-            .then(response => {
-                const {data} = response;
-
-                this.setState(() => {
-                    return {
-                        clients: data,
-                    };
-                });
-            });
-    };
+class ExampleApp extends Component {
 
     render() {
-        const {active, children: render} = this.props;
-        const {hasLoaded, headerData, clients} = this.state;
-
-        return render({
-            active,
-            ...headerData,
-            hasLoaded,
-            clients,
-        });
+        return (
+            <HeaderDataProvider>
+                {({isLoadingNavigation, headerData, clientData}) => (
+                    <div>
+                        {!isLoadingNavigation && (
+                            <div>
+                                <CmHeader 
+                                    active="campaigns"
+                                    clients={clientData}
+                                    {...headerData} />
+                                <div>
+                                    <h1>The rest of my app</h1>
+                                    <p>Weeeeee</p>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                )}
+            </HeaderDataProvider>
+        );
     }
 }
-```
 
-In implementation:
-
-```javascript
-import React from 'react';
-import {HeaderContainer} from './HeaderContainer';
-import {CmHeader} from '@cmds/cm-header';
-
-const MyApp = () => (
-    <HeaderContainer clientId="123135">
-    {(headerProps) => (
-        <CmHeader {...headerProps} />
-    )}
-    </HeaderContainer>
-);
 ```
 
 ### Terminology in components
@@ -98,7 +41,7 @@ const MyApp = () => (
 - Menu: A generic container for a navigation used in a dropdown form(AgencyClientMenu, MemberMenu, DropDownMenu)
 - Navigation: A list of links (AgencyAdminNavigation, MemberNavigation, SiteNavigation)
 
-### Properties
+### CM Header Properties
 
 ```javascript
 static propTypes = {
@@ -165,4 +108,17 @@ static propTypes = {
             'purple',
             'blue',
         ]),
+```
+
+### HeaderDataProvider properties
+
+```javascript
+static propTypes = {
+    /* Allows you to set the base url for the requests, defaults to '/header' */
+    baseUrl: PropTypes.string,
+    /* hook for when Clients have loaded, passes client data back */
+    onClientsLoaded: PropTypes.func,
+    /* hook for when Navigation has loaded, passes header data back */
+    onNavigationLoaded: PropTypes.func,
+}
 ```

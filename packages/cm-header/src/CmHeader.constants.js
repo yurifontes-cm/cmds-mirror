@@ -3,11 +3,32 @@ export const ACCOUNT_TYPES = {
     direct: 'Direct',
 };
 
+export const CHROME_OPTIONS_TYPES = {
+    none: 'None',
+    tabs: 'Tabs',
+    all: 'All',
+};
+
+export const NAVIGATION_PAGE = {
+    overview: 'overview',
+    campaigns: 'campaigns',
+    automation: 'automation',
+    transactional: 'transactional',
+    insights: 'insights',
+    integrations: 'integrations',
+};
+
+export const HEADER_THEME = {
+    purple: 'purple',
+    blue: 'blue',
+};
+
 export const CLIENT_FILTER_THRESHOLD = 10;
 
 export const I18N = {
     // eslint-disable-next-line max-len
-    MENU_ASSISTANCE_TEXT: 'Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.',
+    MENU_ASSISTANCE_TEXT:
+        'Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.',
     SKIP_MAIN_CONTENT: 'Skip to main content',
     SKIP_PRIMARY_NAVIGATION: 'Skip to primary navigation',
     SKIP_SECONDARY_NAVIGATION: 'Skip to section navigation',

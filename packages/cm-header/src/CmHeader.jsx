@@ -3,24 +3,21 @@ import PropTypes from 'prop-types';
 import {AgencyHeader} from './components/AgencyHeader';
 import {DirectHeader} from './components/DirectHeader';
 import './CmHeader.scss';
-import {I18N} from './CmHeader.constants';
+import {I18N, HEADER_THEME, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES, NAVIGATION_PAGE} from './CmHeader.constants';
 import {LINKS_SKIP} from './CMHeader.links';
 
 class CmHeader extends Component {
     static propTypes = {
         /* Displays a specific type of header depending on the account type */
-        accountType: PropTypes.oneOf([
-            'Agency',
-            'Direct',
-        ]),
+        accountType: PropTypes.oneOf([ACCOUNT_TYPES.agency, ACCOUNT_TYPES.direct]),
         /* Describes what tab should be active in the navigation */
         active: PropTypes.oneOf([
-            'overview',
-            'campaigns',
-            'automation',
-            'transactional',
-            'insights',
-            'integrations',
+            NAVIGATION_PAGE.overview,
+            NAVIGATION_PAGE.campaigns,
+            NAVIGATION_PAGE.automation,
+            NAVIGATION_PAGE.transactional,
+            NAVIGATION_PAGE.insights,
+            NAVIGATION_PAGE.integrations,
         ]),
         /* Custom background colour for Agency account type */
         backgroundColor: PropTypes.string,
@@ -58,23 +55,16 @@ class CmHeader extends Component {
             setupguide: PropTypes.bool,
             transactional: PropTypes.bool,
             /* chromeOptions is set via a cookie CS.ChromeOptions and passed through the header endpoint */
-            chromeOptions: PropTypes.oneOf([
-                'None',
-                'Tabs',
-                'All',
-            ]),
+            chromeOptions: PropTypes.oneOf([CHROME_OPTIONS_TYPES.none, CHROME_OPTIONS_TYPES.tabs, CHROME_OPTIONS_TYPES.all]),
         }),
         /* Name of the site to display in the Agency panel */
         siteName: PropTypes.string,
         /* Configurable colour theme for the header */
-        theme: PropTypes.oneOf([
-            'purple',
-            'blue',
-        ]),
+        theme: PropTypes.oneOf([HEADER_THEME.purple, HEADER_THEME.blue]),
     };
 
     static defaultProps = {
-        accountType: 'Direct',
+        accountType: ACCOUNT_TYPES.direct,
         active: 'overview',
         backgroundColor: '#fff',
         billingPlanSelected: false,
@@ -90,7 +80,7 @@ class CmHeader extends Component {
             subscribers: true,
             transactional: true,
             setupguide: false,
-            chromeOptions: 'All',
+            chromeOptions: CHROME_OPTIONS_TYPES.all,
         },
         siteName: 'Site',
         theme: 'purple',
@@ -104,7 +94,7 @@ class CmHeader extends Component {
 
         return (
             <div>
-                {chromeOptions !== 'None' && (
+                {chromeOptions !== CHROME_OPTIONS_TYPES.none && (
                     <div>
                         <ul className="h-hide-visually"
                             id="skip-links"
@@ -120,7 +110,7 @@ class CmHeader extends Component {
                             </li>
                         </ul>
 
-                        {accountType === 'Agency' ? <AgencyHeader {...headerProps} /> : <DirectHeader {...headerProps} />}
+                        {accountType === ACCOUNT_TYPES.agency ? <AgencyHeader {...headerProps} /> : <DirectHeader {...headerProps} />}
                     </div>
                 )}
             </div>

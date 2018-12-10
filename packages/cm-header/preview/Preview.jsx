@@ -5,7 +5,34 @@ import '@cm-utils/react-preview-app/dist/component.css';
 import '@cmds/css-global/dist/cmds.css';
 import {CmHeader} from '../src';
 import '../src/CmHeader.scss';
+import {HeaderDataProvider} from '../src';
 
+class ExampleApp extends Component {
+
+    render() {
+        return (
+            <HeaderDataProvider>
+                {({isLoadingNavigation, headerData, clientData}) => (
+                    <div>
+                        {!isLoadingNavigation && (
+                            <div>
+                                <CmHeader active="campaigns"
+                                    clients={clientData}
+                                    {...headerData} />
+                                <div>
+                                    <h1>The rest of my app</h1>
+                                    <p>Weeeeee</p>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                )}
+            </HeaderDataProvider>
+        );
+    }
+}
+
+// eslint-disable-next-line react/no-multi-comp
 class Base extends Component {
     constructor() {
         super();
@@ -16,7 +43,9 @@ class Base extends Component {
     }
 
     componentDidMount() {
-        this.fetchHeader('7A9C2FC7378FE3A5');
+        const {clientId} = this.props;
+
+        this.fetchHeader(clientId);
     }
 
     fetchHeader = clientId => {
@@ -810,6 +839,10 @@ const examples = [
     {
         name: 'Agency Chrome Options All',
         component: CmHeaderAgencyChromeOptionsAll,
+    },
+    {
+        name: 'Example app',
+        component: ExampleApp,
     },
 ];
 

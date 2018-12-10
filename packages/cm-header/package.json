@@ -10,6 +10,7 @@
     "storybook": "cd ../../ && npm run storybook cm-header",
     "build-storybook": "build-storybook",
     "start": "npm run storybook",
+    "proxy": "proxyrep",
     "proxyagency": "proxyrep --id agency",
     "proxydirect": "proxyrep --id direct",
     "release": "release-it"
@@ -41,7 +42,7 @@
   "devDependencies": {
     "@cm-tools/proxyrep": "^1.0.0",
     "@cm-utils/react-preview-app": "^1.0.1",
-    "@cmds/css-global": "^7.7.0",
+    "@cmds/css-global": "^8.1.0",
     "@cmds/css-internal": "*",
     "@cmds/icon": "^3.5.0",
     "react": "^16.4.1",
