@@ -9,8 +9,7 @@
 * Change: Cm-header's default colour scheme and theme to be `purple`
 
 #### 3.0.0
-
-#### 2.0.0
+* Change: refactor and alter `cmHeader` to work with `preact-compat` and be interoperable between `React` and `Preact`.
 
 #### 1.0.0
 
