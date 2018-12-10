@@ -300,11 +300,16 @@ const Sidebar = ({docs}) => {
                                                     Visibility
                                                 </NavLink>
                                             </li>
-
                                             <li>
                                                 <NavLink activeClassName="is-active"
                                                     to="/break-word">
                                                     Break word
+                                                </NavLink>
+                                            </li>
+                                            <li>
+                                                <NavLink activeClassName="is-active"
+                                                    to="/layering">
+                                                    Layering
                                                 </NavLink>
                                             </li>
                                         </ul>
