@@ -1,4 +1,4 @@
-#### 6.3.0
+#### 6.3.0 (10 Dec 2018)
 * Add `isLoading` property for applying a loading state.
 
 #### 6.2.0
