@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {PureComponent} from 'react';
 
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
@@ -8,6 +8,33 @@ import '../../../storybook/common.scss';
 import './stories.scss';
 import {Button} from '../src/Button';
 import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+
+class StateContainer extends React.PureComponent {
+    constructor() {
+        super();
+        this.state = {
+            isLoading: false,
+        }
+    }
+
+    onClick = () => {
+        this.setState((currentState) => {
+            const {isLoading} = currentState;
+            return {
+                isLoading: !isLoading
+            }
+        })
+    }
+
+    render() {
+        const {children: render} = this.props;
+        const {isLoading} = this.state;
+        return render({
+            isLoading,
+            onClick: this.onClick,
+        })
+    }
+}
 
 storiesOf('Button', module)
     .add('Default', () => <Button>Hello Button</Button>)
@@ -42,11 +69,19 @@ storiesOf('Button', module)
         </Button>
     ))
     .add('Full size loading', () => (
-        <Button appearance="primary"
-            size="full"
-            isLoading={true}>
-            Hello Button
-        </Button>
+        <StateContainer>
+            {({
+                isLoading,
+                onClick,
+            }) => (
+                <Button appearance="primary"
+                    size="full"
+                    isLoading={isLoading}
+                    onClick={onClick}>
+                    Save card
+                </Button>
+            )}
+        </StateContainer>
     ))
     .add('Button link', () => <Button href="http://campaignmonitor.com">Hello Button</Button>)
     .add('Button link (_blank)', () => (

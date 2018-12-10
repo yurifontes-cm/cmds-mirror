@@ -102,6 +102,7 @@ class Button extends PureComponent {
                 {...props}
                 aria-disabled={isDisabled && href ? true : null}
                 aria-label={isIconOnly ? ariaLabel : null}
+                aria-live="polite"
                 className={classList}
                 disabled={isDisabled && !href}
                 href={href && !isDisabled ? href : null}
@@ -112,7 +113,14 @@ class Button extends PureComponent {
             >
                 <span className="cmds-button__inner">
                     {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
-                    {isLoading && <span className="cmds-button__loading-wrapper"><Spinner align="center" /></span>}
+                    {isLoading &&
+                        <span className="cmds-button__loading-wrapper">
+                            <span className="cmds-g-visuallyhidden">
+                                Currently loading...
+                            </span>
+                            <Spinner />
+                        </span>
+                    }
                     <span className={classNames({
                         'cmds-button__text-wrapper': true,
                     })}>
