@@ -242,12 +242,16 @@ const ButtonExamples = () => (
                 </div>
                 <div className="c-codeblock-target">
                     <CodeBlock>
-                        {`<Button isLoading={true} />`}
+                        {`<Button isLoading={true}>
+    Save card
+</Button>`}
                     </CodeBlock>
                 </div>
             </div>
             <div className="cmds-grid--doc">
-                <Button isLoading={true} />
+                <Button isLoading={true}>
+                    Save card
+                </Button>
             </div>
         </div>
 
@@ -269,7 +273,10 @@ const ButtonExamples = () => (
                     <CodeBlock>
                         {`<Button
     isDisabled={true}
-    isLoading={true} />`}
+    isLoading={true}
+>
+    Save card
+</Button>`}
                     </CodeBlock>
                 </div>
             </div>
@@ -277,7 +284,9 @@ const ButtonExamples = () => (
                 <Button
                     isDisabled={true}
                     isLoading={true}
-                />
+                >
+                    Save card
+                </Button>
             </div>
         </div>
 
