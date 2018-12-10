@@ -38,6 +38,7 @@ $cmds-button-danger-gradient-bottom-color: $cmds-button-danger-background-color;
 
 // Link colours
 $cmds-button-link-foreground-color: $cmds-g-color-blue-500;
+$cmds-button-link-focus-color: $cmds-g-color-grey-900;
 
 // stylelint-disable-next-line max-line-length
 $cmds-button-danger-gradient-bottom-color-hover: $cmds-button-danger-background-color-hover;
@@ -94,6 +95,10 @@ $cmds-button-icon-margin: 12;
     &:active {
         transform: $cmds-button-transform-pressed;
     }
+}
+
+.cmds-button .cmds-spinner__indicator {
+    color: currentColor;
 }
 
 /**
@@ -259,6 +264,7 @@ $cmds-button-icon-margin: 12;
         transform: translateY(0);
     }
 
+    &:focus,
     &:hover {
         text-decoration: none;
     }
@@ -301,6 +307,7 @@ $cmds-button-icon-margin: 12;
     align-items: center;
     display: flex;
     pointer-events: none; // [1]
+    position: relative;
 }
 
 /**
@@ -343,4 +350,19 @@ $cmds-button-icon-margin: 12;
     &:hover {
         color: $cmds-g-color-grey-900;
     }
+}
+
+/**
+ * Loading wrapper, appears when we're in a loading state.
+ * 1. Center the spinner during the loading state.
+ */
+
+.cmds-button__loading-wrapper {
+    position: absolute;
+    left: 50%; // [1]
+    transform: translateX(-50%); // [1]
+}
+
+.is-loading .cmds-button__text-wrapper {
+    opacity: 0;
 }
