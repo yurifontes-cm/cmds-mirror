@@ -10,7 +10,7 @@ import {Typography} from '~components/Typography';
 import {Headings} from '~components/Headings';
 import {Grid} from '~components/Grid';
 import {Motion} from '~components/Motion';
-import {Visibility, BreakWord, Layering} from '~components/Utilities';
+import {Visibility, BreakWord, Layering, Opacity} from '~components/Utilities';
 import {VoiceTone} from '~components/VoiceTone';
 import {AcronymsInitialisms} from '~components/AcronymsInitialisms';
 import {AddressingUsers} from '~components/AddressingUsers';
@@ -58,6 +58,10 @@ const App = () => (
             <Route exact={true}
                 path="/layering"
                 render={() => <Layering />}
+            />
+            <Route exact={true}
+                path="/opacity"
+                render={() => <Opacity />}
             />
             <Route exact={true}
                 path="/grid"

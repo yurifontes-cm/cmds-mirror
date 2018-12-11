@@ -312,6 +312,12 @@ const Sidebar = ({docs}) => {
                                                     Layering
                                                 </NavLink>
                                             </li>
+                                            <li>
+                                                <NavLink activeClassName="is-active"
+                                                    to="/opacity">
+                                                    Opacity
+                                                </NavLink>
+                                            </li>
                                         </ul>
                                     )}
                                 </div>
