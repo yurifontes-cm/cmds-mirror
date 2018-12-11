@@ -1,3 +1,7 @@
+#### 5.1.0 (11 Dec 2018)
+* Update: `id` property to be required.
+* Add: Styling to position component next to a Button component.
+
 #### 5.0.0
 * Change: remove CMDS dependencies and make peer dependency to prevent CSS overlap
 

@@ -87,6 +87,52 @@ const SelectExamples = () => (
         <div>
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
+                    id="with-button"
+                    type="checkbox" />
+                <div className="cmds-grid cmds-grid--v-center">
+                    <h3 className="doc-h3">Select with button</h3>
+                    <div className="cmds-grid--split">
+                        <label className="c-codeblock-trigger"
+                            htmlFor="with-button">
+                            ＜<span>⁄</span>＞
+                        </label>
+                    </div>
+                </div>
+                <div className="c-codeblock-target">
+                    <CodeBlock>
+                        {`<div className="cmds-grid cmds-grid--fluid">
+    <Select
+        label="What is your preferred vegetable?"
+        name="q-vegetable"
+        value=""
+    >
+        <option>Carrot</option>
+        <option>Potato</option>
+        <option>Spinach</option>
+    </Select>
+    <Button>Choose</Button>
+</div>`}
+                    </CodeBlock>
+                </div>
+            </div>
+            <div className="cmds-grid--doc">
+                <div className="cmds-grid cmds-grid--fluid">
+                    <Select
+                        label="What is your preferred vegetable?"
+                        name="q-vegetable"
+                        value=""
+                    >
+                        <option>Carrot</option>
+                        <option>Potato</option>
+                        <option>Spinach</option>
+                    </Select>
+                    <Button>Choose</Button>
+                </div>
+            </div>
+        </div>
+        <div>
+            <div className="doc-o-container">
+                <input className="c-codeblock-action"
                     id="error"
                     type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">

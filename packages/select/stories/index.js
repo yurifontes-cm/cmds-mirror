@@ -8,6 +8,7 @@ import './stories.scss';
 import '../../../storybook/common.scss';
 
 import {Select} from '../src/index.js';
+import {Button} from '../../button/src/index.js';
 
 storiesOf('Select', module).add('Basic', () => (
     <div className="example">
@@ -34,6 +35,17 @@ storiesOf('Select', module).add('disabled select box', () => (
             <option selected={true}>wat</option>
             <option>hokay</option>
         </Select>
+    </div>
+));
+
+storiesOf('Select', module).add('with button', () => (
+    <div className="cmds-grid">
+        <Select>
+            <option>wat</option>
+            <option>hokay</option>
+            <option>yeaaay</option>
+        </Select>
+        <Button>Click me</Button>
     </div>
 ));
 
