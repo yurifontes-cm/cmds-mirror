@@ -73,7 +73,10 @@ class Select extends PureComponent {
 
 
         return (
-            <div className={className}>
+            <div className={
+                classNames({
+                    'cmds-select__wrapper': true,
+                }, className)}>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,

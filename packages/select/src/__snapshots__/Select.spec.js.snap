@@ -12,7 +12,7 @@ exports[`Select should render correctly 1`] = `
   showRequiredStar={false}
 >
   <div
-    className=""
+    className="cmds-select__wrapper"
   >
     <label
       className="cmds-label"

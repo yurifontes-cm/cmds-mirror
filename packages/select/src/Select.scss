@@ -16,6 +16,18 @@
     display: block;
 }
 
+.cmds-select__wrapper {
+    flex-grow: 1;
+
+    // Button
+    & + button {
+        align-self: flex-end;
+        height: rem(45);
+        margin-left: rem(10);
+        margin-bottom: rem(1);
+    }
+}
+
 /**
  * The `<select>` element.
  *
