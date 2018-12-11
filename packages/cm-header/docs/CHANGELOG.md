@@ -1,3 +1,7 @@
+#### 4.3.0
+* Add: HeaderDataProvider now has an onError hook
+* Add: HeaderDataProvider now loads its initial state into IDB, then rehydrates
+
 #### 4.2.0
 * Add: HeaderDataProvider fetch helper
 
