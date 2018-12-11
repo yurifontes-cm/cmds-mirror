@@ -2,6 +2,8 @@
 
 The header provides you with the raw component for you to set up, and a helper called the `HeaderDataProvider` which handles the data fetching.
 
+The header data provider saves the initial request to Indexed DB saved to the clientId key on page load, it will re-request new data, but serve the stale data first. Client data is always requested fresh.
+
 ```jsx
 import {Component} from 'React';
 import {HeaderDataProvider, CmHeader} from '@cmds/cm-header';
@@ -116,9 +118,13 @@ static propTypes = {
 static propTypes = {
     /* Allows you to set the base url for the requests, defaults to '/header' */
     baseUrl: PropTypes.string,
+    /* Client Id is required to load the data */
+    clientId: PropTypes.string.isRequired,
     /* hook for when Clients have loaded, passes client data back */
     onClientsLoaded: PropTypes.func,
     /* hook for when Navigation has loaded, passes header data back */
     onNavigationLoaded: PropTypes.func,
+    /* hook for when any error happens in the loading of data */
+    onError: PropTypes.func,
 }
 ```

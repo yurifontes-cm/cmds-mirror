@@ -1,4 +1,5 @@
 import {Component} from 'react';
+import idb from 'idb';
 
 const handleErrors = response => {
     if (!response.ok) {
@@ -6,6 +7,13 @@ const handleErrors = response => {
     }
     return response;
 };
+
+const STORAGE = Object.freeze({
+    DB_NAME: 'header-db',
+    STORE_NAME: 'state',
+    KEY_PATH: 'clientId',
+    VERSION: 1,
+});
 
 class HeaderDataProvider extends Component {
     constructor(props) {
@@ -24,11 +32,66 @@ class HeaderDataProvider extends Component {
     componentDidMount() {
         const {clientId} = this.props;
 
-        this.fetchHeader(clientId);
+        this.initialiseStore();
+        this.loadInitialData(clientId);
     }
 
+    initialiseStore = () => {
+        this.dbPromise = idb.open(STORAGE.DB_NAME, STORAGE.VERSION, upgradeDb => {
+            upgradeDb.createObjectStore(STORAGE.STORE_NAME, {
+                keyPath: STORAGE.KEY_PATH,
+            });
+        });
+    };
+
+    loadInitialData = clientId => {
+        const {onError = () => {}} = this.props;
+
+        this.dbPromise
+            .then(db => {
+                const tx = db.transaction(STORAGE.STORE_NAME);
+                const store = tx.objectStore(STORAGE.STORE_NAME);
+
+                return store.get(clientId);
+            })
+            .then(lastState => {
+                if (!lastState) {
+                    return undefined;
+                }
+
+                this.setState(() => ({
+                    ...lastState,
+                    isLoadingNavigation: false,
+                }));
+                return lastState;
+            })
+            .catch(onError)
+            .then(() => {
+                this.fetchHeader(clientId);
+                return true;
+            });
+    };
+
+    persistState = payload => {
+        const {onError = () => {}, clientId} = this.props;
+
+        this.dbPromise
+            .then(db => {
+                const tx = db.transaction(STORAGE.STORE_NAME, 'readwrite');
+                const store = tx.objectStore(STORAGE.STORE_NAME);
+
+                store.put({
+                    clientId,
+                    ...payload,
+                });
+                return tx.complete;
+            })
+            .then(() => payload)
+            .catch(onError);
+    };
+
     fetchClients = () => {
-        const {onClientsLoaded = () => {}} = this.props;
+        const {onClientsLoaded = () => {}, onError = () => {}} = this.props;
 
         fetch(`${this.baseUrl}/clients`)
             .then(handleErrors)
@@ -44,21 +107,17 @@ class HeaderDataProvider extends Component {
                 });
                 onClientsLoaded({data});
             })
-            .catch(error => {
-                console.log(error);
-            });
+            .catch(onError);
     };
 
     fetchHeader = clientId => {
-        const {onNavigationLoaded = () => {}} = this.props;
+        const {onNavigationLoaded = () => {}, onError = () => {}} = this.props;
 
         fetch(`${this.baseUrl}/${clientId}`)
             .then(handleErrors)
             .then(res => res.json())
             .then(res => {
                 const {data} = res;
-
-                const {accountType} = data;
 
                 this.setState(() => {
                     return {
@@ -70,18 +129,18 @@ class HeaderDataProvider extends Component {
                 });
 
                 onNavigationLoaded({data});
-
-                return accountType;
+                return data;
             })
-            .then(accountType => {
+            .then(this.persistState)
+            .then(data => {
+                const {accountType} = data;
+
                 if (accountType !== 'Agency') {
                     return;
                 }
                 this.fetchClients();
             })
-            .catch(error => {
-                console.log(error);
-            });
+            .catch(onError);
     };
 
     render() {

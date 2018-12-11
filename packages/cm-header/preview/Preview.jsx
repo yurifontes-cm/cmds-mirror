@@ -7,11 +7,13 @@ import {CmHeader} from '../src';
 import '../src/CmHeader.scss';
 import {HeaderDataProvider} from '../src';
 
-class ExampleApp extends Component {
+// you will need to create a userConfig.js file to get the example app to work
+import {clientId} from './userConfig';
 
+class ExampleApp extends Component {
     render() {
         return (
-            <HeaderDataProvider>
+            <HeaderDataProvider clientId={clientId}>
                 {({isLoadingNavigation, headerData, clientData}) => (
                     <div>
                         {!isLoadingNavigation && (
@@ -29,74 +31,6 @@ class ExampleApp extends Component {
                 )}
             </HeaderDataProvider>
         );
-    }
-}
-
-// eslint-disable-next-line react/no-multi-comp
-class Base extends Component {
-    constructor() {
-        super();
-        this.state = {
-            isLoaded: false,
-            clients: [],
-        };
-    }
-
-    componentDidMount() {
-        const {clientId} = this.props;
-
-        this.fetchHeader(clientId);
-    }
-
-    fetchHeader = clientId => {
-        console.log('fetching header', `/header/${clientId}`);
-        fetch(`/header/${clientId}`)
-            .then(res => res.json())
-            .then(res => {
-                const {data} = res;
-
-                const {accountType} = data;
-
-                this.setState(
-                    () => {
-                        return {
-                            headerData: {
-                                ...data,
-                            },
-                            isLoaded: true,
-                        };
-                    },
-                    () => {
-                        if (accountType === 'Agency') {
-                            this.fetchClients();
-                        }
-                    }
-                );
-            });
-    };
-
-    fetchClients = () => {
-        fetch('/header/clients')
-            .then(res => res.json())
-            .then(res => {
-                const {data} = res;
-
-                this.setState(() => {
-                    return {
-                        clients: data,
-                    };
-                });
-            });
-    };
-
-    render() {
-        const {isLoaded, headerData, clients} = this.state;
-
-        console.log('header data', headerData);
-
-        return (<div>{isLoaded && <CmHeader active="campaigns"
-            clients={clients}
-            {...headerData} />}</div>);
     }
 }
 
