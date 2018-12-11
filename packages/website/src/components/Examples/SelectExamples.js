@@ -1,6 +1,7 @@
 import React from 'react';
 import {Select} from '@cmds/select';
 import {CodeBlock} from '~components/CodeBlock';
+import {Button} from '@cmds/button';
 
 const SelectExamples = () => (
     <React.Fragment>
@@ -87,13 +88,13 @@ const SelectExamples = () => (
         <div>
             <div className="doc-o-container">
                 <input className="c-codeblock-action"
-                    id="with-button"
+                    id="button"
                     type="checkbox" />
                 <div className="cmds-grid cmds-grid--v-center">
                     <h3 className="doc-h3">Select with button</h3>
                     <div className="cmds-grid--split">
                         <label className="c-codeblock-trigger"
-                            htmlFor="with-button">
+                            htmlFor="button">
                             ＜<span>⁄</span>＞
                         </label>
                     </div>
