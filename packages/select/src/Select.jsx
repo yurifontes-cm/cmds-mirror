@@ -4,7 +4,6 @@ import classNames from 'classnames';
 import './Select.scss';
 import {CaretIcon} from '@cmds/icon';
 import {FormHint} from '@cmds/form-hint';
-import uuid from 'uuid';
 
 /**
  * A dropdown menu of options. This is the styled version of the `select` element and should only be used in forms. For a menu of actions
@@ -30,7 +29,7 @@ class Select extends PureComponent {
         /** Hide the label */
         hideLabel: PropTypes.bool,
         /** Override the default id */
-        id: PropTypes.string,
+        id: PropTypes.string.isRequired,
         /** Signals that the input is in an invalid state */
         isInvalid: PropTypes.bool,
         /** label text */
@@ -46,7 +45,6 @@ class Select extends PureComponent {
         errorBlock: true,
         hasPlaceholder: true,
         hideLabel: false,
-        id: uuid.v4(),
         label: 'label',
         placeholderText: 'Select...',
         showRequiredStar: false,
