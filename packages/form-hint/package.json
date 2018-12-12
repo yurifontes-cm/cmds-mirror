@@ -1,6 +1,6 @@
 {
   "name": "@cmds/form-hint",
-  "version": "2.0.4",
+  "version": "2.1.0",
   "description": "An additional piece of text to help describe form elements, or their error states",
   "main": "dist",
   "scripts": {
