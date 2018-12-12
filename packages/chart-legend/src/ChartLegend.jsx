@@ -18,7 +18,7 @@ class ChartLegend extends PureComponent {
                  */
                 displayValue: PropTypes.string.isRequired,
                 /**
-                 * A unique id for a legend item.
+                 * A unique identifier for the component.
                  */
                 id: PropTypes.string.isRequired,
                 /**

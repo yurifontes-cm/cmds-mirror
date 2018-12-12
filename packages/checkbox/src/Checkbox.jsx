@@ -41,9 +41,9 @@ class Checkbox extends PureComponent {
          */
         hideLabel: PropTypes.bool,
         /**
-         * Allows you to specify an id (will override the default).
+         * A unique identifier for the component.
          */
-        id: PropTypes.string,
+        id: PropTypes.string.isRequired,
         /**
          * Allows the input to become focused.
          */

@@ -27,8 +27,8 @@ class Typeahead extends React.PureComponent {
         itemToString: PropTypes.func,
         /** Text to be displayed above typeahead */
         label: PropTypes.string,
-        /** Unique identifier for this component */
-        id: PropTypes.string,
+        /** A unique identifier for the component. */
+        id: PropTypes.string.isRequired,
         /** Handler that is called with an object when the item has changed. */
         onChange: PropTypes.func,
         /** Handler that is called with an object when the item has been selected regardless of the previous selectedItem. */

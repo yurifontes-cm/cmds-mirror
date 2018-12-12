@@ -1,3 +1,6 @@
+#### 3.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 2.0.0 (27 Feb 2018)
 * Add new `isInline` prop to signal whether component is inline or not.
 * Change wrapping element to `dfn`.

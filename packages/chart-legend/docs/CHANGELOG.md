@@ -1,2 +1,5 @@
+#### 1.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 1.0.0
 * 🎉 Initial Release

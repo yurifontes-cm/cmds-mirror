@@ -1,3 +1,6 @@
+#### 6.4.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 6.3.0 (10 Dec 2018)
 * Add `isLoading` property for applying a loading state.
 

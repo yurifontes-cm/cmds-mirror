@@ -1,3 +1,6 @@
+#### 8.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 8.0.0 (27 Nov 2018)
 * Update CSS for improved browser consistency.
 

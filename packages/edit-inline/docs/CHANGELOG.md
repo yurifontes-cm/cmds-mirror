@@ -1,3 +1,6 @@
+#### 5.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 5.0.0
 * Change: component to be entirely props based, accept a child component
 * Change: Full control given to parent, as though this is just a normal input

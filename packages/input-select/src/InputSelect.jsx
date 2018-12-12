@@ -23,8 +23,8 @@ class InputSelect extends PureComponent {
         disabled: PropTypes.bool,
         /** Error message for when it is invalid */
         errorMessage: PropTypes.string,
-        /** customID, otherwise it will randomly generate */
-        id: PropTypes.string,
+        /** A unique identifier for the component. */
+        id: PropTypes.string.isRequired,
         /** Allows the input to become focused */
         isFocused: PropTypes.bool,
         /** Signals that the input is in an invalid state */

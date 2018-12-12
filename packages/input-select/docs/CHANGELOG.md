@@ -1,3 +1,6 @@
+#### 3.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 3.0.0
 * Change: all dependencies to be peer dependencies to prevent CSS overlap
 

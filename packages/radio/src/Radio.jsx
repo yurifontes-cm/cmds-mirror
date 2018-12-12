@@ -31,9 +31,9 @@ class Radio extends PureComponent {
          */
         errorMessage: PropTypes.string,
         /**
-         * Allows you to specify an ID (will override the default) that associates the radio button with its label.
+         * A unique identifier for the component.
          */
-        id: PropTypes.string,
+        id: PropTypes.string.isRequired,
         /**
          * Signals that the input is in an invalid state.
          */
@@ -58,7 +58,6 @@ class Radio extends PureComponent {
         checked: false,
         id: uuid.v4(),
         label: 'label',
-
     }
 
     constructor(props) {

@@ -1,3 +1,6 @@
+#### 3.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 3.0.0
 * Change: extract CMDS dependencies as peerDependency to prevent CSS overlap
 
@@ -5,7 +8,7 @@
 * Change: move props extension to before controlled props to prevent sledgehammering
 * Add: qa hook by default
 * Change: move className extension to the top level
- 
+
 #### 1.0.2 (10 May 2018)
 * Update dependencies.
 

@@ -25,7 +25,7 @@ class Breadcrumbs extends PureComponent {
                  */
                 displayValue: PropTypes.string.isRequired,
                 /**
-                 * A unique id for a breadcrumb item.
+                 * A unique identifier for the component.
                  */
                 id: PropTypes.string.isRequired,
                 /**

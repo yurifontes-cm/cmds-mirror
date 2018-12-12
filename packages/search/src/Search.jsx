@@ -19,8 +19,8 @@ class Search extends PureComponent {
         errorBlock: PropTypes.bool,
         /**  Sets the error message, dependant on isInvalid */
         errorMessage: PropTypes.string,
-        /** Allows you to specify an id (will override the default) */
-        id: PropTypes.string,
+        /** A unique identifier for the component. */
+        id: PropTypes.string.isRequired,
         /** Allows the input to become focused */
         isFocused: PropTypes.bool,
         /** Signals that the input is in an invalid state */
