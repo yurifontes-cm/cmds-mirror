@@ -5,8 +5,10 @@ import {
     ArrowRightIcon,
     CaretIcon,
     CautionIcon,
+    CheckIcon,
     CloseCircleIcon,
     CloseIcon,
+    DownloadIcon,
     Icon,
     InfoIcon,
     RemoveIcon,
@@ -48,6 +50,12 @@ describe('Icon', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
+    it('should render CheckIcon', () => {
+        const wrapper = mount(<CheckIcon color="red" size="16" />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
     it('should render CloseCircleIcon', () => {
         const wrapper = mount(<CloseCircleIcon color="red" size="16" />);
 
@@ -56,6 +64,12 @@ describe('Icon', () => {
 
     it('should render CloseIcon', () => {
         const wrapper = mount(<CloseIcon color="red" size="16" />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
+    it('should render DownloadIcon', () => {
+        const wrapper = mount(<DownloadIcon color="red" size="16" />);
 
         expect(wrapper).toMatchSnapshot();
     });
