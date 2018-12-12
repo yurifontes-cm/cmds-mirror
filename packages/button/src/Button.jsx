@@ -30,8 +30,8 @@ class Button extends PureComponent {
         href: PropTypes.string,
         /** Add icon title and, if isIconOnly prop is set to true */
         iconTitle: PropTypes.string,
-        /** Unique identifier for the button */
-        id: PropTypes.string,
+        /** A unique identifier for the component. */
+        id: PropTypes.string.isRequired,
         /** Disable the button. */
         isDisabled: PropTypes.bool,
         /** Display an icon only */

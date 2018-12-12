@@ -18,8 +18,8 @@ class FormHint extends PureComponent {
         description: PropTypes.string,
         /**  Sets the error message, dependant on isInvalid */
         errorMessage: PropTypes.string,
-        /** Allows you to specify an id (will override the default) */
-        id: PropTypes.string,
+        /** A unique identifier for the component. */
+        id: PropTypes.string.isRequired,
         /** Flags whether or not to show desription or error text */
         isInvalid: PropTypes.bool,
     };

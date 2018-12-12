@@ -60,7 +60,7 @@ class Tooltip extends PureComponent {
          */
         cssControlled: PropTypes.bool,
         /**
-         * A unique identifier for the tooltip, to assist with ARIA attributes. It is recommended to suffix the `id` with `-tip`.
+         * A unique identifier for the component. It is recommended to suffix the `id` with `-tip`.
          */
         id: PropTypes.string.isRequired,
         /**

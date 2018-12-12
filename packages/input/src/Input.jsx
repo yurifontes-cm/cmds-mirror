@@ -33,8 +33,8 @@ class Input extends PureComponent {
         errorMessage: PropTypes.string,
         /** Visually hides the label */
         hideLabel: PropTypes.bool,
-        /** Allows you to specify an id (will override the default) */
-        id: PropTypes.string,
+        /** A unique identifier for the component. */
+        id: PropTypes.string.isRequired,
         /** Allows the input to become focused – only one element in a form is permitted to have this set to `true`. */
         isFocused: PropTypes.bool,
         /** Signals that the input is in an invalid state */

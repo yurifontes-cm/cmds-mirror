@@ -1,7 +1,10 @@
+#### 3.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 3.0.0
 * Extract CMDS dependencies as peer dependencies
 
-#### 2.2.0 
+#### 2.2.0
 * Add qa hook by default to input
 
 #### 2.1.4 (10 May 2018)

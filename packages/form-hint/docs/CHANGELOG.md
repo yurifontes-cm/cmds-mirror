@@ -1,3 +1,6 @@
+#### 2.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 2.0.2
 * Added a fix to handle the css position of the form-hint, block is a boolean which will determine if the form-hint has block-spacing or is positioned absolute and does not add to the block spacing.
 

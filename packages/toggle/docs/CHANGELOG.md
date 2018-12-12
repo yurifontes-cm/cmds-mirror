@@ -1,3 +1,6 @@
+#### 3.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 3.0.0
 * Remove: local state to manage aria label, instead tie it to checked attribute
 * Add: onClick handler to allow for a 'pending' state, when the toggle has clicked and needs to make a request.

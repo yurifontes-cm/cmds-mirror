@@ -25,9 +25,9 @@ class EditInline extends PureComponent {
          */
         isInvalid: PropTypes.bool,
         /**
-         *  Unique id for the inline edit component
+         *  A unique identifier for the component.
          */
-        id: PropTypes.string,
+        id: PropTypes.string.isRequired,
         /**
          *  onChange event listener for the input
          */

@@ -28,6 +28,7 @@
   },
   "devDependencies": {
     "@cmds/css-internal": "*",
+    "cross-env": "^5.2.0",
     "prop-types": "^15.6.1"
   }
 }

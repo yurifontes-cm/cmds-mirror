@@ -23,8 +23,8 @@ class RadioPanel extends PureComponent {
         groupName: PropTypes.string.isRequired,
         /** Add a heading. */
         heading: PropTypes.string.isRequired,
-        /** customID, otherwise it will randomly generate */
-        id: PropTypes.string,
+        /** A unique identifier for the component. */
+        id: PropTypes.string.isRequired,
     };
 
     static defaultProps = {

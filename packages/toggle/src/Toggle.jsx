@@ -18,7 +18,7 @@ class Toggle extends PureComponent {
         className: PropTypes.string,
         /** Signals that the toggle is in a checked state. */
         checked: PropTypes.bool,
-        /** Id, must be supplied */
+        /** A unique identifier for the component. */
         id: PropTypes.string.isRequired,
         /** Adds a name to checkbox */
         name: PropTypes.string.isRequired,

@@ -1,3 +1,6 @@
+#### 3.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 3.0.0
 * Change: extract CMDS input and icon dependencies to prevent CSS overlap
 

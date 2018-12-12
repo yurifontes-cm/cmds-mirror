@@ -1,3 +1,6 @@
+#### 2.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 2.0.0 (9 Aug 2018)
 * Reduce the number of different chart colors.
 * Update the order in which the chart colors appear.

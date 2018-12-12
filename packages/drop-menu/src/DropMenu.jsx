@@ -32,8 +32,7 @@ class DropMenu extends PureComponent {
          */
         trigger: PropTypes.node.isRequired,
         /**
-         * The id of this element. Set this especially when you have multiple drop-menus in a page.
-         * for qa-hook and click outside.
+         * A unique identifier for the component.
          */
         id: PropTypes.string.isRequired,
         /**

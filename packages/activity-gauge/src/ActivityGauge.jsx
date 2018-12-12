@@ -46,9 +46,9 @@ class ActivityGauge extends PureComponent {
          */
         heading: PropTypes.string.isRequired,
         /**
-         * A unique identifier for the the component.
+         * A unique identifier for the component.
          */
-        id: PropTypes.string,
+        id: PropTypes.string.isRequired,
         /**
          * A set time period to compare against, for example: “30 days”.
          */

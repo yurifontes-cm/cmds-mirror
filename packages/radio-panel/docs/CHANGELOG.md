@@ -1,3 +1,6 @@
+#### 4.2.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 4.1.0
 * Add: blue outline to the grid box to improve accessibility
 

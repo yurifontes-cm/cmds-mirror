@@ -21,7 +21,7 @@ class BarChart extends PureComponent {
         data: PropTypes.arrayOf(
             PropTypes.shape({
                 /**
-                 * A unique id for a Bar sparkline's bar.
+                 * A unique identifier for the component.
                  */
                 id: PropTypes.string.isRequired,
                 /**

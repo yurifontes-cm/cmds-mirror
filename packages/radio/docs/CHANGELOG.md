@@ -1,3 +1,6 @@
+#### 3.1.0 (12 Dec 2018)
+* Update: `id` property to be required.
+
 #### 3.0.0
 * Change: props extension is now before controlled props so we don't sledgehammer intentional props
 * Add: qa hook by default
