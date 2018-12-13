@@ -3,6 +3,34 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Tooltip.scss';
 
+const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, position}) => {
+
+    const getPositionDirection = position => {
+        const directions = {
+            'top-left': {left: [`${offset}px`]},
+            'bottom-left': {left: [`${offset}px`]},
+            'bottom-right': {right: [`${offset}px`]},
+            'top-right': {right: [`${offset}px`]},
+        }
+        return directions[position] || {};
+    }
+
+    const getJavaScriptTooltipStyle = () => {
+        if (cssControlled) {
+            return {};
+        }
+        return {
+            display: isActive ? 'block' : 'none'
+        }
+    }
+
+    const offsetStyleMap = getPositionDirection(position);
+
+    const javaScriptControlledStyleMap = getJavaScriptTooltipStyle();
+
+    return {...offsetStyleMap, ...javaScriptControlledStyleMap}
+};
+
 /**
  * A tooltip is a type of popup that provides descriptive or advisory text, for example, a “hint” or “tip”, to a piece of text or a button.
  * By default, it is controlled by CSS on hover.
@@ -11,8 +39,25 @@ import './Tooltip.scss';
  *
  * Tooltip content should only be about one line in length. Avoid using a new line to insert the component, as this will remove the surrounding whitespace. Make sure the opening bracket and closing bracket of the block are on the same line (see code from first example).
  */
-
 class Tooltip extends PureComponent {
+    constructor(props){
+        super(props);
+
+        const {
+            cssControlled,
+            isActive,
+            offset,
+            position,
+        } = props;
+
+        this.tooltipVisibilityStyle = generateTooltipVisibilityStyle({
+            cssControlled,
+            isActive,
+            offset,
+            position,
+        });
+    }
+
     static propTypes = {
         /**
          * Child elements.
@@ -79,6 +124,7 @@ class Tooltip extends PureComponent {
             children,
             className,
             cssControlled,
+            generateTooltipVisibilityStyle,
             id,
             isActive,
             isInline,
@@ -96,35 +142,6 @@ class Tooltip extends PureComponent {
 
         const tooltipStyle = {
             width: this.convertPxToRem(width),
-        };
-
-        const generateTooltipVisibilityStyle = () => {
-
-            const getPositionDirection = position => {
-                const directions = {
-                    'top-left': {left: [`${offset}px`]},
-                    'bottom-left': {left: [`${offset}px`]},
-                    'bottom-right': {right: [`${offset}px`]},
-                    'top-right': {right: [`${offset}px`]},
-                }
-                return directions[position] || {};
-            }
-
-            const getJavaScriptTooltipStyle = () => {
-                if (cssControlled) {
-                    return {};
-                }
-
-                return {
-                    display: isActive ? 'block' : 'none'
-                }
-            }
-
-            const offsetStyleMap = getPositionDirection(position);
-
-            const javaScriptControlledStyleMap = getJavaScriptTooltipStyle();
-
-            return {...offsetStyleMap, ...javaScriptControlledStyleMap}
         };
 
         const Tag = isInline ? 'span' : 'div';
@@ -146,7 +163,7 @@ class Tooltip extends PureComponent {
                         return (
                             <Tag
                                 className="cmds-tooltip__inner"
-                                style={generateTooltipVisibilityStyle()}
+                                style={this.tooltipVisibilityStyle}
                             >
                                 <Tag
                                     className="cmds-tooltip__box"
