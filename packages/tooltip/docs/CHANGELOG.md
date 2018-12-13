@@ -1,3 +1,6 @@
+#### 2.2.0 (13 Dec 2018)
+* Update: Add `offset` property to offset Tooltip for smaller tooltip triggers.
+
 #### 2.1.0 (12 Dec 2018)
 * Update: `id` property to be required.
 
