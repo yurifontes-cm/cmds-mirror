@@ -38,12 +38,14 @@
     "coveragePathIgnorePatterns": [
       "/node_modules/",
       "/templates/",
+      "/packages/cm-header/src/HeaderDataProvider.jsx",
       "/packages/website/",
       "/packages/heading/",
       "/packages/confetti/"
     ],
     "testPathIgnorePatterns": [
       "/templates/",
+      "/packages/cm-header/src/HeaderDataProvider.jsx",
       "/packages/website/",
       "/packages/heading/",
       "/packages/css-global/src/"
