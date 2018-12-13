@@ -98,28 +98,33 @@ class Tooltip extends PureComponent {
             width: this.convertPxToRem(width),
         };
 
-        const tooltipVisible = () => {
-            if (!cssControlled && isActive) {
-                return (
-                    {display: 'block'}
-                );
+        const generateTooltipVisibilityStyle = () => {
+
+            const getPositionDirection = position => {
+                const directions = {
+                    'top-left': {left: [`${offset}px`]},
+                    'bottom-left': {left: [`${offset}px`]},
+                    'bottom-right': {right: [`${offset}px`]},
+                    'top-right': {right: [`${offset}px`]},
+                }
+                return directions[position] || {};
             }
-            if (!cssControlled && !isActive) {
-                return (
-                    {display: 'none',}
-                );
+
+            const getJavaScriptTooltipStyle = () => {
+                if (cssControlled) {
+                    return {};
+                }
+
+                return {
+                    display: isActive ? 'block' : 'none'
+                }
             }
-            if (offset && position.includes('-left')) {
-                return (
-                    {left: [`${offset}px`]}
-                )
-            }
-            if (offset && position.includes('-right')) {
-                return (
-                    {right: [`${offset}px`]}
-                )
-            }
-            return null;
+
+            const offsetStyleMap = getPositionDirection(position);
+
+            const javaScriptControlledStyleMap = getJavaScriptTooltipStyle();
+
+            return {...offsetStyleMap, ...javaScriptControlledStyleMap}
         };
 
         const Tag = isInline ? 'span' : 'div';
@@ -141,7 +146,7 @@ class Tooltip extends PureComponent {
                         return (
                             <Tag
                                 className="cmds-tooltip__inner"
-                                style={tooltipVisible()}
+                                style={generateTooltipVisibilityStyle()}
                             >
                                 <Tag
                                     className="cmds-tooltip__box"
