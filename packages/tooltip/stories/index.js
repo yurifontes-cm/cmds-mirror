@@ -406,3 +406,77 @@ storiesOf('width specified', module)
             </Tooltip>
         </div>
     ));
+
+storiesOf('tiny tooltip triggers', module)
+    .add('bottom left', () => (
+        <div
+            style={
+                {
+                    backgroundColor: 'teal',
+                    color: 'white',
+                    margin: '5rem 18rem',
+                    padding: '1rem',
+                    width: '350px',
+                }
+            }
+        >
+            <h2 style={{color: 'white'}}>Hover over the text below</h2>
+            <Tooltip
+                id="frown-tip"
+                isInline={false}
+                offset={-9}
+                position="bottom-left"
+            >
+                <p><strong>☹️</strong></p>
+                that is some tiny tooltip trigger text
+            </Tooltip>
+        </div>
+    ))
+    .add('bottom right', () => (
+        <div
+            style={
+                {
+                    backgroundColor: 'teal',
+                    color: 'white',
+                    margin: '5rem 18rem',
+                    padding: '1rem',
+                    width: '350px',
+                }
+            }
+        >
+            <h2 style={{color: 'white'}}>Hover over the text below</h2>
+            <Tooltip
+                id="star-tip"
+                isInline={false}
+                offset={-12}
+                position="bottom-right"
+            >
+                <p style={{fontSize: '10px'}}><strong>🤩</strong></p>
+                that is some tiny tooltip trigger text
+            </Tooltip>
+        </div>
+    ))
+    .add('top right', () => (
+        <div
+            style={
+                {
+                    backgroundColor: 'teal',
+                    color: 'white',
+                    margin: '5rem 18rem',
+                    padding: '1rem',
+                    width: '350px',
+                }
+            }
+        >
+            <h2 style={{color: 'white'}}>Hover over the text below</h2>
+            <Tooltip
+                id="star-tip"
+                isInline={false}
+                offset={-12}
+                position="top-right"
+            >
+                <p style={{fontSize: '10px'}}><strong>🤩</strong></p>
+                that is some tiny tooltip trigger text
+            </Tooltip>
+        </div>
+    ));

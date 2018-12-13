@@ -3,52 +3,61 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Tooltip.scss';
 
+const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, position}) => {
+
+    const getPositionDirection = position => {
+        const directions = {
+            'top-left': {left: [`${offset}px`]},
+            'bottom-left': {left: [`${offset}px`]},
+            'bottom-right': {right: [`${offset}px`]},
+            'top-right': {right: [`${offset}px`]},
+        }
+        return directions[position] || {};
+    }
+
+    const getJavaScriptTooltipStyle = () => {
+        if (cssControlled) {
+            return {};
+        }
+        return {
+            display: isActive ? 'block' : 'none'
+        }
+    }
+
+    const offsetStyleMap = getPositionDirection(position);
+
+    const javaScriptControlledStyleMap = getJavaScriptTooltipStyle();
+
+    return {...offsetStyleMap, ...javaScriptControlledStyleMap}
+};
+
 /**
  * A tooltip is a type of popup that provides descriptive or advisory text, for example, a “hint” or “tip”, to a piece of text or a button.
+ * By default, it is controlled by CSS on hover.
  *
- * By default, the tooltip is controlled by CSS on hover. This can be turned off. For the tooltip to always show, the property `isActive`
- * needs to be set to `true`.
+ * ### Usage
  *
- * The tooltip is used inline by default. To override this, set `isInline` to `false`.
- *
- * ## 💭 Using a tooltip
- *
- * For accessibility purposes, a unique `id` must always be specified.
- *
- * The value of the `position` property describes the position of the tooltip relative to the target element. The default value is
- * `bottom-center`.
- *
- * ### Common scenario
- *
- * The most common use of a tooltip is within the text of a sentence. You need to include a target element and a `span` containing the
- * tooltip content. Tooltips are generally used to provide hint or further, but succinct, explanation to a term within a sentence. For this
- * reason, the tooltip content should only be one line in length.
- *
- * The target element must be the first child of the component, immediately followed by the tooltip content. Avoid using a new line to
- * insert the component, as this will remove the surrounding whitespace. Make sure the opening bracket and closing bracket of the block are
- * on the same line:
- *
- * ```html
- * <p>The lead singer of <Tooltip id="weezer-tip">
- *     <span>Weezer</span>
- *     <span>An American rock band formed in Los Angeles in 1992 🎸</span>
- * </Tooltip> is Rivers Cuomo.</p>
- * ```
- *
- * ### Multiple paragraphs in a tooltip
- *
- * To use multiple paragraphs in a tooltip, the Tooltip component must be on its own and not inline. `isInline` must also be set to `false`.
- *
- * ```html
- * <Tooltip id="help-tip">
- *     <p>Hover over me</p>
- *     <div>Hey I’m just a little tooltip! 👋</div>
- * </Tooltip>
- * ```
- *
+ * Tooltip content should only be about one line in length. Avoid using a new line to insert the component, as this will remove the surrounding whitespace. Make sure the opening bracket and closing bracket of the block are on the same line (see code from first example).
  */
-
 class Tooltip extends PureComponent {
+    constructor(props){
+        super(props);
+
+        const {
+            cssControlled,
+            isActive,
+            offset,
+            position,
+        } = props;
+
+        this.tooltipVisibilityStyle = generateTooltipVisibilityStyle({
+            cssControlled,
+            isActive,
+            offset,
+            position,
+        });
+    }
+
     static propTypes = {
         /**
          * Child elements.
@@ -71,6 +80,12 @@ class Tooltip extends PureComponent {
          * Signals if the tooltip is inline, i.e. within a paragraph of text.
          */
         isInline: PropTypes.bool,
+        /**
+         * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Only applicable if `position` is set to
+         * `bottom-left`, `bottom-right`, `top-left` or `top-right` and will apply on the horizontal axis from the direction the `position`
+         * suggests, i.e. `top-right` means that `offset={3}` will apply the offset from the right to the left.
+         */
+        offset: PropTypes.number,
         /**
          * Specifies the position of the tooltip relative to the target element.
          */
@@ -96,6 +111,7 @@ class Tooltip extends PureComponent {
 
     static defaultProps = {
         cssControlled: true,
+        isInline: true,
         position: 'bottom-center',
     }
 
@@ -108,9 +124,11 @@ class Tooltip extends PureComponent {
             children,
             className,
             cssControlled,
+            generateTooltipVisibilityStyle,
             id,
             isActive,
-            isInline = true,
+            isInline,
+            offset,
             position,
             width,
         } = this.props;
@@ -124,20 +142,6 @@ class Tooltip extends PureComponent {
 
         const tooltipStyle = {
             width: this.convertPxToRem(width),
-        };
-
-        const tooltipVisible = () => {
-            if (!cssControlled && isActive) {
-                return (
-                    {display: 'block'}
-                );
-            }
-            if (!cssControlled && !isActive) {
-                return (
-                    {display: 'none'}
-                );
-            }
-            return null;
         };
 
         const Tag = isInline ? 'span' : 'div';
@@ -159,7 +163,7 @@ class Tooltip extends PureComponent {
                         return (
                             <Tag
                                 className="cmds-tooltip__inner"
-                                style={tooltipVisible()}
+                                style={this.tooltipVisibilityStyle}
                             >
                                 <Tag
                                     className="cmds-tooltip__box"
