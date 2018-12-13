@@ -6,6 +6,9 @@ import './Tooltip.scss';
 const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, position}) => {
 
     const getPositionDirection = position => {
+        if (!offset) {
+            return {};
+        }
         const directions = {
             'top-left': {left: [`${offset}px`]},
             'bottom-left': {left: [`${offset}px`]},
@@ -28,7 +31,9 @@ const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, positi
 
     const javaScriptControlledStyleMap = getJavaScriptTooltipStyle();
 
-    return {...offsetStyleMap, ...javaScriptControlledStyleMap}
+    const tooltipStyles = {...offsetStyleMap, ...javaScriptControlledStyleMap};
+
+    return Object.keys(tooltipStyles).length > 0 ? tooltipStyles : null;
 };
 
 /**
