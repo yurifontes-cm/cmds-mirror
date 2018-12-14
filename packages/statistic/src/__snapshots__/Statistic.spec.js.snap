@@ -130,6 +130,7 @@ exports[`Statistic should render with label description 1`] = `
     <t
       cssControlled={true}
       id="label-desc-tip"
+      isInline={true}
       position="top-center"
     >
       <dfn

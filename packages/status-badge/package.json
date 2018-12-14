@@ -29,9 +29,9 @@
   },
   "peerDependencies": {
     "react": ">=16.3.2",
-    "@cmds/tooltip": ">=2.1.1"
+    "@cmds/tooltip": ">=2.2.1"
   },
   "devDependencies": {
-    "@cmds/tooltip": "^2.1.1"
+    "@cmds/tooltip": "^2.2.1"
   }
 }

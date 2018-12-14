@@ -7,6 +7,7 @@ exports[`StatusBadge should show result and status 1`] = `
   <t
     cssControlled={true}
     id="example-3"
+    isInline={true}
     position="right-middle"
   >
     <span
@@ -31,6 +32,7 @@ exports[`StatusBadge should show status and value 1`] = `
   <t
     cssControlled={true}
     id="example-2"
+    isInline={true}
     position="right-middle"
   >
     <span
@@ -55,6 +57,7 @@ exports[`StatusBadge should show tooltip in specified position 1`] = `
   <t
     cssControlled={true}
     id="example-4"
+    isInline={true}
     position="top-center"
   >
     <span
@@ -79,6 +82,7 @@ exports[`StatusBadge should work 1`] = `
   <t
     cssControlled={true}
     id="example-1"
+    isInline={true}
     position="right-middle"
   >
     <span

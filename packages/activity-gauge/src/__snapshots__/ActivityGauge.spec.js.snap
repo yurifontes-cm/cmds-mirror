@@ -154,6 +154,7 @@ exports[`ActivityGauge should render with props 1`] = `
         <t
           cssControlled={true}
           id="default-tip"
+          isInline={true}
           position="right-middle"
           width={144}
         >
