@@ -1,3 +1,6 @@
+#### 4.0.1 (14 Dec 2018)
+* Fix: SVG intercepts tab focus.
+
 #### 4.0.0
 
 * Added CautionIcon
