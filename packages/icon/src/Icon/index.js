@@ -37,6 +37,7 @@ class Icon extends PureComponent {
                 className={classNames('cmds-icon', {
                     [`cmds-icon--size-${size}`]: true,
                 }, className)}
+                focusable="false"
                 fill={color}
                 viewBox={viewBox}
             >
