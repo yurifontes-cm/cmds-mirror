@@ -14,6 +14,7 @@ exports[`Icon should render AddIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 10 10"
     >
       <path
@@ -38,6 +39,7 @@ exports[`Icon should render ArrowDownIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 8 4"
     >
       <path
@@ -63,6 +65,7 @@ exports[`Icon should render ArrowRightIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 14 12"
     >
       <path
@@ -88,6 +91,7 @@ exports[`Icon should render CaretIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 10 14"
     >
       <path
@@ -114,6 +118,7 @@ exports[`Icon should render CautionIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 28 28"
     >
       <defs>
@@ -196,6 +201,7 @@ exports[`Icon should render CheckIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 17 17"
     >
       <path
@@ -220,6 +226,7 @@ exports[`Icon should render CloseCircleIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 28 28"
     >
       <defs>
@@ -302,6 +309,7 @@ exports[`Icon should render CloseIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 512 512"
     >
       <path
@@ -327,6 +335,7 @@ exports[`Icon should render DownloadIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 12 14"
     >
       <path
@@ -355,6 +364,7 @@ exports[`Icon should render InfoIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 28 28"
     >
       <defs>
@@ -437,6 +447,7 @@ exports[`Icon should render RemoveIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 10 10"
     >
       <path
@@ -461,6 +472,7 @@ exports[`Icon should render ResetIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 10 10"
     >
       <path
@@ -485,6 +497,7 @@ exports[`Icon should render SearchIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 32 32"
     >
       <path
@@ -512,6 +525,7 @@ exports[`Icon should render TickIcon 1`] = `
       aria-hidden="true"
       className="cmds-icon cmds-icon--size-16"
       fill="red"
+      focusable="false"
       viewBox="0 0 54 54"
     >
       <circle
