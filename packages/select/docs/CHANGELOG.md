@@ -1,3 +1,6 @@
+#### 5.1.1 (17 Dec 2018)
+* Fix: Remove `flex-grow` from component wrapper.
+
 #### 5.1.0 (11 Dec 2018)
 * Update: `id` property to be required.
 * Add: Styling to position component next to a Button component.
