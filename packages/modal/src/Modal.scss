@@ -123,24 +123,20 @@
     0% {
         opacity: 0;
         transform: translate(-50%, -1.25rem);
-        visibility: hidden;
     }
 
     100% {
         opacity: 1;
         transform: translate(-50%, 0);
-        visibility: visible;
     }
 }
 
 @keyframes modal-fadeIn {
     0% {
         opacity: 0;
-        visibility: hidden;
     }
 
     100% {
         opacity: 1;
-        visibility: visible;
     }
 }

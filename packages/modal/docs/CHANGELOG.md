@@ -1,3 +1,6 @@
+#### 5.0.2 (21 Dec 2018)
+* Fix: Remove visibility hidden from animations, this was causing autofocus in inputs not to work.
+
 #### 5.0.1 (28 Nov 2018)
 * Fix: an issue where the layout of actions weren't positioned well cross browser (particularly IE11).
 
