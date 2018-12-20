@@ -11,3 +11,12 @@
         white-space: pre-wrap;
     }
 }
+
+.c-codeblock-trigger {
+    background-color: $cmds-g-color-grey-100;
+    border: 1px solid $cmds-g-color-grey-300;
+    color: $cmds-g-color-grey-900;
+    font-size: 0.85rem;
+    font-weight: $cmds-g-font-weight-bold;
+    padding: 0.5rem 1rem;
+}

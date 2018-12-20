@@ -132,7 +132,6 @@ const CheckboxExamples = () => (
                 required={true}
                 showRequiredStar={true}
             />
-
         </CodeBlockExample>
 
     </React.Fragment>

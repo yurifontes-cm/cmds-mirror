@@ -5,7 +5,7 @@ import {CodeBlockExample} from '~components/CodeBlock';
 const FormHintExamples = () => (
     <React.Fragment>
         <CodeBlockExample
-            codeString={`<FormHint 
+            codeString={`<FormHint
     errorMessage="noooo"
     isInvalid={true}
 />`}
@@ -17,8 +17,7 @@ const FormHintExamples = () => (
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<FormHint 
-description="this would be under an input" />`}
+            codeString={`<FormHint description="this would be under an input" />`}
             id="description"
             title="Description"
         >

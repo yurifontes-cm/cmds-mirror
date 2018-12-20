@@ -43,7 +43,7 @@ const renderProps = props => {
                                         {defaultValue && (
                                             <div>
                                                 <h3 className="doc-enum__heading">Default value:</h3>
-                                                <span>{defaultValue.value}</span>
+                                                <code>{defaultValue.value}</code>
                                             </div>
                                         )}
                                         {type.name === 'enum' && (
@@ -51,7 +51,7 @@ const renderProps = props => {
                                                 <h3 className="doc-enum__heading">Available values:</h3>
                                                 <ul className="doc-enum__list">
                                                     {type.value.map(val => {
-                                                        return <li>{val.value}</li>;
+                                                        return <li><code>{val.value}</code></li>;
                                                     })}
                                                 </ul>
                                             </div>

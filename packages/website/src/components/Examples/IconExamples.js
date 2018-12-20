@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
-import {CodeBlock} from '~components/CodeBlock';
+import {CodeBlockExample} from '~components/CodeBlock';
 import {Button} from '@cmds/button';
+import {Spacing} from '@cmds/spacing';
 import {
     AddIcon,
     ArrowRightIcon,
@@ -33,23 +34,9 @@ class TickIconDoc extends PureComponent {
 
     render() {
         return (
-            <div>
-                <div className="doc-o-container">
-                    <input className="c-codeblock-action"
-                        id="icon-tick"
-                        type="checkbox" />
-                    <div className="cmds-grid cmds-grid--v-center">
-                        <h3 className="doc-h3">Tick Icon</h3>
-                        <div className="cmds-grid--split">
-                            <label className="c-codeblock-trigger"
-                                htmlFor="icon-tick">
-                                ＜<span>⁄</span>＞
-                            </label>
-                        </div>
-                    </div>
-                    <div className="c-codeblock-target">
-                        <CodeBlock>
-                            {`import React from 'react';
+            <React.Fragment>
+                <CodeBlockExample
+                    codeString={`import React from 'react';
 import {Button} from '@cmds/button';
 import {TickIcon} from '@cmds/icon';
 
@@ -62,45 +49,29 @@ import {TickIcon} from '@cmds/icon';
         </div>
     </div>
 </div>`}
-                        </CodeBlock>
-                    </div>
-                </div>
-                <div className="cmds-grid--doc">
-                    <div>
-                        <div>32</div>
-                        <div style={{color: '#70a438'}}>
-                            <TickIcon isActive={this.state.isActive}
-                                size="32" />
-                            <div>
-                                <Button onClick={this.toggleActive}>Activate</Button>
-                            </div>
+                    id="icon-tick"
+                    title="Tick icon"
+                >
+                    <div>32</div>
+                    <div style={{color: '#70a438'}}>
+                        <TickIcon isActive={this.state.isActive}
+                            size="32" />
+                        <div>
+                            <Button onClick={this.toggleActive}>Toggle</Button>
                         </div>
                     </div>
-                </div>
-            </div>
+                    <Spacing type="inside-vertical">Click the “Toggle” button to toggle the animated tick icon.</Spacing>
+                </CodeBlockExample>
+            </React.Fragment>
         );
     }
 }
 
 
 const IconVarieties = () => (
-    <div>
-        <div className="doc-o-container">
-            <input className="c-codeblock-action"
-                id="icon-types"
-                type="checkbox" />
-            <div className="cmds-grid cmds-grid--v-center">
-                <h3 className="doc-h3">Types</h3>
-                <div className="cmds-grid--split">
-                    <label className="c-codeblock-trigger"
-                        htmlFor="icon-types">
-                        ＜<span>⁄</span>＞
-                    </label>
-                </div>
-            </div>
-            <div className="c-codeblock-target">
-                <CodeBlock>
-                    {`import React from 'react';
+    <React.Fragment>
+        <CodeBlockExample
+            codeString={`import React from 'react';
 import {
     AddIcon,
     ArrowRightIcon,
@@ -130,10 +101,9 @@ import {
 <RemoveIcon size="32" />
 <ResetIcon size="32" />
 <SearchIcon size="32" />`}
-                </CodeBlock>
-            </div>
-        </div>
-        <div className="cmds-grid--doc">
+            id="icon-types"
+            title="Types"
+        >
             <div>
                 <AddIcon size="32" />
                 <ArrowDownIcon size="32" />
@@ -149,37 +119,22 @@ import {
                 <ResetIcon size="32" />
                 <SearchIcon size="32" />
             </div>
-        </div>
-    </div>
+        </CodeBlockExample>
+    </React.Fragment>
 );
 
 
 const IconSizing = () => (
-    <div>
-        <div className="doc-o-container">
-            <input className="c-codeblock-action"
-                id="icon-sizing"
-                type="checkbox" />
-            <div className="cmds-grid cmds-grid--v-center">
-                <h3 className="doc-h3">Sizing</h3>
-                <div className="cmds-grid--split">
-                    <label className="c-codeblock-trigger"
-                        htmlFor="icon-sizing">
-                        ＜<span>⁄</span>＞
-                    </label>
-                </div>
-            </div>
-            <div className="c-codeblock-target">
-                <CodeBlock>
-                    {`<CloseCircleIcon size="8" />
+    <React.Fragment>
+        <CodeBlockExample
+            codeString={`<CloseCircleIcon size="8" />
 <CloseCircleIcon size="16" />
 <CloseCircleIcon size="24" />
 <CloseCircleIcon size="32" />
 <CloseCircleIcon size="64" />`}
-                </CodeBlock>
-            </div>
-        </div>
-        <div className="cmds-grid--doc">
+            id="icon-sizing"
+            title="Sizing"
+        >
             <div style={{display: 'flex', justifyContent: 'space-evenly'}}>
                 <div>
                     <div>8</div>
@@ -212,16 +167,16 @@ const IconSizing = () => (
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
+        </CodeBlockExample>
+    </React.Fragment>
 );
 
 const IconExamples = () => (
-    <div>
+    <React.Fragment>
         <IconVarieties />
         <IconSizing />
         <TickIconDoc />
-    </div>
+    </React.Fragment>
 );
 
 export {IconExamples};

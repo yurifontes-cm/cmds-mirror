@@ -1,6 +1,6 @@
 import React, {PureComponent} from 'react';
 import {Progress} from '@cmds/progress';
-import {CodeBlock} from '~components/CodeBlock';
+import {CodeBlockExample} from '~components/CodeBlock';
 
 import styled from 'styled-components';
 
@@ -68,24 +68,9 @@ class ProgressExamples extends PureComponent {
         const text = `You have completed ${curStep} of ${totalStep} actions`;
 
         return (
-            <div>
-                <div>
-                    <div className="doc-o-container">
-                        <input className="c-codeblock-action"
-                            id="default"
-                            type="checkbox" />
-                        <div className="cmds-grid cmds-grid--v-center">
-                            <h3 className="doc-h3">Default</h3>
-                            <div className="cmds-grid--split">
-                                <label className="c-codeblock-trigger"
-                                    htmlFor="default">
-                                    ＜<span>⁄</span>＞
-                                </label>
-                            </div>
-                        </div>
-                        <div className="c-codeblock-target">
-                            <CodeBlock>
-                                {`<ProgressInner>
+            <React.Fragment>
+                <CodeBlockExample
+                    codeString={`<ProgressInner>
     <Progress percent={percent}
         text={text}
     />
@@ -94,39 +79,23 @@ class ProgressExamples extends PureComponent {
         <button onClick={() => this.updateProgress(true)}>+5</button>
     </ProgressButton>
 </ProgressInner>`}
-                            </CodeBlock>
-                        </div>
-                    </div>
-                    <div className="cmds-grid--doc">
-                        <ProgressInner>
-                            <Progress percent={percent}
-                                text={text}
-                            />
-                            <ProgressButton>
-                                <button onClick={() => this.updateProgress(false)}>-5</button>
-                                <button onClick={() => this.updateProgress(true)}>+5</button>
-                            </ProgressButton>
-                        </ProgressInner>
-                    </div>
-                </div>
-                <div>
-                    <div className="doc-o-container">
-                        <input className="c-codeblock-action"
-                            id="line-top"
-                            type="checkbox" />
-                        <div className="cmds-grid cmds-grid--v-center">
-                            <h3 className="doc-h3">Top Line</h3>
-                            <div className="cmds-grid--split">
-                                <label className="c-codeblock-trigger"
-                                    htmlFor="line-top">
-                                    ＜<span>⁄</span>＞
-                                </label>
-                            </div>
-                        </div>
-                        <div className="c-codeblock-target">
-                            <CodeBlock>
-                                {`<ProgressInner>
-    <Progress 
+                    id="progress-default"
+                    title="Default"
+                >
+                    <ProgressInner>
+                        <Progress percent={percent}
+                            text={text}
+                        />
+                        <ProgressButton>
+                            <button onClick={() => this.updateProgress(false)}>-5</button>
+                            <button onClick={() => this.updateProgress(true)}>+5</button>
+                        </ProgressButton>
+                    </ProgressInner>
+                </CodeBlockExample>
+
+                <CodeBlockExample
+                    codeString={`<ProgressInner>
+    <Progress
         appearance="line-top"
         percent={percent}
         text={text}
@@ -136,24 +105,22 @@ class ProgressExamples extends PureComponent {
         <button onClick={() => this.updateProgress(true)}>+5</button>
     </ProgressButton>
 </ProgressInner>`}
-                            </CodeBlock>
-                        </div>
-                    </div>
-                    <div className="cmds-grid--doc">
-                        <ProgressInner>
-                            <Progress appearance="line-top"
-                                percent={percent}
-                                stepMax={totalStep}
-                                stepNow={curStep}
-                            />
-                            <ProgressButton>
-                                <button onClick={() => this.updateProgress(false)}>-5</button>
-                                <button onClick={() => this.updateProgress(true)}>+5</button>
-                            </ProgressButton>
-                        </ProgressInner>
-                    </div>
-                </div>
-            </div>
+                    id="progress-top-line"
+                    title="Top line"
+                >
+                    <ProgressInner>
+                        <Progress appearance="line-top"
+                            percent={percent}
+                            stepMax={totalStep}
+                            stepNow={curStep}
+                        />
+                        <ProgressButton>
+                            <button onClick={() => this.updateProgress(false)}>-5</button>
+                            <button onClick={() => this.updateProgress(true)}>+5</button>
+                        </ProgressButton>
+                    </ProgressInner>
+                </CodeBlockExample>
+            </React.Fragment>
         );
     }
 }

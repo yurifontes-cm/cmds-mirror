@@ -12,7 +12,8 @@ const CodeBlockExample = ({id, title, codeString, children}) => (
                 <div className="cmds-grid--split">
                     <label className="c-codeblock-trigger"
                         htmlFor={`codeblock-${id}`}>
-                        ＜<span>⁄</span>＞
+                        <span className="c-codeblock-trigger-show">Show </span>
+                        <span className="c-codeblock-trigger-hide">Hide </span> code
                     </label>
                 </div>
             </div>
