@@ -42,7 +42,7 @@ class SkeletonLoader extends PureComponent {
         /**
          * Child elements.
          */
-        children: PropTypes.node.isrequired,
+        children: PropTypes.node.isRequired,
     };
 
     render() {
