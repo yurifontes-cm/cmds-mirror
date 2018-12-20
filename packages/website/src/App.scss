@@ -175,14 +175,6 @@ pre[class*='language-'] {
     p {
         margin: rem($cmds-g-spacing) 0;
     }
-
-    code {
-        background-color: $cmds-g-color-grey-200;
-        border-radius: rem($cmds-g-spacing-2x-small);
-        color: $cmds-g-color-black;
-        font-size: 1.1em;
-        padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-x-small) !important;
-    }
 }
 
 .c-section {
@@ -218,6 +210,15 @@ pre[class*='language-'] {
 .c-section--instructions code,
 .c-section--properties code {
     font-size: 1.2em;
+}
+
+.c-section--description code,
+.c-props-table code {
+    background-color: $cmds-g-color-grey-200;
+    border-radius: rem($cmds-g-spacing-2x-small);
+    color: $cmds-g-color-black;
+    font-size: 1.1em;
+    padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-x-small) !important;
 }
 
 .c-section--properties td {
@@ -256,15 +257,22 @@ pre[class*='language-'] {
     margin: 0 auto;
 }
 
+.c-props-table th {
+    border-bottom: 3px solid $cmds-g-color-sky-blue-500;
+    color: $cmds-g-color-grey-900;
+    font-weight: $cmds-g-font-weight-bold;
+    padding-bottom: 0.75rem;
+}
+
+.c-props__name {
+    font-weight: $cmds-g-font-weight-semi-bold;
+}
+
 .c-props--required {
-    background-color: $cmds-g-color-red-400;
-    border-radius: 5px;
-    color: $cmds-g-color-white;
+    color: $cmds-g-color-red-700;
     display: inline-block;
-    font-size: 0.7rem;
-    margin-left: 0.75rem;
-    padding: 0.25rem 0.5rem;
-    text-transform: uppercase;
+    font-weight: $cmds-g-font-weight-bold;
+    margin-left: 0.5rem;
 }
 
 /**
