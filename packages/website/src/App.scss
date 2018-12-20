@@ -63,6 +63,14 @@ pre[class*='language-'] {
     margin-top: 2rem;
 }
 
+code {
+    background-color: $cmds-g-color-grey-200;
+    border-radius: rem($cmds-g-spacing-2x-small);
+    color: $cmds-g-color-black;
+    font-size: 1.1em;
+    padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-x-small) !important;
+}
+
 .c-main {
     display: flex;
 }
@@ -210,14 +218,6 @@ pre[class*='language-'] {
 .c-section--instructions code,
 .c-section--properties code {
     font-size: 1.2em;
-}
-
-.c-section--description code {
-    background-color: $cmds-g-color-grey-200;
-    border-radius: rem($cmds-g-spacing-2x-small);
-    color: $cmds-g-color-black;
-    font-size: 1.1em;
-    padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-x-small) !important;
 }
 
 .c-section--properties td {
