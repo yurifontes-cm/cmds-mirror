@@ -5,27 +5,29 @@ import './Tooltip.scss';
 
 const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, position}) => {
 
-    const getPositionDirection = position => {
+    const getPositionDirection = () => {
         if (!offset) {
             return {};
         }
+
         const directions = {
             'top-left': {left: [`${offset}px`]},
             'bottom-left': {left: [`${offset}px`]},
             'bottom-right': {right: [`${offset}px`]},
             'top-right': {right: [`${offset}px`]},
-        }
+        };
+
         return directions[position] || {};
-    }
+    };
 
     const getJavaScriptTooltipStyle = () => {
         if (cssControlled) {
             return {};
         }
         return {
-            display: isActive ? 'block' : 'none'
-        }
-    }
+            display: isActive ? 'block' : 'none',
+        };
+    };
 
     const offsetStyleMap = getPositionDirection(position);
 
@@ -42,27 +44,11 @@ const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, positi
  *
  * ### Usage
  *
- * Tooltip content should only be about one line in length. Avoid using a new line to insert the component, as this will remove the surrounding whitespace. Make sure the opening bracket and closing bracket of the block are on the same line (see code from first example).
+ * Tooltip content should only be about one line in length. Avoid using a new line to insert the component, as this will remove the
+ * surrounding whitespace. Make sure the opening bracket and closing bracket of the block are on the same line (see code from first
+ * example).
  */
 class Tooltip extends PureComponent {
-    constructor(props){
-        super(props);
-
-        const {
-            cssControlled,
-            isActive,
-            offset,
-            position,
-        } = props;
-
-        this.tooltipVisibilityStyle = generateTooltipVisibilityStyle({
-            cssControlled,
-            isActive,
-            offset,
-            position,
-        });
-    }
-
     static propTypes = {
         /**
          * Child elements.
@@ -120,6 +106,24 @@ class Tooltip extends PureComponent {
         position: 'bottom-center',
     }
 
+    constructor(props) {
+        super(props);
+
+        const {
+            cssControlled,
+            isActive,
+            offset,
+            position,
+        } = props;
+
+        this.tooltipVisibilityStyle = generateTooltipVisibilityStyle({
+            cssControlled,
+            isActive,
+            offset,
+            position,
+        });
+    }
+
     convertPxToRem = pxVal => {
         return `${(Math.floor(pxVal) / 16).toFixed(2)}rem`;
     };
@@ -128,12 +132,8 @@ class Tooltip extends PureComponent {
         const {
             children,
             className,
-            cssControlled,
-            generateTooltipVisibilityStyle,
             id,
-            isActive,
             isInline,
-            offset,
             position,
             width,
         } = this.props;

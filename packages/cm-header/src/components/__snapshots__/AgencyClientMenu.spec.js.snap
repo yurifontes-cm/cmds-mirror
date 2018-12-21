@@ -68,6 +68,7 @@ exports[`AgencyClientMenu should render the clients 1`] = `
             aria-hidden="true"
             className="cmds-icon cmds-icon--size-16 c-drop-down-menu__arrow-svg"
             fill="currentColor"
+            focusable="false"
             viewBox="0 0 12 6"
           >
             <polygon

@@ -54,7 +54,7 @@ const InputSelectExamples = () => (
             <InputSelect errorMessage="Uh oh! Spaghettio"
                 id="test"
                 isInvalid={true}
-                label="Standard with error"
+                label="With error"
             >
                 <option>is this</option>
                 <option>real life</option>

@@ -45,6 +45,7 @@ exports[`Avatar should display the name and avatar based on email 1`] = `
           aria-hidden="true"
           className="cmds-icon cmds-icon--size-16 c-user-name-avatar__arrow"
           fill="currentColor"
+          focusable="false"
           viewBox="0 0 8 4"
         >
           <path
