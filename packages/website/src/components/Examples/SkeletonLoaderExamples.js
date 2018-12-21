@@ -147,7 +147,7 @@ const SkeletonLoaderExamples = () => (
         </div>
     </SkeletonLoader>`}
                 id="skeletonloader-row-50"
-                title="Row width 50% width"
+                title="Row with 50% width"
             >
                 <Spacing
                     size="base"

@@ -1,2 +1,2 @@
 export {CodeBlock} from './CodeBlock.jsx';
-export {CodeBlockExample} from './CodeBlockExample';
+export {CodeBlockExample} from './CodeBlockExample.jsx';
