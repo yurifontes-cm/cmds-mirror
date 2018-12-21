@@ -6,7 +6,7 @@
 
 ## Getting started
 Run it at the root of the monorepo first and then run it again on the package you want to work on
-``` 
+```
 $ npm install
 ```
 
@@ -17,7 +17,7 @@ $ npm run storybook
 
 ## Creating a component
 To create a component use this command from the root directory:
-```
+``` 
 $ npm run generate -- -c myComponent
 ```
 
