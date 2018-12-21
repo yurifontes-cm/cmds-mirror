@@ -17,8 +17,6 @@
 }
 
 .cmds-select__wrapper {
-    flex-grow: 1;
-
     // Button
     & + button {
         align-self: flex-end;

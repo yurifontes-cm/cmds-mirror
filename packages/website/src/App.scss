@@ -63,6 +63,14 @@ pre[class*='language-'] {
     margin-top: 2rem;
 }
 
+code {
+    background-color: $cmds-g-color-grey-200;
+    border-radius: rem($cmds-g-spacing-2x-small);
+    color: $cmds-g-color-black;
+    font-size: 1.1em;
+    padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-x-small) !important;
+}
+
 .c-main {
     display: flex;
 }
@@ -175,19 +183,11 @@ pre[class*='language-'] {
     p {
         margin: rem($cmds-g-spacing) 0;
     }
-
-    code {
-        background-color: $cmds-g-color-grey-200;
-        border-radius: rem($cmds-g-spacing-2x-small);
-        color: $cmds-g-color-black;
-        font-size: 1.1em;
-        padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-x-small) !important;
-    }
 }
 
 .c-section {
     margin: 4rem auto;
-    max-width: 43.75rem; // 700px;
+    max-width: 48.75rem; // 780px;
 
     &:first-child {
         margin-top: 2rem;
@@ -256,15 +256,22 @@ pre[class*='language-'] {
     margin: 0 auto;
 }
 
+.c-props-table th {
+    border-bottom: 3px solid $cmds-g-color-sky-blue-500;
+    color: $cmds-g-color-grey-900;
+    font-weight: $cmds-g-font-weight-bold;
+    padding-bottom: 0.75rem;
+}
+
+.c-props__name {
+    font-weight: $cmds-g-font-weight-semi-bold;
+}
+
 .c-props--required {
-    background-color: $cmds-g-color-red-400;
-    border-radius: 5px;
-    color: $cmds-g-color-white;
+    color: $cmds-g-color-red-700;
     display: inline-block;
-    font-size: 0.7rem;
-    margin-left: 0.75rem;
-    padding: 0.25rem 0.5rem;
-    text-transform: uppercase;
+    font-weight: $cmds-g-font-weight-bold;
+    margin-left: 0.5rem;
 }
 
 /**
@@ -292,10 +299,10 @@ pre[class*='language-'] {
 .doc-o-container {
     margin-left: auto;
     margin-right: auto;
-    max-width: rem(700);
+    max-width: rem(780);
 
     @media (min-width: 60rem) {
-        width: rem(700);
+        width: rem(780);
     }
 }
 
@@ -387,13 +394,23 @@ p {
     display: none;
 }
 
-.c-codeblock-action + div .c-codeblock-trigger span {
+// .c-codeblock-action + div .c-codeblock-trigger span,
+.c-codeblock-action + div .c-codeblock-trigger .c-codeblock-trigger-hide,
+.c-codeblock-action:checked + div .c-codeblock-trigger .c-codeblock-trigger-show {
+    display: none;
     opacity: 0;
     transition: all 0.5s ease;
     visibility: hidden;
 }
 
-.c-codeblock-action:checked + div .c-codeblock-trigger span {
+.c-codeblock-action + div .c-codeblock-trigger .c-codeblock-trigger-hide {
+    display: none;
+}
+
+// .c-codeblock-action:checked + div .c-codeblock-trigger span,
+.c-codeblock-action + div .c-codeblock-trigger .c-codeblock-trigger-show,
+.c-codeblock-action:checked + div .c-codeblock-trigger .c-codeblock-trigger-hide {
+    display: inline-block;
     opacity: 1;
     visibility: visible;
 }

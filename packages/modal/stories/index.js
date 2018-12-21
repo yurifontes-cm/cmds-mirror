@@ -7,6 +7,7 @@ import 'cm-polyfill';
 
 import {Button} from '@cmds/button';
 import {Modal} from '../src/index.js';
+import {Input} from '@cmds/input';
 
 import './stories.scss';
 import '../../../storybook/common.scss';
@@ -64,6 +65,29 @@ storiesOf('Modal', module).add('Default', () => (
                         heading="Are you sure you want to skip?"
                         onClose={onClose}
                         width="665">
+                        <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+));
+
+storiesOf('Modal', module).add('Focus an input', () => (
+    <ModalContainer>
+        {({actions, isActive, onClose}) => (
+            <div>
+                <Button onClick={onClose}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal actions={actions}
+                        heading="Are you sure you want to skip?"
+                        onClose={onClose}
+                        width="665"><Input
+                            id="input-focus"
+                            isFocused={true}
+                            label="Nickname"
+                            required={true}
+                        />
                         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
                     </Modal>
                 )}

@@ -16,14 +16,13 @@ const renderProps = props => {
                 <h1 className="cmds-heading-headline--large"
                     id="props">Props</h1>
             </div>
-            <div className="c-section c-section--wider">
-                <Table>
+            <div className="c-section">
+                <Table className="c-props-table">
                     <thead>
                         <tr>
-                            <Th style={{width: '25%'}}>Name</Th>
-                            <Th>Type</Th>
-                            <Th>Default</Th>
-                            <Th style={{width: '40%'}}>Description</Th>
+                            <Th style={{width: '25%'}} textAlign="left" verticalAlign="center">Name</Th>
+                            <Th textAlign="left" verticalAlign="center">Type</Th>
+                            <Th style={{width: '55%'}} textAlign="left" verticalAlign="center">Description</Th>
                         </tr>
                     </thead>
                     <tbody>
@@ -33,23 +32,26 @@ const renderProps = props => {
                             return (
                                 <tr key={`tr-${index}`}>
                                     <Td style={{width: '25%'}}>
-                                        <code>{`${key} `}</code>
+                                        <span className="c-props__name">{`${key} `}</span>
                                         {required && <span className="c-props--required">required</span>}
                                     </Td>
                                     <Td>
-                                        <code>{type && type.name}</code>
-                                    </Td>
-                                    <Td>
-                                        <code>{(defaultValue && defaultValue.value) || '-'}</code>
+                                        <span>{type && type.name}</span>
                                     </Td>
                                     <Td style={{width: '40%'}}>
                                         <ReactMarkdown source={description} />
+                                        {defaultValue && (
+                                            <div>
+                                                <h3 className="doc-enum__heading">Default value:</h3>
+                                                <code>{defaultValue.value}</code>
+                                            </div>
+                                        )}
                                         {type.name === 'enum' && (
                                             <div>
                                                 <h3 className="doc-enum__heading">Available values:</h3>
                                                 <ul className="doc-enum__list">
                                                     {type.value.map(val => {
-                                                        return <li>{val.value}</li>;
+                                                        return <li><code>{val.value}</code></li>;
                                                     })}
                                                 </ul>
                                             </div>
