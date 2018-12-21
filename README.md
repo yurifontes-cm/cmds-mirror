@@ -6,7 +6,7 @@
 
 ## Getting started
 Run it at the root of the monorepo first and then run it again on the package you want to work on
-```
+``` 
 $ npm install
 ```
 
