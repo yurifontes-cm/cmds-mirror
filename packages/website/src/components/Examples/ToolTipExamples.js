@@ -96,7 +96,7 @@ const TooltipStyles = () => (
         🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝
     </div>
 </Tooltip>`}
-            id="tooltip-default"
+            id="tooltip-active"
             title="Always active"
         >
             <div style={tooltipExample}>
@@ -247,11 +247,11 @@ const TooltipOffset = () => (
 );
 
 export const ToolTipExamples = () => (
-    <div>
+    <React.Fragment>
         <TooltipDescription />
         <TooltipPosition />
         <TooltipStyles />
         <TooltipWidth />
         <TooltipOffset />
-    </div>
+    </React.Fragment>
 );
