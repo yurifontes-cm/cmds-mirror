@@ -362,6 +362,12 @@ p {
     padding-top: 0.5rem;
 }
 
+.c-example-content .cmds-grid--doc {
+    background-color: #fcfcfc;
+    border: 1px solid $cmds-g-color-grey-100;
+    padding: 4rem;
+}
+
 .doc-c-codeblock {
     background-color: hsla(220, 13%, 18%, 1); // #282c34
     border-radius: 0.5rem;
