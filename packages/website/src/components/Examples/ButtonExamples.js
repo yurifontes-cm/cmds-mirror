@@ -6,51 +6,84 @@ import {CodeBlockExample} from '../CodeBlock';
 const ButtonExamples = () => (
     <Fragment>
         <CodeBlockExample
-            codeString={`<Button>Hello Button</Button>`}
+            codeString={`<Button id="send-campaign">Send campaign</Button>`}
             id="button-default"
             title="Default"
         >
-            <Button>Hello Button</Button>
+            <Button id="send-campaign">Send campaign</Button>
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<Button appearance="primary">Primary Button</Button>`}
+            codeString={`<Button
+    appearance="primary"
+    id="preview-email"
+>
+    Preview email
+</Button>`}
             id="button-primary"
             title="Primary"
         >
-            <Button appearance="primary">Primary Button</Button>
+            <Button
+                appearance="primary"
+                id="preview-email"
+            >
+                Preview email
+            </Button>
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<Button appearance="secondary">This is another button</Button>`}
+            codeString={`<Button
+    appearance="secondary"
+    id="send-test-campaign"
+>
+    Send a test campaign
+</Button>`}
             id="button-secondary"
             title="Secondary"
         >
-            <Button appearance="secondary">This is another button</Button>
+            <Button
+                appearance="secondary"
+                id="send-test-campaign"
+            >
+                Send a test campaign
+            </Button>
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<Button appearance="danger">Adequate warning</Button>`}
+            codeString={`<Button
+    appearance="danger"
+    id="delete-campaign"
+>
+    Delete this campaign
+</Button>`}
             id="button-warning"
             title="Danger"
         >
-            <Button appearance="danger">Adequate warning</Button>
+            <Button
+                appearance="danger"
+                id="delete-campaign"
+            >
+                Delete this campaign
+            </Button>
         </CodeBlockExample>
 
         <CodeBlockExample
             codeString={`<Button
     href="http://campaignmonitor.com"
+    id="duplicate-campaign"
     isDisabled={true}
 >
-    Disabled button
+    Duplicate campaign
 </Button>`}
             id="button-disabled"
             title="Disabled"
         >
-            <Button href="http://campaignmonitor.com"
+            <Button
+                href="http://campaignmonitor.com"
+                id="duplicate-campaign"
                 isDisabled={true}
             >
-                Disabled button
+                Duplicate campaign
             </Button>
         </CodeBlockExample>
 
@@ -58,14 +91,17 @@ const ButtonExamples = () => (
             codeString={`<Button
     appearance="primary"
     href="http://campaignmonitor.com"
+    id="campaign-monitor"
 >
     Campaign Monitor
 </Button>`}
             id="button-link"
             title="With link"
         >
-            <Button appearance="primary"
+            <Button
+                appearance="primary"
                 href="http://campaignmonitor.com"
+                id="campaign-monitor"
             >
                 Campaign Monitor
             </Button>
@@ -75,6 +111,7 @@ const ButtonExamples = () => (
             codeString={`<Button
     appearance="primary"
     href="http://campaignmonitor.com"
+    id="campaign-monitor-link"
     target="_blank"
 >
     Campaign Monitor
@@ -85,6 +122,7 @@ const ButtonExamples = () => (
             <Button
                 appearance="primary"
                 href="http://campaignmonitor.com"
+                id="campaign-monitor-link"
                 target="_blank"
             >
                 Campaign Monitor
@@ -92,43 +130,37 @@ const ButtonExamples = () => (
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<Button appearance="primary">
-    Hello Button
+            codeString={`<Button
+    appearance="primary"
+    id="define-recipients"
+>
+    Define recipients
     <ArrowRightIcon />
 </Button>`}
             id="button-icon"
             title="With icon after text"
         >
-            <Button appearance="primary">
-                Hello Button
+            <Button
+                appearance="primary"
+                id="define-recipients"
+            >
+                Define recipients
                 <ArrowRightIcon />
             </Button>
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<Button isLoading={true}>
+            codeString={`<Button
+    id="save-card"
+    isLoading={true}
+>
     Save card
 </Button>`}
             id="button-loading"
             title="With loading state"
         >
-            <Button isLoading={true}>
-                Save card
-            </Button>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Button
-    isDisabled={true}
-    isLoading={true}
->
-    Save card
-</Button>`}
-            id="button-loading-disabled"
-            title="Disabled with loading state"
-        >
             <Button
-                isDisabled={true}
+                id="save-card"
                 isLoading={true}
             >
                 Save card
@@ -137,7 +169,28 @@ const ButtonExamples = () => (
 
         <CodeBlockExample
             codeString={`<Button
+    id="saving-card"
+    isDisabled={true}
+    isLoading={true}
+>
+    Saving card
+</Button>`}
+            id="button-loading-disabled"
+            title="Disabled with loading state"
+        >
+            <Button
+                id="saving-card"
+                isDisabled={true}
+                isLoading={true}
+            >
+                Saving card
+            </Button>
+        </CodeBlockExample>
+
+        <CodeBlockExample
+            codeString={`<Button
     appearance="none"
+    id="dismiss"
     isIconOnly="true"
 >
     <CloseCircleIcon size="64" />
@@ -145,39 +198,68 @@ const ButtonExamples = () => (
             id="button-icon-only"
             title="With icon only"
         >
-            <Button appearance="none" isIconOnly="true">
+            <Button
+                appearance="none"
+                id="dismiss"
+                isIconOnly="true"
+            >
                 <CloseCircleIcon size="64" />
             </Button>
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<Button appearance="link">Hello Button</Button>`}
+            codeString={`<Button
+    appearance="link"
+    id="watch-video"
+>
+    Watch video
+</Button>`}
             id="button-link-button"
             title="Link button"
         >
-            <Button appearance="link">Hello Button</Button>
+            <Button
+                appearance="link"
+                id="watch-video"
+            >
+                Watch video
+            </Button>
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<Button appearance="link-secondary">Hello Button</Button>`}
+            codeString={`<Button
+    appearance="link-secondary"
+    id="skip-step"
+>
+    Skip this step
+</Button>`}
             id="button-link-button-secondary"
             title="Link button secondary"
         >
-            <Button appearance="link-secondary">Hello Button</Button>
+            <Button
+                appearance="link-secondary"
+                id="skip-step"
+            >
+                Skip this step
+            </Button>
         </CodeBlockExample>
 
         <CodeBlockExample
             codeString={`<Button
     appearance="primary"
-    size="full">
-    Primary button full size
+    id="continue-gallery"
+    size="full"
+>
+    Continue to gallery
 </Button>`}
             id="button-full"
             title="Primary button full size"
         >
-            <Button appearance="primary"
-                size="full">
-                Primary button full size
+            <Button
+                appearance="primary"
+                id="continue-gallery"
+                size="full"
+            >
+                Continue to gallery
             </Button>
         </CodeBlockExample>
     </Fragment>

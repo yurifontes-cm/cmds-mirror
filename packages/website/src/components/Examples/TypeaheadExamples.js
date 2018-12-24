@@ -7,7 +7,9 @@ const names = ['jimmy', 'bob', 'john'];
 const TypeaheadExamples = () => (
     <React.Fragment>
         <CodeBlockExample
-            codeString={`<Typeahead hideLabel={true}
+            codeString={`<Typeahead
+    hideLabel={true}
+    id="items"
     items={names}
     onChange={() => {}}
     onSelect={() => {}}
@@ -15,7 +17,9 @@ const TypeaheadExamples = () => (
             id="typeahead-default"
             title="Default"
         >
-            <Typeahead hideLabel={true}
+            <Typeahead
+                hideLabel={true}
+                id="items"
                 items={names}
                 onChange={() => {}}
                 onSelect={() => {}}
@@ -23,7 +27,9 @@ const TypeaheadExamples = () => (
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<Typeahead items={names}
+            codeString={`<Typeahead
+    id="choose-mate"
+    items={names}
     label="Choose your mate"
     onChange={() => {}}
     onSelect={() => {}}
@@ -31,7 +37,9 @@ const TypeaheadExamples = () => (
             id="typeahead-with-label"
             title="With label"
         >
-            <Typeahead items={names}
+            <Typeahead
+                id="choose-mate"
+                items={names}
                 label="Choose your mate"
                 onChange={() => {}}
                 onSelect={() => {}}
@@ -39,22 +47,28 @@ const TypeaheadExamples = () => (
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<Typeahead hideLabel={true}
+            codeString={`<Typeahead
+    hideLabel={true}
+    id="enter-text"
     items={names}
     placeholder="Enter some text please..."
 />`}
             id="typeahead-with-placeholder"
             title="With placeholder"
         >
-            <Typeahead hideLabel={true}
+            <Typeahead
+                hideLabel={true}
+                id="enter-text"
                 items={names}
                 placeholder="Enter some text please..."
             />
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<Typeahead errorMessage="I am invalid"
+            codeString={`<Typeahead
+    errorMessage="I am invalid"
     hideLabel={true}
+    id="invalid-typeahead"
     isInvalid={true}
     items={names}
     items={['jimmy', 'bob', 'john']}
@@ -62,8 +76,10 @@ const TypeaheadExamples = () => (
             id="typeahead-with-error"
             title="With error"
         >
-            <Typeahead errorMessage="I am invalid"
+            <Typeahead
+                errorMessage="I am invalid"
                 hideLabel={true}
+                id="invalid-typeahead"
                 isInvalid={true}
                 items={names}
                 items={['jimmy', 'bob', 'john']}
@@ -71,7 +87,9 @@ const TypeaheadExamples = () => (
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<Typeahead hideLabel={true}
+            codeString={`<Typeahead
+    hideLabel={true}
+    id="names"
     isDisabled={true}
     items={names}
     items={['jimmy', 'bob', 'john']}
@@ -79,7 +97,9 @@ const TypeaheadExamples = () => (
             id="typeahead-disabled"
             title="Disabled"
         >
-            <Typeahead hideLabel={true}
+            <Typeahead
+                hideLabel={true}
+                id="names"
                 isDisabled={true}
                 items={names}
                 items={['jimmy', 'bob', 'john']}
@@ -88,7 +108,9 @@ const TypeaheadExamples = () => (
 
         <CodeBlockExample
             codeString={`<div className="cmds-grid cmds-grid--fluid">
-    <Typeahead hideLabel={true}
+    <Typeahead
+        hideLabel={true}
+        id="search"
         items={names}
         onChange={() => {}}
         onSelect={() => {}}
@@ -99,7 +121,9 @@ const TypeaheadExamples = () => (
             title="With button"
         >
             <div className="cmds-grid cmds-grid--fluid">
-                <Typeahead hideLabel={true}
+                <Typeahead
+                    hideLabel={true}
+                    id="search"
                     items={names}
                     onChange={() => {}}
                     onSelect={() => {}}

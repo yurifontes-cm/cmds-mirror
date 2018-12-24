@@ -42,6 +42,7 @@ const ToggleExamples = () => (
     <React.Fragment>
         <CodeBlockExample
             codeString={`<Toggle
+    id="toggle1"
     inputName="journey-switch"
     onChange={() => {
         console.log('woo');
@@ -66,7 +67,9 @@ const ToggleExamples = () => (
         <CodeBlockExample
             codeString={`<StateContainer>
     {({handleClick, isActive}) => (
-        <Toggle checked={isActive}
+        <Toggle
+            checked={isActive}
+            id="toggle2"
             inputName="journey-switch"
             onClick={handleClick}
             title="Journey" />

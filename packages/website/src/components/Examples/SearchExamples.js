@@ -6,15 +6,22 @@ import {CodeBlockExample} from '~components/CodeBlock';
 const SearchExamples = () => (
     <React.Fragment>
         <CodeBlockExample
-            codeString={`<Search label="Default input" />`}
+            codeString={`<Search
+    id="default-search"
+    label="Default input"
+/>`}
             id="search-default"
             title="Default"
         >
-            <Search label="Default input" />
+            <Search
+                id="default-search"
+                label="Default input"
+            />
         </CodeBlockExample>
 
         <CodeBlockExample
             codeString={`<Search
+    id="gallery-search"
     label="Default with placeholder"
     placeholder="Placeholder"
 />`}
@@ -22,6 +29,7 @@ const SearchExamples = () => (
             title="Placeholder"
         >
             <Search
+                id="gallery-search"
                 label="Default with placeholder"
                 placeholder="Placeholder"
             />
@@ -29,6 +37,7 @@ const SearchExamples = () => (
 
         <CodeBlockExample
             codeString={`<Search
+    id="campaign-search"
     description="Write in the input"
     label="Default with description"
 />`}
@@ -36,6 +45,7 @@ const SearchExamples = () => (
             title="Description"
         >
             <Search
+                id="campaign-search"
                 description="Write in the input"
                 label="Default with description"
             />
@@ -44,6 +54,7 @@ const SearchExamples = () => (
         <CodeBlockExample
             codeString={`<Search
     errorMessage="Uh oh! Spaghettio"
+    id="report-search"
     isInvalid={true}
     label="Default with error"
 />`}
@@ -52,6 +63,7 @@ const SearchExamples = () => (
         >
             <Search
                 errorMessage="Uh oh! Spaghettio"
+                id="report-search"
                 isInvalid={true}
                 label="Default with error"
             />
@@ -59,6 +71,7 @@ const SearchExamples = () => (
 
         <CodeBlockExample
             codeString={`<Search
+    id="summary-search"
     disabled={true}
     label="Disabled"
 />`}
@@ -67,20 +80,27 @@ const SearchExamples = () => (
         >
             <Search
                 disabled={true}
+                id="summary-search"
                 label="Disabled"
             />
         </CodeBlockExample>
 
         <CodeBlockExample
             codeString={`<div className="cmds-grid cmds-grid--fluid">
-    <Search label="Default input" />
+    <Search
+        id="quick-search"
+        label="Default input"
+    />
     <Button>Search</Button>
 </div>`}
             id="search-button"
             title="With button"
         >
             <div className="cmds-grid cmds-grid--fluid">
-                <Search label="Default input" />
+                <Search
+                    id="quick-search"
+                    label="Default input"
+                />
                 <Button>Search</Button>
             </div>
         </CodeBlockExample>

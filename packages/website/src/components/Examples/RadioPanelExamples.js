@@ -39,7 +39,7 @@ const RadioPanelExamples = () => (
             description="This is a description"
             groupName="default"
             heading="Heading here"
-            id={uuid.v4()}
+            id="option-1"
         />
     </div>
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
@@ -47,7 +47,7 @@ const RadioPanelExamples = () => (
             checked="true"
             groupName="default"
             heading="Heading here"
-            id={uuid.v4()}
+            id="option-2"
         />
     </div>
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
@@ -55,7 +55,7 @@ const RadioPanelExamples = () => (
             description="This is a description"
             groupName="default"
             heading="Heading here"
-            id={uuid.v4()}
+            id="option-3"
         />
     </div>
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
@@ -63,7 +63,7 @@ const RadioPanelExamples = () => (
             description="This is a description"
             groupName="default"
             heading="Heading here"
-            id={uuid.v4()}
+            id="option-4"
         />
     </div>
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
@@ -71,6 +71,7 @@ const RadioPanelExamples = () => (
             description="This is a description"
             groupName="default"
             heading="Heading here"
+            id="option-5"
         />
     </div>
 </div>`}
@@ -86,7 +87,7 @@ const RadioPanelExamples = () => (
                                 description="This is a description"
                                 groupName="default"
                                 heading="Heading here"
-                                id={uuid.v4()}
+                                id="option-1"
                                 onChange={toggleRadio('one')}
                             />
                         </div>
@@ -96,7 +97,7 @@ const RadioPanelExamples = () => (
                                 checked={radioKey === 'two'}
                                 groupName="default"
                                 heading="Heading here"
-                                id={uuid.v4()}
+                                id="option-2"
                                 onChange={toggleRadio('two')}
                             />
                         </div>
@@ -106,7 +107,7 @@ const RadioPanelExamples = () => (
                                 description="This is a description"
                                 groupName="default"
                                 heading="Heading here"
-                                id={uuid.v4()}
+                                id="option-3"
                                 onChange={toggleRadio('three')}
                             />
                         </div>
@@ -116,7 +117,7 @@ const RadioPanelExamples = () => (
                                 description="This is a description"
                                 groupName="default"
                                 heading="Heading here"
-                                id={uuid.v4()}
+                                id="option-4"
                                 onChange={toggleRadio('four')}
                             />
                         </div>
@@ -126,6 +127,7 @@ const RadioPanelExamples = () => (
                                 description="This is a description"
                                 groupName="default"
                                 heading="Heading here"
+                                id="option-5"
                                 onChange={toggleRadio('five')}
                             />
                         </div>
@@ -140,7 +142,7 @@ const RadioPanelExamples = () => (
         <RadioPanel
             groupName="story"
             heading="1 - 10"
-            id={uuid.v4()}
+            id="compact-option-1"
         />
     </div>
     <div className="cmds-grid-12 cmds-grid cmds-grid--fluid cmds-grid__item">
@@ -148,21 +150,21 @@ const RadioPanelExamples = () => (
             checked="true"
             groupName="story"
             heading="11 - 100"
-            id={uuid.v4()}
+            id="compact-option-2"
         />
     </div>
     <div className="cmds-grid-12 cmds-grid cmds-grid--fluid cmds-grid__item">
         <RadioPanel
             groupName="story"
             heading="101 - 1,000"
-            id={uuid.v4()}
+            id="compact-option-3"
         />
     </div>
     <div className="cmds-grid-12 cmds-grid cmds-grid--fluid cmds-grid__item">
         <RadioPanel
             groupName="story"
             heading="1,000+"
-            id={uuid.v4()}
+            id="compact-option-4"
         />
     </div>
 </div>`}
@@ -177,7 +179,7 @@ const RadioPanelExamples = () => (
                                 checked={radioKey === 'one'}
                                 groupName="story"
                                 heading="1 - 10"
-                                id={uuid.v4()}
+                                id="compact-option-1"
                                 onChange={toggleRadio('one')}
                             />
                         </div>
@@ -186,7 +188,7 @@ const RadioPanelExamples = () => (
                                 checked={radioKey === 'two'}
                                 groupName="story"
                                 heading="11 - 100"
-                                id={uuid.v4()}
+                                id="compact-option-2"
                                 onChange={toggleRadio('two')}
                             />
                         </div>
@@ -195,7 +197,7 @@ const RadioPanelExamples = () => (
                                 checked={radioKey === 'three'}
                                 groupName="story"
                                 heading="101 - 1,000"
-                                id={uuid.v4()}
+                                id="compact-option-3"
                                 onChange={toggleRadio('three')}
                             />
                         </div>
@@ -204,7 +206,7 @@ const RadioPanelExamples = () => (
                                 checked={radioKey === 'four'}
                                 groupName="story"
                                 heading="1,000+"
-                                id={uuid.v4()}
+                                id="compact-option-4"
                                 onChange={toggleRadio('four')}
                             />
                         </div>

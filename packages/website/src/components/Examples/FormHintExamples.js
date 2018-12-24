@@ -7,21 +7,31 @@ const FormHintExamples = () => (
         <CodeBlockExample
             codeString={`<FormHint
     errorMessage="noooo"
+    id="error"
     isInvalid={true}
 />`}
             id="error"
             title="Error style"
         >
-            <FormHint errorMessage="noooo"
-                isInvalid={true} />
+            <FormHint
+                errorMessage="noooo"
+                id="error"
+                isInvalid={true}
+            />
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<FormHint description="this would be under an input" />`}
+            codeString={`<FormHint
+    description="this would be under an input"
+    id="hint"
+/>`}
             id="description"
             title="Description"
         >
-            <FormHint description="this would be under an input" />
+            <FormHint
+                description="this would be under an input"
+                id="hint"
+            />
         </CodeBlockExample>
     </React.Fragment>
 );

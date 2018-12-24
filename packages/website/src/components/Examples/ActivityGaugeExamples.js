@@ -7,12 +7,14 @@ const ActivityGaugeExamples = () => (
         <CodeBlockExample
             codeString={`<ActivityGauge
     heading="Heading text"
+    id="unique-id"
 />`}
             id="activitygauge-default"
             title="Default"
         >
             <ActivityGauge
                 heading="Heading text"
+                id="unique-id"
             />
         </CodeBlockExample>
 
@@ -22,7 +24,7 @@ const ActivityGaugeExamples = () => (
     comparisonValue={160009}
     periodOfTime="30 days"
     heading="New subscribers"
-    id="default"
+    id="new-subscribers"
     statusBadgeResult="reduction"
     statusBadgeStatus="positive"
     statusBadgeValue={4.99}
@@ -36,7 +38,7 @@ const ActivityGaugeExamples = () => (
                 comparisonPercentage={40}
                 comparisonValue={160009}
                 heading="New subscribers"
-                id="default"
+                id="new-subscribers"
                 periodOfTime="30 days"
                 statusBadgeResult="reduction"
                 statusBadgeStatus="positive"
@@ -52,7 +54,7 @@ const ActivityGaugeExamples = () => (
     comparisonValue={467}
     periodOfTime="120 days"
     heading="Emails opened"
-    id="negative-growth"
+    id="emails-opened"
     statusBadgeResult="growth"
     statusBadgeStatus="negative"
     statusBadgeValue={39}
@@ -66,7 +68,7 @@ const ActivityGaugeExamples = () => (
                 comparisonPercentage={95}
                 comparisonValue={467}
                 heading="Emails opened"
-                id="negative-growth"
+                id="emails-opened"
                 periodOfTime="120 days"
                 statusBadgeResult="growth"
                 statusBadgeStatus="negative"

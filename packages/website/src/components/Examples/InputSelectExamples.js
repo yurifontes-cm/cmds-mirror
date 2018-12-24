@@ -6,7 +6,9 @@ import {CodeBlockExample} from '~components/CodeBlock';
 const InputSelectExamples = () => (
     <React.Fragment>
         <CodeBlockExample
-            codeString={`<InputSelect defaultValue=""
+            codeString={`<InputSelect
+    defaultValue=""
+    id="inputselect-default"
     label="Hello, is it me you're looking for?"
 >
     <option>minutes</option>
@@ -21,7 +23,9 @@ const InputSelectExamples = () => (
             id="inputselect-default"
             title="Default"
         >
-            <InputSelect defaultValue=""
+            <InputSelect
+                defaultValue=""
+                id="inputselect-default"
                 label="Hello, is it me you're looking for?"
                 required="true"
             >
@@ -37,7 +41,8 @@ const InputSelectExamples = () => (
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<InputSelect errorMessage="Uh oh! Spaghettio"
+            codeString={`<InputSelect
+    errorMessage="Uh oh! Spaghettio"
     id="test"
     isInvalid={true}
     label="Default with error"
@@ -51,7 +56,8 @@ const InputSelectExamples = () => (
             id="inputselect-error"
             title="Error"
         >
-            <InputSelect errorMessage="Uh oh! Spaghettio"
+            <InputSelect
+                errorMessage="Uh oh! Spaghettio"
                 id="test"
                 isInvalid={true}
                 label="With error"
@@ -65,10 +71,12 @@ const InputSelectExamples = () => (
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<InputSelect disabled={true}
+            codeString={`<InputSelect
+    defaultValue=""
+    disabled={true}
+    id="choose-world"
     label="Disabled"
     selectPlaceHolderText="Please..."
-    defaultValue=""
 >
     <option>is this</option>
     <option>real life</option>
@@ -79,8 +87,10 @@ const InputSelectExamples = () => (
             id="inputselect-disabled"
             title="Disabled"
         >
-            <InputSelect defaultValue=""
+            <InputSelect
+                defaultValue=""
                 disabled={true}
+                id="choose-world"
                 label="Disabled"
                 selectPlaceHolderText="Please..."
             >
@@ -95,9 +105,10 @@ const InputSelectExamples = () => (
         <CodeBlockExample
             codeString={`<div className="cmds-grid cmds-grid--fluid">
     <InputSelect
+        defaultValue=""
+        id="choose-character"
         label="With button"
         selectPlaceHolderText="Please..."
-        defaultValue=""
     >
         <option>is this</option>
         <option>real life</option>
@@ -113,6 +124,7 @@ const InputSelectExamples = () => (
             <div className="cmds-grid cmds-grid--fluid">
                 <InputSelect
                     defaultValue=""
+                    id="choose-character"
                     label="With button"
                     selectPlaceHolderText="Please..."
                 >

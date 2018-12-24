@@ -8,6 +8,7 @@ const SelectExamples = () => (
 
         <CodeBlockExample
             codeString={`<Select
+    id="select-fave-fruit"
     label="What is your preferred fruit?"
     name="q-fruit"
 >
@@ -19,6 +20,7 @@ const SelectExamples = () => (
             title="Default"
         >
             <Select
+                id="select-fave-fruit"
                 label="What is your preferred fruit?"
                 name="q-fruit"
             >
@@ -30,6 +32,7 @@ const SelectExamples = () => (
 
         <CodeBlockExample
             codeString={`<Select
+    id="select-fruit"
     label="What is your preferred fruit?"
     name="q-fruit"
     placeholderText="Choose a fruit"
@@ -43,6 +46,7 @@ const SelectExamples = () => (
             title="Placeholder"
         >
             <Select
+                id="select-fruit"
                 label="What is your preferred fruit?"
                 name="q-fruit"
                 placeholderText="Choose a fruit"
@@ -57,6 +61,7 @@ const SelectExamples = () => (
         <CodeBlockExample
             codeString={`<div className="cmds-grid cmds-grid--fluid">
     <Select
+        id="select-fave-vegetable"
         label="What is your preferred vegetable?"
         name="q-vegetable"
         value=""
@@ -72,6 +77,7 @@ const SelectExamples = () => (
         >
             <div className="cmds-grid cmds-grid--fluid">
                 <Select
+                    id="select-fave-vegetable"
                     label="What is your preferred vegetable?"
                     name="q-vegetable"
                     value=""
@@ -87,6 +93,7 @@ const SelectExamples = () => (
         <CodeBlockExample
             codeString={`<Select
     errorMessage="Please select an option"
+    id="select-vegetable"
     isInvalid={true}
     label="What is your preferred vegetable?"
     name="q-vegetable"
@@ -100,6 +107,7 @@ const SelectExamples = () => (
         >
             <Select
                 errorMessage="Please select an option"
+                id="select-vegetable"
                 isInvalid={true}
                 label="What is your preferred vegetable?"
                 name="q-vegetable"
@@ -112,6 +120,7 @@ const SelectExamples = () => (
 
         <CodeBlockExample
             codeString={`<Select
+    id="select-version"
     label="What is your preferred version?"
     name="q-version"
 >
@@ -134,6 +143,7 @@ const SelectExamples = () => (
             title="Option groups"
         >
             <Select
+                id="select-version"
                 label="What is your preferred version?"
                 name="q-version"
             >
@@ -156,6 +166,7 @@ const SelectExamples = () => (
 
         <CodeBlockExample
             codeString={`<Select
+    id="select-beverage"
     label="What is your preferred beverage?"
     name="q-beverage"
 >
@@ -171,6 +182,7 @@ const SelectExamples = () => (
             title="Pre-selected option"
         >
             <Select
+                id="select-beverage"
                 label="What is your preferred beverage?"
                 name="q-beverage"
             >
