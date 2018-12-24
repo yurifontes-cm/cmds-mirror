@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import './Tabs.scss';
 
 /**
- * Write your component purpose here.
+ * Tabs are used to quickly navigate between views within the same context.
  */
 class Tabs extends PureComponent {
     constructor(props) {
@@ -78,6 +78,7 @@ class Tabs extends PureComponent {
                                 aria-controls={`tab-${id}`}
                                 aria-selected={ariaSelected}
                                 className={tabStyles}
+                                key={`item-${id}`}
                                 onClick={this.onTabSelect(
                                     index,
                                     content
@@ -85,13 +86,14 @@ class Tabs extends PureComponent {
                                 role="tab"
                             >
                                 <input
-                                    className="cmds-g-visuallyhidden"
-                                    id={`tab-${id}`}
+                                    className="cmds-tabs__input cmds-g-visuallyhidden"
+                                    id={`input-${id}`}
                                     name={label}
-                                    tabindex={tabindex}
+                                    tabIndex={tabindex}
                                     type="radio"
                                 />
                                 <label
+                                    className="cmds-tabs__label"
                                     htmlFor={`tab-${id}`}
                                 >
                                     <div
@@ -100,7 +102,7 @@ class Tabs extends PureComponent {
                                     >
                                         {title}
                                     </div>
-                                    {supplementaryText && <span>{supplementaryText}</span>}
+                                    {supplementaryText && <span className="cmds-tabs__supplementary">{supplementaryText}</span>}
                                 </label>
                             </li>
                         );

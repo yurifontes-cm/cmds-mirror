@@ -1,7 +1,7 @@
 @import '~@cmds/css-internal/index';
 
 /**
- *  Tabs
+ * Tabs
  */
 
 .cmds-tabs {
@@ -18,12 +18,35 @@
 .cmds-tabs__tab {
     cursor: pointer;
     margin-right: rem($cmds-g-space-large);
+}
+
+.cmds-tabs__label {
+    display: block;
     padding-bottom: rem($cmds-g-space-tiny);
 }
 
-.cmds-tabs__tab.is-active {
+.cmds-tabs__input:focus + .cmds-tabs__label {
+    box-shadow: 0 0 2px $cmds-g-color-blue-400,
+                0 2px 0 rgba($cmds-g-color-grey-400, 0.3),
+                0 0 2px rgba($cmds-g-color-blue-500, 0.5);
+}
+
+.cmds-tabs__tab.is-active .cmds-tabs__label {
     border-bottom: 5px solid $cmds-g-color-blue-500;
 }
+
+.cmds-tabs__tab.is-active .cmds-tabs__title {
+    color: $cmds-g-color-blue-500;
+    font-weight: $cmds-g-font-weight-bold;
+}
+
+.cmds-tabs__panel {
+    padding: rem($cmds-g-space-small) 0;
+}
+
+/**
+ * Duplicate title to remedy movement between regular font weight and bold.
+ */
 
 .cmds-tabs__title::after {
     color: $cmds-g-color-blue-500;
@@ -33,13 +56,4 @@
     height: 0;
     overflow: hidden;
     visibility: hidden;
-}
-
-.is-active .cmds-tabs__title {
-    color: $cmds-g-color-blue-500;
-    font-weight: $cmds-g-font-weight-bold;
-}
-
-.cmds-tabs__panel {
-    padding: rem($cmds-g-space-small) 0;
 }
