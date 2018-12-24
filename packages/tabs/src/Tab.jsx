@@ -1,4 +1,3 @@
-import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import React, {PureComponent} from 'react';
 
@@ -29,10 +28,6 @@ class Tab extends PureComponent {
             supplementaryText,
             ...props
         } = this.props;
-
-        const classList = classNames({
-            'cmds-tab': true,
-        }, className);
 
         return (
             <div

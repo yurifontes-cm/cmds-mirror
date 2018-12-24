@@ -1,18 +1,32 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
 import './Tabs.scss';
 
 /**
  * Tabs are used to quickly navigate between views within the same context.
  */
 class Tabs extends PureComponent {
+    static propTypes = {
+        /**
+         * Tabs are used to quickly navigate between views within the same context.
+         */
+        isActive: PropTypes.bool,
+        /**
+         * Child elements.
+         */
+        children: PropTypes.node.isRequired,
+        /**
+         * Descriptive label for the component.
+         */
+        label: PropTypes.string.isRequired,
+    };
+
     constructor(props) {
         super(props);
 
         this.state = {
             currentIndex: 0,
-        }
+        };
     }
 
     onTabSelect = index => () => {
@@ -29,33 +43,13 @@ class Tabs extends PureComponent {
             resetState();
         }
 
-        this.setState({currentIndex: index})
-    }
-
-    static propTypes = {
-        /**
-         * Tabs are used to quickly navigate between views within the same context.
-         */
-        isActive: PropTypes.bool,
-        /**
-         * Child elements.
-         */
-        children: PropTypes.node.isRequired,
-        /**
-         * Descriptive label for the component.
-         */
-        label: PropTypes.string.isRequired,
-    };
-
-    static defaultProps = {
-
+        this.setState({currentIndex: index});
     }
 
     render() {
         const {
             children,
-            id,
-            label
+            label,
         } = this.props;
         const {currentIndex} = this.state;
 
@@ -111,7 +105,7 @@ class Tabs extends PureComponent {
                 {React.Children.toArray(children)[currentIndex]}
             </div>
         );
-    };
-};
+    }
+}
 
 export {Tabs};
