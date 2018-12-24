@@ -1,3 +1,6 @@
+#### 6.4.1 (24 Dec 2018)
+* Fix: Rename class for loading state to avoid clashing styles.
+
 #### 6.4.0 (12 Dec 2018)
 * Update: `id` property to be required.
 
