@@ -88,7 +88,7 @@ class Button extends PureComponent {
                 [`cmds-button--${appearanceType}`]: true,
                 [`cmds-button--${size}`]: size,
                 'is-disabled': isDisabled && href,
-                'cmds-button--is-loading': isLoading,
+                'is-loading': isLoading,
                 'cmds-button--icon-only': isIconOnly,
                 [`qa-button-${id}`]: id,
             },
