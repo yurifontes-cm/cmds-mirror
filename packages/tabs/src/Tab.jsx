@@ -31,7 +31,7 @@ class Tab extends PureComponent {
 
         return (
             <div
-                aria-labelledby={`tab-${id}`}
+                aria-labelledby={`tab-name-${id}`}
                 className="cmds-tabs__panel"
                 id={`tab-${id}`}
                 role="tabpanel"

@@ -88,9 +88,10 @@ class Tabs extends PureComponent {
                                 />
                                 <label
                                     className="cmds-tabs__label"
-                                    htmlFor={`tab-${id}`}
+                                    htmlFor={`input-${id}`}
                                 >
                                     <div
+                                        id={`tab-name-${id}`}
                                         className="cmds-tabs__title"
                                         title={title}
                                     >
