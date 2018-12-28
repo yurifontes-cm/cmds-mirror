@@ -29,10 +29,11 @@ exports[`Tabs should render correctly 1`] = `
         />
         <label
           className="cmds-tabs__label"
-          htmlFor="tab-active"
+          htmlFor="input-active"
         >
           <div
             className="cmds-tabs__title"
+            id="tab-name-active"
             title="Active"
           >
             Active
@@ -56,10 +57,11 @@ exports[`Tabs should render correctly 1`] = `
         />
         <label
           className="cmds-tabs__label"
-          htmlFor="tab-unsubscribed"
+          htmlFor="input-unsubscribed"
         >
           <div
             className="cmds-tabs__title"
+            id="tab-name-unsubscribed"
             title="Unsubscribed"
           >
             Unsubscribed
@@ -83,10 +85,11 @@ exports[`Tabs should render correctly 1`] = `
         />
         <label
           className="cmds-tabs__label"
-          htmlFor="tab-bounced"
+          htmlFor="input-bounced"
         >
           <div
             className="cmds-tabs__title"
+            id="tab-name-bounced"
             title="Bounced"
           >
             Bounced
@@ -110,10 +113,11 @@ exports[`Tabs should render correctly 1`] = `
         />
         <label
           className="cmds-tabs__label"
-          htmlFor="tab-deleted"
+          htmlFor="input-deleted"
         >
           <div
             className="cmds-tabs__title"
+            id="tab-name-deleted"
             title="Deleted"
           >
             Deleted
@@ -127,12 +131,11 @@ exports[`Tabs should render correctly 1`] = `
       title="Active"
     >
       <div
-        aria-labelledby="tab-active"
+        aria-labelledby="tab-name-active"
         className="cmds-tabs__panel"
         id="tab-active"
         role="tabpanel"
         tabIndex="0"
-        title="Active"
       >
         Active subscribers
       </div>

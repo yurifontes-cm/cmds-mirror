@@ -19,6 +19,10 @@ class Tabs extends PureComponent {
          * Descriptive label for the component.
          */
         label: PropTypes.string.isRequired,
+        /**
+         * Function that is called when a Tab is selected.
+         */
+        onSelect: PropTypes.func,
     };
 
     constructor(props) {
@@ -32,15 +36,10 @@ class Tabs extends PureComponent {
     onTabSelect = index => () => {
         const {
             onSelect,
-            resetState,
         } = this.props;
 
         if (onSelect) {
             onSelect(index);
-        }
-
-        if (resetState) {
-            resetState();
         }
 
         this.setState({currentIndex: index});
@@ -61,8 +60,7 @@ class Tabs extends PureComponent {
                     role="tablist"
                 >
                     {React.Children.toArray(children).map((tab, index) => {
-                        const {children: grandChildren, id, title, supplementaryText} = tab.props;
-                        const [content] = grandChildren;
+                        const {id, supplementaryText, title} = tab.props;
                         const ariaSelected = index === currentIndex ? 'true' : 'false';
                         const tabStyles = index === currentIndex ? 'cmds-tabs__tab is-active' : 'cmds-tabs__tab';
                         const tabindex = index === currentIndex ? '' : '-1';
@@ -73,10 +71,7 @@ class Tabs extends PureComponent {
                                 aria-selected={ariaSelected}
                                 className={tabStyles}
                                 key={`item-${id}`}
-                                onClick={this.onTabSelect(
-                                    index,
-                                    content
-                                )}
+                                onClick={this.onTabSelect(index)}
                                 role="tab"
                             >
                                 <input

@@ -110,4 +110,4 @@ const TabsExamples = () => (
     </React.Fragment>
 );
 
-export { TabsExamples };
+export {TabsExamples};

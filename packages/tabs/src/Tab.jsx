@@ -15,9 +15,13 @@ class Tab extends PureComponent {
          */
         id: PropTypes.string.isRequired,
         /**
-         * Supplementary text for the Tab.
+         * Supplementary text for the Tab. Will display under the Title. Optional.
          */
         supplementaryText: PropTypes.string,
+        /**
+         * Title for the Tab.
+         */
+        title: PropTypes.string,
     };
 
     render() {
@@ -26,6 +30,7 @@ class Tab extends PureComponent {
             className,
             id,
             supplementaryText,
+            title,
             ...props
         } = this.props;
 
