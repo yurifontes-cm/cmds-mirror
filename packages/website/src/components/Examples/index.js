@@ -26,6 +26,7 @@ import {SpinnerExamples} from './SpinnerExamples';
 import {StatisticExamples} from './StatisticExamples';
 import {StatusBadgeExamples} from './StatusBadgeExamples';
 import {TableExamples} from './TableExamples';
+import {TabsExamples} from './TabsExamples';
 import {TextareaExamples} from './TextareaExamples';
 import {ToastExamples} from './ToastExamples';
 import {ToggleExamples} from './ToggleExamples';
@@ -65,6 +66,7 @@ export const exampleRegister = {
     Statistic: StatisticExamples,
     StatusBadge: StatusBadgeExamples,
     Table: TableExamples,
+    Tabs: TabsExamples,
     Textarea: TextareaExamples,
     Toast: ToastExamples,
     Toggle: ToggleExamples,
