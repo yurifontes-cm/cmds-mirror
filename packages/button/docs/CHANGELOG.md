@@ -1,3 +1,6 @@
+#### 6.4.1 (02 Jan 2019)
+* Fix: Button link alignment within paragraph in IE11.
+
 #### 6.4.0 (12 Dec 2018)
 * Update: `id` property to be required.
 
