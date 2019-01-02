@@ -1,3 +1,6 @@
+#### 6.4.2 (02 Jan 2019)
+* Fix: Update CSS for loading state to avoid clashing styles.
+
 #### 6.4.1 (02 Jan 2019)
 * Fix: Button link alignment within paragraph in IE11.
 
