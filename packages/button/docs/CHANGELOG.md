@@ -1,5 +1,8 @@
-#### 6.4.1 (28 Dec 2018)
+#### 6.4.2 (02 Jan 2019)
 * Fix: Update CSS for loading state to avoid clashing styles.
+
+#### 6.4.1 (02 Jan 2019)
+* Fix: Button link alignment within paragraph in IE11.
 
 #### 6.4.0 (12 Dec 2018)
 * Update: `id` property to be required.
