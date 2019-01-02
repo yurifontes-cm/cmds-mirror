@@ -144,8 +144,6 @@ $cmds-button-icon-margin: 12;
  * Secondary, this modifier does not have any hover/focus state changes.
  */
 
-
-
 .cmds-button--secondary {
     background-color: $cmds-button-secondary-background-color;
     border-color: $cmds-button-secondary-border-color;
@@ -283,6 +281,15 @@ $cmds-button-icon-margin: 12;
     &:hover {
         text-decoration: none;
     }
+}
+
+/**
+ * Remove flex from inner part of Button Link so it can be used inline.
+ */
+
+.cmds-button--link .cmds-button__inner,
+.cmds-button--link-secondary .cmds-button__inner {
+    display: inline;
 }
 
 // Disabled.

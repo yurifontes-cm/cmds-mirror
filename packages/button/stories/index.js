@@ -123,6 +123,9 @@ storiesOf('Button', module)
         </Button>
     ))
     .add('Button with link style', () => <Button appearance="link">I look like a link but actually button.</Button>)
+    .add('Button with link style and text', () => (
+        <p> Hi there so <Button appearance="link">I look like a link but actually button.</Button> yes?</p>
+    ))
     .add('Button with secondary link style', () => <Button appearance="link-secondary">I look like a link but actually button.</Button>)
     .add('Button with link style but disabled', () => (
         <Button appearance="link"
