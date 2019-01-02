@@ -77,7 +77,6 @@ $cmds-button-icon-margin: 12;
  * 1. Set to be the exact height of the text so we can get a more accurate
  *    top and bottom padding.
  * 2. Remove `outline` as we provide a strong custom `:focus`.
- * 3. Fix for 1px offset in Firefox.
  */
 
 .cmds-button {
@@ -95,11 +94,6 @@ $cmds-button-icon-margin: 12;
 
     &:active {
         transform: $cmds-button-transform-pressed;
-    }
-
-    &::-moz-focus-inner { // [3]
-        border: 0;
-        padding: 0;
     }
 }
 
@@ -149,8 +143,6 @@ $cmds-button-icon-margin: 12;
 /**
  * Secondary, this modifier does not have any hover/focus state changes.
  */
-
-
 
 .cmds-button--secondary {
     background-color: $cmds-button-secondary-background-color;
@@ -265,7 +257,6 @@ $cmds-button-icon-margin: 12;
     font-weight: $cmds-g-font-weight-normal;
     padding: 0;
     text-decoration: underline;
-    vertical-align: baseline;
 
     &:active {
         transform: translateY(0);
@@ -282,7 +273,6 @@ $cmds-button-icon-margin: 12;
     font-weight: $cmds-g-font-weight-normal;
     padding: 0;
     text-decoration: underline;
-    vertical-align: baseline;
 
     &:active {
         transform: translateY(0);
@@ -291,6 +281,15 @@ $cmds-button-icon-margin: 12;
     &:hover {
         text-decoration: none;
     }
+}
+
+/**
+ * Remove flex from inner part of Button Link so it can be used inline.
+ */
+
+.cmds-button--link .cmds-button__inner,
+.cmds-button--link-secondary .cmds-button__inner {
+    display: inline;
 }
 
 // Disabled.
