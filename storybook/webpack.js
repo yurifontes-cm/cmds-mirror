@@ -4,6 +4,9 @@ const autoprefixer = require('autoprefixer');
 module.exports = {
     extendRule: {
         module: {
+            resolve: {
+                extensions: ['.js', '.jsx', '.tsx', '.ts', '.mjs']
+            },
             rules: [
                 {
                     test: /\.(t|j)sx?$/,
@@ -14,7 +17,7 @@ module.exports = {
                                 cacheDirectory: true
                             }
                         }
-                    ],
+                    ]
                 },
                 {
                     loader: 'file-loader',
