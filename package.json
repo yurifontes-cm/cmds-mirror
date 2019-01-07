@@ -6,7 +6,7 @@
   "scripts": {
     "coverage": "npm run lint && cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "deploy:website": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
-    "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand && cd ./packages/css-global && npm run test",
+    "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --silent",
     "prepub": "cross-env-shell ./scripts/prepub.sh",
     "preview": "npm run audit && ./scripts/preview.sh",
     "prepub:css": "cross-env-shell ./scripts/prepubcss.sh",
