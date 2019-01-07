@@ -122,6 +122,13 @@
     "transformIgnorePatterns": [
       "/node_modules/(?!(@cm-utils/.+/.*?\\.js$))"
     ],
+    "moduleFileExtensions": [
+      "js",
+      "jsx",
+      "ts",
+      "tsx",
+      "mjs"
+    ],
     "transform": {
       "^.+\\.(t|j)sx?$": "babel-jest"
     },
