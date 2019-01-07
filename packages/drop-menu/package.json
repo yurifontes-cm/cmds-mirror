@@ -1,34 +1,41 @@
 {
-    "name": "@cmds/drop-menu",
-    "version": "0.8.0",
-    "description": "",
-    "main": "dist",
-    "scripts": {
-        "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublish": "cd ../.. && npm run prepub @cmds/drop-menu",
-        "storybook": "cd ../../ && npm run storybook drop-menu",
-        "build-storybook": "build-storybook",
-        "start": "npm run storybook"
-    },
-    "files": [
-        "dist"
-    ],
-    "cmds:component": "drop-menu",
-    "cmds:menuname": "DropMenu",
-    "webpack:entry": "src/index.js",
-    "publishConfig": {
-        "access": "public",
-        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-    },
-    "private": false,
-    "license": "ISC",
-    "dependencies": {
-        "@cm-utils/dom-click-outside": "^2.0.0",
-        "@cmds/css-internal": "*",
-        "prop-types": "^15.6.0"
-    },
-    "devDependencies": {},
-    "peerDependencies": {
-        "react": "^16.0.0"
-    }
+  "name": "@cmds/drop-menu",
+  "version": "0.8.0",
+  "description": "",
+  "main": "dist",
+  "scripts": {
+    "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "prepublish": "cd ../.. && npm run prepub @cmds/drop-menu",
+    "storybook": "start-storybook -p 6006",
+    "build-storybook": "build-storybook",
+    "start": "npm run storybook"
+  },
+  "files": [
+    "dist"
+  ],
+  "cmds:component": "drop-menu",
+  "cmds:menuname": "DropMenu",
+  "webpack:entry": "src/index.js",
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "private": false,
+  "license": "ISC",
+  "dependencies": {
+    "@cm-utils/dom-click-outside": "^2.0.0",
+    "@cmds/css-internal": "*",
+    "prop-types": "^15.6.0"
+  },
+  "devDependencies": {
+    "@storybook/react": "^4.1.4",
+    "@storybook/addon-actions": "^4.1.4",
+    "@storybook/addon-links": "^4.1.4",
+    "@storybook/addons": "^4.1.4",
+    "@babel/core": "^7.2.2",
+    "babel-loader": "^8.0.5"
+  },
+  "peerDependencies": {
+    "react": "^16.0.0"
+  }
 }

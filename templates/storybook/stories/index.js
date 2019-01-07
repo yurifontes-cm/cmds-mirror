@@ -5,7 +5,7 @@ import {action} from '@storybook/addon-actions';
 import {linkTo} from '@storybook/addon-links';
 
 import { {{Name}} } from '../src/index.js';
-import 'cm-polyfill';
+import '@cm-utils/polyfills';
 import './stories.scss';
 import '../../../storybook/common.scss';
 

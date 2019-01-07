@@ -6,7 +6,7 @@ import {linkTo} from '@storybook/addon-links';
 
 import { Button } from '../../button/src/index.js';
 import { Confetti } from '../src/index.js';
-import 'cm-polyfill';
+import '@cm-utils/polyfills';
 import '../../../storybook/common.scss';
 
 class ConfettiContainer extends React.PureComponent {

@@ -6,7 +6,7 @@
   "scripts": {
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/button",
-    "storybook": "cd ../../ && npm run storybook button",
+    "storybook": "start-storybook -p 6006",
     "build-storybook": "build-storybook",
     "start": "npm run storybook",
     "release": "release-it"
@@ -28,18 +28,24 @@
   "private": false,
   "license": "ISC",
   "peerDependencies": {
-    "react": ">=16.0.0",
     "@cmds/icon": ">=3.5.1",
-    "@cmds/spinner": ">=2.1.3"
+    "@cmds/spinner": ">=2.1.3",
+    "react": ">=16.0.0"
   },
   "devDependencies": {
     "@cmds/icon": "^3.5.1",
     "@cmds/spinner": "^2.1.3",
-    "cross-env": "^5.2.0"
+    "cross-env": "^5.2.0",
+    "@storybook/react": "^4.1.4",
+    "@storybook/addon-actions": "^4.1.4",
+    "@storybook/addon-links": "^4.1.4",
+    "@storybook/addons": "^4.1.4",
+    "@babel/core": "^7.2.2",
+    "babel-loader": "^8.0.5"
   },
   "dependencies": {
     "@cmds/css-internal": "*",
     "np": "^3.0.4",
-    "prop-types": "^15.6.1"
+    "prop-types": "^15.6.2"
   }
 }

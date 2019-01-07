@@ -151,7 +151,7 @@ exports[`ActivityGauge should render with props 1`] = `
       <div
         className="cmds-activity-gauge__info-wrapper"
       >
-        <t
+        <u
           cssControlled={true}
           id="default-tip"
           isInline={true}
@@ -241,13 +241,13 @@ exports[`ActivityGauge should render with props 1`] = `
                     />
                     156,608
                   </div>
-                  <t
+                  <l
                     spacing="small"
                   >
                     <div
                       className="cmds-divider cmds-divider--spacing-small"
                     />
-                  </t>
+                  </l>
                   <div
                     className="cmds-activity-gauge__additional-info-condensed"
                   >
@@ -276,7 +276,7 @@ exports[`ActivityGauge should render with props 1`] = `
               </span>
             </span>
           </dfn>
-        </t>
+        </u>
       </div>
       <svg
         aria-hidden={true}

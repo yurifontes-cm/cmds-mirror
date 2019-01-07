@@ -1,10 +1,11 @@
 const webpack = require('webpack');
 const path = require('path');
 const package = require(path.join(process.cwd(), 'package.json'));
-const ExtractTextWebpackPlugin = require('extract-text-webpack-plugin');
 const {getIfUtils, removeEmpty} = require('webpack-config-utils');
 const autoprefixer = require('autoprefixer');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const CssoWebpackPlugin = require('csso-webpack-plugin').default;
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
@@ -20,10 +21,12 @@ module.exports = function(env = 'dev') {
 
         devtool: false,
 
+        mode: 'production',
+
         module: {
             rules: [
                 {
-                    test: /\.jsx?$/,
+                    test: /\.(j|t)sx?$/,
                     use: [
                         {
                             loader: 'babel-loader',
@@ -34,39 +37,33 @@ module.exports = function(env = 'dev') {
                     ],
                 },
                 {
-                    test: /\.s?css$/,
-                    loader: ExtractTextWebpackPlugin.extract({
-                        fallback: 'style-loader',
-                        use: [
-                            {
-                                loader: 'css-loader',
-                                options: {
-                                    minimize:
-                                        true ||
-                                        {
-                                            /* CSSNano Options */
-                                        },
+                    test: /\.scss$/,
+                    use: [
+                        'css-hot-loader',
+                        MiniCssExtractPlugin.loader,
+                        {
+                            loader: 'css-loader',
+                            options: {
+                                minimize: true || {},
+                            },
+                        },
+                        {
+                            loader: 'postcss-loader',
+                            options: {
+                                plugins() {
+                                    return [
+                                        autoprefixer({
+                                            flexbox: 'no-2009',
+                                            grid: false,
+                                        }),
+                                    ];
                                 },
                             },
-
-                            {
-                                loader: 'postcss-loader',
-                                options: {
-                                    plugins() {
-                                        return [
-                                            autoprefixer({
-                                                flexbox: 'no-2009',
-                                                grid: false,
-                                            }),
-                                        ];
-                                    },
-                                },
-                            },
-                            {
-                                loader: 'sass-loader',
-                            },
-                        ],
-                    }),
+                        },
+                        {
+                            loader: 'sass-loader',
+                        },
+                    ],
                 },
             ],
         },
@@ -77,13 +74,13 @@ module.exports = function(env = 'dev') {
         },
 
         resolve: {
-            extensions: ['.js', '.jsx'],
+            extensions: ['.js', '.mjs', '.jsx', '.ts', '.tsx'],
             mainFields: ['main', 'webpack:entry'],
         },
 
         output: {
             filename: 'index.js',
-            libraryTarget: 'umd',
+            libraryTarget: 'commonjs',
             path: paths.dist,
         },
 
@@ -97,25 +94,14 @@ module.exports = function(env = 'dev') {
                     to: path.join(process.cwd(), 'dist'),
                 },
             ]),
-            new ExtractTextWebpackPlugin({
-                filename: 'cmds.css',
-                disable: false,
-                allChunks: true,
+            new MiniCssExtractPlugin({
+                filename: `cmds.css`,
             }),
+            new CssoWebpackPlugin(),
 
             new webpack.DefinePlugin({
                 'process.env': {
                     NODE_ENV: '"production"',
-                },
-            }),
-
-            new webpack.optimize.UglifyJsPlugin({
-                dead_code: true,
-                mangle: false,
-                beautify: true,
-                comments: true,
-                compress: {
-                    warnings: false,
                 },
             }),
         ],

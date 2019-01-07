@@ -76,7 +76,7 @@ exports[`Statistic should render with Status badge 1`] = `
       >
         21%
       </span>
-      <t
+      <y
         badgeValue={4}
         id="status-badge"
         result="reduction"
@@ -107,7 +107,7 @@ exports[`Statistic should render with Status badge 1`] = `
             </span>
           </span>
         </strong>
-      </t>
+      </y>
     </div>
   </div>
 </Statistic>
@@ -127,7 +127,7 @@ exports[`Statistic should render with label description 1`] = `
   <div
     className="cmds-statistic"
   >
-    <t
+    <u
       cssControlled={true}
       id="label-desc-tip"
       isInline={true}
@@ -178,7 +178,7 @@ exports[`Statistic should render with label description 1`] = `
           </span>
         </span>
       </dfn>
-    </t>
+    </u>
     <div
       className="cmds-statistic__value-wrapper"
     >
