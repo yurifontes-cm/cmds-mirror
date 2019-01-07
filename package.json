@@ -4,6 +4,7 @@
   "description": "",
   "main": "dist/bundle.js",
   "scripts": {
+    "define": "tsc",
     "coverage": "npm run lint && cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "deploy:website": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --silent",
@@ -13,11 +14,12 @@
     "storybook": "cross-env-shell ./scripts/storybook.sh",
     "generate": "node ./scripts/generate.js",
     "help": "node ./scripts/help.js",
-    "lint": "eslint --ext .jsx,.js packages/ --quiet",
+    "lint": "eslint --ext .jsx,.js,.ts,.tsx packages/ --quiet",
     "lint:watch": "npm run lint -- --watch",
     "lint:fix": "npm run lint -- --fix",
     "syncpack": "syncpack",
-    "audit": "package-audit"
+    "audit": "package-audit",
+    "typecheck": "tsc --skipLibCheck"
   },
   "lint-staged": {
     "*.{js, jsx}": [
@@ -55,6 +57,15 @@
     "@storybook/addon-info": "^4.1.4",
     "@storybook/addon-links": "^4.1.4",
     "@storybook/react": "^4.1.4",
+    "@types/classnames": "^2.2.7",
+    "@types/gsap": "^1.20.0",
+    "@types/jest": "^23.3.11",
+    "@types/lodash": "^4.14.119",
+    "@types/md5": "^2.1.33",
+    "@types/moment": "^2.13.0",
+    "@types/prop-types": "^15.5.8",
+    "@types/react": "^16.7.18",
+    "@types/react-dom": "^16.0.11",
     "chalk": "^2.4.2",
     "copy-webpack-plugin": "^4.5.1",
     "cross-env": "^5.2.0",
@@ -122,13 +133,7 @@
     "transformIgnorePatterns": [
       "/node_modules/(?!(@cm-utils/.+/.*?\\.js$))"
     ],
-    "moduleFileExtensions": [
-      "js",
-      "jsx",
-      "ts",
-      "tsx",
-      "mjs"
-    ],
+    "moduleFileExtensions": ["js", "jsx", "ts", "tsx", "mjs"],
     "transform": {
       "^.+\\.(t|j)sx?$": "babel-jest"
     },

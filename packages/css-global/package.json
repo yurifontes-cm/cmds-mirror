@@ -10,6 +10,8 @@
     "node_modules"
   ],
   "scripts": {
+      "define": "tsc",
+    "typescript:watch": "tsc --watch --noEmit",
     "prepublish": "cd ../.. && npm run prepub:css @cmds/css-global",
     "storybook": "start-storybook -p 6006",
     "build-storybook": "build-storybook",

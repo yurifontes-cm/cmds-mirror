@@ -3,7 +3,10 @@
   "version": "4.3.0",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
+ "typings": "dist/index.d.ts",
   "scripts": {
+      "define": "tsc",
+    "typescript:watch": "tsc --watch --noEmit",
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js --testURL=\"http://localhost\"",
     "prepublish": "cd ../.. && npm run prepub @cmds/cm-header",
     "preview": "cd ../.. && npm run preview @cmds/cm-header",

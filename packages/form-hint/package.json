@@ -3,7 +3,10 @@
   "version": "2.1.0",
   "description": "An additional piece of text to help describe form elements, or their error states",
   "main": "dist",
+ "typings": "dist/index.d.ts",
   "scripts": {
+      "define": "tsc",
+    "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/form-hint",
     "storybook": "start-storybook -p 6006",
