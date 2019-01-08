@@ -10,13 +10,12 @@
     "node_modules"
   ],
   "scripts": {
-      "define": "tsc",
+    "define": "tsc",
+    "release": "cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "prepublish": "cd ../.. && npm run prepub:css @cmds/css-global",
-    "storybook": "start-storybook -p 6006",
-    "build-storybook": "build-storybook",
-    "start": "npm run storybook",
-    "release": "release-it",
+    "preview": "cd ../.. && npm run preview @cmds/confetti react",
+    "start": "npm run preview",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js"
   },
   "publishConfig": {

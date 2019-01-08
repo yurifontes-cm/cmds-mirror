@@ -3,9 +3,10 @@
   "version": "4.3.0",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
- "typings": "dist/index.d.ts",
+  "typings": "dist/index.d.ts",
   "scripts": {
-      "define": "tsc",
+    "define": "tsc",
+    "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js --testURL=\"http://localhost\"",
     "prepublish": "cd ../.. && npm run prepub @cmds/cm-header",
@@ -15,8 +16,7 @@
     "start": "npm run storybook",
     "proxy": "proxyrep",
     "proxyagency": "proxyrep --id agency",
-    "proxydirect": "proxyrep --id direct",
-    "release": "release-it"
+    "proxydirect": "proxyrep --id direct"
   },
   "files": [
     "dist"

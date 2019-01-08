@@ -6,13 +6,13 @@
  "typings": "dist/index.d.ts",
   "component": "spacing",
   "scripts": {
-      "define": "tsc",
+    "define": "tsc",
+    "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "test": "../../node_modules/.bin/cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/spacing",
-    "storybook": "start-storybook -p 6006",
-    "build-storybook": "build-storybook",
-    "start": "npm run storybook"
+    "preview": "cd ../.. && npm run preview @cmds/spacing react",
+    "start": "npm run preview"
   },
   "files": [
     "dist"
@@ -29,12 +29,6 @@
     "prop-types": "^15.6.0"
   },
   "devDependencies": {
-    "@storybook/react": "^4.1.4",
-    "@storybook/addon-actions": "^4.1.4",
-    "@storybook/addon-links": "^4.1.4",
-    "@storybook/addons": "^4.1.4",
-    "@babel/core": "^7.2.2",
-    "babel-loader": "^8.0.5"
   },
   "peerDependencies": {
     "react": "^16.0.0"

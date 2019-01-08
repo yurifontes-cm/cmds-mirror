@@ -1,10 +1,9 @@
 
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 0;
-}
+@import '~@cmds/css-global';
+@import '~@cmds/icon/dist/component';
+@import '~@cmds/spinner/dist/component';
+@import '~@cmds/tooltip/dist/component';
+@import '~@cmds/divider/dist/component';
+@import '~@cmds/status-badge/dist/component';
+@import '~@cmds/button/dist/component';
+@import '~@cmds/input/dist/component';

@@ -3,16 +3,15 @@
   "version": "3.1.0",
   "description": "",
   "main": "dist",
- "typings": "dist/index.d.ts",
+  "typings": "dist/index.d.ts",
   "scripts": {
-      "define": "tsc",
+    "define": "tsc",
+    "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/toggle",
-    "storybook": "start-storybook -p 6006",
-    "build-storybook": "build-storybook",
-    "start": "npm run storybook",
-    "release": "release-it"
+    "preview": "cd ../.. && npm run preview @cmds/toast react",
+    "start": "npm run preview"
   },
   "files": [
     "dist"
@@ -33,16 +32,9 @@
     "prop-types": "^15.6.1"
   },
   "peerDependencies": {
-    "react": "^16.3.2"
+    "react": ">=16.3.2"
   },
   "devDependencies": {
-    "cross-env": "^5.2.0",
-    "release-it": "^8.0.1",
-    "@storybook/react": "^4.1.4",
-    "@storybook/addon-actions": "^4.1.4",
-    "@storybook/addon-links": "^4.1.4",
-    "@storybook/addons": "^4.1.4",
-    "@babel/core": "^7.2.2",
-    "babel-loader": "^8.0.5"
+    "cross-env": "^5.2.0"
   }
 }

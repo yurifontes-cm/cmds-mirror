@@ -3,6 +3,11 @@
     "version": "1.2.0",
     "description": "",
     "main": "index.js",
+    "scripts": {
+        "preview": "cd ../.. && npm run preview @cmds/css-internal react",
+        "start": "npm run preview",
+        "release": "cross-env-shell ../../node_modules/.bin/release-it"
+    },
     "publishConfig": {
         "access": "public",
         "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
