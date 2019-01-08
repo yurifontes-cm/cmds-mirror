@@ -9,7 +9,7 @@
     "deploy:website": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --silent",
     "prepub": "cross-env-shell ./scripts/prepub.sh",
-    "preview": "npm run audit && ./scripts/preview.sh",
+    "preview": "cross-env-shell ./scripts/preview.sh",
     "prepub:css": "cross-env-shell ./scripts/prepubcss.sh",
     "storybook": "cross-env-shell ./scripts/storybook.sh",
     "generate": "node ./scripts/generate.js",
@@ -30,6 +30,7 @@
   "dependencies": {
     "@cm-utils/is-nil": "^3.1.1",
     "@cm-utils/polyfills": "^3.1.2",
+    "@cm-utils/react-preview-app": "^2.1.0",
     "@cmds/banner": "^6.0.2",
     "@cmds/click-outside": "^2.0.2",
     "@cmds/css-global": "^8.1.0",
@@ -133,7 +134,13 @@
     "transformIgnorePatterns": [
       "/node_modules/(?!(@cm-utils/.+/.*?\\.js$))"
     ],
-    "moduleFileExtensions": ["js", "jsx", "ts", "tsx", "mjs"],
+    "moduleFileExtensions": [
+      "js",
+      "jsx",
+      "ts",
+      "tsx",
+      "mjs"
+    ],
     "transform": {
       "^.+\\.(t|j)sx?$": "babel-jest"
     },

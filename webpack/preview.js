@@ -1,148 +1,228 @@
-const webpack = require('webpack');
 const path = require('path');
-const package = require(path.join(process.cwd(), 'package.json'));
-const ExtractTextWebpackPlugin = require('extract-text-webpack-plugin');
-const { getIfUtils, removeEmpty } = require('webpack-config-utils');
-const autoprefixer = require('autoprefixer');
-const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
+const { getIfUtils } = require('webpack-config-utils');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const CssoWebpackPlugin = require('csso-webpack-plugin').default;
+const autoprefixer = require('autoprefixer');
+
+const cwd = process.cwd();
 
 const paths = {
-    dist: path.join(process.cwd(), 'dist'),
-    src: path.join(process.cwd(), 'src'),
-    modules: path.join(process.cwd(), 'node_modules'),
-    previewInput: path.join(process.cwd(), 'preview'),
-    preview: path.join(process.cwd(), 'preview-output')
+    dist: path.join(cwd, 'preview-output'),
+    modules: path.join(cwd, 'node_modules'),
+    src: path.join(cwd, 'preview')
 };
 
-/*
- * We just need webpack devserver with a proxy setup
- */
+const preactPluginSet = [
+    [
+        'module-resolver',
+        {
+            alias: {
+                react: 'preact-compat',
+                'react-dom': 'preact-compat',
+                // Not necessary unless you consume a module using `createClass`
+                'create-react-class': 'preact-compat/lib/create-react-class',
+                // Not necessary unless you consume a module requiring `react-dom-factories`
+                'react-dom-factories': 'preact-compat/lib/react-dom-factories'
+            },
+            root: ['.']
+        }
+    ]
+];
 
-module.exports = function(env = 'dev') {
-    const { ifProd, ifNotProd, ifDev } = getIfUtils(env);
-    const fileHash = function(type = 'chunkhash', ext = 'js') {
-        return ifNotProd() ? `[name].${ext}` : `[name]-[${type}:8].${ext}`;
-    };
+const { argv } = process;
+const [preset] = argv.slice(-1);
 
+const getPlugins = presetType => {
+    return presetType === 'preact' ? preactPluginSet : [];
+};
+
+const defaultPluginSet = ['array-includes', '@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'];
+
+const configuredPlugins = [...defaultPluginSet, ...getPlugins(preset)];
+
+const legacyBrowserList = ['ie >= 11', 'last 2 versions'];
+
+const configureBabel = ({ browsers = [], presets = [], plugins = [] }) => {
     return {
-        entry: `${paths.previewInput}/index.js`,
-        devtool: false,
-
-        devServer: {
-            compress: true,
-            contentBase: paths.preview,
-            hot: true,
-            inline: true,
-            open: false,
-            overlay: true,
-            port: 5111,
-            proxy: {
-                '/': {
-                    target: 'http://localhost:5105',
-                    bypass(req) {
-                        const { url } = req;
-                    }
+        plugins,
+        presets: [
+            [
+                '@babel/preset-typescript',
+                {
+                    allExtensions: true,
+                    isTSX: true
                 }
-            },
-            stats: {
-                assets: true,
-                cached: false,
-                cachedAssets: false,
-                children: false,
-                chunks: false,
-                chunkModules: false,
-                chunkOrigins: false,
-                colors: true,
-                depth: false,
-                entrypoints: false,
-                errors: true,
-                errorDetails: true,
-                hash: false,
-                maxModules: 0,
-                modules: false,
-                performance: true
-            },
-            watchContentBase: true,
-            watchOptions: {
-                aggregateTimeout: 50,
-                ignored: /node_modules/
+            ],
+            '@babel/preset-react',
+            [
+                '@babel/preset-env',
+                {
+                    debug: false,
+                    modules: false,
+                    targets: {
+                        browsers
+                    },
+                    useBuiltIns: 'entry'
+                }
+            ],
+            ...presets
+        ]
+    };
+};
+
+const javascriptRule = {
+    test: /\.(j|t)sx?$/,
+    use: {
+        loader: 'babel-loader',
+        options: configureBabel({
+            browsers: legacyBrowserList,
+            plugins: configuredPlugins
+        })
+    }
+};
+
+const cssRule = {
+    test: /\.s?css$/,
+    use: [
+        MiniCssExtractPlugin.loader,
+        {
+            loader: 'css-loader',
+            options: {
+                minimize: true || {}
             }
         },
-
-        module: {
-            rules: [
-                {
-                    test: /\.(t|j)sx?$/,
-                    use: [
-                        {
-                            loader: 'babel-loader',
-                            query: {
-                                cacheDirectory: true
-                            }
-                        }
-                    ],
-                    include: [paths.src, paths.previewInput, `${paths.modules}/@cm-utils`, `${paths.modules}/@cmds`]
-                },
-                {
-                    test: /\.(ttf|eot|woff|woff2)$/,
-                    loader: 'file-loader',
-                    options: {
-                        name: 'fonts/[name].[ext]'
-                    }
-                },
-                {
-                    test: /\.scss$/,
-                    use: [
-                        'css-hot-loader',
-                        MiniCssExtractPlugin.loader,
-                        {
-                            loader: 'css-loader',
-                            options: {
-                                minimize: true || {}
-                            }
-                        },
-                        {
-                            loader: 'postcss-loader',
-                            options: {
-                                plugins() {
-                                    return [
-                                        autoprefixer({
-                                            flexbox: 'no-2009',
-                                            grid: false
-                                        })
-                                    ];
-                                }
-                            }
-                        },
-                        {
-                            loader: 'sass-loader'
-                        }
-                    ]
+        {
+            loader: 'postcss-loader',
+            options: {
+                plugins() {
+                    return [
+                        autoprefixer({
+                            flexbox: 'no-2009',
+                            grid: false
+                        })
+                    ];
                 }
-            ]
+            }
         },
+        {
+            loader: 'sass-loader'
+        }
+    ]
+};
 
-        resolve: {
-            extensions: ['.js', '.jsx', '.ts', '.tsx', '.mjs'],
-            mainFields: ['main', 'webpack:entry']
+const pluginBaseConfiguration = {
+    htmlwebpack: {
+        collapseBooleanAttributes: true,
+        collapseInlineTagWhitespace: true,
+        collapseWhitespace: true,
+        decodeEntities: true,
+        minifyCSS: true,
+        minifyJS: true,
+        preventAttributesEscaping: true,
+        removeAttributeQuotes: true,
+        removeComments: true,
+        removeEmptyAttributes: true,
+        removeRedundantAttributes: true,
+        removeScriptTypeAttributes: true,
+        removeStyleLinkTypeAttributes: true,
+        useShortDoctype: true
+    }
+};
+
+const baseConfiguration = {
+    devServer: {
+        compress: true,
+        hot: true,
+        inline: true,
+        open: true,
+        overlay: true,
+        stats: {
+            assets: true,
+            cached: false,
+            cachedAssets: false,
+            children: false,
+            chunks: false,
+            chunkModules: false,
+            chunkOrigins: false,
+            colors: true,
+            depth: false,
+            entrypoints: false,
+            errors: true,
+            errorDetails: true,
+            hash: false,
+            maxModules: 0,
+            modules: false,
+            performance: true
         },
+        watchContentBase: false,
+        watchOptions: {
+            aggregateTimeout: 50,
+            ignored: /node_modules/
+        }
+    },
+    optimization: {
+        splitChunks: {
+            cacheGroups: {
+                commons: {
+                    test: /[\\/]node_modules[\\/]/,
+                    name: 'vendors',
+                    chunks: 'all'
+                }
+            }
+        }
+    },
+    stats: {
+        colors: false,
+        hash: true,
+        timings: true,
+        assets: true,
+        chunks: true,
+        chunkModules: true,
+        modules: true,
+        children: true
+    },
+    resolve: {
+        extensions: ['.js', '.jsx', '.css', '.ts', '.tsx', '.mjs']
+    },
+    module: {
+        rules: [javascriptRule, cssRule]
+    }
+};
 
+module.exports = function(env = 'dev') {
+    const { ifProd } = getIfUtils(env);
+
+    return {
+        ...baseConfiguration,
+        context: paths.src,
+        devServer: {
+            ...baseConfiguration.devServer,
+            historyApiFallback: {
+                index: '/'
+            },
+            port: 5001,
+            publicPath: '/'
+        },
+        devtool: ifProd ? 'none' : 'cheap-source-map',
+        entry: ifProd ? './index.js' : ['react-hot-loader/patch', 'index.js'],
+        mode: ifProd ? 'production' : 'development',
+        module: {
+            rules: [cssRule, javascriptRule]
+        },
         output: {
-            filename: 'index.js',
-            libraryTarget: 'commonjs',
-            path: paths.preview
+            chunkFilename: '[name].bundle.js',
+            filename: '[name].js',
+            path: paths.dist
         },
-
         plugins: [
             new HtmlWebpackPlugin({
-                template: './preview/index.html'
+                ...pluginBaseConfiguration.htmlwebpack,
+                template: path.join(cwd, './preview/index.html'),
+                title: 'some website'
             }),
             new MiniCssExtractPlugin({
-                filename: `component.css`
-            }),
+                filename: 'preview.css'
+            })
         ]
     };
 };
