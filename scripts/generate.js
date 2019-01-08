@@ -49,7 +49,7 @@ const docFiles = ['CHANGELOG.md', 'sources.js'];
 
 const websiteFiles = ['examples.js'];
 
-const setupFiles = ['package.json'];
+const setupFiles = ['package.json', 'babel.config.js', 'tsconfig.json'];
 
 const transformFunc = (data, stringCase) => {
     const dataString = data.toString('utf8');
@@ -61,17 +61,6 @@ const transformFunc = (data, stringCase) => {
         KebabName: componentName,
         PascalName: formattedComponentName,
     }));
-};
-
-const copyStories = () => {
-    const input = fs.readFileSync('./templates/storybook/stories/index.js', 'utf8');
-    const parsed = transformFunc(input);
-    const destination = `${DEST_DIR}/${componentName.toLowerCase()}/stories`;
-
-    fse.ensureDirSync(destination);
-    const outFile = `${process.cwd()}/${destination}/index.js`;
-
-    fs.writeFileSync(outFile, parsed);
 };
 
 // Scaffold component files
@@ -124,15 +113,9 @@ setupFiles.forEach(inputFile => {
     fs.writeFileSync(outFile, parsed);
 });
 
-console.log(chalk.blue(`New component: ${formattedComponentName} created. Setting up storybook...`));
+console.log(chalk.blue(`New component: ${formattedComponentName} created. Setting up preview sandbox...`));
 
-// Copy storybook config
-shell.cp('-R', './templates/storybook/config/', `${DEST_DIR}/${componentName.toLowerCase()}/config`);
-shell.mv(`${DEST_DIR}/${componentName.toLowerCase()}/config`, `${DEST_DIR}/${componentName.toLowerCase()}/.storybook`);
-
-copyStories();
-
-shell.cp('-R', './templates/storybook/stories/stories.scss', `${DEST_DIR}/${componentName.toLowerCase()}/stories`);
+shell.cp('-R', './templates/preview', `${DEST_DIR}/${componentName.toLowerCase()}/preview`)
 
 // Copy npm RC
 shell.cp('-R', './templates/npmrc/npmrc.txt', `${DEST_DIR}/${componentName.toLowerCase()}/.npmrc`);

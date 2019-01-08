@@ -10,9 +10,9 @@ Run it at the root of the monorepo first and then run it again on the package yo
 $ npm install
 ```
 
-To develop component locally, we use storybook. Additional stories can be defined in `stories/index.js` for each component.
+To develop component locally, we use a preview app sandbox. All setups can be defined in `preview/Preview.jsx` for each component.
 ```
-$ npm run storybook
+$ npm start
 ```
 
 ## Creating a component
@@ -22,7 +22,7 @@ $ npm run generate -- -c myComponent
 ```
 
 This will create a directory in `/packages` for `myComponent`
-This will create a .jsx, .scss, .spec.js, and index.js file. This will also set up docs and storybook.
+This will create a .jsx, .scss, .spec.js, and index.js file. This will also set up docs and preview.
 
 ## Testing
 Tests are specified in the `myComponent.spec.js` file. Snapshot tests are useful, but try to include tests that check for text and length:
@@ -76,9 +76,8 @@ a dist on the subpackage folder.
 - Get an LGTM on your PR
 - Make sure all the builds/tests are green on your branch
 - Merge your PR
-- Run np or `npm version {patch|minor|major}` locally to create an npm version (npm version also increments the package.json)
+- `npm run release {patch|minor|major}` locally to create an npm version (npm version also increments the package.json)
 - Make sure to update `CHANGELOG.md` on your package/docs folder
-- `npm publish`
 - Push your changelog and package.json changes to master
 - To deploy documentation updates, click “Run” next to Build CMDS Website [in TeamCity](http://campmon.com/teamcity/project.html?projectId=engineering_cmds_Cmds)
 - Shout in the **#ui-cm** channel for any minor or major changes
@@ -100,13 +99,3 @@ npm start
 ```
 
 if you have any packages that you haven't installed in the repo, this will throw an error - go to the appropriate package and `npm install` (or `lerna bootstrap` should do the same for all packages)
-
-
-## A note for developing on Windows
-
-Not all the scripts in this project are Windows compatible; you may need to tack on "sh" before script running, for example in individual component package.json files:
-
-`"prepub": "npm run audit && ./scripts/prepub.sh",`
-
-would become:
-`"prepub": "npm run audit && sh ./scripts/prepub.sh",`
