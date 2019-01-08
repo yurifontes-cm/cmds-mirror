@@ -3,14 +3,15 @@
     "version": "0.1.0",
     "description": "",
     "main": "dist",
- "typings": "dist/index.d.ts",
+    "typings": "dist/index.d.ts",
     "scripts": {
-      "define": "tsc",
+        "define": "tsc",
+        "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+        "typescript:watch": "tsc --watch --noEmit",
         "test": "../../node_modules/.bin/cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
         "prepublish": "cd ../.. && npm run prepub @cmds/{{KebabName}}",
-        "storybook": "cd ../../ && npm run storybook {{KebabName}}",
-        "build-storybook": "build-storybook",
-        "start": "npm run storybook"
+        "preview": "cd ../.. && npm run preview @cmds/{{KebabName}} react",
+        "start": "npm run preview"
     },
     "files": ["dist"],
     "cmds:component": "{{KebabName}}",
@@ -23,12 +24,11 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/css-internal": "*",
-        "prop-types": "^15.6.0"
+        "@cmds/css-internal": "*"
     },
     "devDependencies": {
     },
     "peerDependencies": {
-        "react": "^16.0.0"
+        "react": ">=16.0.0"
     }
 }
