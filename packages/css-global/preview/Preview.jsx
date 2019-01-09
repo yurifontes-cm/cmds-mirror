@@ -3,14 +3,13 @@ import { ReactPreviewApp } from '@cm-utils/react-preview-app';
 import './Preview.css';
 import '@cm-utils/react-preview-app/dist/component.css';
 import '../src/index.scss';
+import '@cmds/css-global/dist/cmds.css';
 
 class Preview extends Component {
     render() {
         return <ReactPreviewApp examples={examples} />;
     }
 }
-
-/*
 
 const BackgroundElement = ({width = '100%', bgcolor = '#666', color = '#fff', children}) => (
     <div style={{backgroundColor: bgcolor, color, width}}>{children}</div>
@@ -22,21 +21,21 @@ const BorderElement = ({color = '#666', children}) => (
 
 const MaxWidthContainer = ({maxWidth = '300px', children}) => <div style={{maxWidth}}>{children}</div>;
 
-storiesOf('Grid Layout', module).add('2 Columns', () => (
+const gridLayout2col = () => (
     <div className="cmds-grid">
         <div className="cmds-grid__item cmds-grid-2">2 columns</div>
         <div className="cmds-grid__item cmds-grid-3">3 columns</div>
     </div>
-));
+);
 
-storiesOf('Grid Layout', module).add('2 Columns - split', () => (
+const gridLayout2colSplit = () => (
     <div className="cmds-grid">
         <div className="cmds-grid-2">2 columns</div>
         <div className="cmds-grid-3 cmds-grid--split">3 columns</div>
     </div>
-));
+);
 
-storiesOf('Grid Layout', module).add('Card grid', () => (
+const gridLayoutCardGrid = () => (
     <div className="cmds-grid cmds-grid--wrap">
         <div className="cmds-grid-3">
             3 columns
@@ -70,9 +69,9 @@ storiesOf('Grid Layout', module).add('Card grid', () => (
         </div>
         <div className="cmds-grid-3">3 columns</div>
     </div>
-));
+);
 
-storiesOf('Grid Layout', module).add('Card grid for Segment', () => (
+const gridLayoutCardGridSegment = () => (
     <div className="cmds-grid cmds-grid--center">
         <div className="cmds-grid-4">
             4 columns
@@ -90,81 +89,81 @@ storiesOf('Grid Layout', module).add('Card grid for Segment', () => (
             </p>
         </div>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Inner x-small', () => (
+const spacingInnerXSmall = () => (
     <BackgroundElement>
         <div className="cmds-spacing--inner-x-small">
             <BorderElement>Inner x-small</BorderElement>
         </div>
     </BackgroundElement>
-));
+);
 
-storiesOf('Spacing', module).add('Inner small', () => (
+const spacingInnerSmall = () => (
     <BackgroundElement>
         <div className="cmds-spacing--inner-small">
             <BorderElement>Inner small</BorderElement>
         </div>
     </BackgroundElement>
-));
+);
 
-storiesOf('Spacing', module).add('Inner (base)', () => (
+const spacingInnerBase = () => (
     <BackgroundElement>
         <div className="cmds-spacing--inner">
             <BorderElement>Inner (base)</BorderElement>
         </div>
     </BackgroundElement>
-));
+);
 
-storiesOf('Spacing', module).add('Inner large', () => (
+const spacingInnerLarge = () => (
     <BackgroundElement>
         <div className="cmds-spacing--inner-large">
             <BorderElement>Inner large</BorderElement>
         </div>
     </BackgroundElement>
-));
+);
 
-storiesOf('Spacing', module).add('Inner x-large', () => (
+const spacingInnerXLarge = () => (
     <BackgroundElement>
         <div className="cmds-spacing--inner-x-large">
             <BorderElement>Inner x-large</BorderElement>
         </div>
     </BackgroundElement>
-));
+);
 
-storiesOf('Spacing', module).add('Inner 2x-large', () => (
+const spacingInner2XLarge = () => (
     <BackgroundElement>
         <div className="cmds-spacing--inner-2x-large">
             <BorderElement>Inner 2x-large</BorderElement>
         </div>
     </BackgroundElement>
-));
+);
 
-storiesOf('Spacing', module).add('Inner 3x-large', () => (
+const spacingInner3XLarge = () => (
     <BackgroundElement>
         <div className="cmds-spacing--inner-3x-large">
             <BorderElement>Inner 3x-large</BorderElement>
         </div>
     </BackgroundElement>
-));
+);
 
-storiesOf('Spacing', module).add('Inner 4x-large', () => (
+const spacingInner4XLarge = () => (
     <BackgroundElement>
         <div className="cmds-spacing--inner-4x-large">
             <BorderElement>Inner 4x-large</BorderElement>
         </div>
     </BackgroundElement>
-));
+);
 
-storiesOf('Spacing', module).add('Inner 5x-large', () => (
+const spacingInner5XLarge = () => (
     <BackgroundElement>
         <div className="cmds-spacing--inner-5x-large">
             <BorderElement>Inner 5x-large</BorderElement>
         </div>
     </BackgroundElement>
-));
+);
 
-storiesOf('Spacing', module).add('Outer x-small', () => (
+const spacingOuterXSmall = () => (
     <div>
         <div className="cmds-spacing--outer-x-small">
             <BackgroundElement>Outer Spacing x small</BackgroundElement>
@@ -176,9 +175,9 @@ storiesOf('Spacing', module).add('Outer x-small', () => (
             <BackgroundElement>Outer Spacing x small</BackgroundElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Outer small', () => (
+const spacingOuterSmall = () => (
     <div>
         <div className="cmds-spacing--outer-small">
             <BackgroundElement>Outer Spacing small</BackgroundElement>
@@ -190,9 +189,9 @@ storiesOf('Spacing', module).add('Outer small', () => (
             <BackgroundElement>Outer Spacing small</BackgroundElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Outer (base)', () => (
+const spacingOuterBase = () => (
     <div>
         <div className="cmds-spacing--outer">
             <BackgroundElement>Outer Spacing (base)</BackgroundElement>
@@ -204,9 +203,9 @@ storiesOf('Spacing', module).add('Outer (base)', () => (
             <BackgroundElement>Outer Spacing (base)</BackgroundElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Outer large', () => (
+const spacingOuterLarge = () => (
     <div>
         <div className="cmds-spacing--outer-large">
             <BackgroundElement>Outer Spacing large</BackgroundElement>
@@ -218,9 +217,9 @@ storiesOf('Spacing', module).add('Outer large', () => (
             <BackgroundElement>Outer Spacing large</BackgroundElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Outer x-large', () => (
+const spacingOuterXLarge = () => (
     <div>
         <div className="cmds-spacing--outer-x-large">
             <BackgroundElement>Outer Spacing x-large</BackgroundElement>
@@ -232,9 +231,9 @@ storiesOf('Spacing', module).add('Outer x-large', () => (
             <BackgroundElement>Outer Spacing x-large</BackgroundElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Outer 2x-large', () => (
+const spacingOuter2XLarge = () => (
     <div>
         <div className="cmds-spacing--outer-2x-large">
             <BackgroundElement>Outer Spacing 2x-large</BackgroundElement>
@@ -246,9 +245,9 @@ storiesOf('Spacing', module).add('Outer 2x-large', () => (
             <BackgroundElement>Outer Spacing 2x-large</BackgroundElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Outer 3x-large', () => (
+const spacingOuter3XLarge = () => (
     <div>
         <div className="cmds-spacing--outer-3x-large">
             <BackgroundElement>Outer Spacing 3x-large</BackgroundElement>
@@ -260,9 +259,9 @@ storiesOf('Spacing', module).add('Outer 3x-large', () => (
             <BackgroundElement>Outer Spacing 3x-large</BackgroundElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Outer 4x-large', () => (
+const spacingOuter4XLarge = () => (
     <div>
         <div className="cmds-spacing--outer-4x-large">
             <BackgroundElement>Outer Spacing 4x-large</BackgroundElement>
@@ -274,9 +273,9 @@ storiesOf('Spacing', module).add('Outer 4x-large', () => (
             <BackgroundElement>Outer Spacing 4x-large</BackgroundElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Outer 5x-large', () => (
+const spacingOuter5XLarge = () => (
     <div>
         <div className="cmds-spacing--outer-5x-large">
             <BackgroundElement>Outer Spacing 5x-large</BackgroundElement>
@@ -288,9 +287,9 @@ storiesOf('Spacing', module).add('Outer 5x-large', () => (
             <BackgroundElement>Outer Spacing 5x-large</BackgroundElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Spacing auto', () => (
+const spacingAuto = () => (
     <div className="cmds-spacing--auto">
         <BackgroundElement>Spacing Auto</BackgroundElement>
         <BackgroundElement>Spacing Auto</BackgroundElement>
@@ -300,9 +299,9 @@ storiesOf('Spacing', module).add('Spacing auto', () => (
         <BackgroundElement>Spacing Auto</BackgroundElement>
         <BackgroundElement>Spacing Auto</BackgroundElement>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Spacing auto large', () => (
+const spacingAutoLarge = () => (
     <div className="cmds-spacing--auto-large">
         <BackgroundElement>Spacing Auto</BackgroundElement>
         <BackgroundElement>Spacing Auto</BackgroundElement>
@@ -312,9 +311,9 @@ storiesOf('Spacing', module).add('Spacing auto large', () => (
         <BackgroundElement>Spacing Auto</BackgroundElement>
         <BackgroundElement>Spacing Auto</BackgroundElement>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Spacing utility vertical only', () => (
+const spacingUtilVertical = () => (
     <div>
         <BackgroundElement>
             <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
@@ -338,9 +337,9 @@ storiesOf('Spacing', module).add('Spacing utility vertical only', () => (
             <div className="cmds-spacing--inner-large cmds-spacing--vertical-only">cmds-spacing--inner-large cmds-spacing--vertical-only</div>
         </BackgroundElement>
     </div>
-));
+);
 
-storiesOf('Spacing', module).add('Spacing utility horizontal only', () => (
+const spacingUtilHorizontal = () => (
     <div>
         <BackgroundElement>
             <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
@@ -364,9 +363,9 @@ storiesOf('Spacing', module).add('Spacing utility horizontal only', () => (
             <div className="cmds-spacing--inner-large cmds-spacing--horizontal-only">cmds-spacing--inner-large cmds-spacing--horizontal-only</div>
         </BackgroundElement>
     </div>
-));
+);
 
-storiesOf('Grid', module).add('Gutter horizontal x small', () => (
+const gridGutterHorizontalXSmall = () => (
     <div className="cmds-grid cmds-grid--gutter-h-x-small">
         <div className="cmds-grid__item">
             <BorderElement width="200px">
@@ -384,9 +383,9 @@ storiesOf('Grid', module).add('Gutter horizontal x small', () => (
             </BorderElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Grid', module).add('Gutter horizontal small', () => (
+const gridGutterHorizontalSmall = () => (
     <div className="cmds-grid cmds-grid--gutter-h-small">
         <div className="cmds-grid__item">
             <BorderElement width="200px">
@@ -404,9 +403,9 @@ storiesOf('Grid', module).add('Gutter horizontal small', () => (
             </BorderElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Grid', module).add('Gutter horizontal', () => (
+const gridGutterHorizontalBase = () => (
     <div className="cmds-grid cmds-grid--gutter-h">
         <div className="cmds-grid__item">
             <BorderElement width="200px">
@@ -424,9 +423,9 @@ storiesOf('Grid', module).add('Gutter horizontal', () => (
             </BorderElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Grid', module).add('Gutter horizontal large', () => (
+const gridGutterHorizontalLarge = () => (
     <div className="cmds-grid cmds-grid--gutter-h-large">
         <div className="cmds-grid__item">
             <BorderElement width="200px">
@@ -444,9 +443,9 @@ storiesOf('Grid', module).add('Gutter horizontal large', () => (
             </BorderElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Grid', module).add('Gutter horizontal x-large', () => (
+const gridGutterHorizontalXLarge = () => (
     <div className="cmds-grid cmds-grid--gutter-h-x-large">
         <div className="cmds-grid__item">
             <BorderElement width="200px">
@@ -464,9 +463,9 @@ storiesOf('Grid', module).add('Gutter horizontal x-large', () => (
             </BorderElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Grid', module).add('Gutter horizontal 2x-large', () => (
+const gridGutterHorizontal2XLarge = () => (
     <div className="cmds-grid cmds-grid--gutter-h-2x-large">
         <div className="cmds-grid__item">
             <BorderElement width="200px">
@@ -484,9 +483,9 @@ storiesOf('Grid', module).add('Gutter horizontal 2x-large', () => (
             </BorderElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Grid', module).add('Gutter horizontal 3x-large', () => (
+const gridGutterHorizontal3XLarge = () => (
     <div className="cmds-grid cmds-grid--gutter-h-3x-large">
         <div className="cmds-grid__item">
             <BorderElement width="200px">
@@ -504,9 +503,9 @@ storiesOf('Grid', module).add('Gutter horizontal 3x-large', () => (
             </BorderElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Grid', module).add('Gutter horizontal 4x-large', () => (
+const gridGutterHorizontal4XLarge = () => (
     <div className="cmds-grid cmds-grid--gutter-h-4x-large">
         <div className="cmds-grid__item">
             <BorderElement width="200px">
@@ -524,9 +523,9 @@ storiesOf('Grid', module).add('Gutter horizontal 4x-large', () => (
             </BorderElement>
         </div>
     </div>
-));
+);
 
-storiesOf('Grid', module).add('Gutter horizontal 5x-large', () => (
+const gridGutterHorizontal5XLarge = () => (
     <div className="cmds-grid cmds-grid--gutter-h-5x-large">
         <div className="cmds-grid__item">
             <BorderElement width="200px">
@@ -544,11 +543,9 @@ storiesOf('Grid', module).add('Gutter horizontal 5x-large', () => (
             </BorderElement>
         </div>
     </div>
-));
+);
 
-// vertical
-
-storiesOf('Grid', module).add('Gutter vertical x small', () => (
+const gridGutterVerticalXSmall = () => (
     <MaxWidthContainer>
         <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-x-small">
             <div className="cmds-grid__item">
@@ -568,9 +565,9 @@ storiesOf('Grid', module).add('Gutter vertical x small', () => (
             </div>
         </div>
     </MaxWidthContainer>
-));
+);
 
-storiesOf('Grid', module).add('Gutter vertical small', () => (
+const gridGutterVerticalSmall = () => (
     <MaxWidthContainer>
         <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-small">
             <div className="cmds-grid__item">
@@ -590,9 +587,9 @@ storiesOf('Grid', module).add('Gutter vertical small', () => (
             </div>
         </div>
     </MaxWidthContainer>
-));
+);
 
-storiesOf('Grid', module).add('Gutter vertical', () => (
+const gridGutterVerticalBase = () => (
     <MaxWidthContainer>
         <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v">
             <div className="cmds-grid__item">
@@ -612,9 +609,9 @@ storiesOf('Grid', module).add('Gutter vertical', () => (
             </div>
         </div>
     </MaxWidthContainer>
-));
+);
 
-storiesOf('Grid', module).add('Gutter vertical large', () => (
+const gridGutterVerticalLarge = () => (
     <MaxWidthContainer>
         <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-large">
             <div className="cmds-grid__item">
@@ -634,9 +631,9 @@ storiesOf('Grid', module).add('Gutter vertical large', () => (
             </div>
         </div>
     </MaxWidthContainer>
-));
+);
 
-storiesOf('Grid', module).add('Gutter vertical x-large', () => (
+const gridGutterVerticalXLarge = () => (
     <MaxWidthContainer>
         <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-x-large">
             <div className="cmds-grid__item">
@@ -656,9 +653,9 @@ storiesOf('Grid', module).add('Gutter vertical x-large', () => (
             </div>
         </div>
     </MaxWidthContainer>
-));
+);
 
-storiesOf('Grid', module).add('Gutter vertical 2x-large', () => (
+const gridGutterVertical2XLarge = () => (
     <MaxWidthContainer>
         <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-2x-large">
             <div className="cmds-grid__item">
@@ -678,9 +675,9 @@ storiesOf('Grid', module).add('Gutter vertical 2x-large', () => (
             </div>
         </div>
     </MaxWidthContainer>
-));
+);
 
-storiesOf('Grid', module).add('Gutter vertical 3x-large', () => (
+const gridGutterVertical3XLarge = () => (
     <MaxWidthContainer>
         <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-3x-large">
             <div className="cmds-grid__item">
@@ -700,9 +697,9 @@ storiesOf('Grid', module).add('Gutter vertical 3x-large', () => (
             </div>
         </div>
     </MaxWidthContainer>
-));
+);
 
-storiesOf('Grid', module).add('Gutter vertical 4x-large', () => (
+const gridGutterVertical4XLarge = () => (
     <MaxWidthContainer>
         <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-4x-large">
             <div className="cmds-grid__item">
@@ -722,9 +719,9 @@ storiesOf('Grid', module).add('Gutter vertical 4x-large', () => (
             </div>
         </div>
     </MaxWidthContainer>
-));
+);
 
-storiesOf('Grid', module).add('Gutter vertical 5x-large', () => (
+const gridGutterVertical5XLarge = () => (
     <MaxWidthContainer>
         <div className="cmds-grid cmds-grid--wrap cmds-grid--gutter-v-5x-large">
             <div className="cmds-grid__item">
@@ -744,9 +741,9 @@ storiesOf('Grid', module).add('Gutter vertical 5x-large', () => (
             </div>
         </div>
     </MaxWidthContainer>
-));
+);
 
-storiesOf('Grid', module).add('Vertically aligned', () => (
+const gridVerticallyAligned = () => (
     <div>
         <div className="cmds-grid cmds-grid--gutter-h-small cmds-grid--v-center">
             <div className="cmds-grid__item">
@@ -767,10 +764,9 @@ storiesOf('Grid', module).add('Vertically aligned', () => (
             </div>
         </div>
     </div>
-));
+);
 
-
-storiesOf('Grid', module).add('Horizontally aligned', () => (
+const gridHorizontallyAligned = () => (
     <div>
         <div className="cmds-grid cmds-grid--h-center">
             <div className="cmds-grid__item">
@@ -791,10 +787,9 @@ storiesOf('Grid', module).add('Horizontally aligned', () => (
             </div>
         </div>
     </div>
-));
+);
 
-
-storiesOf('Heading', module).add('Headings 1-6', () => (
+const heading = () => (
     <div>
         <h1>Heading 1</h1>
         <h2>Heading 2</h2>
@@ -803,46 +798,46 @@ storiesOf('Heading', module).add('Headings 1-6', () => (
         <h5>Heading 5</h5>
         <h6>Heading 6</h6>
     </div>
-));
+);
 
-storiesOf('Heading', module).add('Headline', () => (
+const headingHeadline = () => (
     <div>
         <h1 className="cmds-heading-headline">Heading with class cmds-heading-headline</h1>
     </div>
-));
+);
 
-storiesOf('Heading', module).add('Headline Large', () => (
+const headingHeadlineLarge = () => (
     <div>
         <h1 className="cmds-heading-headline--large">Heading with class cmds-heading-headline--large</h1>
     </div>
-));
+);
 
-storiesOf('Heading', module).add('Heading Title', () => (
+const headingTitle= () => (
     <div>
         <h1 className="cmds-heading-title">Heading with class cmds-heading-title</h1>
     </div>
-));
+);
 
-storiesOf('Heading', module).add('Heading Subtitle', () => (
+const headingSubtitle = () => (
     <div>
         <h1 className="cmds-heading-sub-title">Heading with class cmds-heading-sub-title</h1>
     </div>
-));
+);
 
-storiesOf('Heading', module).add('Heading with supplementary text', () => (
+const headingSuppText = () => (
     <div>
         <h1>Let Me Go Out in Style</h1>
         <p className="cmds-heading-supplementary">Jeremy Neale</p>
     </div>
-));
+);
 
-storiesOf('Link', module).add('default', () => (
+const link = () => (
     <div>
         <a href="https://www.campaignmonitor.com">This is a link</a>
     </div>
-));
+);
 
-storiesOf('Link', module).add('secondary', () => (
+const linkSecondary = () => (
     <div>
         <a
             className="cmds-link--secondary"
@@ -851,9 +846,9 @@ storiesOf('Link', module).add('secondary', () => (
             This is a link
         </a>
     </div>
-));
+);
 
-storiesOf('List', module).add('bulleted', () => (
+const listBulleted = () => (
     <div>
         <ul class="cmds-list">
             <li>Red</li>
@@ -865,9 +860,9 @@ storiesOf('List', module).add('bulleted', () => (
             <li>Violet</li>
         </ul>
     </div>
-));
+);
 
-storiesOf('List', module).add('numbered', () => (
+const listNumbered = () => (
     <div>
         <ol class="cmds-numbered-list">
             <li>Red</li>
@@ -879,9 +874,9 @@ storiesOf('List', module).add('numbered', () => (
             <li>Violet</li>
         </ol>
     </div>
-));
+);
 
-storiesOf('List', module).add('bulleted nested', () => (
+const listBulletedNested = () => (
     <div>
         <ul class="cmds-list">
             <li>Red</li>
@@ -919,9 +914,9 @@ storiesOf('List', module).add('bulleted nested', () => (
             </li>
         </ul>
     </div>
-));
+);
 
-storiesOf('List', module).add('bulleted with nested numbered and nested bulleted', () => (
+const listBulletedNestedNumberedAndBulleted = () => (
     <div>
         <ul class="cmds-list">
             <li>Red</li>
@@ -960,9 +955,9 @@ storiesOf('List', module).add('bulleted with nested numbered and nested bulleted
             </li>
         </ul>
     </div>
-));
+);
 
-storiesOf('List', module).add('numbered with nested bulleted', () => (
+const listNumberedNestedBulleted = () => (
     <div>
         <ol class="cmds-numbered-list">
             <li>Bacon ipsum dolor amet chicken capicola t-bone, turkey sausage ball tip jerky. Bacon pork chop chicken, salami tri-tip tenderloin short ribs short loin jowl.
@@ -983,9 +978,9 @@ storiesOf('List', module).add('numbered with nested bulleted', () => (
             <li>Turkey flank pork belly, cow fatback sirloin rump leberkas strip steak pig buffalo venison.</li>
         </ol>
     </div>
-));
+);
 
-storiesOf('List', module).add('numbered with nested numbered', () => (
+const listNumberedNestedNumbered = () => (
     <div>
         <ol class="cmds-numbered-list">
             <li>Alfa
@@ -1019,15 +1014,248 @@ storiesOf('List', module).add('numbered with nested numbered', () => (
             <li>Kilo</li>
         </ol>
     </div>
-));
-*/
-
-const MyWorkingComponent = () => <div>This definitely works</div>;
+);
 
 const examples = [
     {
-        name: 'It might work',
-        component: MyWorkingComponent
+        name: 'Grid layout: 2 column',
+        component: gridLayout2col
+    },
+    {
+        name: 'Grid layout: 2 column split',
+        component: gridLayout2colSplit
+    },
+    {
+        name: 'Grid layout: Card grid',
+        component: gridLayoutCardGrid
+    },
+    {
+        name: 'Grid layout: Card grid for segment',
+        component: gridLayoutCardGridSegment
+    },
+    {
+        name: 'Inner spacing: X Small',
+        component: spacingInnerXSmall
+    },
+    {
+        name: 'Inner spacing: Small',
+        component: spacingInnerSmall
+    },
+    {
+        name: 'Inner spacing: Base',
+        component: spacingInnerBase
+    },
+    {
+        name: 'Inner spacing: Large',
+        component: spacingInnerLarge
+    },
+    {
+        name: 'Inner spacing: X Large',
+        component: spacingInnerXLarge
+    },
+    {
+        name: 'Inner spacing: 2X Large',
+        component: spacingInner2XLarge
+    },
+    {
+        name: 'Inner spacing: 3X Large',
+        component: spacingInner3XLarge
+    },
+    {
+        name: 'Inner spacing: 4X Large',
+        component: spacingInner4XLarge
+    },
+    {
+        name: 'Inner spacing: 5X Large',
+        component: spacingInner5XLarge
+    },
+    {
+        name: 'Outer spacing: X Small',
+        component: spacingOuterXSmall
+    },
+    {
+        name: 'Outer spacing: Small',
+        component: spacingOuterSmall
+    },
+    {
+        name: 'Outer spacing: Base',
+        component: spacingOuterBase
+    },
+    {
+        name: 'Outer spacing: Large',
+        component: spacingOuterLarge
+    },
+    {
+        name: 'Outer spacing: X Large',
+        component: spacingOuterXLarge
+    },
+    {
+        name: 'Outer spacing: 2X Large',
+        component: spacingOuter2XLarge
+    },
+    {
+        name: 'Outer spacing: 3X Large',
+        component: spacingOuter3XLarge
+    },
+    {
+        name: 'Outer spacing: 4X Large',
+        component: spacingOuter4XLarge
+    },
+    {
+        name: 'Outer spacing: 5X Large',
+        component: spacingOuter5XLarge
+    },
+    {
+        name: 'Auto spacing',
+        component: spacingAuto
+    },
+    {
+        name: 'Auto spacing: Large',
+        component: spacingAutoLarge
+    },
+    {
+        name: 'Spacing util: Vertical only',
+        component: spacingUtilVertical
+    },
+    {
+        name: 'Spacing util: Horizontal only',
+        component: spacingUtilHorizontal
+    },
+    {
+        name: 'Grid gutter: Horizontal X Small',
+        component: gridGutterHorizontalXSmall
+    },
+    {
+        name: 'Grid gutter: Horizontal Small',
+        component: gridGutterHorizontalSmall
+    },
+    {
+        name: 'Grid gutter: Horizontal Base',
+        component: gridGutterHorizontalBase
+    },
+    {
+        name: 'Grid gutter: Horizontal Large',
+        component: gridGutterHorizontalLarge
+    },
+    {
+        name: 'Grid gutter: Horizontal X Large',
+        component: gridGutterHorizontalXLarge
+    },
+    {
+        name: 'Grid gutter: Horizontal 2X Large',
+        component: gridGutterHorizontal2XLarge
+    },
+    {
+        name: 'Grid gutter: Horizontal 3X Large',
+        component: gridGutterHorizontal3XLarge
+    },
+    {
+        name: 'Grid gutter: Horizontal 4X Large',
+        component: gridGutterHorizontal4XLarge
+    },
+    {
+        name: 'Grid gutter: Horizontal 5X Large',
+        component: gridGutterHorizontal5XLarge
+    },
+    {
+        name: 'Grid gutter: Vertical X Small',
+        component: gridGutterVerticalXSmall
+    },
+    {
+        name: 'Grid gutter: Vertical Small',
+        component: gridGutterVerticalSmall
+    },
+    {
+        name: 'Grid gutter: Vertical Base',
+        component: gridGutterVerticalBase
+    },
+    {
+        name: 'Grid gutter: Vertical Large',
+        component: gridGutterVerticalLarge
+    },
+    {
+        name: 'Grid gutter: Vertical X Large',
+        component: gridGutterVerticalXLarge
+    },
+    {
+        name: 'Grid gutter: Vertical 2X Large',
+        component: gridGutterVertical2XLarge
+    },
+    {
+        name: 'Grid gutter: Vertical 3X Large',
+        component: gridGutterVertical3XLarge
+    },
+    {
+        name: 'Grid gutter: Vertical 4X Large',
+        component: gridGutterVertical4XLarge
+    },
+    {
+        name: 'Grid gutter: Vertical 5X Large',
+        component: gridGutterVertical5XLarge
+    },
+    {
+        name: 'Grid: Vertically aligned',
+        component: gridVerticallyAligned
+    },
+    {
+        name: 'Grid: Horizontally aligned',
+        component: gridHorizontallyAligned
+    },
+    {
+        name: 'Heading',
+        component: heading
+    },
+    {
+        name: 'Heading: Headline',
+        component: headingHeadline
+    },
+    {
+        name: 'Heading: Headline large',
+        component: headingHeadlineLarge
+    },
+    {
+        name: 'Heading: Title',
+        component: headingTitle
+    },
+    {
+        name: 'Heading: Subtitle',
+        component: headingSubtitle
+    },
+    {
+        name: 'Heading: Supplementary text',
+        component: headingSuppText
+    },
+    {
+        name: 'Link',
+        component: link
+    },
+    {
+        name: 'Link secondary',
+        component: linkSecondary
+    },
+    {
+        name: 'List: Bulleted',
+        component: listBulleted
+    },
+    {
+        name: 'List: Numbered',
+        component: listNumbered
+    },
+    {
+        name: 'List: Bulleted nested',
+        component: listBulletedNested
+    },
+    {
+        name: 'List: Bulleted nested numbered and bulleted',
+        component: listBulletedNestedNumberedAndBulleted
+    },
+    {
+        name: 'List: Numbered nested bulleted',
+        component: listNumberedNestedBulleted
+    },
+    {
+        name: 'List: Numbered nested numbered',
+        component: listNumberedNestedNumbered
     }
 ];
 

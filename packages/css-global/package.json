@@ -14,7 +14,7 @@
     "release": "cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "prepublish": "cd ../.. && npm run prepub:css @cmds/css-global",
-    "preview": "cd ../.. && npm run preview @cmds/confetti react",
+    "preview": "cd ../.. && npm run preview @cmds/css-global react",
     "start": "npm run preview",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js"
   },
