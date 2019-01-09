@@ -13,6 +13,17 @@
 /* =Styles
 ----------------------------------------------------------------------------- */
 .cmds-modal {
+    background-color: rgba($cmds-g-color-white, 0.85);
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    position: fixed;
+    right: 0;
+    top: 0;
+}
+
+.cmds-modal__inner {
     align-items: stretch;
     animation: modal-animation $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     background-color: $cmds-g-color-white;
@@ -22,22 +33,12 @@
     flex-direction: column;
     justify-content: space-between;
     left: 50%;
+    margin-bottom: rem(50);
     padding: rem($cmds-g-spacing-3x-large) 0;
-    position: fixed;
+    position: relative;
     top: rem(100);
     transform: translateX(-50%);
     z-index: $cmds-g-layer-9;
-}
-
-.cmds-modal__overlay {
-    animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
-    background-color: rgba($cmds-g-color-white, 0.85);
-    height: 100vh;
-    left: 0;
-    position: fixed;
-    top: 0;
-    width: 100vw;
-    z-index: $cmds-g-layer-8;
 }
 
 .cmds-modal__action + .cmds-modal__action {

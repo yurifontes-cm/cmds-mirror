@@ -30,18 +30,10 @@ class Modal extends PureComponent {
         footerText: PropTypes.string,
         /** Adds a modal heading. If not provided, no heading will appear. */
         heading: PropTypes.string,
-        /**
-         * Sets the height of the modal. Provide a pixel value and it will be converted to rem value automatically.
-         * If not provided, it will be as tall as the content within.
-         * If the modal dialog gets taller than the window size, the content area will be scrollable.
-         */
-        height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
         /** A hook to fire when the close button is clicked. To be set in the parent component. */
         onClose: PropTypes.func.isRequired,
         /** Triggers when the modal is open */
         onOpen: PropTypes.func,
-        /** Decides the CSS position value for overlay */
-        position: PropTypes.oneOf(['fixed', 'absolute']),
         /**
          * Sets the width of the modal. Provide a pixel value and it will be converted to rem value automatically.
          * If not provided, will be as wide as the content within.
@@ -58,11 +50,9 @@ class Modal extends PureComponent {
     };
 
     componentDidMount() {
-        const {onOpen, position} = this.props;
+        const {onOpen} = this.props;
 
-        if (position === 'absolute') {
-            document.querySelector('body').style.overflow = 'hidden';
-        }
+        document.querySelector('body').style.overflow = 'hidden';
 
         document.addEventListener('keydown', this.escModal, false);
 
@@ -70,11 +60,8 @@ class Modal extends PureComponent {
     }
 
     componentWillUnmount() {
-        const {position} = this.props;
 
-        if (position === 'absolute') {
-            document.querySelector('body').style.overflow = 'visible';
-        }
+        document.querySelector('body').style.overflow = 'visible';
 
         document.removeEventListener('keydown', this.escModal, false);
     }
@@ -108,7 +95,6 @@ class Modal extends PureComponent {
             position,
             footerText,
             heading,
-            height,
             onClose,
             onOpen,
             width,
@@ -117,25 +103,18 @@ class Modal extends PureComponent {
 
         const classList = classNames(
             {
-                'cmds-modal': true,
+                'cmds-modal__inner': true,
                 'is-active': true,
             },
             className
         );
 
         const modalStyle = {
-            height: height ? this.convertPxToRem(height) : 'auto',
             width: width ? this.convertPxToRem(width) : 'auto',
         };
 
-        const overlayStyle = {
-            position,
-        };
-
         return (
-            <div>
-                <div className="cmds-modal__overlay"
-                    style={overlayStyle} />
+            <div className="cmds-modal">
                 <div
                     {...props}
                     aria-label={ariaLabel || heading}
