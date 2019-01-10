@@ -1,26 +1,17 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Modal opens modal with absolute pos for overlay 1`] = `undefined`;
-
-exports[`Modal opens modal without button 1`] = `undefined`;
+exports[`Modal opens modal without button 1`] = `"cmds-modal"`;
 
 exports[`Modal renders correctly 1`] = `
-<div>
-  <div
-    className="cmds-modal__overlay"
-    style={
-      Object {
-        "position": "fixed",
-      }
-    }
-  />
+<div
+  className="cmds-modal"
+>
   <div
     aria-modal="true"
-    className="cmds-modal is-active"
+    className="cmds-modal__inner is-active"
     role="dialog"
     style={
       Object {
-        "height": "auto",
         "width": "auto",
       }
     }
