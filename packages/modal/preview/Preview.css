@@ -7,3 +7,7 @@
 @import '~@cmds/status-badge/dist/component';
 @import '~@cmds/button/dist/component';
 @import '~@cmds/input/dist/component';
+
+p {
+  margin: 20px 0;
+}

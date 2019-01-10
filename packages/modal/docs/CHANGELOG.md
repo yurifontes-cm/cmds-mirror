@@ -1,3 +1,6 @@
+#### 6.0.0 (09 Jan 2019)
+* Update: Remove the height and position props and make the entir modalbox always scrollable.
+
 #### 5.0.2 (21 Dec 2018)
 * Fix: Remove visibility hidden from animations, this was causing autofocus in inputs not to work.
 

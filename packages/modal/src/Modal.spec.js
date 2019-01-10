@@ -31,12 +31,6 @@ describe('Modal', () => {
         expect(wrapper.prop('className')).toMatchSnapshot();
     });
 
-    it('opens modal with absolute pos for overlay', () => {
-        const wrapper = shallow(<Modal position="absolute">Button</Modal>);
-
-        expect(wrapper.prop('className')).toMatchSnapshot();
-    });
-
     it('opens modal with correct heading text', () => {
         const wrapper = mount(<Modal heading="Are you sure you want to skip?">Button</Modal>);
 
