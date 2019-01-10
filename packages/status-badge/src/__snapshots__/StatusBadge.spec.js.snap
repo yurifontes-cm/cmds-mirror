@@ -4,7 +4,7 @@ exports[`StatusBadge should show result and status 1`] = `
 <strong
   className="cmds-status-badge cmds-status-badge--positive cmds-status-badge--empty"
 >
-  <u
+  <t
     cssControlled={true}
     id="example-3"
     isInline={true}
@@ -21,7 +21,7 @@ exports[`StatusBadge should show result and status 1`] = `
     <div>
       Not enough data to compare
     </div>
-  </u>
+  </t>
 </strong>
 `;
 
@@ -29,7 +29,7 @@ exports[`StatusBadge should show status and value 1`] = `
 <strong
   className="cmds-status-badge cmds-status-badge--positive cmds-status-badge--empty"
 >
-  <u
+  <t
     cssControlled={true}
     id="example-2"
     isInline={true}
@@ -46,7 +46,7 @@ exports[`StatusBadge should show status and value 1`] = `
     <div>
       Not enough data to compare
     </div>
-  </u>
+  </t>
 </strong>
 `;
 
@@ -54,7 +54,7 @@ exports[`StatusBadge should show tooltip in specified position 1`] = `
 <strong
   className="cmds-status-badge cmds-status-badge--empty"
 >
-  <u
+  <t
     cssControlled={true}
     id="example-4"
     isInline={true}
@@ -71,7 +71,7 @@ exports[`StatusBadge should show tooltip in specified position 1`] = `
     <div>
       Not enough data to compare
     </div>
-  </u>
+  </t>
 </strong>
 `;
 
@@ -79,7 +79,7 @@ exports[`StatusBadge should work 1`] = `
 <strong
   className="cmds-status-badge cmds-status-badge--empty"
 >
-  <u
+  <t
     cssControlled={true}
     id="example-1"
     isInline={true}
@@ -96,6 +96,6 @@ exports[`StatusBadge should work 1`] = `
     <div>
       Not enough data to compare
     </div>
-  </u>
+  </t>
 </strong>
 `;

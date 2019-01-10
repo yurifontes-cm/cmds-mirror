@@ -151,7 +151,7 @@ exports[`ActivityGauge should render with props 1`] = `
       <div
         className="cmds-activity-gauge__info-wrapper"
       >
-        <u
+        <t
           cssControlled={true}
           id="default-tip"
           isInline={true}
@@ -276,7 +276,7 @@ exports[`ActivityGauge should render with props 1`] = `
               </span>
             </span>
           </dfn>
-        </u>
+        </t>
       </div>
       <svg
         aria-hidden={true}
