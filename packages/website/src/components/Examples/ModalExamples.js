@@ -88,7 +88,7 @@ class ModalExamples extends PureComponent {
                 <CodeBlockExample
                     codeString={`<Button onClick={this.onClose}>Open modal dialog</Button>
 {this.state.isActive && (
-    <Modal actions={actions}
+    <Modal actions={extendedActions}
         heading="Are you sure you want to skip?"
         onClose={this.onClose}
         width="665"
