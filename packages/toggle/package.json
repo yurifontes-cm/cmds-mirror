@@ -10,7 +10,7 @@
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/toggle",
-    "preview": "cd ../.. && npm run preview @cmds/toast react",
+    "preview": "cd ../.. && npm run preview @cmds/toggle react",
     "start": "npm run preview"
   },
   "files": [
