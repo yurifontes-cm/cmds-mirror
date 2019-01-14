@@ -18,15 +18,6 @@ import { Statistic } from './Statistic';
  * it should render in its empty state if value isn't provided
  */
 describe('Statistic', () => {
-    it('should render', () => {
-        const wrapper = mount(
-            <Statistic
-                id="type"
-                label="Type of statistic"
-            />
-        );
-        expect(wrapper).toMatchSnapshot();
-    });
     it('should render with empty state if isEmpty is true', () => {
         const wrapper = mount(
             <Statistic
@@ -44,7 +35,7 @@ describe('Statistic', () => {
                 label="Emails sent"
             />
         );
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.cmds-statistic__value').length).toEqual(1);
     });
     it('should render with supplementary label', () => {
         const wrapper = mount(
@@ -57,7 +48,7 @@ describe('Statistic', () => {
                 value={22}
             />
         );
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.cmds-statistic__label').text()).toEqual('Metric for: Emails sent');
     });
     it('should render with label description', () => {
         const wrapper = mount(
@@ -71,7 +62,7 @@ describe('Statistic', () => {
                 value={22}
             />
         );
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.cmds-statistic__supplementary-label').text()).toEqual('489 emails');
     });
     it('should render with Status badge', () => {
         const wrapper = mount(
@@ -85,6 +76,6 @@ describe('Statistic', () => {
                 value={21}
             />
         );
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.cmds-status-badge').text()).toEqual('positive change–4.0%');
     })
 });

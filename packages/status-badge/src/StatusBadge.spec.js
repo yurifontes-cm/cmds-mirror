@@ -11,41 +11,14 @@ import {StatusBadge} from './StatusBadge';
 */
 
 describe('StatusBadge', () => {
-    it('should work', () => {
+    it('should show result and status and value', () => {
         const testComponent = shallow(
             <StatusBadge
-                id="example-1"
-            />);
-
-        expect(testComponent).toMatchSnapshot();
-    });
-    it('should show status and value', () => {
-        const testComponent = shallow(
-            <StatusBadge
-                id="example-2"
-                status="positive"
-                value={3.5}
-            />);
-
-        expect(testComponent).toMatchSnapshot();
-    });
-    it('should show result and status', () => {
-        const testComponent = shallow(
-            <StatusBadge
-                id="example-3"
+                badgeValue={16.4}
+                id="positive-growth-value"
                 result="growth"
                 status="positive"
             />);
-
-        expect(testComponent).toMatchSnapshot();
-    });
-    it('should show tooltip in specified position', () => {
-        const testComponent = shallow(
-            <StatusBadge
-                id="example-4"
-                tooltipPosition="top-center"
-            />);
-
-        expect(testComponent).toMatchSnapshot();
+        expect(testComponent.find('.cmds-status-badge').text()).toEqual('positive change+16.4%');
     });
 });

@@ -59,16 +59,25 @@ describe('ActivityGauge', () => {
                 heading="Heading text"
             />
         );
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.cmds-activity-gauge__heading').text()).toEqual('Metrics for: Heading text');
     });
-    it('should render with props', () => {
+    it('should render percentage', () => {
+        const wrapper = mount(
+            <ActivityGauge
+                heading="Heading text"
+                valuePercentage={50}
+            />
+        );
+        expect(wrapper.find('.cmds-activity-gauge__info-value').text()).toEqual('50%');
+    });
+    it('should render status badge', () => {
         const wrapper = mount(
             <ActivityGauge
                 comparisonPercentage={40}
                 comparisonValue={160009}
                 periodOfTime="30 days"
                 heading="New subscribers"
-                id="default"
+                id="new-subscribers"
                 statusBadgeResult="reduction"
                 statusBadgeStatus="positive"
                 statusBadgeValue={4.99}
@@ -76,6 +85,24 @@ describe('ActivityGauge', () => {
                 valuePercentage={50}
             />
         );
-        expect(wrapper).toMatchSnapshot();
-    })
+        expect(wrapper.find('.cmds-status-badge').text()).toEqual('positive change–5.0%');
+    });
+    it('should render condensed additional info heading and value', () => {
+        const wrapper = mount(
+            <ActivityGauge
+                comparisonPercentage={40}
+                comparisonValue={160009}
+                periodOfTime="30 days"
+                heading="New subscribers"
+                id="new-subscribers"
+                statusBadgeResult="reduction"
+                statusBadgeStatus="positive"
+                statusBadgeValue={4.99}
+                value={156608}
+                valuePercentage={50}
+            />
+        );
+        expect(wrapper.find('.cmds-activity-gauge__additional-info-condensed .cmds-activity-gauge__additional-info-label').text()).toEqual('Prior 30 days');
+        expect(wrapper.find('.cmds-activity-gauge__additional-info-condensed .cmds-activity-gauge__additional-info-value').text()).toEqual('160,009');
+    });
 });
