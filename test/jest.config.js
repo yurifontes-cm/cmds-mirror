@@ -3,7 +3,7 @@ const cwd = process.cwd();
 module.exports = {
     rootDir: cwd,
     testURL: 'http://localhost',
-    testEnvironment: 'node',
+    testEnvironment: 'jsdom',
     globals: {
         window: true,
         page: true,
