@@ -1,9 +1,9 @@
 {
   "name": "@cmds/tooltip",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "description": "",
   "main": "dist",
- "typings": "dist/index.d.ts",
+  "typings": "dist/index.d.ts",
   "scripts": {
     "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
@@ -33,6 +33,5 @@
   "peerDependencies": {
     "react": ">=16.3.2"
   },
-  "devDependencies": {
-  }
+  "devDependencies": {}
 }
