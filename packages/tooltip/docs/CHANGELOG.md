@@ -1,3 +1,6 @@
+#### 2.2.3 (14 Jan 2018)
+* Fix: Component re-render styles on prop change.
+
 #### 2.2.2 (21 Dec 2018)
 * Fix: Refactor component.
 
