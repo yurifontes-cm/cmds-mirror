@@ -202,14 +202,14 @@ module.exports = function (env = 'dev') {
                 {
                     exclude: [/dist/, /node_modules\/(?!(@cm-utils)\/).*/],
                     loader: 'babel-loader',
-                    test: /\.jsx?$/,
+                    test: /\.(t|j)sx?$/,
                 },
                 {
                     test: /\.md$/,
                     use: 'raw-loader',
                 },
                 {
-                    loader: 'url-loader?limit=2097152', //2MB file limit
+                    loader: 'url-loader?limit=2097152', // 2MB file limit
                     test: /\.(gif|png|jpg)$/,
                 },
                 {

@@ -4,6 +4,8 @@ const docGen = require('react-docgen');
 const babel = require('babel-core');
 const makeBabelOptions = require('babylon-options');
 
+const babelParser = require('@babel/parser');
+
 const packages = fs.readdirSync('..').map(key => {
     // If not dir or if dir has no package.json, leave
     if (!fs.statSync(path.resolve('..', key)).isDirectory()) {
@@ -25,8 +27,9 @@ const packages = fs.readdirSync('..').map(key => {
     const menuName = packageFile['cmds:menuname'] || name;
     const {version} = packageFile;
     // if any @cmds peer dependencies are declared, we'll include these in documentation
-    const cssDependencies = packageFile.peerDependencies ? Object.keys(packageFile.peerDependencies)
-        .filter(dependency => dependency.includes('@cmds')) : null;
+    const cssDependencies = packageFile.peerDependencies
+        ? Object.keys(packageFile.peerDependencies).filter(dependency => dependency.includes('@cmds'))
+        : null;
     const folderName = key;
     const docPath = path.resolve(__dirname, '../../packages/', key, 'docs');
     const sources = path.join(docPath, 'sources.js');
@@ -42,9 +45,14 @@ const packages = fs.readdirSync('..').map(key => {
             babelrc: false,
             parserOpts: makeBabelOptions({
                 stage: 0,
-                plugins: ['jsx'],
-            }),
+                plugins: ['typescript', 'jsx']
+            })
         }).code;
+
+        // const transformed = babelParser.parse(code, {
+        //     sourceType: 'module',
+        //     plugins: ['typescript', 'jsx', 'classProperties']
+        // });
 
         const changelogData = changelog ? fs.readFileSync(changelogFile).toString() : '';
 
@@ -54,7 +62,7 @@ const packages = fs.readdirSync('..').map(key => {
             folderName,
             changelog,
             changelogData,
-            version,
+            version
         });
     });
 
