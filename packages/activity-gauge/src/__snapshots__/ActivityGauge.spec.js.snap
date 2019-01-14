@@ -241,13 +241,13 @@ exports[`ActivityGauge should render with props 1`] = `
                     />
                     156,608
                   </div>
-                  <l
+                  <t
                     spacing="small"
                   >
                     <div
                       className="cmds-divider cmds-divider--spacing-small"
                     />
-                  </l>
+                  </t>
                   <div
                     className="cmds-activity-gauge__additional-info-condensed"
                   >
