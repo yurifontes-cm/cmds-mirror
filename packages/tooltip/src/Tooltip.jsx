@@ -55,6 +55,10 @@ class Tooltip extends PureComponent {
          */
         children: PropTypes.node.isRequired,
         /**
+         * Allows you to extend the classes of the component.
+         */
+        className: PropTypes.string,
+        /**
          * Determines if the tooltip is controlled by CSS on hover. Set to `{false}` and use the `isActive` prop to make the tooltip either
          * always visible, or always hidden.
          */
@@ -104,17 +108,6 @@ class Tooltip extends PureComponent {
         cssControlled: true,
         isInline: true,
         position: 'bottom-center',
-    }
-
-    constructor(props) {
-        super(props);
-
-        const {
-            cssControlled,
-            isActive,
-            offset,
-            position,
-        } = props;
     }
 
     convertPxToRem = pxVal => {
