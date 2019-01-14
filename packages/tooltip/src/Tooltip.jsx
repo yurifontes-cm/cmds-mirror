@@ -115,13 +115,6 @@ class Tooltip extends PureComponent {
             offset,
             position,
         } = props;
-
-        this.tooltipVisibilityStyle = generateTooltipVisibilityStyle({
-            cssControlled,
-            isActive,
-            offset,
-            position,
-        });
     }
 
     convertPxToRem = pxVal => {
@@ -132,11 +125,21 @@ class Tooltip extends PureComponent {
         const {
             children,
             className,
+            cssControlled,
             id,
+            isActive,
             isInline,
+            offset,
             position,
             width,
         } = this.props;
+
+        this.tooltipVisibilityStyle = generateTooltipVisibilityStyle({
+            cssControlled,
+            isActive,
+            offset,
+            position,
+        });
 
         const childrenArray = React.Children.toArray(this.props.children);
 

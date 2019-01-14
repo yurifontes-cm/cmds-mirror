@@ -2,11 +2,36 @@ import React, { Component } from 'react';
 import { ReactPreviewApp } from '@cm-utils/react-preview-app';
 import './Preview.css';
 import '@cm-utils/react-preview-app/dist/component.css';
-import { Tooltip } from '../src/tooltip';
+import {Tooltip} from '../src/tooltip';
+import {Button} from '@cmds/button';
 
 class Preview extends Component {
     render() {
         return <ReactPreviewApp examples={examples} />;
+    }
+}
+
+class TooltipContainer extends Component {
+    constructor() {
+        super();
+        this.state = {
+            isActive: true
+        };
+    }
+
+    onClick = () => {
+        console.log('toggled!');
+        this.setState((state, props) => ({ isActive: !state.isActive }));
+    };
+
+    render() {
+        const { children: render } = this.props;
+        const { isActive } = this.state;
+
+        return render({
+            isActive,
+            onClick: this.onClick
+        });
     }
 }
 
@@ -55,15 +80,47 @@ const tooltipAlwaysVisible = () => (
             margin: '5rem 18rem',
             padding: '1rem',
             width: '350px'
-        }}>
-        <Tooltip cssControlled={false}
-id="visible-tip"
-isActive={true}
-isInline={false}>
+        }}
+    >
+        <Tooltip
+            cssControlled={false}
+            id="visible-tip"
+            isActive={true}
+            isInline={false}
+        >
             <p>The Maine</p>
             <span>Lovely Little Lonely</span>
         </Tooltip>
     </div>
+);
+
+const tooltipAlwaysVisibleToggle = () => (
+    <TooltipContainer>
+        {({ isActive, onClick }) => (
+            <div>
+                <div
+                    style={{
+                        backgroundColor: 'teal',
+                        color: 'white',
+                        margin: '5rem 18rem',
+                        padding: '1rem',
+                        width: '350px'
+                    }}
+                >
+                    <Tooltip
+                        cssControlled={false}
+                        id="visible-tip-toggle"
+                        isActive={isActive}
+                        isInline={false}
+                    >
+                        <p>The Maine</p>
+                        <span>Lovely Little Lonely</span>
+                    </Tooltip>
+                </div>
+                <Button onClick={onClick}>hide the tooltip</Button>
+            </div>
+        )}
+    </TooltipContainer>
 );
 
 const tooltipAlwaysHidden = () => (
@@ -445,6 +502,10 @@ const examples = [
     {
         name: 'Tooltip always visible',
         component: tooltipAlwaysVisible
+    },
+    {
+        name: 'Tooltip always visible with toggle',
+        component: tooltipAlwaysVisibleToggle
     },
     {
         name: 'Tooltip always hidden',
