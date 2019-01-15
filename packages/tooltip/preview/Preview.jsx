@@ -4,6 +4,7 @@ import './Preview.css';
 import '@cm-utils/react-preview-app/dist/component.css';
 import {Tooltip} from '../src/tooltip';
 import {Button} from '@cmds/button';
+import {Input} from '@cmds/input';
 
 class Preview extends Component {
     render() {
@@ -113,7 +114,7 @@ const tooltipAlwaysVisibleToggle = () => (
                         isActive={isActive}
                         isInline={false}
                     >
-                        <p>The Maine</p>
+                        <Input label="Band name" />
                         <span>Lovely Little Lonely</span>
                     </Tooltip>
                 </div>

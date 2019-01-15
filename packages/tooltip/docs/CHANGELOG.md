@@ -1,3 +1,6 @@
+#### 2.2.4 (15 Jan 2018)
+* Fix: Apply conditional for `tabIndex` based on `cssControlled` property.
+
 #### 2.2.3 (14 Jan 2018)
 * Fix: Component re-render styles on prop change.
 
