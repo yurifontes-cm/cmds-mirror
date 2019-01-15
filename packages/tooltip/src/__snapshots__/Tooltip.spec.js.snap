@@ -64,7 +64,6 @@ exports[`Tooltip should not show when \`cssControlled\` property and \`isActive\
       aria-describedby="test-4-tip"
       className="cmds-tooltip__trigger"
       key=".0"
-      tabIndex="0"
     >
       <p>
         Target
@@ -116,7 +115,6 @@ exports[`Tooltip should not show when \`cssControlled\` property is set to \`fal
       aria-describedby="test-3-tip"
       className="cmds-tooltip__trigger"
       key=".0"
-      tabIndex="0"
     >
       <p>
         Target
@@ -649,7 +647,6 @@ exports[`Tooltip should show when \`cssControlled\` property is set to \`false\`
       aria-describedby="test-5-tip"
       className="cmds-tooltip__trigger"
       key=".0"
-      tabIndex="0"
     >
       <p>
         Target
