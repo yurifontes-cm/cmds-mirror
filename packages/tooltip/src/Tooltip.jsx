@@ -147,6 +147,8 @@ class Tooltip extends PureComponent {
 
         const Tag = isInline ? 'span' : 'div';
 
+        const tabIndex = (cssControlled && !isActive) && '0';
+
         return (
             <dfn className={classList}>
                 {React.Children.map(children, (child, i) => {
@@ -154,7 +156,7 @@ class Tooltip extends PureComponent {
                         return (
                             <Tag aria-describedby={id}
                                 className="cmds-tooltip__trigger"
-                                tabIndex="0"
+                                tabIndex={tabIndex}
                             >
                                 {child}
                             </Tag>
