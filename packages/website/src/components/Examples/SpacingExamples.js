@@ -6,9 +6,9 @@ import {Feedback} from '~components/Feedback';
 import {CodeBlock} from '~components/CodeBlock';
 
 const SpacingExamples = () => (
-    <div class="doc-o-content">
-        <div class="doc-o-container">
-            <h1 class="doc-h1">
+    <div className="doc-o-content">
+        <div className="doc-o-container">
+            <h1 className="doc-h1">
                 Spacing
                 <span className="c-component-version">0.2.0</span>
             </h1>
@@ -23,7 +23,7 @@ const SpacingExamples = () => (
                     >Visit legacy Spacing documentation</Button>
                 </p>
             </Banner>
-            <div class="c-section--description">
+            <div className="c-section--description">
                 <p>
                     Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside
                     spacing to its children.
@@ -31,7 +31,7 @@ const SpacingExamples = () => (
                 <p>
                     Spacing comes with two properties, <code>size</code> and <code>type</code>.
                 </p>
-                <h3 class="doc-h3">Size values</h3>
+                <h3 className="doc-h3">Size values</h3>
                 <ul>
                     <li><code>tiny</code></li>
                     <li><code>small</code></li>
@@ -39,7 +39,7 @@ const SpacingExamples = () => (
                     <li><code>large</code></li>
                     <li><code>x-large</code></li>
                 </ul>
-                <h3 class="doc-h3">Type values</h3>
+                <h3 className="doc-h3">Type values</h3>
                 <ul>
                     <li><code>inside</code></li>
                     <li><code>inside-horizontal</code></li>
@@ -50,21 +50,22 @@ const SpacingExamples = () => (
                 <p>If no size or type is specified, <code>size="base"</code> and <code>type="inside"</code> will be applied.</p>
             </div>
         </div>
-        <div class="doc-c-example">
-            <div class="doc-o-container">
-                <h3 class="doc-h3">Default example</h3>
+        <div className="doc-c-example">
+            <div className="doc-o-container">
+                <h3 className="doc-h3">Default example</h3>
             </div>
-            <div class="doc-c-bg-grey-box">
+            <div className="doc-c-bg-grey-box">
                 <Spacing>
                     Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.
                 </Spacing>
             </div>
         </div>
-        <div class="doc-o-container c-section--description">
-            <h2 class="doc-h2">Inside spacing</h2>
-            <h3 class="doc-h3">Usage</h3>
+        <div className="doc-o-container c-section--description">
+            <h2 className="doc-h2">Inside spacing</h2>
+            <h3 className="doc-h3">Usage</h3>
             <p>Applies spacing inside content. Use <code>type="inside"</code> and the desired <code>size</code> value.</p>
-            <Spacing size="large" type="outside">
+            <Spacing size="large"
+type="outside">
                 <CodeBlock>
                     {`<Spacing type="inside">
     inside spacing
@@ -72,9 +73,9 @@ const SpacingExamples = () => (
                 </CodeBlock>
             </Spacing>
         </div>
-        <div class="doc-c-example">
-            <div class="doc-o-container">
-                <h3 class="doc-h3">Examples</h3>
+        <div className="doc-c-example">
+            <div className="doc-o-container">
+                <h3 className="doc-h3">Examples</h3>
             </div>
             <div className="doc-o-container doc-o-container--wider cmds-spacing--children-base">
                 <div className="doc-c-bg-grey-box">
@@ -104,11 +105,12 @@ const SpacingExamples = () => (
                 </div>
             </div>
         </div>
-        <div class="doc-o-container c-section--description">
-            <h2 class="doc-h2">Inside horizontal spacing</h2>
-            <h3 class="doc-h3">Usage</h3>
+        <div className="doc-o-container c-section--description">
+            <h2 className="doc-h2">Inside horizontal spacing</h2>
+            <h3 className="doc-h3">Usage</h3>
             <p>Applies inside spacing horizontally only. Use <code>type="inside-horizontal"</code> and the desired <code>size</code> value.</p>
-            <Spacing size="large" type="outside">
+            <Spacing size="large"
+type="outside">
                 <CodeBlock>
                     {`<Spacing type="inside-horizontal">
     inside horizontal spacing
@@ -116,43 +118,49 @@ const SpacingExamples = () => (
                 </CodeBlock>
             </Spacing>
         </div>
-        <div class="doc-c-example">
-            <div class="doc-o-container">
-                <h3 class="doc-h3">Examples</h3>
+        <div className="doc-c-example">
+            <div className="doc-o-container">
+                <h3 className="doc-h3">Examples</h3>
             </div>
             <div className="doc-o-container doc-o-container--wider cmds-spacing--children-base">
                 <div className="doc-c-bg-grey-box">
-                    <Spacing size="tiny" type="inside-horizontal">
+                    <Spacing size="tiny"
+type="inside-horizontal">
                         <div className="doc-c-bg-white">tiny</div>
                     </Spacing>
                 </div>
                 <div className="doc-c-bg-grey-box">
-                    <Spacing size="small" type="inside-horizontal">
+                    <Spacing size="small"
+type="inside-horizontal">
                         <div className="doc-c-bg-white">small</div>
                     </Spacing>
                 </div>
                 <div className="doc-c-bg-grey-box">
-                    <Spacing size="base" type="inside-horizontal">
+                    <Spacing size="base"
+type="inside-horizontal">
                         <div className="doc-c-bg-white">base</div>
                     </Spacing>
                 </div>
                 <div className="doc-c-bg-grey-box">
-                    <Spacing size="large" type="inside-horizontal">
+                    <Spacing size="large"
+type="inside-horizontal">
                         <div className="doc-c-bg-white">large</div>
                     </Spacing>
                 </div>
                 <div className="x-large doc-c-bg-grey-box">
-                    <Spacing size="x-large" type="inside-horizontal">
+                    <Spacing size="x-large"
+type="inside-horizontal">
                         <div className="doc-c-bg-white">x-large</div>
                     </Spacing>
                 </div>
             </div>
         </div>
-        <div class="doc-o-container c-section--description">
-            <h2 class="doc-h2">Inside vertical spacing</h2>
-            <h3 class="doc-h3">Usage</h3>
+        <div className="doc-o-container c-section--description">
+            <h2 className="doc-h2">Inside vertical spacing</h2>
+            <h3 className="doc-h3">Usage</h3>
             <p>Applies inside spacing vertically only. Use <code>type="inside-vertical"</code> and the desired <code>size</code> value.</p>
-            <Spacing size="large" type="outside">
+            <Spacing size="large"
+type="outside">
                 <CodeBlock>
                     {`<Spacing type="inside-vertical">
     inside vertical spacing
@@ -160,44 +168,50 @@ const SpacingExamples = () => (
                 </CodeBlock>
             </Spacing>
         </div>
-        <div class="doc-c-example">
-            <div class="doc-o-container">
-                <h3 class="doc-h3">Examples</h3>
+        <div className="doc-c-example">
+            <div className="doc-o-container">
+                <h3 className="doc-h3">Examples</h3>
             </div>
             <div className="doc-o-container doc-o-container--wider cmds-spacing--children-base">
                 <div className="doc-c-bg-grey-box">
-                    <Spacing size="tiny" type="inside-vertical">
+                    <Spacing size="tiny"
+type="inside-vertical">
                         <div className="doc-c-bg-white">tiny</div>
                     </Spacing>
                 </div>
                 <div className="doc-c-bg-grey-box">
-                    <Spacing size="small" type="inside-vertical">
+                    <Spacing size="small"
+type="inside-vertical">
                         <div className="doc-c-bg-white">small</div>
                     </Spacing>
                 </div>
                 <div className="doc-c-bg-grey-box">
-                    <Spacing size="base" type="inside-vertical">
+                    <Spacing size="base"
+type="inside-vertical">
                         <div className="doc-c-bg-white">base</div>
                     </Spacing>
                 </div>
                 <div className="doc-c-bg-grey-box">
-                    <Spacing size="large" type="inside-vertical">
+                    <Spacing size="large"
+type="inside-vertical">
                         <div className="doc-c-bg-white">large</div>
                     </Spacing>
                 </div>
                 <div className="x-large doc-c-bg-grey-box">
-                    <Spacing size="x-large" type="inside-vertical">
+                    <Spacing size="x-large"
+type="inside-vertical">
                         <div className="doc-c-bg-white">x-large</div>
                     </Spacing>
                 </div>
             </div>
         </div>
-        <div class="doc-o-container c-section--description">
-            <h2 class="doc-h2">Outside spacing</h2>
-            <h3 class="doc-h3">Usage</h3>
+        <div className="doc-o-container c-section--description">
+            <h2 className="doc-h2">Outside spacing</h2>
+            <h3 className="doc-h3">Usage</h3>
             <p>Use <code>type="outside"</code> and the desired <code>size</code> value. Outside spacing applies to the bottom of the
             content.</p>
-            <Spacing size="large" type="outside">
+            <Spacing size="large"
+type="outside">
                 <CodeBlock>
                     {`<Spacing type="outside">
     outside spacing
@@ -205,68 +219,79 @@ const SpacingExamples = () => (
                 </CodeBlock>
             </Spacing>
         </div>
-        <div class="doc-c-example">
-            <div class="doc-o-container c-section--description">
-                <h3 class="doc-h3">Examples</h3>
+        <div className="doc-c-example">
+            <div className="doc-o-container c-section--description">
+                <h3 className="doc-h3">Examples</h3>
             </div>
             <div className="doc-o-container doc-o-container--wider">
-                <Spacing size="tiny" type="outside">
+                <Spacing size="tiny"
+type="outside">
                     <div className="doc-c-bg-grey-box">
                         tiny
                     </div>
                 </Spacing>
-                <Spacing size="tiny" type="outside">
+                <Spacing size="tiny"
+type="outside">
                     <div className="doc-c-bg-grey-box">
                         tiny
                     </div>
                 </Spacing>
-                <Spacing size="small" type="outside">
+                <Spacing size="small"
+type="outside">
                     <div className="doc-c-bg-grey-box">
                         small
                     </div>
                 </Spacing>
-                <Spacing size="small" type="outside">
+                <Spacing size="small"
+type="outside">
                     <div className="doc-c-bg-grey-box">
                         small
                     </div>
                 </Spacing>
-                <Spacing size="base" type="outside">
+                <Spacing size="base"
+type="outside">
                     <div className="doc-c-bg-grey-box">
                         base
                     </div>
                 </Spacing>
-                <Spacing size="base" type="outside">
+                <Spacing size="base"
+type="outside">
                     <div className="doc-c-bg-grey-box">
                         base
                     </div>
                 </Spacing>
-                <Spacing size="large" type="outside">
+                <Spacing size="large"
+type="outside">
                     <div className="doc-c-bg-grey-box">
                         large
                     </div>
                 </Spacing>
-                <Spacing size="large" type="outside">
+                <Spacing size="large"
+type="outside">
                     <div className="doc-c-bg-grey-box">
                         large
                     </div>
                 </Spacing>
-                <Spacing size="x-large" type="outside">
+                <Spacing size="x-large"
+type="outside">
                     <div className="x-large doc-c-bg-grey-box">
                         x-large
                     </div>
                 </Spacing>
-                <Spacing size="x-large" type="outside">
+                <Spacing size="x-large"
+type="outside">
                     <div className="x-large doc-c-bg-grey-box">
                         x-large
                     </div>
                 </Spacing>
             </div>
         </div>
-        <div class="doc-o-container c-section--description">
-            <h2 class="doc-h2">Children spacing</h2>
-            <h3 class="doc-h3">Usage</h3>
+        <div className="doc-o-container c-section--description">
+            <h2 className="doc-h2">Children spacing</h2>
+            <h3 className="doc-h3">Usage</h3>
             <p>Use <code>type="children"</code> and the desired <code>size</code> value. Applies outside spacing to child elements.</p>
-            <Spacing size="large" type="outside">
+            <Spacing size="large"
+type="outside">
                 <CodeBlock>
                     {`<Spacing type="children">
     <div>children spacing</div>
@@ -276,13 +301,14 @@ const SpacingExamples = () => (
                 </CodeBlock>
             </Spacing>
         </div>
-        <div class="doc-c-example">
-            <div class="doc-o-container">
-                <h3 class="doc-h3">Examples</h3>
+        <div className="doc-c-example">
+            <div className="doc-o-container">
+                <h3 className="doc-h3">Examples</h3>
             </div>
             <div className="doc-o-container doc-o-container--wider">
-                <h3 class="doc-h3">Tiny</h3>
-                <Spacing size="tiny" type="children">
+                <h3 className="doc-h3">Tiny</h3>
+                <Spacing size="tiny"
+type="children">
                     <div className="doc-c-bg-grey-box">
                         children tiny spacing
                     </div>
@@ -293,8 +319,9 @@ const SpacingExamples = () => (
                         children tiny spacing
                     </div>
                 </Spacing>
-                <h3 class="doc-h3">Small</h3>
-                <Spacing size="small" type="children">
+                <h3 className="doc-h3">Small</h3>
+                <Spacing size="small"
+type="children">
                     <div className="doc-c-bg-grey-box">
                         children small spacing
                     </div>
@@ -305,8 +332,9 @@ const SpacingExamples = () => (
                         children small spacing
                     </div>
                 </Spacing>
-                <h3 class="doc-h3">Base</h3>
-                <Spacing size="base" type="children">
+                <h3 className="doc-h3">Base</h3>
+                <Spacing size="base"
+type="children">
                     <div className="doc-c-bg-grey-box">
                         children base spacing
                     </div>
@@ -317,8 +345,9 @@ const SpacingExamples = () => (
                         children base spacing
                     </div>
                 </Spacing>
-                <h3 class="doc-h3">Large</h3>
-                <Spacing size="large" type="children">
+                <h3 className="doc-h3">Large</h3>
+                <Spacing size="large"
+type="children">
                     <div className="doc-c-bg-grey-box">
                         children large spacing
                     </div>
@@ -329,8 +358,9 @@ const SpacingExamples = () => (
                         children large spacing
                     </div>
                 </Spacing>
-                <h3 class="doc-h3">Extra large</h3>
-                <Spacing size="x-large" type="children">
+                <h3 className="doc-h3">Extra large</h3>
+                <Spacing size="x-large"
+type="children">
                     <div className="doc-c-bg-grey-box">
                         children x-large spacing
                     </div>
@@ -343,33 +373,33 @@ const SpacingExamples = () => (
                 </Spacing>
             </div>
         </div>
-        <div class="c-section c-section--instructions cmds-spacing--auto-large">
-            <h2 class="cmds-heading-headline--large">Instructions for usage</h2>
-            <div class="c-tag">
-                <label class="c-tag-label">Install: </label>
+        <div className="c-section c-section--instructions cmds-spacing--auto-large">
+            <h2 className="cmds-heading-headline--large">Instructions for usage</h2>
+            <div className="c-tag">
+                <label className="c-tag-label">Install: </label>
                 <code>npm install @cmds/spacing</code></div>
-            <div class="c-tag">
-                <label class="c-tag-label">Source: </label>
-                <a class="c-tag-link" href="https://git.campmon.com/CMDS/cmds/tree/master/packages/drop-menu">Github</a></div>
-            <div class="c-imports">
-                <div class="c-tag">
-                    <label class="c-tag-label">React: </label>
+            <div className="c-tag">
+                <label className="c-tag-label">Source: </label>
+                <a className="c-tag-link" href="https://git.campmon.com/CMDS/cmds/tree/master/packages/drop-menu">Github</a></div>
+            <div className="c-imports">
+                <div className="c-tag">
+                    <label className="c-tag-label">React: </label>
                 </div>
-                <div class="cmds-spacing--auto">
+                <div className="cmds-spacing--auto">
                     <CodeBlock>
 {`import React from 'react';
 import {Spacing} from '@cmds/spacing';`}
                     </CodeBlock>
-                    <div class="c-tag"><label class="c-tag-label">SASS: </label></div>
-                    <div class="cmds-spacing--auto">
+                    <div className="c-tag"><label className="c-tag-label">SASS: </label></div>
+                    <div className="cmds-spacing--auto">
                         <CodeBlock>
-{`@import '~@cmds/drop-menu/dist/component';`}
+{`@import '~@cmds/spacing/dist/component';`}
                         </CodeBlock>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="doc-o-container cmds-spacing--outer-4x-large">
+        <div className="doc-o-container cmds-spacing--outer-4x-large">
             <Feedback componentName="Spacing" />
         </div>
     </div>
