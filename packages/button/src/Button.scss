@@ -367,7 +367,8 @@ $cmds-button-icon-margin: 12;
 .cmds-button__loading-wrapper {
     position: absolute;
     left: 50%; // [1]
-    transform: translateX(-50%); // [1]
+    top: 50%;
+    transform: translate(-50%, -50%); // [1]
 }
 
 .cmds-button.is-loading .cmds-button__text-wrapper {
