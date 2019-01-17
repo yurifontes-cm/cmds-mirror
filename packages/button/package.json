@@ -1,9 +1,9 @@
 {
   "name": "@cmds/button",
-  "version": "6.4.2",
+  "version": "6.4.3",
   "description": "",
   "main": "dist",
- "typings": "dist/index.d.ts",
+  "typings": "dist/index.d.ts",
   "scripts": {
     "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
