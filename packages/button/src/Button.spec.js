@@ -40,18 +40,6 @@ describe('Button component', () => {
         expect(wrapper.find('.cmds-button--icon-only').length).toEqual(0);
     });
 
-    it('should only render appearance types we have predefined', () => {
-        const wrapper = shallow(
-            <Button appearance="clown"
-                id="button"
-            >
-                Button
-            </Button>
-        );
-
-        expect(wrapper.find('.cmds-button--clown').length).toEqual(0);
-    });
-
     it('should render `cmds-button--primary` class', () => {
         const wrapper = shallow(
             <Button appearance="primary"

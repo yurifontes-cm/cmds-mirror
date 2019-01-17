@@ -52,6 +52,7 @@ describe('Radio', () => {
                 isInvalid={true}
             />
         );
+
         expect(wrapper.find('.cmds-radio-help-text--error').length).toEqual(0);
         expect(invalidWrapper.find('.cmds-radio-help-text--error').length).toEqual(1);
         expect(invalidWrapper.find('.cmds-radio-help-text--error').text()).toEqual('its an error!');
@@ -91,7 +92,7 @@ describe('Radio', () => {
         );
 
         expect(wrapper.find('.qa-input-songs_1').props().disabled).toEqual(true);
-        expect(wrapper.find('.qa-input-songs_2').props().disabled).toEqual(undefined);
+        expect(wrapper.find('.qa-input-songs_2').props().disabled).toEqual(false);
     });
 
     it('should accept the checked attribute', () => {

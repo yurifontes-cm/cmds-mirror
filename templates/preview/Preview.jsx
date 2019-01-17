@@ -1,7 +1,9 @@
-import React, { Component } from 'react';
-import { ReactPreviewApp } from '@cm-utils/react-preview-app';
+import React, {Component} from 'react';
+import {ReactPreviewApp} from '@cm-utils/react-preview-app';
 import './Preview.css';
 import '@cm-utils/react-preview-app/dist/component.css';
+
+import {examples} from './PreviewExamples';
 
 class Preview extends Component {
     render() {
@@ -9,13 +11,4 @@ class Preview extends Component {
     }
 }
 
-const MyWorkingComponent = () => <div>This definitely works</div>;
-
-const examples = [
-    {
-        name: 'It might work',
-        component: MyWorkingComponent
-    }
-];
-
-export { Preview };
+export {Preview};

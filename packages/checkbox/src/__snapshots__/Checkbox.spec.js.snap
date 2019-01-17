@@ -2,9 +2,13 @@
 
 exports[`Checkbox should render 1`] = `
 <Checkbox
+  disabled={false}
   hideLabel={false}
   id="book-copy"
+  isInvalid={false}
   label="Please send me a copy of the book"
+  required={false}
+  showRequiredStar={false}
 >
   <div
     className="cmds-checkbox"
@@ -13,10 +17,11 @@ exports[`Checkbox should render 1`] = `
       className="cmds-checkbox__inner"
     >
       <input
-        aria-describedby={null}
-        aria-invalid={null}
+        aria-required={false}
         className="cmds-checkbox-control qa-input-book-copy"
+        disabled={false}
         id="book-copy"
+        required={false}
         type="checkbox"
       />
       <label

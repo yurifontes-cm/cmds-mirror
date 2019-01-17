@@ -114,15 +114,4 @@ describe('EditInline', () => {
 
         expect(wrapper.find('.qa-input-editable-quality').length).toEqual(1);
     });
-
-    it('should only accept types we have predefined', () => {
-        const wrapper = shallow(<EditInline editButtonText="Rename"
-            id="typetest"
-            isEditable={true}
-            textValue={'bob'}
-            type="number" />);
-
-        expect(wrapper.find('input[type="number"]').length).toEqual(0);
-        expect(wrapper.find('input[type="text"]').length).toEqual(1);
-    });
 });

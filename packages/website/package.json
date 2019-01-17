@@ -19,6 +19,7 @@
   "license": "ISC",
   "dependencies": {
     "@babel/parser": "^7.2.3",
+    "@babel/types": "^7.2.2",
     "@cm-utils/polyfills": "^3.0.1",
     "@cm-utils/react-toggle-active": "^2.0.0",
     "@cmds/activity-gauge": "^2.1.0",
@@ -71,7 +72,6 @@
     "@cm-tools/build-scripts": "^7.0.1",
     "@cm-tools/lint-scripts": "^3.0.2",
     "@cm-tools/package-audit": "^1.0.0",
-    "babylon-options": "^2.0.1",
     "preload-webpack-plugin": "^2.3.0",
     "prerender-loader": "^1.0.0",
     "raw-loader": "^0.5.1",

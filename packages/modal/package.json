@@ -18,7 +18,7 @@
   ],
   "cmds:component": "modal",
   "cmds:menuname": "Modal",
-  "webpack:entry": "src/index.js",
+  "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
     "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"

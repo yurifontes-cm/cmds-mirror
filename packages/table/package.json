@@ -5,7 +5,7 @@
   "main": "dist",
  "typings": "dist/index.d.ts",
   "scripts": {
-      "define": "tsc",
+    "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
@@ -18,7 +18,7 @@
   ],
   "cmds:component": "table",
   "cmds:menuname": "Table",
-  "webpack:entry": "src/index.js",
+  "webpack:entry": "src/index.ts",
   "publishConfig": {
     "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
   },

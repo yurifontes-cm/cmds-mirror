@@ -15,7 +15,7 @@ exports[`Modal renders correctly 1`] = `
         "width": "auto",
       }
     }
-    tabIndex="0"
+    tabIndex={0}
   >
     <header
       className="cmds-modal__header"

@@ -24,7 +24,6 @@ exports[`Tabs should render correctly 1`] = `
           className="cmds-tabs__input cmds-g-visuallyhidden"
           id="input-active"
           name="Subscribers"
-          tabIndex=""
           type="radio"
         />
         <label
@@ -52,7 +51,7 @@ exports[`Tabs should render correctly 1`] = `
           className="cmds-tabs__input cmds-g-visuallyhidden"
           id="input-unsubscribed"
           name="Subscribers"
-          tabIndex="-1"
+          tabIndex={-1}
           type="radio"
         />
         <label
@@ -80,7 +79,7 @@ exports[`Tabs should render correctly 1`] = `
           className="cmds-tabs__input cmds-g-visuallyhidden"
           id="input-bounced"
           name="Subscribers"
-          tabIndex="-1"
+          tabIndex={-1}
           type="radio"
         />
         <label
@@ -108,7 +107,7 @@ exports[`Tabs should render correctly 1`] = `
           className="cmds-tabs__input cmds-g-visuallyhidden"
           id="input-deleted"
           name="Subscribers"
-          tabIndex="-1"
+          tabIndex={-1}
           type="radio"
         />
         <label
@@ -135,7 +134,7 @@ exports[`Tabs should render correctly 1`] = `
         className="cmds-tabs__panel"
         id="tab-active"
         role="tabpanel"
-        tabIndex="0"
+        tabIndex={0}
       >
         Active subscribers
       </div>

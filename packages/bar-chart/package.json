@@ -3,7 +3,7 @@
   "version": "2.1.0",
   "description": "",
   "main": "dist",
- "typings": "dist/index.d.ts",
+  "typings": "dist/index.d.ts",
   "scripts": {
     "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
@@ -18,7 +18,7 @@
   ],
   "cmds:component": "bar-chart",
   "cmds:menuname": "BarChart",
-  "webpack:entry": "src/index.js",
+  "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
     "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"

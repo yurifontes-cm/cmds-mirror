@@ -1,7 +1,7 @@
 import {mount} from 'enzyme';
 import React, {Component} from 'react';
 import {CmHeader} from './CmHeader';
-import {memberNavigationLinks} from './CMHeader.links';
+import {memberNavigationLinks} from './CmHeader.paths';
 
 describe('CMHeader', () => {
     const CmHeaderWithData = data => {

@@ -3,10 +3,15 @@
 exports[`InputSelect render with placeholder 1`] = `
 <InputSelect
   defaultValue=""
+  disabled={false}
   id="test"
+  isFocused={false}
+  isInvalid={false}
   label="Hello, is it me you're looking for?"
   maxLength={255}
   noop="yep"
+  onInputChange={[Function]}
+  onSelectChange={[Function]}
   placeholderText="You should write something"
 >
   <div
@@ -24,12 +29,15 @@ exports[`InputSelect render with placeholder 1`] = `
         className="cmds-input-select__inner"
       >
         <t
+          disabled={false}
           errorBlock={false}
           hideLabel={true}
           id="test-input"
+          isInvalid={false}
           label="label"
           maxLength={255}
           noop="yep"
+          onChange={[Function]}
           placeholder="You should write something"
           showRequiredStar={false}
           type="text"
@@ -48,9 +56,11 @@ exports[`InputSelect render with placeholder 1`] = `
               aria-describedby={null}
               aria-invalid={null}
               className="cmds-input qa-input-test-input"
+              disabled={false}
               id="test-input"
               maxLength={255}
               noop="yep"
+              onChange={[Function]}
               placeholder="You should write something"
               type="text"
             />
@@ -67,7 +77,9 @@ exports[`InputSelect render with placeholder 1`] = `
           hasPlaceholder={true}
           hideLabel={true}
           id="test-select"
+          isInvalid={false}
           label="label"
+          onChange={[Function]}
           placeholderText="Select..."
           showRequiredStar={false}
         >
@@ -85,10 +97,12 @@ exports[`InputSelect render with placeholder 1`] = `
               className="cmds-select"
             >
               <select
+                aria-invalid={false}
                 className="cmds-select__control qa-select-test-select"
                 defaultValue=""
                 disabled={false}
                 id="test-select"
+                onChange={[Function]}
               >
                 <option
                   disabled={true}

@@ -7,7 +7,6 @@ exports[`Select should render correctly 1`] = `
   hasPlaceholder={true}
   hideLabel={false}
   id="yep"
-  label="label"
   placeholderText="Select..."
   showRequiredStar={false}
 >
@@ -18,7 +17,6 @@ exports[`Select should render correctly 1`] = `
       className="cmds-label"
       htmlFor="yep"
     >
-      label
        
     </label>
     <span

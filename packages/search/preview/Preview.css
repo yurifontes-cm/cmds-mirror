@@ -5,3 +5,6 @@
 @import '~@cmds/tooltip/dist/component';
 @import '~@cmds/divider/dist/component';
 @import '~@cmds/status-badge/dist/component';
+@import '~@cmds/input/dist/component';
+@import '~@cmds/form-hint/dist/component';
+@import '~@cmds/button/dist/component';

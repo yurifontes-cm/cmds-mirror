@@ -12,9 +12,8 @@ describe('RangeDatePicker', () => {
 
     it('should allow past dates', () => {
         const wrapper = shallow(<RangeDatePicker displayFormat="DD MM YY"
-            isOutsideRange={() => false}
-            onClose={() => {}}
-                                />);
+isOutsideRange={() => false}
+onClose={() => {}} />);
 
         expect(wrapper).toMatchSnapshot();
     });

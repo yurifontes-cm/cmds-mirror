@@ -73,15 +73,4 @@ describe('Banner', () => {
         expect(bannerInfo.find('.cmds-banner--caution').length).toEqual(1);
     });
 
-
-    it('should not render a type we have not defined', () => {
-        const bannerInfo = mount(
-            <Banner appearance="bob">
-                <p>Campaign Monitor</p>
-            </Banner>
-        );
-
-        expect(bannerInfo.find('.cmds-banner--bob').length).toEqual(0);
-    });
-
 });

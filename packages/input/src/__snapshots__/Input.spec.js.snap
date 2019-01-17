@@ -12,11 +12,10 @@ exports[`Input should render correctly 1`] = `
      
   </label>
   <input
-    aria-describedby={null}
-    aria-invalid={null}
     className="cmds-input qa-input-yep"
     id="yep"
     maxLength="255"
+    required={false}
     type="text"
   />
 </div>

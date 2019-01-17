@@ -1,9 +1,18 @@
 {
     "extends": ["@cm-tools/eslint-config", "prettier"],
+    "plugins": [
+        "typescript"
+    ],
     "rules": {
+        "typescript/class-name-casing": "error",
+        "typescript/explicit-member-accessibility": "error",
+        "typescript/no-angle-bracket-type-assertion": "error",
+        "typescript/no-explicit-any": "warn",
         "immutable/no-mutation": 0,
         "complexity": ["error", 10],
         "react/no-deprecated": 1,
+        "react/jsx-max-props-per-line": 0,
+        "react/sort-comp": 0,
         "react/jsx-sort-props": 0,
         "react/no-multi-comp": 0,
         "react/prefer-stateless-function": [

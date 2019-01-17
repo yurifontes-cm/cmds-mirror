@@ -1,5 +1,5 @@
 const path = require('path');
-const { getIfUtils } = require('webpack-config-utils');
+const {getIfUtils} = require('webpack-config-utils');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const autoprefixer = require('autoprefixer');
@@ -29,7 +29,7 @@ const preactPluginSet = [
     ]
 ];
 
-const { argv } = process;
+const {argv} = process;
 const [preset] = argv.slice(-1);
 
 const getPlugins = presetType => {
@@ -38,11 +38,11 @@ const getPlugins = presetType => {
 
 const defaultPluginSet = ['array-includes', '@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'];
 
-const configuredPlugins = [...defaultPluginSet, ...getPlugins(preset)];
+const configuredPlugins = [...defaultPluginSet, ...getPlugins(preset), 'react-hot-loader/babel'];
 
 const legacyBrowserList = ['ie >= 11', 'last 2 versions'];
 
-const configureBabel = ({ browsers = [], presets = [], plugins = [] }) => {
+const configureBabel = ({browsers = [], presets = [], plugins = []}) => {
     return {
         plugins,
         presets: [
@@ -190,7 +190,7 @@ const baseConfiguration = {
 };
 
 module.exports = function(env = 'dev') {
-    const { ifProd } = getIfUtils(env);
+    const {ifProd} = getIfUtils(env);
 
     return {
         ...baseConfiguration,
@@ -204,8 +204,8 @@ module.exports = function(env = 'dev') {
             publicPath: '/'
         },
         devtool: ifProd ? 'none' : 'cheap-source-map',
-        entry: ifProd ? './index.js' : ['react-hot-loader/patch', 'index.js'],
-        mode: ifProd ? 'production' : 'development',
+        entry: ['react-hot-loader/patch', './index.js'],
+        mode: 'development',
         module: {
             rules: [cssRule, javascriptRule]
         },

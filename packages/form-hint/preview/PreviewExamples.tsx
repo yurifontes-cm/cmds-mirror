@@ -1,0 +1,37 @@
+import React, {Component} from 'react';
+import {FormHint} from '../src';
+
+const examples = [
+    {
+        name: 'Default',
+        component: () => (
+            <div>
+                <div style={{padding: '1rem', backgroundColor: '#666'}} />
+                <FormHint id="wat" description="this would be under an input" />
+                <div style={{padding: '1rem', backgroundColor: '#666'}} />
+            </div>
+        )
+    },
+    {
+        name: 'Invalid with error',
+        component: () => (
+            <div>
+                <div style={{padding: '1rem', backgroundColor: '#666'}} />
+                <FormHint id="huh" errorMessage="noooo" isInvalid={true} />
+                <div style={{padding: '1rem', backgroundColor: '#666'}} />
+            </div>
+        )
+    },
+    {
+        name: 'No block spacing',
+        component: () => (
+            <div>
+                <div style={{padding: '1rem', backgroundColor: '#666'}} />
+                <FormHint id="block" block={false} errorMessage="noooo" isInvalid={true} />
+                <div style={{padding: '1rem', backgroundColor: '#666'}} />
+            </div>
+        )
+    }
+];
+
+export {examples};

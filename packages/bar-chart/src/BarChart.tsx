@@ -1,0 +1,70 @@
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import './BarChart.scss';
+
+const colourMap = Object.freeze(['green-300', 'blue-500', 'grey-900', 'orange-400']);
+
+interface BarData {
+    id: string;
+    maxValue: number;
+    value: number;
+}
+
+interface Props {
+    className?: string;
+    data: BarData[];
+}
+
+/**
+ * A set of horizontal bars that visually represents data.
+ */
+class BarChart extends PureComponent<Props, {}> {
+    static propTypes = {
+        /**
+         * A Bar chart’s data as an array of objects.
+         */
+        data: PropTypes.arrayOf(
+            PropTypes.shape({
+                /**
+                 * A unique identifier for the component.
+                 */
+                id: PropTypes.string.isRequired,
+                /**
+                 * A Bar sparkline bar's maximum value.
+                 */
+                maxValue: PropTypes.number.isRequired,
+                /**
+                 * A Bar sparkline bar's value.
+                 */
+                value: PropTypes.number.isRequired
+            })
+        ).isRequired
+    };
+
+    render() {
+        const {className, data} = this.props;
+
+        const classList = classNames(
+            {
+                'cmds-bar-chart': true
+            },
+            className
+        );
+
+        return (
+            <div aria-hidden={true} className={classList}>
+                {data.map((item, i) => (
+                    <span className="cmds-bar-chart__item" key={item.id}>
+                        <span
+                            className={`cmds-bar-chart__item-value cmds-bar-chart__item-value--${colourMap[i % colourMap.length]}`}
+                            style={{transform: `scaleX(${item.value / item.maxValue})`}}
+                        />
+                    </span>
+                ))}
+            </div>
+        );
+    }
+}
+
+export {BarChart};

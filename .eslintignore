@@ -17,3 +17,4 @@ packages/website/**/*
 coverage
 packages/**/preview/
 proxyrep.config.js
+lib/

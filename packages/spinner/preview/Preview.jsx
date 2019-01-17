@@ -1,9 +1,8 @@
-import React, { Component } from 'react';
-import { ReactPreviewApp } from '@cm-utils/react-preview-app';
+import React, {Component} from 'react';
+import {ReactPreviewApp} from '@cm-utils/react-preview-app';
 import './Preview.css';
 import '@cm-utils/react-preview-app/dist/component.css';
-
-import { Spinner } from '../src/index.js';
+import {examples} from './PreviewExamples';
 
 class Preview extends Component {
     render() {
@@ -11,24 +10,4 @@ class Preview extends Component {
     }
 }
 
-const examples = [
-    {
-        name: 'Default',
-        component: () => <Spinner />
-    },
-    {
-        name: 'Small',
-        component: () => <Spinner size="small" />
-    },
-    {
-        name: 'Large',
-        component: () => <Spinner size="large" />
-    },
-    {
-        name: 'Aligned center',
-        component: () => (<Spinner align="center"
-size="large" />)
-    }
-];
-
-export { Preview };
+export {Preview};

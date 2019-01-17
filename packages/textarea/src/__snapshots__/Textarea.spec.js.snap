@@ -12,10 +12,10 @@ exports[`Textarea should render correctly 1`] = `
      
   </label>
   <textarea
-    aria-describedby={null}
-    aria-invalid={null}
+    autoFocus={false}
     className="cmds-textarea qa-textarea-textarea"
     id="textarea"
+    required={false}
   />
 </div>
 `;
@@ -32,12 +32,11 @@ exports[`Textarea should render focused 1`] = `
      
   </label>
   <textarea
-    aria-describedby={null}
-    aria-invalid={null}
     autoFocus={true}
     className="cmds-textarea qa-textarea-focus"
     id="focus"
     placeholder="Placeholder text"
+    required={false}
   />
 </div>
 `;
@@ -54,10 +53,10 @@ exports[`Textarea should render with a hidden label 1`] = `
      
   </label>
   <textarea
-    aria-describedby={null}
-    aria-invalid={null}
+    autoFocus={false}
     className="cmds-textarea qa-textarea-hidden-label"
     id="hidden-label"
+    required={false}
   />
 </div>
 `;
@@ -74,11 +73,11 @@ exports[`Textarea should render with a placeholder 1`] = `
      
   </label>
   <textarea
-    aria-describedby={null}
-    aria-invalid={null}
+    autoFocus={false}
     className="cmds-textarea qa-textarea-placeholder"
     id="placeholder"
     placeholder="Placeholder text"
+    required={false}
   />
 </div>
 `;
@@ -95,11 +94,11 @@ exports[`Textarea should render with a placeholder and pre-filled text 1`] = `
      
   </label>
   <textarea
-    aria-describedby={null}
-    aria-invalid={null}
+    autoFocus={false}
     className="cmds-textarea qa-textarea-placeholder-pre-filled"
     id="placeholder-pre-filled"
     placeholder="Fill me out!"
+    required={false}
   >
     Hello!
   </textarea>

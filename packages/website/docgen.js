@@ -1,12 +1,13 @@
 const fs = require('fs');
 const path = require('path');
 const docGen = require('react-docgen');
-const babel = require('babel-core');
-const makeBabelOptions = require('babylon-options');
+const generate = require('@babel/generator').default;
+const traverse = require('@babel/traverse').default;
 
 const babelParser = require('@babel/parser');
 
 const packages = fs.readdirSync('..').map(key => {
+    console.log('Generating doc for:', key);
     // If not dir or if dir has no package.json, leave
     if (!fs.statSync(path.resolve('..', key)).isDirectory()) {
         return false;
@@ -41,22 +42,30 @@ const packages = fs.readdirSync('..').map(key => {
 
         const code = fs.readFileSync(file).toString();
 
-        const transformed = babel.transform(code, {
-            babelrc: false,
-            parserOpts: makeBabelOptions({
-                stage: 0,
-                plugins: ['typescript', 'jsx']
-            })
-        }).code;
+        const transformed = babelParser.parse(code, {
+            sourceType: 'module',
+            plugins: ['typescript', 'jsx', 'classProperties']
+        });
 
-        // const transformed = babelParser.parse(code, {
-        //     sourceType: 'module',
-        //     plugins: ['typescript', 'jsx', 'classProperties']
-        // });
+        traverse(transformed, {
+            TSInterfaceDeclaration(pathname) {
+                pathname.remove();
+            },
+            TSTypeAliasDeclaration(pathname) {
+                pathname.remove();
+            },
+            TSTypeAnnotation(pathname) {
+                pathname.remove();
+            }
+        });
+
+        const nointerface = generate(transformed).code;
 
         const changelogData = changelog ? fs.readFileSync(changelogFile).toString() : '';
 
-        return Object.assign(docGen.parse(transformed), {
+        const gen = docGen.parse(nointerface);
+
+        return Object.assign(gen, {
             name: menuName,
             cssDependencies,
             folderName,

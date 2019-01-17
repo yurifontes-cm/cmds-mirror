@@ -47,8 +47,6 @@ exports[`Search should render button 1`] = `
         </t>
         <div>
           <input
-            aria-describedby={null}
-            aria-invalid={null}
             className="cmds-input cmds-search__input qa-input-searchbutton"
             id="searchbutton"
             maxLength={255}
@@ -107,8 +105,6 @@ exports[`Search should render correctly 1`] = `
     />
     <div>
       <input
-        aria-describedby={null}
-        aria-invalid={null}
         className="cmds-input cmds-search__input qa-input-searchymcsearch"
         id="searchymcsearch"
         maxLength={255}

@@ -1,0 +1,66 @@
+import React, { PureComponent } from 'react';
+import { DirectLogo } from './DirectLogo';
+import { ACCOUNT_TYPES } from '../CmHeader.constants';
+import classNames from 'classnames';
+import { createSiteNavigationLinks } from '../CmHeader.paths';
+import { Permissions, ActivePage, AccountType, Theme } from '../CmHeader.types';
+
+const shouldShowIndicator = (permissions: Permissions, pageId: string, active: ActivePage): boolean =>
+    Boolean(pageId === 'overview' && permissions.setupguide && active !== 'overview');
+
+interface Props {
+    accountType: AccountType;
+    clientId: string;
+    permissions: Permissions;
+    active: ActivePage;
+}
+
+type NavigationLink = {
+    name: string;
+    link: string;
+    id: string;
+};
+
+class SiteNavigation extends PureComponent<Props> {
+    render() {
+        const { accountType, permissions, active } = this.props;
+        const isDirectAccount = accountType === ACCOUNT_TYPES.direct;
+
+        return (
+            <nav aria-label="Main navigation"
+className="l-grid__item">
+                <ul className="c-nav-main"
+id="main-nav">
+                    {isDirectAccount && (
+                        <li>
+                            <DirectLogo />
+                        </li>
+                    )}
+                    {createSiteNavigationLinks()
+                        .filter(({ id }) => {
+                            return Boolean(permissions[id]);
+                        })
+                        .map(({ name, link, id }: NavigationLink) => (
+                            <li key={`site-navigation-${id}`}>
+                                <a
+                                    className={classNames({
+                                        'c-nav-main__link': true,
+                                        [`qa-nav-main-link-${name}`]: true,
+                                        'is-active': active === id
+                                    })}
+                                    href={link}
+                                    title={name}>
+                                    <span>{name}</span>
+                                    {shouldShowIndicator(permissions, id, active) && (
+                                        <span className="c-indicator c-indicator--red qa-indicator" />
+                                    )}
+                                </a>
+                            </li>
+                        ))}
+                </ul>
+            </nav>
+        );
+    }
+}
+
+export { SiteNavigation };

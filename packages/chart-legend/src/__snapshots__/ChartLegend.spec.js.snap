@@ -32,6 +32,7 @@ exports[`ChartLegend should render 1`] = `
     ]
   }
   isHidden={true}
+  isStacked={false}
 >
   <ul
     aria-hidden={true}

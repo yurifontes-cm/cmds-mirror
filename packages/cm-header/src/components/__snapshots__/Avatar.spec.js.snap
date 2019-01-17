@@ -1,59 +1,35 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Avatar should display the name and avatar based on email 1`] = `
-<Avatar
-  email="chrisw@campaignmonitor.com"
-  name="Chris"
+<button
+  aria-expanded="false"
+  aria-haspopup="true"
+  className="c-user-name-avatar c-drop-down-menu-container__trigger qa-member-menu-trigger"
 >
-  <button
-    aria-expanded="false"
-    aria-haspopup="true"
-    className="c-user-name-avatar c-drop-down-menu-container__trigger qa-member-menu-trigger"
+  <strong
+    className="c-user-name-avatar__name"
   >
-    <strong
-      className="c-user-name-avatar__name"
-    >
-      Chris
-    </strong>
-    <span
-      className="c-user-name-avatar__avatar"
-    >
-      <img
-        alt="Avatar of Chris"
-        className="qa-avatar"
-        height="30"
-        id="avatar"
-        src="https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60"
-        width="30"
-      />
-    </span>
-    <span
-      className="h-hide-visually"
-    >
-      Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
-    </span>
-    <t
-      className="c-user-name-avatar__arrow"
-    >
-      <t
-        className="c-user-name-avatar__arrow"
-        color="currentColor"
-        size="16"
-        viewBox="0 0 8 4"
-      >
-        <svg
-          aria-hidden="true"
-          className="cmds-icon cmds-icon--size-16 c-user-name-avatar__arrow"
-          fill="currentColor"
-          viewBox="0 0 8 4"
-        >
-          <path
-            d="M0 0l4 4 4-4"
-            fillRule="evenodd"
-          />
-        </svg>
-      </t>
-    </t>
-  </button>
-</Avatar>
+    Chris
+  </strong>
+  <span
+    className="c-user-name-avatar__avatar"
+  >
+    <img
+      alt="Avatar of Chris"
+      className="qa-avatar"
+      height="30"
+      id="avatar"
+      src="https://secure.gravatar.com/avatar/c44f47e1f9bcc969d1b873aca4211c46?d=https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60"
+      width="30"
+    />
+  </span>
+  <span
+    className="h-hide-visually"
+  >
+    Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
+  </span>
+  <m
+    className="c-user-name-avatar__arrow"
+  />
+</button>
 `;

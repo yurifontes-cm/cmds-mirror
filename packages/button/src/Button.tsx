@@ -2,8 +2,23 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Button.scss';
-
 import {Spinner} from '@cmds/spinner';
+
+export interface Props {
+    appearance: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'none';
+    ariaLabel?: string;
+    className?: string;
+    children?: React.ReactNode;
+    href?: string;
+    iconTitle?: string;
+    id: string;
+    onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    isDisabled: boolean;
+    isIconOnly: boolean;
+    isLoading: boolean;
+    size?: 'small' | 'large' | 'full';
+    target?: string;
+}
 
 /**
  * The main button that is used as Call to Actions (CTAs) or form submit buttons.
@@ -18,7 +33,7 @@ import {Spinner} from '@cmds/spinner';
  * ### 2. Button with icon only
  * The icon button should provide the accessible name through the `ariaLabel` prop.
  */
-class Button extends PureComponent {
+class Button extends PureComponent<Props, {}> {
     static propTypes = {
         /** Adds a base styling to the button */
         appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'link-secondary', 'none']),
@@ -41,14 +56,14 @@ class Button extends PureComponent {
         /** Add a size of the button. */
         size: PropTypes.oneOf(['small', 'large', 'full']),
         /** Add target attribute to a link within the button component, if a href prop is provided. */
-        target: PropTypes.string,
+        target: PropTypes.string
     };
 
     static defaultProps = {
         appearance: 'primary',
         isDisabled: false,
         isIconOnly: false,
-        isLoading: false,
+        isLoading: false
     };
     /* eslint-disable-next-line complexity */
     render() {
@@ -71,74 +86,62 @@ class Button extends PureComponent {
         // Tag needs to be uppercase to work
         const Tag = href ? 'a' : 'button';
 
-        const appearanceTypes = {
-            primary: 'primary',
-            secondary: 'secondary',
-            danger: 'danger',
-            link: 'link',
-            'link-secondary': 'link-secondary',
-            none: 'none',
-        };
-
-        const appearanceType = appearanceTypes[appearance] || 'primary';
-
         const classList = classNames(
             {
                 'cmds-button': true,
-                [`cmds-button--${appearanceType}`]: true,
+                [`cmds-button--${appearance}`]: true,
                 [`cmds-button--${size}`]: size,
                 'is-disabled': isDisabled && href,
                 'is-loading': isLoading,
                 'cmds-button--icon-only': isIconOnly,
-                [`qa-button-${id}`]: id,
+                [`qa-button-${id}`]: id
             },
             className
         );
 
         const childrenArray = React.Children.toArray(this.props.children);
 
-        return (
-            <Tag
-                {...props}
-                aria-disabled={isDisabled && href ? true : null}
-                aria-label={isIconOnly ? ariaLabel : null}
-                aria-live="polite"
-                className={classList}
-                disabled={isDisabled && !href}
-                href={href && !isDisabled ? href : null}
-                id={id}
-                role={href ? 'button' : null}
-                tabIndex={href && isDisabled ? '-1' : null}
-                target={href && target ? target : null}
-            >
-                <span className="cmds-button__inner">
-                    {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
-                    {isLoading &&
-                        <span className="cmds-button__loading-wrapper">
-                            <span className="cmds-g-visuallyhidden">
-                                Currently loading...
-                            </span>
-                            <Spinner />
-                        </span>
-                    }
-                    <span className={classNames({
-                        'cmds-button__text-wrapper': true,
-                    })}>
-                        {childrenArray.map((element, index) => {
-                            if (typeof element === 'string') {
-                                return (
-                                    <span className="cmds-button__text"
-                                        key={index}>
-                                        {element}
-                                    </span>
-                                );
-                            }
-
-                            return element;
-                        })}
+        return React.createElement(
+            Tag,
+            {
+                ...props,
+                'aria-disabled': isDisabled && href ? true : undefined,
+                'aria-label': isIconOnly ? ariaLabel : undefined,
+                'aria-live': 'polite',
+                className: classList,
+                disabled: isDisabled && !href,
+                href: href && !isDisabled ? href : undefined,
+                id,
+                role: href ? 'button' : null,
+                tabIndex: href && isDisabled ? -1 : undefined,
+                target: href && target ? target : undefined
+            },
+            <span className="cmds-button__inner">
+                {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
+                {isLoading && (
+                    <span className="cmds-button__loading-wrapper">
+                        <span className="cmds-g-visuallyhidden">Currently loading...</span>
+                        <Spinner />
                     </span>
+                )}
+                <span
+                    className={classNames({
+                        'cmds-button__text-wrapper': true
+                    })}
+                >
+                    {childrenArray.map((element, index) => {
+                        if (typeof element === 'string') {
+                            return (
+                                <span className="cmds-button__text" key={index}>
+                                    {element}
+                                </span>
+                            );
+                        }
+
+                        return element;
+                    })}
                 </span>
-            </Tag>
+            </span>
         );
     }
 }

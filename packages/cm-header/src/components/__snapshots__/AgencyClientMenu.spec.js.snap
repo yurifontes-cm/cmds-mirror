@@ -1,85 +1,41 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`AgencyClientMenu should render the clients 1`] = `
-<AgencyClientMenu
-  clients={
-    Array [
-      Object {
-        "id": "1",
-        "name": "bob",
-      },
-      Object {
-        "id": "2",
-        "name": "jimmy",
-      },
-    ]
-  }
+<DropDownMenu
+  className="c-drop-down-menu--agency-admin c-drop-down-menu-container__target"
+  id="menu-button-target-1"
 >
-  <DropDownMenu
-    className="c-drop-down-menu--agency-admin c-drop-down-menu-container__target"
-    id="menu-button-target-1"
-  >
-    <div
-      className="c-drop-down-menu c-drop-down-menu--undefined js-menu-button-target qa-menu-target is-visible c-drop-down-menu--agency-admin c-drop-down-menu-container__target"
-      id="menu-button-target-1"
+  <div>
+    <ul
+      className="c-drop-down-menu__list c-drop-down-menu__list--filter js-menu-button-filter-results qa-filter-results"
     >
-      <div>
-        <ul
-          className="c-drop-down-menu__list c-drop-down-menu__list--filter js-menu-button-filter-results qa-filter-results"
-        >
-          <li
-            className="c-drop-down-menu__list-item"
-            key="clientmenu-1"
-            role="presentation"
-          >
-            <a
-              className="c-drop-down-menu__link"
-              href="/?ID=1"
-              tabIndex="0"
-            >
-              bob
-            </a>
-          </li>
-          <li
-            className="c-drop-down-menu__list-item"
-            key="clientmenu-2"
-            role="presentation"
-          >
-            <a
-              className="c-drop-down-menu__link"
-              href="/?ID=2"
-              tabIndex="0"
-            >
-              jimmy
-            </a>
-          </li>
-        </ul>
-      </div>
-      <span
-        className="c-drop-down-menu__arrow"
+      <li
+        className="c-drop-down-menu__list-item"
+        key="clientmenu-1"
+        role="presentation"
       >
-        <t
-          className="c-drop-down-menu__arrow-svg"
-          color="currentColor"
-          size="16"
-          viewBox="0 0 12 6"
+        <a
+          className="c-drop-down-menu__link"
+          href="/?ID=1"
+          tabIndex={0}
         >
-          <svg
-            aria-hidden="true"
-            className="cmds-icon cmds-icon--size-16 c-drop-down-menu__arrow-svg"
-            fill="currentColor"
-            viewBox="0 0 12 6"
-          >
-            <polygon
-              points="6 0 12 6 0 6"
-            />
-          </svg>
-        </t>
-        <span
-          className="c-drop-down-menu__arrow-svg-overlap"
-        />
-      </span>
-    </div>
-  </DropDownMenu>
-</AgencyClientMenu>
+          bob
+        </a>
+      </li>
+      <li
+        className="c-drop-down-menu__list-item"
+        key="clientmenu-2"
+        role="presentation"
+      >
+        <a
+          className="c-drop-down-menu__link"
+          href="/?ID=2"
+          tabIndex={0}
+        >
+          jimmy
+        </a>
+      </li>
+    </ul>
+  </div>
+</DropDownMenu>
 `;

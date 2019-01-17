@@ -21,6 +21,15 @@ $cmds-edit-inline-underline-weight: 1px;
     vertical-align: top;
 }
 
+/*
+ 1. Added to correct the alignment of 'rename'.
+ Baseline alignment is still not perfect since they are different font sizes
+*/
+
+.cmds-edit-inline__content {
+    display: flex; // [1]
+}
+
 .cmds-edit-inline__content:hover {
     cursor: pointer;
 }

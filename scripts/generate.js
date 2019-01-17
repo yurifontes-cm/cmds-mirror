@@ -120,7 +120,7 @@ shell.cp('-R', './templates/preview', `${DEST_DIR}/${componentName.toLowerCase()
 // Copy npm RC
 shell.cp('-R', './templates/npmrc/npmrc.txt', `${DEST_DIR}/${componentName.toLowerCase()}/.npmrc`);
 
-console.log(chalk.blue('Storybook setup complete. Installing packages...'));
+console.log(chalk.blue('Preview sandbox setup complete. Installing packages...'));
 
 // install npm modules
 shell.cd(`${DEST_DIR}/${componentName.toLowerCase()}`);

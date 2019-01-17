@@ -28,7 +28,9 @@ exports[`Breadcrumbs should render 1`] = `
     >
       <span
         className="cmds-g-visuallyhidden"
-      />
+      >
+        You are here:
+      </span>
       <ol
         className="cmds-breadcrumbs"
         itemScope={true}
@@ -52,7 +54,7 @@ exports[`Breadcrumbs should render 1`] = `
             </span>
           </a>
           <meta
-            content={1}
+            content="1"
             itemProp="position"
           />
         </li>
@@ -74,7 +76,7 @@ exports[`Breadcrumbs should render 1`] = `
             </span>
           </a>
           <meta
-            content={2}
+            content="2"
             itemProp="position"
           />
         </li>
@@ -96,7 +98,7 @@ exports[`Breadcrumbs should render 1`] = `
             </span>
           </a>
           <meta
-            content={3}
+            content="3"
             itemProp="position"
           />
         </li>

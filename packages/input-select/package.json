@@ -18,7 +18,7 @@
   ],
   "cmds:component": "input-select",
   "cmds:menuname": "InputSelect",
-  "webpack:entry": "src/index.js",
+  "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
     "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
@@ -26,8 +26,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "prop-types": "^15.6.1",
-    "uuid": "^3.2.1"
+    "prop-types": "^15.6.1"
   },
   "devDependencies": {
     "@cmds/button": "^6.0.0",

@@ -4,14 +4,12 @@
   "description": "",
   "main": "dist/bundle.js",
   "scripts": {
-    "define": "tsc",
     "coverage": "npm run lint && cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "deploy:website": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --silent",
     "prepub": "cross-env-shell ./scripts/prepub.sh",
     "preview": "cross-env-shell ./scripts/preview.sh",
     "prepub:css": "cross-env-shell ./scripts/prepubcss.sh",
-    "storybook": "cross-env-shell ./scripts/storybook.sh",
     "generate": "node ./scripts/generate.js",
     "help": "node ./scripts/help.js",
     "lint": "eslint --ext .jsx,.js,.ts,.tsx packages/ --quiet",
@@ -30,6 +28,7 @@
   "dependencies": {
     "@cm-utils/is-nil": "^3.1.1",
     "@cm-utils/polyfills": "^3.1.2",
+    "@cm-utils/react-click-outside": "^2.1.4",
     "@cm-utils/react-preview-app": "^2.1.0",
     "@cmds/activity-gauge": "^2.1.0",
     "@cmds/banner": "^6.0.2",
@@ -76,7 +75,8 @@
     "prop-types": "^15.6.2",
     "react": "^16.7.0",
     "react-dom": "^16.7.0",
-    "react-hot-loader": "^4.6.3"
+    "react-hot-loader": "^4.6.3",
+    "typescript": "^3.2.2"
   },
   "devDependencies": {
     "@cm-tools/build-scripts": "^7.0.1",
@@ -98,6 +98,7 @@
     "chalk": "^2.4.2",
     "copy-webpack-plugin": "^4.5.1",
     "cross-env": "^5.2.0",
+    "eslint-plugin-typescript": "^0.14.0",
     "express": "^4.16.3",
     "file-loader": "^3.0.1",
     "fs-extra": "^7.0.1",

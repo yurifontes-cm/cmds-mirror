@@ -1,10 +1,10 @@
 import {Avatar} from './Avatar';
 import React from 'react';
-import {mount} from 'enzyme';
+import {shallow} from 'enzyme';
 
 describe('Avatar', () => {
     it('should display the name and avatar based on email', () => {
-        const testComponent = mount(<Avatar name="Chris" email="chrisw@campaignmonitor.com" />);
+        const testComponent = shallow(<Avatar name="Chris" email="chrisw@campaignmonitor.com" />);
         expect(testComponent).toMatchSnapshot();
     });
 });

@@ -1,6 +1,6 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
-import { Statistic } from './Statistic';
+import {Statistic} from './Statistic';
 
 /**
  * TESTS
@@ -19,12 +19,8 @@ import { Statistic } from './Statistic';
  */
 describe('Statistic', () => {
     it('should render with empty state if isEmpty is true', () => {
-        const wrapper = mount(
-            <Statistic
-                id="empty-value"
-                isEmpty={true}
-            />
-        );
+        const wrapper = shallow(<Statistic id="empty-value" isEmpty={true} />);
+
         expect(wrapper.find('.cmds-statistic__value').text()).toEqual('No results at this time—');
     });
     it('should render with value', () => {
@@ -35,10 +31,11 @@ describe('Statistic', () => {
                 label="Emails sent"
             />
         );
+
         expect(wrapper.find('.cmds-statistic__value').length).toEqual(1);
     });
     it('should render with supplementary label', () => {
-        const wrapper = mount(
+        const wrapper = shallow(
             <Statistic
                 id="supp-label"
                 isValuePercentage={true}
@@ -48,10 +45,11 @@ describe('Statistic', () => {
                 value={22}
             />
         );
+
         expect(wrapper.find('.cmds-statistic__label').text()).toEqual('Metric for: Emails sent');
     });
     it('should render with label description', () => {
-        const wrapper = mount(
+        const wrapper = shallow(
             <Statistic
                 id="label-desc"
                 isValuePercentage={true}
@@ -62,6 +60,7 @@ describe('Statistic', () => {
                 value={22}
             />
         );
+
         expect(wrapper.find('.cmds-statistic__supplementary-label').text()).toEqual('489 emails');
     });
     it('should render with Status badge', () => {
@@ -76,6 +75,7 @@ describe('Statistic', () => {
                 value={21}
             />
         );
+
         expect(wrapper.find('.cmds-status-badge').text()).toEqual('positive change–4.0%');
     })
 });

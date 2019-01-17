@@ -1,5 +1,5 @@
 import React from 'react';
-import {mount} from 'enzyme';
+import {mount, shallow} from 'enzyme';
 import {AgencyClientMenu} from './AgencyClientMenu';
 
 describe('AgencyClientMenu', () => {
@@ -15,7 +15,7 @@ describe('AgencyClientMenu', () => {
     ];
 
     it('should render the clients', () => {
-        const testComponent = mount(<AgencyClientMenu clients={clients} />);
+        const testComponent = shallow(<AgencyClientMenu clients={clients} />);
         expect(testComponent).toMatchSnapshot();
     });
 });
