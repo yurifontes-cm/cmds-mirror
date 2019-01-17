@@ -1,0 +1,179 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`RangeDatePicker should allow past dates 1`] = `
+<DateRangePicker
+  anchorDirection="left"
+  customArrowIcon={null}
+  customCloseIcon={null}
+  customInputIcon={null}
+  daySize={39}
+  disabled={false}
+  displayFormat="DD MM YY"
+  enableOutsideDays={false}
+  endDate={null}
+  endDateId="endDate"
+  endDatePlaceholderText="End date"
+  firstDayOfWeek={null}
+  focusedInput={null}
+  hideKeyboardShortcutsPanel={true}
+  horizontalMargin={0}
+  initialEndDate={null}
+  initialStartDate={null}
+  initialVisibleMonth={null}
+  inputIconPosition="before"
+  isDayBlocked={[Function]}
+  isDayHighlighted={[Function]}
+  isOutsideRange={[Function]}
+  isRTL={false}
+  keepOpenOnDateSelect={false}
+  minimumNights={0}
+  monthFormat="MMMM YYYY"
+  navNext={<PrevNextCalendarNavIcon />}
+  navPrev={<PrevNextCalendarNavIcon />}
+  numberOfMonths={2}
+  onClose={[Function]}
+  onDatesChange={[Function]}
+  onFocusChange={[Function]}
+  onNextMonthClick={[Function]}
+  onPrevMonthClick={[Function]}
+  openDirection="down"
+  orientation="horizontal"
+  phrases={
+    Object {
+      "calendarLabel": "Calendar",
+      "chooseAvailableEndDate": [Function],
+      "chooseAvailableStartDate": [Function],
+      "clearDate": "Clear Date",
+      "clearDates": "Clear Dates",
+      "closeDatePicker": "Close",
+      "dateIsUnavailable": [Function],
+      "enterKey": "Enter key",
+      "escape": "Escape key",
+      "focusStartDate": "Interact with the calendar and add the start date for your filter.",
+      "hideKeyboardShortcutsPanel": "Close the shortcuts panel",
+      "homeEnd": "Home and end keys",
+      "jumpToNextMonth": "Move forward to switch to the next month",
+      "jumpToPrevMonth": "Move backward to switch to the previous month",
+      "keyboardNavigationInstructions": "Press the down arrow key to interact with the calendar and
+  select a date. Press the question mark key to get the keyboard shortcuts for changing dates.",
+      "keyboardShortcuts": "Keyboard Shortcuts",
+      "leftArrowRightArrow": "Right and left arrow keys",
+      "moveFocusByOneDay": "Move backward (left) and forward (right) by one day",
+      "moveFocusByOneMonth": "Switch months",
+      "moveFocusByOneWeek": "Move backward (up) and forward (down) by one week",
+      "moveFocustoStartAndEndOfWeek": "Go to the first or last day of a week",
+      "openThisPanel": "Open this panel",
+      "pageUpPageDown": "page up and page down keys",
+      "questionMark": "Question mark",
+      "returnFocusToInput": "Return to the date input field",
+      "selectFocusedDate": "Select the date in focus",
+      "showKeyboardShortcutsPanel": "Open the keyboard shortcuts panel",
+      "upArrowDownArrow": "up and down arrow keys",
+    }
+  }
+  readOnly={true}
+  renderCalendarInfo={null}
+  renderDay={null}
+  renderMonth={null}
+  reopenPickerOnClearDates={false}
+  required={false}
+  screenReaderInputMessage=""
+  showClearDates={false}
+  showDefaultInputIcon={false}
+  startDate={null}
+  startDateId="startDate"
+  startDatePlaceholderText="Start date"
+  weekDayFormat="dd"
+  withFullScreenPortal={false}
+  withPortal={false}
+/>
+`;
+
+exports[`RangeDatePicker should work 1`] = `
+<DateRangePicker
+  anchorDirection="left"
+  customArrowIcon={null}
+  customCloseIcon={null}
+  customInputIcon={null}
+  daySize={39}
+  disabled={false}
+  displayFormat="D MMM YYYY"
+  enableOutsideDays={false}
+  endDate={null}
+  endDateId="endDate"
+  endDatePlaceholderText="End date"
+  firstDayOfWeek={null}
+  focusedInput={null}
+  hideKeyboardShortcutsPanel={true}
+  horizontalMargin={0}
+  initialEndDate={null}
+  initialStartDate={null}
+  initialVisibleMonth={null}
+  inputIconPosition="before"
+  isDayBlocked={[Function]}
+  isDayHighlighted={[Function]}
+  isOutsideRange={[Function]}
+  isRTL={false}
+  keepOpenOnDateSelect={false}
+  minimumNights={0}
+  monthFormat="MMMM YYYY"
+  navNext={<PrevNextCalendarNavIcon />}
+  navPrev={<PrevNextCalendarNavIcon />}
+  numberOfMonths={2}
+  onClose={[Function]}
+  onDatesChange={[Function]}
+  onFocusChange={[Function]}
+  onNextMonthClick={[Function]}
+  onPrevMonthClick={[Function]}
+  openDirection="down"
+  orientation="horizontal"
+  phrases={
+    Object {
+      "calendarLabel": "Calendar",
+      "chooseAvailableEndDate": [Function],
+      "chooseAvailableStartDate": [Function],
+      "clearDate": "Clear Date",
+      "clearDates": "Clear Dates",
+      "closeDatePicker": "Close",
+      "dateIsUnavailable": [Function],
+      "enterKey": "Enter key",
+      "escape": "Escape key",
+      "focusStartDate": "Interact with the calendar and add the start date for your filter.",
+      "hideKeyboardShortcutsPanel": "Close the shortcuts panel",
+      "homeEnd": "Home and end keys",
+      "jumpToNextMonth": "Move forward to switch to the next month",
+      "jumpToPrevMonth": "Move backward to switch to the previous month",
+      "keyboardNavigationInstructions": "Press the down arrow key to interact with the calendar and
+  select a date. Press the question mark key to get the keyboard shortcuts for changing dates.",
+      "keyboardShortcuts": "Keyboard Shortcuts",
+      "leftArrowRightArrow": "Right and left arrow keys",
+      "moveFocusByOneDay": "Move backward (left) and forward (right) by one day",
+      "moveFocusByOneMonth": "Switch months",
+      "moveFocusByOneWeek": "Move backward (up) and forward (down) by one week",
+      "moveFocustoStartAndEndOfWeek": "Go to the first or last day of a week",
+      "openThisPanel": "Open this panel",
+      "pageUpPageDown": "page up and page down keys",
+      "questionMark": "Question mark",
+      "returnFocusToInput": "Return to the date input field",
+      "selectFocusedDate": "Select the date in focus",
+      "showKeyboardShortcutsPanel": "Open the keyboard shortcuts panel",
+      "upArrowDownArrow": "up and down arrow keys",
+    }
+  }
+  readOnly={true}
+  renderCalendarInfo={null}
+  renderDay={null}
+  renderMonth={null}
+  reopenPickerOnClearDates={false}
+  required={false}
+  screenReaderInputMessage=""
+  showClearDates={false}
+  showDefaultInputIcon={false}
+  startDate={null}
+  startDateId="startDate"
+  startDatePlaceholderText="Start date"
+  weekDayFormat="dd"
+  withFullScreenPortal={false}
+  withPortal={false}
+/>
+`;
