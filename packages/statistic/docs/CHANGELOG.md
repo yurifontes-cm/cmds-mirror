@@ -1,3 +1,6 @@
+#### 3.0.0 (18 Jan 2019)
+* Change: Rewrite component in Typescript with Type definitions.
+
 #### 2.1.0 (30 Nov 2018)
 * Add `isEmpty` property for empty state.
 * Add `id` property.

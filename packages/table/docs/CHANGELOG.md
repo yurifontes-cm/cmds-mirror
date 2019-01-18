@@ -1,3 +1,6 @@
+#### 3.0.0 (18 Jan 2019)
+* Change: Rewrite component in Typescript with Type definitions.
+
 #### 2.2.0 (9 Aug 2018)
 * Add `width` property to Tr component for specifying fixed widths.
 

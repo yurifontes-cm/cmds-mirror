@@ -1,3 +1,6 @@
+#### 6.0.0 (18 Jan 2019)
+* Change: Rewrite component in Typescript with Type definitions.
+
 #### 5.1.1 (17 Dec 2018)
 * Fix: Remove `flex-grow` from component wrapper.
 

@@ -1,3 +1,6 @@
+#### 3.0.0 (18 Jan 2019)
+* Change: Rewrite component in Typescript with Type definitions.
+
 #### 2.2.4 (15 Jan 2018)
 * Fix: Apply conditional for `tabIndex` based on `cssControlled` property.
 

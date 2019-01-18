@@ -1,3 +1,6 @@
+#### 3.0.0 (18 Jan 2019)
+* Change: Rewrite component in Typescript with Type definitions.
+
 #### 2.0.0 (13 Feb 2018)
 
 * Update to font size and bottom margin.

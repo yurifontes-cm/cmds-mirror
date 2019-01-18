@@ -1,3 +1,6 @@
+#### 7.0.0 (18 Jan 2019)
+* Change: Rewrite component in Typescript with Type definitions.
+
 #### 6.0.0 (09 Jan 2019)
 * Update: Remove the height and position props and make the entir modalbox always scrollable.
 
