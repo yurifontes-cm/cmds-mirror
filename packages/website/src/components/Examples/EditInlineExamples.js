@@ -65,7 +65,7 @@ const EditInlineExamples = () => (
             onCancelEditable={exitEditMode}
             onChange={editTextValue}
             onEnterEditable={enterEditMode}
-            textValue={textValue}
+            value={textValue}
         />
     )}
 </StateContainer>`}
@@ -78,10 +78,11 @@ const EditInlineExamples = () => (
                         editButtonText="Rename"
                         id="default"
                         isEditable={isEditable}
+                        label="editable text"
                         onCancelEditable={exitEditMode}
                         onChange={editTextValue}
                         onEnterEditable={enterEditMode}
-                        textValue={textValue}
+                        value={textValue}
                     />
                 )}
             </StateContainer>
