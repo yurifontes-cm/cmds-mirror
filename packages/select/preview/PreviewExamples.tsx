@@ -82,7 +82,7 @@ const examples = [
         name: 'Empty placeholder',
         component: () => (
             <div className="example">
-                <Select id="m" label="moo" value="" placeholderText="">
+                <Select id="m" label="moo" defaultValue="" placeholderText="">
                     {optionList.map(v => {
                         return <option>{v.value}</option>;
                     })}
@@ -94,7 +94,7 @@ const examples = [
         name: 'Placeholder custom',
         component: () => (
             <div className="example">
-                <Select id="p" label="g" value="" placeholderText="Choose...">
+                <Select id="p" label="g" defaultValue="" placeholderText="Choose...">
                     {optionList.map(v => {
                         return <option>{v.value}</option>;
                     })}
