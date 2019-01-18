@@ -41,5 +41,6 @@
     "@cmds/input": ">=2.2.0",
     "@cmds/select": ">=4.1.0",
     "react": ">=16.0.0"
-  }
+  },
+  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

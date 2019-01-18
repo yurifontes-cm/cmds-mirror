@@ -35,5 +35,6 @@
   "devDependencies": {
     "@cmds/button": "^5.1.0",
     "cross-env": "^5.2.0"
-  }
+  },
+  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

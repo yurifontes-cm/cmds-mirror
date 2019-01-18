@@ -51,5 +51,6 @@
     "react-dom": "^16.4.1",
     "react-hot-loader": "^4.3.3",
     "release-it": "^9.6.4"
-  }
+  },
+  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

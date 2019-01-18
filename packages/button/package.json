@@ -42,5 +42,6 @@
   "dependencies": {
     "@cmds/css-internal": "^2.0.0",
     "prop-types": "^15.6.2"
-  }
+  },
+  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

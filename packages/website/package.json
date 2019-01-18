@@ -79,5 +79,6 @@
     "tinycolor2": "^1.4.1",
     "url-loader": "^1.1.2",
     "workbox-webpack-plugin": "^3.6.3"
-  }
+  },
+  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

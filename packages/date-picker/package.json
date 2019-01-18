@@ -40,5 +40,6 @@
     "cross-env": "^5.2.0",
     "moment": "^2.19.3",
     "prop-types": "^15.6.1"
-  }
+  },
+  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }
