@@ -1,3 +1,6 @@
+#### 7.0.0 (18 Jan 2019)
+* Change: Rewrite component in Typescript with Type definitions.
+
 #### 6.0.2 (29 Nov 2018)
 * Add `toggleActive` back to provide backward compatibility until next major version.
 

@@ -1,3 +1,6 @@
+#### 5.0.0 (18 Jan 2019)
+* Change: Rewrite component in Typescript with Type definitions.
+
 #### 4.3.0
 * Add: HeaderDataProvider now has an onError hook
 * Add: HeaderDataProvider now loads its initial state into IDB, then rehydrates

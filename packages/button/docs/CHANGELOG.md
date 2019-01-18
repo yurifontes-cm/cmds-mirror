@@ -1,3 +1,6 @@
+#### 7.0.0 (18 Jan 2019)
+* Change: Rewrite component in Typescript with Type definitions.
+
 #### 6.4.2 (02 Jan 2019)
 * Fix: Update CSS for loading state to avoid clashing styles.
 
