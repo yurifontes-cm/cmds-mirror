@@ -82,7 +82,7 @@ class Search extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                         {label}
                     </label>
                     <SearchIcon className="cmds-search__icon"
-                        size="32" />
+                        size="24" />
                     <div>
                         <input
                             {...props}
