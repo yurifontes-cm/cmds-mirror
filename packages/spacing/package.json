@@ -1,9 +1,9 @@
 {
   "name": "@cmds/spacing",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "",
   "main": "dist",
- "typings": "dist/index.d.ts",
+  "typings": "dist/index.d.ts",
   "component": "spacing",
   "scripts": {
     "define": "tsc",
@@ -25,10 +25,8 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^1.2.0",
+    "@cmds/css-internal": "^2.0.0",
     "prop-types": "^15.6.0"
-  },
-  "devDependencies": {
   },
   "peerDependencies": {
     "react": "^16.0.0"

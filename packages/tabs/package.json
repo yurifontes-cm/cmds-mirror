@@ -1,11 +1,11 @@
 {
   "name": "@cmds/tabs",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "",
   "main": "dist",
- "typings": "dist/index.d.ts",
+  "typings": "dist/index.d.ts",
   "scripts": {
-      "define": "tsc",
+    "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "test": "../../node_modules/.bin/cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
@@ -26,10 +26,8 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "*",
+    "@cmds/css-internal": "^2.0.0",
     "prop-types": "^15.6.0"
-  },
-  "devDependencies": {
   },
   "peerDependencies": {
     "react": "^16.0.0"

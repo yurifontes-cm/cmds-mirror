@@ -1,9 +1,9 @@
 {
   "name": "@cmds/spinner",
-  "version": "2.1.3",
+  "version": "3.0.0",
   "description": "",
   "main": "dist",
- "typings": "dist/index.d.ts",
+  "typings": "dist/index.d.ts",
   "scripts": {
     "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
@@ -25,11 +25,10 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {},
   "peerDependencies": {
     "react": "^16.3.2"
   },
   "devDependencies": {
-    "@cmds/css-internal": "*"
+    "@cmds/css-internal": "^2.0.0"
   }
 }

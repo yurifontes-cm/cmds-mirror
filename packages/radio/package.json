@@ -1,11 +1,11 @@
 {
   "name": "@cmds/radio",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "description": "",
   "main": "dist",
- "typings": "dist/index.d.ts",
+  "typings": "dist/index.d.ts",
   "scripts": {
-      "define": "tsc",
+    "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js --testURL=\"http://localhost\"",
@@ -25,12 +25,11 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {},
   "peerDependencies": {
     "react": "^16.3.2"
   },
   "devDependencies": {
-    "@cmds/css-internal": "*",
+    "@cmds/css-internal": "^2.0.0",
     "cross-env": "^5.2.0",
     "prop-types": "^15.6.1"
   }

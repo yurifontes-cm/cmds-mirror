@@ -1,9 +1,9 @@
 {
   "name": "@cmds/date-picker",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "",
   "main": "dist",
- "typings": "dist/index.d.ts",
+  "typings": "dist/index.d.ts",
   "scripts": {
     "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
@@ -31,12 +31,12 @@
     "react-dates": "^12.5.1"
   },
   "peerDependencies": {
-    "react": "^16.3.2",
-    "moment": "^2.19.3"
+    "moment": "^2.19.3",
+    "react": "^16.3.2"
   },
   "devDependencies": {
-    "@cmds/css-global": "*",
-    "@cmds/css-internal": "*",
+    "@cmds/css-global": "^9.0.0",
+    "@cmds/css-internal": "^2.0.0",
     "cross-env": "^5.2.0",
     "moment": "^2.19.3",
     "prop-types": "^15.6.1"

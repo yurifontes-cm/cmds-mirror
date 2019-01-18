@@ -1,6 +1,6 @@
 {
   "name": "@cmds/activity-gauge",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -25,12 +25,11 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {},
   "devDependencies": {
-    "@cmds/css-internal": "^1.0.2",
-    "@cmds/divider": "^1.0.0",
+    "@cmds/css-internal": "^2.0.0",
+    "@cmds/divider": "^2.0.0",
     "@cmds/status-badge": "^2.2.0",
-    "@cmds/tooltip": "^2.2.1",
+    "@cmds/tooltip": "^3.0.0",
     "cross-env": "^5.2.0",
     "prop-types": "^15.6.2"
   },

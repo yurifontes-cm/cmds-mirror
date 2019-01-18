@@ -1,9 +1,9 @@
 {
   "name": "@cmds/input",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "description": "",
   "main": "dist",
- "typings": "dist/index.d.ts",
+  "typings": "dist/index.d.ts",
   "scripts": {
     "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
@@ -25,14 +25,13 @@
   },
   "private": false,
   "license": "ISC",
-  "dependencies": {},
   "peerDependencies": {
-    "react": ">=16.0.0",
-    "@cmds/form-hint": ">=2.0.2"
+    "@cmds/form-hint": ">=2.0.2",
+    "react": ">=16.0.0"
   },
   "devDependencies": {
-    "@cmds/css-internal": "*",
-    "@cmds/form-hint": "^2.0.2",
+    "@cmds/css-internal": "^2.0.0",
+    "@cmds/form-hint": "^3.0.0",
     "cross-env": "^5.2.0"
   }
 }

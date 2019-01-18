@@ -1,6 +1,6 @@
 {
   "name": "@cmds/cm-header",
-  "version": "4.3.0",
+  "version": "5.0.0",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -44,9 +44,9 @@
   "devDependencies": {
     "@cm-tools/proxyrep": "^1.0.0",
     "@cm-utils/react-preview-app": "^2.1.0",
-    "@cmds/css-global": "^8.1.0",
-    "@cmds/css-internal": "^1.2.0",
-    "@cmds/icon": "^4.1.2",
+    "@cmds/css-global": "^9.0.0",
+    "@cmds/css-internal": "^2.0.0",
+    "@cmds/icon": "^5.0.0",
     "react": "^16.4.1",
     "react-dom": "^16.4.1",
     "react-hot-loader": "^4.3.3",
