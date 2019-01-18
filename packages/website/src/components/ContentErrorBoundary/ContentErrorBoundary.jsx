@@ -5,8 +5,16 @@ class ContentErrorBoundary extends Component {
         this.state = {hasError: false};
     }
 
-    componentDidCatch() {
-        this.setState({hasError: true});
+    componentDidCatch(error, info) {
+        this.setState({
+            hasError: true,
+            error,
+            info
+        });
+
+        console.log('error: ', error);
+
+        console.log('info: ', info);
     }
 
     render() {
@@ -16,6 +24,7 @@ class ContentErrorBoundary extends Component {
                     <div className="c-details">
                         <h1>Documentations Not Available</h1>
                         <p>Please check if examples.js is configured correctly.</p>
+
                     </div>
                 </div>
             );
