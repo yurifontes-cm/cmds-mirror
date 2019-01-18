@@ -68,7 +68,11 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
         /**
          * Shows a required star next to the label.
          */
-        showRequiredStar: PropTypes.bool
+        showRequiredStar: PropTypes.bool,
+        /**
+         * Sets the textarea to required.
+         */
+        required: PropTypes.bool,
     };
 
     static defaultProps = {

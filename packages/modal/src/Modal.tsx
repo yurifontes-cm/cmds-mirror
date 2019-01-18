@@ -53,6 +53,8 @@ class Modal extends PureComponent<Props> {
         onClose: PropTypes.func.isRequired,
         /** Triggers when the modal is open */
         onOpen: PropTypes.func,
+         /** Sets the position of the modal relative to the window or the last positioned parent */
+        position: PropTypes.oneOf(['fixed', 'absolute']),
         /**
          * Sets the width of the modal. Provide a pixel value and it will be converted to rem value automatically.
          * If not provided, will be as wide as the content within.

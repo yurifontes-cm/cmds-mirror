@@ -46,7 +46,7 @@ const renderProps = props => {
                                                 <code>{defaultValue.value}</code>
                                             </div>
                                         )}
-                                        {type.name === 'enum' && (
+                                        {type && type.name === 'enum' && (
                                             <div>
                                                 <h3 className="doc-enum__heading">Available values:</h3>
                                                 <ul className="doc-enum__list">
