@@ -1,6 +1,6 @@
 {
   "name": "@cmds/select",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -31,8 +31,8 @@
     "react": ">=16.0.0"
   },
   "devDependencies": {
-    "@cmds/css-internal": "^2.0.0",
-    "@cmds/form-hint": "^3.0.0",
+    "@cmds/css-internal": "^2.0.1",
+    "@cmds/form-hint": "^3.0.1",
     "@cmds/icon": "^3.5.0",
     "cross-env": "^5.2.0"
   },

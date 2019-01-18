@@ -1,6 +1,6 @@
 {
   "name": "@cmds/toggle",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -27,7 +27,7 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/is-nil": "^3.0.0",
-    "@cmds/css-internal": "^2.0.0",
+    "@cmds/css-internal": "^2.0.1",
     "classnames": "^2.2.6",
     "prop-types": "^15.6.1"
   },

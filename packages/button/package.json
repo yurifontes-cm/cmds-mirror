@@ -1,6 +1,6 @@
 {
   "name": "@cmds/button",
-  "version": "7.0.0",
+  "version": "7.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -36,11 +36,11 @@
   },
   "devDependencies": {
     "@cmds/icon": "^3.5.1",
-    "@cmds/spinner": "^3.0.0",
+    "@cmds/spinner": "^3.0.1",
     "cross-env": "^5.2.0"
   },
   "dependencies": {
-    "@cmds/css-internal": "^2.0.0",
+    "@cmds/css-internal": "^2.0.1",
     "prop-types": "^15.6.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

@@ -1,6 +1,6 @@
 {
   "name": "@cmds/modal",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -30,9 +30,9 @@
     "react-focus-trap": "^2.5.0"
   },
   "devDependencies": {
-    "@cmds/button": "^7.0.0",
-    "@cmds/css-internal": "^2.0.0",
-    "@cmds/input": "^4.0.0",
+    "@cmds/button": "^7.0.1",
+    "@cmds/css-internal": "^2.0.1",
+    "@cmds/input": "^4.0.1",
     "cross-env": "^5.2.0"
   },
   "peerDependencies": {

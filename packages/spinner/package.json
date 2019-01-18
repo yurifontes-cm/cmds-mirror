@@ -1,6 +1,6 @@
 {
   "name": "@cmds/spinner",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -29,7 +29,7 @@
     "react": "^16.3.2"
   },
   "devDependencies": {
-    "@cmds/css-internal": "^2.0.0"
+    "@cmds/css-internal": "^2.0.1"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

@@ -1,6 +1,6 @@
 {
   "name": "@cmds/status-badge",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -27,7 +27,7 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/is-nil": "^1.0.2",
-    "@cmds/css-internal": "^2.0.0",
+    "@cmds/css-internal": "^2.0.1",
     "prop-types": "^15.6.1"
   },
   "peerDependencies": {
@@ -35,7 +35,7 @@
     "react": ">=16.3.2"
   },
   "devDependencies": {
-    "@cmds/tooltip": "^3.0.0",
+    "@cmds/tooltip": "^3.0.1",
     "cross-env": "^5.2.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

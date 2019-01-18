@@ -1,6 +1,6 @@
 {
   "name": "@cmds/box",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -26,7 +26,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^2.0.0",
+    "@cmds/css-internal": "^2.0.1",
     "prop-types": "^15.6.1"
   },
   "peerDependencies": {

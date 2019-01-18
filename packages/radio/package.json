@@ -1,6 +1,6 @@
 {
   "name": "@cmds/radio",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -29,7 +29,7 @@
     "react": "^16.3.2"
   },
   "devDependencies": {
-    "@cmds/css-internal": "^2.0.0",
+    "@cmds/css-internal": "^2.0.1",
     "cross-env": "^5.2.0",
     "prop-types": "^15.6.1"
   },
