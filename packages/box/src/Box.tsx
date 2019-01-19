@@ -7,7 +7,7 @@ type Appearance = 'dark' | 'light';
 
 interface Props {
     appearance: Appearance;
-    children: React.ReactNode;
+    children: React.ReactElement<HTMLFormElement>[] | React.ReactElement<HTMLFormElement> | JSX.Element | JSX.Element[];
     className?: string;
 }
 /**
