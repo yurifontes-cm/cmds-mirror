@@ -16,14 +16,14 @@ interface Props {
     isInvalid: boolean;
     label: string;
     maxLength: number;
-    onInputChange: (React.FormEvent<HTMLInputElement>);
-    onSelectChange: (React.FormEvent<HTMLElement>);
+    onInputChange: React.FormEvent<HTMLInputElement>;
+    onSelectChange: React.FormEvent<HTMLElement>;
     placeholderText?: string;
     required?: boolean;
     selectPlaceHolderText?: string;
     selectValue?: string;
     inputValue?: string;
-    children: React.ReactElement<any> | React.ReactElement<any>[]
+    children: React.ReactElement<HTMLFormElement>[] | React.ReactElement<HTMLFormElement> | JSX.Element | JSX.Element[];
 }
 /**
  * A component that combines the text input with the select box.
@@ -67,7 +67,7 @@ class InputSelect extends PureComponent<Props> {
         isFocused: false,
         isInvalid: false,
         onInputChange: () => {},
-        onSelectChange: () => {},
+        onSelectChange: () => {}
     };
 
     render() {
