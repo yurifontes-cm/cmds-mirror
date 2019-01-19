@@ -10,7 +10,7 @@ type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle'
 
 interface Props {
     className?: string;
-    children: React.ReactElement<Item>[] | React.ReactElement<Item>;
+    children: React.ReactElement<Item>[] | React.ReactElement<Item> | JSX.Element | JSX.Element[];
     trigger?: React.ReactElement<any>;
     id: string;
     isActive?: boolean;
