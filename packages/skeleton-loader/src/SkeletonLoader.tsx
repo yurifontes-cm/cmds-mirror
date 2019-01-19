@@ -4,12 +4,12 @@ import './SkeletonLoader.scss';
 
 const I18N = {
     EN_US: {
-        LOADING_TEXT: 'Data is loading, please wait.',
-    },
+        LOADING_TEXT: 'Data is loading, please wait.'
+    }
 };
 
 interface Props {
-    children: React.ReactNode;
+    children: React.ReactElement<HTMLFormElement>[] | React.ReactElement<HTMLFormElement> | JSX.Element | JSX.Element[];
 }
 
 /**
@@ -46,26 +46,18 @@ class SkeletonLoader extends PureComponent<Props> {
         /**
          * Child elements.
          */
-        children: PropTypes.node.isRequired,
+        children: PropTypes.node.isRequired
     };
 
     render() {
-        const {
-            children,
-        } = this.props;
+        const {children} = this.props;
 
         return (
             <div className="cmds-skeleton-loader">
-                <p
-                    aria-live="polite"
-                    className="cmds-g-visuallyhidden"
-                    role="status"
-                >
+                <p aria-live="polite" className="cmds-g-visuallyhidden" role="status">
                     {I18N.EN_US.LOADING_TEXT}
                 </p>
-                <div aria-hidden="true">
-                    {children}
-                </div>
+                <div aria-hidden="true">{children}</div>
             </div>
         );
     }
