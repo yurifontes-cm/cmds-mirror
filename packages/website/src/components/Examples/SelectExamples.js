@@ -32,11 +32,11 @@ const SelectExamples = () => (
 
         <CodeBlockExample
             codeString={`<Select
+    defaultValue=""
     id="select-fruit"
     label="What is your preferred fruit?"
     name="q-fruit"
     placeholderText="Choose a fruit"
-    value=""
 >
     <option>Apples</option>
     <option>Bananas</option>
@@ -46,11 +46,11 @@ const SelectExamples = () => (
             title="Placeholder"
         >
             <Select
+                defaultValue=""
                 id="select-fruit"
                 label="What is your preferred fruit?"
                 name="q-fruit"
                 placeholderText="Choose a fruit"
-                value=""
             >
                 <option>Apples</option>
                 <option>Bananas</option>
@@ -61,10 +61,10 @@ const SelectExamples = () => (
         <CodeBlockExample
             codeString={`<div className="cmds-grid cmds-grid--fluid">
     <Select
+        defaultValue=""
         id="select-fave-vegetable"
         label="What is your preferred vegetable?"
         name="q-vegetable"
-        value=""
     >
         <option>Carrot</option>
         <option>Potato</option>
@@ -77,10 +77,10 @@ const SelectExamples = () => (
         >
             <div className="cmds-grid cmds-grid--fluid">
                 <Select
+                    defaultValue=""
                     id="select-fave-vegetable"
                     label="What is your preferred vegetable?"
                     name="q-vegetable"
-                    value=""
                 >
                     <option>Carrot</option>
                     <option>Potato</option>

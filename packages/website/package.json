@@ -32,7 +32,7 @@
     "@cmds/checkbox": "^9.0.1",
     "@cmds/css-global": "^9.0.1",
     "@cmds/css-internal": "^2.0.1",
-    "@cmds/date-picker": "^2.0.1",
+    "@cmds/date-picker": "^2.0.2",
     "@cmds/divider": "^2.0.1",
     "@cmds/drop-menu": "^1.0.1",
     "@cmds/edit-inline": "^5.0.1",
