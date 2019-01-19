@@ -1,5 +1,5 @@
 import React, {PureComponent, HTMLProps} from 'react';
-import PropTypes, { string } from 'prop-types';
+import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Select.scss';
 import {CaretIcon} from '@cmds/icon';
@@ -21,7 +21,7 @@ interface Props {
     placeholderText: string;
     showRequiredStar?: boolean;
     value?: string;
-    children: React.ReactElement<HTMLFormElement>[] | React.ReactElement<HTMLFormElement>;
+    children: React.ReactElement<HTMLFormElement>[] | React.ReactElement<HTMLFormElement> | JSX.Element | JSX.Element[];
 }
 
 /**

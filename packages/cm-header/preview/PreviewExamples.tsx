@@ -7,9 +7,8 @@ import '../src/CmHeader.scss';
 import {HeaderDataProvider} from '../src';
 
 // you will need to create a userConfig.js file to get the example app to work
-import {clientId} from './userConfig';
-
-// TODO: permissions is incompatible for some reason
+// import {clientId} from './userConfig';
+export const clientId = '7A9C2FC7378FE3A5';
 
 class ExampleApp extends Component {
     render() {
@@ -19,9 +18,7 @@ class ExampleApp extends Component {
                     <div>
                         {!isLoadingNavigation && (
                             <div>
-                                <CmHeader active="campaigns"
-                                    clients={clientData}
-                                    {...headerData} />
+                                <CmHeader active="campaigns" clients={clientData} {...headerData} />
                                 <div>
                                     <h1>The rest of my app</h1>
                                     <p>Weeeeee</p>
@@ -60,9 +57,9 @@ const CmHeaderDirectBillingNotSelected = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
-    siteName: 'Campaign Monitor',
+    siteName: 'Campaign Monitor'
 });
 
 const CmHeaderDirectBillingNotSelectedPurpleTheme = CmHeaderWithData({
@@ -82,10 +79,10 @@ const CmHeaderDirectBillingNotSelectedPurpleTheme = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Campaign Monitor',
-    theme: 'purple',
+    theme: 'purple'
 });
 
 const CmHeaderDirectAutomationActive = CmHeaderWithData({
@@ -106,9 +103,9 @@ const CmHeaderDirectAutomationActive = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
-    siteName: 'Campaign Monitor',
+    siteName: 'Campaign Monitor'
 });
 
 const CmHeaderDirectTeamActive = CmHeaderWithData({
@@ -129,9 +126,9 @@ const CmHeaderDirectTeamActive = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
-    siteName: 'Campaign Monitor',
+    siteName: 'Campaign Monitor'
 });
 
 const CmHeaderDirectTeamActivePurple = CmHeaderWithData({
@@ -152,10 +149,10 @@ const CmHeaderDirectTeamActivePurple = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Campaign Monitor',
-    theme: 'purple',
+    theme: 'purple'
 });
 
 const CmHeaderDirectBillingSelected = CmHeaderWithData({
@@ -175,9 +172,9 @@ const CmHeaderDirectBillingSelected = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
-    siteName: 'Campaign Monitor',
+    siteName: 'Campaign Monitor'
 });
 
 const CmHeaderDirectInsightsSelected = CmHeaderWithData({
@@ -198,9 +195,9 @@ const CmHeaderDirectInsightsSelected = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
-    siteName: 'Campaign Monitor',
+    siteName: 'Campaign Monitor'
 });
 
 const CmHeaderDirectBillingSelectedPurple = CmHeaderWithData({
@@ -220,10 +217,10 @@ const CmHeaderDirectBillingSelectedPurple = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Campaign Monitor',
-    theme: 'purple',
+    theme: 'purple'
 });
 
 const CmHeaderAgencyBillingNotSelected = CmHeaderWithData({
@@ -243,7 +240,7 @@ const CmHeaderAgencyBillingNotSelected = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Chris Wright design',
     clients: [
@@ -251,8 +248,8 @@ const CmHeaderAgencyBillingNotSelected = CmHeaderWithData({
         {id: 'BA82556ED49ADE7D', name: 'awa'},
         {id: 'EC641DD2562EC5BF', name: 'testymctest'},
         {id: 'D200B4C147B835E7', name: 'wat'},
-        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-    ],
+        {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
+    ]
 });
 
 // what happens if you have no clients but are an agency?
@@ -275,7 +272,7 @@ const CmHeaderAgencyBillingSelected = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Chris Wright design',
     clients: [
@@ -283,8 +280,8 @@ const CmHeaderAgencyBillingSelected = CmHeaderWithData({
         {id: 'BA82556ED49ADE7D', name: 'awa'},
         {id: 'EC641DD2562EC5BF', name: 'testymctest'},
         {id: 'D200B4C147B835E7', name: 'wat'},
-        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-    ],
+        {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
+    ]
 });
 
 const CmHeaderDirectPermissions = CmHeaderWithData({
@@ -304,9 +301,9 @@ const CmHeaderDirectPermissions = CmHeaderWithData({
         integrations: true,
         overview: false,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
-    siteName: 'Campaign Monitor',
+    siteName: 'Campaign Monitor'
 });
 
 const CmHeaderDirectSetupGuide = CmHeaderWithData({
@@ -328,9 +325,9 @@ const CmHeaderDirectSetupGuide = CmHeaderWithData({
         overview: true,
         subscribers: true,
         transactional: true,
-        setupguide: true,
+        setupguide: true
     },
-    siteName: 'Campaign Monitor',
+    siteName: 'Campaign Monitor'
 });
 
 const CmHeaderDirectSetupGuideOverviewActive = CmHeaderWithData({
@@ -352,9 +349,9 @@ const CmHeaderDirectSetupGuideOverviewActive = CmHeaderWithData({
         overview: true,
         subscribers: true,
         transactional: true,
-        setupguide: true,
+        setupguide: true
     },
-    siteName: 'Campaign Monitor',
+    siteName: 'Campaign Monitor'
 });
 
 const CmHeaderDirectNoPermisisons = CmHeaderWithData({
@@ -374,9 +371,9 @@ const CmHeaderDirectNoPermisisons = CmHeaderWithData({
         integrations: false,
         overview: false,
         subscribers: false,
-        transactional: false,
+        transactional: false
     },
-    siteName: 'Campaign Monitor',
+    siteName: 'Campaign Monitor'
 });
 
 const CmHeaderAgencyNoLogo = CmHeaderWithData({
@@ -396,7 +393,7 @@ const CmHeaderAgencyNoLogo = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Chris Wright design',
     clients: [
@@ -404,8 +401,8 @@ const CmHeaderAgencyNoLogo = CmHeaderWithData({
         {id: 'BA82556ED49ADE7D', name: 'awa'},
         {id: 'EC641DD2562EC5BF', name: 'testymctest'},
         {id: 'D200B4C147B835E7', name: 'wat'},
-        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-    ],
+        {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
+    ]
 });
 
 const CmHeaderAgencyAdmin = CmHeaderWithData({
@@ -426,7 +423,7 @@ const CmHeaderAgencyAdmin = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Chris Wright design',
     clients: [
@@ -434,8 +431,8 @@ const CmHeaderAgencyAdmin = CmHeaderWithData({
         {id: 'BA82556ED49ADE7D', name: 'awa'},
         {id: 'EC641DD2562EC5BF', name: 'testymctest'},
         {id: 'D200B4C147B835E7', name: 'wat'},
-        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-    ],
+        {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
+    ]
 });
 
 const CmHeaderAgencyAdminBilling = CmHeaderWithData({
@@ -456,14 +453,14 @@ const CmHeaderAgencyAdminBilling = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Chris Wright design',
     clients: [
         {id: '6BAAC868B1BB6F1C', name: 'aa'},
         {id: 'EC641DD2562EC5BF', name: 'testymctest'},
-        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-    ],
+        {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
+    ]
 });
 
 const CmHeaderAgencyNoClients = CmHeaderWithData({
@@ -483,10 +480,10 @@ const CmHeaderAgencyNoClients = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}]
 });
 
 const CmHeaderManyClients = CmHeaderWithData({
@@ -506,7 +503,7 @@ const CmHeaderManyClients = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Chris Wright design',
     clients: [
@@ -529,8 +526,8 @@ const CmHeaderManyClients = CmHeaderWithData({
         {id: '17', name: 'awa'},
         {id: '18', name: 'testymctest'},
         {id: '19', name: 'wat'},
-        {id: '20', name: 'Why not zoidberg'},
-    ],
+        {id: '20', name: 'Why not zoidberg'}
+    ]
 });
 
 const CmHeaderAgencyBackgroundColor = CmHeaderWithData({
@@ -550,10 +547,10 @@ const CmHeaderAgencyBackgroundColor = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}]
 });
 
 const CmHeaderAgencyBackgroundColorLight = CmHeaderWithData({
@@ -573,10 +570,10 @@ const CmHeaderAgencyBackgroundColorLight = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}]
 });
 
 const CmHeaderAgencyBackgroundColorDark = CmHeaderWithData({
@@ -596,10 +593,10 @@ const CmHeaderAgencyBackgroundColorDark = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true,
+        transactional: true
     },
     siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}]
 });
 
 const CmHeaderAgencyChromeOptionsNone = CmHeaderWithData({
@@ -620,10 +617,10 @@ const CmHeaderAgencyChromeOptionsNone = CmHeaderWithData({
         overview: true,
         subscribers: true,
         transactional: true,
-        chromeOptions: 'None',
+        chromeOptions: 'None'
     },
     siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}]
 });
 
 const CmHeaderAgencyChromeOptionsTabs = CmHeaderWithData({
@@ -644,10 +641,10 @@ const CmHeaderAgencyChromeOptionsTabs = CmHeaderWithData({
         overview: true,
         subscribers: true,
         transactional: true,
-        chromeOptions: 'Tabs',
+        chromeOptions: 'Tabs'
     },
     siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}]
 });
 
 const CmHeaderAgencyChromeOptionsAll = CmHeaderWithData({
@@ -668,117 +665,117 @@ const CmHeaderAgencyChromeOptionsAll = CmHeaderWithData({
         overview: true,
         subscribers: true,
         transactional: true,
-        chromeOptions: 'All',
+        chromeOptions: 'All'
     },
     siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}]
 });
 
 const examples = [
     {
         name: 'Direct upgrade',
-        component: CmHeaderDirectBillingNotSelected,
+        component: CmHeaderDirectBillingNotSelected
     },
     {
         name: 'Direct upgrade purple',
-        component: CmHeaderDirectBillingNotSelectedPurpleTheme,
+        component: CmHeaderDirectBillingNotSelectedPurpleTheme
     },
     {
         name: 'Direct no upgrade',
-        component: CmHeaderDirectBillingSelected,
+        component: CmHeaderDirectBillingSelected
     },
     {
         name: 'Direct insights active',
-        component: CmHeaderDirectInsightsSelected,
+        component: CmHeaderDirectInsightsSelected
     },
     {
         name: 'Direct no upgrade purple',
-        component: CmHeaderDirectBillingSelectedPurple,
+        component: CmHeaderDirectBillingSelectedPurple
     },
     {
         name: 'Direct team active',
-        component: CmHeaderDirectTeamActive,
+        component: CmHeaderDirectTeamActive
     },
     {
         name: 'Direct team active purple',
-        component: CmHeaderDirectTeamActivePurple,
+        component: CmHeaderDirectTeamActivePurple
     },
     {
         name: 'Direct automation active',
-        component: CmHeaderDirectAutomationActive,
+        component: CmHeaderDirectAutomationActive
     },
     {
         name: 'Direct some permissions',
-        component: CmHeaderDirectPermissions,
+        component: CmHeaderDirectPermissions
     },
     {
         name: 'Direct no permissions',
-        component: CmHeaderDirectNoPermisisons,
+        component: CmHeaderDirectNoPermisisons
     },
     {
         name: 'Direct setupguide',
-        component: CmHeaderDirectSetupGuide,
+        component: CmHeaderDirectSetupGuide
     },
     {
         name: 'Direct setupguide overview active',
-        component: CmHeaderDirectSetupGuideOverviewActive,
+        component: CmHeaderDirectSetupGuideOverviewActive
     },
     {
         name: 'Agency upgrade',
-        component: CmHeaderAgencyBillingNotSelected,
+        component: CmHeaderAgencyBillingNotSelected
     },
     {
         name: 'Agency no upgrade',
-        component: CmHeaderAgencyBillingSelected,
+        component: CmHeaderAgencyBillingSelected
     },
     {
         name: 'Agency admin active',
-        component: CmHeaderAgencyAdmin,
+        component: CmHeaderAgencyAdmin
     },
     {
         name: 'Agency billing active',
-        component: CmHeaderAgencyAdminBilling,
+        component: CmHeaderAgencyAdminBilling
     },
     {
         name: 'Agency no logo',
-        component: CmHeaderAgencyNoLogo,
+        component: CmHeaderAgencyNoLogo
     },
     {
         name: 'Agency no clients',
-        component: CmHeaderAgencyNoClients,
+        component: CmHeaderAgencyNoClients
     },
     {
         name: 'Agency many clients',
-        component: CmHeaderManyClients,
+        component: CmHeaderManyClients
     },
     {
         name: 'Agency bg color',
-        component: CmHeaderAgencyBackgroundColor,
+        component: CmHeaderAgencyBackgroundColor
     },
     {
         name: 'Agency bg light',
-        component: CmHeaderAgencyBackgroundColorLight,
+        component: CmHeaderAgencyBackgroundColorLight
     },
     {
         name: 'Agency bg dark',
-        component: CmHeaderAgencyBackgroundColorDark,
+        component: CmHeaderAgencyBackgroundColorDark
     },
     {
         name: 'Agency Chrome Options None',
-        component: CmHeaderAgencyChromeOptionsNone,
+        component: CmHeaderAgencyChromeOptionsNone
     },
     {
         name: 'Agency Chrome Options Tabs',
-        component: CmHeaderAgencyChromeOptionsTabs,
+        component: CmHeaderAgencyChromeOptionsTabs
     },
     {
         name: 'Agency Chrome Options All',
-        component: CmHeaderAgencyChromeOptionsAll,
+        component: CmHeaderAgencyChromeOptionsAll
     },
     {
         name: 'Example app',
-        component: ExampleApp,
-    },
+        component: ExampleApp
+    }
 ];
 
 export {examples};
