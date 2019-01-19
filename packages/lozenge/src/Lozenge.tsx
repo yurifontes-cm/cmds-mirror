@@ -4,7 +4,7 @@ import React, {PureComponent} from 'react';
 import './Lozenge.scss';
 
 interface Props {
-    children: React.ReactNode;
+    children: React.ReactElement<HTMLFormElement>[] | React.ReactElement<HTMLFormElement> | JSX.Element | JSX.Element[];
     className?: string;
 }
 
@@ -21,24 +21,20 @@ class Lozenge extends PureComponent<Props> {
         /**
          * Allows the user to extend the classes of the lozenge.
          */
-        className: PropTypes.string,
+        className: PropTypes.string
     };
 
     render() {
-        const {
-            children,
-            className,
-        } = this.props;
+        const {children, className} = this.props;
 
-        const classList = classNames({
-            'cmds-lozenge': true,
-        }, className);
-
-        return (
-            <span className={classList}>
-                {children}
-            </span>
+        const classList = classNames(
+            {
+                'cmds-lozenge': true
+            },
+            className
         );
+
+        return <span className={classList}>{children}</span>;
     }
 }
 
