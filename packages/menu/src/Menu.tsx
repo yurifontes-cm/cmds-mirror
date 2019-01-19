@@ -4,7 +4,7 @@ import './Menu.scss';
 
 interface Props {
     ariaLabel?: string;
-    children: React.ReactNode;
+    children: React.ReactElement<HTMLFormElement>[] | React.ReactElement<HTMLFormElement> | JSX.Element | JSX.Element[];
 }
 
 /**
@@ -19,26 +19,15 @@ class Menu extends PureComponent<Props> {
         /** Adds ARIA label. */
         ariaLabel: PropTypes.string,
         /** Child elements. */
-        children: PropTypes.node,
+        children: PropTypes.node
     };
 
     render() {
-        const {
-            ariaLabel,
-            children,
-            ...props
-        } = this.props;
+        const {ariaLabel, children, ...props} = this.props;
 
         return (
-            <nav {...props}
-                aria-label={ariaLabel}
-                className="cmds-menu qa-menu"
-                id="menu-section"
-                role="navigation"
-            >
-                <div className="cmds-menu__inner">
-                    {children}
-                </div>
+            <nav {...props} aria-label={ariaLabel} className="cmds-menu qa-menu" id="menu-section" role="navigation">
+                <div className="cmds-menu__inner">{children}</div>
             </nav>
         );
     }
