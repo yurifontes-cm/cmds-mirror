@@ -6,6 +6,7 @@ import './Spacing.scss';
 interface Props {
     size: 'tiny' | 'small' | 'base' | 'large' | 'x-large';
     type: 'inside' | 'inside-horizontal' | 'inside-vertical' | 'outside' | 'children';
+    children: React.ReactElement<HTMLFormElement>[] | React.ReactElement<HTMLFormElement> | JSX.Element | JSX.Element[];
 }
 
 /**
@@ -17,49 +18,27 @@ class Spacing extends PureComponent<Props> {
         /**
          * Size of spacing. There are five available options.
          */
-        size: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'large',
-            'x-large',
-        ]),
+        size: PropTypes.oneOf(['tiny', 'small', 'base', 'large', 'x-large']),
         /**
          * Specifies if spacing is applied inside or outside of content, or use `children` to apply outside spacing to the children.
          * `outside` only applies to the bottom of the content itself.
          */
-        type: PropTypes.oneOf([
-            'inside',
-            'inside-horizontal',
-            'inside-vertical',
-            'outside',
-            'children',
-        ]),
+        type: PropTypes.oneOf(['inside', 'inside-horizontal', 'inside-vertical', 'outside', 'children'])
     };
 
     static defaultProps = {
         size: 'base',
-        type: 'inside',
-    }
+        type: 'inside'
+    };
 
     render() {
-        const {
-            children,
-            size,
-            type,
-        } = this.props;
+        const {children, size, type} = this.props;
 
-        const classList = classNames(
-            {
-                [`cmds-spacing--${type}-${size}`]: true,
-            }
-        );
+        const classList = classNames({
+            [`cmds-spacing--${type}-${size}`]: true
+        });
 
-        return (
-            <div className={classList}>
-                {children}
-            </div>
-        );
+        return <div className={classList}>{children}</div>;
     }
 }
 
