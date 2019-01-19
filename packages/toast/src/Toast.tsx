@@ -11,6 +11,7 @@ interface Props {
     appearance: 'notification' | 'suggestion';
     className?: string;
     onClose: () => void;
+    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
 }
 
 /**

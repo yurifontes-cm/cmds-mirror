@@ -4,7 +4,7 @@ import React, {PureComponent} from 'react';
 import './Table.scss';
 
 interface Props {
-    children: React.ReactNode;
+    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
     className?: string;
 }
 
@@ -34,26 +34,20 @@ class Table extends PureComponent<Props> {
         /**
          * Child elements: only `<thead>` and `<tbody>` are permitted as direct children.
          */
-        children: PropTypes.node.isRequired,
+        children: PropTypes.node.isRequired
     };
 
     render() {
-        const {
-            children,
-            className,
-        } = this.props;
+        const {children, className} = this.props;
 
-        const classList = classNames({
-            'cmds-table': true,
-        }, className);
-
-        return (
-            <table
-                className={classList}
-            >
-                {children}
-            </table>
+        const classList = classNames(
+            {
+                'cmds-table': true
+            },
+            className
         );
+
+        return <table className={classList}>{children}</table>;
     }
 }
 

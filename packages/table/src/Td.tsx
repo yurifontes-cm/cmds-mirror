@@ -1,10 +1,10 @@
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
-import React, { PureComponent } from 'react';
+import React, {PureComponent} from 'react';
 
 interface Props {
     className?: string;
-    children: React.ReactNode;
+    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
     textAlign: string;
     verticalAlign: string;
 }
@@ -36,7 +36,7 @@ class Td extends PureComponent<Props> {
     };
 
     render() {
-        const { children, className, textAlign, verticalAlign, ...props } = this.props;
+        const {children, className, textAlign, verticalAlign, ...props} = this.props;
 
         const classList = classNames(
             {
@@ -48,12 +48,11 @@ class Td extends PureComponent<Props> {
         );
 
         return (
-            <td className={classList}
-{...props}>
+            <td className={classList} {...props}>
                 {children}
             </td>
         );
     }
 }
 
-export { Td };
+export {Td};

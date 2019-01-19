@@ -17,7 +17,7 @@ interface ActionObject {
 interface Props {
     actions: ActionObject[];
     ariaLabel?: string;
-    children: React.ReactElement<HTMLFormElement>[] | React.ReactElement<HTMLFormElement> | JSX.Element | JSX.Element[];
+    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
     className?: string;
     closeButton: boolean;
     footerText?: string;
@@ -53,7 +53,7 @@ class Modal extends PureComponent<Props> {
         onClose: PropTypes.func.isRequired,
         /** Triggers when the modal is open */
         onOpen: PropTypes.func,
-         /** Sets the position of the modal relative to the window or the last positioned parent */
+        /** Sets the position of the modal relative to the window or the last positioned parent */
         position: PropTypes.oneOf(['fixed', 'absolute']),
         /**
          * Sets the width of the modal. Provide a pixel value and it will be converted to rem value automatically.

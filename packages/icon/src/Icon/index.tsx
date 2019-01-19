@@ -6,7 +6,7 @@ import './Icon.scss';
 export type IconSize = '8' | '16' | '24' | '28' | '32' | '64';
 interface Props {
     color: string;
-    children: React.ReactElement<HTMLFormElement>[] | React.ReactElement<HTMLFormElement> | JSX.Element | JSX.Element[];
+    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
     className?: string;
     label?: string;
     viewBox: string;
