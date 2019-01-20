@@ -30,5 +30,8 @@
   "peerDependencies": {
     "react": ">=^16.3.2"
   },
-  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
+  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
+  "devDependencies": {
+    "cross-env": "^5.2.0"
+  }
 }
