@@ -51,7 +51,7 @@ const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, positi
 };
 
 interface Props {
-    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
+    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
     className?: string;
     cssControlled: boolean;
     id: string;

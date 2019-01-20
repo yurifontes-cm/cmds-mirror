@@ -14,7 +14,7 @@ interface Props {
     onEnterEditable: (event: React.FormEvent<HTMLElement>) => void;
     onCancelEditable: (event: React.FormEvent<HTMLElement>) => void;
     isEditable: boolean;
-    children?: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
+    children?: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
     type: 'text' | 'number';
     editButtonText: string;
     required?: boolean;

@@ -4,7 +4,7 @@ import './Tabs.scss';
 
 interface Props {
     isActive?: boolean;
-    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
+    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
     label: string;
     onSelect?: (index: number) => void;
 }

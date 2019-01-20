@@ -10,7 +10,7 @@ const closeSVGPath =
 
 export interface Props {
     appearance: 'error' | 'info' | 'caution' | 'success';
-    children?: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
+    children?: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
     className?: string;
     heading?: string;
     onClose?: () => void;

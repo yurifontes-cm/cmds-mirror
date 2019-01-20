@@ -17,7 +17,7 @@ interface ActionObject {
 interface Props {
     actions: ActionObject[];
     ariaLabel?: string;
-    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
+    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
     className?: string;
     closeButton: boolean;
     footerText?: string;
