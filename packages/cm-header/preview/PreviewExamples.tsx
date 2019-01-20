@@ -5,6 +5,7 @@ import '@cmds/css-global/dist/cmds.css';
 import {CmHeader} from '../src';
 import '../src/CmHeader.scss';
 import {HeaderDataProvider} from '../src';
+import {CmHeaderProps} from '../src/CmHeader.types';
 
 // you will need to create a userConfig.js file to get the example app to work
 // import {clientId} from './userConfig';
@@ -18,7 +19,7 @@ class ExampleApp extends Component {
                     <div>
                         {!isLoadingNavigation && (
                             <div>
-                                <CmHeader active="campaigns" clients={clientData} {...headerData} />
+                                <CmHeader active="campaigns" clients={clientData} {...headerData!} />
                                 <div>
                                     <h1>The rest of my app</h1>
                                     <p>Weeeeee</p>
@@ -32,7 +33,7 @@ class ExampleApp extends Component {
     }
 }
 
-const CmHeaderWithData = data => {
+const CmHeaderWithData = (data: any) => {
     return class extends Component {
         render() {
             return <CmHeader {...data} />;
@@ -57,7 +58,9 @@ const CmHeaderDirectBillingNotSelected = CmHeaderWithData({
         integrations: true,
         overview: true,
         subscribers: true,
-        transactional: true
+        transactional: true,
+        setupguide: false,
+        chromeOptions: 'All',
     },
     siteName: 'Campaign Monitor'
 });

@@ -21,3 +21,20 @@ export type Permissions = {
     chromeOptions: 'None' | 'Tabs' | 'All';
     [key: string]: string | boolean;
 };
+
+export interface CmHeaderProps {
+    accountType: AccountType;
+    active: ActivePage;
+    backgroundColor: string;
+    billingPlanSelected: boolean;
+    billingPlanSource: string;
+    clientId: string;
+    clientName: string;
+    email: string;
+    clients: Client[];
+    logoUrl: string;
+    name: string;
+    permissions: Permissions;
+    siteName: string;
+    theme: 'purple' | 'blue';
+}

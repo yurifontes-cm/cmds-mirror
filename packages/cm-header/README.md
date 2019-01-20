@@ -4,7 +4,7 @@ The header provides you with the raw component for you to set up, and a helper c
 
 The header data provider saves the initial request to Indexed DB saved to the clientId key on page load, it will re-request new data, but serve the stale data first. Client data is always requested fresh.
 
-```jsx
+```tsx
 import {Component} from 'React';
 import {HeaderDataProvider, CmHeader} from '@cmds/cm-header';
 
@@ -20,7 +20,7 @@ class ExampleApp extends Component {
                                 <CmHeader 
                                     active="campaigns"
                                     clients={clientData}
-                                    {...headerData} />
+                                    {...headerData!} />
                                 <div>
                                     <h1>The rest of my app</h1>
                                     <p>Weeeeee</p>

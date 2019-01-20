@@ -5,26 +5,9 @@ import {DirectHeader} from './components/DirectHeader';
 import './CmHeader.scss';
 import {I18N, HEADER_THEME, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES, NAVIGATION_PAGE} from './CmHeader.constants';
 import {LINKS_SKIP} from './CmHeader.paths';
-import {AccountType, ActivePage, Client, Permissions} from './CmHeader.types';
+import {CmHeaderProps} from './CmHeader.types';
 
-interface Props {
-    accountType: AccountType;
-    active: ActivePage;
-    backgroundColor: string;
-    billingPlanSelected: boolean;
-    billingPlanSource: string;
-    clientId: string;
-    clientName: string;
-    email: string;
-    clients: Client[];
-    logoUrl: string;
-    name: string;
-    permissions: Permissions;
-    siteName: string;
-    theme: 'purple' | 'blue';
-}
-
-class CmHeader extends Component<Props> {
+class CmHeader extends Component<CmHeaderProps> {
     static propTypes = {
         /* Displays a specific type of header depending on the account type */
         accountType: PropTypes.oneOf([ACCOUNT_TYPES.agency, ACCOUNT_TYPES.direct]),

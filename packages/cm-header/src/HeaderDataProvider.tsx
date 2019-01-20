@@ -1,27 +1,11 @@
 import {Component} from 'react';
 import idb from 'idb';
 import PropTypes from 'prop-types';
-import {Permissions} from './CmHeader.types';
+import {CmHeaderProps} from './CmHeader.types';
 
-interface HeaderData {
-    accountType: 'Agency' | 'Direct';
-    backgroundColor: string;
-    billingPlanSource: string;
-    billingPlanSelected: boolean;
-    clientName: string;
-    clientId: string;
-    email: string;
-    logoUrl: string;
+type Client = {
+    id: string;
     name: string;
-    permissions: Permissions;
-    siteName: string;
-}
-
-const handleErrors = (response: Response): Response => {
-    if (!response.ok) {
-        throw Error(response.statusText);
-    }
-    return response;
 };
 
 type Storage = {
@@ -31,12 +15,12 @@ type Storage = {
     VERSION: number;
 };
 
-const STORAGE: Storage = Object.freeze({
-    DB_NAME: 'header-db',
-    STORE_NAME: 'state',
-    KEY_PATH: 'clientId',
-    VERSION: 1
-});
+type RenderProps = {
+    isLoadingNavigation: boolean;
+    isLoadingClients: boolean;
+    headerData?: CmHeaderProps;
+    clientData?: Client[];
+};
 
 interface Props {
     baseUrl: string;
@@ -44,29 +28,29 @@ interface Props {
     onError: (args?: object) => void;
     onClientsLoaded: (args?: object) => void;
     onNavigationLoaded: (args?: object) => void;
-    children: RenderCallback;
+    children: (args: RenderProps) => JSX.Element | JSX.Element[];
 }
-
-type Client = {
-    id: string;
-    name: string;
-};
 
 type State = {
     isLoadingClients: boolean;
     isLoadingNavigation: boolean;
-    headerData?: HeaderData;
+    headerData?: CmHeaderProps;
     clientData?: Client[];
 };
 
-type RenderProps = {
-    isLoadingNavigation: boolean;
-    isLoadingClients: boolean;
-    headerData?: HeaderData;
-    clientData?: Client[];
-};
+const STORAGE: Storage = Object.freeze({
+    DB_NAME: 'header-db',
+    STORE_NAME: 'state',
+    KEY_PATH: 'clientId',
+    VERSION: 1
+});
 
-type RenderCallback = (args: RenderProps) => JSX.Element;
+const handleErrors = (response: Response): Response => {
+    if (!response.ok) {
+        throw Error(response.statusText);
+    }
+    return response;
+};
 
 class HeaderDataProvider extends Component<Props, State> {
     dbPromise: any;
@@ -79,8 +63,8 @@ class HeaderDataProvider extends Component<Props, State> {
         /* Callback when clients have loaded */
         onClientsLoaded: PropTypes.func,
         /* Callback once navigation has loaded */
-        onNavigationLoaded: PropTypes.func,
-    }
+        onNavigationLoaded: PropTypes.func
+    };
 
     static defaultProps = {
         baseUrl: '/header',
