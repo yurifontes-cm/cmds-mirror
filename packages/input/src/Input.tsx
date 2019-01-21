@@ -5,6 +5,7 @@ import {FormHint} from '@cmds/form-hint';
 import './Input.scss';
 
 interface Props {
+    autocomplete?: string;
     className?: string;
     description?: string;
     errorBlock: boolean;
