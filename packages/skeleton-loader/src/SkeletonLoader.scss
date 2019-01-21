@@ -2,8 +2,8 @@
 
 .cmds-skeleton-loader__section:not(:last-child) {
     border-bottom: 1px solid $cmds-g-color-grey-200;
-    margin-bottom: rem($cmds-g-spacing-5x-large);
-    padding-bottom: rem($cmds-g-spacing-5x-large);
+    margin-bottom: rem($cmds-g-spacing-5x-large); // 72px – needs to be phased out
+    padding-bottom: rem($cmds-g-spacing-5x-large); // 72px – needs to be phased out
 }
 
 /**
@@ -16,7 +16,7 @@
 }
 
 .cmds-skeleton-loader__block:not(:last-child) {
-    margin-bottom: rem($cmds-g-spacing-x-large);
+    margin-bottom: rem($cmds-g-spacing-x-large); // 32px – needs to be phased out
 }
 
 .cmds-skeleton-loader__item {
@@ -31,16 +31,12 @@
     );
     background-size: 300% 100%;
     display: flex;
-    height: rem($cmds-g-spacing-small);
-    margin-bottom: rem($cmds-g-spacing-x-small);
+    height: rem($cmds-g-spacing-small); // 12px – needs to be phased out
+    margin-bottom: rem($cmds-g-space-tiny);
 
     &:last-child {
         margin-bottom: 0;
     }
-}
-
-.cmds-skeleton-loader__item--spacing-large:not(:last-child) {
-    margin-bottom: rem($cmds-g-spacing-large);
 }
 
 .cmds-skeleton-loader__item-box {
@@ -69,7 +65,7 @@
 
 .cmds-skeleton-loader__item--multi-masks .cmds-skeleton-loader__item-mask {
     flex-grow: 0;
-    width: rem($cmds-g-spacing);
+    width: rem($cmds-g-space-small);
 
     &:last-child {
         margin-right: 0;
