@@ -107,7 +107,6 @@ code {
         position: fixed;
         top: auto;
         width: 20vw;
-        z-index: 5;
     }
 }
 
@@ -367,6 +366,7 @@ p {
     background-color: #fcfcfc;
     border: 1px solid $cmds-g-color-grey-100;
     padding: 4rem;
+    z-index: 1;
 }
 
 .doc-c-codeblock {
