@@ -1,3 +1,6 @@
+#### 3.0.0 (21 Jan 2019)
+* Change: Restructure examples to phase out old spacing classes.
+
 #### 2.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 

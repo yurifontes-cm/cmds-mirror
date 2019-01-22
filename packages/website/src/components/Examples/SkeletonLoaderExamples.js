@@ -63,17 +63,15 @@ const SkeletonLoaderExamples = () => (
                 codeString={`<SkeletonLoader>
         <div className="cmds-skeleton-loader__section">
             <div className="cmds-skeleton-loader__block">
-                <div className="cmds-spacing--outer-x-large">
-                    <div className="cmds-skeleton-loader__item" />
-                    <div className="cmds-skeleton-loader__item" />
-                </div>
                 <div className="cmds-skeleton-loader__item" />
-                <div className="cmds-spacing--outer-x-large">
-                    <div className="cmds-skeleton-loader__item" />
-                    <div className="cmds-skeleton-loader__item" />
-                </div>
                 <div className="cmds-skeleton-loader__item" />
             </div>
+            <div className="cmds-skeleton-loader__block">
+                <div className="cmds-skeleton-loader__item" />
+                <div className="cmds-skeleton-loader__item" />
+                <div className="cmds-skeleton-loader__item" />
+            </div>
+            <div className="cmds-skeleton-loader__item" />
         </div>
     </SkeletonLoader>`}
                 id="skeletonloader-mulitple-rows"
@@ -88,17 +86,15 @@ const SkeletonLoaderExamples = () => (
                 <SkeletonLoader>
                     <div className="cmds-skeleton-loader__section">
                         <div className="cmds-skeleton-loader__block">
-                            <div className="cmds-spacing--outer-x-large">
-                                <div className="cmds-skeleton-loader__item" />
-                                <div className="cmds-skeleton-loader__item" />
-                            </div>
                             <div className="cmds-skeleton-loader__item" />
-                            <div className="cmds-spacing--outer-x-large">
-                                <div className="cmds-skeleton-loader__item" />
-                                <div className="cmds-skeleton-loader__item" />
-                            </div>
                             <div className="cmds-skeleton-loader__item" />
                         </div>
+                        <div className="cmds-skeleton-loader__block">
+                            <div className="cmds-skeleton-loader__item" />
+                            <div className="cmds-skeleton-loader__item" />
+                            <div className="cmds-skeleton-loader__item" />
+                        </div>
+                        <div className="cmds-skeleton-loader__item" />
                     </div>
                 </SkeletonLoader>
             </CodeBlockExample>
@@ -243,12 +239,12 @@ const SkeletonLoaderExamples = () => (
                 codeString={`<SkeletonLoader>
         <div className="cmds-skeleton-loader__section">
             <div className="cmds-skeleton-loader__block">
-                <div className="cmds-spacing--outer-x-large">
-                    <div className="cmds-skeleton-loader__item">
-                        <div style={{width: '20%'}} />
-                        <div className="cmds-skeleton-loader__item-mask" />
-                    </div>
+                <div className="cmds-skeleton-loader__item">
+                    <div style={{width: '20%'}} />
+                    <div className="cmds-skeleton-loader__item-mask" />
                 </div>
+            </div>
+            <div className="cmds-skeleton-loader__block">
                 <div className="cmds-skeleton-loader__item">
                     <div style={{width: '40%'}} />
                     <div className="cmds-skeleton-loader__item-mask" />
@@ -257,12 +253,12 @@ const SkeletonLoaderExamples = () => (
         </div>
         <div className="cmds-skeleton-loader__section">
             <div className="cmds-skeleton-loader__block">
-                <div className="cmds-spacing--outer-x-large">
-                    <div className="cmds-skeleton-loader__item">
-                        <div style={{width: '20%'}} />
-                        <div className="cmds-skeleton-loader__item-mask" />
-                    </div>
+                <div className="cmds-skeleton-loader__item">
+                    <div style={{width: '20%'}} />
+                    <div className="cmds-skeleton-loader__item-mask" />
                 </div>
+            </div>
+            <div className="cmds-skeleton-loader__block">
                 <div className="cmds-skeleton-loader__item">
                     <div style={{width: '40%'}} />
                     <div className="cmds-skeleton-loader__item-mask" />
@@ -271,12 +267,12 @@ const SkeletonLoaderExamples = () => (
         </div>
         <div className="cmds-skeleton-loader__section">
             <div className="cmds-skeleton-loader__block">
-                <div className="cmds-spacing--outer-x-large">
-                    <div className="cmds-skeleton-loader__item">
-                        <div style={{width: '20%'}} />
-                        <div className="cmds-skeleton-loader__item-mask" />
-                    </div>
+                <div className="cmds-skeleton-loader__item">
+                    <div style={{width: '20%'}} />
+                    <div className="cmds-skeleton-loader__item-mask" />
                 </div>
+            </div>
+            <div className="cmds-skeleton-loader__block">
                 <div className="cmds-skeleton-loader__item">
                     <div style={{width: '40%'}} />
                     <div className="cmds-skeleton-loader__item-mask" />
@@ -296,12 +292,12 @@ const SkeletonLoaderExamples = () => (
                 <SkeletonLoader>
                     <div className="cmds-skeleton-loader__section">
                         <div className="cmds-skeleton-loader__block">
-                            <div className="cmds-spacing--outer-x-large">
-                                <div className="cmds-skeleton-loader__item">
-                                    <div style={{width: '20%'}} />
-                                    <div className="cmds-skeleton-loader__item-mask" />
-                                </div>
+                            <div className="cmds-skeleton-loader__item">
+                                <div style={{width: '20%'}} />
+                                <div className="cmds-skeleton-loader__item-mask" />
                             </div>
+                        </div>
+                        <div className="cmds-skeleton-loader__block">
                             <div className="cmds-skeleton-loader__item">
                                 <div style={{width: '40%'}} />
                                 <div className="cmds-skeleton-loader__item-mask" />
@@ -310,12 +306,12 @@ const SkeletonLoaderExamples = () => (
                     </div>
                     <div className="cmds-skeleton-loader__section">
                         <div className="cmds-skeleton-loader__block">
-                            <div className="cmds-spacing--outer-x-large">
-                                <div className="cmds-skeleton-loader__item">
-                                    <div style={{width: '20%'}} />
-                                    <div className="cmds-skeleton-loader__item-mask" />
-                                </div>
+                            <div className="cmds-skeleton-loader__item">
+                                <div style={{width: '20%'}} />
+                                <div className="cmds-skeleton-loader__item-mask" />
                             </div>
+                        </div>
+                        <div className="cmds-skeleton-loader__block">
                             <div className="cmds-skeleton-loader__item">
                                 <div style={{width: '40%'}} />
                                 <div className="cmds-skeleton-loader__item-mask" />
@@ -324,12 +320,12 @@ const SkeletonLoaderExamples = () => (
                     </div>
                     <div className="cmds-skeleton-loader__section">
                         <div className="cmds-skeleton-loader__block">
-                            <div className="cmds-spacing--outer-x-large">
-                                <div className="cmds-skeleton-loader__item">
-                                    <div style={{width: '20%'}} />
-                                    <div className="cmds-skeleton-loader__item-mask" />
-                                </div>
+                            <div className="cmds-skeleton-loader__item">
+                                <div style={{width: '20%'}} />
+                                <div className="cmds-skeleton-loader__item-mask" />
                             </div>
+                        </div>
+                        <div className="cmds-skeleton-loader__block">
                             <div className="cmds-skeleton-loader__item">
                                 <div style={{width: '40%'}} />
                                 <div className="cmds-skeleton-loader__item-mask" />
@@ -343,30 +339,26 @@ const SkeletonLoaderExamples = () => (
                 codeString={`<SkeletonLoader>
         <div className="cmds-skeleton-loader__section cmds-skeleton-loader__section--no-divider">
             <div className="cmds-skeleton-loader__block">
-                <div className="cmds-spacing--outer-x-large">
-                    <div className="cmds-skeleton-loader__item">
-                        <div style={{width: '20%'}} />
-                        <div className="cmds-skeleton-loader__item-mask" />
-                    </div>
-                </div>
                 <div className="cmds-skeleton-loader__item">
-                    <div style={{width: '40%'}} />
+                    <div style={{width: '20%'}} />
                     <div className="cmds-skeleton-loader__item-mask" />
                 </div>
+            </div>
+            <div className="cmds-skeleton-loader__item">
+                <div style={{width: '40%'}} />
+                <div className="cmds-skeleton-loader__item-mask" />
             </div>
         </div>
         <div className="cmds-skeleton-loader__section">
             <div className="cmds-skeleton-loader__block">
-                <div className="cmds-spacing--outer-x-large">
-                    <div className="cmds-skeleton-loader__item">
-                        <div style={{width: '20%'}} />
-                        <div className="cmds-skeleton-loader__item-mask" />
-                    </div>
-                </div>
                 <div className="cmds-skeleton-loader__item">
-                    <div style={{width: '40%'}} />
+                    <div style={{width: '20%'}} />
                     <div className="cmds-skeleton-loader__item-mask" />
                 </div>
+            </div>
+            <div className="cmds-skeleton-loader__item">
+                <div style={{width: '40%'}} />
+                <div className="cmds-skeleton-loader__item-mask" />
             </div>
         </div>
     </SkeletonLoader>`}
@@ -383,30 +375,26 @@ const SkeletonLoaderExamples = () => (
                 <SkeletonLoader>
                     <div className="cmds-skeleton-loader__section cmds-skeleton-loader__section--no-divider">
                         <div className="cmds-skeleton-loader__block">
-                            <div className="cmds-spacing--outer-x-large">
-                                <div className="cmds-skeleton-loader__item">
-                                    <div style={{width: '20%'}} />
-                                    <div className="cmds-skeleton-loader__item-mask" />
-                                </div>
-                            </div>
                             <div className="cmds-skeleton-loader__item">
-                                <div style={{width: '40%'}} />
+                                <div style={{width: '20%'}} />
                                 <div className="cmds-skeleton-loader__item-mask" />
                             </div>
+                        </div>
+                        <div className="cmds-skeleton-loader__item">
+                            <div style={{width: '40%'}} />
+                            <div className="cmds-skeleton-loader__item-mask" />
                         </div>
                     </div>
                     <div className="cmds-skeleton-loader__section">
                         <div className="cmds-skeleton-loader__block">
-                            <div className="cmds-spacing--outer-x-large">
-                                <div className="cmds-skeleton-loader__item">
-                                    <div style={{width: '20%'}} />
-                                    <div className="cmds-skeleton-loader__item-mask" />
-                                </div>
-                            </div>
                             <div className="cmds-skeleton-loader__item">
-                                <div style={{width: '40%'}} />
+                                <div style={{width: '20%'}} />
                                 <div className="cmds-skeleton-loader__item-mask" />
                             </div>
+                        </div>
+                        <div className="cmds-skeleton-loader__item">
+                            <div style={{width: '40%'}} />
+                            <div className="cmds-skeleton-loader__item-mask" />
                         </div>
                     </div>
                 </SkeletonLoader>
