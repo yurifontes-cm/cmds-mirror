@@ -48,7 +48,7 @@
     "@cmds/radio-panel": "^5.0.1",
     "@cmds/search": "^4.0.1",
     "@cmds/select": "^6.0.1",
-    "@cmds/skeleton-loader": "^2.0.1",
+    "@cmds/skeleton-loader": "^3.0.0",
     "@cmds/spacing": "^1.0.1",
     "@cmds/spinner": "^3.0.1",
     "@cmds/statistic": "^3.0.1",
