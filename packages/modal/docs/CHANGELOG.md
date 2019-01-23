@@ -1,3 +1,6 @@
+#### 7.0.1 (23 Jan 2019)
+* Fix: Add z-index:7 to Modal
+
 #### 7.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
