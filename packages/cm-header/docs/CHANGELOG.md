@@ -1,3 +1,6 @@
+#### 5.0.2 (26 Jan 2019)
+* Change: move dependencies for @cm-utils to peer dependencies
+
 #### 5.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
