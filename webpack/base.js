@@ -10,7 +10,7 @@ const CssoWebpackPlugin = require('csso-webpack-plugin').default;
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
     src: path.join(process.cwd(), 'src'),
-    modules: path.join(process.cwd(), 'node_modules'),
+    modules: path.join(process.cwd(), 'node_modules')
 };
 
 module.exports = function(env = 'dev') {
@@ -36,22 +36,22 @@ module.exports = function(env = 'dev') {
                         {
                             loader: 'babel-loader',
                             query: {
-                                cacheDirectory: true,
-                            },
-                        },
+                                cacheDirectory: true
+                            }
+                        }
                     ],
-                    include: [paths.src, `${paths.modules}/@cm-utils`, `${paths.modules}/@cmds`],
+                    include: [paths.src, `${paths.modules}/@cm-utils`, `${paths.modules}/@cmds`]
                 },
                 {
                     test: /\.(ttf|eot|woff|woff2)$/,
                     loader: 'file-loader',
                     options: {
-                        name: 'fonts/[name].[ext]',
-                    },
+                        name: 'fonts/[name].[ext]'
+                    }
                 },
                 {
                     loader: 'url-loader?limit=2097152', //2MB file limit
-                    test: /\.(gif|png|jpg)$/,
+                    test: /\.(gif|png|jpg)$/
                 },
                 {
                     test: /\.scss$/,
@@ -61,8 +61,8 @@ module.exports = function(env = 'dev') {
                         {
                             loader: 'css-loader',
                             options: {
-                                minimize: true || {},
-                            },
+                                minimize: true || {}
+                            }
                         },
                         {
                             loader: 'postcss-loader',
@@ -71,18 +71,18 @@ module.exports = function(env = 'dev') {
                                     return [
                                         autoprefixer({
                                             flexbox: 'no-2009',
-                                            grid: false,
-                                        }),
+                                            grid: false
+                                        })
                                     ];
-                                },
-                            },
+                                }
+                            }
                         },
                         {
-                            loader: 'sass-loader',
-                        },
-                    ],
-                },
-            ],
+                            loader: 'sass-loader'
+                        }
+                    ]
+                }
+            ]
         },
 
         externals: {
@@ -99,18 +99,23 @@ module.exports = function(env = 'dev') {
             '@cmds/input': '@cmds/input',
             '@cmds/select': '@cmds/select',
             '@cmds/tooltip': '@cmds/tooltip',
+            '@cm-utils/hex-to-rgb': '@cm-utils/hex-to-rgb',
+            '@cm-utils/is-color-dark': '@cm-utils/is-color-dark',
+            '@cm-utils/react-click-outside': '@cm-utils/react-click-outside',
+            '@cm-utils/react-key-controls': '@cm-utils/react-key-controls',
+            '@cm-utils/react-toggle-active': '@cm-utils/react-toggle-active'
         },
 
         resolve: {
             extensions: ['.js', '.jsx', '.tsx', '.ts', '.mjs'],
-            mainFields: ['main', 'webpack:entry'],
+            mainFields: ['main', 'webpack:entry']
         },
 
         output: {
             filename: 'index.js',
             libraryTarget: 'commonjs',
             path: paths.dist,
-            pathinfo: false,
+            pathinfo: false
         },
 
         plugins: [
@@ -119,18 +124,18 @@ module.exports = function(env = 'dev') {
                     analyzerMode: 'static',
                     logLevel: 'silent',
                     openAnalyzer: false,
-                    reportFilename: 'js-bundle.html',
+                    reportFilename: 'js-bundle.html'
                 })
             ),
             new MiniCssExtractPlugin({
-                filename: `component.css`,
+                filename: `component.css`
             }),
             new CssoWebpackPlugin(),
             new webpack.DefinePlugin({
                 'process.env': {
-                    NODE_ENV: '"production"',
-                },
-            }),
-        ],
+                    NODE_ENV: '"production"'
+                }
+            })
+        ]
     };
 };
