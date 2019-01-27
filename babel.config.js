@@ -61,7 +61,7 @@ const config = {
         '@babel/preset-react',
     ],
 
-    plugins: ['@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'],
+    plugins: ['@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread', 'transform-react-remove-prop-types'],
     ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))'],
 };
 
