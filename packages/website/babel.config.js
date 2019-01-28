@@ -56,6 +56,9 @@ const config = {
             {
                 modules: false,
                 useBuiltIns: 'entry',
+                targets: {
+                    browsers: ['ie 11', 'last 2 versions'],
+                }
             }
         ],
         '@babel/preset-react'
