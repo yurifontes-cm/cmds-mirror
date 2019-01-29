@@ -2,7 +2,6 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './{{Name}}.scss';
-import { string } from 'postcss-selector-parser';
 
 interface {{Name}}Props {
     children: React.ReactNode | string;
