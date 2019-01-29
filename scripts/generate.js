@@ -75,7 +75,7 @@ srcFiles.forEach(inputFile => {
     fse.ensureDirSync(destination);
 
     const outFile =
-        inputFile.file !== 'index.js' ?
+        inputFile.file !== 'index.ts' ?
             `${process.cwd()}/${destination}/${formattedComponentName}${extension}` :
             `${process.cwd()}/${destination}/${inputFile.file}`;
 
