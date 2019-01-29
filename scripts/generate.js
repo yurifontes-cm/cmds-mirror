@@ -31,7 +31,7 @@ const formattedComponentName = convertCase(componentName);
 
 const srcFiles = [
     {
-        file: 'Component.jsx',
+        file: 'Component.tsx',
     },
     {
         file: 'Component.scss',
@@ -41,7 +41,7 @@ const srcFiles = [
         file: 'Component.spec.js',
     },
     {
-        file: 'index.js',
+        file: 'index.ts',
     },
 ];
 
