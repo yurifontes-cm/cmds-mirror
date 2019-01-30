@@ -31,7 +31,7 @@ const formattedComponentName = convertCase(componentName);
 
 const srcFiles = [
     {
-        file: 'Component.jsx',
+        file: 'Component.tsx',
     },
     {
         file: 'Component.scss',
@@ -41,7 +41,7 @@ const srcFiles = [
         file: 'Component.spec.js',
     },
     {
-        file: 'index.js',
+        file: 'index.ts',
     },
 ];
 
@@ -75,7 +75,7 @@ srcFiles.forEach(inputFile => {
     fse.ensureDirSync(destination);
 
     const outFile =
-        inputFile.file !== 'index.js' ?
+        inputFile.file !== 'index.ts' ?
             `${process.cwd()}/${destination}/${formattedComponentName}${extension}` :
             `${process.cwd()}/${destination}/${inputFile.file}`;
 

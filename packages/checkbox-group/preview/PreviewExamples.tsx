@@ -1,18 +1,18 @@
 import React, { Component } from 'react';
-import {CheckboxGroup} from '../src/CheckboxGroup';
-import {Checkbox} from '../../checkbox/src/Checkbox';
+import {CheckboxGroup} from '../src';
+import {Checkbox} from '@cmds/checkbox';
 
 const MyWorkingComponent = () => (
     <CheckboxGroup>
-        <Checkbox id="cb1" label="checkbox 1" />
-        <Checkbox id="cb2" label="checkbox 2" />
-        <Checkbox id="cb3" label="checkbox 3" />
+        <Checkbox id="child1" label="food" defaultChecked={false} />
+        <Checkbox id="child2" label="drinks" defaultChecked={false} />
+        <Checkbox id="child3" label="dessert" defaultChecked={true} />
     </CheckboxGroup>
 );
 
 const examples = [
     {
-        name: 'Default',
+        name: 'It might work',
         component: MyWorkingComponent
     }
 ];

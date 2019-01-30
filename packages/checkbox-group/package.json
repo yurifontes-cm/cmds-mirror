@@ -13,7 +13,9 @@
         "preview": "cd ../.. && npm run preview @cmds/checkbox-group react",
         "start": "npm run preview"
     },
-    "files": ["dist"],
+    "files": [
+        "dist"
+    ],
     "cmds:component": "checkbox-group",
     "cmds:menuname": "CheckboxGroup",
     "webpack:entry": "src/index.ts",
