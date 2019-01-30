@@ -13,6 +13,7 @@ interface CheckboxGroupProps {
 class CheckboxGroup extends PureComponent<CheckboxGroupProps> {
     static propTypes = {
         children: PropTypes.node,
+        onChange: PropTypes.func,
         /** Some prop you should define and write about for documentation */
         someProp: PropTypes.string
     };
@@ -26,23 +27,30 @@ class CheckboxGroup extends PureComponent<CheckboxGroupProps> {
             children
         } = this.props;
 
-        // const {
-        //     defaultChecked
-        // } = this.state;
-
-        // this.setState(props => ({
-        //     isInvalid: !state.defaultChecked
-        // }));
-
         console.log('mounted.', children);
     }
 
+    onChange = () => {
+        console.log('something changed');
+
+        const {
+            defaultChecked
+        } = this.state;
+
+        this.setState(props => ({
+            defaultChecked: !state.defaultChecked
+        }));
+    }
+
     render() {
-        const {children} = this.props;
+        const {
+            children,
+            onChange,
+        } = this.props;
         // const {defaultChecked} = this.state;
 
         return (
-            <ul>
+            <ul onChange={onChange}>
                 {children.map(child => {
                     return (
                         <li>
