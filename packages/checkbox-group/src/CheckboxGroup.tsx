@@ -7,6 +7,7 @@ import {Checkbox} from '@cmds/checkbox';
 interface Props {
     children: React.ReactNode | string;
     label: string;
+    parentLabel: string;
 }
 
 type State = {
@@ -42,6 +43,10 @@ class CheckboxGroup extends PureComponent<Props, State> {
          * A label for the group of checkboxes.
          */
         label: PropTypes.string.isRequired,
+        /**
+         * A label for the parent Checkbox in the group (automatically added).
+         */
+        parentLabel: PropTypes.string.isRequired,
     };
 
     constructor(props: Props) {
@@ -142,6 +147,7 @@ class CheckboxGroup extends PureComponent<Props, State> {
         const {
             children,
             label,
+            parentLabel,
         } = this.props;
 
         const {checkedItems} = this.state;
@@ -151,14 +157,25 @@ class CheckboxGroup extends PureComponent<Props, State> {
                 <legend>{label}</legend>
                 <ul>
                     <li>
-                        <input
-                            ref={this.parentInput}
-                            checked={checkedItems.parent}
-                            id="parent"
-                            type="checkbox"
-                            onChange={() => this.onChange(parentName)}
-                        /> parent
-                        <ul>
+                        <div className="cmds-checkbox">
+                            <div className="cmds-checkbox__inner">
+                                <input
+                                    className="cmds-checkbox-control"
+                                    ref={this.parentInput}
+                                    checked={checkedItems.parent}
+                                    id={parentLabel}
+                                    type="checkbox"
+                                    onChange={() => this.onChange(parentName)}
+                                />
+                                <label
+                                    className="cmds-checkbox-label"
+                                    for={parentLabel}
+                                >
+                                    {parentLabel}
+                                </label>
+                            </div>
+                        </div>
+                        <ul className="cmds-checkbox-group-list">
                             {React.Children.toArray(children).map((child: any, index: number) => {
                                 const isChecked = checkedItems[child.props.id];
                                 const {id, label, defaultChecked} = child.props;
