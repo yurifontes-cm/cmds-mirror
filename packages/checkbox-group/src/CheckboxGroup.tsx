@@ -6,6 +6,7 @@ import {Checkbox} from '@cmds/checkbox';
 
 interface Props {
     children: React.ReactNode | string;
+    label: string;
 }
 
 type State = {
@@ -41,10 +42,6 @@ class CheckboxGroup extends PureComponent<Props, State> {
          * A label for the group of checkboxes.
          */
         label: PropTypes.string.isRequired,
-        /**
-         * Event listener for the Checkbox.
-         */
-        onChange: PropTypes.func,
     };
 
     constructor(props: Props) {
@@ -154,7 +151,13 @@ class CheckboxGroup extends PureComponent<Props, State> {
                 <legend>{label}</legend>
                 <ul>
                     <li>
-                        <input ref={this.parentInput} id="parent" type="checkbox" checked={checkedItems.parent} onChange={() => this.onChange(parentName)} /> parent
+                        <input
+                            ref={this.parentInput}
+                            checked={checkedItems.parent}
+                            id="parent"
+                            type="checkbox"
+                            onChange={() => this.onChange(parentName)}
+                        /> parent
 
                         {React.Children.toArray(children).map((child: any, index: number) => {
                             const isChecked = checkedItems[child.props.id];
