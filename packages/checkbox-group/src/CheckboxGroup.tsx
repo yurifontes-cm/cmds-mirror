@@ -29,19 +29,13 @@ const isIndeterminate = (checkedItems: object) => {
 }
 
 /**
- * Write your component purpose here.
+ * A wrapper component for a group of Checkbox components, with a parent Checkbox.
  */
 class CheckboxGroup extends PureComponent<Props, State> {
     static propTypes = {
         children: PropTypes.node,
         onChange: PropTypes.func,
-        /** Some prop you should define and write about for documentation */
-        someProp: PropTypes.string
     };
-
-    static defaultProps = {
-        someProp: 'yep'
-    }
 
     constructor(props: Props) {
         super(props);
@@ -148,11 +142,18 @@ class CheckboxGroup extends PureComponent<Props, State> {
             <ul>
                 <li><input ref={this.parentInput} id="parent" type="checkbox" checked={checkedItems.parent} onChange={() => this.onChange(parentName)} /> parent</li>
 
-                {children.map(child => {
+                {children.map((child: any, index: number) => {
                     const isChecked = checkedItems[child.props.id];
+                    const {id, label, defaultChecked} = child.props;
                     return (
                         <li>
-                            <Checkbox id="child1" label="food" defaultChecked={true} checked={isChecked} onChange={() => this.onChange(child.props.id)} />
+                            <Checkbox
+                                checked={isChecked}
+                                defaultChecked={defaultChecked}
+                                id={id}
+                                label={label}
+                                onChange={() => this.onChange(child.props.id)}
+                            />
                         </li>
                     );
                 })}
