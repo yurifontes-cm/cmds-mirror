@@ -158,22 +158,23 @@ class CheckboxGroup extends PureComponent<Props, State> {
                             type="checkbox"
                             onChange={() => this.onChange(parentName)}
                         /> parent
-
-                        {React.Children.toArray(children).map((child: any, index: number) => {
-                            const isChecked = checkedItems[child.props.id];
-                            const {id, label, defaultChecked} = child.props;
-                            return (
-                                <li>
-                                    <Checkbox
-                                        checked={isChecked}
-                                        defaultChecked={defaultChecked}
-                                        id={id}
-                                        label={label}
-                                        onChange={() => this.onChange(child.props.id)}
-                                    />
-                                </li>
-                            );
-                        })}
+                        <ul>
+                            {React.Children.toArray(children).map((child: any, index: number) => {
+                                const isChecked = checkedItems[child.props.id];
+                                const {id, label, defaultChecked} = child.props;
+                                return (
+                                    <li>
+                                        <Checkbox
+                                            checked={isChecked}
+                                            defaultChecked={defaultChecked}
+                                            id={id}
+                                            label={label}
+                                            onChange={() => this.onChange(child.props.id)}
+                                        />
+                                    </li>
+                                );
+                            })}
+                        </ul>
                     </li>
                 </ul>
             </fieldset>
