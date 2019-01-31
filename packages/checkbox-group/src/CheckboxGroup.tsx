@@ -33,7 +33,17 @@ const isIndeterminate = (checkedItems: object) => {
  */
 class CheckboxGroup extends PureComponent<Props, State> {
     static propTypes = {
+        /**
+         * Child elements.
+         */
         children: PropTypes.node,
+        /**
+         * A label for the group of checkboxes.
+         */
+        label: PropTypes.string.isRequired,
+        /**
+         * Event listener for the Checkbox.
+         */
         onChange: PropTypes.func,
     };
 
@@ -134,30 +144,36 @@ class CheckboxGroup extends PureComponent<Props, State> {
     render() {
         const {
             children,
+            label,
         } = this.props;
 
         const {checkedItems} = this.state;
 
         return (
-            <ul>
-                <li><input ref={this.parentInput} id="parent" type="checkbox" checked={checkedItems.parent} onChange={() => this.onChange(parentName)} /> parent</li>
+            <fieldset>
+                <legend>{label}</legend>
+                <ul>
+                    <li>
+                        <input ref={this.parentInput} id="parent" type="checkbox" checked={checkedItems.parent} onChange={() => this.onChange(parentName)} /> parent
 
-                {children.map((child: any, index: number) => {
-                    const isChecked = checkedItems[child.props.id];
-                    const {id, label, defaultChecked} = child.props;
-                    return (
-                        <li>
-                            <Checkbox
-                                checked={isChecked}
-                                defaultChecked={defaultChecked}
-                                id={id}
-                                label={label}
-                                onChange={() => this.onChange(child.props.id)}
-                            />
-                        </li>
-                    );
-                })}
-            </ul>
+                        {React.Children.toArray(children).map((child: any, index: number) => {
+                            const isChecked = checkedItems[child.props.id];
+                            const {id, label, defaultChecked} = child.props;
+                            return (
+                                <li>
+                                    <Checkbox
+                                        checked={isChecked}
+                                        defaultChecked={defaultChecked}
+                                        id={id}
+                                        label={label}
+                                        onChange={() => this.onChange(child.props.id)}
+                                    />
+                                </li>
+                            );
+                        })}
+                    </li>
+                </ul>
+            </fieldset>
         )
     }
 };
