@@ -22,18 +22,18 @@
 $cmds-g-spacing: $cmds-g-base-number;
 
 // Decrease based on the base: 12, 8, 4.
-$cmds-g-spacing-small: floor($cmds-g-spacing - 4);
-$cmds-g-spacing-x-small: floor($cmds-g-spacing / 2);
-$cmds-g-spacing-2x-small: floor($cmds-g-spacing / 4);
+$cmds-g-spacing-small: 12;
+$cmds-g-spacing-x-small: 8;
+$cmds-g-spacing-2x-small: 4;
 
 // Increase based on the base: 24, 32, 40, 48, 56, 72, 96.
-$cmds-g-spacing-large: ceil($cmds-g-spacing / 2 * 3);
-$cmds-g-spacing-x-large: ceil($cmds-g-spacing / 2 * 4);
-$cmds-g-spacing-2x-large: ceil($cmds-g-spacing / 2 * 5);
-$cmds-g-spacing-3x-large: ceil($cmds-g-spacing / 2 * 6);
-$cmds-g-spacing-4x-large: ceil($cmds-g-spacing / 2 * 7);
-$cmds-g-spacing-5x-large: ceil($cmds-g-spacing / 2 * 9);
-$cmds-g-spacing-6x-large: ceil($cmds-g-spacing / 2 * 12);
+$cmds-g-spacing-large: 24;
+$cmds-g-spacing-x-large: 32;
+$cmds-g-spacing-2x-large: 40;
+$cmds-g-spacing-3x-large: 48;
+$cmds-g-spacing-4x-large: 56;
+$cmds-g-spacing-5x-large: 72;
+$cmds-g-spacing-6x-large: 96;
 
 
 /**
