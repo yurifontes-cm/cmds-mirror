@@ -10,7 +10,7 @@
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js --testURL=\"http://localhost\"",
-    "prepublish": "cd ../.. && npm run prepublish @cmds/cm-header",
+    "prepublish": "cd ../.. && npm run prepub @cmds/cm-header",
     "preview": "cd ../.. && npm run preview @cmds/cm-header react",
     "start": "npm run preview",
     "proxy": "proxyrep",

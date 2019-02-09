@@ -8,7 +8,6 @@
     "deploy:website": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --silent",
     "prepub": "cross-env-shell ./scripts/prepub.sh",
-    "prepublish": "cross-env-shell ./scripts/prepublish.sh",
     "preview": "cross-env-shell ./scripts/preview.sh",
     "prepub:css": "cross-env-shell ./scripts/prepubcss.sh",
     "generate": "node ./scripts/generate.js",
@@ -27,6 +26,7 @@
     ]
   },
   "dependencies": {
+    "@cm-utils/dom-click-outside": "^2.1.0",
     "@cm-utils/hex-to-rgb": "^3.1.0",
     "@cm-utils/is-color-dark": "^3.1.0",
     "@cm-utils/is-nil": "^3.1.1",
@@ -81,14 +81,14 @@
     "react": "^16.7.0",
     "react-dom": "^16.7.0",
     "react-hot-loader": "^4.6.3",
-    "typescript": "^3.2.2",
     "rollup": "^1.1.2",
     "rollup-plugin-babel": "^4.3.2",
     "rollup-plugin-bundle-size": "^1.0.3",
     "rollup-plugin-commonjs": "^9.2.0",
     "rollup-plugin-minify-es": "^1.1.1",
     "rollup-plugin-node-resolve": "^4.0.0",
-    "rollup-plugin-postcss": "^2.0.1"
+    "rollup-plugin-postcss": "^2.0.1",
+    "typescript": "^3.2.2"
   },
   "devDependencies": {
     "@cm-tools/build-scripts": "^7.0.1",

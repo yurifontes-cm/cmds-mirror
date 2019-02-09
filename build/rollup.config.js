@@ -64,7 +64,10 @@ export default [
             }),
 
             commonjs({
-                include: /node_modules/,
+                include: '/node_modules/**',
+                namedExports: {
+                    'node_modules/@cm-utils/dom-click-outside/index.js': ['domClickOutside']
+                }
             }),
 
             minify(),
