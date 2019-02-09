@@ -48,3 +48,6 @@ Feb 9, 2019
 
 ### Component creation
 - Improve the experience of scaffolding out a component.
+
+### Component publishing
+- Add tests to all release scripts
