@@ -16,6 +16,7 @@
   "files": [
     "dist"
   ],
+  "category": "data-visualization",
   "cmds:component": "bar-chart",
   "cmds:menuname": "BarChart",
   "webpack:entry": "src/index.ts",

@@ -16,6 +16,7 @@
   "files": [
     "dist"
   ],
+  "category": "data-visualization",
   "cmds:component": "chart-legend",
   "cmds:menuname": "ChartLegend",
   "webpack:entry": "src/index.ts",

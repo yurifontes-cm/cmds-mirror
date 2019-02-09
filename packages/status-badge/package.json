@@ -16,6 +16,7 @@
   "files": [
     "dist"
   ],
+  "category": "data-visualization",
   "cmds:component": "status-badge",
   "cmds:menuname": "StatusBadge",
   "webpack:entry": "src/index.ts",
