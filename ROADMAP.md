@@ -20,6 +20,9 @@ Feb 9, 2019
 - A section for communicating exactly what is provided by css-global
 - Icons: Investigation of a better way to display icons in documentation
 - Investigation and documentation of components ability to accept refs/forwardRef
+- Github link in all components
+- Draggable component container (to demonstrate how the component behaves at different sizes)
+- Investigate making it easier to see how the component looks in different browsers
 
 ### New components 
 - Layout helpers (pending discussion with design)
