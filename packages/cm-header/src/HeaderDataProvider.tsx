@@ -90,7 +90,7 @@ class HeaderDataProvider extends Component<Props, State> {
     }
 
     initialiseStore = () => {
-        this.dbPromise = idb.open(STORAGE.DB_NAME, STORAGE.VERSION, upgradeDb => {
+        this.dbPromise = idb.open(STORAGE.DB_NAME, STORAGE.VERSION, (upgradeDb: any) => {
             upgradeDb.createObjectStore(STORAGE.STORE_NAME, {
                 keyPath: STORAGE.KEY_PATH
             });
