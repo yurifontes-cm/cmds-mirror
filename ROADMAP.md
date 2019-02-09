@@ -30,6 +30,7 @@ Feb 9, 2019
 ### New components 
 - Layout helpers (pending discussion with design)
 - Colorpicker (pending discussion with design)
+- Intrinsic sizing utility (for flexible media use cases)
 
 ### Additions to existing components
 - Checkbox: Indeterminate checkbox.
