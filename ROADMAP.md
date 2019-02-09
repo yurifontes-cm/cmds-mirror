@@ -25,6 +25,7 @@ Feb 9, 2019
 - Github link in all components
 - Draggable component container (to demonstrate how the component behaves at different sizes)
 - Investigate making it easier to see how the component looks in different browsers
+- Major version upgrade guides
 
 ### New components 
 - Layout helpers (pending discussion with design)
