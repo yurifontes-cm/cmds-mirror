@@ -4,12 +4,13 @@
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
+  "module": "dist/esm/index.js",
   "scripts": {
     "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
-    "prepublish": "cd ../.. && npm run prepub @cmds/icon",
+    "prepublish": "cd ../.. && npm run prepublish @cmds/icon",
     "preview": "cd ../.. && npm run preview @cmds/icon react",
     "start": "npm run preview"
   },
