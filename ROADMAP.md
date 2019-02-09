@@ -44,5 +44,6 @@ Feb 9, 2019
 - Radio/RadioPanel: Consolidation of the two components.
 - Skeleton loader: Configuration over composition.
 - Datepicker: revisiting the technical implementation of this component as it is far too large
+- Moda: reintroduction of focus-trapping
 
 
