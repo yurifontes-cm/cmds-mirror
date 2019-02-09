@@ -6,6 +6,7 @@ Feb 9, 2019
 ### General
 - General: Detaching the brand, making it easier to move the visual style forward in the future.
 - General: Preparations for the next iteration of CMDS.
+- General: Phase out the use of Sass, in favour of PostCSS.
 
 ### Docs
 - Section off to Developers/Designers/Content
