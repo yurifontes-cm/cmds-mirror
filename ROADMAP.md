@@ -26,7 +26,6 @@ Feb 9, 2019
 - Draggable component container (to demonstrate how the component behaves at different sizes)
 - Investigate making it easier to see how the component looks in different browsers
 
-
 ### New components 
 - Layout helpers (pending discussion with design)
 - Colorpicker (pending discussion with design)
@@ -47,4 +46,5 @@ Feb 9, 2019
 - Datepicker: revisiting the technical implementation of this component as it is far too large
 - Modal: reintroduction of focus-trapping for better accessibility
 
-
+### Component creation
+- Improve the experience of scaffolding out a component.
