@@ -15,6 +15,7 @@ Feb 9, 2019
 - Investigate toggles for how we display different examples
 - Remove list, menu, search from cmds components
 - Spinner: Example of full page implementation
+- Checkbox showing examples of a group of checkboxes
 - Status page of components
 - Status of components (we will add a property to package.json and communicate to both the page in docs, and a status page)
 - A section for communicating exactly what is provided by css-global
@@ -24,21 +25,22 @@ Feb 9, 2019
 - Draggable component container (to demonstrate how the component behaves at different sizes)
 - Investigate making it easier to see how the component looks in different browsers
 
+
 ### New components 
 - Layout helpers (pending discussion with design)
 - Colorpicker (pending discussion with design)
 
 ### Additions to existing components
 - Checkbox: Indeterminate checkbox.
+- Checkbox: CheckboxGroup a sub component of checkbox. (A helper for implementing as a group)
+- Radio: Making radio group a sub component of Radio (A helper for implementing as a group)
 - CSS-Internal: Make aliases for colour variables without the 100x scale. 1-10.
 - Proper ES module exports which will garauntee much smaller bundle sizes where used.
 
 ### Changes to components
 - Input: Investigate Slots pattern for input (select, button, etc) so that we don’t need separate components.
 - EditInline/Search/Typeahead/Input: Investigation into consolidating these components.
-- Radio: Making radio group a sub component of Radio (A helper for implementing as a group)
 - Radio/RadioPanel: Consolidation of the two components.
-- Checkbox: CheckboxGroup a sub component of checkbox. (A helper for implementing as a group)
 - Skeleton loader: Configuration over composition.
 - Datepicker: revisiting the technical implementation of this component as it is far too large
 
