@@ -28,8 +28,8 @@
   "license": "ISC",
   "dependencies": {},
   "peerDependencies": {
-    "@cmds/button": ">=5.1.0",
     "@cm-utils/react-toggle-active": ">=2.2.0",
+    "@cmds/button": ">=5.1.0",
     "react": ">=16.0.0"
   },
   "devDependencies": {
