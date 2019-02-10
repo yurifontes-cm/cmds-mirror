@@ -6,6 +6,8 @@ import {Checkbox} from '@cmds/checkbox';
 
 interface Props {
     children: React.ReactNode | string;
+    label: string;
+    parentLabel: string;
 }
 
 type State = {
@@ -29,19 +31,23 @@ const isIndeterminate = (checkedItems: object) => {
 }
 
 /**
- * Write your component purpose here.
+ * A wrapper component for a group of Checkbox components, with a parent Checkbox.
  */
 class CheckboxGroup extends PureComponent<Props, State> {
     static propTypes = {
+        /**
+         * Child elements.
+         */
         children: PropTypes.node,
-        onChange: PropTypes.func,
-        /** Some prop you should define and write about for documentation */
-        someProp: PropTypes.string
+        /**
+         * A label for the group of checkboxes.
+         */
+        label: PropTypes.string.isRequired,
+        /**
+         * A label for the parent Checkbox in the group (automatically added).
+         */
+        parentLabel: PropTypes.string.isRequired,
     };
-
-    static defaultProps = {
-        someProp: 'yep'
-    }
 
     constructor(props: Props) {
         super(props);
@@ -140,23 +146,55 @@ class CheckboxGroup extends PureComponent<Props, State> {
     render() {
         const {
             children,
+            label,
+            parentLabel,
         } = this.props;
 
         const {checkedItems} = this.state;
 
         return (
-            <ul>
-                <li><input ref={this.parentInput} id="parent" type="checkbox" checked={checkedItems.parent} onChange={() => this.onChange(parentName)} /> parent</li>
-
-                {children.map(child => {
-                    const isChecked = checkedItems[child.props.id];
-                    return (
-                        <li>
-                            <Checkbox id="child1" label="food" defaultChecked={true} checked={isChecked} onChange={() => this.onChange(child.props.id)} />
-                        </li>
-                    );
-                })}
-            </ul>
+            <fieldset>
+                <legend>{label}</legend>
+                <ul>
+                    <li>
+                        <div className="cmds-checkbox">
+                            <div className="cmds-checkbox__inner">
+                                <input
+                                    className="cmds-checkbox-control"
+                                    ref={this.parentInput}
+                                    checked={checkedItems.parent}
+                                    id={parentLabel}
+                                    type="checkbox"
+                                    onChange={() => this.onChange(parentName)}
+                                />
+                                <label
+                                    className="cmds-checkbox-label"
+                                    for={parentLabel}
+                                >
+                                    {parentLabel}
+                                </label>
+                            </div>
+                        </div>
+                        <ul className="cmds-checkbox-group-list">
+                            {React.Children.toArray(children).map((child: any, index: number) => {
+                                const isChecked = checkedItems[child.props.id];
+                                const {id, label, defaultChecked} = child.props;
+                                return (
+                                    <li>
+                                        <Checkbox
+                                            checked={isChecked}
+                                            defaultChecked={defaultChecked}
+                                            id={id}
+                                            label={label}
+                                            onChange={() => this.onChange(child.props.id)}
+                                        />
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </li>
+                </ul>
+            </fieldset>
         )
     }
 };
