@@ -48,6 +48,7 @@
     "@cmds/css-internal": "^2.0.1",
     "@cmds/icon": "^5.0.1",
     "cross-env": "^5.2.0",
+    "idb": "^3.0.2",
     "prop-types": "^15.6.1",
     "react": "^16.4.1",
     "react-dom": "^16.4.1",
