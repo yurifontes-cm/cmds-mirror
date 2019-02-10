@@ -12,7 +12,7 @@ const MyWorkingComponent = () => (
 
 const examples = [
     {
-        name: 'It might work',
+        name: 'Default',
         component: MyWorkingComponent
     }
 ];
