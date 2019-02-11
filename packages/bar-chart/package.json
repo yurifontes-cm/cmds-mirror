@@ -3,6 +3,7 @@
   "version": "3.0.1",
   "description": "",
   "main": "dist",
+  "module": "dist/esm/index.js",
   "typings": "dist/index.d.ts",
   "scripts": {
     "define": "tsc",
@@ -16,6 +17,7 @@
   "files": [
     "dist"
   ],
+  "category": "data-visualization",
   "cmds:component": "bar-chart",
   "cmds:menuname": "BarChart",
   "webpack:entry": "src/index.ts",

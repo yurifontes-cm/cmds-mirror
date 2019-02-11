@@ -6,7 +6,7 @@ import './Spacing.scss';
 interface Props {
     size: 'tiny' | 'small' | 'base' | 'large' | 'x-large';
     type: 'inside' | 'inside-horizontal' | 'inside-vertical' | 'outside' | 'children';
-    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
+    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | (false | JSX.Element)[] | string | false | null;
 }
 
 /**

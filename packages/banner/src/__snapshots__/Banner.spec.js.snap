@@ -14,11 +14,11 @@ exports[`Banner should render 1`] = `
       <div
         className="cmds-banner__icon"
       >
-        <t
+        <_
           isActive={true}
           size="28"
         >
-          <t
+          <u
             color="currentColor"
             isActive={true}
             size="28"
@@ -93,8 +93,8 @@ exports[`Banner should render 1`] = `
                 </g>
               </g>
             </svg>
-          </t>
-        </t>
+          </u>
+        </_>
       </div>
       <div
         className="cmds-banner__content"
