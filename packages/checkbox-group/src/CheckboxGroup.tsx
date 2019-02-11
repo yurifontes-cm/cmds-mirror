@@ -1,13 +1,13 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import './CheckboxGroup.scss';
 import {Checkbox} from '@cmds/checkbox';
+import './CheckboxGroup.scss';
 
 interface Props {
     children: React.ReactNode | string;
+    id: string,
     label: string;
-    parentLabel: string;
 }
 
 type State = {
@@ -17,8 +17,12 @@ type State = {
 const parentName = 'parent';
 let childrenCount = 0;
 
+/**
+ * Returning how many items are ticked.
+ */
 const getCheckedChildrenCount = (checkedItems: any) => {
     const childItems = Object.keys(checkedItems).filter(i => i !== parentName);
+
     return childItems.reduce(
         (count, i) => (checkedItems[i] ? count + 1 : count),
         0,
@@ -30,6 +34,14 @@ const isIndeterminate = (checkedItems: object) => {
     return checkedChildrenCount > 0 && checkedChildrenCount < childrenCount;
 }
 
+const updateIndeterminate = (parentInput: any, checkedItems: object) => {
+    if (isIndeterminate(checkedItems)) {
+        parentInput.indeterminate = true;
+    } else {
+        parentInput.indeterminate = false;
+    }
+};
+
 /**
  * A wrapper component for a group of Checkbox components, with a parent Checkbox.
  */
@@ -40,13 +52,13 @@ class CheckboxGroup extends PureComponent<Props, State> {
          */
         children: PropTypes.node,
         /**
+         * Id for the CheckboxGroup component.
+         */
+        id: PropTypes.string.isRequired,
+        /**
          * A label for the group of checkboxes.
          */
         label: PropTypes.string.isRequired,
-        /**
-         * A label for the parent Checkbox in the group (automatically added).
-         */
-        parentLabel: PropTypes.string.isRequired,
     };
 
     constructor(props: Props) {
@@ -56,9 +68,12 @@ class CheckboxGroup extends PureComponent<Props, State> {
 
         childrenCount = props.children.length;
 
-        let childrenObj = {};
+        this.state = {
+            checkedItems: {},
+        }
 
-        props.children.map(child => {
+        let childrenObj = {};
+        props.children.map((child: any) => {
             childrenObj = {
                 ...childrenObj,
                 [child.props.id]: child.props.defaultChecked,
@@ -70,25 +85,21 @@ class CheckboxGroup extends PureComponent<Props, State> {
         }
     }
 
+
+
     componentDidMount() {
         const {
             children
         } = this.props;
 
         if (getCheckedChildrenCount(this.state.checkedItems) > 0) {
-            this.setState({
+            this.setState(() => ({
                 checkedItems: {
                     ...this.state.checkedItems,
                     [parentName]: true,
                 }
-            }, () => {
-                const parentInput = this.parentInput.current;
-
-                if (isIndeterminate(this.state.checkedItems)) {
-                    parentInput.indeterminate = true;
-                } else {
-                    parentInput.indeterminate = false;
-                }
+            }), () => {
+                updateIndeterminate(this.parentInput.current, this.state.checkedItems);
             })
         } else {
             this.setState({
@@ -107,38 +118,40 @@ class CheckboxGroup extends PureComponent<Props, State> {
         if (id === parentName) {
             let newCheckedState = false;
 
+            /**
+             * If number of ticked checkbox are less than total number of checkbox,
+             * set it true, otherwise false.
+             */
+
             if (getCheckedChildrenCount(checkedItems) < childrenCount) {
                 newCheckedState = true;
-            } else if (getCheckedChildrenCount(checkedItems) > childrenCount - 1) {
+            } else {
                 newCheckedState = false;
             }
 
-            this.setState({
+            /**
+             * Update state for the checkedItems with new object.
+             */
+
+            this.setState(() => ({
                 checkedItems: Object.keys(checkedItems).reduce(
                     (items, i) => ({ ...items, [i]: newCheckedState }),
                     {},
                 ),
-            });
+            }));
         } else {
             const newCheckedItems = {
                 ...checkedItems,
                 [itemId]: !checkedItems[itemId],
             };
 
-            this.setState({
+            this.setState(() => ({
                 checkedItems: {
                     ...newCheckedItems,
                     [parentName]: getCheckedChildrenCount(newCheckedItems) > 0,
                 },
-            }, () => {
-                const parentInput = this.parentInput.current;
-
-
-                if (isIndeterminate(this.state.checkedItems)) {
-                    parentInput.indeterminate = true;
-                } else {
-                    parentInput.indeterminate = false;
-                }
+            }), () => {
+                updateIndeterminate(this.parentInput.current, this.state.checkedItems);
             });
         }
     }
@@ -146,55 +159,53 @@ class CheckboxGroup extends PureComponent<Props, State> {
     render() {
         const {
             children,
+            id,
             label,
-            parentLabel,
         } = this.props;
 
         const {checkedItems} = this.state;
 
         return (
-            <fieldset>
-                <legend>{label}</legend>
-                <ul>
-                    <li>
-                        <div className="cmds-checkbox">
-                            <div className="cmds-checkbox__inner">
-                                <input
-                                    className="cmds-checkbox-control"
-                                    ref={this.parentInput}
-                                    checked={checkedItems.parent}
-                                    id={parentLabel}
-                                    type="checkbox"
-                                    onChange={() => this.onChange(parentName)}
-                                />
-                                <label
-                                    className="cmds-checkbox-label"
-                                    for={parentLabel}
-                                >
-                                    {parentLabel}
-                                </label>
-                            </div>
+            <ul>
+                <li>
+                    <div className="cmds-checkbox">
+                        <div className="cmds-checkbox__inner">
+                            <input
+                                className="cmds-checkbox-control"
+                                ref={this.parentInput}
+                                checked={checkedItems.parent}
+                                id={id}
+                                type="checkbox"
+                                onChange={() => this.onChange(parentName)}
+                            />
+                            <label
+                                className="cmds-checkbox-label"
+                                htmlFor={id}
+                            >
+                                {label}
+                            </label>
                         </div>
-                        <ul className="cmds-checkbox-group-list">
-                            {React.Children.toArray(children).map((child: any, index: number) => {
-                                const isChecked = checkedItems[child.props.id];
-                                const {id, label, defaultChecked} = child.props;
-                                return (
-                                    <li>
-                                        <Checkbox
-                                            checked={isChecked}
-                                            defaultChecked={defaultChecked}
-                                            id={id}
-                                            label={label}
-                                            onChange={() => this.onChange(child.props.id)}
-                                        />
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </li>
-                </ul>
-            </fieldset>
+                    </div>
+                    <ul className="cmds-checkbox-group-list">
+                        {React.Children.toArray(children).map((child: any, index: number) => {
+                            const isChecked = checkedItems[child.props.id];
+                            const {id, label, defaultChecked} = child.props;
+
+                            return (
+                                <li>
+                                    <Checkbox
+                                        checked={isChecked}
+                                        defaultChecked={defaultChecked}
+                                        id={id}
+                                        label={label}
+                                        onChange={() => this.onChange(child.props.id)}
+                                    />
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </li>
+            </ul>
         )
     }
 };
