@@ -1,6 +1,7 @@
 scripts/
 templates/
 webpack/
+build/
 node_modules/
 test/
 docgen.js

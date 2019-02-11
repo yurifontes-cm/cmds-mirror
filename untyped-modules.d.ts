@@ -11,6 +11,7 @@ declare module '@cmds/button';
 declare module '@cmds/input';
 declare module '@cmds/select';
 declare module 'uuid';
+declare module 'idb';
 declare module 'react-dates/lib/defaultPhrases';
 declare module 'react-moment-proptypes';
 declare module 'react-dates/lib/components/DateRangePicker';
