@@ -1,3 +1,4 @@
 import {Checkbox} from './Checkbox';
+import {CheckboxGroup} from './CheckboxGroup';
 
-export {Checkbox};
+export {Checkbox, CheckboxGroup};

@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {Checkbox} from '../src';
+import {Checkbox, CheckboxGroup} from '../src';
 
 const examples = [
     {
@@ -79,6 +79,29 @@ const examples = [
                 required={true}
                 showRequiredStar={true}
             />
+        )
+    },
+    {
+        name: 'Checkbox group',
+        component: () => (
+            <div>
+                <CheckboxGroup
+                    id="parent1"
+                    label="food selection"
+                >
+                    <Checkbox id="child1" label="food" defaultChecked={true} />
+                    <Checkbox id="child2" label="drinks" defaultChecked={true} />
+                    <Checkbox id="child3" label="dessert" defaultChecked={true} />
+                </CheckboxGroup>
+                <CheckboxGroup
+                    id="parent2"
+                    label="food selection"
+                >
+                    <Checkbox id="child4" label="food" defaultChecked={false} />
+                    <Checkbox id="child5" label="drinks" defaultChecked={false} />
+                    <Checkbox id="child6" label="dessert" defaultChecked={true} />
+                </CheckboxGroup>
+            </div>
         )
     }
 ];
