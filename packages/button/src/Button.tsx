@@ -8,7 +8,7 @@ export interface Props {
     appearance: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'none';
     ariaLabel?: string;
     className?: string;
-    children?: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
+    children?: React.ReactElement<HTMLElement>[] | React.ReactNode | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
     href?: string;
     iconTitle?: string;
     id: string;

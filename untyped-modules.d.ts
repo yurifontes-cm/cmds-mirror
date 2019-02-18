@@ -7,7 +7,6 @@ declare module '@cmds/divider';
 declare module '@cmds/status-badge';
 declare module '@cmds/tooltip';
 declare module '@cmds/form-hint';
-declare module '@cmds/button';
 declare module '@cmds/input';
 declare module '@cmds/select';
 declare module 'uuid';

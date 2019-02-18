@@ -18,7 +18,7 @@ type RenderProps = {
 type RenderCallback = (args: RenderProps) => JSX.Element;
 
 class StateContainer extends React.PureComponent<Props, State> {
-    constructor(props) {
+    constructor(props: Props) {
         super(props);
         this.state = {
             isLoading: false

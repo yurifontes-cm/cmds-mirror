@@ -176,6 +176,7 @@ class Modal extends PureComponent<Props> {
                                         {...actionProps}
                                         appearance={appearance}
                                         className="cmds-modal__btn"
+                                        id="modal-button"
                                         key={index}
                                         onClick={onClick}
                                     >
