@@ -83,7 +83,7 @@ class RadioPanel extends PureComponent<Props> {
                 <label className="cmds-radio-panel__label"
                     htmlFor={id}>
                     <h2 className="cmds-radio-panel__heading">{heading}</h2>
-                    <p className="cmds-radio-panel__description">{description}</p>
+                    {description ? <p className="cmds-radio-panel__description">{description}</p> : null }
                 </label>
                 <CheckIcon className="cmds-radio-panel__icon"
                     size="16" />

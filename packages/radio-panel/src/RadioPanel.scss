@@ -63,6 +63,10 @@
     }
 }
 
+.cmds-radio-panel__heading + .cmds-radio-panel__description {
+    margin-top: rem(8);
+}
+
 .cmds-radio-panel__icon {
     fill: $cmds-g-color-blue-400;
     opacity: 0;
