@@ -99,7 +99,8 @@ Be sure to commit the version bump.
 Each component by default has two entries in their `package.json`
 ```js
 {
-    "cmds:status": "stable", "cmds:component": "the directory name",
+    "cmds:status": "stable", 
+    "cmds:component": "the directory name",
     "cmds:menuname": "What appears in the sidebar",
 }
 ```
