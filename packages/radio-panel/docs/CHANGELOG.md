@@ -1,3 +1,6 @@
+#### 5.0.2 (1 Mar 2019)
+* Change: Padding between radio panel heading and description increase to 8px to align with Sketch design
+
 #### 5.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
