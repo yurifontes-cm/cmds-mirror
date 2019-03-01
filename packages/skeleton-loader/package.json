@@ -17,6 +17,7 @@
   "files": [
     "dist"
   ],
+  "cmds:status": "deprecated", 
   "cmds:component": "skeleton-loader",
   "cmds:menuname": "SkeletonLoader",
   "webpack:entry": "src/index.ts",

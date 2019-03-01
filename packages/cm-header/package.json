@@ -21,6 +21,7 @@
     "dist"
   ],
   "component": "cm-header",
+  "cmds:status": "stable",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

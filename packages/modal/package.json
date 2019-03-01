@@ -17,6 +17,7 @@
   "files": [
     "dist"
   ],
+  "cmds:status": "stable", 
   "cmds:component": "modal",
   "cmds:menuname": "Modal",
   "webpack:entry": "src/index.ts",
