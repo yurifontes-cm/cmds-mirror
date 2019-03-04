@@ -148,7 +148,6 @@ code {
     font-size: rem($cmds-g-font-size);
     height: 100vh;
     line-height: 1.7;
-    padding: 1rem 2rem;
     max-width: 100%;
 
     .c-anchor-link {
@@ -161,7 +160,19 @@ code {
     }
 }
 
+.c-section {
+    margin: 4rem auto;
+    max-width: 48.75rem; // 780px;
+
+    &:first-child {
+        margin-top: 2rem;
+    }
+}
+
 .c-section--description {
+    margin-bottom: 2rem;
+    max-width: 48.75rem;
+
     h1:not(.c-doc-no) {
         font-size: rem(42);
         margin-bottom: 1.25rem;
@@ -182,15 +193,6 @@ code {
 
     p {
         margin: rem($cmds-g-spacing) 0;
-    }
-}
-
-.c-section {
-    margin: 4rem auto;
-    max-width: 48.75rem; // 780px;
-
-    &:first-child {
-        margin-top: 2rem;
     }
 }
 
@@ -254,6 +256,7 @@ code {
 
 .c-details {
     margin: 0 auto;
+    padding: 1rem 2rem;
 }
 
 .c-props-table th {
@@ -340,9 +343,29 @@ p {
  * Components
  */
 
+.c-content__header {
+    background-color: $cmds-g-color-grey-50;
+    border-bottom: 3px solid $cmds-g-color-grey-200;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+}
+
 .c-component-version {
-    display: block;
-    font-size: rem($cmds-g-font-size-small);
+    display: inline-block;
+}
+
+.c-component-status {
+    display: inline-block;
+    font-weight: $cmds-g-font-weight-bold;
+    text-transform: capitalize;
+}
+
+.c-component-status--stable {
+    color: $cmds-g-color-green-500;
+}
+
+.c-component-status--deprecated {
+    color: $cmds-g-color-red-600;
 }
 
 .c-example {

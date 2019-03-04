@@ -78,21 +78,30 @@ ${dependencyString}`;
 };
 
 export const Content = ({data}) => {
-    const {folderName, version, name, props, cssDependencies, description, changelog, changelogData} = data;
+    const {folderName, version, status, name, props, cssDependencies, description, changelog, changelogData} = data;
     const ExampleMarkup = exampleRegister[name];
 
     return (
         <div className="c-content">
-            <div className="c-details">
+            <div className="c-content__header">
                 <div className="c-section c-section--description cmds-spacing--auto-large">
                     <h1 className="cmds-heading-headline--large">
                         {name}
-                        <span className="c-component-version">{version}</span>
                     </h1>
-                    <div>
+                    <div className="c-component-info">
+                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
+                            <div className="cmds-grid__item">
+                                <span className="c-component-version">v{version}</span>
+                            </div>
+                            <div className="cmds-grid__item">
+                                <span className={`${'c-component-status c-component-status'}--${status}`}>{status}</span>
+                            </div>
+                        </div>
                         <ReactMarkdown source={`${description || defaultText}`} />
                     </div>
                 </div>
+            </div>
+            <div className="c-details">
                 <div className="c-section c-section--examples">
                     <h1 className="cmds-heading-headline--large"
                         id="examples">

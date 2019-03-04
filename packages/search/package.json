@@ -17,7 +17,8 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable", "cmds:component": "search",
+  "cmds:status": "stable",
+  "cmds:component": "search",
   "cmds:menuname": "Search",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
