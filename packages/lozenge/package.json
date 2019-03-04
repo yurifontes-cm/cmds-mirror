@@ -17,6 +17,7 @@
   "files": [
     "dist"
   ],
+  "cmds:status": "stable", 
   "cmds:component": "lozenge",
   "cmds:menuname": "Lozenge",
   "webpack:entry": "src/index.ts",

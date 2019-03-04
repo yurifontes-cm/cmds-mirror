@@ -17,6 +17,7 @@
   "files": [
     "dist"
   ],
+  "cmds:status": "stable", 
   "cmds:component": "input",
   "cmds:menuname": "Input",
   "webpack:entry": "src/index.ts",

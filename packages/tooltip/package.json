@@ -17,6 +17,7 @@
   "files": [
     "dist"
   ],
+  "cmds:status": "stable", 
   "cmds:component": "tooltip",
   "cmds:menuname": "Tooltip",
   "webpack:entry": "src/index.ts",

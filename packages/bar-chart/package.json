@@ -18,6 +18,7 @@
     "dist"
   ],
   "category": "data-visualization",
+  "cmds:status": "stable", 
   "cmds:component": "bar-chart",
   "cmds:menuname": "BarChart",
   "webpack:entry": "src/index.ts",

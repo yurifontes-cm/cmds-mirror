@@ -25,6 +25,7 @@ const packages = fs.readdirSync('..').map(key => {
     }
 
     const name = packageFile['cmds:component'] || key;
+    const status = packageFile['cmds:status'] || status;
     const menuName = packageFile['cmds:menuname'] || name;
     const {version} = packageFile;
     // if any @cmds peer dependencies are declared, we'll include these in documentation
@@ -71,6 +72,7 @@ const packages = fs.readdirSync('..').map(key => {
             folderName,
             changelog,
             changelogData,
+            status,
             version
         });
     });
