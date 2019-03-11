@@ -5,6 +5,7 @@ import './Checkbox.scss';
 
 interface Props {
     className?: string;
+    defaultChecked?: boolean;
     description?: string;
     disabled: boolean;
     errorMessage?: string;
@@ -36,6 +37,10 @@ class Checkbox extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
          * Allows the user to extend the classes of the input.
          */
         className: PropTypes.string,
+        /**
+         * Signals that the checkbox is checked by default.
+         */
+        defaultChecked: PropTypes.bool,
         /**
          * Adds text under a checkbox control to further explain its purpose.
          */

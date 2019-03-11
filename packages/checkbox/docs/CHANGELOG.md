@@ -1,3 +1,6 @@
+#### 9.1.2 (12 Mar 2019)
+* Fix: Add `defaultChecked` to props list.
+
 #### 9.1.1 (11 Mar 2019)
 * Fix: Add missing types.
 
