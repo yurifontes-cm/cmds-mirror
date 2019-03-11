@@ -1,7 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {Checkbox} from '@cmds/checkbox';
+import {Checkbox} from './Checkbox';
 import './CheckboxGroup.scss';
 
 interface CheckboxGroupProps {
