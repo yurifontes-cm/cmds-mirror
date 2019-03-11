@@ -12,6 +12,7 @@ exports[`Checkbox should render 1`] = `
 >
   <div
     className="cmds-checkbox"
+    key="book-copy"
   >
     <div
       className="cmds-checkbox__inner"

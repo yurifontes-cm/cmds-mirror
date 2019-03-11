@@ -1,3 +1,6 @@
+#### 9.1.0 (11 Mar 2019)
+* Update: Add `CheckboxGroup` wrapper component.
+
 #### 9.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 

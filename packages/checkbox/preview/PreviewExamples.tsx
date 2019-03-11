@@ -1,5 +1,66 @@
-import React, {Component} from 'react';
-import {Checkbox} from '../src';
+import React, {Component, PureComponent} from 'react';
+import {Checkbox, CheckboxGroup} from '../src';
+
+class CheckboxGroupContainer extends PureComponent {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            counter: 0,
+        };
+    }
+
+    onChange = (activeCheckboxes) => {
+        let counter = 0;
+
+        for (let key in activeCheckboxes) {
+            activeCheckboxes[key] && counter++;
+        }
+
+        this.setState(() => ({
+            counter
+        }));
+    }
+
+    render() {
+        const {counter} = this.state;
+
+        return(
+            <div>
+                <div>
+                    <CheckboxGroup
+                        id="parent1"
+                        label="food selection"
+                        onChange={this.onChange}
+                    >
+                        <Checkbox id="child1" label="food" defaultChecked={true} />
+                        <Checkbox id="child2" label="drinks" defaultChecked={true} />
+                        <Checkbox id="child3" label="dessert" />
+                        <Checkbox id="child4" label="food" defaultChecked={true} />
+                        <Checkbox id="child5" label="drinks" defaultChecked={true} />
+                        <Checkbox id="child6" label="dessert" />
+                        <Checkbox id="child7" label="food" defaultChecked={true} />
+                        <Checkbox id="child8" label="drinks" />
+                        <Checkbox id="child9" label="dessert" defaultChecked={true} />
+                        <Checkbox id="child10" label="dessert" defaultChecked={true} />
+                    </CheckboxGroup>
+                    <CheckboxGroup
+                        id="parent2"
+                        label="food selection"
+                        onChange={this.onChange}
+                    >
+                        <Checkbox id="child11" label="food" />
+                        <Checkbox id="child12" label="drinks" />
+                        <Checkbox id="child13" label="dessert" defaultChecked={true} />
+                    </CheckboxGroup>
+                </div>
+                <br /><br />
+
+                <p>Count {counter}</p>
+            </div>
+        )
+    }
+}
 
 const examples = [
     {
@@ -42,12 +103,14 @@ const examples = [
                     id="invalid"
                     isInvalid={true}
                     label="You cannot do that"
+                    key="a1"
                 />
                 <Checkbox
                     errorMessage="Sorry, but that is not a valid move in Chess"
                     id="invalid"
                     isInvalid={true}
                     label="You cannot do that"
+                    key="a2"
                 />
             </React.Fragment>
         )
@@ -80,7 +143,11 @@ const examples = [
                 showRequiredStar={true}
             />
         )
-    }
+    },
+    {
+        name: 'Checkbox group',
+        component: CheckboxGroupContainer
+    },
 ];
 
 export {examples};
