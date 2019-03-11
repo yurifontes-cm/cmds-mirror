@@ -16,6 +16,7 @@ exports[`CheckboxGroup should render 1`] = `
             checked={true}
             className="cmds-checkbox-control"
             id="test-1-tip"
+            key="test-1-tip"
             onChange={[Function]}
             type="checkbox"
           />
@@ -28,15 +29,15 @@ exports[`CheckboxGroup should render 1`] = `
       <ul
         className="cmds-checkbox-group-list"
       >
-        <li>
-          <p
+        <li
+          key="child1"
+        >
+          <Checkbox
             checked={true}
-            defaultChecked={true}
             disabled={false}
             hideLabel={false}
             id="child1"
             isInvalid={false}
-            key="child1"
             label="food"
             onChange={[Function]}
             required={false}
@@ -44,6 +45,7 @@ exports[`CheckboxGroup should render 1`] = `
           >
             <div
               className="cmds-checkbox"
+              key="child1"
             >
               <div
                 className="cmds-checkbox__inner"
@@ -52,7 +54,6 @@ exports[`CheckboxGroup should render 1`] = `
                   aria-required={false}
                   checked={true}
                   className="cmds-checkbox-control qa-input-child1"
-                  defaultChecked={true}
                   disabled={false}
                   id="child1"
                   onChange={[Function]}
@@ -67,17 +68,17 @@ exports[`CheckboxGroup should render 1`] = `
                 </label>
               </div>
             </div>
-          </p>
+          </Checkbox>
         </li>
-        <li>
-          <p
+        <li
+          key="child2"
+        >
+          <Checkbox
             checked={true}
-            defaultChecked={true}
             disabled={false}
             hideLabel={false}
             id="child2"
             isInvalid={false}
-            key="child2"
             label="drinks"
             onChange={[Function]}
             required={false}
@@ -85,6 +86,7 @@ exports[`CheckboxGroup should render 1`] = `
           >
             <div
               className="cmds-checkbox"
+              key="child2"
             >
               <div
                 className="cmds-checkbox__inner"
@@ -93,7 +95,6 @@ exports[`CheckboxGroup should render 1`] = `
                   aria-required={false}
                   checked={true}
                   className="cmds-checkbox-control qa-input-child2"
-                  defaultChecked={true}
                   disabled={false}
                   id="child2"
                   onChange={[Function]}
@@ -108,16 +109,17 @@ exports[`CheckboxGroup should render 1`] = `
                 </label>
               </div>
             </div>
-          </p>
+          </Checkbox>
         </li>
-        <li>
-          <p
+        <li
+          key="child3"
+        >
+          <Checkbox
             checked={false}
             disabled={false}
             hideLabel={false}
             id="child3"
             isInvalid={false}
-            key="child3"
             label="dessert"
             onChange={[Function]}
             required={false}
@@ -125,6 +127,7 @@ exports[`CheckboxGroup should render 1`] = `
           >
             <div
               className="cmds-checkbox"
+              key="child3"
             >
               <div
                 className="cmds-checkbox__inner"
@@ -147,17 +150,17 @@ exports[`CheckboxGroup should render 1`] = `
                 </label>
               </div>
             </div>
-          </p>
+          </Checkbox>
         </li>
-        <li>
-          <p
+        <li
+          key="child4"
+        >
+          <Checkbox
             checked={true}
-            defaultChecked={true}
             disabled={false}
             hideLabel={false}
             id="child4"
             isInvalid={false}
-            key="child4"
             label="food"
             onChange={[Function]}
             required={false}
@@ -165,6 +168,7 @@ exports[`CheckboxGroup should render 1`] = `
           >
             <div
               className="cmds-checkbox"
+              key="child4"
             >
               <div
                 className="cmds-checkbox__inner"
@@ -173,7 +177,6 @@ exports[`CheckboxGroup should render 1`] = `
                   aria-required={false}
                   checked={true}
                   className="cmds-checkbox-control qa-input-child4"
-                  defaultChecked={true}
                   disabled={false}
                   id="child4"
                   onChange={[Function]}
@@ -188,17 +191,17 @@ exports[`CheckboxGroup should render 1`] = `
                 </label>
               </div>
             </div>
-          </p>
+          </Checkbox>
         </li>
-        <li>
-          <p
+        <li
+          key="child5"
+        >
+          <Checkbox
             checked={true}
-            defaultChecked={true}
             disabled={false}
             hideLabel={false}
             id="child5"
             isInvalid={false}
-            key="child5"
             label="drinks"
             onChange={[Function]}
             required={false}
@@ -206,6 +209,7 @@ exports[`CheckboxGroup should render 1`] = `
           >
             <div
               className="cmds-checkbox"
+              key="child5"
             >
               <div
                 className="cmds-checkbox__inner"
@@ -214,7 +218,6 @@ exports[`CheckboxGroup should render 1`] = `
                   aria-required={false}
                   checked={true}
                   className="cmds-checkbox-control qa-input-child5"
-                  defaultChecked={true}
                   disabled={false}
                   id="child5"
                   onChange={[Function]}
@@ -229,16 +232,17 @@ exports[`CheckboxGroup should render 1`] = `
                 </label>
               </div>
             </div>
-          </p>
+          </Checkbox>
         </li>
-        <li>
-          <p
+        <li
+          key="child6"
+        >
+          <Checkbox
             checked={false}
             disabled={false}
             hideLabel={false}
             id="child6"
             isInvalid={false}
-            key="child6"
             label="dessert"
             onChange={[Function]}
             required={false}
@@ -246,6 +250,7 @@ exports[`CheckboxGroup should render 1`] = `
           >
             <div
               className="cmds-checkbox"
+              key="child6"
             >
               <div
                 className="cmds-checkbox__inner"
@@ -268,7 +273,7 @@ exports[`CheckboxGroup should render 1`] = `
                 </label>
               </div>
             </div>
-          </p>
+          </Checkbox>
         </li>
       </ul>
     </li>

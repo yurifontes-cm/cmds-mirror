@@ -18,4 +18,19 @@ describe('CheckboxGroup', () => {
 
         expect(wrapper).toMatchSnapshot();
     });
+
+    it('should render `ul` with items when CheckboxGroup is used', () => {
+        const wrapper = mount(
+            <CheckboxGroup
+                id="parent"
+                label="food selection"
+            >
+                <Checkbox id="child1" label="food" />
+                <Checkbox id="child2" label="drinks" />
+                <Checkbox id="child3" label="dessert" defaultChecked={true} />
+            </CheckboxGroup>
+        );
+
+        expect(wrapper.find('.cmds-checkbox-group-list').length).toEqual(1);
+    });
 });
