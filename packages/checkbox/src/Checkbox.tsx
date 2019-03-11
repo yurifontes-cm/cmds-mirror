@@ -105,6 +105,7 @@ class Checkbox extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
                     },
                     className
                 )}
+                key={id}
             >
                 <div className="cmds-checkbox__inner">
                     <input

@@ -47,10 +47,11 @@ class CheckboxGroupContainer extends PureComponent {
                     <CheckboxGroup
                         id="parent2"
                         label="food selection"
+                        onChange={this.onChange}
                     >
-                        <Checkbox id="child4" label="food" defaultChecked={false} />
-                        <Checkbox id="child5" label="drinks" defaultChecked={false} />
-                        <Checkbox id="child6" label="dessert" defaultChecked={true} />
+                        <Checkbox id="child11" label="food" />
+                        <Checkbox id="child12" label="drinks" />
+                        <Checkbox id="child13" label="dessert" defaultChecked={true} />
                     </CheckboxGroup>
                 </div>
                 <br /><br />
