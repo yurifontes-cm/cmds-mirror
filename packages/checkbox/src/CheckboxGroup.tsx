@@ -185,7 +185,7 @@ class CheckboxGroup extends PureComponent<CheckboxGroupProps, State> {
                         </div>
                     </div>
                     <ul className="cmds-checkbox-group-list">
-                        {React.Children.toArray(children).map((child, index) => {
+                        {React.Children.toArray(children).map((child: any, index: number) => {
                             const isChecked = checkedItems[child.props.id];
                             const childId = child.props.id;
                             const childLabel = child.props.label;

@@ -1,3 +1,6 @@
+#### 9.1.1 (11 Mar 2019)
+* Fix: Add missing types.
+
 #### 9.1.0 (11 Mar 2019)
 * Update: Add `CheckboxGroup` wrapper component.
 
