@@ -1,6 +1,29 @@
-import React from 'react';
-import {Checkbox} from '@cmds/checkbox';
+import React, {Component} from 'react';
+import {Checkbox, CheckboxGroup} from '@cmds/checkbox';
 import {CodeBlockExample} from '~components/CodeBlock';
+
+class StateContainer extends Component {
+    constructor() {
+        super();
+    }
+
+    onChange = (activeCheckboxes) => {
+        for (let key in activeCheckboxes) {
+            activeCheckboxes[key];
+        }
+    }
+
+    render() {
+        const {
+            children: render,
+            // onChange,
+        } = this.props;
+
+        return render({
+            onChange: this.onChange
+        });
+    }
+}
 
 const CheckboxExamples = () => (
     <React.Fragment>
@@ -14,6 +37,38 @@ const CheckboxExamples = () => (
         >
             <Checkbox id="book-copy"
                 label="Please send me a copy of the book" />
+        </CodeBlockExample>
+
+        <CodeBlockExample
+            codeString={`<StateContainer>
+    {(onChange) => (
+        <CheckboxGroup
+            id="food-options"
+            label="Select your consumables"
+            onChange={() => {onChange}}
+        >
+            <Checkbox id="food" label="Food" />
+            <Checkbox id="drinks" label="Drinks" />
+            <Checkbox id="dessert" label="Dessert" defaultChecked={true} />
+        </CheckboxGroup>
+    )}
+</StateContainer>`}
+            id="checkbox-group"
+            title="Checkbox group"
+        >
+            <StateContainer>
+                {(onChange) => (
+                    <CheckboxGroup
+                        id="food-options"
+                        label="Select your consumables"
+                        onChange={() => {onChange}}
+                    >
+                        <Checkbox id="food" label="Food" />
+                        <Checkbox id="drinks" label="Drinks" />
+                        <Checkbox id="dessert" label="Dessert" defaultChecked={true} />
+                    </CheckboxGroup>
+                )}
+            </StateContainer>
         </CodeBlockExample>
 
         <CodeBlockExample
