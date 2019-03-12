@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import './Tabs.scss';
 
 interface Props {
-    isActive?: boolean;
     children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
     label: string;
     onSelect?: (index: number) => void;
@@ -18,10 +17,6 @@ type State = {
  */
 class Tabs extends PureComponent<Props, State> {
     static propTypes = {
-        /**
-         * Tabs are used to quickly navigate between views within the same context.
-         */
-        isActive: PropTypes.bool,
         /**
          * Child elements.
          */
