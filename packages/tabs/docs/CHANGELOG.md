@@ -1,4 +1,4 @@
-#### 1.0.1 (12 Mar 2019)
+#### 1.0.3 (12 Mar 2019)
 * Update: Remove redundant `isActive` prop.
 
 #### 1.0.0 (18 Jan 2019)
