@@ -5,6 +5,8 @@ import './Typography.scss';
 
 const cmdsFontStack = '$cmds-g-font-family: \'Helvetica Neue\', sans-serif;';
 
+const cmdsRemFontSize = 'font-size: rem($cmds-g-font-size-x-large);';
+
 class Typography extends PureComponent {
     constructor(props) {
         super(props);
@@ -65,44 +67,44 @@ class Typography extends PureComponent {
     render() {
         return (
             <div className="doc-o-content">
-                <div className="doc-o-container">
+                <div className="doc-o-container c-section--description">
                     <h1 className="doc-h1">Typography</h1>
                     <p>
                         The number scale works like lower numbers represent lighter shades of the colour,
                         with the higher numbers representing the darker shades.
                     </p>
-                </div>
 
-                <div className="doc-o-container">
                     <h2 className="doc-h2">Font stacks</h2>
                     <CodeBlock>{cmdsFontStack}</CodeBlock>
+
+                    <h2 className="doc-h2">Font sizes</h2>
+                    <p>
+                        When copying these SASS tokens, make sure you use the <code>rem()</code> function,
+                        which will convert the value into <code>rem</code> units:
+                    </p>
+                    <CodeBlock>{cmdsRemFontSize}</CodeBlock>
                 </div>
 
-                <div>
-                    <div className="doc-o-container">
-                        <h2 className="doc-h2">Font sizes</h2>
-                    </div>
-                    <div className="doc-o-container doc-o-container--wider doc-c-zebra">
-                        {this.state.fontSize.map(font => (
-                            <div className="doc-c-samplebox">
-                                <h3 className={`doc-c-samplebox_example c-font__size-${font.token}`}>
-                                    Text size {font.token || <span>base</span>}
-                                </h3>
-                                <div>
-                                    <div className="doc-c-subtitle">
-                                        <div className="doc-c-subtitle__heading">Font size:</div>
-                                        <div className="doc-c-subtitle__value">{font.size}px</div>
-                                    </div>
-                                    <div className="doc-c-subtitle">
-                                        <div className="doc-c-subtitle__heading">SASS token:</div>
-                                        <div className="doc-c-subtitle__value">
-                                            $cmds-g-font-size{font.token && <span>-{font.token}</span>}
-                                        </div>
+                <div className="doc-o-container doc-o-container--wider doc-c-zebra">
+                    {this.state.fontSize.map(font => (
+                        <div className="doc-c-samplebox">
+                            <h3 className={`doc-c-samplebox_example c-font__size-${font.token}`}>
+                                Text size {font.token || <span>base</span>}
+                            </h3>
+                            <div>
+                                <div className="doc-c-subtitle">
+                                    <div className="doc-c-subtitle__heading">Font size:</div>
+                                    <div className="doc-c-subtitle__value">{font.size}px</div>
+                                </div>
+                                <div className="doc-c-subtitle">
+                                    <div className="doc-c-subtitle__heading">SASS token:</div>
+                                    <div className="doc-c-subtitle__value">
+                                        $cmds-g-font-size{font.token && <span>-{font.token}</span>}
                                     </div>
                                 </div>
                             </div>
-                        ))}
-                    </div>
+                        </div>
+                    ))}
                 </div>
 
                 <div>
