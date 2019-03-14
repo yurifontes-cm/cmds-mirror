@@ -1,3 +1,6 @@
+#### 6.0.4 (14 Mar 2019)
+* Fix: Remove CSS reference that is now covered in `css-global`.
+
 #### 6.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 

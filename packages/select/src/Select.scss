@@ -1,11 +1,5 @@
 @import '~@cmds/css-internal/index';
 
-.cmds-label {
-    display: block;
-    font-weight: $cmds-g-font-weight-normal;
-    margin-bottom: rem($cmds-g-spacing-x-small);
-}
-
 .cmds-select {
     background-color: $cmds-g-color-grey-50;
     border-radius: rem(3);
