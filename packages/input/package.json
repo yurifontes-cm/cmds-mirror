@@ -1,6 +1,6 @@
 {
   "name": "@cmds/input",
-  "version": "4.0.3",
+  "version": "4.0.4",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -17,7 +17,7 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable", 
+  "cmds:status": "stable",
   "cmds:component": "input",
   "cmds:menuname": "Input",
   "webpack:entry": "src/index.ts",
