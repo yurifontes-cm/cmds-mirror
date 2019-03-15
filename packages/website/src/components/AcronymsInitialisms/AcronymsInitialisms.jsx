@@ -42,8 +42,7 @@ class AcronymsInitialisms extends PureComponent {
                     </div>
 
                     <p>
-                        If the acronym or initialism begins with a vowel, whether you prefix it with
-                        <em>a</em> or <em>an</em> depends on pronunciation.
+                        If the acronym or initialism begins with a vowel, whether you prefix it with <em>a</em> or <em>an</em> depends on pronunciation.
                     </p>
 
                     <ul className="doc-margin-paragraph">

@@ -41,9 +41,7 @@ class VoiceTone extends PureComponent {
                         </li>
                         <li>
                             <strong>Use US English</strong> &mdash; As an international brand,
-                            we use the international business language. For precision, there are <a href="/#/punctuation">exceptions</a>
-                            surrounding period and comma use.
-                            For spelling, check <a href="https://www.merriam-webster.com/">Merriam Webster</a>.
+                            we use the international business language. For precision, there are <a href="/#/punctuation">exceptions</a> surrounding period and comma use. For spelling, check <a href="https://www.merriam-webster.com/">Merriam Webster</a>.
                         </li>
                         <li>
                             <strong>UX first</strong> &mdash; If you&rsquo;re writing too much,
