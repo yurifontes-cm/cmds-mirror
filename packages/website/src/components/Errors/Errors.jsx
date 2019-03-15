@@ -143,8 +143,7 @@ class Errors extends PureComponent {
                                     <h3>Sorry, we couldn&rsquo;t contact our servers</h3>
                                     <p>Our engineers have been notified and are working on the problem.</p>
                                     <p>
-                                        Keep an eye on our <a
-                                        href="https://status.campaignmonitor.com">status page</a> for the latest updates.
+                                        Keep an eye on our <a href="https://status.campaignmonitor.com">status page</a> for the latest updates.
                                     </p>
                                 </div>
                             </div>
