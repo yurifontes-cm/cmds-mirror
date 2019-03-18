@@ -31,8 +31,8 @@ class DatesTimes extends PureComponent {
 
                     <p>
                         Times should always include minutes, and am or pm indicators.
-                        Ranges are indicated by an <code>&amp;ndash;</code> &mdash; see
-                        <a href="/#/punctuation">punctuation</a> for proper formatting with En dashes.
+                        Ranges are indicated by an <code>&amp;ndash;</code> &mdash; 
+                        see <a href="/#/punctuation">punctuation</a> for proper formatting with En dashes.
                     </p>
 
                     <ul className="doc-margin-paragraph">

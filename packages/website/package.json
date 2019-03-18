@@ -60,13 +60,15 @@
     "@cmds/toggle": "^4.0.1",
     "@cmds/tooltip": "^3.0.1",
     "@cmds/typeahead": "^4.0.1",
+    "node-sass": "^4.11.0",
     "prismjs": "^1.14.0",
     "prop-types": "^15.6.1",
     "react": "^16.7.0",
     "react-docgen": "^2.20.0",
     "react-dom": "^16.7.0",
     "react-markdown": "^3.3.2",
-    "react-router-dom": "^4.2.2"
+    "react-router-dom": "^4.2.2",
+    "styled-components": "^4.1.3"
   },
   "devDependencies": {
     "@cm-tools/build-scripts": "^7.0.1",

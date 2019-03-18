@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
+import {Button} from '@cmds/button';
 import {Table, Th, Td} from '@cmds/table';
 import {Feedback} from '~components/Feedback';
 
@@ -38,168 +39,35 @@ class Currency extends PureComponent {
                     <p>How you format these currencies, including spacing, digit grouping,
                         and how negative numbers are represented, can change depending on
                         region, country, and whether or not multiple languages are spoken
-                        within a country.</p>
+                        within a country. It can also change depending on              <em>where</em> you are referring to the currency.</p>
 
-                    <h2>Minor currencies</h2>
-                    <p>If a currency has a minor component, for example, US cents, always express
-                     it as a portion of the major currency, for example, dollars.</p>
+                    <ul className="doc-margin-paragraph">
+                        <li><Button appearance="link"
+                            onClick={this.handleClick('#formatting')}>Currency formatting</Button>
+                            <ul>
+                                <li><Button appearance="link"
+                            onClick={this.handleClick('#minor')}>Minor currencies</Button></li>
+                            <li><Button appearance="link"
+                            onClick={this.handleClick('#disambiguate-dollar')}>Disambiguating the dollar</Button></li>
+                            </ul>
+                        </li>
+                        <li><Button appearance="link"
+                            onClick={this.handleClick('#multiple')}>Multiple currencies on one page</Button></li>
+                    </ul>
 
-                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
-                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
-                            <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <div className="u-flex-grow">
-                                    <p className="margin-padding-reset">$0.10</p>
-                                </div>
-                            </div>
-                            <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
-                                    role="presentation">
-                                    <div className="cmds-grid__item">✔</div>
-                                    <div className="cmds-grid__item">Do</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
-                            <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <div className="u-flex-grow">
-                                    <p className="margin-padding-reset">10¢</p>
-                                </div>
-                            </div>
-                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
-                                    role="presentation">
-                                    <div className="cmds-grid__item">✘</div>
-                                    <div className="cmds-grid__item">Don’t</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <hr />
 
-                    <p>Many currencies, like the Japanese yen, don’t have a minor component.</p>
-
-                    <h2>Currency codes and disambiguating the dollar</h2>
-                    <p>Multiple countries use the $ symbol to indicate currency. While it’s
-                        preferable to localize a site and avoid using <a href="https://en.wikipedia.org/wiki/ISO_4217">
-                        ISO 4217</a> currency codes, there are situations where they’re needed.</p>
-
-                    <p>For example, the Mexican peso uses the $ symbol. While a Mexican visiting a
-                        .com site in English could make a fair guess that the $ on that site isn’t
-                        the Mexican peso, there will still be a moment of uncertainty as to whether
-                        they are looking at US dollars (USD), Canadian dollars (CAD), Australian
-                        dollars (AUD), Hong Kong dollars (HKD) or <a
-                        href="https://en.wikipedia.org/wiki/Dollar_sign">otherwise</a>.</p>
-
-                    <p>As such, if you’ve got geo-location in place, feel free to strip the
-                        currency code when your visitor location and currency align. When they
-                        don’t, or if you don’t have geo-location in place, make
-                        sure to ammend all values with the relevant currency code. Where you
-                        place the currency code depends on where it is displayed.</p>
-
-                    <h3>Product pricing</h3>
-                    <p>Because consumers are generally price sensitive, when you’re displaying a
-                        single currency that uses the $ symbol and you’re advertising a product
-                        price, start with the $ symbol, followed by the amount, then a non-breaking
-                        space, then the currency code. You may even consider displaying the
-                        currency code as a smaller or differently styled font. This makes it easier
-                        for the customer to compare prices.
-                    </p>
-
-                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
-                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
-                            <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <div className="u-flex-grow">
-                                    <p className="margin-padding-reset">$9&nbsp;USD</p>
-                                </div>
-                            </div>
-                            <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
-                                    role="presentation">
-                                    <div className="cmds-grid__item">✔</div>
-                                    <div className="cmds-grid__item">Do</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
-                            <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <div className="u-flex-grow">
-                                    <p className="margin-padding-reset">USD$9</p>
-                                </div>
-                            </div>
-                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
-                                    role="presentation">
-                                    <div className="cmds-grid__item">✘</div>
-                                    <div className="cmds-grid__item">Don’t</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h3>Multiple currencies</h3>
-                    <p>When including multiple currencies on the one page, start with the currency
-                        code, followed by a non-breaking space, then the numerical amount with no
-                        currency symbol.</p>
-
-                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
-                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
-                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
-                            <span className="cmds-g-visuallyhidden">Do:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <div className="u-flex-grow">
-                                    <p className="margin-padding-reset">USD&nbsp;9<br />
-                                    EUR&nbsp;9<br />
-                                    AUD&nbsp;11</p>
-                                </div>
-                            </div>
-                            <div className="cmds-spacing--inner c-usage-guide-correct">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
-                                    role="presentation">
-                                    <div className="cmds-grid__item">✔</div>
-                                    <div className="cmds-grid__item">Do</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
-                            <span className="cmds-g-visuallyhidden">Don’t:</span>
-                            <div className="c-usage-guide cmds-spacing--inner-x-large">
-                                <div className="u-flex-grow">
-                                    <p className="margin-padding-reset">$9&nbsp;USD<br />
-                                    €9&nbsp;EUR<br />
-                                    $11&nbsp;AUD</p>
-                                </div>
-                            </div>
-                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
-                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
-                                    role="presentation">
-                                    <div className="cmds-grid__item">✘</div>
-                                    <div className="cmds-grid__item">Don’t</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h2>Currency formatting</h2>
+                    <h2 id="formatting">Currency formatting</h2>
 
                     <p>We reference the work Microsoft has done in Windows for formatting currencies.</p>
 
-                    <p>Below is a table of countries that use the currencies we currently support,
-                        and how to format the numbers and currency symbols depending on country and
-                        language. Note that while the Australian, Canadian (English), New Zealand
-                        and US currencies are all represented by the dollar symbol ($) and use the
-                        same formatting, they are different currencies.</p>
+                    <p>Below is a table of the countries that use the currencies we currently support, and how to format the numbers, currency symbols, and <Button appearance="link"
+                            onClick={this.handleClick('#disambiguate-dollar')}>currency codes</Button> for each.</p>
 
-                    <p>Spacing between currency symbol and number is important, and where it exists
-                        should be non-breaking. Negative numbers can also be represented
-                        differently depending on country and language.</p>
+                    <p>Spacing between currency symbol and number is important, and where it exists should be non-breaking. Negative numbers can also be represented differently depending on country and language.</p>
 
                     <p className="cmds-spacing--auto-large cmds-spacing--outer-3x-large">Countries that have multiple
-                    formats depending on language: Canada, Cyprus, Luxembourg.</p>
+                    formats depending on language include Canada, Cyprus, and Luxembourg.</p>
 
                     <Table>
                         <thead>
@@ -213,9 +81,6 @@ class Currency extends PureComponent {
                         <tbody>
                             <tr>
                                 <Td>
-                                    Australia<br />
-                                    Canada<br />
-                                    New Zealand<br />
                                     United States of America
                                 </Td>
                                 <Td>
@@ -229,10 +94,52 @@ class Currency extends PureComponent {
                                 </Td>
                             </tr>
                             <tr>
+                                <Td>
+                                    Australia
+                                </Td>
+                                <Td>
+                                    $
+                                </Td>
+                                <Td>
+                                    AU$123,456,789.01
+                                </Td>
+                                <Td>
+                                    -AU$1.01
+                                </Td>
+                            </tr>
+                            <tr>
+                                <Td>
+                                    Canada
+                                </Td>
+                                <Td>
+                                    $
+                                </Td>
+                                <Td>
+                                    CA$123,456,789.01
+                                </Td>
+                                <Td>
+                                    -CA$1.01
+                                </Td>
+                            </tr>
+                            <tr>
                                 <Td>Canada (French)</Td>
                                 <Td>$</Td>
-                                <Td>123&nbsp;456&nbsp;789,01&nbsp;$</Td>
-                                <Td>(1,01&nbsp;$)</Td>
+                                <Td>123&nbsp;456&nbsp;789,01&nbsp;$&nbsp;CA</Td>
+                                <Td>(1,01&nbsp;$&nbsp;CA)</Td>
+                            </tr>
+                            <tr>
+                                <Td>
+                                    New Zealand
+                                </Td>
+                                <Td>
+                                    $
+                                </Td>
+                                <Td>
+                                    NZ$123,456,789.01
+                                </Td>
+                                <Td>
+                                    -NZ$1.01
+                                </Td>
                             </tr>
                             <tr>
                                 <Td>Andorra<br />
@@ -296,6 +203,157 @@ class Currency extends PureComponent {
                             </tr>
                         </tbody>
                     </Table>
+
+                    <h3 id="disambiguate-dollar">Disambiguating the dollar</h3>
+                    <p>Multiple countries use the $ symbol to identify their currency. This creates a situation where we need to give customers globally the confidence they are paying in the currency they expect.</p>
+
+                    <p>For example, the Mexican peso uses the $ symbol. While a Mexican visiting a .com site in English could make a fair guess that the $ on that site isn’t the Mexican peso, there will still be a moment of uncertainty as to whether they are looking at US dollars, Canadian dollars, Australian dollars, Hong Kong dollars or <a
+                        href="https://en.wikipedia.org/wiki/Dollar_sign">otherwise</a>.</p>
+
+                    <p>While we use <a href="https://en.wikipedia.org/wiki/ISO_4217">ISO 4217</a> currency codes for documentation and legal work, to keep things brief in our UI we use shortened prefixes to help disambiguate the $ symbol &mdash; for example, AU$ for Australian dollars. US dollars are considered the default, so have no prefix. To see the full list of currency codes for each country that uses the $ symbol, see the table above.</p>
+
+                    <h3 id="minor">Minor currencies</h3>
+                    <p>If a currency has a minor component (for example, US cents), always express it as a portion of the major currency (for example, US dollars).</p>
+
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                                <div className="u-flex-grow">
+                                    <p className="margin-padding-reset">$0.10</p>
+                                </div>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                                <div className="u-flex-grow">
+                                    <p className="margin-padding-reset">10¢</p>
+                                </div>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>Many currencies, like the Japanese yen, don’t have a minor component.</p>
+
+                    <h4><strong>Exception: values less than one unit of minor currency</strong></h4>                    
+                    <p>Currently there is one exception that uses minor currency formatting: the promotional banner that details how much each <a href="https://help.campaignmonitor.com/email-credits">email credit</a> costs when credits are bought in bulk.</p>
+                    
+                    <img
+                        alt="The credits pricing box in Campaign Monitor"
+                        src={require('./credits-price.png')}
+                    />
+                    
+                    <p>This is because:</p>
+                    
+                    <ul className="doc-margin-paragraph">
+                        <li>Email credit costs can include values that are less than one unit of minor currency. For example, values of less than 1 US cent.</li>
+                        <li>The width of the container is very small, and to represent the currency using its major component would take up too much space.</li>
+                        <li>The individual credits cost so little, that using the minor currency increases readability due to there being less numbers.</li>
+                    </ul>
+                    
+                    <h4 className="cmds-spacing--outer cmds-heading-sub-title">Considerations</h4>
+
+                    <ul className="doc-margin-paragraph">
+                        <li>Don't mix minor currency formatting with major.</li>
+                        <li>In a list of prices, make sure to use the same number of significant figures.</li>
+                    </ul>
+
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                                <div className="u-flex-grow">
+                                    <p className="margin-padding-reset">1.10¢<br />
+                                    0.88¢<br />
+                                    0.77¢</p>
+                                </div>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                                <div className="u-flex-grow">
+                                    <p className="margin-padding-reset">$0.011<br />
+                                    $0.0088<br />
+                                    0.77¢</p>
+                                </div>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <h2 id="multiple">Multiple currencies on one page</h2>
+                    <p>When including multiple currencies on the one page, start with the currency code, followed by a non-breaking space, then the numerical amount with no currency symbol.</p>
+
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
+                        <span className="cmds-g-visuallyhidden">Examples of correct (“do”) and incorrect (“don’t”) usage.</span>
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
+                            <span className="cmds-g-visuallyhidden">Do:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                                <div className="u-flex-grow">
+                                    <p className="margin-padding-reset">USD&nbsp;9<br />
+                                    EUR&nbsp;9<br />
+                                    AUD&nbsp;11</p>
+                                </div>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-correct">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
+                                    <div className="cmds-grid__item">✔</div>
+                                    <div className="cmds-grid__item">Do</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="cmds-grid-6 cmds-grid__item u-flex-column">
+                            <span className="cmds-g-visuallyhidden">Don’t:</span>
+                            <div className="c-usage-guide cmds-spacing--inner-x-large">
+                                <div className="u-flex-grow">
+                                    <p className="margin-padding-reset">$9&nbsp;USD<br />
+                                    €9&nbsp;EUR<br />
+                                    $11&nbsp;AUD</p>
+                                </div>
+                            </div>
+                            <div className="cmds-spacing--inner c-usage-guide-incorrect">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h"
+                                    role="presentation">
+                                    <div className="cmds-grid__item">✘</div>
+                                    <div className="cmds-grid__item">Don’t</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="c-section c-section--changelog cmds-spacing--auto-large">
