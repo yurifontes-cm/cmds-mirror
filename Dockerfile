@@ -1,4 +1,4 @@
-FROM node:9.7-alpine
+FROM node:10.15.3-alpine
 
 ENV TEAMCITY_VERSION 2017.1.1
 ENV NPM_CONFIG_LOGLEVEL warn
