@@ -4,6 +4,8 @@ The header provides you with the raw component for you to set up, and a helper c
 
 The header data provider saves the initial request to Indexed DB saved to the clientId key on page load, it will re-request new data, but serve the stale data first. Client data is always requested fresh.
 
+This module depends upon `idb` `2.1.3` for the header data provider.
+
 ```tsx
 import {Component} from 'React';
 import {HeaderDataProvider, CmHeader} from '@cmds/cm-header';
