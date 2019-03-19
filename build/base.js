@@ -89,6 +89,7 @@ module.exports = function(env = 'dev') {
             react: 'react',
             'react-dom': 'react-dom',
             moment: 'moment',
+            idb: 'idb',
             // add internally required dependencies
             // to reduce file size
             '@cmds/button': '@cmds/button',
