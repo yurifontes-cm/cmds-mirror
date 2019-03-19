@@ -1,3 +1,6 @@
+#### 7.0.5 (19 Mar 2019)
+* Change: make banner content apply break-word to better handle email addresses.
+
 #### 7.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 

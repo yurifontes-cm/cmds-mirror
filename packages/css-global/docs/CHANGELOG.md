@@ -1,3 +1,6 @@
+#### 9.0.2 (19 Mar 2019)
+* Change the break-word utility to work better with firefox.
+
 #### 8.1.0 (4 Dec 2018)
 * Add spacing utilities `cmds-spacing--horizontal-only` and `cmds-spacing--vertical-only` to apply spacing to only one axis.
 
