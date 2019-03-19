@@ -97,7 +97,7 @@ exports[`Banner should render 1`] = `
         </_>
       </div>
       <div
-        className="cmds-banner__content"
+        className="cmds-banner__content cmds-g-break-word"
       >
         <div
           className="cmds-banner__text"
