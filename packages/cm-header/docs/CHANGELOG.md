@@ -1,3 +1,7 @@
+#### 5.0.8 (20 Mar 2019)
+* Fix: Make the dark background detection match the monolith
+* Change: adjust the error callback to handle 404 differently for microservices and allow you to set custom behaviour (such as redirects) on other error codes.
+
 #### 5.0.2 (26 Jan 2019)
 * Change: move dependencies for @cm-utils to peer dependencies
 
