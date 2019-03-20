@@ -26,10 +26,11 @@ type RenderProps = {
 interface Props {
     baseUrl: string;
     clientId: string;
-    onError: (args?: object) => void;
+    onNavigationRequestError: (errorCode?: number) => void;
     onClientsLoaded: (args?: object) => void;
     onNavigationLoaded: (args?: object) => void;
     children: (args: RenderProps) => JSX.Element | JSX.Element[];
+    redirectUrlOnError?: string;
 }
 
 type State = {
@@ -38,6 +39,7 @@ type State = {
     headerData?: CmHeaderProps;
     clientData?: Client[];
     hasErrors?: boolean;
+    errorCode?: number;
 };
 
 const STORAGE: Storage = Object.freeze({
@@ -61,7 +63,7 @@ class HeaderDataProvider extends Component<Props, State> {
         /* String for supplying the starting url for header requests */
         baseUrl: PropTypes.string,
         /* Error callback */
-        onError: PropTypes.func,
+        onNavigationRequestError: PropTypes.func,
         /* Callback when clients have loaded */
         onClientsLoaded: PropTypes.func,
         /* Callback once navigation has loaded */
@@ -70,7 +72,7 @@ class HeaderDataProvider extends Component<Props, State> {
 
     static defaultProps = {
         baseUrl: '/header',
-        onError: () => {},
+        onNavigationRequestError: () => {},
         onClientsLoaded: () => {},
         onNavigationLoaded: () => {}
     };
@@ -91,6 +93,16 @@ class HeaderDataProvider extends Component<Props, State> {
         this.loadInitialData(clientId);
     }
 
+    componentDidUpdate(prevProps: Props, prevState: State) {
+        const {hasErrors, errorCode} = this.state;
+        const {onNavigationRequestError} = this.props;
+
+        // Fire the callback if the error is a non 404
+        if (hasErrors !== prevState.hasErrors && errorCode !== 404) {
+            onNavigationRequestError(errorCode);
+        }
+    }
+
     initialiseStore = () => {
         this.dbPromise = idb.open(STORAGE.DB_NAME, STORAGE.VERSION, (upgradeDb: any) => {
             upgradeDb.createObjectStore(STORAGE.STORE_NAME, {
@@ -100,8 +112,6 @@ class HeaderDataProvider extends Component<Props, State> {
     };
 
     loadInitialData = (clientId: string) => {
-        const {onError} = this.props;
-
         this.dbPromise
             .then((db: any) => {
                 const tx = db.transaction(STORAGE.STORE_NAME);
@@ -120,7 +130,6 @@ class HeaderDataProvider extends Component<Props, State> {
                 }));
                 return lastState;
             })
-            .catch(onError)
             .then(() => {
                 this.fetchHeader(clientId);
                 return true;
@@ -128,7 +137,7 @@ class HeaderDataProvider extends Component<Props, State> {
     };
 
     persistState = (payload: object) => {
-        const {onError, clientId} = this.props;
+        const {clientId} = this.props;
 
         this.dbPromise
             .then((db: any) => {
@@ -141,12 +150,11 @@ class HeaderDataProvider extends Component<Props, State> {
                 });
                 return tx.complete;
             })
-            .then(() => payload)
-            .catch(onError);
+            .then(() => payload);
     };
 
     fetchClients = () => {
-        const {baseUrl, onClientsLoaded, onError} = this.props;
+        const {baseUrl, onClientsLoaded} = this.props;
 
         fetch(`${baseUrl}/clients`)
             .then(handleErrors)
@@ -161,36 +169,36 @@ class HeaderDataProvider extends Component<Props, State> {
                     };
                 });
                 onClientsLoaded({data});
-            })
-            .catch((error) => onError(error));
+            });
     };
 
     fetchHeader = (clientId: string) => {
-        const {baseUrl, onNavigationLoaded, onError} = this.props;
+        const {baseUrl, onNavigationLoaded} = this.props;
 
-            fetch(`${baseUrl}/${clientId}`)
+        fetch(`${baseUrl}/${clientId}`)
             .then((response) => {
                 const {status} = response;
 
                 // if we're in a microservice and don't have access
                 // to the monolith - this may 404
                 if (status === 404) {
-                    this.setState(()  => {
-
+                    this.setState(() => {
                         return {
                             isLoadingNavigation: false,
-                            hasErrors: true
-                            
+                            hasErrors: true,
+                            errorCode: 404
                         };
                     });
                 }
-                if (!response.ok) {
+                if (status !== 404 && !response.ok) {
                     throw Error(response.statusText);
                 }
 
                 return response;
             })
-            .then((res: Response) => res.json())
+            .then((response: Response) => {
+                return response.json();
+            })
             .then((res: any) => {
                 const {data} = res;
 
@@ -215,8 +223,15 @@ class HeaderDataProvider extends Component<Props, State> {
                 }
                 this.fetchClients();
             })
-            .catch((error) => {
-                onError(error);
+            .catch((e) => {
+                this.setState((currentState) => {
+                    const {errorCode} = currentState;
+
+                    return {
+                        hasErrors: true,
+                        errorCode: errorCode || 500
+                    };
+                });
             });
     };
 

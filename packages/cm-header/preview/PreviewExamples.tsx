@@ -14,7 +14,7 @@ export const clientId = '7A9C2FC7378FE3A5';
 class ExampleApp extends Component {
     render() {
         return (
-            <HeaderDataProvider clientId={clientId}>
+            <HeaderDataProvider onNavigationRequestError={() => {console.log('error')}} clientId={clientId}>
                 {({isLoadingNavigation, headerData, clientData, hasErrors}) => (
                     <div>
                         {!isLoadingNavigation && (
