@@ -133,7 +133,8 @@ class HeaderDataProvider extends Component<Props, State> {
             .then(() => {
                 this.fetchHeader(clientId);
                 return true;
-            });
+            })
+            .catch((error: any) => error);
     };
 
     persistState = (payload: object) => {
@@ -150,7 +151,8 @@ class HeaderDataProvider extends Component<Props, State> {
                 });
                 return tx.complete;
             })
-            .then(() => payload);
+            .then(() => payload)
+            .catch((error: any) => error);
     };
 
     fetchClients = () => {
