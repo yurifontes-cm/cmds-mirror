@@ -37,4 +37,5 @@ export interface CmHeaderProps {
     permissions: Permissions;
     siteName: string;
     theme: 'purple' | 'blue';
+    hasErrors?: boolean;
 }

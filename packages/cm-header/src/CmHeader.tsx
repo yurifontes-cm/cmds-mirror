@@ -41,6 +41,8 @@ class CmHeader extends Component<CmHeaderProps> {
         email: PropTypes.string,
         /* If the page is Agency Admin, display a different set of header for Agency */
         isAgencyAdmin: PropTypes.bool,
+        /* If we're in an error state, respond with a backup navigation */
+        hasErrors: PropTypes.bool,
         /* The url for loading the logo image */
         logoUrl: PropTypes.string,
         /* Name of the client to display in Agency drop down */
@@ -68,7 +70,7 @@ class CmHeader extends Component<CmHeaderProps> {
         accountType: ACCOUNT_TYPES.direct,
         active: 'overview',
         backgroundColor: '#fff',
-        billingPlanSelected: false,
+        billingPlanSelected: true,
         clients: [],
         email: 'blackhole@myemail.com',
         name: '',

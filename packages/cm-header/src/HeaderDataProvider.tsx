@@ -20,6 +20,7 @@ type RenderProps = {
     isLoadingClients: boolean;
     headerData?: CmHeaderProps;
     clientData?: Client[];
+    hasErrors?: boolean;
 };
 
 interface Props {
@@ -36,6 +37,7 @@ type State = {
     isLoadingNavigation: boolean;
     headerData?: CmHeaderProps;
     clientData?: Client[];
+    hasErrors?: boolean;
 };
 
 const STORAGE: Storage = Object.freeze({
@@ -148,8 +150,8 @@ class HeaderDataProvider extends Component<Props, State> {
 
         fetch(`${baseUrl}/clients`)
             .then(handleErrors)
-            .then(res => res.json())
-            .then(res => {
+            .then((res) => res.json())
+            .then((res) => {
                 const {data} = res;
 
                 this.setState(() => {
@@ -160,14 +162,34 @@ class HeaderDataProvider extends Component<Props, State> {
                 });
                 onClientsLoaded({data});
             })
-            .catch(error => onError(error));
+            .catch((error) => onError(error));
     };
 
     fetchHeader = (clientId: string) => {
         const {baseUrl, onNavigationLoaded, onError} = this.props;
 
-        fetch(`${baseUrl}/${clientId}`)
-            .then(handleErrors)
+            fetch(`${baseUrl}/${clientId}`)
+            .then((response) => {
+                const {status} = response;
+
+                // if we're in a microservice and don't have access
+                // to the monolith - this may 404
+                if (status === 404) {
+                    this.setState(()  => {
+
+                        return {
+                            isLoadingNavigation: false,
+                            hasErrors: true
+                            
+                        };
+                    });
+                }
+                if (!response.ok) {
+                    throw Error(response.statusText);
+                }
+
+                return response;
+            })
             .then((res: Response) => res.json())
             .then((res: any) => {
                 const {data} = res;
@@ -193,19 +215,22 @@ class HeaderDataProvider extends Component<Props, State> {
                 }
                 this.fetchClients();
             })
-            .catch(error => onError(error));
+            .catch((error) => {
+                onError(error);
+            });
     };
 
     render() {
-        const {isLoadingNavigation, isLoadingClients, headerData, clientData} = this.state;
+        const {isLoadingNavigation, isLoadingClients, headerData, clientData, hasErrors} = this.state;
 
         const {children: render} = this.props;
 
         return render({
-            isLoadingNavigation: isLoadingNavigation && !headerData,
+            isLoadingNavigation,
             isLoadingClients,
             headerData,
-            clientData
+            clientData,
+            hasErrors
         });
     }
 }

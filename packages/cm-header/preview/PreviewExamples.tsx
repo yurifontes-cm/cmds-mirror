@@ -15,11 +15,11 @@ class ExampleApp extends Component {
     render() {
         return (
             <HeaderDataProvider clientId={clientId}>
-                {({isLoadingNavigation, headerData, clientData}) => (
+                {({isLoadingNavigation, headerData, clientData, hasErrors}) => (
                     <div>
                         {!isLoadingNavigation && (
                             <div>
-                                <CmHeader active="campaigns" clients={clientData} {...headerData!} />
+                                <CmHeader active="campaigns" clients={clientData} hasErrors={hasErrors} {...headerData!} />
                                 <div>
                                     <h1>The rest of my app</h1>
                                     <p>Weeeeee</p>
