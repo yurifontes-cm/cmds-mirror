@@ -535,7 +535,7 @@ const CmHeaderManyClients = CmHeaderWithData({
 
 const CmHeaderAgencyBackgroundColor = CmHeaderWithData({
     accountType: 'Agency',
-    backgroundColor: 'f0f',
+    backgroundColor: '19a9e5',
     billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
     billingPlanSelected: true,
     clientName: 'Why not zoidberg',

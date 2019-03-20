@@ -2,7 +2,6 @@ import React, {PureComponent} from 'react';
 import classNames from 'classnames';
 import {AgencyPanel} from './AgencyPanel';
 import {hexToRgb} from '@cm-utils/hex-to-rgb';
-import {isColorDark} from '@cm-utils/is-color-dark';
 import {ACCOUNT_TYPES, AGENCY_ADMIN_PAGES} from '../CmHeader.constants';
 import {SiteNavigation} from './SiteNavigation';
 import {SiteNavigationPanel} from './SiteNavigationPanel';
@@ -10,9 +9,13 @@ import {createAgencySiteNavigationSecondaryLinks} from '../CmHeader.paths';
 import {AccountType, ActivePage, Client, Permissions} from '../CmHeader.types';
 
 const isLightHeader = (backgroundColor: string) => {
-    const rgb = hexToRgb(backgroundColor);
+    const {red, green, blue} = hexToRgb(backgroundColor);
 
-    return !isColorDark(rgb);
+    const yiq = (red * 299 + green * 587 + blue * 114) / 1000;
+
+    const MONOLITH_BRIGHTNESS_TEXT_SETTING = 173;
+
+    return yiq > MONOLITH_BRIGHTNESS_TEXT_SETTING;
 };
 
 interface Props {
