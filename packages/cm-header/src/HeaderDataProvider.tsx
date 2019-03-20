@@ -202,7 +202,7 @@ class HeaderDataProvider extends Component<Props, State> {
         const {children: render} = this.props;
 
         return render({
-            isLoadingNavigation,
+            isLoadingNavigation: isLoadingNavigation && !headerData,
             isLoadingClients,
             headerData,
             clientData

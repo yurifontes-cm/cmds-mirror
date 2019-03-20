@@ -21,7 +21,7 @@ interface Props {
 class AgencyClientNavigation extends PureComponent<Props> {
     render() {
         const {logoUrl, siteName, clients, clientName, clientId} = this.props;
-        const isOnlyClient = clients.length === 1;
+        const isOnlyClient = clients.length === 1 || clients.length === 0;
 
         return (
             <ul className="c-nav-main" id="main-nav">
