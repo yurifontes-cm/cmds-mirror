@@ -6,6 +6,7 @@ const autoprefixer = require('autoprefixer');
 const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CssoWebpackPlugin = require('csso-webpack-plugin').default;
+const CopyWebpackPlugin = require('copy-webpack-plugin');
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
