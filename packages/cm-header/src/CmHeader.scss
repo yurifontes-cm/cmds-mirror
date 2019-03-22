@@ -578,12 +578,10 @@
     display: none !important;
 }
 
-.l-container {
+.c-site-header .l-container {
     display: block;
     max-width: 1600px;
     min-width: 320px;
-    padding-left: 48px;
-    padding-right: 48px;
     width: 100%;
     margin: 0 auto;
 }
