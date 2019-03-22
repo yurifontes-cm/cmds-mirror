@@ -1,7 +1,6 @@
 const webpack = require('webpack');
 const path = require('path');
-const package = require(path.join(process.cwd(), 'package.json'));
-const {getIfUtils, removeEmpty} = require('webpack-config-utils');
+const {getIfUtils} = require('webpack-config-utils');
 const autoprefixer = require('autoprefixer');
 const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
@@ -11,7 +10,9 @@ const CopyWebpackPlugin = require('copy-webpack-plugin');
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
     src: path.join(process.cwd(), 'src'),
-    modules: path.join(process.cwd(), 'node_modules')
+    modules: path.join(process.cwd(), 'node_modules'),
+    assets: path.join(process.cwd(), 'assets'),
+    distassets: path.join(process.cwd(), 'dist/assets'),
 };
 
 module.exports = function(env = 'dev') {
@@ -138,7 +139,10 @@ module.exports = function(env = 'dev') {
                 'process.env': {
                     NODE_ENV: '"production"'
                 }
-            })
+            }),
+            new CopyWebpackPlugin([
+                { from: paths.assets, to: paths.distassets },
+            ]),
         ]
     };
 };
