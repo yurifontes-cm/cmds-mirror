@@ -462,6 +462,7 @@
 }
 
 .c-user-name-avatar__name {
+    align-self: start;
     display: block;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -469,7 +470,8 @@
     color: #d8dee3;
     font-size: 12px;
     font-weight: 400;
-    margin-right: 8px;
+    margin-top: 5px;
+    margin-right: 6px;
     max-width: 260px;
     text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
     transition: color 0.11s;
@@ -499,6 +501,7 @@
 .cmds-icon.c-user-name-avatar__arrow {
     fill: #d8dee3;
     height: 4px;
+    margin-top: 4px;
     margin-left: 8px;
     transform: rotate(0);
     transition: fill 0.11s;
@@ -586,21 +589,21 @@
     margin: 0 auto;
 }
 
-.l-grid--space-between {
+.c-site-header .l-grid--space-between {
     justify-content: space-between;
 }
 
-.l-grid--align-middle {
+.c-site-header .l-grid--align-middle {
     align-items: center;
 }
 
-.l-grid {
+.c-site-header .l-grid {
     display: flex;
     flex-flow: row wrap;
     margin-left: -16px;
 }
 
-.l-grid__item {
+.c-site-header .l-grid__item {
     flex-basis: auto;
     padding-left: 16px;
 }
