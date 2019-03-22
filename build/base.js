@@ -143,7 +143,7 @@ module.exports = function(env = 'dev') {
                 { 
                     from: paths.src, 
                     to: paths.dist,
-                    ignore: ['*.js', '*.ts', '*.tsx', '*.jsx', '*.scss', '*.snap'],
+                    ignore: ['*.js', '*.ts', '*.tsx', '*.jsx', '*.scss', '*.snap', '*.DS_Store'],
                  },
             ]),
         ]
