@@ -12,7 +12,6 @@ const paths = {
     src: path.join(process.cwd(), 'src'),
     modules: path.join(process.cwd(), 'node_modules'),
     assets: path.join(process.cwd(), 'assets'),
-    distassets: path.join(process.cwd(), 'dist/assets'),
 };
 
 module.exports = function(env = 'dev') {
@@ -141,7 +140,11 @@ module.exports = function(env = 'dev') {
                 }
             }),
             new CopyWebpackPlugin([
-                { from: paths.assets, to: paths.distassets },
+                { 
+                    from: paths.src, 
+                    to: paths.dist,
+                    ignore: ['*.js', '*.ts', '*.tsx', '*.jsx', '*.scss', '*.snap'],
+                 },
             ]),
         ]
     };
