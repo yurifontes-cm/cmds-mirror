@@ -130,7 +130,7 @@ export const agencyAdminLinks = [
     {
         link: '/admin/account/',
         id: 'account',
-        name: 'Account Settings',
+        name: 'Account settings',
         qaHook: 'settings',
     },
 ];
