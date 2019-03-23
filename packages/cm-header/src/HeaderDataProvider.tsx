@@ -216,15 +216,16 @@ class HeaderDataProvider extends Component<Props, State> {
                 onNavigationLoaded({data});
                 return data;
             })
-            .then(this.persistState)
             .then((data: any) => {
-                const {accountType} = data;
+                const { accountType } = data;
 
                 if (accountType !== 'Agency') {
-                    return;
+                    return data;
                 }
                 this.fetchClients();
+                return data;
             })
+            .then(this.persistState)
             .catch((e) => {
                 this.setState((currentState) => {
                     const {errorCode} = currentState;
