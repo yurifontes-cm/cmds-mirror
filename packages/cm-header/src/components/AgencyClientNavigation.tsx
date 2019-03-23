@@ -58,7 +58,7 @@ class AgencyClientNavigation extends PureComponent<Props> {
                                         keys to navigate.
                                     </span>
                                     {!isOnlyClient && (
-                                        <ArrowDownIcon className="c-user-name-avatar__arrow c-nav-main__link-drop-down-menu-arrow" />
+                                        <ArrowDownIcon className="c-nav-main__link-drop-down-menu-arrow" />
                                     )}
                                 </button>
                                 {!activeKey.default && Boolean(clients) && (
