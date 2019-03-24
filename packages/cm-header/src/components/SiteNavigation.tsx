@@ -3,7 +3,7 @@ import {DirectLogo} from './DirectLogo';
 import {ACCOUNT_TYPES} from '../CmHeader.constants';
 import classNames from 'classnames';
 import {createSiteNavigationLinks} from '../CmHeader.paths';
-import {Permissions, ActivePage, AccountType, Theme} from '../CmHeader.types';
+import {Permissions, ActivePage, AccountType} from '../CmHeader.types';
 
 const shouldShowIndicator = (permissions: Permissions, pageId: string, active: ActivePage): boolean =>
     Boolean(pageId === 'overview' && permissions.setupguide && active !== 'overview');

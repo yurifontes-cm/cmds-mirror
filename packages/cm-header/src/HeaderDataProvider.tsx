@@ -204,10 +204,14 @@ class HeaderDataProvider extends Component<Props, State> {
             .then((res: any) => {
                 const {data} = res;
 
+                const {billingPlanSelected} = data;
+
                 this.setState(() => {
                     return {
                         headerData: {
-                            ...data
+                            ...data,
+                            // this is here because the json payload returns the reverse
+                            billingPlanSelected: !billingPlanSelected,
                         },
                         isLoadingNavigation: false
                     };
