@@ -19,10 +19,9 @@ exports[`Navigation should render direct correctly 1`] = `
 >
   <nav
     aria-label="Main navigation"
-    className="l-grid__item"
   >
     <ul
-      className="c-nav-main"
+      className="cmds-header__site-navigation"
       id="main-nav"
     >
       <li>
@@ -55,7 +54,7 @@ exports[`Navigation should render direct correctly 1`] = `
         key="site-navigation-overview"
       >
         <a
-          className="c-nav-main__link qa-nav-main-link-Overview"
+          className="cmds-header__site-navigation-link qa-nav-main-link-Overview"
           href="/"
           title="Overview"
         >
@@ -68,7 +67,7 @@ exports[`Navigation should render direct correctly 1`] = `
         key="site-navigation-campaigns"
       >
         <a
-          className="c-nav-main__link qa-nav-main-link-Campaigns"
+          className="cmds-header__site-navigation-link qa-nav-main-link-Campaigns"
           href="/campaigns/"
           title="Campaigns"
         >
@@ -81,7 +80,7 @@ exports[`Navigation should render direct correctly 1`] = `
         key="site-navigation-automation"
       >
         <a
-          className="c-nav-main__link qa-nav-main-link-Automation"
+          className="cmds-header__site-navigation-link qa-nav-main-link-Automation"
           href="/automation/"
           title="Automation"
         >
@@ -94,7 +93,7 @@ exports[`Navigation should render direct correctly 1`] = `
         key="site-navigation-transactional"
       >
         <a
-          className="c-nav-main__link qa-nav-main-link-Transactional"
+          className="cmds-header__site-navigation-link qa-nav-main-link-Transactional"
           href="/triggered/campaigns/"
           title="Transactional"
         >
@@ -107,7 +106,7 @@ exports[`Navigation should render direct correctly 1`] = `
         key="site-navigation-subscribers"
       >
         <a
-          className="c-nav-main__link qa-nav-main-link-Lists & subscribers"
+          className="cmds-header__site-navigation-link qa-nav-main-link-Lists & subscribers"
           href="/subscribers/"
           title="Lists & subscribers"
         >
@@ -120,7 +119,7 @@ exports[`Navigation should render direct correctly 1`] = `
         key="site-navigation-insights"
       >
         <a
-          className="c-nav-main__link qa-nav-main-link-Insights"
+          className="cmds-header__site-navigation-link qa-nav-main-link-Insights"
           href="/insights/"
           title="Insights"
         >
@@ -133,7 +132,7 @@ exports[`Navigation should render direct correctly 1`] = `
         key="site-navigation-integrations"
       >
         <a
-          className="c-nav-main__link qa-nav-main-link-App store"
+          className="cmds-header__site-navigation-link qa-nav-main-link-App store"
           href="/integrations/"
           title="App store"
         >
@@ -166,10 +165,9 @@ exports[`Navigation should render permissions correctly 1`] = `
 >
   <nav
     aria-label="Main navigation"
-    className="l-grid__item"
   >
     <ul
-      className="c-nav-main"
+      className="cmds-header__site-navigation"
       id="main-nav"
     >
       <li>
@@ -202,7 +200,7 @@ exports[`Navigation should render permissions correctly 1`] = `
         key="site-navigation-campaigns"
       >
         <a
-          className="c-nav-main__link qa-nav-main-link-Campaigns"
+          className="cmds-header__site-navigation-link qa-nav-main-link-Campaigns"
           href="/campaigns/"
           title="Campaigns"
         >
@@ -215,7 +213,7 @@ exports[`Navigation should render permissions correctly 1`] = `
         key="site-navigation-automation"
       >
         <a
-          className="c-nav-main__link qa-nav-main-link-Automation"
+          className="cmds-header__site-navigation-link qa-nav-main-link-Automation"
           href="/automation/"
           title="Automation"
         >
@@ -228,7 +226,7 @@ exports[`Navigation should render permissions correctly 1`] = `
         key="site-navigation-subscribers"
       >
         <a
-          className="c-nav-main__link qa-nav-main-link-Lists & subscribers"
+          className="cmds-header__site-navigation-link qa-nav-main-link-Lists & subscribers"
           href="/subscribers/"
           title="Lists & subscribers"
         >
@@ -241,7 +239,7 @@ exports[`Navigation should render permissions correctly 1`] = `
         key="site-navigation-insights"
       >
         <a
-          className="c-nav-main__link qa-nav-main-link-Insights"
+          className="cmds-header__site-navigation-link qa-nav-main-link-Insights"
           href="/insights/"
           title="Insights"
         >
@@ -254,7 +252,7 @@ exports[`Navigation should render permissions correctly 1`] = `
         key="site-navigation-integrations"
       >
         <a
-          className="c-nav-main__link qa-nav-main-link-App store"
+          className="cmds-header__site-navigation-link qa-nav-main-link-App store"
           href="/integrations/"
           title="App store"
         >

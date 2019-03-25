@@ -2,20 +2,20 @@
 
 exports[`AgencyClientMenu should render the clients 1`] = `
 <DropDownMenu
-  className="c-drop-down-menu--agency-admin c-drop-down-menu-container__target"
   id="menu-button-target-1"
+  offsetLeft={16}
+  offsetTop={-20}
 >
   <div>
     <ul
-      className="c-drop-down-menu__list c-drop-down-menu__list--filter js-menu-button-filter-results qa-filter-results"
+      className="cmds-header__client-filter qa-filter-results"
     >
       <li
-        className="c-drop-down-menu__list-item"
         key="clientmenu-1"
         role="presentation"
       >
         <a
-          className="c-drop-down-menu__link"
+          className="cmds-header__drop-down-menu-link"
           href="/?ID=1"
           tabIndex={0}
         >
@@ -23,12 +23,11 @@ exports[`AgencyClientMenu should render the clients 1`] = `
         </a>
       </li>
       <li
-        className="c-drop-down-menu__list-item"
         key="clientmenu-2"
         role="presentation"
       >
         <a
-          className="c-drop-down-menu__link"
+          className="cmds-header__drop-down-menu-link"
           href="/?ID=2"
           tabIndex={0}
         >

@@ -4,7 +4,8 @@ import {shallow} from 'enzyme';
 
 describe('Avatar', () => {
     it('should display the name and avatar based on email', () => {
-        const testComponent = shallow(<Avatar name="Chris" email="chrisw@campaignmonitor.com" />);
+        const testComponent = shallow(<AvatarMenu name="Chris" email="chrisw@campaignmonitor.com" />);
+
         expect(testComponent).toMatchSnapshot();
     });
 });

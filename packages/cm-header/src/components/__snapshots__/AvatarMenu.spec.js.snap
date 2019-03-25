@@ -4,15 +4,15 @@ exports[`Avatar should display the name and avatar based on email 1`] = `
 <button
   aria-expanded="false"
   aria-haspopup="true"
-  className="c-user-name-avatar c-drop-down-menu-container__trigger qa-member-menu-trigger"
+  className="cmds-header__avatar-menu cmds-header__avatar-menu--agency qa-member-menu-trigger"
 >
   <strong
-    className="c-user-name-avatar__name"
+    className="cmds-header__avatar-name"
   >
     Chris
   </strong>
   <span
-    className="c-user-name-avatar__avatar"
+    className="cmds-header__avatar-image"
   >
     <img
       alt="Avatar of Chris"
@@ -29,7 +29,7 @@ exports[`Avatar should display the name and avatar based on email 1`] = `
     Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
   </span>
   <m
-    className="c-user-name-avatar__arrow"
+    className="cmds-header__avatar-arrow"
   />
 </button>
 `;
