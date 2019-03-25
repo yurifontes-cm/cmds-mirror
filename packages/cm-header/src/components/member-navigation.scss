@@ -29,3 +29,13 @@
 .cmds-header__member-link.is-active::after {
     background-color: #b7bbc1;
 }
+
+.t-light-header .cmds-header__member-link {
+    color: rgba(51,60,78,.5);
+    letter-spacing: .32px;
+    font-weight: 600;
+    text-shadow: none;
+    &:hover, &:focus {
+        color: #333c4e;
+    }
+}

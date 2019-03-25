@@ -27,12 +27,21 @@
     background-color: #b7bbc1;
 }
 
+.t-light-header .cmds-header__agency-link {
+    color: rgba(51,60,78,.5);
+    font-weight: 600;
+    letter-spacing: .405px;
+    text-shadow: none;
+    &:hover, &:focus {
+        color: #333c4e!important
+    }
+}
+
 .c-site-header__agency-client .cmds-header__agency-link {
     height: 49.008px;
 }
 
-.t-light-header .c-site-logo__site-name {
+.t-light-header .cmds-header__client-name {
     color: #333c4e;
     text-shadow: none;
 }
-

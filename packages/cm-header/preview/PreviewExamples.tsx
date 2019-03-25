@@ -14,7 +14,12 @@ export const clientId = '7A9C2FC7378FE3A5';
 class ExampleApp extends Component {
     render() {
         return (
-            <HeaderDataProvider onNavigationRequestError={() => {console.log('error')}} clientId={clientId}>
+            <HeaderDataProvider
+                onNavigationRequestError={() => {
+                    console.log('error');
+                }}
+                clientId={clientId}
+            >
                 {({isLoadingNavigation, headerData, clientData, hasErrors}) => (
                     <div>
                         {!isLoadingNavigation && (
@@ -60,7 +65,7 @@ const CmHeaderDirectBillingNotSelected = CmHeaderWithData({
         subscribers: true,
         transactional: true,
         setupguide: false,
-        chromeOptions: 'All',
+        chromeOptions: 'All'
     },
     siteName: 'Campaign Monitor'
 });
@@ -438,6 +443,36 @@ const CmHeaderAgencyAdmin = CmHeaderWithData({
     ]
 });
 
+const CmHeaderAgencyAdminWhite = CmHeaderWithData({
+    active: 'account',
+    accountType: 'Agency',
+    backgroundColor: 'fff',
+    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+    billingPlanSelected: true,
+    clientName: 'Why not zoidberg',
+    clientId: '900647BE60FD78D9',
+    email: 'hello@chriswrightdesign.com',
+    logoUrl: '',
+    name: 'Chris Wright',
+    permissions: {
+        automation: true,
+        campaigns: true,
+        insights: true,
+        integrations: true,
+        overview: true,
+        subscribers: true,
+        transactional: true
+    },
+    siteName: 'Chris Wright design',
+    clients: [
+        {id: '6BAAC868B1BB6F1C', name: 'aa'},
+        {id: 'BA82556ED49ADE7D', name: 'awa'},
+        {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+        {id: 'D200B4C147B835E7', name: 'wat'},
+        {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
+    ]
+});
+
 const CmHeaderAgencyAdminBilling = CmHeaderWithData({
     active: 'billing',
     accountType: 'Agency',
@@ -577,6 +612,29 @@ const CmHeaderAgencyBackgroundColorLight = CmHeaderWithData({
     },
     siteName: 'Chris Wright design',
     clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}]
+});
+
+const CmHeaderAgencyBackgroundColorLightWithClients = CmHeaderWithData({
+    accountType: 'Agency',
+    backgroundColor: 'fff',
+    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+    billingPlanSelected: true,
+    clientName: 'Why not zoidberg',
+    clientId: '900647BE60FD78D9',
+    email: 'hello@chriswrightdesign.com',
+    logoUrl: '',
+    name: 'Chris Wright',
+    permissions: {
+        automation: true,
+        campaigns: true,
+        insights: true,
+        integrations: true,
+        overview: true,
+        subscribers: true,
+        transactional: true
+    },
+    siteName: 'Chris Wright design',
+    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '900647BE60FD78D9', name: 'Bob'}]
 });
 
 const CmHeaderAgencyBackgroundColorDark = CmHeaderWithData({
@@ -736,6 +794,10 @@ const examples = [
         component: CmHeaderAgencyAdmin
     },
     {
+        name: 'Agency admin active white',
+        component: CmHeaderAgencyAdminWhite,
+    },
+    {
         name: 'Agency billing active',
         component: CmHeaderAgencyAdminBilling
     },
@@ -758,6 +820,10 @@ const examples = [
     {
         name: 'Agency bg light',
         component: CmHeaderAgencyBackgroundColorLight
+    },
+    {
+        name: 'Agency bg light with clients',
+        component: CmHeaderAgencyBackgroundColorLightWithClients
     },
     {
         name: 'Agency bg dark',

@@ -12,7 +12,7 @@ class AgencyLogo extends PureComponent<Props, {}> {
         const qualifiedSrc = (logoUrl && logoUrl.startsWith('http')) || !logoUrl ? logoUrl : `${CDN_LOCATION}${logoUrl}`;
 
         return (
-            <a className="c-site-logo"
+            <a className="c-site-logo cmds-header__agency-logo"
                 href="/admin/"
                 rel="home">
                 {qualifiedSrc ? (
@@ -24,7 +24,7 @@ class AgencyLogo extends PureComponent<Props, {}> {
                         width="76"
                     />
                 ) : (
-                    <strong className="c-site-logo__site-name qa-site-header-site-name">{siteName}</strong>
+                    <strong className="cmds-header__site-name qa-site-header-site-name">{siteName}</strong>
                 )}
             </a>
         );

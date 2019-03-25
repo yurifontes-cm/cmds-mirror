@@ -45,8 +45,7 @@ class AgencyClientNavigation extends PureComponent<Props> {
                                     aria-haspopup="true"
                                     className={classNames({
                                         'cmds-header__agency-link': true,
-                                        'c-nav-main__link--client-name': true,
-                                        'c-drop-down-menu__trigger': true,
+                                        'cmds-header__client-name': true,
                                         'qa-client-drop-down': true,
                                         'is-visible': !activeKey.default
                                     })}
