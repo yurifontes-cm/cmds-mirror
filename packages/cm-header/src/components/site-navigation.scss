@@ -5,12 +5,12 @@
 }
 
 .cmds-header__site-navigation > li,
-.cmds-header__site-navigation__link {
+.cmds-header__site-navigation-link {
     align-items: center;
     display: flex;
 }
 
-.cmds-header__site-navigation__link {
+.cmds-header__site-navigation-link {
     color: #d8dee3;
     font-size: 12px;
     height: 53.008px;
@@ -23,17 +23,17 @@
 }
 
 
-.c-site-header .cmds-header__site-navigation__link:focus,
-.c-site-header .cmds-header__site-navigation__link:hover {
+.c-site-header .cmds-header__site-navigation-link:focus,
+.c-site-header .cmds-header__site-navigation-link:hover {
     color: #fff;
 }
 
-.c-site-header .cmds-header__site-navigation__link.is-active {
+.c-site-header .cmds-header__site-navigation-link.is-active {
     color: #fff;
     position: relative;
 }
 
-.c-site-header .cmds-header__site-navigation__link.is-active::after {
+.c-site-header .cmds-header__site-navigation-link.is-active::after {
     background-color: #19a9e5;
     bottom: -1px;
     content: '';
@@ -64,28 +64,30 @@
     right: 6px;
 }
 
-.c-site-header--direct-customer .cmds-header__site-navigation__link {
+.c-site-header--direct-customer .cmds-header__site-navigation-link {
     margin-right: 1px;
     padding-top: 19px;
     padding-bottom: 20px;
 }
 
 
-.c-site-header--direct-customer.c-site-header--theme-purple .cmds-header__site-navigation__link.is-active::after {
+.c-site-header--direct-customer.c-site-header--theme-purple .cmds-header__site-navigation-link.is-active::after {
     background-color: $cm-brand-purple;
 }
 
-
-// break out indicator
-.c-indicator {
-    border-radius: 5.008px;
-    display: inline-block;
-    height: 7.008px;
-    margin-left: 8px;
-    margin-top: 3px;
-    width: 7.008px;
+.cmds-header__site-navigation-panel-inner {
+    align-items: center;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    margin-left: -16px;
 }
 
-.c-indicator--red {
-    background-color: #e85244;
+.cmds-header__site-navigation-panel-inner > * {
+    padding-left: 16px;
+}
+
+.cmds-header__inner-agency-offset {
+    margin-left: -16px;
+    margin-right: -16px;
 }

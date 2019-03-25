@@ -1,4 +1,4 @@
-import {Avatar} from './Avatar';
+import {AvatarMenu} from './AvatarMenu';
 import React from 'react';
 import {shallow} from 'enzyme';
 

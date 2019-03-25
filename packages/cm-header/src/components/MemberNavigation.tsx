@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import {ReactToggleActive} from '@cm-utils/react-toggle-active';
 import {ReactKeyControls} from '@cm-utils/react-key-controls';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {Avatar} from './Avatar';
+import {AvatarMenu} from './AvatarMenu';
 
 import {MemberMenu} from './MemberMenu';
 import {I18N, ACCOUNT_TYPES} from '../CmHeader.constants';
@@ -31,7 +31,7 @@ class MemberNavigation extends PureComponent<Props> {
 
         return (
             <ul className="c-nav-main c-nav-main--sub">
-                {!billingPlanSelected && ACCOUNT_TYPES.direct === accountType && (
+                {!billingPlanSelected && accountType === ACCOUNT_TYPES.direct && (
                     <li>
                         <Pill link={`${GENERAL_LINKS.BILLING_PLAN}${billingPlanSource}`} text={I18N.UPGRADE} />
                     </li>
@@ -55,10 +55,20 @@ class MemberNavigation extends PureComponent<Props> {
                         {({activeKey, toggleActive}) => {
                             return (
                                 <div className="c-drop-down-menu-container js-menu-button" id={MEMBER_MENU_ID[accountType]}>
-                                    <Avatar email={email} isActive={!activeKey.default} name={name} onClick={toggleActive()} />
+                                    <AvatarMenu
+                                        accountType={accountType}
+                                        email={email}
+                                        isActive={!activeKey.default}
+                                        name={name}
+                                        onClick={toggleActive()}
+                                    />
 
                                     {!activeKey.default && (
-                                        <ReactClickOutside id="member-navigation" callback={toggleActive()} excludeIds={[MEMBER_MENU_ID[accountType]]}>
+                                        <ReactClickOutside
+                                            id="member-navigation"
+                                            callback={toggleActive()}
+                                            excludeIds={[MEMBER_MENU_ID[accountType]]}
+                                        >
                                             <ReactKeyControls
                                                 keyMap={{
                                                     esc: toggleActive(),

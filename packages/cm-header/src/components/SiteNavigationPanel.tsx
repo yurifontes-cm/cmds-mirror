@@ -3,7 +3,7 @@ import classNames from 'classnames';
 
 interface Props {
     children: React.ReactNode;
-    isAgencyClient: boolean; 
+    isAgencyClient: boolean;
 }
 
 class SiteNavigationPanel extends PureComponent<Props> {
@@ -13,14 +13,21 @@ class SiteNavigationPanel extends PureComponent<Props> {
         return (
             <div
                 className={classNames({
+                    'cmds-header__site-navigation-panel': true,
                     'c-site-header__agency-client': isAgencyClient,
                     'c-site-header__direct-agency-client': true,
-                    'qa-site-navigation-panel': true,
+                    'qa-site-navigation-panel': true
                 })}
             >
-                <div className="l-container">
-                    <div className="c-site-header__offset">
-                        <div className="l-grid l-grid--space-between l-grid--align-middle">{children}</div>
+                <div className="cmds-header__inner">
+                    <div
+                        className={classNames({
+                            'cmds-header__inner-agency-offset': isAgencyClient
+                        })}
+                    >
+                        <div className="cmds-header__site-navigation-panel-inner">
+                            {children}
+                        </div>
                     </div>
                 </div>
             </div>

@@ -1,5 +1,6 @@
 import React, {PureComponent} from 'react';
 import {DirectLogo} from './DirectLogo';
+import {Indicator} from './Indicator';
 import {ACCOUNT_TYPES} from '../CmHeader.constants';
 import classNames from 'classnames';
 import {createSiteNavigationLinks} from '../CmHeader.paths';
@@ -29,7 +30,7 @@ class SiteNavigation extends PureComponent<Props> {
         const isDirectAccount = accountType === ACCOUNT_TYPES.direct;
 
         return (
-            <nav aria-label="Main navigation" className="l-grid__item">
+            <nav aria-label="Main navigation">
                 <ul className="cmds-header__site-navigation" id="main-nav">
                     {isDirectAccount && !hasErrors && (
                         <li>
@@ -44,7 +45,7 @@ class SiteNavigation extends PureComponent<Props> {
                             <li key={`site-navigation-${id}`}>
                                 <a
                                     className={classNames({
-                                        'cmds-header__site-navigation__link': true,
+                                        'cmds-header__site-navigation-link': true,
                                         [`qa-nav-main-link-${name}`]: true,
                                         'is-active': active === id
                                     })}
@@ -53,7 +54,7 @@ class SiteNavigation extends PureComponent<Props> {
                                 >
                                     <span>{name}</span>
                                     {shouldShowIndicator(permissions, id, active) && (
-                                        <span className="c-indicator c-indicator--red qa-indicator" />
+                                        <Indicator />
                                     )}
                                 </a>
                             </li>

@@ -3,21 +3,22 @@ import {DropDownMenu} from './DropDownMenu';
 import classNames from 'classnames';
 import {CLIENT_FILTER_THRESHOLD} from '../CmHeader.constants';
 import {Client} from '../CmHeader.types';
+import {SearchFilter} from './SearchFilter';
 
 interface Props {
-    clients: Client[],
-    clientId: string
+    clients: Client[];
+    clientId: string;
 }
 
 interface State {
-    searchFilter: string | null,
+    searchFilter?: string;
 }
 
 class AgencyClientMenu extends Component<Props, State> {
     constructor(props: Props) {
         super(props);
         this.state = {
-            searchFilter: null,
+            searchFilter: undefined
         };
     }
 
@@ -35,48 +36,19 @@ class AgencyClientMenu extends Component<Props, State> {
         const clientAmount = clients.length;
         const clientFilterEnabled = clientAmount > CLIENT_FILTER_THRESHOLD;
 
-        const filteredClients = searchFilter === null ? clients : clients.filter(({name}) => name.includes(searchFilter));
+        const filteredClients = searchFilter === undefined ? clients : clients.filter(({name}) => name.includes(searchFilter));
 
         return (
-            <DropDownMenu className="c-drop-down-menu--agency-admin c-drop-down-menu-container__target"
-                id="menu-button-target-1">
+            <DropDownMenu className="c-drop-down-menu--agency-admin c-drop-down-menu-container__target" id="menu-button-target-1">
                 <div>
-                    {clientFilterEnabled && (
-                        <div className="c-drop-down-menu__filter">
-                            <div className="c-search-input c-search-input--icon-right">
-                                <label className="c-search-input__label h-hide-visually"
-                                    htmlFor="client-switcher-filter">
-                                    Filter the client list; use the up and down arrow keys to navigate
-                                </label>
-                                <input
-                                    aria-autocomplete="list"
-                                    autoComplete="off"
-                                    className="c-search-input__input u-normalize-search-inputs js-menu-button-filter-input qa-search-filter"
-                                    id="client-switcher-filter"
-                                    onChange={this.handleChange}
-                                    placeholder="Search for a client"
-                                    tabIndex={-1}
-                                    type="search"
-                                    value={searchFilter || ''}
-                                />
-                                <strong aria-live="polite"
-                                    className="h-hide-visually js-menu-button-filter-counter"
-                                    role="status">
-                                    {clientAmount} results are available.
-                                </strong>
-                                <span className="c-search-input__icon" />
-                            </div>
-                        </div>
-                    )}
+                    {clientFilterEnabled && <SearchFilter onChange={this.handleChange} filterText={searchFilter} results={clientAmount} />}
                     <ul className="c-drop-down-menu__list c-drop-down-menu__list--filter js-menu-button-filter-results qa-filter-results">
                         {filteredClients.map(({id, name}) => (
-                            <li className="c-drop-down-menu__list-item"
-                                key={`clientmenu-${id}`}
-                                role="presentation">
+                            <li className="c-drop-down-menu__list-item" key={`clientmenu-${id}`} role="presentation">
                                 <a
                                     className={classNames({
                                         'c-drop-down-menu__link': true,
-                                        'is-active': clientId === id,
+                                        'is-active': clientId === id
                                     })}
                                     href={`/?ID=${id}`}
                                     tabIndex={0}

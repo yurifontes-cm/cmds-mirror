@@ -1,6 +1,27 @@
 
 @import 'tokens';
 
+// was container
+.cmds-header__drop-down-menu {
+    position: relative;
+}
+
+// was menu
+.cmds-header__drop-down-menu-inner {
+    background-color: #fff;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.19), 0 2px 4px 2px rgba(0, 0, 0, 0.08);
+    display: none;
+    font-size: 11px;
+    left: 0;
+    padding-bottom: 7px;
+    padding-top: 7px;
+    position: absolute;
+    top: 100%;
+    width: 194px;
+    z-index: 3;
+}
+
 .c-drop-down-menu-container {
     position: relative;
 }
@@ -99,11 +120,6 @@
     padding-bottom: 7.008px;
 }
 
-.c-drop-down-menu__filter {
-    border-bottom: 1px solid #e0e5e9;
-    padding: 5.008px 8px 12px;
-}
-
 .c-drop-down-menu__arrow {
     height: 7.008px;
     left: 9.008px;
@@ -148,54 +164,4 @@
 .c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link:hover {
     background-color: $cm-brand-purple-highlight;
     color: #fff;
-}
-
-
-
-.c-search-input {
-    position: relative;
-}
-
-.c-search-input__input {
-    background-color: #fff;
-    border: 1px solid #d3d3d3;
-    border-radius: 12px;
-    border-top-color: #c9c9c9;
-    box-shadow: 0 1px 1px hsla(0, 0%, 100%, 0.45), 0 0 2px rgba(74, 139, 217, 0),
-        0 -1px 0 rgba(0, 0, 0, 0.02), inset 0 1px 0 rgba(0, 0, 0, 0.04),
-        inset 0 2px 0 rgba(0, 0, 0, 0.02), inset 1px 0 0 rgba(0, 0, 0, 0.04),
-        inset -1px 0 0 rgba(0, 0, 0, 0.04);
-    color: #444;
-    font-family: Helvetica Neue, sans-serif;
-    font-size: 12px;
-    padding: 4px 12px 4px 24px;
-    transition: border-color 0.3s ease;
-    width: 100%;
-}
-
-.c-search-input__input:focus {
-    border-color: #aec7df;
-    box-shadow: 0 0 8px rgba(82, 168, 236, 0.3);
-    outline: none;
-}
-
-.c-search-input--icon-right .c-search-input__input {
-    padding-left: 12px;
-    padding-right: 24px;
-}
-
-.c-search-input__icon {
-    display: block;
-    fill: #adadad;
-    height: 18px;
-    left: 6px;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 18px;
-}
-
-.c-search-input--icon-right .c-search-input__icon {
-    left: auto;
-    right: 6px;
 }

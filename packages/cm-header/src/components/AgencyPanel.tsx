@@ -28,12 +28,12 @@ class AgencyPanel extends PureComponent<Props> {
 
         return (
             <div className="c-site-header__agency-admin qa-agency-panel" style={{backgroundColor: appendHashToHex(backgroundColor)}}>
-                <div className="l-container">
-                    <div className="l-grid l-grid--space-between l-grid--align-middle">
-                        <nav className="l-grid__item">
+                <div className="cmds-header__inner">
+                    <div className="cmds-header__agency-panel-inner">
+                        <nav>
                             {isAgencyAdmin ? <AgencyAdminNavigation {...this.props} /> : <AgencyClientNavigation {...this.props} />}
                         </nav>
-                        <nav aria-label="My Account navigation" className="l-grid__item">
+                        <nav aria-label="My Account navigation">
                             <MemberNavigation accountType={ACCOUNT_TYPES.agency} active={active} email={email} name={name} />
                         </nav>
                     </div>

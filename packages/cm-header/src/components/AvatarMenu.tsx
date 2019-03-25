@@ -4,7 +4,8 @@ import md5 from 'md5';
 import {GRAVATAR_BASE_URL, GRAVATAR_FALLBACK_URL} from '../CmHeader.constants';
 import {ArrowDownIcon} from '@cmds/icon';
 import {I18N} from '../CmHeader.constants';
-import './avatar.scss';
+import {AccountType} from '../CmHeader.types';
+import './avatar-menu.scss';
 
 const getGravatarUrl = (email: string): string => `${GRAVATAR_BASE_URL}/${md5(email)}?d=${GRAVATAR_FALLBACK_URL}`;
 
@@ -13,38 +14,35 @@ interface Props {
     email: string;
     onClick: () => {};
     isActive: boolean;
+    accountType: AccountType;
 }
 
-class Avatar extends PureComponent<Props> {
+class AvatarMenu extends PureComponent<Props> {
     render() {
-        const {name, email, onClick, isActive} = this.props;
+        const {name, email, onClick, isActive, accountType} = this.props;
 
         return (
             <button
                 aria-expanded="false"
                 aria-haspopup="true"
                 className={classNames({
-                    'c-user-name-avatar': true,
+                    'cmds-header__avatar-menu': true,
+                    'cmds-header__avatar-menu--agency': accountType !== 'Direct',
                     'c-drop-down-menu-container__trigger': true,
                     'qa-member-menu-trigger': true,
-                    'is-visible': isActive,
+                    'is-visible': isActive
                 })}
                 onClick={onClick}
             >
-                <strong className="c-user-name-avatar__name">{name}</strong>
-                <span className="c-user-name-avatar__avatar">
-                    <img alt={`Avatar of ${name}`}
-                        className="qa-avatar"
-                        height="30"
-                        id="avatar"
-                        src={getGravatarUrl(email)}
-                        width="30" />
+                <strong className="cmds-header__avatar-name">{name}</strong>
+                <span className="cmds-header__avatar-image">
+                    <img alt={`Avatar of ${name}`} className="qa-avatar" height="30" id="avatar" src={getGravatarUrl(email)} width="30" />
                 </span>
                 <span className="h-hide-visually">{I18N.MENU_ASSISTANCE_TEXT}</span>
-                <ArrowDownIcon className="c-user-name-avatar__arrow" />
+                <ArrowDownIcon className="cmds-header__avatar-arrow" />
             </button>
         );
     }
 }
 
-export {Avatar};
+export {AvatarMenu};

@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import './breadcrumb-arrow-icon.scss';
 
 class BreadCrumbArrowIcon extends PureComponent {
     render() {

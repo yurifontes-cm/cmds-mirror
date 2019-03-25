@@ -7,6 +7,7 @@ import {SiteNavigation} from './SiteNavigation';
 import {SiteNavigationPanel} from './SiteNavigationPanel';
 import {createAgencySiteNavigationSecondaryLinks} from '../CmHeader.paths';
 import {AccountType, ActivePage, Client, Permissions} from '../CmHeader.types';
+import './agency-header.scss';
 
 const isLightHeader = (backgroundColor: string) => {
     const {red, green, blue} = hexToRgb(backgroundColor);
