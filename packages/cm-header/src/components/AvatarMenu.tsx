@@ -28,7 +28,6 @@ class AvatarMenu extends PureComponent<Props> {
                 className={classNames({
                     'cmds-header__avatar-menu': true,
                     'cmds-header__avatar-menu--agency': accountType !== 'Direct',
-                    'c-drop-down-menu-container__trigger': true,
                     'qa-member-menu-trigger': true,
                     'is-visible': isActive
                 })}

@@ -28,7 +28,7 @@ class DirectHeader extends PureComponent<Props> {
                 className={classNames({
                     'c-site-header': true,
                     'c-site-header--direct-customer': true,
-                    'c-site-header--theme-purple': theme === 'purple',
+                    'c-site-header--theme-purple': true,
                     'qa-site-header': true,
                     'qa-site-header-direct': true
                 })}

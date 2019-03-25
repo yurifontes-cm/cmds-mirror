@@ -14,35 +14,37 @@ class MemberMenu extends PureComponent<Props> {
         const {accountType, active} = this.props;
 
         return (
-            <DropDownMenu id="menu-button-target-2" position="right">
-                <ul>
-                    {memberNavigationLinks
-                        .filter(({accountType: itemAccountType}) => {
-                            return !itemAccountType || itemAccountType === accountType;
-                        })
-                        .map(({id, link, divider, name, qaHook}, index) => (
-                            <li
-                                className={classNames({
-                                    'c-drop-down-menu__divider': divider,
-                                    'c-drop-down-menu__list-item': true
-                                })}
-                                key={`member-menu-${index}`}
-                            >
-                                <a
+            <div style={{position: 'relative'}}>
+                <DropDownMenu id="menu-button-target-2" offsetTop={accountType !== 'Direct' ? -14 : undefined} position="right">
+                    <ul>
+                        {memberNavigationLinks
+                            .filter(({accountType: itemAccountType}) => {
+                                return !itemAccountType || itemAccountType === accountType;
+                            })
+                            .map(({id, link, divider, name, qaHook}, index) => (
+                                <li
                                     className={classNames({
-                                        'c-drop-down-menu__link': true,
-                                        'is-active': id === active,
-                                        [`qa-drop-down-menu-list-link-${qaHook ? qaHook : name}`]: true
+                                        'cmds-header__drop-down-menu-divider': divider,
+                                        'cmds-header__drop-down-menu-item': true
                                     })}
-                                    href={link}
-                                    tabIndex={0}
+                                    key={`member-menu-${index}`}
                                 >
-                                    {name}
-                                </a>
-                            </li>
-                        ))}
-                </ul>
-            </DropDownMenu>
+                                    <a
+                                        className={classNames({
+                                            'cmds-header__drop-down-menu-link': true,
+                                            'is-active': id === active,
+                                            [`qa-drop-down-menu-list-link-${qaHook ? qaHook : name}`]: true
+                                        })}
+                                        href={link}
+                                        tabIndex={0}
+                                    >
+                                        {name}
+                                    </a>
+                                </li>
+                            ))}
+                    </ul>
+                </DropDownMenu>
+            </div>
         );
     }
 }

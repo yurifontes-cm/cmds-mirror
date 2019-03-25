@@ -9,6 +9,7 @@ import {AgencyClientMenu} from './AgencyClientMenu';
 import {BreadCrumbArrowIcon} from './BreadCrumbArrowIcon';
 import {GENERAL_LINKS} from '../CmHeader.paths';
 import {Client} from '../CmHeader.types';
+import './agency-client-navigation.scss';
 
 interface Props {
     logoUrl: string;
@@ -24,12 +25,12 @@ class AgencyClientNavigation extends PureComponent<Props> {
         const isOnlyClient = clients.length === 1 || clients.length === 0;
 
         return (
-            <ul className="c-nav-main" id="main-nav">
+            <ul className="c-nav-main2" id="main-nav">
                 <li>
                     <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
                 </li>
                 <li>
-                    <a className="c-nav-main__link  qa-nav-main-link-clients" href={GENERAL_LINKS.ADMIN} rel="home">
+                    <a className="c-nav-main__link2  qa-nav-main-link-clients" href={GENERAL_LINKS.ADMIN} rel="home">
                         <span>Clients</span>
                         <BreadCrumbArrowIcon />
                     </a>
@@ -38,12 +39,12 @@ class AgencyClientNavigation extends PureComponent<Props> {
                 <li>
                     <ReactToggleActive>
                         {({activeKey, toggleActive}) => (
-                            <div className="c-drop-down-menu-container js-menu-button" id="client-list-menu">
+                            <div className="cmds-header__drop-down-menu-container" id="client-list-menu">
                                 <button
                                     aria-expanded="false"
                                     aria-haspopup="true"
                                     className={classNames({
-                                        'c-nav-main__link': true,
+                                        'c-nav-main__link2': true,
                                         'c-nav-main__link--client-name': true,
                                         'c-drop-down-menu__trigger': true,
                                         'qa-client-drop-down': true,
@@ -57,12 +58,14 @@ class AgencyClientNavigation extends PureComponent<Props> {
                                         Open the sub menu with the enter key and close it with the escape key; use the up and down arrow
                                         keys to navigate.
                                     </span>
-                                    {!isOnlyClient && (
-                                        <ArrowDownIcon className="c-nav-main__link-drop-down-menu-arrow" />
-                                    )}
+                                    {!isOnlyClient && <ArrowDownIcon className="c-nav-main__link-drop-down-menu-arrow" />}
                                 </button>
                                 {!activeKey.default && Boolean(clients) && (
-                                    <ReactClickOutside callback={toggleActive()} id="agency-client-navigation" excludeIds={['client-list-menu']}>
+                                    <ReactClickOutside
+                                        callback={toggleActive()}
+                                        id="agency-client-navigation"
+                                        excludeIds={['client-list-menu']}
+                                    >
                                         <ReactKeyControls
                                             keyMap={{
                                                 esc: toggleActive(),

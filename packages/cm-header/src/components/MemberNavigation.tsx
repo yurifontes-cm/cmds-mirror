@@ -10,6 +10,7 @@ import {I18N, ACCOUNT_TYPES} from '../CmHeader.constants';
 import {Pill} from './Pill';
 import {GENERAL_LINKS} from '../CmHeader.paths';
 import {ActivePage, AccountType} from '../CmHeader.types';
+import './member-navigation.scss';
 
 const MEMBER_MENU_ID = {
     [ACCOUNT_TYPES.direct]: 'menu-button',
@@ -30,7 +31,7 @@ class MemberNavigation extends PureComponent<Props> {
         const {active, accountType, billingPlanSelected, billingPlanSource, email, name} = this.props;
 
         return (
-            <ul className="c-nav-main c-nav-main--sub">
+            <ul className="cmds-header__member-navigation">
                 {!billingPlanSelected && accountType === ACCOUNT_TYPES.direct && (
                     <li>
                         <Pill link={`${GENERAL_LINKS.BILLING_PLAN}${billingPlanSource}`} text={I18N.UPGRADE} />
@@ -39,8 +40,7 @@ class MemberNavigation extends PureComponent<Props> {
                 <li>
                     <a
                         className={classNames({
-                            'c-nav-main__link': true,
-                            'c-nav-main__link--double-right-spacing': true,
+                            'cmds-header__member-link': true,
                             'qa-drop-down-menu-list-link-help': true
                         })}
                         href={GENERAL_LINKS.HELP}
@@ -54,7 +54,7 @@ class MemberNavigation extends PureComponent<Props> {
                     <ReactToggleActive>
                         {({activeKey, toggleActive}) => {
                             return (
-                                <div className="c-drop-down-menu-container js-menu-button" id={MEMBER_MENU_ID[accountType]}>
+                                <div className="cmds-header__drop-down-menu-container" id={MEMBER_MENU_ID[accountType]}>
                                     <AvatarMenu
                                         accountType={accountType}
                                         email={email}

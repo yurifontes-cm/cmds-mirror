@@ -39,15 +39,15 @@ class AgencyClientMenu extends Component<Props, State> {
         const filteredClients = searchFilter === undefined ? clients : clients.filter(({name}) => name.includes(searchFilter));
 
         return (
-            <DropDownMenu className="c-drop-down-menu--agency-admin c-drop-down-menu-container__target" id="menu-button-target-1">
+            <DropDownMenu offsetLeft={16} offsetTop={-20} id="menu-button-target-1">
                 <div>
                     {clientFilterEnabled && <SearchFilter onChange={this.handleChange} filterText={searchFilter} results={clientAmount} />}
-                    <ul className="c-drop-down-menu__list c-drop-down-menu__list--filter js-menu-button-filter-results qa-filter-results">
+                    <ul className="cmds-header__client-filter qa-filter-results">
                         {filteredClients.map(({id, name}) => (
-                            <li className="c-drop-down-menu__list-item" key={`clientmenu-${id}`} role="presentation">
+                            <li key={`clientmenu-${id}`} role="presentation">
                                 <a
                                     className={classNames({
-                                        'c-drop-down-menu__link': true,
+                                        'cmds-header__drop-down-menu-link': true,
                                         'is-active': clientId === id
                                     })}
                                     href={`/?ID=${id}`}

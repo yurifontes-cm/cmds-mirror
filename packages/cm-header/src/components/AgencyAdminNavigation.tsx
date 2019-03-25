@@ -3,6 +3,8 @@ import classNames from 'classnames';
 import {AgencyLogo} from './AgencyLogo';
 import {agencyAdminLinks} from '../CmHeader.paths';
 import {ActivePage} from '../CmHeader.types';
+import './agency-admin-navigation.scss';
+
 interface Props {
     active: ActivePage;
     logoUrl: string;
@@ -14,7 +16,7 @@ class AgencyAdminNavigation extends PureComponent<Props> {
         const {active, logoUrl, siteName} = this.props;
 
         return (
-            <ul className="c-nav-main qa-agency-admin-navigation" id="main-nav">
+            <ul className="cmds-header__agency-admin-navigation qa-agency-admin-navigation" id="main-nav">
                 <li>
                     <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
                 </li>
@@ -22,7 +24,7 @@ class AgencyAdminNavigation extends PureComponent<Props> {
                     <li key={`${id}-${index}`}>
                         <a
                             className={classNames({
-                                'c-nav-main__link': true,
+                                'cmds-header__agency-admin-link': true,
                                 [`qa-nav-main-link-${qaHook}`]: true,
                                 'is-active': active === id
                             })}

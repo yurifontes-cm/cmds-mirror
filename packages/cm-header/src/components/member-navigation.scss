@@ -1,0 +1,31 @@
+/**
+ * Problem: this is the nav on the left And on the right
+ */
+
+.cmds-header__member-navigation {
+    display: flex;
+}
+
+.cmds-header__member-navigation > li,
+.cmds-header__member-link {
+    align-items: center;
+    display: flex;
+}
+
+.cmds-header__member-link {
+    color: #d8dee3;
+    font-size: 11px;
+    height: 49px;
+    letter-spacing: 0.41px;
+    margin-right: 12px;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 0;
+    text-decoration: none;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    transition: color 0.11s;
+}
+
+.cmds-header__member-link.is-active::after {
+    background-color: #b7bbc1;
+}
