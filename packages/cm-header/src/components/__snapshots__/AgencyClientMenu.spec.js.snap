@@ -4,7 +4,7 @@ exports[`AgencyClientMenu should render the clients 1`] = `
 <DropDownMenu
   id="menu-button-target-1"
   offsetLeft={16}
-  offsetTop={-20}
+  offsetTop={-2}
 >
   <div>
     <ul
