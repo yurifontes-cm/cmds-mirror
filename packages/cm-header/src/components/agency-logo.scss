@@ -1,5 +1,5 @@
-@import 'tokens';
 
+@import 'tokens';
 
 .cmds-header__site-name {
     color: #fff;
@@ -36,56 +36,14 @@
     padding-top: 6px;
 }
 
-// TODO: rename these c-site ones
-.c-site-logo__image {
-    max-width: 100%;
-}
 
-.c-site-logo__image--agency {
+.cmds-header__agency-logo-image {
     height: 48px;
+    max-width: 100%;
     width: auto;
 }
-
-.c-site-logo__image--small {
-    height: auto;
-    width: auto;
-}
-
-
 
 .t-light-header .cmds-header__site-name  {
     color: #333c4e;
     text-shadow: none;
 }
-
-
-/**
- * Single
- */
-
-.c-site-logo {
-    align-items: center;
-    display: flex;
-    height: 53.008px;
-    margin-left: -16px;
-    max-width: 512px;
-    overflow: hidden;
-    padding-left: 16px;
-    padding-right: 16px;
-    text-decoration: none;
-}
-.c-site-logo__image--cm {
-    height: 14px;
-    width: 22px;
-}
-
-
-.c-site-logo__image--cm {
-    color: #fff;
-}
-
-// TODO: rename theme purple
-.c-site-header--theme-purple .c-site-logo__image--cm {
-    color: $cm-brand-purple;
-}
-

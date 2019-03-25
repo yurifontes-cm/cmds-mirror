@@ -46,14 +46,11 @@
     background-color: #b7bbc1;
 }
 
-.c-site-header--direct-customer .cmds-header__site-navigation-link {
+// was direct
+.cmds-header__site-navigation-link {
     margin-right: 1px;
     padding-top: 19px;
     padding-bottom: 20px;
-}
-
-.c-site-header--direct-customer.c-site-header--theme-purple .cmds-header__site-navigation-link.is-active::after {
-    background-color: $cm-brand-purple;
 }
 
 .cmds-header__site-navigation-panel-inner {
@@ -92,4 +89,8 @@
     text-decoration: none;
     text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
     transition: color 0.11s;
+}
+
+.cmds-header--theme-purple .cmds-header__site-navigation-link.is-active::after {
+    background-color: $cm-brand-purple;
 }

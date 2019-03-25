@@ -1,5 +1,6 @@
 import React, {PureComponent} from 'react';
 import {CDN_LOCATION} from '../CmHeader.constants';
+import './agency-logo.scss';
 
 interface Props {
     logoUrl?: string;
@@ -12,13 +13,11 @@ class AgencyLogo extends PureComponent<Props, {}> {
         const qualifiedSrc = (logoUrl && logoUrl.startsWith('http')) || !logoUrl ? logoUrl : `${CDN_LOCATION}${logoUrl}`;
 
         return (
-            <a className="c-site-logo cmds-header__agency-logo"
-                href="/admin/"
-                rel="home">
+            <a className="c-site-logo cmds-header__agency-logo" href="/admin/" rel="home">
                 {qualifiedSrc ? (
                     <img
                         alt={`${siteName} logo`}
-                        className="c-site-logo__image c-site-logo__image--agency qa-agency-logo"
+                        className="cmds-header__agency-logo-image qa-agency-logo"
                         height="76"
                         src={qualifiedSrc}
                         width="76"

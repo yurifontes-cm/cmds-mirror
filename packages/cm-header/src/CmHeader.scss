@@ -1,6 +1,5 @@
 @import '~@cmds/css-internal/index';
 @import 'components/tokens';
-@import 'components/logo';
 @import 'components/utilities';
 
 .c-site-header {
@@ -12,7 +11,7 @@
     z-index: 2;
 }
 
-.c-site-header--direct-customer.c-site-header--theme-purple {
+.c-site-header--direct-customer.cmds-header--theme-purple {
     background-color: $cm-brand-navigation-background;
 }
 
@@ -34,15 +33,4 @@
 .c-site-header__agency-client {
     position: relative;
     z-index: 1;
-}
-
-.c-site-header__agency-admin {
-    background-color: $cm-brand-header-default-agency-background;
-    position: relative;
-    z-index: 2;
-}
-
-// this border may never render.
-.c-site-header--agency-with-white-background.c-site-header--agency-admin .c-site-header__agency-admin {
-    border-bottom: 1px solid #e2e2e2;
 }

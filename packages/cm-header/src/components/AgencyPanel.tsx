@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import classNames from 'classnames';
 import {ACCOUNT_TYPES} from '../CmHeader.constants';
 import {AgencyAdminNavigation} from './AgencyAdminNavigation';
 import {AgencyClientNavigation} from './AgencyClientNavigation';
@@ -26,13 +27,18 @@ class AgencyPanel extends PureComponent<Props> {
     render() {
         const {active, backgroundColor, email, isAgencyAdmin, name} = this.props;
 
+        const hexBackground = appendHashToHex(backgroundColor);
+
         return (
-            <div className="c-site-header__agency-admin qa-agency-panel" style={{backgroundColor: appendHashToHex(backgroundColor)}}>
+            <div
+                className={classNames({
+                    'is-white': hexBackground === '#ffffff' || hexBackground === '#fff'
+                }, 'cmds-header__agency-panel c-site-header__agency-admin qa-agency-panel')}
+                style={{backgroundColor: hexBackground}}
+            >
                 <div className="cmds-header__inner">
                     <div className="cmds-header__agency-panel-inner">
-                        <nav>
-                            {isAgencyAdmin ? <AgencyAdminNavigation {...this.props} /> : <AgencyClientNavigation {...this.props} />}
-                        </nav>
+                        <nav>{isAgencyAdmin ? <AgencyAdminNavigation {...this.props} /> : <AgencyClientNavigation {...this.props} />}</nav>
                         <nav aria-label="My Account navigation">
                             <MemberNavigation accountType={ACCOUNT_TYPES.agency} active={active} email={email} name={name} />
                         </nav>

@@ -113,19 +113,9 @@
     right: 0;
 }
 
-.c-site-header--theme-purple .cmds-header__drop-down-menu-link.is-active {
+.cmds-header--theme-purple .cmds-header__drop-down-menu-link.is-active {
     color: $cm-brand-purple-highlight;
 }
-
-.c-site-header--direct-customer.c-site-header--theme-purple .cmds-header__drop-down-menu-link.is-active:focus,
-.c-site-header--direct-customer.c-site-header--theme-purple .cmds-header__drop-down-menu-link.is-active:hover,
-.c-site-header--direct-customer.c-site-header--theme-purple .cmds-header__drop-down-menu-link.is-focused,
-.c-site-header--direct-customer.c-site-header--theme-purple .cmds-header__drop-down-menu-link:focus,
-.c-site-header--direct-customer.c-site-header--theme-purple .cmds-header__drop-down-menu-link:hover {
-    background-color: $cm-brand-purple-highlight;
-    color: #fff;
-}
-
 
 .t-light-header .c-nav-main__link-drop-down-menu-arrow {
     fill: rgba(51, 60, 78, 0.5);
@@ -135,3 +125,13 @@
 .t-light-header .cmds-header__agency-admin-link:hover .c-nav-main__link-drop-down-menu-arrow {
     fill: #333c4e;
 }
+
+.cmds-header--theme-purple .cmds-header__drop-down-menu-link.is-active:focus,
+.cmds-header--theme-purple .cmds-header__drop-down-menu-link.is-active:hover,
+.cmds-header--theme-purple .cmds-header__drop-down-menu-link.is-focused,
+.cmds-header--theme-purple .cmds-header__drop-down-menu-link:focus,
+.cmds-header--theme-purple .cmds-header__drop-down-menu-link:hover {
+    background-color: $cm-brand-purple-highlight;
+    color: #fff;
+}
+

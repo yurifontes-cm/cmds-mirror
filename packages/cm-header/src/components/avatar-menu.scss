@@ -82,9 +82,9 @@ $cmds-header-avatar-size: 30px;
     transform-origin: 50% 50%;
 }
 
-.c-site-header__agency-admin .cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,
-.c-site-header__agency-admin .cmds-header__avatar-menu:focus .cmds-header__avatar-image,
-.c-site-header__agency-admin .cmds-header__avatar-menu:hover .cmds-header__avatar-image {
+.cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,
+.cmds-header__avatar-menu:focus .cmds-header__avatar-image,
+.cmds-header__avatar-menu:hover .cmds-header__avatar-image {
     box-shadow: 0 0 0 2px hsla(0, 0%, 100%, 0.5);
 }
 
@@ -116,8 +116,8 @@ $cmds-header-avatar-size: 30px;
     fill: #333c4e;
 }
 
-.c-site-header--theme-purple .cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,
-.c-site-header--theme-purple .cmds-header__avatar-menu:focus .cmds-header__avatar-image,
-.c-site-header--theme-purple .cmds-header__avatar-menu:hover .cmds-header__avatar-image {
+.cmds-header--theme-purple .cmds-header__avatar-menu.is-visible .cmds-header__avatar-image,
+.cmds-header--theme-purple .cmds-header__avatar-menu:focus .cmds-header__avatar-image,
+.cmds-header--theme-purple .cmds-header__avatar-menu:hover .cmds-header__avatar-image {
     box-shadow: 0 0 0 2px $cm-brand-purple;
 }

@@ -3,18 +3,6 @@ import classNames from 'classnames';
 import {Icon} from '@cmds/icon';
 import './drop-down-menu.scss';
 
-/**
-
-.c-site-header__agency-admin .c-drop-down-menu {
-    margin-top: -14px;
-}
-
-.c-drop-down-menu--agency-admin {
-    margin-left: 16px;
-    margin-top: -20px;
-}
-
-*/
 interface Props {
     children: React.ReactNode;
     className?: string;
