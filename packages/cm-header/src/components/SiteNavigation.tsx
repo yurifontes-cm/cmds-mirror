@@ -46,6 +46,7 @@ class SiteNavigation extends PureComponent<Props> {
                                 <a
                                     className={classNames({
                                         'cmds-header__site-navigation-link': true,
+                                        'cmds-header__site-navigation-link--agency': !isDirectAccount,
                                         [`qa-nav-main-link-${name}`]: true,
                                         'is-active': active === id
                                     })}

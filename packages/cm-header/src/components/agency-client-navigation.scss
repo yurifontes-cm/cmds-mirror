@@ -1,19 +1,19 @@
 /**
  * Problem: this is the nav on the left And on the right
  */
-.c-nav-main2 {
+.cmds-header__agency-client-navigation {
     display: flex;
 }
 
-.c-nav-main2 > li,
-.c-nav-main__link2 {
+.cmds-header__agency-client-navigation > li,
+.cmds-header__agency-link {
     align-items: center;
     display: flex;
 }
 
-.c-nav-main__link2 {
+.cmds-header__agency-link {
     color: #d8dee3;
-    font-size: 12px;
+    font-size: 14px;
     height: 53.008px;
     letter-spacing: 0.672px;
     padding-left: 16px;
@@ -23,28 +23,16 @@
     transition: color 0.11s;
 }
 
-.c-site-header__agency-admin .c-nav-main__link2.is-active::after {
-    bottom: 0;
-}
-
-.c-site-header__agency-client .c-nav-main__link2.is-active::after {
+.cmds-header__agency-link.is-active::after {
     background-color: #b7bbc1;
 }
 
-.c-site-header__agency-admin .c-nav-main__link2 {
-    color: hsla(0, 0%, 100%, 0.8);
-    font-size: 14px;
-    height: 80px;
-    letter-spacing: 0.41px;
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
-    padding-top: 4px;
-}
-
-.c-site-header__agency-client .c-nav-main__link2 {
+.c-site-header__agency-client .cmds-header__agency-link {
     height: 49.008px;
 }
 
-.c-site-header__agency-admin .c-nav-main__link2:focus .c-nav-main__link-drop-down-menu-arrow, 
-.c-site-header__agency-admin .c-nav-main__link2:hover .c-nav-main__link-drop-down-menu-arrow {
-    fill: #fff;
+.t-light-header .c-site-logo__site-name {
+    color: #333c4e;
+    text-shadow: none;
 }
+

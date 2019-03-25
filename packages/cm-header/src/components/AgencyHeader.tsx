@@ -94,6 +94,7 @@ class AgencyHeader extends PureComponent<Props> {
                                             <a
                                                 className={classNames({
                                                     'cmds-header__site-navigation-secondary-link': true,
+                                                    'cmds-header__site-navigation-link--agency': true,
                                                     [`qa-drop-down-menu-list-link-${qaHook || name}`]: true
                                                 })}
                                                 href={link}

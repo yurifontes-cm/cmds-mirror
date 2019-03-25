@@ -25,12 +25,12 @@ class AgencyClientNavigation extends PureComponent<Props> {
         const isOnlyClient = clients.length === 1 || clients.length === 0;
 
         return (
-            <ul className="c-nav-main2" id="main-nav">
+            <ul className="cmds-header__agency-client-navigation" id="main-nav">
                 <li>
                     <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
                 </li>
                 <li>
-                    <a className="c-nav-main__link2  qa-nav-main-link-clients" href={GENERAL_LINKS.ADMIN} rel="home">
+                    <a className="cmds-header__agency-link  qa-nav-main-link-clients" href={GENERAL_LINKS.ADMIN} rel="home">
                         <span>Clients</span>
                         <BreadCrumbArrowIcon />
                     </a>
@@ -44,7 +44,7 @@ class AgencyClientNavigation extends PureComponent<Props> {
                                     aria-expanded="false"
                                     aria-haspopup="true"
                                     className={classNames({
-                                        'c-nav-main__link2': true,
+                                        'cmds-header__agency-link': true,
                                         'c-nav-main__link--client-name': true,
                                         'c-drop-down-menu__trigger': true,
                                         'qa-client-drop-down': true,
