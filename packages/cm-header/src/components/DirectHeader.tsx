@@ -37,7 +37,7 @@ class DirectHeader extends PureComponent<Props> {
                 <SiteNavigationPanel isAgencyClient={false}>
                     <SiteNavigation accountType={ACCOUNT_TYPES.direct} active={active} clientId={clientId} hasErrors={hasErrors} permissions={permissions} />
 
-                    <nav aria-label="Sub navigation" className="l-grid__item" role="navigation">
+                    <nav aria-label="Sub navigation" role="navigation">
                         <MemberNavigation
                             accountType={ACCOUNT_TYPES.direct}
                             active={active}

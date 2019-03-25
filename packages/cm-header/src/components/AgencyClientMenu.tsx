@@ -22,9 +22,9 @@ class AgencyClientMenu extends Component<Props, State> {
         };
     }
 
-    handleChange = (e: any) => {
-        const {target} = e;
-        const {value} = target;
+    handleChange = (event: React.FormEvent<HTMLInputElement>) => {
+        const {currentTarget} = event;
+        const {value} = currentTarget;
 
         this.setState(() => ({searchFilter: value}));
     };

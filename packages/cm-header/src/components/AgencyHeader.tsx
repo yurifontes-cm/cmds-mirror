@@ -86,7 +86,7 @@ class AgencyHeader extends PureComponent<Props> {
                     <SiteNavigationPanel isAgencyClient={true}>
                         <SiteNavigation accountType={ACCOUNT_TYPES.agency} active={active} clientId={clientId} permissions={permissions} />
 
-                        <nav aria-label="Sub navigation" className="l-grid__item qa-agency-secondary-links" role="navigation">
+                        <nav aria-label="Sub navigation" className="qa-agency-secondary-links" role="navigation">
                             <ul className="c-nav-main">
                                 {createAgencySiteNavigationSecondaryLinks(clientId).map(({name: linkName, link, qaHook}, index) => {
                                     return (

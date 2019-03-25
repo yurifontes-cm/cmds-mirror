@@ -76,7 +76,6 @@
     color: #333c4e !important;
 }
 
-.t-light-header .c-nav-main__link-breadcrumb-arrow,
 .t-light-header .c-nav-main__link-drop-down-menu-arrow {
     fill: rgba(51, 60, 78, 0.5);
 }
@@ -90,38 +89,3 @@
     color: #333c4e;
     text-shadow: none;
 }
-
-
-
-.cmds-header__flex-pinned {
-    justify-content: space-between;
-}
-
-.cmds-header__vertical-alignment {
-    align-items: center;
-}
-
-.c-site-header .l-grid--space-between {
-    justify-content: space-between;
-}
-
-
-// FIX code
-.c-site-header .l-grid--align-middle {
-    align-items: center;
-}
-
-// FIX code
-.c-site-header .l-grid {
-    display: flex;
-    flex-flow: row wrap;
-    margin-left: -16px;
-}
-
-// FIX code
-.c-site-header .l-grid__item {
-    padding-left: 16px;
-}
-
-// agency-panel
-// l-grid l-grid--space-between l-grid--align-middle

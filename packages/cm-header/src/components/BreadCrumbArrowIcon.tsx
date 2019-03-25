@@ -5,7 +5,7 @@ class BreadCrumbArrowIcon extends PureComponent {
     render() {
         return (
             <svg
-                className="c-nav-main__link-breadcrumb-arrow"
+                className="cmds-header__breadcrumb-arrow-icon"
                 height="9"
                 id="nav-main-breadcrumb-arrow"
                 viewBox="0 0 5 8"

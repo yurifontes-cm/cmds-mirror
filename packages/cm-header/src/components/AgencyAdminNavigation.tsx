@@ -7,12 +7,11 @@ interface Props {
     active: ActivePage;
     logoUrl: string;
     siteName: string;
-    name: string;
 }
 
 class AgencyAdminNavigation extends PureComponent<Props> {
     render() {
-        const {active, logoUrl, siteName, name} = this.props;
+        const {active, logoUrl, siteName} = this.props;
 
         return (
             <ul className="c-nav-main qa-agency-admin-navigation" id="main-nav">
