@@ -1,39 +1,21 @@
 @import 'tokens';
 
-.c-pill {
+.cmds-header__pill {
+    background-color: $cm-brand-purple;
     border-radius: 2em;
+    color: #fff;
     display: inline-block;
     font-size: 12px;
     line-height: 1;
     padding: 4px 12px;
     text-decoration: none;
     vertical-align: middle;
-}
-
-.c-pill--hover {
     transition: background-color 0.15s;
-}
-
-.c-pill--hover:focus,
-.c-pill--hover:hover {
-    background-color: #47baea;
-}
-
-.c-pill--primary {
-    background-color: #19a9e5;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
-}
 
-.c-pill--primary,
-.c-pill--primary:focus,
-.c-pill--primary:hover {
-    color: #fff;
-}
-
-.c-site-header--theme-purple .c-pill--primary {
-    background-color: $cm-brand-purple;
-
-    &:hover {
+    &:hover,
+    &:focus {
         background-color: $cm-brand-purple-highlight;
+        color: #fff;
     }
 }

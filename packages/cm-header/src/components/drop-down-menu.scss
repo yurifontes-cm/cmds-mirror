@@ -1,5 +1,5 @@
 
-
+@import 'tokens';
 
 .c-drop-down-menu-container {
     position: relative;
@@ -134,6 +134,22 @@
     position: absolute;
     right: 0;
 }
+
+
+
+.c-site-header--theme-purple .c-drop-down-menu__link.is-active {
+    color: $cm-brand-purple-highlight;
+}
+
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link.is-active:focus,
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link.is-active:hover,
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link.is-focused,
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link:focus,
+.c-site-header--direct-customer.c-site-header--theme-purple .c-drop-down-menu__link:hover {
+    background-color: $cm-brand-purple-highlight;
+    color: #fff;
+}
+
 
 
 .c-search-input {

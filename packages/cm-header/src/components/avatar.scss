@@ -1,3 +1,4 @@
+@import 'tokens';
 
 .c-site-header .c-user-name-avatar {
     height: 53.008px;
@@ -118,4 +119,10 @@
 .t-light-header .c-user-name-avatar:focus .c-user-name-avatar__arrow,
 .t-light-header .c-user-name-avatar:hover .c-user-name-avatar__arrow {
     fill: #333c4e;
+}
+
+.c-site-header--theme-purple .c-user-name-avatar.is-visible .c-user-name-avatar__avatar,
+.c-site-header--theme-purple .c-user-name-avatar:focus .c-user-name-avatar__avatar,
+.c-site-header--theme-purple .c-user-name-avatar:hover .c-user-name-avatar__avatar {
+    box-shadow: 0 0 0 2px $cm-brand-purple;
 }

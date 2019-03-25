@@ -11,7 +11,7 @@ class Pill extends PureComponent<Props> {
         const {text, link} = this.props;
 
         return (
-            <a className="c-pill c-pill--primary c-pill--hover"
+            <a className="cmds-header__pill"
                 href={link}>
                 {text}
             </a>
