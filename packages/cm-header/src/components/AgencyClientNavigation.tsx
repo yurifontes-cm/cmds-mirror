@@ -57,7 +57,7 @@ class AgencyClientNavigation extends PureComponent<Props> {
                                         Open the sub menu with the enter key and close it with the escape key; use the up and down arrow
                                         keys to navigate.
                                     </span>
-                                    {!isOnlyClient && <ArrowDownIcon className="c-nav-main__link-drop-down-menu-arrow" />}
+                                    {!isOnlyClient && <ArrowDownIcon className="cmds-header__drop-down-arrow" />}
                                 </button>
                                 {!activeKey.default && Boolean(clients) && (
                                     <ReactClickOutside

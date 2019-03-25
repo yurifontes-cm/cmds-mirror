@@ -30,12 +30,13 @@
     text-decoration: none;
 }
 
-.c-site-header--agency .cmds-header__agency-logo {
+.cmds-header__agency-logo {
     height: 80px;
     margin-right: 1px;
     padding-top: 6px;
 }
 
+// TODO: rename these c-site ones
 .c-site-logo__image {
     max-width: 100%;
 }
@@ -83,6 +84,7 @@
     color: #fff;
 }
 
+// TODO: rename theme purple
 .c-site-header--theme-purple .c-site-logo__image--cm {
     color: $cm-brand-purple;
 }

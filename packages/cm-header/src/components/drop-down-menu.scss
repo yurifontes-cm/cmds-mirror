@@ -125,3 +125,13 @@
     background-color: $cm-brand-purple-highlight;
     color: #fff;
 }
+
+
+.t-light-header .c-nav-main__link-drop-down-menu-arrow {
+    fill: rgba(51, 60, 78, 0.5);
+}
+
+.t-light-header .cmds-header__agency-admin-link:focus .c-nav-main__link-drop-down-menu-arrow,
+.t-light-header .cmds-header__agency-admin-link:hover .c-nav-main__link-drop-down-menu-arrow {
+    fill: #333c4e;
+}

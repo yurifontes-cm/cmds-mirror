@@ -58,28 +58,14 @@
     bottom: 0;
 }
 
-// admin
-.t-light-header .c-site-header__agency-admin .cmds-header__agency-admin-link {
+.t-light-header .cmds-header__agency-admin-link {
     color: rgba(51, 60, 78, 0.5);
     font-weight: 600;
     text-shadow: none;
 }
 
-.t-light-header .c-site-header__agency-admin .cmds-header__agency-admin-link.is-active,
-.t-light-header .c-site-header__agency-admin .ccmds-header__agency-admin-link:focus,
-.t-light-header .c-site-header__agency-admin .cmds-header__agency-admin-link:hover {
+.t-light-header .cmds-header__agency-admin-link.is-active,
+.t-light-header .cmds-header__agency-admin-link:focus,
+.t-light-header .cmds-header__agency-admin-link:hover {
     color: #333c4e;
-}
-
-.t-light-header .c-nav-main__link--client-name {
-    color: #333c4e !important;
-}
-
-.t-light-header .c-nav-main__link-drop-down-menu-arrow {
-    fill: rgba(51, 60, 78, 0.5);
-}
-
-.t-light-header .cmds-header__agency-admin-link:focus .c-nav-main__link-drop-down-menu-arrow,
-.t-light-header .cmds-header__agency-admin-link:hover .c-nav-main__link-drop-down-menu-arrow {
-    fill: #333c4e;
 }

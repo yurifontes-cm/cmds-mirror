@@ -39,7 +39,7 @@ class AgencyClientMenu extends Component<Props, State> {
         const filteredClients = searchFilter === undefined ? clients : clients.filter(({name}) => name.includes(searchFilter));
 
         return (
-            <DropDownMenu offsetLeft={16} offsetTop={-20} id="menu-button-target-1">
+            <DropDownMenu offsetLeft={16} offsetTop={-2} id="menu-button-target-1">
                 <div>
                     {clientFilterEnabled && <SearchFilter onChange={this.handleChange} filterText={searchFilter} results={clientAmount} />}
                     <ul className="cmds-header__client-filter qa-filter-results">
