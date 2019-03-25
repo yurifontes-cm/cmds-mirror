@@ -223,7 +223,7 @@ class HeaderDataProvider extends Component<Props, State> {
             .then((data: any) => {
                 const { accountType } = data;
 
-                if (accountType !== 'Agency') {
+                if (accountType === 'Direct') {
                     return data;
                 }
                 this.fetchClients();

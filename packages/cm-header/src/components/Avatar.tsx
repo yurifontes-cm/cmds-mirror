@@ -4,6 +4,7 @@ import md5 from 'md5';
 import {GRAVATAR_BASE_URL, GRAVATAR_FALLBACK_URL} from '../CmHeader.constants';
 import {ArrowDownIcon} from '@cmds/icon';
 import {I18N} from '../CmHeader.constants';
+import './avatar.scss';
 
 const getGravatarUrl = (email: string): string => `${GRAVATAR_BASE_URL}/${md5(email)}?d=${GRAVATAR_FALLBACK_URL}`;
 

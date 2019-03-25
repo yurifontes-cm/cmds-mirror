@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import classNames from 'classnames';
 import {Icon} from '@cmds/icon';
+import './drop-down-menu.scss';
 
 interface Props {
     children: React.ReactNode;
@@ -12,8 +13,6 @@ interface Props {
 class DropDownMenu extends PureComponent<Props> {
     render() {
         const {children, className, position, id} = this.props;
-
-        // position might need a default
 
         return (
             <div

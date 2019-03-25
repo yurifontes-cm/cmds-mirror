@@ -4,6 +4,7 @@ import {ACCOUNT_TYPES} from '../CmHeader.constants';
 import classNames from 'classnames';
 import {createSiteNavigationLinks} from '../CmHeader.paths';
 import {Permissions, ActivePage, AccountType} from '../CmHeader.types';
+import './site-navigation.scss';
 
 const shouldShowIndicator = (permissions: Permissions, pageId: string, active: ActivePage): boolean =>
     Boolean(pageId === 'overview' && permissions.setupguide && active !== 'overview');

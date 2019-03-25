@@ -10,7 +10,7 @@ import {CmHeaderProps} from './CmHeader.types';
 class CmHeader extends Component<CmHeaderProps> {
     static propTypes = {
         /* Displays a specific type of header depending on the account type */
-        accountType: PropTypes.oneOf([ACCOUNT_TYPES.agency, ACCOUNT_TYPES.direct]),
+        accountType: PropTypes.oneOf([ACCOUNT_TYPES.agency, ACCOUNT_TYPES.direct, ACCOUNT_TYPES.multiteam]),
         /* Describes what tab should be active in the navigation */
         active: PropTypes.oneOf([
             NAVIGATION_PAGE.overview,
@@ -111,10 +111,10 @@ class CmHeader extends Component<CmHeaderProps> {
                             </li>
                         </ul>
 
-                        {accountType === ACCOUNT_TYPES.agency ? (
-                            <AgencyHeader accountType={accountType} {...headerProps} />
-                        ) : (
+                        {accountType === ACCOUNT_TYPES.direct ? (
                             <DirectHeader {...headerProps} />
+                        ) : (
+                            <AgencyHeader accountType={accountType} {...headerProps} />
                         )}
                     </div>
                 )}

@@ -4,6 +4,7 @@ import {AgencyAdminNavigation} from './AgencyAdminNavigation';
 import {AgencyClientNavigation} from './AgencyClientNavigation';
 import {MemberNavigation} from './MemberNavigation';
 import {ActivePage, Client, AccountType} from '../CmHeader.types';
+import './agency-panel.scss';
 
 const appendHashToHex = (color: string): string => (color.startsWith('#') ? color : `#${color}`);
 

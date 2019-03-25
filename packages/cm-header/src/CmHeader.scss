@@ -1,4 +1,5 @@
 @import '~@cmds/css-internal/index';
+@import 'components/tokens';
 
 .c-site-header {
     background-color: #333c4e;
@@ -31,20 +32,6 @@
 .c-site-header--agency-client .c-site-header__offset {
     margin-left: -16px;
     margin-right: -16px;
-}
-
-.c-site-header .c-user-name-avatar {
-    height: 53.008px;
-    margin-right: -16px;
-    outline: 0;
-}
-
-.c-site-header__agency-admin .c-user-name-avatar {
-    height: 80px;
-}
-
-.c-site-header__agency-client .c-user-name-avatar {
-    height: 49.008px;
 }
 
 .c-nav-main {
@@ -142,14 +129,6 @@
     width: 5.008px;
 }
 
-.c-nav-main__link-drop-down-menu-arrow {
-    fill: hsla(0, 0%, 100%, 0.8);
-    height: 4px;
-    margin-left: 9px;
-    margin-top: 5px;
-    transition: fill 0.11s;
-    width: 7px;
-}
 
 .c-site-header__agency-admin .c-nav-main__link:focus .c-nav-main__link-drop-down-menu-arrow, 
 .c-site-header__agency-admin .c-nav-main__link:hover .c-nav-main__link-drop-down-menu-arrow {
@@ -159,34 +138,6 @@
 .c-nav-main__link.is-visible .c-nav-main__link-drop-down-menu-arrow {
     transform: rotate(180deg);
     transform-origin: 50% 50%;
-}
-
-.c-site-header .c-drop-down-menu {
-    z-index: 3;
-}
-
-.c-site-header__agency-admin .c-drop-down-menu {
-    margin-top: -14px;
-}
-
-.c-drop-down-menu--agency-admin {
-    margin-left: 16px;
-    margin-top: -20px;
-}
-
-.c-site-header .c-user-name-avatar__name {
-    letter-spacing: 0.439px;
-}
-
-.c-site-header__agency-admin .c-user-name-avatar__name {
-    color: hsla(0, 0%, 100%, 0.8);
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
-}
-
-.c-site-header__agency-admin .c-user-name-avatar.is-visible .c-user-name-avatar__avatar,
-.c-site-header__agency-admin .c-user-name-avatar:focus .c-user-name-avatar__avatar,
-.c-site-header__agency-admin .c-user-name-avatar:hover .c-user-name-avatar__avatar {
-    box-shadow: 0 0 0 2px hsla(0, 0%, 100%, 0.5);
 }
 
 .c-site-logo {
@@ -247,34 +198,6 @@
 .c-site-logo__site-name:focus,
 .c-site-logo__site-name:hover {
     color: #fff;
-}
-
-.t-light-header .c-user-name-avatar__name {
-    color: rgba(51, 60, 78, 0.5);
-    font-weight: 600;
-    text-shadow: none;
-}
-
-.t-light-header .c-user-name-avatar.is-visible .c-user-name-avatar__name,
-.t-light-header .c-user-name-avatar:focus .c-user-name-avatar__name,
-.t-light-header .c-user-name-avatar:hover .c-user-name-avatar__name {
-    color: #333c4e;
-}
-
-.t-light-header .c-user-name-avatar.is-visible .c-user-name-avatar__avatar,
-.t-light-header .c-user-name-avatar:focus .c-user-name-avatar__avatar,
-.t-light-header .c-user-name-avatar:hover .c-user-name-avatar__avatar {
-    box-shadow: 0 0 0 2px rgba(51, 60, 78, 0.2);
-}
-
-.t-light-header .c-user-name-avatar__arrow {
-    fill: rgba(51, 60, 78, 0.5);
-}
-
-.t-light-header .c-user-name-avatar.is-visible .c-user-name-avatar__arrow,
-.t-light-header .c-user-name-avatar:focus .c-user-name-avatar__arrow,
-.t-light-header .c-user-name-avatar:hover .c-user-name-avatar__arrow {
-    fill: #333c4e;
 }
 
 .t-light-header .c-site-header__agency-admin .c-nav-main__link {
@@ -430,36 +353,6 @@
     left: 0;
     position: absolute;
     right: 0;
-}
-
-.c-pill {
-    border-radius: 2em;
-    display: inline-block;
-    font-size: 12px;
-    line-height: 1;
-    padding: 4px 12px;
-    text-decoration: none;
-    vertical-align: middle;
-}
-
-.c-pill--hover {
-    transition: background-color 0.15s;
-}
-
-.c-pill--hover:focus,
-.c-pill--hover:hover {
-    background-color: #47baea;
-}
-
-.c-pill--primary {
-    background-color: #19a9e5;
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
-}
-
-.c-pill--primary,
-.c-pill--primary:focus,
-.c-pill--primary:hover {
-    color: #fff;
 }
 
 .c-user-name-avatar {
@@ -619,11 +512,6 @@
     color: #fff;
 }
 
-/** Purple theme **/
-
-$cm-brand-purple: #7856ff;
-$cm-brand-purple-highlight: #886aff;
-$cm-brand-navigation-background: #111324;
 
 .c-site-header--direct-customer.c-site-header--theme-purple {
     background-color: $cm-brand-navigation-background;
@@ -631,14 +519,6 @@ $cm-brand-navigation-background: #111324;
 
 .c-site-header--direct-customer.c-site-header--theme-purple .c-nav-main__link.is-active::after {
     background-color: $cm-brand-purple;
-}
-
-.c-site-header--theme-purple .c-pill--primary {
-    background-color: $cm-brand-purple;
-
-    &:hover {
-        background-color: $cm-brand-purple-highlight;
-    }
 }
 
 .c-site-header--theme-purple .c-user-name-avatar.is-visible .c-user-name-avatar__avatar,
@@ -663,27 +543,4 @@ $cm-brand-navigation-background: #111324;
 
 .c-site-header--theme-purple .c-site-logo__image--cm {
     color: $cm-brand-purple;
-}
-
-
-/** Bridging styles for design system context, we will remove these once it has been decomissioned */
-
-.microservice-header .c-user-name-avatar__arrow {
-    fill: #d8dee3;
-    height: 4px;
-    margin-left: 8px;
-    transform: rotate(180deg);
-    transition: fill .11s;
-    width: 7px;
-}
-
-.microservice-header .c-user-name-avatar.is-visible .c-user-name-avatar__arrow {
-    transform: rotate(0);
-    transform-origin: 50% 25%;
-}
-
-.microservice-header .c-user-name-avatar.is-visible .c-user-name-avatar__arrow, 
-.microservice-header .c-user-name-avatar:focus .c-user-name-avatar__arrow, 
-.microservice-header .c-user-name-avatar:hover .c-user-name-avatar__arrow {
-    fill: #fff;
 }

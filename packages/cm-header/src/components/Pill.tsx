@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import './pill.scss';
 
 interface Props {
     text: string;

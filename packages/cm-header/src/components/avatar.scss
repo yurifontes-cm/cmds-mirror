@@ -1,0 +1,57 @@
+
+.c-site-header .c-user-name-avatar {
+    height: 53.008px;
+    margin-right: -16px;
+    outline: 0;
+}
+
+.c-site-header__agency-admin .c-user-name-avatar {
+    height: 80px;
+}
+
+.c-site-header__agency-client .c-user-name-avatar {
+    height: 49.008px;
+}
+
+.c-site-header .c-user-name-avatar__name {
+    letter-spacing: 0.439px;
+}
+
+.c-site-header__agency-admin .c-user-name-avatar__name {
+    color: hsla(0, 0%, 100%, 0.8);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.c-site-header__agency-admin .c-user-name-avatar.is-visible .c-user-name-avatar__avatar,
+.c-site-header__agency-admin .c-user-name-avatar:focus .c-user-name-avatar__avatar,
+.c-site-header__agency-admin .c-user-name-avatar:hover .c-user-name-avatar__avatar {
+    box-shadow: 0 0 0 2px hsla(0, 0%, 100%, 0.5);
+}
+
+.t-light-header .c-user-name-avatar__name {
+    color: rgba(51, 60, 78, 0.5);
+    font-weight: 600;
+    text-shadow: none;
+}
+
+.t-light-header .c-user-name-avatar.is-visible .c-user-name-avatar__name,
+.t-light-header .c-user-name-avatar:focus .c-user-name-avatar__name,
+.t-light-header .c-user-name-avatar:hover .c-user-name-avatar__name {
+    color: #333c4e;
+}
+
+.t-light-header .c-user-name-avatar.is-visible .c-user-name-avatar__avatar,
+.t-light-header .c-user-name-avatar:focus .c-user-name-avatar__avatar,
+.t-light-header .c-user-name-avatar:hover .c-user-name-avatar__avatar {
+    box-shadow: 0 0 0 2px rgba(51, 60, 78, 0.2);
+}
+
+.t-light-header .c-user-name-avatar__arrow {
+    fill: rgba(51, 60, 78, 0.5);
+}
+
+.t-light-header .c-user-name-avatar.is-visible .c-user-name-avatar__arrow,
+.t-light-header .c-user-name-avatar:focus .c-user-name-avatar__arrow,
+.t-light-header .c-user-name-avatar:hover .c-user-name-avatar__arrow {
+    fill: #333c4e;
+}

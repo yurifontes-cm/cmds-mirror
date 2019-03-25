@@ -1,6 +1,7 @@
 export const ACCOUNT_TYPES = {
     agency: 'Agency',
     direct: 'Direct',
+    multiteam: 'MultiTeam',
 };
 
 export const CHROME_OPTIONS_TYPES = {

@@ -1,4 +1,4 @@
-export type AccountType = string | 'Agency' | 'Direct';
+export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
 
 export type ActivePage = 'overview' | 'campaigns' | 'automation' | 'transactional' | 'insights' | 'integrations';
 
