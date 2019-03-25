@@ -11,3 +11,24 @@
 .cmds-header__agency-panel-inner > * {
     padding-left: 16px;
 }
+
+.cmds-header__site-navigation-secondary {
+    display: flex;
+}
+
+.cmds-header__site-navigation-secondary > li,
+.cmds-header__site-navigation-secondary-link {
+    align-items: center;
+    display: flex;
+}
+
+.cmds-header__site-navigation-secondary-link {
+    color: #d8dee3;
+    font-size: 12px;
+    letter-spacing: 0.672px;
+    padding-left: 16px;
+    padding-right: 16px;
+    text-decoration: none;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+    transition: color 0.11s;
+}

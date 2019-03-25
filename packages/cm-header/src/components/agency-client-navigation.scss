@@ -1,17 +1,17 @@
 /**
  * Problem: this is the nav on the left And on the right
  */
-.c-nav-main {
+.c-nav-main2 {
     display: flex;
 }
 
-.c-nav-main > li,
-.c-nav-main__link {
+.c-nav-main2 > li,
+.c-nav-main__link2 {
     align-items: center;
     display: flex;
 }
 
-.c-nav-main__link {
+.c-nav-main__link2 {
     color: #d8dee3;
     font-size: 12px;
     height: 53.008px;
@@ -23,15 +23,15 @@
     transition: color 0.11s;
 }
 
-.c-site-header__agency-admin .c-nav-main__link.is-active::after {
+.c-site-header__agency-admin .c-nav-main__link2.is-active::after {
     bottom: 0;
 }
 
-.c-site-header__agency-client .c-nav-main__link.is-active::after {
+.c-site-header__agency-client .c-nav-main__link2.is-active::after {
     background-color: #b7bbc1;
 }
 
-.c-site-header__agency-admin .c-nav-main__link {
+.c-site-header__agency-admin .c-nav-main__link2 {
     color: hsla(0, 0%, 100%, 0.8);
     font-size: 14px;
     height: 80px;
@@ -40,20 +40,11 @@
     padding-top: 4px;
 }
 
-.c-site-header__agency-admin .c-nav-main--sub .c-nav-main__link {
-    font-size: 11px;
-    padding-top: 0;
-}
-
-.c-site-header__agency-client .c-nav-main__link {
+.c-site-header__agency-client .c-nav-main__link2 {
     height: 49.008px;
 }
 
-.c-nav-main__link--double-right-spacing {
-    margin-right: 12px;
-}
-
-.c-site-header__agency-admin .c-nav-main__link:focus .c-nav-main__link-drop-down-menu-arrow, 
-.c-site-header__agency-admin .c-nav-main__link:hover .c-nav-main__link-drop-down-menu-arrow {
+.c-site-header__agency-admin .c-nav-main__link2:focus .c-nav-main__link-drop-down-menu-arrow, 
+.c-site-header__agency-admin .c-nav-main__link2:hover .c-nav-main__link-drop-down-menu-arrow {
     fill: #fff;
 }
