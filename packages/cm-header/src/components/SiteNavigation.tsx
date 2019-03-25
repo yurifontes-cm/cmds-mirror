@@ -30,7 +30,7 @@ class SiteNavigation extends PureComponent<Props> {
 
         return (
             <nav aria-label="Main navigation" className="l-grid__item">
-                <ul className="c-nav-main" id="main-nav">
+                <ul className="cmds-header__site-navigation" id="main-nav">
                     {isDirectAccount && !hasErrors && (
                         <li>
                             <DirectLogo />
@@ -44,7 +44,7 @@ class SiteNavigation extends PureComponent<Props> {
                             <li key={`site-navigation-${id}`}>
                                 <a
                                     className={classNames({
-                                        'c-nav-main__link': true,
+                                        'cmds-header__site-navigation__link': true,
                                         [`qa-nav-main-link-${name}`]: true,
                                         'is-active': active === id
                                     })}

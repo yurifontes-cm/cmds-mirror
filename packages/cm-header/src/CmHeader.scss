@@ -1,5 +1,7 @@
 @import '~@cmds/css-internal/index';
 @import 'components/tokens';
+@import 'components/logo';
+
 
 .c-site-header {
     background-color: #333c4e;
@@ -29,6 +31,7 @@
     border-bottom: 1px solid #e2e2e2;
 }
 
+// TODO: what is header offset?
 .c-site-header--agency-client .c-site-header__offset {
     margin-left: -16px;
     margin-right: -16px;
@@ -54,26 +57,6 @@
     text-decoration: none;
     text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
     transition: color 0.11s;
-}
-
-.c-site-header .c-nav-main__link:focus,
-.c-site-header .c-nav-main__link:hover {
-    color: #fff;
-}
-
-.c-site-header .c-nav-main__link.is-active {
-    color: #fff;
-    position: relative;
-}
-
-.c-site-header .c-nav-main__link.is-active::after {
-    background-color: #19a9e5;
-    bottom: -1px;
-    content: '';
-    height: 4px;
-    left: 6px;
-    position: absolute;
-    right: 6px;
 }
 
 .c-site-header__agency-admin .c-nav-main__link.is-active::after {
@@ -140,64 +123,12 @@
     transform-origin: 50% 50%;
 }
 
-.c-site-logo {
-    align-items: center;
-    display: flex;
-    height: 53.008px;
-    margin-left: -16px;
-    max-width: 512px;
-    overflow: hidden;
-    padding-left: 16px;
-    padding-right: 16px;
-    text-decoration: none;
-}
-.c-site-header--agency .c-site-logo {
-    height: 80px;
-    margin-right: 1px;
-    padding-top: 6px;
+.c-site-header__agency-admin .c-nav-main__link.is-active::after {
+    bottom: 0;
 }
 
-.c-site-header--direct-customer .c-nav-main__link {
-    margin-right: 1px;
-    padding-top: 19px;
-    padding-bottom: 20px;
-}
-
-.c-site-logo__image {
-    max-width: 100%;
-}
-
-.c-site-logo__image--agency {
-    height: 48px;
-    width: auto;
-}
-
-.c-site-logo__image--small {
-    height: auto;
-    width: auto;
-}
-
-.c-site-logo__image--cm {
-    height: 14px;
-    width: 22px;
-}
-
-.c-site-logo__site-name {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 22px;
-    font-weight: 400;
-    margin-top: -5.008px;
-    max-width: 100%;
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
-}
-
-.c-site-logo__site-name,
-.c-site-logo__site-name:focus,
-.c-site-logo__site-name:hover {
-    color: #fff;
+.c-site-header__agency-client .c-nav-main__link.is-active::after {
+    background-color: #b7bbc1;
 }
 
 .t-light-header .c-site-header__agency-admin .c-nav-main__link {
@@ -231,242 +162,6 @@
     text-shadow: none;
 }
 
-.c-indicator {
-    border-radius: 5.008px;
-    display: inline-block;
-    height: 7.008px;
-    margin-left: 8px;
-    margin-top: 3px;
-    width: 7.008px;
-}
-
-.c-indicator--red {
-    background-color: #e85244;
-}
-
-.c-drop-down-menu-container {
-    position: relative;
-}
-
-.c-drop-down-menu {
-    background-color: #fff;
-    border-radius: 3px;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.19), 0 2px 4px 2px rgba(0, 0, 0, 0.08);
-    display: none;
-    font-size: 11px;
-    left: 0;
-    padding-bottom: 7px;
-    padding-top: 7px;
-    position: absolute;
-    top: 100%;
-    width: 194px;
-}
-
-.c-drop-down-menu.is-visible {
-    display: block;
-}
-
-.c-drop-down-menu--right {
-    left: auto;
-    right: 0;
-}
-
-.c-drop-down-menu--filter {
-    padding-bottom: 0;
-}
-
-.c-drop-down-menu--narrow-width {
-    width: 170px;
-}
-
-.c-drop-down-menu__list--filter {
-    max-height: 332px;
-    overflow-y: auto;
-    padding-top: 7.008px;
-}
-
-.c-drop-down-menu__link {
-    color: #737c84;
-    display: block;
-    margin-top: 1.008px;
-    outline: none;
-    padding: 8px 16px;
-    text-decoration: none;
-    width: 100%;
-}
-
-.c-drop-down-menu__link.is-active {
-    color: #19a9e5;
-}
-
-.c-drop-down-menu__link.is-active:focus,
-.c-drop-down-menu__link.is-active:hover,
-.c-drop-down-menu__link.is-focused,
-.c-drop-down-menu__link:focus,
-.c-drop-down-menu__link:hover {
-    background-color: #19a9e5;
-    color: #fff;
-}
-
-.c-drop-down-menu__list-divider + .c-drop-down-menu__list-item .c-drop-down-menu__link,
-.c-drop-down-menu__list-item:first-child .c-drop-down-menu__link {
-    margin-top: 0;
-}
-
-.c-drop-down-menu__divider {
-    border-bottom: 1px solid #e0e5e9;
-    margin-bottom: 7.008px;
-    padding-bottom: 7.008px;
-}
-
-.c-drop-down-menu__filter {
-    border-bottom: 1px solid #e0e5e9;
-    padding: 5.008px 8px 12px;
-}
-
-.c-drop-down-menu__arrow {
-    height: 7.008px;
-    left: 9.008px;
-    position: absolute;
-    top: -6px;
-    width: 13.008px;
-}
-
-.c-drop-down-menu--right .c-drop-down-menu__arrow {
-    left: auto;
-    right: 9.008px;
-}
-
-.c-drop-down-menu__arrow-svg {
-    fill: #fff;
-    height: 7px;
-    left: 0;
-    position: absolute;
-    stroke: rgba(0, 0, 0, 0.19);
-    width: 13.008px;
-}
-
-.c-drop-down-menu__arrow-svg-overlap {
-    background-color: #fff;
-    bottom: 0;
-    height: 1.008px;
-    left: 0;
-    position: absolute;
-    right: 0;
-}
-
-.c-user-name-avatar {
-    align-items: center;
-    display: flex;
-    text-decoration: none;
-}
-
-.c-user-name-avatar__name {
-    align-self: start;
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: #d8dee3;
-    font-size: 12px;
-    font-weight: 400;
-    margin-top: 5px;
-    margin-right: 6px;
-    max-width: 260px;
-    text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
-    transition: color 0.11s;
-}
-
-.c-user-name-avatar.is-visible .c-user-name-avatar__name,
-.c-user-name-avatar:focus .c-user-name-avatar__name,
-.c-user-name-avatar:hover .c-user-name-avatar__name {
-    color: #fff;
-}
-
-.c-user-name-avatar__avatar {
-    background-color: #d8e1ed;
-    border-radius: 50%;
-    height: 30px;
-    overflow: hidden;
-    transition: box-shadow 0.11s;
-    width: 30px;
-}
-
-.c-user-name-avatar.is-visible .c-user-name-avatar__avatar,
-.c-user-name-avatar:focus .c-user-name-avatar__avatar,
-.c-user-name-avatar:hover .c-user-name-avatar__avatar {
-    box-shadow: 0 0 0 2px #19a9e5;
-}
-
-.cmds-icon.c-user-name-avatar__arrow {
-    fill: #d8dee3;
-    height: 4px;
-    margin-top: 4px;
-    margin-left: 8px;
-    transform: rotate(0);
-    transition: fill 0.11s;
-    width: 7px;
-}
-
-.c-user-name-avatar.is-visible .c-user-name-avatar__arrow,
-.c-user-name-avatar:focus .c-user-name-avatar__arrow,
-.c-user-name-avatar:hover .c-user-name-avatar__arrow {
-    fill: #fff;
-}
-
-.c-user-name-avatar.is-visible .c-user-name-avatar__arrow {
-    transform: rotate(180deg);
-    transform-origin: 50% 50%;
-}
-
-.c-search-input {
-    position: relative;
-}
-
-.c-search-input__input {
-    background-color: #fff;
-    border: 1px solid #d3d3d3;
-    border-radius: 12px;
-    border-top-color: #c9c9c9;
-    box-shadow: 0 1px 1px hsla(0, 0%, 100%, 0.45), 0 0 2px rgba(74, 139, 217, 0),
-        0 -1px 0 rgba(0, 0, 0, 0.02), inset 0 1px 0 rgba(0, 0, 0, 0.04),
-        inset 0 2px 0 rgba(0, 0, 0, 0.02), inset 1px 0 0 rgba(0, 0, 0, 0.04),
-        inset -1px 0 0 rgba(0, 0, 0, 0.04);
-    color: #444;
-    font-family: Helvetica Neue, sans-serif;
-    font-size: 12px;
-    padding: 4px 12px 4px 24px;
-    transition: border-color 0.3s ease;
-    width: 100%;
-}
-
-.c-search-input__input:focus {
-    border-color: #aec7df;
-    box-shadow: 0 0 8px rgba(82, 168, 236, 0.3);
-    outline: none;
-}
-
-.c-search-input--icon-right .c-search-input__input {
-    padding-left: 12px;
-    padding-right: 24px;
-}
-
-.c-search-input__icon {
-    display: block;
-    fill: #adadad;
-    height: 18px;
-    left: 6px;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 18px;
-}
-
-.c-search-input--icon-right .c-search-input__icon {
-    left: auto;
-    right: 6px;
-}
-
 .h-hide-visually {
     clip: rect(1px, 1px, 1px, 1px) !important;
     clip-path: polygon(0 0, 0 0, 0 0, 0 0) !important;
@@ -481,6 +176,8 @@
     display: none !important;
 }
 
+
+// FIX code
 .c-site-header .l-container {
     display: block;
     max-width: 1600px;
@@ -489,27 +186,27 @@
     margin: 0 auto;
 }
 
+// FIX code
 .c-site-header .l-grid--space-between {
     justify-content: space-between;
 }
 
+// FIX code
 .c-site-header .l-grid--align-middle {
     align-items: center;
 }
 
+// FIX code
 .c-site-header .l-grid {
     display: flex;
     flex-flow: row wrap;
     margin-left: -16px;
 }
 
+// FIX code
 .c-site-header .l-grid__item {
     flex-basis: auto;
     padding-left: 16px;
-}
-
-.c-site-logo__image--cm {
-    color: #fff;
 }
 
 
@@ -517,9 +214,6 @@
     background-color: $cm-brand-navigation-background;
 }
 
-.c-site-header--direct-customer.c-site-header--theme-purple .c-nav-main__link.is-active::after {
-    background-color: $cm-brand-purple;
-}
 
 .c-site-header--theme-purple .c-user-name-avatar.is-visible .c-user-name-avatar__avatar,
 .c-site-header--theme-purple .c-user-name-avatar:focus .c-user-name-avatar__avatar,

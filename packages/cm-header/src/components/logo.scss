@@ -1,0 +1,58 @@
+
+.c-site-logo__image {
+    max-width: 100%;
+}
+
+.c-site-logo__image--agency {
+    height: 48px;
+    width: auto;
+}
+
+.c-site-logo__image--small {
+    height: auto;
+    width: auto;
+}
+
+.c-site-logo__image--cm {
+    height: 14px;
+    width: 22px;
+}
+
+.c-site-logo__site-name {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 22px;
+    font-weight: 400;
+    margin-top: -5.008px;
+    max-width: 100%;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.c-site-logo__site-name,
+.c-site-logo__site-name:focus,
+.c-site-logo__site-name:hover {
+    color: #fff;
+}
+
+.c-site-logo {
+    align-items: center;
+    display: flex;
+    height: 53.008px;
+    margin-left: -16px;
+    max-width: 512px;
+    overflow: hidden;
+    padding-left: 16px;
+    padding-right: 16px;
+    text-decoration: none;
+}
+.c-site-header--agency .c-site-logo {
+    height: 80px;
+    margin-right: 1px;
+    padding-top: 6px;
+}
+
+.c-site-logo__image--cm {
+    color: #fff;
+}

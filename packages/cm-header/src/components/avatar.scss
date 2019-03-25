@@ -22,6 +22,70 @@
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
 }
 
+.c-user-name-avatar {
+    align-items: center;
+    display: flex;
+    text-decoration: none;
+}
+
+.c-user-name-avatar__name {
+    align-self: start;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #d8dee3;
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 5px;
+    margin-right: 6px;
+    max-width: 260px;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+    transition: color 0.11s;
+}
+
+.c-user-name-avatar.is-visible .c-user-name-avatar__name,
+.c-user-name-avatar:focus .c-user-name-avatar__name,
+.c-user-name-avatar:hover .c-user-name-avatar__name {
+    color: #fff;
+}
+
+.c-user-name-avatar__avatar {
+    background-color: #d8e1ed;
+    border-radius: 50%;
+    height: 30px;
+    overflow: hidden;
+    transition: box-shadow 0.11s;
+    width: 30px;
+}
+
+.c-user-name-avatar.is-visible .c-user-name-avatar__avatar,
+.c-user-name-avatar:focus .c-user-name-avatar__avatar,
+.c-user-name-avatar:hover .c-user-name-avatar__avatar {
+    box-shadow: 0 0 0 2px #19a9e5;
+}
+
+.cmds-icon.c-user-name-avatar__arrow {
+    fill: #d8dee3;
+    height: 4px;
+    margin-top: 4px;
+    margin-left: 8px;
+    transform: rotate(0);
+    transition: fill 0.11s;
+    width: 7px;
+}
+
+.c-user-name-avatar.is-visible .c-user-name-avatar__arrow,
+.c-user-name-avatar:focus .c-user-name-avatar__arrow,
+.c-user-name-avatar:hover .c-user-name-avatar__arrow {
+    fill: #fff;
+}
+
+.c-user-name-avatar.is-visible .c-user-name-avatar__arrow {
+    transform: rotate(180deg);
+    transform-origin: 50% 50%;
+}
+
 .c-site-header__agency-admin .c-user-name-avatar.is-visible .c-user-name-avatar__avatar,
 .c-site-header__agency-admin .c-user-name-avatar:focus .c-user-name-avatar__avatar,
 .c-site-header__agency-admin .c-user-name-avatar:hover .c-user-name-avatar__avatar {
