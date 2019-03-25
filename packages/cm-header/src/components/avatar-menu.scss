@@ -13,7 +13,7 @@ $cmds-header-avatar-size: 30px;
 
 .cmds-header__avatar-name {
     letter-spacing: 0.439px;
-    align-self: start;
+    align-self: center;
     display: block;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -21,7 +21,6 @@ $cmds-header-avatar-size: 30px;
     color: #d8dee3;
     font-size: 12px;
     font-weight: 400;
-    margin-top: 5px;
     margin-right: 6px;
     max-width: 260px;
     text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
