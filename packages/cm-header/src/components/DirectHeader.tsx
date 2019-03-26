@@ -26,8 +26,7 @@ class DirectHeader extends PureComponent<Props> {
         return (
             <header
                 className={classNames({
-                    'c-site-header': true,
-                    'c-site-header--direct-customer': true,
+                    'cmds-cm-header': true,
                     'cmds-header--theme-purple': true,
                     'qa-site-header': true,
                     'qa-site-header-direct': true
@@ -35,7 +34,13 @@ class DirectHeader extends PureComponent<Props> {
                 role="banner"
             >
                 <SiteNavigationPanel isAgencyClient={false}>
-                    <SiteNavigation accountType={ACCOUNT_TYPES.direct} active={active} clientId={clientId} hasErrors={hasErrors} permissions={permissions} />
+                    <SiteNavigation
+                        accountType={ACCOUNT_TYPES.direct}
+                        active={active}
+                        clientId={clientId}
+                        hasErrors={hasErrors}
+                        permissions={permissions}
+                    />
 
                     <nav aria-label="Sub navigation" role="navigation">
                         <MemberNavigation

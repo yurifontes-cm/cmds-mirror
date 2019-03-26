@@ -33,7 +33,7 @@ class AgencyPanel extends PureComponent<Props> {
             <div
                 className={classNames({
                     'is-white': hexBackground === '#ffffff' || hexBackground === '#fff'
-                }, 'cmds-header__agency-panel c-site-header__agency-admin qa-agency-panel')}
+                }, 'cmds-header__agency-panel qa-agency-panel')}
                 style={{backgroundColor: hexBackground}}
             >
                 <div className="cmds-header__inner">

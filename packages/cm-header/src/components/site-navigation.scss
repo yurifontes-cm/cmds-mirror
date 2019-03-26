@@ -53,6 +53,12 @@
     padding-bottom: 20px;
 }
 
+.cmds-header__site-navigation-panel {
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid #000;
+}
+
 .cmds-header__site-navigation-panel-inner {
     align-items: center;
     display: flex;

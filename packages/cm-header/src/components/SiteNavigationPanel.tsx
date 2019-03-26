@@ -14,8 +14,6 @@ class SiteNavigationPanel extends PureComponent<Props> {
             <div
                 className={classNames({
                     'cmds-header__site-navigation-panel': true,
-                    'c-site-header__agency-client': isAgencyClient,
-                    'c-site-header__direct-agency-client': true,
                     'qa-site-navigation-panel': true
                 })}
             >

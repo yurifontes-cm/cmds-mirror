@@ -2,7 +2,7 @@
 @import 'components/tokens';
 @import 'components/utilities';
 
-.c-site-header {
+.cmds-cm-header {
     background-color: $cm-brand-legacy-navigation-background;
     font-family: $cm-brand-font-family;
     font-size: $cm-brand-header-base-font-size;
@@ -11,7 +11,7 @@
     z-index: 2;
 }
 
-.c-site-header--direct-customer.cmds-header--theme-purple {
+.cmds-cm-header.cmds-header--theme-purple {
     background-color: $cm-brand-navigation-background;
 }
 
@@ -26,11 +26,7 @@
     margin: 0 auto;
 }
 
-.c-site-header__direct-agency-client {
-    border-bottom: 1px solid #000;
-}
-
-.c-site-header__agency-client {
+.cmds-header__agency {
     position: relative;
     z-index: 1;
 }

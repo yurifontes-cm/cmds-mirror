@@ -58,10 +58,7 @@ class AgencyHeader extends PureComponent<Props> {
         return (
             <header
                 className={classNames({
-                    'c-site-header': true,
-                    'c-site-header--agency': true,
-                    'c-site-header--agency-admin': isAgencyAdmin,
-                    'c-site-header--agency-client': true,
+                    'cmds-cm-header': true,
                     'qa-site-header': true,
                     't-light-header': isLightHeader(backgroundColor)
                 })}
