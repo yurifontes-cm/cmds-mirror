@@ -96,7 +96,7 @@ class CmHeader extends Component<CmHeaderProps> {
         const {chromeOptions} = permissions;
 
         return (
-            <div className="cmds-header">
+            <div className="cmds-site-header">
                 {chromeOptions !== CHROME_OPTIONS_TYPES.none && (
                     <div>
                         <ul className="h-hide-visually" id="skip-links" tabIndex={-1}>
