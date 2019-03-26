@@ -2,12 +2,12 @@
 
 exports[`DirectLogo should render correctly 1`] = `
 <a
-  className="c-site-logo"
+  className="cmds-header__direct-logo"
   href="/"
   rel="home"
 >
   <svg
-    className="c-site-logo__image--cm"
+    className="cmds-header__direct-logo-svg"
     height="14"
     viewBox="0 0 22 14"
     width="22"
