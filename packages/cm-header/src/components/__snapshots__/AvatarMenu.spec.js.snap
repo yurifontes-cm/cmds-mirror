@@ -28,7 +28,7 @@ exports[`Avatar should display the name and avatar based on email 1`] = `
   >
     Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to navigate.
   </span>
-  <m
+  <ArrowDownIcon
     className="cmds-header__avatar-arrow"
   />
 </button>
