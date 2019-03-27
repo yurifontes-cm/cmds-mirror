@@ -14,12 +14,17 @@
     color: #d8dee3;
     font-size: 12px;
     height: 48px;
-    letter-spacing: 0.672px;
+    letter-spacing: 0.683px;
     padding-left: 16px;
     padding-right: 16px;
     text-decoration: none;
     text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
     transition: color 0.11s;
+}
+
+.cmds-header__site-navigation-link.cmds-header__site-navigation-link--direct {
+    height: 53px;
+    padding: 21px 16px 20px;
 }
 
 .cmds-header__site-navigation-link:focus,
@@ -46,9 +51,7 @@
     background-color: #b7bbc1;
 }
 
-// was direct
 .cmds-header__site-navigation-link {
-    margin-right: 1px;
     padding-top: 19px;
     padding-bottom: 20px;
 }
