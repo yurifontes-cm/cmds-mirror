@@ -4,49 +4,43 @@ import classNames from 'classnames';
 import {memberNavigationLinks} from '../CmHeader.paths';
 import {ActivePage, AccountType} from '../CmHeader.types';
 
-interface Props {
+interface MemberMenuProps {
     active: ActivePage;
     accountType: AccountType;
 }
 
-class MemberMenu extends PureComponent<Props> {
-    render() {
-        const {accountType, active} = this.props;
-
-        return (
-            <div style={{position: 'relative'}}>
-                <DropDownMenu id="menu-button-target-2" offsetTop={accountType !== 'Direct' ? -14 : undefined} position="right">
-                    <ul>
-                        {memberNavigationLinks
-                            .filter(({accountType: itemAccountType}) => {
-                                return !itemAccountType || itemAccountType === accountType;
-                            })
-                            .map(({id, link, divider, name, qaHook}, index) => (
-                                <li
-                                    className={classNames({
-                                        'cmds-header__drop-down-menu-divider': divider,
-                                        'cmds-header__drop-down-menu-item': true
-                                    })}
-                                    key={`member-menu-${index}`}
-                                >
-                                    <a
-                                        className={classNames({
-                                            'cmds-header__drop-down-menu-link': true,
-                                            'is-active': id === active,
-                                            [`qa-drop-down-menu-list-link-${qaHook ? qaHook : name}`]: true
-                                        })}
-                                        href={link}
-                                        tabIndex={0}
-                                    >
-                                        {name}
-                                    </a>
-                                </li>
-                            ))}
-                    </ul>
-                </DropDownMenu>
-            </div>
-        );
-    }
-}
+const MemberMenu = ({accountType, active}: MemberMenuProps) => (
+    <div style={{position: 'relative'}}>
+        <DropDownMenu id="menu-button-target-2" offsetTop={accountType !== 'Direct' ? -14 : undefined} position="right">
+            <ul>
+                {memberNavigationLinks
+                    .filter(({accountType: itemAccountType}) => {
+                        return !itemAccountType || itemAccountType === accountType;
+                    })
+                    .map(({id, link, divider, name, qaHook}, index) => (
+                        <li
+                            className={classNames({
+                                'cmds-header__drop-down-menu-divider': divider,
+                                'cmds-header__drop-down-menu-item': true
+                            })}
+                            key={`member-menu-${index}`}
+                        >
+                            <a
+                                className={classNames({
+                                    'cmds-header__drop-down-menu-link': true,
+                                    'is-active': id === active,
+                                    [`qa-drop-down-menu-list-link-${qaHook ? qaHook : name}`]: true
+                                })}
+                                href={link}
+                                tabIndex={0}
+                            >
+                                {name}
+                            </a>
+                        </li>
+                    ))}
+            </ul>
+        </DropDownMenu>
+    </div>
+);
 
 export {MemberMenu};

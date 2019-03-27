@@ -11,33 +11,27 @@ interface Props {
     siteName: string;
 }
 
-class AgencyAdminNavigation extends PureComponent<Props> {
-    render() {
-        const {active, logoUrl, siteName} = this.props;
-
-        return (
-            <ul className="cmds-header__agency-admin-navigation qa-agency-admin-navigation" id="main-nav">
-                <li>
-                    <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
-                </li>
-                {agencyAdminLinks.map(({name: linkName, id, link, qaHook}, index) => (
-                    <li key={`${id}-${index}`}>
-                        <a
-                            className={classNames({
-                                'cmds-header__agency-admin-link': true,
-                                [`qa-nav-main-link-${qaHook}`]: true,
-                                'is-active': active === id
-                            })}
-                            href={link}
-                            rel={id}
-                        >
-                            <span>{linkName}</span>
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        );
-    }
-}
+const AgencyAdminNavigation = ({active, logoUrl, siteName}: Props) => (
+    <ul className="cmds-header__agency-admin-navigation qa-agency-admin-navigation" id="main-nav">
+        <li>
+            <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
+        </li>
+        {agencyAdminLinks.map(({name: linkName, id, link, qaHook}, index) => (
+            <li key={`${id}-${index}`}>
+                <a
+                    className={classNames({
+                        'cmds-header__agency-admin-link': true,
+                        [`qa-nav-main-link-${qaHook}`]: true,
+                        'is-active': active === id
+                    })}
+                    href={link}
+                    rel={id}
+                >
+                    <span>{linkName}</span>
+                </a>
+            </li>
+        ))}
+    </ul>
+);
 
 export {AgencyAdminNavigation};

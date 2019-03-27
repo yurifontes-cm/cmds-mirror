@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import {ReactToggleActive} from '@cm-utils/react-toggle-active';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {ReactKeyControls} from '@cm-utils/react-key-controls';
-import {ArrowDownIcon} from '@cmds/icon';
+import {ArrowDownIcon} from './ArrowDownIcon';
 import {AgencyLogo} from './AgencyLogo';
 import {AgencyClientMenu} from './AgencyClientMenu';
 import {BreadCrumbArrowIcon} from './BreadCrumbArrowIcon';
@@ -11,7 +11,7 @@ import {GENERAL_LINKS} from '../CmHeader.paths';
 import {Client} from '../CmHeader.types';
 import './agency-client-navigation.scss';
 
-interface Props {
+interface AgencyClientNavigationProps {
     logoUrl: string;
     siteName: string;
     clients: Client[];
@@ -19,69 +19,66 @@ interface Props {
     clientId: string;
 }
 
-class AgencyClientNavigation extends PureComponent<Props> {
-    render() {
-        const {logoUrl, siteName, clients, clientName, clientId} = this.props;
-        const isOnlyClient = clients.length === 1 || clients.length === 0;
+const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientId}: AgencyClientNavigationProps) => {
+    const isOnlyClient = clients.length === 1 || clients.length === 0;
 
-        return (
-            <ul className="cmds-header__agency-client-navigation" id="main-nav">
-                <li>
-                    <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
-                </li>
-                <li>
-                    <a className="cmds-header__agency-link  qa-nav-main-link-clients" href={GENERAL_LINKS.ADMIN} rel="home">
-                        <span>Clients</span>
-                        <BreadCrumbArrowIcon />
-                    </a>
-                </li>
+    return (
+        <ul className="cmds-header__agency-client-navigation" id="main-nav">
+            <li>
+                <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
+            </li>
+            <li>
+                <a className="cmds-header__agency-link  qa-nav-main-link-clients" href={GENERAL_LINKS.ADMIN} rel="home">
+                    <span>Clients</span>
+                    <BreadCrumbArrowIcon />
+                </a>
+            </li>
 
-                <li>
-                    <ReactToggleActive>
-                        {({activeKey, toggleActive}) => (
-                            <div className="cmds-header__drop-down-menu-container" id="client-list-menu">
-                                <button
-                                    aria-expanded="false"
-                                    aria-haspopup="true"
-                                    className={classNames({
-                                        'cmds-header__agency-link': true,
-                                        'cmds-header__client-name': true,
-                                        'qa-client-drop-down': true,
-                                        'is-visible': !activeKey.default
-                                    })}
-                                    disabled={isOnlyClient}
-                                    onClick={toggleActive()}
+            <li>
+                <ReactToggleActive>
+                    {({activeKey, toggleActive}) => (
+                        <div className="cmds-header__drop-down-menu-container" id="client-list-menu">
+                            <button
+                                aria-expanded="false"
+                                aria-haspopup="true"
+                                className={classNames({
+                                    'cmds-header__agency-link': true,
+                                    'cmds-header__client-name': true,
+                                    'qa-client-drop-down': true,
+                                    'is-visible': !activeKey.default
+                                })}
+                                disabled={isOnlyClient}
+                                onClick={toggleActive()}
+                            >
+                                <span className="c-nav-main__link__client-name js-client-name">{clientName}</span>
+                                <span className="h-hide-visually">
+                                    Open the sub menu with the enter key and close it with the escape key; use the up and down arrow keys to
+                                    navigate.
+                                </span>
+                                {!isOnlyClient && <ArrowDownIcon className="cmds-header__drop-down-arrow" />}
+                            </button>
+                            {!activeKey.default && Boolean(clients) && (
+                                <ReactClickOutside
+                                    callback={toggleActive()}
+                                    id="agency-client-navigation"
+                                    excludeIds={['client-list-menu']}
                                 >
-                                    <span className="c-nav-main__link__client-name js-client-name">{clientName}</span>
-                                    <span className="h-hide-visually">
-                                        Open the sub menu with the enter key and close it with the escape key; use the up and down arrow
-                                        keys to navigate.
-                                    </span>
-                                    {!isOnlyClient && <ArrowDownIcon className="cmds-header__drop-down-arrow" />}
-                                </button>
-                                {!activeKey.default && Boolean(clients) && (
-                                    <ReactClickOutside
-                                        callback={toggleActive()}
-                                        id="agency-client-navigation"
-                                        excludeIds={['client-list-menu']}
+                                    <ReactKeyControls
+                                        keyMap={{
+                                            esc: toggleActive(),
+                                            escape: toggleActive()
+                                        }}
                                     >
-                                        <ReactKeyControls
-                                            keyMap={{
-                                                esc: toggleActive(),
-                                                escape: toggleActive()
-                                            }}
-                                        >
-                                            <AgencyClientMenu clientId={clientId} clients={clients} />
-                                        </ReactKeyControls>
-                                    </ReactClickOutside>
-                                )}
-                            </div>
-                        )}
-                    </ReactToggleActive>
-                </li>
-            </ul>
-        );
-    }
-}
+                                        <AgencyClientMenu clientId={clientId} clients={clients} />
+                                    </ReactKeyControls>
+                                </ReactClickOutside>
+                            )}
+                        </div>
+                    )}
+                </ReactToggleActive>
+            </li>
+        </ul>
+    );
+};
 
 export {AgencyClientNavigation};

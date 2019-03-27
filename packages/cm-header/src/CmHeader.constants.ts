@@ -4,7 +4,7 @@ export const ACCOUNT_TYPES = {
     multiteam: 'MultiTeam',
 };
 
-export const CHROME_OPTIONS_TYPES = {
+export const CHROME_OPTIONS_TYPES: { [key: string]: 'None' | 'Tabs' | 'All'} = {
     none: 'None',
     tabs: 'Tabs',
     all: 'All',

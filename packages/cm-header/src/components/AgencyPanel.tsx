@@ -9,7 +9,7 @@ import './agency-panel.scss';
 
 const appendHashToHex = (color: string): string => (color.startsWith('#') ? color : `#${color}`);
 
-interface Props {
+interface AgencyPanelProps {
     active: ActivePage;
     accountType: AccountType;
     backgroundColor: string;
@@ -23,30 +23,29 @@ interface Props {
     clientId: string;
 }
 
-class AgencyPanel extends PureComponent<Props> {
-    render() {
-        const {active, backgroundColor, email, isAgencyAdmin, name} = this.props;
+const AgencyPanel = ({active, backgroundColor, email, isAgencyAdmin, name, ...props}: AgencyPanelProps) => {
+    const hexBackground = appendHashToHex(backgroundColor);
 
-        const hexBackground = appendHashToHex(backgroundColor);
-
-        return (
-            <div
-                className={classNames({
+    return (
+        <div
+            className={classNames(
+                {
                     'is-white': hexBackground === '#ffffff' || hexBackground === '#fff'
-                }, 'cmds-header__agency-panel qa-agency-panel')}
-                style={{backgroundColor: hexBackground}}
-            >
-                <div className="cmds-header__inner">
-                    <div className="cmds-header__agency-panel-inner">
-                        <nav>{isAgencyAdmin ? <AgencyAdminNavigation {...this.props} /> : <AgencyClientNavigation {...this.props} />}</nav>
-                        <nav aria-label="My Account navigation">
-                            <MemberNavigation accountType={ACCOUNT_TYPES.agency} active={active} email={email} name={name} />
-                        </nav>
-                    </div>
+                },
+                'cmds-header__agency-panel qa-agency-panel'
+            )}
+            style={{ backgroundColor: hexBackground }}
+        >
+            <div className="cmds-header__inner">
+                <div className="cmds-header__agency-panel-inner">
+                    <nav>{isAgencyAdmin ? <AgencyAdminNavigation active={active} {...props} /> : <AgencyClientNavigation {...props} />}</nav>
+                    <nav aria-label="My Account navigation">
+                        <MemberNavigation accountType={ACCOUNT_TYPES.agency} active={active} email={email} name={name} />
+                    </nav>
                 </div>
             </div>
-        );
-    }
+        </div>
+    );
 }
 
 export {AgencyPanel};

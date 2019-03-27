@@ -1,9 +1,8 @@
-import React, {PureComponent} from 'react';
+import React from 'react';
 import classNames from 'classnames';
-import {Icon} from '@cmds/icon';
 import './drop-down-menu.scss';
 
-interface Props {
+interface DropDownMenuProps {
     children: React.ReactNode;
     className?: string;
     position?: string;
@@ -12,50 +11,53 @@ interface Props {
     offsetLeft?: number;
 }
 
-class DropDownMenu extends PureComponent<Props> {
-    render() {
-        const {children, className, position, id, offsetTop, offsetLeft} = this.props;
+const DropDownMenu = ({children, className, position, id, offsetTop, offsetLeft}: DropDownMenuProps) => {
+    const marginTop = offsetTop ? {marginTop: `${offsetTop}px`} : {};
 
-        const marginTop = offsetTop ? {marginTop: `${offsetTop}px`} : {};
+    const marginLeft = offsetLeft ? {marginLeft: `${offsetLeft}px`} : {};
 
-        const marginLeft = offsetLeft ? {marginLeft: `${offsetLeft}px`} : {};
+    const offsetStyles = {
+        ...marginTop,
+        ...marginLeft
+    };
 
-        const offsetStyles = {
-            ...marginTop,
-            ...marginLeft
-        };
-
-        return (
+    return (
+        <div
+            className={classNames(
+                {
+                    'cmds-header__drop-down-menu': true,
+                    [`cmds-header__drop-down-menu--position-${position}`]: true,
+                    'qa-menu-target': true
+                },
+                className
+            )}
+        >
             <div
                 className={classNames(
                     {
-                        'cmds-header__drop-down-menu': true,
-                        [`cmds-header__drop-down-menu--position-${position}`]: true,
-                        'qa-menu-target': true
+                        'cmds-header__drop-down-menu-inner': true
                     },
                     className
                 )}
+                style={offsetStyles}
+                id={id}
             >
-                <div
-                    className={classNames(
-                        {
-                            'cmds-header__drop-down-menu-inner': true
-                        },
-                        className
-                    )}
-                    style={offsetStyles}
-                    id={id}
-                >
-                    {children}
-                    <span className="cmds-header__drop-down-tip">
-                        <Icon className="cmds-header__drop-down-arrow-icon" viewBox="0 0 12 6">
-                            <polygon points="6 0 12 6 0 6" />
-                        </Icon>
-                        <span className="cmds-header__drop-down-arrow-icon-overlap" />
-                    </span>
-                </div>
+                {children}
+                <span className="cmds-header__drop-down-tip">
+                    <svg
+                        aria-hidden="true"
+                        className="cmds-icon cmds-icon--size-16 cmds-header__drop-down-arrow-icon"
+                        focusable="false"
+                        fill="currentColor"
+                        viewBox="0 0 12 6"
+                    >
+                        <polygon points="6 0 12 6 0 6" />
+                    </svg>
+                    <span className="cmds-header__drop-down-arrow-icon-overlap" />
+                </span>
             </div>
-        );
-    }
-}
+        </div>
+    );
+};
+
 export {DropDownMenu};
