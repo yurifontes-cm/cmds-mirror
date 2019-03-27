@@ -1,3 +1,7 @@
+#### 5.1.0 (27 Mar 2019)
+* Change: the ordering of IDB persist state to ensure that it has access to the header client data.
+* Add: onHeaderDataError which will trigger for any non 404 errors.
+
 #### 5.0.8 (20 Mar 2019)
 * Fix: Make the dark background detection match the monolith
 * Change: adjust the error callback to handle 404 differently for microservices and allow you to set custom behaviour (such as redirects) on other error codes.

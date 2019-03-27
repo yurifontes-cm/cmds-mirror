@@ -26,7 +26,7 @@ type RenderProps = {
 interface Props {
     baseUrl: string;
     clientId: string;
-    onNavigationRequestError: (errorCode?: number) => void;
+    onHeaderDataError: (errorCode?: number) => void;
     onClientsLoaded: (args?: object) => void;
     onNavigationLoaded: (args?: object) => void;
     children: (args: RenderProps) => JSX.Element | JSX.Element[];
@@ -63,7 +63,7 @@ class HeaderDataProvider extends Component<Props, State> {
         /* String for supplying the starting url for header requests */
         baseUrl: PropTypes.string,
         /* Error callback */
-        onNavigationRequestError: PropTypes.func,
+        onHeaderDataError: PropTypes.func,
         /* Callback when clients have loaded */
         onClientsLoaded: PropTypes.func,
         /* Callback once navigation has loaded */
@@ -95,11 +95,11 @@ class HeaderDataProvider extends Component<Props, State> {
 
     componentDidUpdate(prevProps: Props, prevState: State) {
         const {hasErrors, errorCode} = this.state;
-        const {onNavigationRequestError} = this.props;
+        const {onHeaderDataError} = this.props;
 
         // Fire the callback if the error is a non 404
         if (hasErrors !== prevState.hasErrors && errorCode !== 404) {
-            onNavigationRequestError(errorCode);
+            onHeaderDataError(errorCode);
         }
     }
 
@@ -211,7 +211,7 @@ class HeaderDataProvider extends Component<Props, State> {
                         headerData: {
                             ...data,
                             // this is here because the json payload returns the reverse
-                            billingPlanSelected: !billingPlanSelected,
+                            billingPlanSelected: !billingPlanSelected
                         },
                         isLoadingNavigation: false
                     };
@@ -221,7 +221,7 @@ class HeaderDataProvider extends Component<Props, State> {
                 return data;
             })
             .then((data: any) => {
-                const { accountType } = data;
+                const {accountType} = data;
 
                 if (accountType === 'Direct') {
                     return data;

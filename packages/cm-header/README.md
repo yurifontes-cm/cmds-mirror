@@ -12,7 +12,7 @@ class ExampleApp extends Component {
 
     render() {
         return (
-            <HeaderDataProvider onNavigationRequestError={() => window.location.assign('/error.aspx')} clientId={1234}>
+            <HeaderDataProvider OnHeaderDataError={() => window.location.assign('/error.aspx')} clientId={1234}>
                 {({isLoadingNavigation, headerData, clientData}) => (
                     <div>
                         {!isLoadingNavigation && (
@@ -125,6 +125,6 @@ static propTypes = {
     /* hook for when Navigation has loaded, passes header data back */
     onNavigationLoaded: PropTypes.func,
     /* hook for when any error happens in the loading of data */
-    onNavigationRequestError: PropTypes.func,
+    OnHeaderDataError: PropTypes.func,
 }
 ```
