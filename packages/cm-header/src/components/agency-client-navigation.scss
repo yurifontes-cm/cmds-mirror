@@ -13,7 +13,8 @@
     color: hsla(0,0%,100%,.8);
     font-size: 14px;
     height: 80px;
-    letter-spacing: 0.672px;
+    letter-spacing: 0.41px;
+    padding-top: 4px;
     padding-left: 16px;
     padding-right: 16px;
     text-decoration: none;
@@ -23,6 +24,8 @@
 
 .cmds-header__client-name {
     color: #fff;
+    padding-left: 11px;
+
     &:focus, &:active {
         outline: 1px dotted;
     }
