@@ -59,12 +59,22 @@
 
 .cmds-header__drop-down-arrow {
     fill: hsla(0, 0%, 100%, 0.8);
-    height: 4px;
+    height: 7.008px;
     margin-left: 9px;
     margin-top: 5px;
     transition: fill 0.11s;
     width: 7px;
 }
+
+.cmds-header__drop-down-arrow-icon-overlap {
+    background-color: #fff;
+    bottom: 0;
+    height: .0625rem;
+    left: 0;
+    position: absolute;
+    right: 0;
+}
+
 
 .is-visible .cmds-header__drop-down-arrow {
     transform: rotate(180deg);
@@ -102,15 +112,6 @@
     position: absolute;
     stroke: rgba(0, 0, 0, 0.19);
     width: 13.008px;
-}
-
-.cmds-header__drop-down-arrow-icon-overlap {
-    background-color: #fff;
-    bottom: 0;
-    height: .0625rem;
-    left: 0;
-    position: absolute;
-    right: 0;
 }
 
 .cmds-header--theme-purple .cmds-header__drop-down-menu-link.is-active {

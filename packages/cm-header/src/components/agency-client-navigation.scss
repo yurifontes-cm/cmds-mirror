@@ -12,18 +12,20 @@
 .cmds-header__agency-link {
     color: hsla(0,0%,100%,.8);
     font-size: 14px;
-    height: 49.008px;
+    height: 80px;
     letter-spacing: 0.672px;
     padding-left: 16px;
     padding-right: 16px;
     text-decoration: none;
-    // text-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
     text-shadow: 0 1px 1px rgba(0,0,0,.2);
     transition: color 0.11s;
 }
 
 .cmds-header__client-name {
     color: #fff;
+    &:focus, &:active {
+        outline: 1px dotted;
+    }
 }
 
 .cmds-header__agency-link.is-active::after {
