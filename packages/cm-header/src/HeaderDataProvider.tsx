@@ -72,7 +72,7 @@ class HeaderDataProvider extends Component<Props, State> {
 
     static defaultProps = {
         baseUrl: '/header',
-        onNavigationRequestError: () => {},
+        onHeaderDataError: () => {},
         onClientsLoaded: () => {},
         onNavigationLoaded: () => {}
     };

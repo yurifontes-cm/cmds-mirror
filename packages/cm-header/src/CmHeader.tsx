@@ -30,7 +30,8 @@ const CmHeader = ({
         chromeOptions: CHROME_OPTIONS_TYPES.all
     },
     siteName = 'Site',
-    theme = 'purple'
+    theme = 'purple',
+    hasErrors,
 }: CmHeaderProps) => {
 
     const headerProps = {
@@ -48,6 +49,7 @@ const CmHeader = ({
         clientName,
         logoUrl,
         billingPlanSource,
+        hasErrors,
     }
 
     const {chromeOptions} = permissions;
