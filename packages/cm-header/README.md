@@ -128,3 +128,45 @@ static propTypes = {
     OnHeaderDataError: PropTypes.func,
 }
 ```
+
+Example implementation Insights:
+```jsx
+
+const InsightsRoute = () => (
+    <HeaderDataProvider
+        clientId={clientId}
+        onHeaderDataError={() => {
+            window.location.assign('/error.aspx');
+        }}>
+        {({headerData, clientData, isLoadingNavigation, hasErrors}) => (
+            <Fragment>
+                {!isLoadingNavigation && (
+                    <CmHeader
+                        {...headerData}
+                        active="insights"
+                        clientData={clientData}
+                        hasErrors={hasErrors} />
+                )}
+                <ConfigContainer>
+                    {({isLoading, accessibleRoutes}) => {
+                        return (
+                            <Fragment>
+                                {isLoading || isLoadingNavigation ? (
+                                    <div className="c-insights-pageloader">
+                                        <Spinner
+                                            align="center"
+                                            size="large" />
+                                    </div>
+                                ) : (
+                                    <Layout accessibleRoutes={accessibleRoutes} />
+                                )}
+                            </Fragment>
+                        );
+                    }}
+                </ConfigContainer>
+            </Fragment>
+        )}
+    </HeaderDataProvider>
+);
+
+```
