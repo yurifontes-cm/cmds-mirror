@@ -1,5 +1,4 @@
 import React from 'react';
-import {CDN_LOCATION} from '../CmHeader.constants';
 import './agency-logo.scss';
 
 interface AgencyLogoProps {
@@ -8,7 +7,15 @@ interface AgencyLogoProps {
 }
 
 const AgencyLogo = ({logoUrl, siteName}: AgencyLogoProps) => {
-    const qualifiedSrc = (logoUrl && logoUrl.startsWith('http')) || !logoUrl ? logoUrl : `${CDN_LOCATION}${logoUrl}`;
+    const {protocol, port, hostname, origin} = window.location;
+
+    const isCreateSend = hostname.includes('createsend.com');
+
+    const baseUrl = isCreateSend
+        ? `${protocol}//img.${hostname.includes('deploycreatesend.com') ? 'deploycreatesend' : 'createsend1'}.com`
+        : `${origin}`;
+
+    const qualifiedSrc = (logoUrl && logoUrl.startsWith('http')) || !logoUrl ? logoUrl : `${baseUrl}${logoUrl}`;
 
     return (
         <a className="c-site-logo cmds-header__agency-logo" href="/admin/" rel="home">

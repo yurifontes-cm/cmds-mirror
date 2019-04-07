@@ -39,8 +39,6 @@ export const I18N = {
 
 export const AGENCY_ADMIN_PAGES = ['billing', 'customize', 'account', 'admin'];
 
-export const CDN_LOCATION = 'https://img.createsend1.com';
-
 export const GRAVATAR_BASE_URL = 'https://secure.gravatar.com/avatar';
 
 export const GRAVATAR_FALLBACK_URL = 'https%3A%2F%2Fimg.createsend.com%2Fimg%2F_new-setup%2Favatars%2Favatar-30x30-2x.png&s=60';
