@@ -158,7 +158,9 @@ class HeaderDataProvider extends Component<Props, State> {
     fetchClients = () => {
         const {baseUrl, onClientsLoaded} = this.props;
 
-        fetch(`${baseUrl}/clients`)
+        fetch(`${baseUrl}/clients`, {
+            credentials: 'include',
+        })
             .then(handleErrors)
             .then((res) => res.json())
             .then((res) => {
@@ -177,7 +179,9 @@ class HeaderDataProvider extends Component<Props, State> {
     fetchHeader = (clientId: string) => {
         const {baseUrl, onNavigationLoaded} = this.props;
 
-        fetch(`${baseUrl}/${clientId}`)
+        fetch(`${baseUrl}/${clientId}`, {
+            credentials: 'include',
+        })
             .then((response) => {
                 const {status} = response;
 
