@@ -34,7 +34,7 @@ const appendPercentageSymbol = (num: number): string => `${num}%`;
 const convertToDecimal = (num: number, decCount: number = 0) => Number(num.toFixed(decCount));
 
 const formatValue = (value: number, type: boolean) =>
-    type ? appendPercentageSymbol(convertToDecimal(value, Object.freeze(1))) : numberWithCommas(convertToDecimal(value));
+    type ? appendPercentageSymbol(convertToDecimal(value, 1)) : numberWithCommas(convertToDecimal(value));
 
 /**
  * The Statistic component displays a statistic with a label, optional subtext,
