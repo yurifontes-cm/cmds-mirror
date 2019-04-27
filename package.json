@@ -115,6 +115,7 @@
     "copy-webpack-plugin": "^5.0.1",
     "cross-env": "^5.2.0",
     "css-loader": "1.0.0",
+    "eslint-plugin-compat": "^3.1.1",
     "eslint-plugin-typescript": "^0.14.0",
     "express": "^4.16.3",
     "file-loader": "^3.0.1",

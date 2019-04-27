@@ -1,9 +1,20 @@
 {
     "extends": ["@cm-tools/eslint-config", "prettier"],
     "plugins": [
-        "typescript"
+        "typescript",
+        "compat"
     ],
+    "env": {
+        "browser": true
+    },
+    "settings": {
+        "polyfills": [
+            "Promise",
+            "fetch"
+        ]
+    },
     "rules": {
+        "compat/compat": "error",
         "typescript/class-name-casing": "error",
         "typescript/explicit-member-accessibility": "error",
         "typescript/no-angle-bracket-type-assertion": "error",
