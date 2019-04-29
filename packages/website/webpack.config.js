@@ -200,7 +200,6 @@ module.exports = function (env = 'dev') {
         module: {
             rules: [
                 {
-                    exclude: [/dist/, /node_modules\/(?!(@cm-utils)\/).*/],
                     loader: 'babel-loader',
                     test: /\.(t|j)sx?$/,
                 },

@@ -184,6 +184,7 @@ class Confetti extends PureComponent<Props, State> {
             }
         };
 
+        // eslint-disable-next-line
         Object.assign(this.confettiSprites, sprite);
         this.confettiSpriteIds.push(id);
         this.tweenConfettiParticle(id);
