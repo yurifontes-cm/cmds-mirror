@@ -204,7 +204,7 @@ module.exports = function(env = 'dev') {
             publicPath: '/'
         },
         devtool: ifProd ? 'none' : 'cheap-source-map',
-        entry: ['react-hot-loader/patch', './index.js'],
+        entry: ['@cm-utils/polyfills', 'react-hot-loader/patch', './index.js'],
         mode: 'development',
         module: {
             rules: [cssRule, javascriptRule]
