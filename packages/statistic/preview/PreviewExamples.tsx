@@ -109,10 +109,25 @@ const statusBadgeEmpty = () => (
     <Statistic id="status-badge-empty-value" isValuePercentage={true} label="Emails sent" statusBadgeStatus="neutral" />
 );
 
+const statusBadgeZero = () => (
+    <Statistic
+        id="status-badge-neutral"
+        isValuePercentage={true}
+        label="Emails sent"
+        statusBadgeStatus="neutral"
+        statusBadgeValue={0}
+        value={0}
+    />
+);
+
 const examples = [
     {
         name: 'Default',
         component: defaultStatistic
+    },
+    {
+        name: 'Zero',
+        component: statusBadgeZero,
     },
     {
         name: 'Empty state',

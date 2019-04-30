@@ -31,7 +31,9 @@ const numberWithCommas = (num: number) => Number(num).toLocaleString();
 
 const appendPercentageSymbol = (num: number): string => `${num}%`;
 
-const convertToDecimal = (num: number, decCount: number = 0) => Number(num.toFixed(decCount));
+const convertToDecimal = (num: number, decCount: number = 0) => {
+    return Number(num.toFixed(decCount));
+};
 
 const formatValue = (value: number, type: boolean) =>
     type ? appendPercentageSymbol(convertToDecimal(value, 1)) : numberWithCommas(convertToDecimal(value));
@@ -126,8 +128,7 @@ class Statistic extends PureComponent<Props> {
         return (
             <div className={classList}>
                 {labelDescription ? (
-                    <Tooltip id={`${id}-tip`}
-position="top-center">
+                    <Tooltip id={`${id}-tip`} position="top-center">
                         <strong className="cmds-statistic__label">
                             <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_HEADING}</span>
                             {label}
@@ -148,7 +149,7 @@ position="top-center">
                                 <span aria-hidden={true}>—</span>
                             </span>
                         )}
-                        {value && formatValue(value, isValuePercentage)}
+                        {value ? formatValue(value, isValuePercentage) : null}
                         {!value && !isEmpty && (
                             <span>
                                 <span className="cmds-g-visuallyhidden">{I18N.ASSISTIVE_TEXT.STATISTIC_VALUE}</span>
@@ -157,10 +158,7 @@ position="top-center">
                         )}
                     </span>
                     {statusBadgeStatus ? (
-                        <StatusBadge badgeValue={statusBadgeValue}
-id={id}
-result={statusBadgeResult}
-status={statusBadgeStatus} />
+                        <StatusBadge badgeValue={statusBadgeValue} id={id} result={statusBadgeResult} status={statusBadgeStatus} />
                     ) : null}
                 </div>
                 {Boolean(supplementaryLabel) && isValuePercentage && (
