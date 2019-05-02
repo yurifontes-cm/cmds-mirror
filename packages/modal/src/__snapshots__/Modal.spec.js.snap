@@ -12,6 +12,7 @@ exports[`Modal renders correctly 1`] = `
     role="dialog"
     style={
       Object {
+        "position": "fixed",
         "width": "auto",
       }
     }
