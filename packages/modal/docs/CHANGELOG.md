@@ -1,3 +1,6 @@
+#### 8.0.0 (1 May 2019)
+* Change: by default CMDS modal now applies position as a style (fixed is the default), can be set to absolute
+
 #### 7.0.2 (23 Jan 2019)
 * Fix: Add z-index:8 to Modal
 
