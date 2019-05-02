@@ -139,7 +139,8 @@ class Modal extends PureComponent<Props> {
         );
 
         const modalStyle = {
-            width: width ? this.convertPxToRem(width) : 'auto'
+            width: width ? this.convertPxToRem(width) : 'auto',
+            position
         };
 
         return (
