@@ -130,13 +130,12 @@ class Modal extends PureComponent<Props> {
             ...props
         } = this.props;
 
-        const classList = classNames(
-            {
-                'cmds-modal__inner': true,
-                'is-active': true
-            },
-            className
-        );
+        const modalInnerClassList = classNames({
+            'cmds-modal__inner': true,
+            'is-active': true
+        });
+
+        const modalClassList = classNames('cmds-modal', className);
 
         const modalStyle = {
             width: width ? this.convertPxToRem(width) : 'auto',
@@ -144,12 +143,12 @@ class Modal extends PureComponent<Props> {
         };
 
         return (
-            <div className="cmds-modal">
+            <div className={modalClassList}>
                 <div
                     {...props}
                     aria-label={ariaLabel || heading}
                     aria-modal="true"
-                    className={classList}
+                    className={modalInnerClassList}
                     role="dialog"
                     style={modalStyle}
                     tabIndex={0}

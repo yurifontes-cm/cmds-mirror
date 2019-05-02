@@ -1,3 +1,6 @@
+#### 8.1.0 (1 May 2019)
+* Add: class based api to the modal overlay
+
 #### 8.0.0 (1 May 2019)
 * Change: by default CMDS modal now applies position as a style (fixed is the default), can be set to absolute
 
