@@ -1,5 +1,5 @@
 import React from 'react';
-import { {{Name}} } from '@cmds/{{Name}}';
+import { {{PascalName}} } from '@cmds/{{KebabName}}';
 import {CodeBlock} from '~components/CodeBlock';
 
 const {{Name}}Examples = () => (

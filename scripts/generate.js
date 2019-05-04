@@ -1,128 +1,102 @@
-const fs = require('fs');
-const fse = require('fs-extra');
-const path = require('path');
-const handlebars = require('handlebars');
-const minimist = require('minimist');
 const chalk = require('chalk');
 const shell = require('shelljs');
+const scaffold = require('@cm-tools/scaffold');
+const inquirer = require('inquirer');
 
-const SRC_DIR = './templates/component/src';
-const DOCS_DIR = './templates/component/docs';
-const DEST_DIR = './packages';
+const COMPONENT_DIR = 'templates/component';
+const SRC_DIR = `${COMPONENT_DIR}/src`;
+const DOCS_DIR = `${COMPONENT_DIR}/docs`;
+const DEST_DIR = 'packages';
 
-const argv = minimist(process.argv.slice(2), {
-    alias: {
-        c: 'componentName',
-    },
-    default: {
-        c: 'sample',
-    },
-});
-
-const {componentName} = argv;
-
-const convertCase = str =>
+const convertCase = (str) =>
     str
         .split('-')
-        .map(word => `${word.charAt(0).toUpperCase()}${word.slice(1)}`)
+        .map((word) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`)
         .join('');
 
-const formattedComponentName = convertCase(componentName);
+inquirer
+    .prompt([
+        {
+            type: 'input',
+            name: 'componentName',
+            message: 'What is your component name? (Kebab case e.g. drop-menu)'
+        }
+    ])
+    .then((answers) => {
+        const {componentName: componentName_KebabCase} = answers;
 
-const srcFiles = [
-    {
-        file: 'Component.tsx',
-    },
-    {
-        file: 'Component.scss',
-    },
-    {
-        extension: '.spec.js',
-        file: 'Component.spec.js',
-    },
-    {
-        file: 'index.ts',
-    },
-];
+        const componentName_PascalCase = convertCase(componentName_KebabCase);
 
-const docFiles = ['CHANGELOG.md', 'sources.js'];
+        const outputDir = `${DEST_DIR}/${componentName_KebabCase.toLowerCase()}`;
 
-const websiteFiles = ['examples.js'];
+        const templateRenameRules = {
+            Name: componentName_PascalCase,
+            KebabName: componentName_KebabCase.toLowerCase(),
+            PascalName: componentName_PascalCase
+        };
 
-const setupFiles = ['package.json', 'babel.config.js', 'tsconfig.json'];
+        const configurations = [
+            // components files
+            {
+                root: SRC_DIR,
+                rules: templateRenameRules,
+                files: [
+                    {
+                        input: `Component.tsx`,
+                        output: `${componentName_PascalCase}.tsx`
+                    },
+                    {
+                        input: `Component.scss`,
+                        output: `${componentName_PascalCase}.scss`
+                    },
+                    {
+                        input: `Component.spec.js`,
+                        output: `${componentName_PascalCase}.spec.js`
+                    },
+                    `index.ts`
+                ],
+                outputDir: `${outputDir}/src`
+            },
+            // docs files
+            {
+                root: DOCS_DIR,
+                rules: templateRenameRules,
+                files: [`CHANGELOG.md`, `sources.js`],
+                outputDir: `${outputDir}/docs`
+            },
+            // package files
+            {
+                root: COMPONENT_DIR,
+                rules: templateRenameRules,
+                files: ['package.json', 'babel.config.js', 'tsconfig.json'],
+                outputDir: `${outputDir}`
+            },
+            // website examples
+            {
+                root: DOCS_DIR,
+                rules: templateRenameRules,
+                files: [
+                    {
+                        input: 'examples.js',
+                        output: `${componentName_PascalCase}Examples.js`
+                    }
+                ],
+                outputDir: `${DEST_DIR}/website/src/components/Examples`
+            }
+        ];
 
-const transformFunc = (data, stringCase) => {
-    const dataString = data.toString('utf8');
+        configurations.forEach((config) => scaffold(config));
 
-    const template = handlebars.compile(dataString);
+        console.log(chalk.blue(`New component: ${componentName_PascalCase} created. Setting up preview sandbox...`));
 
-    return (interpolation = template({
-        Name: stringCase === 'lowercase' ? formattedComponentName.toLowerCase() : formattedComponentName,
-        KebabName: componentName,
-        PascalName: formattedComponentName,
-    }));
-};
+        shell.cp('-R', './templates/preview', `${outputDir}/preview`);
 
-// Scaffold component files
-srcFiles.forEach(inputFile => {
-    const input = fs.readFileSync(`${SRC_DIR}/${inputFile.file}`, 'utf8');
-    const parsed = transformFunc(input);
+        // Copy npmrc
+        shell.cp('-R', './templates/npmrc/npmrc.txt', `${outputDir}/.npmrc`);
 
-    const extension = inputFile.extension || path.extname(inputFile.file);
+        console.log(chalk.blue('Preview sandbox setup complete.'));
 
-    const destination = `${DEST_DIR}/${componentName.toLowerCase()}/src`;
+        shell.exec(`cd ${outputDir}`);
 
-    fse.ensureDirSync(destination);
-
-    const outFile =
-        inputFile.file !== 'index.ts' ?
-            `${process.cwd()}/${destination}/${formattedComponentName}${extension}` :
-            `${process.cwd()}/${destination}/${inputFile.file}`;
-
-    fs.writeFileSync(outFile, parsed);
-});
-
-// // create docs directory
-fse.ensureDirSync(`${DEST_DIR}/${componentName.toLowerCase()}/docs`);
-docFiles.forEach(file => {
-    const input = fs.readFileSync(`${DOCS_DIR}/${file}`, 'utf8');
-    const parsed = transformFunc(input);
-
-    const outFile = `${process.cwd()}/packages/${componentName.toLowerCase()}/docs/${file}`;
-
-    fs.writeFileSync(outFile, parsed);
-});
-
-websiteFiles.forEach(file => {
-    const input = fs.readFileSync(`${DOCS_DIR}/${file}`, 'utf8');
-    const parsed = transformFunc(input);
-
-    const outFile = `${process.cwd()}/packages/website/src/components/Examples/${formattedComponentName}Examples.js`;
-    fs.writeFileSync(outFile, parsed);
-})
-
-// create setup files
-setupFiles.forEach(inputFile => {
-    const input = fs.readFileSync(`./templates/component/${inputFile}`, 'utf8');
-    const parsed = transformFunc(input, 'lowercase');
-    const destination = `${DEST_DIR}/${componentName.toLowerCase()}`;
-
-    fse.ensureDirSync(destination);
-    const outFile = `${process.cwd()}/${destination}/${inputFile}`;
-
-    fs.writeFileSync(outFile, parsed);
-});
-
-console.log(chalk.blue(`New component: ${formattedComponentName} created. Setting up preview sandbox...`));
-
-shell.cp('-R', './templates/preview', `${DEST_DIR}/${componentName.toLowerCase()}/preview`)
-
-// Copy npm RC
-shell.cp('-R', './templates/npmrc/npmrc.txt', `${DEST_DIR}/${componentName.toLowerCase()}/.npmrc`);
-
-console.log(chalk.blue('Preview sandbox setup complete. Installing packages...'));
-
-// install npm modules
-shell.cd(`${DEST_DIR}/${componentName.toLowerCase()}`);
-
-shell.exec('npm install', {async: true});
+        console.log('done');
+    });
