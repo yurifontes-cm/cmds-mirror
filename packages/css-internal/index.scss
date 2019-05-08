@@ -25,23 +25,22 @@
  * Tokens should be imported eailer than utils.
  */
 
-@import 'imports/tokens/base';
-@import 'imports/tokens/color';
-@import 'imports/tokens/typography';
-@import 'imports/tokens/spacing';
-@import 'imports/tokens/breakpoints';
-@import 'imports/tokens/hidpi';
-@import 'imports/tokens/grid';
-@import 'imports/tokens/animation';
-@import 'imports/tokens/opacity';
-@import 'imports/tokens/form';
-@import 'imports/tokens/layer';
+@import 'imports/tokens/base.scss';
+@import 'imports/tokens/color.scss';
+@import 'imports/tokens/typography.scss';
+@import 'imports/tokens/spacing.scss';
+@import 'imports/tokens/breakpoints.scss';
+@import 'imports/tokens/hidpi.scss';
+@import 'imports/tokens/grid.scss';
+@import 'imports/tokens/animation.scss';
+@import 'imports/tokens/opacity.scss';
+@import 'imports/tokens/form.scss';
+@import 'imports/tokens/layer.scss';
 
 
 /**
- * CMDS global utilities (mixins, functions and placeholders).
+ * CMDS global utilities (mixins, and placeholders).
  */
 
-@import 'imports/utilities/functions';
-@import 'imports/utilities/mixins';
-@import 'imports/utilities/placeholders';
+@import 'imports/utilities/mixins.scss';
+@import 'imports/utilities/placeholders.scss';
