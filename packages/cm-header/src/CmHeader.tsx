@@ -11,7 +11,7 @@ const CmHeader = ({
     active = 'overview',
     clientId,
     billingPlanSource,
-    backgroundColor = '#fff',
+    backgroundColor,
     billingPlanSelected = true,
     clients = [],
     email = 'blackhole@myemail.com',
@@ -34,10 +34,12 @@ const CmHeader = ({
     hasErrors,
 }: CmHeaderProps) => {
 
+    const backgroundHexColor = backgroundColor || '#19a9e5';
+
     const headerProps = {
         accountType,
         active,
-        backgroundColor,
+        backgroundColor: backgroundHexColor,
         billingPlanSelected,
         clients,
         email,

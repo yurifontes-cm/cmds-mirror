@@ -46,7 +46,7 @@ const STORAGE: Storage = Object.freeze({
     DB_NAME: 'header-db',
     STORE_NAME: 'state',
     KEY_PATH: 'clientId',
-    VERSION: 1
+    VERSION: 1,
 });
 
 const handleErrors = (response: Response): Response => {
@@ -67,14 +67,14 @@ class HeaderDataProvider extends Component<Props, State> {
         /* Callback when clients have loaded */
         onClientsLoaded: PropTypes.func,
         /* Callback once navigation has loaded */
-        onNavigationLoaded: PropTypes.func
+        onNavigationLoaded: PropTypes.func,
     };
 
     static defaultProps = {
         baseUrl: '/header',
         onHeaderDataError: () => {},
         onClientsLoaded: () => {},
-        onNavigationLoaded: () => {}
+        onNavigationLoaded: () => {},
     };
 
     constructor(props: Props) {
@@ -82,7 +82,7 @@ class HeaderDataProvider extends Component<Props, State> {
 
         this.state = {
             isLoadingClients: true,
-            isLoadingNavigation: true
+            isLoadingNavigation: true,
         };
     }
 
@@ -106,7 +106,7 @@ class HeaderDataProvider extends Component<Props, State> {
     initialiseStore = () => {
         this.dbPromise = idb.open(STORAGE.DB_NAME, STORAGE.VERSION, (upgradeDb: any) => {
             upgradeDb.createObjectStore(STORAGE.STORE_NAME, {
-                keyPath: STORAGE.KEY_PATH
+                keyPath: STORAGE.KEY_PATH,
             });
         });
     };
@@ -126,7 +126,7 @@ class HeaderDataProvider extends Component<Props, State> {
 
                 this.setState(() => ({
                     ...lastState,
-                    isLoadingNavigation: false
+                    isLoadingNavigation: false,
                 }));
                 return lastState;
             })
@@ -147,7 +147,7 @@ class HeaderDataProvider extends Component<Props, State> {
 
                 store.put({
                     clientId,
-                    ...payload
+                    ...payload,
                 });
                 return tx.complete;
             })
@@ -169,7 +169,7 @@ class HeaderDataProvider extends Component<Props, State> {
                 this.setState(() => {
                     return {
                         clientData: data,
-                        isLoadingClients: false
+                        isLoadingClients: false,
                     };
                 });
                 onClientsLoaded({data});
@@ -192,7 +192,7 @@ class HeaderDataProvider extends Component<Props, State> {
                         return {
                             isLoadingNavigation: false,
                             hasErrors: true,
-                            errorCode: 404
+                            errorCode: 404,
                         };
                     });
                 }
@@ -215,9 +215,9 @@ class HeaderDataProvider extends Component<Props, State> {
                         headerData: {
                             ...data,
                             // this is here because the json payload returns the reverse
-                            billingPlanSelected: !billingPlanSelected
+                            billingPlanSelected: !billingPlanSelected,
                         },
-                        isLoadingNavigation: false
+                        isLoadingNavigation: false,
                     };
                 });
 
@@ -240,7 +240,7 @@ class HeaderDataProvider extends Component<Props, State> {
 
                     return {
                         hasErrors: true,
-                        errorCode: errorCode || 500
+                        errorCode: errorCode || 500,
                     };
                 });
             });
@@ -256,7 +256,7 @@ class HeaderDataProvider extends Component<Props, State> {
             isLoadingClients,
             headerData,
             clientData,
-            hasErrors
+            hasErrors,
         });
     }
 }
