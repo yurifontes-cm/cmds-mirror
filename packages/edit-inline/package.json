@@ -17,7 +17,7 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable", 
+  "cmds:status": "stable",
   "cmds:component": "edit-inline",
   "cmds:menuname": "EditInline",
   "webpack:entry": "src/index.ts",
@@ -28,7 +28,8 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cm-utils/react-click-outside": "^2.1.2"
+    "@cm-utils/react-click-outside": "^2.1.2",
+    "@cmds/css-internal": "^3.0.0"
   },
   "peerDependencies": {
     "@cmds/button": ">=5.1.0",

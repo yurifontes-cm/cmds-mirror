@@ -28,7 +28,7 @@
   "private": false,
   "license": "ISC",
   "devDependencies": {
-    "@cmds/css-internal": "^2.0.1",
+    "@cmds/css-internal": "^3.0.0",
     "cross-env": "^5.2.0"
   },
   "peerDependencies": {

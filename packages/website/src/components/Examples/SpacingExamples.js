@@ -393,7 +393,7 @@ import {Spacing} from '@cmds/spacing';`}
                     <div className="c-tag"><label className="c-tag-label">SASS: </label></div>
                     <div className="cmds-spacing--auto">
                         <CodeBlock>
-{`@import '~@cmds/spacing/dist/component';`}
+{`@import '@cmds/spacing/dist/component.css';`}
                         </CodeBlock>
                     </div>
                 </div>

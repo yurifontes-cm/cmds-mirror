@@ -29,7 +29,7 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/dom-click-outside": "^2.0.0",
-    "@cmds/css-internal": "^2.0.1",
+    "@cmds/css-internal": "^3.0.0",
     "prop-types": "^15.6.0"
   },
   "peerDependencies": {

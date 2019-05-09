@@ -104,29 +104,29 @@ $cmds-grid: (
 ----------------------------------------------------------------------------- */
 .cmds-grid {
     /* stylelint-disable */
-    @if (map-get($cmds-grid, debug)) {
-        background-clip: content-box;
-        background-image: linear-gradient(
-                            to right,
-                            rgba(102, 102, 255, 0.25),
-                            rgba(179, 179, 255, 0.25) 85.84071%,
-                            rgba(0, 0, 0, 0) 85.84071%
-                        );
-        background-origin: content-box;
-        background-position: left top;
-        background-size: 8.43284%;
+    // @if (map-get($cmds-grid, debug)) {
+    //     background-clip: content-box;
+    //     background-image: linear-gradient(
+    //                         to right,
+    //                         rgba(102, 102, 255, 0.25),
+    //                         rgba(179, 179, 255, 0.25) 85.84071%,
+    //                         rgba(0, 0, 0, 0) 85.84071%
+    //                     );
+    //     background-origin: content-box;
+    //     background-position: left top;
+    //     background-size: 8.43284%;
 
-        &::after {
-            content: ' ';
-            display: block;
-            clear: both;
-        }
+    //     &::after {
+    //         content: ' ';
+    //         display: block;
+    //         clear: both;
+    //     }
 
-        &:not(.cmds-grid--wrap) > div,
-        &:not(.cmds-grid--wrap) > aside {
-            margin-top: 0;
-        }
-    }
+    //     &:not(.cmds-grid--wrap) > div,
+    //     &:not(.cmds-grid--wrap) > aside {
+    //         margin-top: 0;
+    //     }
+    // }
     /* stylelint-enable */
 
     @extend %cmds-l-container;
@@ -135,9 +135,9 @@ $cmds-grid: (
 
 .cmds-grid__item {
     /* stylelint-disable */
-    @if (map-get($cmds-grid, debug)) {
-        background-color: rgba($cmds-g-color-red-200, 0.85);
-    }
+    // @if (map-get($cmds-grid, debug)) {
+    //     background-color: rgba($cmds-g-color-red-200, 0.85);
+    // }
     /* stylelint-enable */
 
     &:last-child {
@@ -145,7 +145,121 @@ $cmds-grid: (
     }
 }
 
-@include cmds-grid-columns;
+
+.cmds-grid-12 {
+    width: 1340px;
+}
+.cmds-grid--wrap .cmds-grid-12 {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-12:first-child {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-12 {
+    width: calc((100% - (16px * (1 - 1))) / 1);
+}
+.cmds-grid-11 {
+    width: 1227px;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-11 {
+    width: calc((100% - (16px * (1.09091 - 1))) / 1.09091);
+}
+.cmds-grid-10 {
+    width: 1114px;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-10 {
+    width: calc((100% - (16px * (1.2 - 1))) / 1.2);
+}
+.cmds-grid-9 {
+    width: 1001px;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-9 {
+    width: calc((100% - (16px * (1.33333 - 1))) / 1.33333);
+}
+.cmds-grid-8 {
+    width: 888px;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-8 {
+    width: calc((100% - (16px * (1.5 - 1))) / 1.5);
+}
+.cmds-grid-7 {
+    width: 775px;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-7 {
+    width: calc((100% - (16px * (1.71429 - 1))) / 1.71429);
+}
+.cmds-grid-6 {
+    width: 662px;
+}
+.cmds-grid--wrap .cmds-grid-6:nth-child(2n) {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-6:nth-child(-n + 2) {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-6 {
+    width: calc((100% - (16px * (2 - 1))) / 2);
+}
+.cmds-grid-5 {
+    width: 549px;
+}
+.cmds-grid--wrap .cmds-grid-5:nth-child(2n) {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-5:nth-child(-n + 2) {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-5 {
+    width: calc((100% - (16px * (2.4 - 1))) / 2.4);
+}
+.cmds-grid-4 {
+    width: 436px;
+}
+.cmds-grid--wrap .cmds-grid-4:nth-child(3n) {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-4:nth-child(-n + 3) {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-4 {
+    width: calc((100% - (16px * (3 - 1))) / 3);
+}
+.cmds-grid-3 {
+    width: 323px;
+}
+.cmds-grid--wrap .cmds-grid-3:nth-child(4n) {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-3:nth-child(-n + 4) {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-3 {
+    width: calc((100% - (16px * (4 - 1))) / 4);
+}
+.cmds-grid-2 {
+    width: 210px;
+}
+.cmds-grid--wrap .cmds-grid-2:nth-child(6n) {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-2:nth-child(-n + 6) {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-2 {
+    width: calc((100% - (16px * (6 - 1))) / 6);
+}
+.cmds-grid-1 {
+    width: 97px;
+}
+.cmds-grid--wrap .cmds-grid-1:nth-child(6n) {
+    margin-right: 0;
+}
+.cmds-grid--wrap .cmds-grid-1:nth-child(-n + 6) {
+    margin-top: 0;
+}
+.cmds-grid--fluid.cmds-grid--wrap > .cmds-grid-1 {
+    width: calc((100% - (16px * (12 - 1))) / 12);
+}
 
 
 /* =Styles - Modifiers

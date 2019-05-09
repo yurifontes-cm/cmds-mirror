@@ -31,7 +31,6 @@ import {WordsPhrases} from '~components/WordsPhrases';
 import {Content} from '~components/Content';
 import {HomeContent} from '~components/HomeContent';
 import {Sidebar} from '~components/Sidebar';
-import '@cmds/css-global';
 import './App.scss';
 
 const App = () => (

@@ -40,28 +40,9 @@ $cmds-normalise-reset-apply-focus-outline-style-for-all-browsers: false !default
 $cmds-normalise-reset-apply-webkit-and-blink-focusring-if-focus-outline-style-is-applied-for-all-browsers: false !default;
 
 // `:focus` outline styles
-$cmds-normalise-reset-focus-outline-color: Highlight !default;
+$cmds-normalise-reset-focus-outline-color: highlight !default;
 $cmds-normalise-reset-focus-outline-style: solid !default;
 $cmds-normalise-reset-focus-outline-width: 2px !default;
-
-// HTML textual `<input>`s
-/* stylelint-disable string-no-newline */
-$cmds-normalise-textual-inputs: 'input[type=\'text\'],
-                                 input[type=\'search\'],
-                                 input[type=\'tel\'],
-                                 input[type=\'url\'],
-                                 input[type=\'email\'],
-                                 input[type=\'password\'],
-                                 input[type=\'month\'],
-                                 input[type=\'week\'],
-                                 input[type=\'time\'],
-                                 input[type=\'date\'],
-                                 input[type=\'datetime\'],
-                                 input[type=\'datetime-local\'],
-                                 input[type=\'number\']' !default;
-/* stylelint-enable */
-
-
 
 
 /* 1. Root element and global resets
@@ -689,7 +670,19 @@ progress {
      * https://davidwalsh.name/input-shadows-ipad
      */
 
-    #{$cmds-normalise-textual-inputs},
+    input[type="text"],
+    input[type="search"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="email"],
+    input[type="password\""],
+    input[type="month"],
+    input[type="week"],
+    input[type="time"],
+    input[type="date"],
+    input[type="datetime"],
+    input[type="datetime-local"],
+    input[type="number"],
     textarea {
         background-clip: padding-box;
     }

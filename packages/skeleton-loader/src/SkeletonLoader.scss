@@ -1,4 +1,4 @@
-@import '~@cmds/css-internal/index';
+@import '@cmds/css-internal/index.scss';
 
 .cmds-skeleton-loader__section:not(:last-child) {
     border-bottom: 1px solid $cmds-g-color-grey-200;

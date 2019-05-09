@@ -2,7 +2,7 @@
    CSS CORE
    ========================================================================= */
 
-@import '~@cmds/css-internal/index';
+@import '@cmds/css-internal/index.scss';
 
 /**
  * CMDS core styles.
@@ -23,7 +23,7 @@
  * This is the first layer which generates actual CSS.
  */
 
-@import 'imports/vendors/normalise-reset';
+@import 'imports/vendors/normalise-reset.scss';
 
 /**
  * Utilities.
@@ -31,10 +31,10 @@
  * Core helpers.
  */
 
-@import 'imports/utilities/display';
-@import 'imports/utilities/visibility';
-@import 'imports/utilities/animation';
-@import 'imports/utilities/wordbreak';
+@import 'imports/utilities/display.scss';
+@import 'imports/utilities/visibility.scss';
+@import 'imports/utilities/animation.scss';
+@import 'imports/utilities/wordbreak.scss';
 
 /**
  * Objects.
@@ -43,9 +43,9 @@
  * for example, media object.
  */
 
-@import 'imports/objects/container';
-@import 'imports/objects/grid';
-@import 'imports/objects/fixed-header';
+@import 'imports/objects/container.scss';
+@import 'imports/objects/grid.scss';
+@import 'imports/objects/fixed-header.scss';
 
 /**
  * Elements.
@@ -54,13 +54,13 @@
  * These come with default styling from the browser so we can redefine them here.
  */
 
-@import 'imports/elements/base';
-@import 'imports/elements/spacing';
-@import 'imports/elements/typography';
-@import 'imports/elements/list';
-@import 'imports/elements/form';
-@import 'imports/elements/header';
-@import 'imports/elements/link';
+@import 'imports/elements/base.scss';
+@import 'imports/elements/spacing.scss';
+@import 'imports/elements/typography.scss';
+@import 'imports/elements/list.scss';
+@import 'imports/elements/form.scss';
+@import 'imports/elements/header.scss';
+@import 'imports/elements/link.scss';
 
 /**
  * Print.

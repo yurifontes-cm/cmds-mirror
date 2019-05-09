@@ -1,6 +1,6 @@
-@import '~@cmds/css-internal/index';
-@import 'components/tokens';
-@import 'components/utilities';
+@import '@cmds/css-internal/index.scss';
+@import 'components/tokens.scss';
+@import 'components/utilities.scss';
 
 .cmds-cm-header {
     background-color: $cm-brand-legacy-navigation-background;

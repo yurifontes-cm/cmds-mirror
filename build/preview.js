@@ -3,13 +3,17 @@ const {getIfUtils} = require('webpack-config-utils');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const autoprefixer = require('autoprefixer');
+const precss = require('precss');
+const postcssImport = require('postcss-import');
+const postcssFunction = require('postcss-functions');
+const postcssVars = require('postcss-advanced-variables');
 
 const cwd = process.cwd();
 
 const paths = {
     dist: path.join(cwd, 'preview-output'),
     modules: path.join(cwd, 'node_modules'),
-    src: path.join(cwd, 'preview')
+    src: path.join(cwd, 'preview'),
 };
 
 const preactPluginSet = [
@@ -22,21 +26,25 @@ const preactPluginSet = [
                 // Not necessary unless you consume a module using `createClass`
                 'create-react-class': 'preact-compat/lib/create-react-class',
                 // Not necessary unless you consume a module requiring `react-dom-factories`
-                'react-dom-factories': 'preact-compat/lib/react-dom-factories'
+                'react-dom-factories': 'preact-compat/lib/react-dom-factories',
             },
-            root: ['.']
-        }
-    ]
+            root: ['.'],
+        },
+    ],
 ];
 
 const {argv} = process;
 const [preset] = argv.slice(-1);
 
-const getPlugins = presetType => {
+const getPlugins = (presetType) => {
     return presetType === 'preact' ? preactPluginSet : [];
 };
 
-const defaultPluginSet = ['array-includes', '@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'];
+const defaultPluginSet = [
+    'array-includes',
+    '@babel/plugin-proposal-class-properties',
+    '@babel/plugin-proposal-object-rest-spread',
+];
 
 const configuredPlugins = [...defaultPluginSet, ...getPlugins(preset), 'react-hot-loader/babel'];
 
@@ -50,8 +58,8 @@ const configureBabel = ({browsers = [], presets = [], plugins = []}) => {
                 '@babel/preset-typescript',
                 {
                     allExtensions: true,
-                    isTSX: true
-                }
+                    isTSX: true,
+                },
             ],
             '@babel/preset-react',
             [
@@ -60,13 +68,13 @@ const configureBabel = ({browsers = [], presets = [], plugins = []}) => {
                     debug: false,
                     modules: false,
                     targets: {
-                        browsers
+                        browsers,
                     },
-                    useBuiltIns: 'entry'
-                }
+                    useBuiltIns: 'entry',
+                },
             ],
-            ...presets
-        ]
+            ...presets,
+        ],
     };
 };
 
@@ -76,9 +84,9 @@ const javascriptRule = {
         loader: 'babel-loader',
         options: configureBabel({
             browsers: legacyBrowserList,
-            plugins: configuredPlugins
-        })
-    }
+            plugins: configuredPlugins,
+        }),
+    },
 };
 
 const cssRule = {
@@ -88,26 +96,38 @@ const cssRule = {
         {
             loader: 'css-loader',
             options: {
-                minimize: true || {}
-            }
+                minimize: true || {},
+            },
         },
         {
             loader: 'postcss-loader',
             options: {
+                ident: 'postcss',
+                parser: 'postcss-scss',
                 plugins() {
                     return [
+                        postcssImport({}),
+                        postcssVars(),
+                        postcssFunction({
+                            functions: {
+                                rem(pixel) {
+                                    return pixel / 16 + 'rem';
+                                },
+                                em(pixel) {
+                                    return pixel / 16 + 'em';
+                                },
+                            },
+                        }),
+                        precss(),
                         autoprefixer({
                             flexbox: 'no-2009',
-                            grid: false
-                        })
+                            grid: false,
+                        }),
                     ];
-                }
-            }
+                },
+            },
         },
-        {
-            loader: 'sass-loader'
-        }
-    ]
+    ],
 };
 
 const pluginBaseConfiguration = {
@@ -125,8 +145,8 @@ const pluginBaseConfiguration = {
         removeRedundantAttributes: true,
         removeScriptTypeAttributes: true,
         removeStyleLinkTypeAttributes: true,
-        useShortDoctype: true
-    }
+        useShortDoctype: true,
+    },
 };
 
 const baseConfiguration = {
@@ -152,13 +172,13 @@ const baseConfiguration = {
             hash: false,
             maxModules: 0,
             modules: false,
-            performance: true
+            performance: true,
         },
         watchContentBase: false,
         watchOptions: {
             aggregateTimeout: 50,
-            ignored: /node_modules/
-        }
+            ignored: /node_modules/,
+        },
     },
     optimization: {
         splitChunks: {
@@ -166,10 +186,10 @@ const baseConfiguration = {
                 commons: {
                     test: /[\\/]node_modules[\\/]/,
                     name: 'vendors',
-                    chunks: 'all'
-                }
-            }
-        }
+                    chunks: 'all',
+                },
+            },
+        },
     },
     stats: {
         colors: false,
@@ -179,14 +199,14 @@ const baseConfiguration = {
         chunks: true,
         chunkModules: true,
         modules: true,
-        children: true
+        children: true,
     },
     resolve: {
-        extensions: ['.js', '.jsx', '.css', '.ts', '.tsx', '.mjs']
+        extensions: ['.js', '.jsx', '.css', '.ts', '.tsx', '.mjs'],
     },
     module: {
-        rules: [javascriptRule, cssRule]
-    }
+        rules: [javascriptRule, cssRule],
+    },
 };
 
 module.exports = function(env = 'dev') {
@@ -198,31 +218,31 @@ module.exports = function(env = 'dev') {
         devServer: {
             ...baseConfiguration.devServer,
             historyApiFallback: {
-                index: '/'
+                index: '/',
             },
             port: 5001,
-            publicPath: '/'
+            publicPath: '/',
         },
         devtool: ifProd ? 'none' : 'cheap-source-map',
         entry: ['@cm-utils/polyfills', 'react-hot-loader/patch', './index.js'],
         mode: 'development',
         module: {
-            rules: [cssRule, javascriptRule]
+            rules: [cssRule, javascriptRule],
         },
         output: {
             chunkFilename: '[name].bundle.js',
             filename: '[name].js',
-            path: paths.dist
+            path: paths.dist,
         },
         plugins: [
             new HtmlWebpackPlugin({
                 ...pluginBaseConfiguration.htmlwebpack,
                 template: path.join(cwd, './preview/index.html'),
-                title: 'some website'
+                title: 'some website',
             }),
             new MiniCssExtractPlugin({
-                filename: 'preview.css'
-            })
-        ]
+                filename: 'preview.css',
+            }),
+        ],
     };
 };

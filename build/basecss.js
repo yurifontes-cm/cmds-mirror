@@ -6,6 +6,10 @@ const autoprefixer = require('autoprefixer');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CssoWebpackPlugin = require('csso-webpack-plugin').default;
+const precss = require('precss');
+const postcssImport = require('postcss-import');
+const postcssFunction = require('postcss-functions');
+const postcssVars = require('postcss-advanced-variables');
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
@@ -50,8 +54,23 @@ module.exports = function(env = 'dev') {
                         {
                             loader: 'postcss-loader',
                             options: {
-                                plugins() {
+                                ident: 'postcss',
+                                parser: 'postcss-scss',
+                                plugins: () => {
                                     return [
+                                        postcssImport({}),
+                                        postcssVars(),
+                                        postcssFunction({
+                                            functions: {
+                                                rem(pixel) {
+                                                    return pixel / 16 + 'rem';
+                                                },
+                                                em(pixel) {
+                                                    return pixel / 16 + 'em';
+                                                },
+                                            },
+                                        }),
+                                        precss(),
                                         autoprefixer({
                                             flexbox: 'no-2009',
                                             grid: false,
@@ -59,9 +78,6 @@ module.exports = function(env = 'dev') {
                                     ];
                                 },
                             },
-                        },
-                        {
-                            loader: 'sass-loader',
                         },
                     ],
                 },

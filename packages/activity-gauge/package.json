@@ -29,7 +29,7 @@
   "private": false,
   "license": "ISC",
   "devDependencies": {
-    "@cmds/css-internal": "^2.0.1",
+    "@cmds/css-internal": "^3.0.0",
     "@cmds/divider": "^2.0.1",
     "@cmds/status-badge": "^2.2.0",
     "@cmds/tooltip": "^3.0.1",

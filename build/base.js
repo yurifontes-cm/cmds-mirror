@@ -6,6 +6,11 @@ const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CssoWebpackPlugin = require('csso-webpack-plugin').default;
 const CopyWebpackPlugin = require('copy-webpack-plugin');
+const shell = require('shelljs');
+const precss = require('precss');
+const postcssImport = require('postcss-import');
+const postcssFunction = require('postcss-functions');
+const postcssVars = require('postcss-advanced-variables');
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
@@ -37,22 +42,22 @@ module.exports = function(env = 'dev') {
                         {
                             loader: 'babel-loader',
                             query: {
-                                cacheDirectory: true
-                            }
-                        }
+                                cacheDirectory: true,
+                            },
+                        },
                     ],
-                    include: [paths.src, `${paths.modules}/@cm-utils`, `${paths.modules}/@cmds`]
+                    include: [paths.src, `${paths.modules}/@cm-utils`, `${paths.modules}/@cmds`],
                 },
                 {
                     test: /\.(ttf|eot|woff|woff2)$/,
                     loader: 'file-loader',
                     options: {
-                        name: 'fonts/[name].[ext]'
-                    }
+                        name: 'fonts/[name].[ext]',
+                    },
                 },
                 {
-                    loader: 'url-loader?limit=2097152', //2MB file limit
-                    test: /\.(gif|png|jpg)$/
+                    loader: 'url-loader?limit=2097152', // 2MB file limit
+                    test: /\.(gif|png|jpg)$/,
                 },
                 {
                     test: /\.scss$/,
@@ -62,28 +67,40 @@ module.exports = function(env = 'dev') {
                         {
                             loader: 'css-loader',
                             options: {
-                                minimize: true || {}
-                            }
+                                minimize: true || {},
+                            },
                         },
                         {
                             loader: 'postcss-loader',
                             options: {
+                                ident: 'postcss',
+                                parser: 'postcss-scss',
                                 plugins() {
                                     return [
+                                        postcssImport({}),
+                                        postcssVars(),
+                                        postcssFunction({
+                                            functions: {
+                                                rem(pixel) {
+                                                    return pixel / 16 + 'rem';
+                                                },
+                                                em(pixel) {
+                                                    return pixel / 16 + 'em';
+                                                },
+                                            },
+                                        }),
+                                        precss(),
                                         autoprefixer({
                                             flexbox: 'no-2009',
-                                            grid: false
-                                        })
+                                            grid: false,
+                                        }),
                                     ];
-                                }
-                            }
+                                },
+                            },
                         },
-                        {
-                            loader: 'sass-loader'
-                        }
-                    ]
-                }
-            ]
+                    ],
+                },
+            ],
         },
 
         externals: {
@@ -106,19 +123,19 @@ module.exports = function(env = 'dev') {
             '@cm-utils/is-color-dark': '@cm-utils/is-color-dark',
             '@cm-utils/react-click-outside': '@cm-utils/react-click-outside',
             '@cm-utils/react-key-controls': '@cm-utils/react-key-controls',
-            '@cm-utils/react-toggle-active': '@cm-utils/react-toggle-active'
+            '@cm-utils/react-toggle-active': '@cm-utils/react-toggle-active',
         },
 
         resolve: {
             extensions: ['.js', '.jsx', '.tsx', '.ts', '.mjs'],
-            mainFields: ['main', 'webpack:entry']
+            mainFields: ['main', 'webpack:entry'],
         },
 
         output: {
             filename: 'index.js',
             libraryTarget: 'commonjs',
             path: paths.dist,
-            pathinfo: false
+            pathinfo: false,
         },
 
         plugins: [
@@ -127,25 +144,25 @@ module.exports = function(env = 'dev') {
                     analyzerMode: 'static',
                     logLevel: 'silent',
                     openAnalyzer: false,
-                    reportFilename: 'js-bundle.html'
+                    reportFilename: 'js-bundle.html',
                 })
             ),
             new MiniCssExtractPlugin({
-                filename: `component.css`
+                filename: `component.css`,
             }),
             new CssoWebpackPlugin(),
             new webpack.DefinePlugin({
                 'process.env': {
-                    NODE_ENV: '"production"'
-                }
+                    NODE_ENV: '"production"',
+                },
             }),
             new CopyWebpackPlugin([
-                { 
-                    from: paths.src, 
+                {
+                    from: paths.src,
                     to: paths.dist,
                     ignore: ['*.js', '*.ts', '*.tsx', '*.jsx', '*.scss', '*.snap', '*.DS_Store'],
-                 },
+                },
             ]),
-        ]
+        ],
     };
 };

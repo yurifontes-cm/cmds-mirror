@@ -7,10 +7,14 @@ const {BundleAnalyzerPlugin} = require('webpack-bundle-analyzer');
 const workboxPlugin = require('workbox-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const ResourceHintWebpackPlugin = require('resource-hints-webpack-plugin');
+const precss = require('precss');
+const postcssImport = require('postcss-import');
+const postcssFunction = require('postcss-functions');
+const postcssVars = require('postcss-advanced-variables');
 
 const SW_NAME = 'sw_wb-cmds-website';
 
-module.exports = function (env = 'dev') {
+module.exports = function(env = 'dev') {
     const {ifProd} = getIfUtils(env);
 
     return {
@@ -64,8 +68,8 @@ module.exports = function (env = 'dev') {
                         test(module, chunks) {
                             const name = module.nameForCondition && module.nameForCondition();
 
-                            return chunks.some(chunk => {
-                                return chunk.name === 'main' && (/[\\/]date-picker[\\/]/).test(name);
+                            return chunks.some((chunk) => {
+                                return chunk.name === 'main' && /[\\/]date-picker[\\/]/.test(name);
                             });
                         },
                         priority: 4,
@@ -77,8 +81,11 @@ module.exports = function (env = 'dev') {
                         test(module, chunks) {
                             const name = module.nameForCondition && module.nameForCondition();
 
-                            return chunks.some(chunk => {
-                                return chunk.name === 'main' && (/[\\/](react|react-dom|react-router|react-router-dom)[\\/]/).test(name);
+                            return chunks.some((chunk) => {
+                                return (
+                                    chunk.name === 'main' &&
+                                    /[\\/](react|react-dom|react-router|react-router-dom)[\\/]/.test(name)
+                                );
                             });
                         },
                         priority: 2,
@@ -90,8 +97,8 @@ module.exports = function (env = 'dev') {
                         test(module, chunks) {
                             const name = module.nameForCondition && module.nameForCondition();
 
-                            return chunks.some(chunk => {
-                                return chunk.name === 'main' && (/[\\/]@cmds[\\/]/).test(name);
+                            return chunks.some((chunk) => {
+                                return chunk.name === 'main' && /[\\/]@cmds[\\/]/.test(name);
                             });
                         },
                         priority: 3,
@@ -104,8 +111,8 @@ module.exports = function (env = 'dev') {
                         test(module, chunks) {
                             const name = module.nameForCondition && module.nameForCondition();
 
-                            return chunks.some(chunk => {
-                                return chunk.name === 'main' && (/[\\/]node_modules[\\/]/).test(name);
+                            return chunks.some((chunk) => {
+                                return chunk.name === 'main' && /[\\/]node_modules[\\/]/.test(name);
                             });
                         },
                         priority: 1,
@@ -172,7 +179,7 @@ module.exports = function (env = 'dev') {
                         urlPattern: /\.(?:js|css)$/,
                         options: {
                             cacheName: 'cmds-static-resources',
-                        }
+                        },
                     },
                     {
                         handler: 'cacheFirst',
@@ -224,20 +231,29 @@ module.exports = function (env = 'dev') {
                         {
                             loader: 'postcss-loader',
                             options: {
+                                ident: 'postcss',
+                                parser: 'postcss-scss',
                                 plugins() {
                                     return [
+                                        postcssImport({}),
+                                        postcssVars(),
+                                        postcssFunction({
+                                            functions: {
+                                                rem(pixel) {
+                                                    return pixel / 16 + 'rem';
+                                                },
+                                                em(pixel) {
+                                                    return pixel / 16 + 'em';
+                                                },
+                                            },
+                                        }),
+                                        precss(),
                                         autoprefixer({
                                             flexbox: 'no-2009',
                                             grid: false,
                                         }),
                                     ];
                                 },
-                            },
-                        },
-                        {
-                            loader: 'sass-loader',
-                            options: {
-                                includePaths: ['./src', './node_modules'],
                             },
                         },
                     ],

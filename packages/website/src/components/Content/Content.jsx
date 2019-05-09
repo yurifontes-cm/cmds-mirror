@@ -70,8 +70,8 @@ const renderProps = props => {
 const createCSSCodeBlock = (folderName, dependencies) => {
 
     const dependencyString = dependencies ? dependencies.map(dependency => `
-@import '~${dependency}/dist/component';`) : '';
-    const importString = `@import '~@cmds/${folderName}/dist/component';`;
+@import '~${dependency}/dist/component.css';`) : '';
+    const importString = `@import '@cmds/${folderName}/dist/component.css';`;
 
     return `${importString}
 ${dependencyString}`;

@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@cmds/button": "^7.0.1",
-    "@cmds/css-internal": "^2.0.1",
+    "@cmds/css-internal": "^3.0.0",
     "@cmds/input": "^4.0.1",
     "cross-env": "^5.2.0"
   },
