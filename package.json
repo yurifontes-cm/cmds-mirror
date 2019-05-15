@@ -78,6 +78,7 @@
     "@cmds/toggle": "^4.0.1",
     "@cmds/typeahead": "^4.0.1",
     "classnames": "^2.2.6",
+    "postcss-hexrgba": "^1.0.1",
     "prismjs": "^1.14.0",
     "prop-types": "^15.7.2",
     "react": "^16.8.4",

@@ -11,6 +11,7 @@ const precss = require('precss');
 const postcssImport = require('postcss-import');
 const postcssFunction = require('postcss-functions');
 const postcssVars = require('postcss-advanced-variables');
+const postcssRgba = require('postcss-hexrgba');
 
 const SW_NAME = 'sw_wb-cmds-website';
 
@@ -200,7 +201,7 @@ module.exports = function(env = 'dev') {
         },
 
         resolve: {
-            extensions: ['.js', '.jsx'],
+            extensions: ['.js', '.jsx', '.ts', '.tsx'],
             mainFields: ['cmds:components', 'module', 'main'],
         },
 
@@ -237,6 +238,7 @@ module.exports = function(env = 'dev') {
                                     return [
                                         postcssImport({}),
                                         postcssVars(),
+                                        postcssRgba(),
                                         postcssFunction({
                                             functions: {
                                                 rem(pixel) {

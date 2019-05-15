@@ -60,6 +60,7 @@
     "@cmds/toggle": "^4.0.1",
     "@cmds/tooltip": "^3.0.1",
     "@cmds/typeahead": "^4.0.1",
+    "postcss-hexrgba": "^1.0.1",
     "prismjs": "^1.14.0",
     "prop-types": "^15.6.1",
     "react": "^16.7.0",

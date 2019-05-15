@@ -10,6 +10,7 @@ const precss = require('precss');
 const postcssImport = require('postcss-import');
 const postcssFunction = require('postcss-functions');
 const postcssVars = require('postcss-advanced-variables');
+const postcssRgba = require('postcss-hexrgba');
 
 const paths = {
     dist: path.join(process.cwd(), 'dist'),
@@ -60,6 +61,7 @@ module.exports = function(env = 'dev') {
                                     return [
                                         postcssImport({}),
                                         postcssVars(),
+                                        postcssRgba(),
                                         postcssFunction({
                                             functions: {
                                                 rem(pixel) {

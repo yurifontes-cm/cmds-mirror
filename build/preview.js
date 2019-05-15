@@ -7,6 +7,7 @@ const precss = require('precss');
 const postcssImport = require('postcss-import');
 const postcssFunction = require('postcss-functions');
 const postcssVars = require('postcss-advanced-variables');
+const postcssRgba = require('postcss-hexrgba');
 
 const cwd = process.cwd();
 
@@ -108,6 +109,7 @@ const cssRule = {
                     return [
                         postcssImport({}),
                         postcssVars(),
+                        postcssRgba(),
                         postcssFunction({
                             functions: {
                                 rem(pixel) {
