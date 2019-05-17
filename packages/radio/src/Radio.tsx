@@ -21,7 +21,7 @@ interface Props {
  * Radio buttons are used when a list of two or more options are mutually exclusive. The user is only able to select one option.
  */
 
-class Radio extends PureComponent<Props> {
+class Radio extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
     static propTypes = {
         /**
          * Allows the user to extend the classes of the input.
