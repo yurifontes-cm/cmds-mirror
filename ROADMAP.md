@@ -6,7 +6,6 @@ Feb 9, 2019
 ### General
 - Detaching the brand, making it easier to move the visual style forward in the future, and potentially re-use in other brands.
 - Preparations for the next iteration of CMDS.
-- Phase out the use of Sass, in favour of PostCSS. Apart from the usual problems sass installation brings, Sass is deprecating one of the main features we use it for, PostCSS provides what we need, and allows us to actually write tests to the functionality it brings.
 
 ### Docs
 - Section off to Developers/Designers/Content - From reviewing other design systems its clear that our documentation should cater better to the users of the documentation
@@ -33,7 +32,6 @@ Feb 9, 2019
 - Intrinsic sizing utility (for flexible media use cases)
 
 ### Additions to existing components
-- Checkbox: Indeterminate checkbox.
 - Checkbox: CheckboxGroup a sub component of checkbox. (A helper for implementing as a group)
 - Radio: Making radio group a sub component of Radio (A helper for implementing as a group)
 - CSS-Internal: Make aliases for colour variables without the 100x scale. 1-10.
@@ -46,6 +44,3 @@ Feb 9, 2019
 - Skeleton loader: Configuration over composition.
 - Datepicker: revisiting the technical implementation of this component as it is far too large
 - Modal: reintroduction of focus-trapping for better accessibility
-
-### Component creation
-- Improve the experience of scaffolding out a component.
