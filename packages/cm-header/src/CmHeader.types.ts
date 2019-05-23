@@ -4,6 +4,8 @@ export type ActivePage = 'overview' | 'campaigns' | 'automation' | 'transactiona
 
 export type Theme = 'purple' | 'blue';
 
+export type ChromeOptions = 'none' | 'tabs' | 'all' | string;
+
 export type Client = {
     id: string;
     name: string;
@@ -18,8 +20,8 @@ export type Permissions = {
     subscribers: boolean;
     setupguide: boolean;
     transactional: boolean;
-    chromeOptions: 'None' | 'Tabs' | 'All';
-    [key: string]: string | boolean;
+    chromeOptions: ChromeOptions;
+    [key: string]: string | boolean | ChromeOptions;
 };
 
 export interface CmHeaderProps {

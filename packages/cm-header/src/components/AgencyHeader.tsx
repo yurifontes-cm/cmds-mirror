@@ -48,7 +48,7 @@ const AgencyHeader = ({
 }: AgencyHeaderProps) => {
     const {chromeOptions} = permissions;
 
-    const isTabsMode = chromeOptions === 'Tabs';
+    const isTabsMode = chromeOptions === 'tabs';
 
     const isAgencyAdmin = AGENCY_ADMIN_PAGES.includes(active);
 

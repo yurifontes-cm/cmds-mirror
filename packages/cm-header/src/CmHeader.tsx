@@ -27,14 +27,17 @@ const CmHeader = ({
         subscribers: true,
         transactional: true,
         setupguide: false,
-        chromeOptions: CHROME_OPTIONS_TYPES.all
+        chromeOptions: CHROME_OPTIONS_TYPES.all,
     },
     siteName = 'Site',
     theme = 'purple',
     hasErrors,
 }: CmHeaderProps) => {
-
     const backgroundHexColor = backgroundColor || '#19a9e5';
+
+    const {chromeOptions} = permissions;
+
+    const lowerCaseChromeOptions = chromeOptions ? chromeOptions.toLowerCase() : chromeOptions;
 
     const headerProps = {
         accountType,
@@ -44,7 +47,10 @@ const CmHeader = ({
         clients,
         email,
         name,
-        permissions,
+        permissions: {
+            ...permissions,
+            chromeOptions: lowerCaseChromeOptions,
+        },
         siteName,
         theme,
         clientId,
@@ -52,13 +58,11 @@ const CmHeader = ({
         logoUrl,
         billingPlanSource,
         hasErrors,
-    }
-
-    const {chromeOptions} = permissions;
+    };
 
     return (
         <div className="cmds-site-header">
-            {chromeOptions !== CHROME_OPTIONS_TYPES.none && (
+            {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
                 <div>
                     <ul className="h-hide-visually" id="skip-links" tabIndex={-1}>
                         <li>
@@ -75,13 +79,12 @@ const CmHeader = ({
                     {accountType === ACCOUNT_TYPES.direct ? (
                         <DirectHeader {...headerProps} />
                     ) : (
-                            <AgencyHeader accountType={accountType} {...headerProps} />
-                        )}
+                        <AgencyHeader accountType={accountType} {...headerProps} />
+                    )}
                 </div>
             )}
         </div>
-    )
-}
-
+    );
+};
 
 export {CmHeader};

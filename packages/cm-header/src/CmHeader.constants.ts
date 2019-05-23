@@ -4,10 +4,10 @@ export const ACCOUNT_TYPES = {
     multiteam: 'MultiTeam',
 };
 
-export const CHROME_OPTIONS_TYPES: { [key: string]: 'None' | 'Tabs' | 'All'} = {
-    none: 'None',
-    tabs: 'Tabs',
-    all: 'All',
+export const CHROME_OPTIONS_TYPES: { [key: string]: 'none' | 'tabs' | 'all'} = {
+    none: 'none',
+    tabs: 'tabs',
+    all: 'all',
 };
 
 export const NAVIGATION_PAGE = {
