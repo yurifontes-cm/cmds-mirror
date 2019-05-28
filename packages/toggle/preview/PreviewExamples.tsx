@@ -9,12 +9,12 @@ interface Props {
 
 type State = {
     isActive: boolean;
-}
+};
 
 type RenderProps = {
     isActive: boolean;
     handleClick: (event: React.FormEvent<HTMLInputElement>) => void;
-}
+};
 
 type RenderCallback = (args: RenderProps) => JSX.Element;
 
@@ -22,17 +22,17 @@ class StateContainer extends Component<Props, State> {
     constructor(props) {
         super(props);
         this.state = {
-            isActive: false
+            isActive: false,
         };
     }
 
     toggleState = () => {
         console.log('toggle state fired');
-        this.setState(currentState => {
+        this.setState((currentState) => {
             const {isActive} = currentState;
 
             return {
-                isActive: !isActive
+                isActive: !isActive,
             };
         });
     };
@@ -48,7 +48,7 @@ class StateContainer extends Component<Props, State> {
 
         return render({
             isActive,
-            handleClick: this.handleClick
+            handleClick: this.handleClick,
         });
     }
 }
@@ -87,12 +87,28 @@ const toggleDelay = () => (
 const examples = [
     {
         name: 'Toggle',
-        component: toggle
+        component: toggle,
     },
     {
         name: 'Toggle with delay',
-        component: toggleDelay
-    }
+        component: toggleDelay,
+    },
+    {
+        name: 'Toggle in smaller box',
+        component: () => (
+            <div style={{maxWidth: '100px'}}>
+            <Toggle
+                name="toggles"
+                id="toggle1"
+                onChange={() => {
+                    console.log('woo');
+                }}
+                label="Journey"
+            />
+            </div>
+        
+            ),
+    },
 ];
 
 export {examples};

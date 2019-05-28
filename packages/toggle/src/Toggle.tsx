@@ -12,11 +12,12 @@ interface Props {
     onClick: (event: React.FormEvent<HTMLInputElement>) => void;
     onChange: () => void;
     label: string;
+    hideLabel?: boolean;
 }
 
 const inputStates = {
     On: 'On',
-    Off: 'Off'
+    Off: 'Off',
 };
 
 /**
@@ -24,53 +25,62 @@ const inputStates = {
  */
 class Toggle extends PureComponent<Props> {
     static propTypes = {
-        /** Extensible class name. */
-        className: PropTypes.string,
         /** Signals that the toggle is in a checked state. */
         checked: PropTypes.bool,
+        /** Allows the user to extend the classes of the component */
+        className: PropTypes.string,
+        /** Visually hides the label */
+        hideLabel: PropTypes.bool,
         /** A unique identifier for the component. */
         id: PropTypes.string.isRequired,
+        /** Adds a label of the toggle button */
+        label: PropTypes.string,
         /** Adds a name to checkbox */
         name: PropTypes.string.isRequired,
         /** On click event listener for the checkbox */
         onClick: PropTypes.func,
         /** On change event listener for the checkbox */
         onChange: PropTypes.func,
-        /** Adds a label of the toggle button */
-        label: PropTypes.string
     };
 
     static defaultProps = {
         onClick: () => {},
-        onChange: () => {}
+        onChange: () => {},
     };
 
     render() {
-        const {className, onClick, onChange, checked, id, label, ...props} = this.props;
+        const {className, onClick, onChange, checked, id, label, hideLabel, ...props} = this.props;
 
         const conditionalProps = {
-            ...(!isNil(checked) ? {checked} : {})
+            ...(!isNil(checked) ? {checked} : {}),
         };
 
         return (
             <div
                 className={classNames(
                     {
-                        'c-toggle': true
+                        'cmds-toggle': true,
                     },
                     className
-                )}
-            >
+                )}>
                 <fieldset>
-                    <div className="c-toggle__container">
-                        <legend className="qa-toggle-legend">{label}</legend>
-                        <div className="c-toggle__box">
+                    <div className="cmds-toggle__container">
+                        <legend
+                            className={classNames(
+                                {
+                                    'cmds-g-visuallyhidden': hideLabel,
+                                },
+                                'qa-toggle-legend cmds-toggle-label'
+                            )}>
+                            {label}
+                        </legend>
+                        <div className="cmds-toggle__box">
                             <input
                                 aria-label={checked ? inputStates.On : inputStates.Off}
                                 className={classNames({
                                     'cmds-g-visuallyhidden': true,
-                                    'c-toggle__checkbox': true,
-                                    [`qa-input-${id}`]: true
+                                    'cmds-toggle__checkbox': true,
+                                    [`qa-input-${id}`]: true,
                                 })}
                                 id={id}
                                 name={name}
@@ -80,9 +90,9 @@ class Toggle extends PureComponent<Props> {
                                 {...props}
                                 {...conditionalProps}
                             />
-                            <label className="c-toggle__label qa-toggle-label" htmlFor={id}>
-                                <span className="c-toggle__text c-toggle__on">{inputStates.On}</span>
-                                <span className="c-toggle__text c-toggle__off">{inputStates.Off}</span>
+                            <label className="cmds-toggle__label qa-toggle-label" htmlFor={id}>
+                                <span className="cmds-toggle__text cmds-toggle__on">{inputStates.On}</span>
+                                <span className="cmds-toggle__text cmds-toggle__off">{inputStates.Off}</span>
                             </label>
                         </div>
                     </div>
