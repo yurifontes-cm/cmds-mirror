@@ -43,11 +43,10 @@ const ToggleExamples = () => (
         <CodeBlockExample
             codeString={`<Toggle
     id="toggle1"
-    inputName="journey-switch"
     onChange={() => {
         console.log('woo');
     }}
-    title="Journey"
+    label="Journey"
 />`}
             id="toggle-default"
             title="Default"
@@ -55,11 +54,11 @@ const ToggleExamples = () => (
             <form>
                 <Toggle
                     id="toggle1"
-                    inputName="journey-switch"
+                    name="journey-switch"
                     onChange={() => {
                         console.log('woo');
                     }}
-                    title="Journey"
+                    label="Journey"
                 />
             </form>
         </CodeBlockExample>
@@ -70,9 +69,8 @@ const ToggleExamples = () => (
         <Toggle
             checked={isActive}
             id="toggle2"
-            inputName="journey-switch"
             onClick={handleClick}
-            title="Journey" />
+            label="Journey" />
     )}
 </StateContainer>`}
             id="toggle-delay"
@@ -84,10 +82,10 @@ const ToggleExamples = () => (
                         <Toggle
                             checked={isActive}
                             id="toggle2"
-                            inputName="journey-switch"
+                            name="journey-switch"
                             onChange={() => {}}
                             onClick={handleClick}
-                            title="Journey"
+                            label="Journey"
                         />
                     )}
                 </StateContainer>

@@ -25,7 +25,7 @@ const inputStates = {
  */
 class Toggle extends PureComponent<Props> {
     static propTypes = {
-        /** Signals that the toggle is in a checked state. */
+        /** Signals that the toggle is on or off. */
         checked: PropTypes.bool,
         /** Allows the user to extend the classes of the component */
         className: PropTypes.string,
@@ -35,11 +35,9 @@ class Toggle extends PureComponent<Props> {
         id: PropTypes.string.isRequired,
         /** Adds a label of the toggle button */
         label: PropTypes.string,
-        /** Adds a name to checkbox */
-        name: PropTypes.string.isRequired,
-        /** On click event listener for the checkbox */
+        /** On click event listener for the toggle */
         onClick: PropTypes.func,
-        /** On change event listener for the checkbox */
+        /** On change event listener for the toggle */
         onChange: PropTypes.func,
     };
 
@@ -83,7 +81,7 @@ class Toggle extends PureComponent<Props> {
                                     [`qa-input-${id}`]: true,
                                 })}
                                 id={id}
-                                name={name}
+                                name={id}
                                 onChange={onChange}
                                 onClick={onClick}
                                 type="checkbox"
