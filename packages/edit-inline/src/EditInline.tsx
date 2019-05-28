@@ -5,15 +5,18 @@ import {ReactClickOutside} from '@cm-utils/react-click-outside';
 
 import './EditInline.scss';
 
-interface Props {
+type EditableChange = {
+    editable: boolean;
+    cancelled: boolean;
+};
+
+interface EditInlineProps {
     className?: string;
     label: string;
     isInvalid: boolean;
     id: string;
     onChange: (event: React.FormEvent<HTMLInputElement>) => void;
-    onEnterEditable: (event: React.FormEvent<HTMLElement>) => void;
-    onCancelEditable: (event: React.FormEvent<HTMLElement>) => void;
-    isEditable: boolean;
+    onEditableChange: (arg: EditableChange) => void;
     children?:
         | React.ReactElement<HTMLElement>[]
         | React.ReactElement<HTMLElement>
@@ -26,16 +29,16 @@ interface Props {
     value: string;
 }
 
-interface InputTypes {
-    [key: string]: string;
-}
+type EditInlineState = {
+    isActive: boolean;
+};
 
 /**
  * A component that allows text to be edited inline. The functionality becomes available when the non-editable version of the text is
  * clicked. This component accepts additional children so that a button or “cancel” link can be added.
  */
 
-class EditInline extends PureComponent<Props> {
+class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
     static propTypes = {
         /**
          * Extensible class names
@@ -58,19 +61,14 @@ class EditInline extends PureComponent<Props> {
          */
         onChange: PropTypes.func,
         /**
-         *  Event for clicking on the non-editable version of the text
+         * Hook to emit the state change. Produces an object with the following type {editable: boolean, cancelled: boolean}
          */
-        onEnterEditable: PropTypes.func,
+        onEditableChange: PropTypes.func,
         /**
-         *  Event for cancelling the editable version, ties into a click outside event.
-         */
-        onCancelEditable: PropTypes.func,
-        /**
-         *  Sets the component into its edit mode.
-         */
-        isEditable: PropTypes.bool,
-        /**
-         * Additional children to be added to the component, such as a button or cancel link
+         * Accepts a child component which has the following events available: 
+         * - onOpenEditable, 
+         * - onCancelEditable, 
+         * - onCommitEditable
          */
         children: PropTypes.node,
         /**
@@ -86,26 +84,71 @@ class EditInline extends PureComponent<Props> {
     static defaultProps = {
         isInvalid: false,
         onChange: () => {},
-        onEnterEditable: () => {},
-        onCancelEditable: () => {},
+        onEditableChange: () => {},
         type: 'text',
     };
 
+    constructor(props: EditInlineProps) {
+        super(props);
+
+        this.state = {
+            isActive: false,
+        };
+    }
+
     keyControls = (event: React.KeyboardEvent<HTMLElement>) => {
-        const {onCancelEditable} = this.props;
         const {key} = event;
 
         switch (key) {
             case 'Enter': {
-                return onCancelEditable(event);
+                return this.onCommitEditable();
             }
             case 'Escape': {
-                return onCancelEditable(event);
+                return this.onCancelEditable();
             }
             default: {
                 return null;
             }
         }
+    };
+
+    onOpenEditable = () => {
+        const {onEditableChange} = this.props;
+
+        onEditableChange({editable: true, cancelled: false});
+
+        this.setState((currentState) => {
+            return {
+                ...currentState,
+                isActive: true,
+            };
+        });
+    };
+
+    onCommitEditable = () => {
+        const {onEditableChange} = this.props;
+
+        onEditableChange({editable: false, cancelled: false});
+
+        this.setState((currentState) => {
+            return {
+                ...currentState,
+                isActive: false,
+            };
+        });
+    };
+
+    onCancelEditable = () => {
+        const {onEditableChange} = this.props;
+
+        onEditableChange({editable: false, cancelled: true});
+
+        this.setState((currentState) => {
+            return {
+                ...currentState,
+                isActive: false,
+            };
+        });
     };
 
     render() {
@@ -116,15 +159,15 @@ class EditInline extends PureComponent<Props> {
             label,
             id,
             isInvalid,
-            isEditable,
-            onCancelEditable,
             editButtonText,
-            onEnterEditable,
             onChange,
             type,
             children,
+            onEditableChange,
             ...props
         } = this.props;
+
+        const {isActive} = this.state;
 
         return (
             <div
@@ -134,8 +177,8 @@ class EditInline extends PureComponent<Props> {
                     },
                     className
                 )}>
-                {isEditable ? (
-                    <ReactClickOutside callback={onCancelEditable} id={`click-outside-${id}`}>
+                {isActive ? (
+                    <ReactClickOutside callback={this.onCommitEditable} id={`click-outside-${id}`}>
                         <div className="cmds-edit-inline__pseudo-fieldset" onKeyDown={this.keyControls}>
                             <fieldset>
                                 <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{label}</legend>
@@ -155,12 +198,18 @@ class EditInline extends PureComponent<Props> {
                                 />
                                 <span aria-hidden="true" className="cmds-edit-inline__underline" />
                             </fieldset>
-                            {children}
+                            {React.Children.toArray(children).map((child: any, index: number) => {
+                                return React.cloneElement(child, {
+                                    onOpenEditable: this.onOpenEditable,
+                                    onCommitEditable: this.onCommitEditable,
+                                    onCancelEditable: this.onCancelEditable,
+                                });
+                            })}
                         </div>
                     </ReactClickOutside>
                 ) : (
-                    <div className="cmds-edit-inline__content">
-                        <h1 aria-live="assertive" className="cmds-edit-inline__value" onClick={onEnterEditable}>
+                    <div className="cmds-edit-inline__content" onClick={this.onOpenEditable}>
+                        <h1 aria-live="assertive" className="cmds-edit-inline__value">
                             {value}
                         </h1>
                         <button
@@ -169,7 +218,7 @@ class EditInline extends PureComponent<Props> {
                                 'cmds-edit-inline__button': true,
                                 [`qa-edit-inline-button-${id}`]: true,
                             })}
-                            onClick={onEnterEditable}
+                            onClick={this.onOpenEditable}
                             type="button">
                             {editButtonText}
                         </button>

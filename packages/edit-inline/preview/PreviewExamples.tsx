@@ -76,29 +76,27 @@ class StateContainer extends Component<Props, State> {
 const DoubleEdit = () => (
     <div style={{padding: '2rem', display: 'flex', alignItems: 'flex-start', border: '1px solid #000'}}>
         <StateContainer>
-            {({textValue, editTextValue, isEditable, enterEditMode, exitEditMode}) => (
+            {({textValue, editTextValue}) => (
                 <EditInline
                     label="editable text"
                     editButtonText="Rename"
                     id="default"
-                    isEditable={isEditable}
-                    onCancelEditable={exitEditMode}
                     onChange={editTextValue}
-                    onEnterEditable={enterEditMode}
                     value={textValue}
                 />
             )}
         </StateContainer>
-        <EditInline
-            label="editable text"
-            editButtonText="Rename"
-            id="default"
-            isEditable={false}
-            onCancelEditable={() => {}}
-            onChange={() => {}}
-            onEnterEditable={() => {}}
-            value={'bob'}
-        />
+        <EditInline label="editable text" editButtonText="Rename" id="default" onChange={() => {}} value={'bob'} />
+    </div>
+);
+
+interface InlineChild {
+    onCommitEditable?: () => {};
+}
+
+const EditInlineChild = ({onCommitEditable}: InlineChild) => (
+    <div>
+        <button onClick={onCommitEditable}>Save</button>
     </div>
 );
 
@@ -108,15 +106,12 @@ const examples = [
         component: () => (
             <div style={{padding: '2rem'}}>
                 <StateContainer>
-                    {({textValue, editTextValue, isEditable, enterEditMode, exitEditMode}) => (
+                    {({textValue, editTextValue}) => (
                         <EditInline
                             label="editable text"
                             editButtonText="Rename"
                             id="default"
-                            isEditable={isEditable}
-                            onCancelEditable={exitEditMode}
                             onChange={editTextValue}
-                            onEnterEditable={enterEditMode}
                             value={textValue}
                         />
                     )}
@@ -127,6 +122,39 @@ const examples = [
     {
         name: 'Double edit',
         component: DoubleEdit,
+    },
+    {
+        name: 'Emit changes to console',
+        component: () => (
+            <EditInline
+                label="editable text"
+                editButtonText="Rename"
+                id="default"
+                onEditableChange={(changeObj) => {
+                    console.log('change: ', changeObj);
+                }}
+                onChange={() => {}}
+                value={'Click the button'}
+            />
+        ),
+    },
+    {
+        name: 'With children',
+        component: () => (
+            <div>
+                <EditInline
+                    label="editable text"
+                    editButtonText="Rename"
+                    id="default"
+                    onEditableChange={(changeObj) => {
+                        console.log('change: ', changeObj);
+                    }}
+                    onChange={() => {}}
+                    value={'Click the button'}>
+                    <EditInlineChild />
+                </EditInline>
+            </div>
+        ),
     },
 ];
 

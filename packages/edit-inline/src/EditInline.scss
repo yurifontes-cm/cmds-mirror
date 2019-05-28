@@ -32,8 +32,7 @@ $cmds-edit-inline-underline-weight: 1px;
 */
 
 .cmds-edit-inline__content {
-    // display: flex; // [1] 
-    display: block;
+    display: flex; // [1] 
 }
 
 .cmds-edit-inline__content:hover {
