@@ -10,12 +10,21 @@ type EditableChange = {
     cancelled: boolean;
 };
 
+type SimulatedChangeEvent = {
+    target: {
+        value: string;
+    };
+    currentTarget: {
+        value: string;
+    }
+}
+
 interface EditInlineProps {
     className?: string;
     label: string;
     isInvalid: boolean;
     id: string;
-    onChange: (event: React.FormEvent<HTMLInputElement>) => void;
+    onChange: (event: React.FormEvent<HTMLInputElement> | SimulatedChangeEvent) => void;
     onEditableChange: (arg: EditableChange) => void;
     children?:
         | React.ReactElement<HTMLElement>[]
@@ -31,6 +40,7 @@ interface EditInlineProps {
 
 type EditInlineState = {
     isActive: boolean;
+    savedValue: string;
 };
 
 /**
@@ -93,6 +103,7 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
 
         this.state = {
             isActive: false,
+            savedValue: '',
         };
     }
 
@@ -113,7 +124,7 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
     };
 
     onOpenEditable = () => {
-        const {onEditableChange} = this.props;
+        const {onEditableChange, value} = this.props;
 
         onEditableChange({editable: true, cancelled: false});
 
@@ -121,12 +132,13 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
             return {
                 ...currentState,
                 isActive: true,
+                savedValue: value,
             };
         });
     };
 
     onCommitEditable = () => {
-        const {onEditableChange} = this.props;
+        const {onEditableChange, value} = this.props;
 
         onEditableChange({editable: false, cancelled: false});
 
@@ -134,16 +146,30 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
             return {
                 ...currentState,
                 isActive: false,
+                savedValue: value,
             };
         });
     };
 
     onCancelEditable = () => {
-        const {onEditableChange} = this.props;
+        const {onEditableChange, onChange} = this.props;
 
         onEditableChange({editable: false, cancelled: true});
 
         this.setState((currentState) => {
+            const {savedValue} = currentState;
+
+            const resetValue = {
+                value: savedValue,
+            }
+
+            const simulatedChangeEvent = {
+                target: resetValue,
+                currentTarget: resetValue,
+            };
+
+            onChange(simulatedChangeEvent);
+
             return {
                 ...currentState,
                 isActive: false,
