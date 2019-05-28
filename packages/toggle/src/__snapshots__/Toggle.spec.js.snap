@@ -2,21 +2,21 @@
 
 exports[`Toggle should render the Toggle 1`] = `
 <div
-  className="c-toggle"
+  className="cmds-toggle"
 >
   <fieldset>
     <div
-      className="c-toggle__container"
+      className="cmds-toggle__container"
     >
       <legend
-        className="qa-toggle-legend"
+        className="qa-toggle-legend cmds-toggle-label"
       />
       <div
-        className="c-toggle__box"
+        className="cmds-toggle__box"
       >
         <input
           aria-label="Off"
-          className="cmds-g-visuallyhidden c-toggle__checkbox qa-input-yep"
+          className="cmds-g-visuallyhidden cmds-toggle__checkbox qa-input-yep"
           id="yep"
           name="bob"
           onChange={[Function]}
@@ -24,16 +24,16 @@ exports[`Toggle should render the Toggle 1`] = `
           type="checkbox"
         />
         <label
-          className="c-toggle__label qa-toggle-label"
+          className="cmds-toggle__label qa-toggle-label"
           htmlFor="yep"
         >
           <span
-            className="c-toggle__text c-toggle__on"
+            className="cmds-toggle__text cmds-toggle__on"
           >
             On
           </span>
           <span
-            className="c-toggle__text c-toggle__off"
+            className="cmds-toggle__text cmds-toggle__off"
           >
             Off
           </span>
