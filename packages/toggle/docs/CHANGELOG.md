@@ -1,3 +1,8 @@
+#### 5.0.0 (28 May 2019)
+* Change: Remap `name` to `id`.
+* Add: Focus state to component.
+* Fix: Namespacing of component in CSS.
+
 #### 4.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
