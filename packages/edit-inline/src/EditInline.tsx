@@ -14,7 +14,12 @@ interface Props {
     onEnterEditable: (event: React.FormEvent<HTMLElement>) => void;
     onCancelEditable: (event: React.FormEvent<HTMLElement>) => void;
     isEditable: boolean;
-    children?: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
+    children?:
+        | React.ReactElement<HTMLElement>[]
+        | React.ReactElement<HTMLElement>
+        | JSX.Element
+        | JSX.Element[]
+        | string;
     type: 'text' | 'number';
     editButtonText: string;
     required?: boolean;
@@ -71,7 +76,11 @@ class EditInline extends PureComponent<Props> {
         /**
          * Input type of the edit mode input
          */
-        type: PropTypes.string
+        type: PropTypes.string,
+        /**
+         * Text value of the input
+         */
+        value: PropTypes.string,
     };
 
     static defaultProps = {
@@ -79,7 +88,7 @@ class EditInline extends PureComponent<Props> {
         onChange: () => {},
         onEnterEditable: () => {},
         onCancelEditable: () => {},
-        type: 'text'
+        type: 'text',
     };
 
     keyControls = (event: React.KeyboardEvent<HTMLElement>) => {
@@ -121,11 +130,10 @@ class EditInline extends PureComponent<Props> {
             <div
                 className={classNames(
                     {
-                        'cmds-edit-inline': true
+                        'cmds-edit-inline': true,
                     },
                     className
-                )}
-            >
+                )}>
                 {isEditable ? (
                     <ReactClickOutside callback={onCancelEditable} id={`click-outside-${id}`}>
                         <div className="cmds-edit-inline__pseudo-fieldset" onKeyDown={this.keyControls}>
@@ -138,7 +146,7 @@ class EditInline extends PureComponent<Props> {
                                     className={classNames({
                                         'cmds-edit-inline__input': true,
                                         [`qa-input-editable-${id}`]: true,
-                                        'is-invalid': isInvalid
+                                        'is-invalid': isInvalid,
                                     })}
                                     id={id}
                                     onChange={onChange}
@@ -159,11 +167,10 @@ class EditInline extends PureComponent<Props> {
                             aria-label={label}
                             className={classNames({
                                 'cmds-edit-inline__button': true,
-                                [`qa-edit-inline-button-${id}`]: true
+                                [`qa-edit-inline-button-${id}`]: true,
                             })}
                             onClick={onEnterEditable}
-                            type="button"
-                        >
+                            type="button">
                             {editButtonText}
                         </button>
                     </div>

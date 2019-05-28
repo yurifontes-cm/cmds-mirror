@@ -64,7 +64,11 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
         /** Shows a required star next to the label */
         showRequiredStar: PropTypes.bool,
         /** Allows setting the type */
-        type: PropTypes.string
+        type: PropTypes.string,
+        /**
+         * Text value of the input
+         */
+        value: PropTypes.string,
     };
 
     static defaultProps = {
@@ -98,18 +102,16 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
             <div
                 className={classNames(
                     {
-                        'cmds-input__wrapper': true
+                        'cmds-input__wrapper': true,
                     },
                     className
-                )}
-            >
+                )}>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
-                        'cmds-label': true
+                        'cmds-label': true,
                     })}
-                    htmlFor={id}
-                >
+                    htmlFor={id}>
                     {label} {required && showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <input
@@ -120,7 +122,7 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                     className={classNames({
                         'cmds-input': true,
                         [`qa-input-${id}`]: true,
-                        'is-invalid': isInvalid
+                        'is-invalid': isInvalid,
                     })}
                     id={id}
                     maxLength={maxLength}
