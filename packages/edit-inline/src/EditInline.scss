@@ -7,17 +7,22 @@ $cmds-edit-inline-underline-weight: 1px;
 
 .cmds-edit-inline {
     display: inline-block;
+    width: 100%;
 }
 
 .cmds-edit-inline__pseudo-fieldset {
     display: inline-block;
     margin-right: rem($cmds-g-spacing-x-small);
+    margin-bottom: rem(1);
     position: relative;
+    width: 100%;
 }
 
 .cmds-edit-inline__value {
+    border-bottom: 1px dotted transparent;
     display: inline-block;
     margin-right: rem($cmds-edit-inline-spacing);
+    min-height: rem(27);
     vertical-align: top;
 }
 
@@ -27,11 +32,17 @@ $cmds-edit-inline-underline-weight: 1px;
 */
 
 .cmds-edit-inline__content {
-    display: flex; // [1]
+    // display: flex; // [1] 
+    display: block;
 }
 
 .cmds-edit-inline__content:hover {
     cursor: pointer;
+}
+
+// might not be needed
+.cmds-edit-inline__content .cmds-edit-inline__value {
+    border-bottom: 1px dotted #d2d7df;
 }
 
 .cmds-edit-inline__content:hover .cmds-edit-inline__value {
@@ -42,6 +53,7 @@ $cmds-edit-inline-underline-weight: 1px;
     color: $cmds-g-color-grey-700;
     display: inline-block;
     font-size: rem($cmds-g-font-size-2x-small);
+    margin-top: rem(4);
 }
 
 .cmds-edit-inline__underline {
@@ -53,7 +65,6 @@ $cmds-edit-inline-underline-weight: 1px;
     right: 0;
     transform: scale(0);
     transform-origin: left;
-    transition: all $cmds-g-transition-fast linear;
 }
 
 .cmds-edit-inline__input {
@@ -62,6 +73,8 @@ $cmds-edit-inline-underline-weight: 1px;
     box-shadow: 0 1px 0 rgba($cmds-g-color-grey-700, 0.3);
     color: currentColor;
     font-size: inherit;
+    margin-left: rem(-1);
+    margin-top: rem(-1);
     outline: 0;
     width: 100%;
 

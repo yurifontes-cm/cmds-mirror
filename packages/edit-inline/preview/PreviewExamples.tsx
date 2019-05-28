@@ -16,6 +16,7 @@ type State = {
     textValue: string;
     isEditable: boolean;
 };
+
 interface Props {
     children: RenderCallback;
 }
@@ -25,7 +26,7 @@ class StateContainer extends Component<Props, State> {
         super(props);
         this.state = {
             textValue: 'bob',
-            isEditable: false
+            isEditable: false,
         };
     }
 
@@ -37,7 +38,7 @@ class StateContainer extends Component<Props, State> {
 
         this.setState(() => {
             return {
-                textValue: value
+                textValue: value,
             };
         });
     };
@@ -45,7 +46,7 @@ class StateContainer extends Component<Props, State> {
     enterEditMode = () => {
         this.setState(() => {
             return {
-                isEditable: true
+                isEditable: true,
             };
         });
     };
@@ -53,7 +54,7 @@ class StateContainer extends Component<Props, State> {
     exitEditMode = () => {
         this.setState(() => {
             return {
-                isEditable: false
+                isEditable: false,
             };
         });
     };
@@ -67,10 +68,39 @@ class StateContainer extends Component<Props, State> {
             isEditable,
             editTextValue: this.editTextValue,
             enterEditMode: this.enterEditMode,
-            exitEditMode: this.exitEditMode
+            exitEditMode: this.exitEditMode,
         });
     }
 }
+
+const DoubleEdit = () => (
+    <div style={{padding: '2rem', display: 'flex', alignItems: 'flex-start', border: '1px solid #000'}}>
+        <StateContainer>
+            {({textValue, editTextValue, isEditable, enterEditMode, exitEditMode}) => (
+                <EditInline
+                    label="editable text"
+                    editButtonText="Rename"
+                    id="default"
+                    isEditable={isEditable}
+                    onCancelEditable={exitEditMode}
+                    onChange={editTextValue}
+                    onEnterEditable={enterEditMode}
+                    value={textValue}
+                />
+            )}
+        </StateContainer>
+        <EditInline
+            label="editable text"
+            editButtonText="Rename"
+            id="default"
+            isEditable={false}
+            onCancelEditable={() => {}}
+            onChange={() => {}}
+            onEnterEditable={() => {}}
+            value={'bob'}
+        />
+    </div>
+);
 
 const examples = [
     {
@@ -92,8 +122,12 @@ const examples = [
                     )}
                 </StateContainer>
             </div>
-        )
-    }
+        ),
+    },
+    {
+        name: 'Double edit',
+        component: DoubleEdit,
+    },
 ];
 
 export {examples};
