@@ -1,6 +1,6 @@
 {
   "name": "@cmds/toggle",
-  "version": "4.0.1",
+  "version": "5.0.0-0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -17,7 +17,7 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable", 
+  "cmds:status": "stable",
   "cmds:component": "toggle",
   "cmds:menuname": "Toggle",
   "webpack:entry": "src/index.ts",
