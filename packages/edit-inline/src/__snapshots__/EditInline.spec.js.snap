@@ -6,9 +6,8 @@ exports[`EditInline should render 1`] = `
   id="default"
   isEditable={false}
   isInvalid={false}
-  onCancelEditable={[Function]}
   onChange={[Function]}
-  onEnterEditable={[Function]}
+  onEditableChange={[Function]}
   textValue="bob"
   type="text"
 >
@@ -17,11 +16,11 @@ exports[`EditInline should render 1`] = `
   >
     <div
       className="cmds-edit-inline__content"
+      onClick={[Function]}
     >
       <h1
         aria-live="assertive"
         className="cmds-edit-inline__value"
-        onClick={[Function]}
       />
       <button
         className="cmds-edit-inline__button qa-edit-inline-button-default"
