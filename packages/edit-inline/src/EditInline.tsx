@@ -65,9 +65,9 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
          */
         onEditableChange: PropTypes.func,
         /**
-         * Accepts a child component which has the following events available: 
-         * - onOpenEditable, 
-         * - onCancelEditable, 
+         * Accepts a child component which has the following events available:
+         * - onOpenEditable,
+         * - onCancelEditable,
          * - onCommitEditable
          */
         children: PropTypes.node,
@@ -179,25 +179,27 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
                 )}>
                 {isActive ? (
                     <ReactClickOutside callback={this.onCommitEditable} id={`click-outside-${id}`}>
-                        <div className="cmds-edit-inline__pseudo-fieldset" onKeyDown={this.keyControls}>
-                            <fieldset>
-                                <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{label}</legend>
+                        <div className="cmds-edit-inline__inner">
+                            <div className="cmds-edit-inline__pseudo-fieldset" onKeyDown={this.keyControls}>
+                                <fieldset>
+                                    <legend className="cmds-edit-inline__legend cmds-g-visuallyhidden">{label}</legend>
 
-                                <input
-                                    {...props}
-                                    autoFocus={true}
-                                    className={classNames({
-                                        'cmds-edit-inline__input': true,
-                                        [`qa-input-editable-${id}`]: true,
-                                        'is-invalid': isInvalid,
-                                    })}
-                                    id={id}
-                                    onChange={onChange}
-                                    type={type}
-                                    value={value}
-                                />
-                                <span aria-hidden="true" className="cmds-edit-inline__underline" />
-                            </fieldset>
+                                    <input
+                                        {...props}
+                                        autoFocus={true}
+                                        className={classNames({
+                                            'cmds-edit-inline__input': true,
+                                            [`qa-input-editable-${id}`]: true,
+                                            'is-invalid': isInvalid,
+                                        })}
+                                        id={id}
+                                        onChange={onChange}
+                                        type={type}
+                                        value={value}
+                                    />
+                                    <span aria-hidden="true" className="cmds-edit-inline__underline" />
+                                </fieldset>
+                            </div>
                             {React.Children.toArray(children).map((child: any, index: number) => {
                                 return React.cloneElement(child, {
                                     onOpenEditable: this.onOpenEditable,

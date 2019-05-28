@@ -35,13 +35,12 @@ $cmds-edit-inline-underline-weight: 1px;
     display: flex; // [1] 
 }
 
-.cmds-edit-inline__content:hover {
-    cursor: pointer;
+.cmds-edit-inline__inner {
+    display: flex;
 }
 
-// might not be needed
-.cmds-edit-inline__content .cmds-edit-inline__value {
-    border-bottom: 1px dotted #d2d7df;
+.cmds-edit-inline__content:hover {
+    cursor: pointer;
 }
 
 .cmds-edit-inline__content:hover .cmds-edit-inline__value {
