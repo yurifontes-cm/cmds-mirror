@@ -1,5 +1,6 @@
 #### 5.0.0 (28 May 2019)
 * Change: Remap `name` to `id`.
+* Change: Update background colour of “off” state to increase colour contrast.
 * Add: Focus state to component.
 * Fix: Namespacing of component in CSS.
 
