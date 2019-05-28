@@ -57,7 +57,7 @@
     "@cmds/tabs": "^1.0.1",
     "@cmds/textarea": "^4.0.1",
     "@cmds/toast": "^3.0.1",
-    "@cmds/toggle": "^4.0.1",
+    "@cmds/toggle": "^5.0.0-0",
     "@cmds/tooltip": "^3.0.1",
     "@cmds/typeahead": "^4.0.1",
     "postcss-hexrgba": "^1.0.1",
