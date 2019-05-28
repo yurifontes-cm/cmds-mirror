@@ -1,3 +1,6 @@
+#### 7.1.0 (29 May 2019)
+* Add: the ability to cancel the inline edit value you just typed
+
 #### 7.0.0 (28 May 2019)
 * Change: Interface of EditInline is simplified and managed mainly inside the component and now emits its changes via `onEditableChange` hook.
 
