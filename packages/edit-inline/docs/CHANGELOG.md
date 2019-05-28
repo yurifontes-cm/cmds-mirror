@@ -1,3 +1,6 @@
+#### 7.0.0 (28 May 2019)
+* Change: Interface of EditInline is simplified and managed mainly inside the component and now emits its changes via `onEditableChange` hook.
+
 #### 6.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
