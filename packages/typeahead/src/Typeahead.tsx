@@ -16,8 +16,8 @@ interface Props {
     itemToString: (item: any) => string;
     label: string;
     id: string;
-    onChange: (event: React.FormEvent<HTMLElement>) => void;
-    onSelect: (event: React.FormEvent<HTMLElement>) => void;
+    onChange: (change: string) => void;
+    onSelect: (select: string) => void;
     placeholder?: string;
 }
 
