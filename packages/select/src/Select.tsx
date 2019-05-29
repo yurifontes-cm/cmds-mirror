@@ -21,7 +21,7 @@ interface Props {
     placeholderText: string;
     showRequiredStar?: boolean;
     value?: string;
-    children: React.ReactElement<HTMLFormElement>[] | React.ReactElement<HTMLFormElement> | JSX.Element | JSX.Element[];
+    children: React.ReactNode | React.ReactNode[];
 }
 
 /**
