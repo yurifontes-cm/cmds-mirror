@@ -1,4 +1,4 @@
-#### 6.0.5 (5 Jun 2019)
+#### 6.1.1 (5 Jun 2019)
 Add: External dependency for `form-hint`.
 
 #### 6.0.4 (14 Mar 2019)
