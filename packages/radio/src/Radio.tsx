@@ -13,6 +13,7 @@ interface Props {
     id: string;
     isInvalid?: boolean;
     label: string;
+    onChange: Function;
     name: string;
     required?: boolean;
 }
