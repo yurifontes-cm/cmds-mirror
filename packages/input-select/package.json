@@ -1,6 +1,6 @@
 {
   "name": "@cmds/input-select",
-  "version": "4.0.2",
+  "version": "4.0.3",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
