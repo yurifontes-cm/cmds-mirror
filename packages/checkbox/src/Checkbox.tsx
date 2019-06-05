@@ -70,6 +70,10 @@ class Checkbox extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
          */
         label: PropTypes.string.isRequired,
         /**
+         * Primary action for the component.
+         */
+        onChange: PropTypes.func.isRequired,
+        /**
          * Signals that the checkbox is required.
          */
         required: PropTypes.bool,

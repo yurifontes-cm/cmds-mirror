@@ -61,6 +61,10 @@ class Radio extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
          */
         name: PropTypes.string,
         /**
+         * Primary action for the component.
+         */
+        onChange: PropTypes.func.isRequired,
+        /**
          * Signals that the radio button is required. In a group of radio buttons, you can add the `required` flag to all options, but only
          * one is actually needed, so long as they all share the same `name` value.
          */
