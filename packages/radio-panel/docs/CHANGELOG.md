@@ -1,3 +1,6 @@
+#### 5.0.3 (5 Jun 2019)
+Add: External dependency for `form-hint`.
+
 #### 5.0.2 (1 Mar 2019)
 * Change: Padding between radio panel heading and description increase to 8px to align with Sketch design
 

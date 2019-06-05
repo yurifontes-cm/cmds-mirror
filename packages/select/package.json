@@ -27,6 +27,9 @@
   },
   "private": false,
   "license": "ISC",
+  "dependencies": {
+    "@cmds/form-hint": "^3.0.1"
+  },
   "peerDependencies": {
     "@cmds/form-hint": ">=2.0.2",
     "@cmds/icon": ">=3.5.0",

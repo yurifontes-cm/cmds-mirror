@@ -17,7 +17,7 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable", 
+  "cmds:status": "stable",
   "cmds:component": "radio-panel",
   "cmds:menuname": "RadioPanel",
   "webpack:entry": "src/index.ts",
@@ -29,6 +29,7 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/is-nil": "^3.0.0",
+    "@cmds/form-hint": "^3.0.1",
     "prop-types": "^15.6.1"
   },
   "devDependencies": {

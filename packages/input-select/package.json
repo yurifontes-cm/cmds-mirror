@@ -17,7 +17,7 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable", 
+  "cmds:status": "stable",
   "cmds:component": "input-select",
   "cmds:menuname": "InputSelect",
   "webpack:entry": "src/index.ts",
@@ -28,6 +28,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
+    "@cmds/form-hint": "^3.0.1",
     "prop-types": "^15.6.1"
   },
   "devDependencies": {

@@ -1,3 +1,6 @@
+#### 4.0.5 (5 Jun 2019)
+Add: External dependency for `form-hint`.
+
 #### 4.0.4 (14 Mar 2019)
 * Fix: Remove CSS reference that is now covered in `css-global`.
 

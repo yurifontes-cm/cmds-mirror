@@ -1,3 +1,6 @@
+#### 9.1.3 (5 Jun 2019)
+Add: External dependency for `form-hint`.
+
 #### 9.1.2 (12 Mar 2019)
 * Fix: Add `defaultChecked` to props list.
 
