@@ -40,6 +40,7 @@ const RadioPanelExamples = () => (
             groupName="default"
             heading="Heading here"
             id="option-1"
+            onChange={toggleRadio('one')}
         />
     </div>
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
@@ -48,6 +49,7 @@ const RadioPanelExamples = () => (
             groupName="default"
             heading="Heading here"
             id="option-2"
+            onChange={toggleRadio('two')}
         />
     </div>
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
@@ -56,6 +58,7 @@ const RadioPanelExamples = () => (
             groupName="default"
             heading="Heading here"
             id="option-3"
+            onChange={toggleRadio('three')}
         />
     </div>
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
@@ -64,6 +67,7 @@ const RadioPanelExamples = () => (
             groupName="default"
             heading="Heading here"
             id="option-4"
+            onChange={toggleRadio('four')}
         />
     </div>
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
@@ -72,6 +76,7 @@ const RadioPanelExamples = () => (
             groupName="default"
             heading="Heading here"
             id="option-5"
+            onChange={toggleRadio('five')}
         />
     </div>
 </div>`}
@@ -143,6 +148,7 @@ const RadioPanelExamples = () => (
             groupName="story"
             heading="1 - 10"
             id="compact-option-1"
+            onChange={toggleRadio('one')}
         />
     </div>
     <div className="cmds-grid-12 cmds-grid cmds-grid--fluid cmds-grid__item">
@@ -151,6 +157,7 @@ const RadioPanelExamples = () => (
             groupName="story"
             heading="11 - 100"
             id="compact-option-2"
+            onChange={toggleRadio('two')}
         />
     </div>
     <div className="cmds-grid-12 cmds-grid cmds-grid--fluid cmds-grid__item">
@@ -158,6 +165,7 @@ const RadioPanelExamples = () => (
             groupName="story"
             heading="101 - 1,000"
             id="compact-option-3"
+            onChange={toggleRadio('three')}
         />
     </div>
     <div className="cmds-grid-12 cmds-grid cmds-grid--fluid cmds-grid__item">
@@ -165,6 +173,7 @@ const RadioPanelExamples = () => (
             groupName="story"
             heading="1,000+"
             id="compact-option-4"
+            onChange={toggleRadio('four')}
         />
     </div>
 </div>`}
