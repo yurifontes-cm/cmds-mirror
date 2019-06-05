@@ -78,7 +78,7 @@ ${dependencyString}`;
 };
 
 export const Content = ({data}) => {
-    const {folderName, version, status, name, props, cssDependencies, description, changelog, changelogData} = data;
+    const {folderName, version, status, name, imports, props, cssDependencies, description, changelog, changelogData} = data;
     const ExampleMarkup = exampleRegister[name];
 
     return (
@@ -138,7 +138,7 @@ export const Content = ({data}) => {
                         </div>
                         <CodeBlock>
                             {`import React from 'react';
-import {${name}} from '@cmds/${folderName}';`}
+import {${imports ? imports : name}} from '@cmds/${folderName}';`}
                         </CodeBlock>
 
                         <div className="c-tag">

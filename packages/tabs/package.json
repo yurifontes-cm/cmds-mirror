@@ -20,6 +20,7 @@
   "cmds:status": "stable",
   "cmds:component": "tabs",
   "cmds:menuname": "Tabs",
+  "cmds:imports": "Tabs, Tab",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

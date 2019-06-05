@@ -17,9 +17,10 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable", 
+  "cmds:status": "stable",
   "cmds:component": "drop-menu",
   "cmds:menuname": "DropMenu",
+  "cmds:imports": "DropMenu, Item",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
