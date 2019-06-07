@@ -8,7 +8,9 @@ const CodeBlockExample = ({id, title, codeString, children}) => (
                 id={`codeblock-${id}`}
                 type="checkbox" />
             <div className="cmds-grid cmds-grid--v-center">
-                <h3 className="doc-h3">{title}</h3>
+                <div className="cmds-grid-6">
+                    <h3 className="doc-h3">{title}</h3>
+                </div>
                 <div className="cmds-grid--split">
                     <label className="c-codeblock-trigger"
                         htmlFor={`codeblock-${id}`}>

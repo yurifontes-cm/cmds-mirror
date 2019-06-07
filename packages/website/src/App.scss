@@ -530,11 +530,15 @@ p {
     margin: rem(20) 0;
 }
 
-.doc--style > * {
-    background-color: hsla(220, 20%, 97%, 1);
-    margin: rem(5);
-    padding: rem(20);
-}
+// .doc--style > * {
+//     background-color: hsla(220, 20%, 97%, 1);
+//     margin: rem(5);
+//     padding: rem(20);
+// }
+
+// .cmds-grid--doc > * {
+//     border: 1px solid $cmds-g-color-blue-300;
+// }
 
 .doc-enum__heading {
     font-weight: 500;
