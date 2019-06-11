@@ -4,7 +4,7 @@
  * Tokens.
  */
 
- 
+
 // Primary colours
 $cmds-button-primary-foreground-color: $cmds-g-color-white;
 $cmds-button-primary-background-color: $cmds-g-legacy-color-green-700;
@@ -127,7 +127,7 @@ $cmds-button-icon-margin: 12;
         background-image: linear-gradient(
             to bottom,
             $cmds-button-primary-gradient-top-color-hover,
-            $cmds-button-primary-gradient-bottom-color-hover
+            rgba($cmds-button-primary-gradient-top-color-hover, 0)
         );
         color: $cmds-button-primary-foreground-color; // [3]
     }
@@ -194,7 +194,7 @@ $cmds-button-icon-margin: 12;
         background-image: linear-gradient(
             to bottom,
             $cmds-button-danger-gradient-top-color-hover,
-            $cmds-button-danger-gradient-bottom-color-hover
+            rgba($cmds-button-danger-gradient-bottom-color-hover, 0)
         );
     }
 

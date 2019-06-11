@@ -1,3 +1,6 @@
+#### 7.0.7 (11 Jun 2019)
+* Fix: Update hover gradient.
+
 #### 7.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
