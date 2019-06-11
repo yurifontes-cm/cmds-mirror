@@ -1,6 +1,6 @@
 {
   "name": "@cmds/button",
-  "version": "7.0.6",
+  "version": "7.0.7",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -17,7 +17,7 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable", 
+  "cmds:status": "stable",
   "cmds:component": "button",
   "cmds:menuname": "Button",
   "webpack:entry": "src/index.ts",
