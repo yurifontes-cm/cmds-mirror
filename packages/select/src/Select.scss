@@ -68,10 +68,17 @@
      * When a control is in an error validation state.
      */
 
-    &.is-invalid,
-    &.is-invalid:focus {
+    &.is-invalid {
         border-radius: inherit;
-        box-shadow: 0 0 0 1px $cmds-g-color-form-validation-error;
+        box-shadow: 0 0 0 1px $cmds-g-color-status-error,
+                    0 0 4px 0 $cmds-g-color-red-500,
+                    0 0 2px -2px $cmds-g-color-red-500;
+    }
+
+    &.is-invalid:focus {
+        box-shadow: 0 0 0 1px $cmds-g-color-status-error,
+                    0 0 4px 0 $cmds-g-color-red-500,
+                    0 0 11px -2px $cmds-g-color-red-500;
     }
 }
 

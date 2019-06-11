@@ -31,9 +31,16 @@ $cmds-opacity-disabled: 0.6;
         opacity: $cmds-opacity-disabled;
     }
 
-    &.is-invalid,
+    &.is-invalid {
+        box-shadow: 0 0 0 1px $cmds-g-color-status-error,
+                    0 0 4px 0 $cmds-g-color-red-500,
+                    0 0 2px -2px $cmds-g-color-red-500;
+    }
+
     &.is-invalid:focus {
-        box-shadow: 0 0 0 1px $cmds-g-color-status-error;
+        box-shadow: 0 0 0 1px $cmds-g-color-status-error,
+                    0 0 4px 0 $cmds-g-color-red-500,
+                    0 0 11px -2px $cmds-g-color-red-500;
     }
 }
 

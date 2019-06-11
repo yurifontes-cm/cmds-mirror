@@ -1,3 +1,6 @@
+#### 4.0.6 (11 Jun 2019)
+Fix: Error state and focused error state.
+
 #### 4.0.5 (5 Jun 2019)
 Add: External dependency for `form-hint`.
 
