@@ -1,10 +1,39 @@
-import React, {Fragment} from 'react';
+import React, {Component} from 'react';
 import {Button} from '@cmds/button';
 import {ArrowRightIcon, CloseCircleIcon} from '@cmds/icon';
 import {CodeBlockExample} from '../CodeBlock';
 
+class StateContainer extends Component {
+    constructor() {
+        super();
+        this.state = {
+            isLoading: false
+        };
+    }
+
+    onClick = () => {
+        this.setState(currentState => {
+            const {isLoading} = currentState;
+
+            return {
+                isLoading: !isLoading
+            };
+        });
+    };
+
+    render() {
+        const {children: render} = this.props;
+        const {isLoading} = this.state;
+
+        return render({
+            isLoading,
+            onClick: this.onClick
+        });
+    }
+}
+
 const ButtonExamples = () => (
-    <Fragment>
+    <React.Fragment>
         <CodeBlockExample
             codeString={`<Button id="send-campaign">Send campaign</Button>`}
             id="button-default"
@@ -168,6 +197,36 @@ const ButtonExamples = () => (
         </CodeBlockExample>
 
         <CodeBlockExample
+            codeString={`<StateContainer>
+    {({isLoading, onClick}) => (
+        <Button
+            id="pay-now"
+            isDisabled={isLoading}
+            isLoading={isLoading}
+            onClick={onClick}
+        >
+            Pay now
+        </Button>
+    )}
+</StateContainer>`}
+            id="button-loading-click-disabled"
+            title="With disabled loading state on click"
+        >
+            <StateContainer>
+                {({isLoading, onClick}) => (
+                    <Button
+                        id="pay-now"
+                        isDisabled={isLoading}
+                        isLoading={isLoading}
+                        onClick={onClick}
+                    >
+                        Pay now
+                    </Button>
+                )}
+            </StateContainer>
+        </CodeBlockExample>
+
+        <CodeBlockExample
             codeString={`<Button
     id="saving-card"
     isDisabled={true}
@@ -262,7 +321,7 @@ const ButtonExamples = () => (
                 Continue to gallery
             </Button>
         </CodeBlockExample>
-    </Fragment>
+    </React.Fragment>
 );
 
 export {ButtonExamples};

@@ -72,6 +72,9 @@ $cmds-button-icon-left-margin: $cmds-button-padding-ends;
 $cmds-button-icon-dimensions: 16;
 $cmds-button-icon-margin: 12;
 
+// Animation speed
+$cmds-button-transition: 0.1s;
+
 /**
  * Skeleton of the button.
  *
@@ -90,8 +93,8 @@ $cmds-button-icon-margin: 12;
     padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
     text-decoration: none;
     // stylelint-disable-next-line max-line-length
-    transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease-in,
-                box-shadow $cmds-g-transition-fast $cmds-g-transition-ease-in;
+    transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
+                box-shadow $cmds-button-transition $cmds-g-transition-ease-in;
 
     &:active {
         transform: $cmds-button-transform-pressed;
