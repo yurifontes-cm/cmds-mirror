@@ -99,6 +99,16 @@ const fullSizeLoading = () => (
     </StateContainer>
 );
 
+const fullSizeLoadingDisabled = () => (
+    <StateContainer>
+        {({isLoading, onClick}) => (
+            <Button id="fullprimaryLoadingDisabled" appearance="primary" isLoading={isLoading} isDisabled={isLoading} onClick={onClick}>
+                Save card
+            </Button>
+        )}
+    </StateContainer>
+);
+
 const buttonLink = () => <Button id="link" href="http://campaignmonitor.com">Hello Button</Button>;
 
 const buttonLinkBlank = () => (
@@ -192,6 +202,10 @@ const examples = [
     {
         name: 'Full size loading',
         component: fullSizeLoading
+    },
+    {
+        name: 'Full size loading to disabled button on click',
+        component: fullSizeLoadingDisabled
     },
     {
         name: 'Button icon right',

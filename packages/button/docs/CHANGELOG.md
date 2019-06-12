@@ -1,3 +1,6 @@
+#### 7.0.8 (12 Jun 2019)
+* Fix: Update background transition timing.
+
 #### 7.0.7 (11 Jun 2019)
 * Fix: Update hover gradient.
 

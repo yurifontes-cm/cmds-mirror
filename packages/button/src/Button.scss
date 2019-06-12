@@ -90,7 +90,7 @@ $cmds-button-icon-margin: 12;
     padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
     text-decoration: none;
     // stylelint-disable-next-line max-line-length
-    transition: background-color $cmds-g-transition-fast $cmds-g-transition-ease-in,
+    transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease-in,
                 box-shadow $cmds-g-transition-fast $cmds-g-transition-ease-in;
 
     &:active {
