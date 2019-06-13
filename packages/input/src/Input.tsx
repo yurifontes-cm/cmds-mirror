@@ -6,6 +6,7 @@ import './Input.scss';
 
 interface Props {
     autocomplete?: string;
+    connectRight?: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
     className?: string;
     description?: string;
     errorBlock: boolean;
@@ -39,31 +40,61 @@ interface Props {
  */
 class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
     static propTypes = {
-        /** Allows the user to extend the classes of the input */
+        /**
+         * Allows the user to extend the classes of the input
+         */
         className: PropTypes.string,
-        /** Allows you to set a descriptive text below the input */
+        /**
+         * Allows you to add a component or element that appears to the right of the element.
+         */
+        connectRight: PropTypes.node,
+        /**
+         * Allows you to set a descriptive text below the input
+         */
         description: PropTypes.string,
-        /** Sets the form hint to be a block or be positioned absolutely */
+        /**
+         * Sets the form hint to be a block or be positioned absolutely
+         */
         errorBlock: PropTypes.bool,
-        /**  Sets the error message, dependant on isInvalid */
+        /**
+         *  Sets the error message, dependant on isInvalid
+         */
         errorMessage: PropTypes.string,
-        /** Visually hides the label */
+        /**
+         * Visually hides the label
+         */
         hideLabel: PropTypes.bool,
-        /** A unique identifier for the component. */
+        /**
+         * A unique identifier for the component.
+         */
         id: PropTypes.string.isRequired,
-        /** Allows the input to become focused – only one element in a form is permitted to have this set to `true`. */
+        /**
+         * Allows the input to become focused – only one element in a form is permitted to have this set to `true`.
+         */
         isFocused: PropTypes.bool,
-        /** Signals that the input is in an invalid state */
+        /**
+         * Signals that the input is in an invalid state
+         */
         isInvalid: PropTypes.bool,
-        /**  Provides a label for the input. */
+        /**
+         *  Provides a label for the input.
+         */
         label: PropTypes.string,
-        /** Specifies the maximum number of characters allowed in the input */
+        /**
+         * Specifies the maximum number of characters allowed in the input
+         */
         maxLength: PropTypes.string,
-        /** Signals that the input is required */
+        /**
+         * Signals that the input is required
+         */
         required: PropTypes.bool,
-        /** Shows a required star next to the label */
+        /**
+         * Shows a required star next to the label
+         */
         showRequiredStar: PropTypes.bool,
-        /** Allows setting the type */
+        /**
+         * Allows setting the type
+         */
         type: PropTypes.string,
         /**
          * Text value of the input
@@ -82,6 +113,7 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
 
     render() {
         const {
+            connectRight,
             className,
             description,
             errorBlock,
@@ -98,14 +130,22 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
             ...props
         } = this.props;
 
+        const formHint = (
+            <FormHint
+                block={errorBlock}
+                description={description}
+                errorMessage={errorMessage}
+                id={`${id}-hint`}
+                isInvalid={isInvalid}
+            />
+        );
+
         return (
             <div
-                className={classNames(
-                    {
-                        'cmds-input__wrapper': true,
-                    },
-                    className
-                )}>
+                className={classNames({
+                    'cmds-input__inner': !connectRight,
+                }, className)}
+            >
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
@@ -114,29 +154,47 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                     htmlFor={id}>
                     {label} {required && showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
-                <input
-                    {...props}
-                    aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
-                    aria-invalid={isInvalid || undefined}
-                    autoFocus={isFocused}
-                    className={classNames({
-                        'cmds-input': true,
-                        [`qa-input-${id}`]: true,
-                        'is-invalid': isInvalid,
-                    })}
-                    id={id}
-                    maxLength={maxLength}
-                    required={required}
-                    type={type}
-                />
-                {Boolean(description || isInvalid) && (
-                    <FormHint
-                        block={errorBlock}
-                        description={description}
-                        errorMessage={errorMessage}
-                        id={`${id}-hint`}
-                        isInvalid={isInvalid}
-                    />
+                {connectRight ? (
+                    <div className="cmds-input__connect-right">
+                        <div className="cmds-input__inner">
+                            <input
+                                {...props}
+                                aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
+                                aria-invalid={isInvalid || undefined}
+                                autoFocus={isFocused}
+                                className={classNames({
+                                    'cmds-input': true,
+                                    [`qa-input-${id}`]: true,
+                                    'is-invalid': isInvalid,
+                                })}
+                                id={id}
+                                maxLength={maxLength}
+                                required={required}
+                                type={type}
+                            />
+                            {Boolean(description || isInvalid) && formHint}
+                        </div>
+                        {connectRight}
+                    </div>
+                ) : (
+                    <div>
+                        <input
+                            {...props}
+                            aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
+                            aria-invalid={isInvalid || undefined}
+                            autoFocus={isFocused}
+                            className={classNames({
+                                'cmds-input': true,
+                                [`qa-input-${id}`]: true,
+                                'is-invalid': isInvalid,
+                            })}
+                            id={id}
+                            maxLength={maxLength}
+                            required={required}
+                            type={type}
+                        />
+                        {Boolean(description || isInvalid) && formHint}
+                    </div>
                 )}
             </div>
         );

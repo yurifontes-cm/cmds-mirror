@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {Input} from '../src';
 import {Button} from '@cmds/button';
+import {Select} from '@cmds/select';
 
 
 const examples = [
@@ -37,10 +38,106 @@ const examples = [
         component: () => <Input id="required" label="Hide me!" required={true} showRequiredStar={true} />
     },
     {
-        name: 'Button added',
+        name: 'Button added with connectRight',
+        component: () => (
+            <div>
+                <Input id="input-connectright" label="Your alias" required={true} showRequiredStar={true}
+                    connectRight={<Button>Search</Button>}
+                />
+            </div>
+        )
+    },
+    {
+        name: 'Error and Button added with connectRight',
+        component: () => (
+            <div>
+                <Input
+                    errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
+                    id="input-error-connectright"
+                    isInvalid={true}
+                    label="Your alias"
+                    required={true}
+                    showRequiredStar={true}
+                    connectRight={<Button>Search</Button>}
+                />
+            </div>
+        )
+    },
+    {
+        name: 'Select added with connectRight',
+        component: () => (
+            <div>
+                <Input
+                    id="input-select-error-connectright"
+                    label="Your full name"
+                    required={true}
+                    showRequiredStar={true}
+                    connectRight={
+                        <Select
+                            defaultValue=""
+                            hideLabel={true}
+                            id="name-suffix"
+                            placeholderText="Choose name suffix..."
+                        >
+                            <option>esq.</option>
+                            <option>B.A.</option>
+                            <option>B.A., Hons.</option>
+                            <option>M.A.</option>
+                            <option>M.Sc.</option>
+                            <option>M.Eng</option>
+                            <option>M.D.</option>
+                            <option>Ph.D.</option>
+                            <option>D.Phil.</option>
+                        </Select>
+                    }
+                />
+            </div>
+        )
+    },
+    {
+        name: 'Error and Select added with connectRight',
+        component: () => (
+            <div>
+                <Input
+                    errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
+                    id="input-select-error-connectright"
+                    isInvalid={true}
+                    label="Your full name"
+                    required={true}
+                    showRequiredStar={true}
+                    connectRight={
+                        <Select
+                            defaultValue=""
+                            hideLabel={true}
+                            id="name-suffix"
+                            isInvalid={true}
+                            placeholderText="Choose name suffix..."
+                        >
+                            <option>esq.</option>
+                            <option>B.A.</option>
+                            <option>B.A., Hons.</option>
+                            <option>M.A.</option>
+                            <option>M.Sc.</option>
+                            <option>M.Eng</option>
+                            <option>M.D.</option>
+                            <option>Ph.D.</option>
+                            <option>D.Phil.</option>
+                        </Select>
+                    }
+                />
+            </div>
+        )
+    },
+    {
+        name: 'OLD METHOD to add Button – use connectRight prop instead',
         component: () => (
             <div className="cmds-grid cmds-grid--fluid">
-                <Input id="input-required" label="Your alias" required={true} showRequiredStar={true} />
+                <Input
+                    id="input-required"
+                    label="Your alias"
+                    required={true}
+                    showRequiredStar={true}
+                />
                 <Button>Search</Button>
             </div>
         )
