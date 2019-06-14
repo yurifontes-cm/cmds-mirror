@@ -128,11 +128,12 @@ $cmds-opacity-disabled: 0.6;
 
 /*
  * Connecting with Select
+ * 1. Restore these when a solution is found for `connectRight` with Input + Select.
  */
 
 .cmds-input__connect-right .cmds-input {
-    border-bottom-right-radius: 0;
-    border-top-right-radius: 0;
+    // border-bottom-right-radius: 0; // [1]
+    // border-top-right-radius: 0; // [1]
     font-size: rem(14);
     line-height: 1;
 

@@ -1,3 +1,6 @@
+#### 4.1.1 (14 Jun 2019)
+* Fix: `border-radius` bug.
+
 #### 4.1.0 (14 Jun 2019)
 * Add: `connectRight` prop to add a component or element to the right of the Input.
 
