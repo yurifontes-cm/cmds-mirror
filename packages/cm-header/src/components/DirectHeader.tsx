@@ -26,17 +26,16 @@ const DirectHeader = ({
     billingPlanSource,
     email,
     name,
-    hasErrors
+    hasErrors,
 }: DirectHeaderProps) => (
     <header
         className={classNames({
             'cmds-cm-header': true,
             'cmds-header--theme-purple': true,
             'qa-site-header': true,
-            'qa-site-header-direct': true
+            'qa-site-header-direct': true,
         })}
-        role="banner"
-    >
+        role="banner">
         <SiteNavigationPanel isAgencyClient={false}>
             <SiteNavigation
                 accountType={ACCOUNT_TYPES.direct}
@@ -54,6 +53,7 @@ const DirectHeader = ({
                     billingPlanSource={billingPlanSource}
                     email={email}
                     name={name}
+                    permissions={permissions}
                 />
             </nav>
         </SiteNavigationPanel>

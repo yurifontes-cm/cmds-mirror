@@ -9,12 +9,12 @@ import {MemberMenu} from './MemberMenu';
 import {I18N, ACCOUNT_TYPES} from '../CmHeader.constants';
 import {Pill} from './Pill';
 import {GENERAL_LINKS} from '../CmHeader.paths';
-import {ActivePage, AccountType} from '../CmHeader.types';
+import {ActivePage, AccountType, Permissions} from '../CmHeader.types';
 import './member-navigation.scss';
 
 const MEMBER_MENU_ID = {
     [ACCOUNT_TYPES.direct]: 'menu-button',
-    [ACCOUNT_TYPES.agency]: 'agency-account-menu'
+    [ACCOUNT_TYPES.agency]: 'agency-account-menu',
 };
 
 interface Props {
@@ -24,11 +24,13 @@ interface Props {
     billingPlanSource?: string;
     email: string;
     name: string;
+    permissions: Permissions;
 }
 
 class MemberNavigation extends PureComponent<Props> {
+
     render() {
-        const {active, accountType, billingPlanSelected, billingPlanSource, email, name} = this.props;
+        const {active, accountType, billingPlanSelected, billingPlanSource, email, name, permissions} = this.props;
 
         return (
             <ul className="cmds-header__member-navigation">
@@ -41,12 +43,11 @@ class MemberNavigation extends PureComponent<Props> {
                     <a
                         className={classNames({
                             'cmds-header__member-link': true,
-                            'qa-drop-down-menu-list-link-help': true
+                            'qa-drop-down-menu-list-link-help': true,
                         })}
                         href={GENERAL_LINKS.HELP}
                         rel="noopener"
-                        target="_blank"
-                    >
+                        target="_blank">
                         {I18N.HELP}
                     </a>
                 </li>
@@ -67,16 +68,14 @@ class MemberNavigation extends PureComponent<Props> {
                                         <ReactClickOutside
                                             id="member-navigation"
                                             callback={toggleActive()}
-                                            excludeIds={[MEMBER_MENU_ID[accountType]]}
-                                        >
+                                            excludeIds={[MEMBER_MENU_ID[accountType]]}>
                                             <ReactKeyControls
                                                 keyMap={{
                                                     esc: toggleActive(),
-                                                    escape: toggleActive()
-                                                }}
-                                            >
+                                                    escape: toggleActive(),
+                                                }}>
                                                 <div>
-                                                    <MemberMenu accountType={accountType} active={active} />
+                                                    <MemberMenu accountType={accountType} active={active} permissions={permissions} />
                                                 </div>
                                             </ReactKeyControls>
                                         </ReactClickOutside>

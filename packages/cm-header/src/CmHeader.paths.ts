@@ -1,4 +1,3 @@
-
 /**
  * Links for Site Navigation
  */
@@ -54,6 +53,7 @@ export const memberNavigationLinks = [
     {
         link: '/account/billing/',
         name: 'Billing',
+        requiresAdmin: true,
         id: 'billing',
     },
     {
@@ -67,6 +67,7 @@ export const memberNavigationLinks = [
     {
         accountType: 'Agency',
         divider: true,
+        requiresAdmin: true,
         id: 'customize',
         link: '/admin/customize/',
         name: 'Customize',
@@ -89,6 +90,7 @@ export const memberNavigationLinks = [
     {
         accountType: 'Agency',
         divider: true,
+        requiresAdmin: true,
         id: 'admin',
         name: 'Manage clients',
         qaHook: 'clients',
@@ -135,7 +137,6 @@ export const agencyAdminLinks = [
     },
 ];
 
-
 export const createAgencySiteNavigationSecondaryLinks = (clientId: string) => [
     {
         link: '/templates/',
@@ -148,7 +149,6 @@ export const createAgencySiteNavigationSecondaryLinks = (clientId: string) => [
         qaHook: 'client-settings',
     },
 ];
-
 
 export const GENERAL_LINKS = {
     ADMIN: '/admin/',

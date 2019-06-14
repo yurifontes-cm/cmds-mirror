@@ -71,6 +71,7 @@ const AgencyHeader = ({
                     clients={clients}
                     email={email}
                     isAgencyAdmin={isAgencyAdmin}
+                    permissions={permissions}
                     logoUrl={logoUrl}
                     name={name}
                     siteName={siteName}
@@ -79,27 +80,28 @@ const AgencyHeader = ({
             {!isAgencyAdmin && (
                 <SiteNavigationPanel isAgencyClient={true}>
                     <SiteNavigation accountType={ACCOUNT_TYPES.agency} active={active} clientId={clientId} permissions={permissions} />
-
-                    <nav aria-label="Sub navigation" className="qa-agency-secondary-links" role="navigation">
-                        <ul className="cmds-header__site-navigation-secondary">
-                            {createAgencySiteNavigationSecondaryLinks(clientId).map(({name: linkName, link, qaHook}, index) => {
-                                return (
-                                    <li key={`agencySiteNavigation-${index}`}>
-                                        <a
-                                            className={classNames({
-                                                'cmds-header__site-navigation-secondary-link': true,
-                                                'cmds-header__site-navigation-link--agency': true,
-                                                [`qa-drop-down-menu-list-link-${qaHook || name}`]: true
-                                            })}
-                                            href={link}
-                                        >
-                                            <span>{linkName}</span>
-                                        </a>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </nav>
+                    {permissions.isAdmin &&
+                        <nav aria-label="Sub navigation" className="qa-agency-secondary-links" role="navigation">
+                            <ul className="cmds-header__site-navigation-secondary">
+                                {createAgencySiteNavigationSecondaryLinks(clientId).map(({name: linkName, link, qaHook}, index) => {
+                                    return (
+                                        <li key={`agencySiteNavigation-${index}`}>
+                                            <a
+                                                className={classNames({
+                                                    'cmds-header__site-navigation-secondary-link': true,
+                                                    'cmds-header__site-navigation-link--agency': true,
+                                                    [`qa-drop-down-menu-list-link-${qaHook || name}`]: true
+                                                })}
+                                                href={link}
+                                            >
+                                                <span>{linkName}</span>
+                                            </a>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </nav>
+                    }
                 </SiteNavigationPanel>
             )}
         </header>

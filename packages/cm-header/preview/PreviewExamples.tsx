@@ -50,16 +50,40 @@ const CmHeaderWithData = (data: any) => {
     };
 };
 
+const AgencyNoAdmin = CmHeaderWithData({
+    accountType: 'Agency',
+    backgroundColor: null,
+    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+    billingPlanSelected: false,
+    clientName: 'Bobby droptables',
+    clientId: '645B2382AC753E7B',
+    email: 'bob@tables.com',
+    logoUrl: '',
+    name: 'Tom Wilson',
+    permissions: {
+        automation: true,
+        campaigns: true,
+        insights: true,
+        integrations: false,
+        overview: true,
+        setupGuide: false,
+        subscribers: true,
+        transactional: true,
+        chromeOptions: null,
+    },
+    siteName: 'Emails',
+});
+
 const OLAData = CmHeaderWithData({
     accountType: 'Agency',
     backgroundColor: null,
     billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
     billingPlanSelected: false,
-    clientName: 'Wrenbridge',
+    clientName: 'Wenbridge',
     clientId: '645B2382AC753E7B',
-    email: 'tomw@j2.net',
+    email: 'tom@blah.com',
     logoUrl: '',
-    name: 'Tom Wilson',
+    name: 'Tim Wilsan',
     permissions: {
         automation: true,
         campaigns: true,
@@ -761,6 +785,10 @@ const CmHeaderAgencyChromeOptionsAll = CmHeaderWithData({
 });
 
 const examples = [
+    {
+        name: 'Agency no admin',
+        component: AgencyNoAdmin,
+    },
     {
         name: 'OLA investigation',
         component: OLAData,

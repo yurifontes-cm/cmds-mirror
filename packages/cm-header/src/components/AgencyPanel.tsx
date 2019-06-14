@@ -4,7 +4,7 @@ import {ACCOUNT_TYPES} from '../CmHeader.constants';
 import {AgencyAdminNavigation} from './AgencyAdminNavigation';
 import {AgencyClientNavigation} from './AgencyClientNavigation';
 import {MemberNavigation} from './MemberNavigation';
-import {ActivePage, Client, AccountType} from '../CmHeader.types';
+import {ActivePage, Client, AccountType, Permissions} from '../CmHeader.types';
 import './agency-panel.scss';
 
 const appendHashToHex = (color: string): string => (color.startsWith('#') ? color : `#${color}`);
@@ -21,9 +21,10 @@ interface AgencyPanelProps {
     clients: Client[];
     clientName: string;
     clientId: string;
+    permissions: Permissions;
 }
 
-const AgencyPanel = ({active, backgroundColor, email, isAgencyAdmin, name, ...props}: AgencyPanelProps) => {
+const AgencyPanel = ({active, backgroundColor, permissions, email, isAgencyAdmin, name, ...props}: AgencyPanelProps) => {
     const hexBackground = appendHashToHex(backgroundColor);
 
     return (
@@ -40,7 +41,7 @@ const AgencyPanel = ({active, backgroundColor, email, isAgencyAdmin, name, ...pr
                 <div className="cmds-header__agency-panel-inner">
                     <nav>{isAgencyAdmin ? <AgencyAdminNavigation active={active} {...props} /> : <AgencyClientNavigation {...props} />}</nav>
                     <nav aria-label="My Account navigation">
-                        <MemberNavigation accountType={ACCOUNT_TYPES.agency} active={active} email={email} name={name} />
+                        <MemberNavigation accountType={ACCOUNT_TYPES.agency} permissions={permissions} active={active} email={email} name={name} />
                     </nav>
                 </div>
             </div>

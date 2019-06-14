@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import {AgencyHeader} from './components/AgencyHeader';
 import {DirectHeader} from './components/DirectHeader';
 import './CmHeader.scss';
-import {I18N, HEADER_THEME, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES, NAVIGATION_PAGE} from './CmHeader.constants';
+import {I18N, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES, NAVIGATION_PAGE} from './CmHeader.constants';
 import {LINKS_SKIP} from './CmHeader.paths';
 import {CmHeaderProps} from './CmHeader.types';
 
@@ -35,7 +35,10 @@ const CmHeader = ({
 }: CmHeaderProps) => {
     const backgroundHexColor = backgroundColor || '#19a9e5';
 
-    const {chromeOptions} = permissions;
+    const {chromeOptions, integrations} = permissions;
+
+    // temporary fix to get admin since we currently don't have a check in the Json yet.
+    const isAdmin = integrations;
 
     const lowerCaseChromeOptions = chromeOptions ? chromeOptions.toLowerCase() : chromeOptions;
 
@@ -50,6 +53,7 @@ const CmHeader = ({
         permissions: {
             ...permissions,
             chromeOptions: lowerCaseChromeOptions,
+            isAdmin,
         },
         siteName,
         theme,
