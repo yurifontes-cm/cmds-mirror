@@ -11,7 +11,7 @@ const InputExamples = () => (
     label="First name"
     required
 />`}
-            id="select-default"
+            id="input-default"
             title="Default"
         >
             <Input
@@ -28,7 +28,7 @@ const InputExamples = () => (
     label="Nickname"
     required
 />`}
-            id="select-focus"
+            id="input-focus"
             title="With focus"
         >
             <Input
@@ -45,7 +45,7 @@ const InputExamples = () => (
     label="Last name"
     placeholder="Smith"
 />`}
-            id="select-placeholder"
+            id="input-placeholder"
             title="Placeholder"
         >
             <Input
@@ -62,7 +62,7 @@ const InputExamples = () => (
     required={true}
     showRequiredStar={true}
 />`}
-            id="select-required"
+            id="input-required"
             title="With required property"
         >
             <Input
@@ -80,7 +80,7 @@ const InputExamples = () => (
     isInvalid={true}
     label="Middle name"
 />`}
-            id="select-error"
+            id="input-error"
             title="Error"
         >
             <Input
@@ -92,27 +92,43 @@ const InputExamples = () => (
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<div className="cmds-grid cmds-grid--fluid">
-    <Input
-        id="input-required"
-        label="Your alias"
-        required={true}
-        showRequiredStar={true}
-    />
-    <Button>Search</Button>
-</div>`}
-            id="select-button"
+            codeString={`<Input
+    id="input-connectright"
+    label="Your alias"
+    required={true}
+    showRequiredStar={true}
+    connectRight={<Button>Search</Button>}
+/>`}
+            id="input-button"
             title="With button"
         >
-            <div className="cmds-grid cmds-grid--fluid">
-                <Input
-                    id="input-required"
-                    label="Your alias"
-                    required={true}
-                    showRequiredStar={true}
-                />
-                <Button>Search</Button>
-            </div>
+            <Input id="input-connectright" label="Your alias" required={true} showRequiredStar={true}
+                connectRight={<Button>Search</Button>}
+            />
+        </CodeBlockExample>
+
+        <CodeBlockExample
+            codeString={`<Input
+    errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
+    id="input-error-connectright"
+    isInvalid={true}
+    label="Your alias"
+    required={true}
+    showRequiredStar={true}
+    connectRight={<Button>Search</Button>}
+/>`}
+            id="input-button-error"
+            title="With button and error"
+        >
+            <Input
+                errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
+                id="input-error-connectright"
+                isInvalid={true}
+                label="Your alias"
+                required={true}
+                showRequiredStar={true}
+                connectRight={<Button>Search</Button>}
+            />
         </CodeBlockExample>
 
         <CodeBlockExample
@@ -122,7 +138,7 @@ const InputExamples = () => (
     label="First name"
     required
 />`}
-            id="select-description"
+            id="input-description"
             title="Description text"
         >
             <Input

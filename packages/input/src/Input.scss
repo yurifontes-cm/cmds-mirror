@@ -23,6 +23,13 @@ $cmds-opacity-disabled: 0.6;
  * Styles
  */
 
+/**
+ * ⚠️ TO DEPRECATE ⚠️
+ * Following the release of @cmds/input@4.1.0, the following rule for
+ * `.cmds-input__wrapper` should be deprecated when instances of it have
+ * been removed. (There is only one instance.)
+ */
+
 .cmds-input__wrapper {
     flex-grow: 1;
 
@@ -90,4 +97,80 @@ $cmds-opacity-disabled: 0.6;
 .cmds-input-help-text--error {
     color: $cmds-g-color-form-validation-error;
     font-style: normal;
+}
+
+/**
+ * Support for connecting blocks in `connectRight`.
+ * 1. This is to support the old method of aligning inputs & buttons next to each other.
+ */
+
+.cmds-input__inner {
+    flex-grow: 1;
+}
+
+.cmds-input__connect-right {
+    display: flex;
+}
+
+/*
+ * Connecting with Button
+ */
+
+.cmds-input__inner + button {
+    align-self: flex-end; // [1]
+    height: rem(45);
+    margin-left: rem(10);
+}
+
+.cmds-input__connect-right button {
+    align-self: flex-start;
+}
+
+/*
+ * Connecting with Select
+ */
+
+.cmds-input__connect-right .cmds-input {
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+    font-size: rem(14);
+    line-height: 1;
+
+    &:focus {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+.cmds-input__connect-right .cmds-select {
+    border-bottom-left-radius: 0;
+    border-top-left-radius: 0;
+    box-shadow: inset 0 2px 0 0 $cmds-g-color-white,
+        0 0 0 1px $cmds-g-color-grey-300,
+        0 2px 0 0 $cmds-g-color-white;
+
+    &:focus {
+        box-shadow: inset 0 0 0 0 transparent,
+            inset 0 0 0 1px $cmds-g-color-blue-500,
+            0 0 0 2px rgba($cmds-g-color-blue-500, 0.25);
+    }
+}
+
+.cmds-input__connect-right .cmds-select__control {
+    margin-top: rem(1);
+}
+
+.cmds-input__connect-right .cmds-select__control.is-invalid {
+    margin-top: 0;
+}
+
+.cmds-input__connect-right .cmds-select__control {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    line-height: normal;
+    min-height: rem(43);
+}
+
+.cmds-input__connect-right .cmds-select__control.is-invalid {
+    min-height: rem(45);
 }
