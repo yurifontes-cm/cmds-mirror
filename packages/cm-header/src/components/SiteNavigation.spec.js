@@ -14,6 +14,7 @@ describe('Navigation', () => {
                     campaigns: true,
                     automation: true,
                     transactional: true,
+                    isAdmin: false,
                     subscribers: true,
                     insights: true,
                     integrations: true,
@@ -33,6 +34,7 @@ describe('Navigation', () => {
                 permissions={{
                     overview: false,
                     campaigns: true,
+                    isAdmin: false,
                     automation: true,
                     transactional: false,
                     subscribers: true,
