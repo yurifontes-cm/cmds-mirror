@@ -2,21 +2,27 @@
 
 exports[`Input should render correctly 1`] = `
 <div
-  className="cmds-input__wrapper"
+  class="cmds-input__inner"
 >
   <label
-    className="cmds-label"
-    htmlFor="yep"
+    class="cmds-label"
+    for="yep"
   >
-    Standard input
-     
+    Standard input 
   </label>
-  <input
-    className="cmds-input qa-input-yep"
-    id="yep"
-    maxLength="255"
-    required={false}
-    type="text"
-  />
+  <div
+    class=""
+  >
+    <div
+      class=""
+    >
+      <input
+        class="cmds-input qa-input-yep"
+        id="yep"
+        maxlength="255"
+        type="text"
+      />
+    </div>
+  </div>
 </div>
 `;
