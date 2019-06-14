@@ -1,8 +1,11 @@
+#### 4.1.0 (14 Jun 2019)
+* Add: `connectRight` prop to add a component or element to the right of the Input.
+
 #### 4.0.6 (11 Jun 2019)
-Fix: Error state and focused error state.
+* Fix: Error state and focused error state.
 
 #### 4.0.5 (5 Jun 2019)
-Add: External dependency for `form-hint`.
+* Add: External dependency for `form-hint`.
 
 #### 4.0.4 (14 Mar 2019)
 * Fix: Remove CSS reference that is now covered in `css-global`.

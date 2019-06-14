@@ -6,7 +6,7 @@ import './Input.scss';
 
 interface Props {
     autocomplete?: string;
-    connectRight?: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
+    connectRight?: React.ReactNode | React.ReactNode[];
     className?: string;
     description?: string;
     errorBlock: boolean;
@@ -45,7 +45,7 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
          */
         className: PropTypes.string,
         /**
-         * Allows you to add a component or element that appears to the right of the element.
+         * Allows you to add a component or element that appears to the right of the Input.
          */
         connectRight: PropTypes.node,
         /**
@@ -154,30 +154,8 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                     htmlFor={id}>
                     {label} {required && showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
-                {connectRight ? (
-                    <div className="cmds-input__connect-right">
-                        <div className="cmds-input__inner">
-                            <input
-                                {...props}
-                                aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
-                                aria-invalid={isInvalid || undefined}
-                                autoFocus={isFocused}
-                                className={classNames({
-                                    'cmds-input': true,
-                                    [`qa-input-${id}`]: true,
-                                    'is-invalid': isInvalid,
-                                })}
-                                id={id}
-                                maxLength={maxLength}
-                                required={required}
-                                type={type}
-                            />
-                            {Boolean(description || isInvalid) && formHint}
-                        </div>
-                        {connectRight}
-                    </div>
-                ) : (
-                    <div>
+                <div className={connectRight && 'cmds-input__connect-right'}>
+                    <div className={connectRight && 'cmds-input__inner'}>
                         <input
                             {...props}
                             aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
@@ -195,7 +173,8 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                         />
                         {Boolean(description || isInvalid) && formHint}
                     </div>
-                )}
+                    {connectRight}
+                </div>
             </div>
         );
     }

@@ -92,27 +92,42 @@ const InputExamples = () => (
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<div className="cmds-grid cmds-grid--fluid">
-    <Input
-        id="input-required"
-        label="Your alias"
-        required={true}
-        showRequiredStar={true}
-    />
-    <Button>Search</Button>
-</div>`}
+            codeString={`<Input id="input-connectright"
+    label="Your alias"
+    required={true}
+    showRequiredStar={true}
+    connectRight={<Button>Search</Button>}
+/>`}
             id="select-button"
             title="With button"
         >
-            <div className="cmds-grid cmds-grid--fluid">
-                <Input
-                    id="input-required"
-                    label="Your alias"
-                    required={true}
-                    showRequiredStar={true}
-                />
-                <Button>Search</Button>
-            </div>
+            <Input id="input-connectright" label="Your alias" required={true} showRequiredStar={true}
+                connectRight={<Button>Search</Button>}
+            />
+        </CodeBlockExample>
+
+        <CodeBlockExample
+            codeString={`<Input
+    errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
+    id="input-error-connectright"
+    isInvalid={true}
+    label="Your alias"
+    required={true}
+    showRequiredStar={true}
+    connectRight={<Button>Search</Button>}
+/>`}
+            id="select-button"
+            title="With button"
+        >
+            <Input
+                errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
+                id="input-error-connectright"
+                isInvalid={true}
+                label="Your alias"
+                required={true}
+                showRequiredStar={true}
+                connectRight={<Button>Search</Button>}
+            />
         </CodeBlockExample>
 
         <CodeBlockExample
