@@ -154,8 +154,8 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                     htmlFor={id}>
                     {label} {required && showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
-                <div className={connectRight && 'cmds-input__connect-right'}>
-                    <div className={connectRight && 'cmds-input__inner'}>
+                <div className={classNames({'cmds-input__connect-right': connectRight})}>
+                    <div className={classNames({'cmds-input__inner': connectRight})}>
                         <input
                             {...props}
                             aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
