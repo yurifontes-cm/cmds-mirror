@@ -68,7 +68,7 @@ const examples = [
         component: () => (
             <div>
                 <Input
-                    id="input-select-error-connectright"
+                    id="input-select-connectright"
                     label="Your full name"
                     required={true}
                     showRequiredStar={true}

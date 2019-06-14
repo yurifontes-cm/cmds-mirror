@@ -92,7 +92,8 @@ const InputExamples = () => (
         </CodeBlockExample>
 
         <CodeBlockExample
-            codeString={`<Input id="input-connectright"
+            codeString={`<Input
+    id="input-connectright"
     label="Your alias"
     required={true}
     showRequiredStar={true}
