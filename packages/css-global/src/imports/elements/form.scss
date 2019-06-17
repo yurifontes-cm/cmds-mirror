@@ -4,7 +4,9 @@
 
 
 .cmds-label {
+    color: $cmds-g-color-grey-700;
     display: block;
+    font-size: rem($cmds-g-font-size-small);
     font-weight: $cmds-g-font-weight-normal;
     margin-bottom: rem($cmds-g-spacing-x-small);
 }
