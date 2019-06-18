@@ -3,6 +3,7 @@ import {HashRouter as Router, Route} from 'react-router-dom';
 import {docs} from './docs';
 import {ContentErrorBoundary} from '~components/ContentErrorBoundary';
 import {Color} from '~components/Color';
+import {ColorLegacy} from '~components/ColorLegacy';
 import {List} from '~components/List';
 import {SpacingLegacy} from '~components/SpacingLegacy';
 import {SpacingExamples} from '~components/Examples/SpacingExamples';
@@ -45,6 +46,10 @@ const App = () => (
             <Route exact={true}
                 path="/color"
                 render={() => <Color />}
+            />
+            <Route exact={true}
+                path="/color-legacy"
+                render={() => <ColorLegacy />}
             />
             <Route exact={true}
                 path="/visibility"

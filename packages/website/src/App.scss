@@ -180,7 +180,7 @@ code {
         margin-top: 0.5rem;
     }
 
-    h2 {
+    h2:not(.cmds-banner__heading) {
         font-size: rem(32);
         margin-bottom: 1.25rem;
         margin-top: 2rem;
@@ -195,6 +195,10 @@ code {
     p {
         margin: rem($cmds-g-spacing) 0;
     }
+
+    .cmds-banner__text p {
+        margin: 0;
+    }
 }
 
 .c-section--wider {
@@ -204,10 +208,6 @@ code {
 
 .c-section--fluid {
     max-width: 0;
-}
-
-.c-section--description p {
-    margin: 1.25rem 0;
 }
 
 .c-section--description ul,

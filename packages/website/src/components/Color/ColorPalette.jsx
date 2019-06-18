@@ -154,8 +154,7 @@ class ColorPalette extends PureComponent {
                         <li>
                             <div className="c-color__label">SASS Variable</div>
                             <div>
-                                $cmds-g-color-{this.props.colorSass}
-                                {this.props.colorVal.code && <span>-{this.props.colorVal.code}</span>}
+                                $cmds-g-color-{this.props.colorVal.name}
                             </div>
                         </li>
                         <li>
