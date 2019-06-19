@@ -10,7 +10,7 @@ const SpacingExamples = () => (
         <div className="c-content__header">
             <div className="doc-o-container">
                 <h1 className="doc-h1">
-                    Spacing <span className="c-component-version">0.2.0</span>
+                    Spacing
                 </h1>
                 <Banner
                     appearance="info"
