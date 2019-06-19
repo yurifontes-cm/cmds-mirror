@@ -73,8 +73,8 @@ const SpacingExamples = () => (
     type="outside">
                     <CodeBlock>
                         {`<Spacing type="inside">
-        inside spacing
-    </Spacing>`}
+    inside spacing
+</Spacing>`}
                     </CodeBlock>
                 </Spacing>
             </div>
@@ -128,8 +128,8 @@ const SpacingExamples = () => (
     type="outside">
                     <CodeBlock>
                         {`<Spacing type="inside-horizontal">
-        inside horizontal spacing
-    </Spacing>`}
+    inside horizontal spacing
+</Spacing>`}
                     </CodeBlock>
                 </Spacing>
             </div>
@@ -190,8 +190,8 @@ const SpacingExamples = () => (
     type="outside">
                     <CodeBlock>
                         {`<Spacing type="inside-vertical">
-        inside vertical spacing
-    </Spacing>`}
+    inside vertical spacing
+</Spacing>`}
                     </CodeBlock>
                 </Spacing>
             </div>
@@ -253,8 +253,8 @@ const SpacingExamples = () => (
     type="outside">
                     <CodeBlock>
                         {`<Spacing type="outside">
-        outside spacing
-    </Spacing>`}
+    outside spacing
+</Spacing>`}
                     </CodeBlock>
                 </Spacing>
             </div>
@@ -357,10 +357,10 @@ const SpacingExamples = () => (
     type="outside">
                     <CodeBlock>
                         {`<Spacing type="children">
-        <div>children spacing</div>
-        <div>children spacing</div>
-        <div>children spacing</div>
-    </Spacing>`}
+    <div>children spacing</div>
+    <div>children spacing</div>
+    <div>children spacing</div>
+</Spacing>`}
                     </CodeBlock>
                 </Spacing>
             </div>
@@ -483,7 +483,7 @@ const SpacingExamples = () => (
                     <div className="cmds-spacing--auto">
                         <CodeBlock>
     {`import React from 'react';
-    import {Spacing} from '@cmds/spacing';`}
+import {Spacing} from '@cmds/spacing';`}
                         </CodeBlock>
                         <div className="c-tag"><label className="c-tag-label">SASS: </label></div>
                         <div className="cmds-spacing--auto">
