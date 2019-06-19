@@ -17,12 +17,20 @@
     padding: rem($cmds-g-space-base);
 }
 
+.cmds-spacing--inside-semi {
+    padding: rem($cmds-g-space-semi);
+}
+
 .cmds-spacing--inside-large {
     padding: rem($cmds-g-space-large);
 }
 
 .cmds-spacing--inside-x-large {
     padding: rem($cmds-g-space-x-large);
+}
+
+.cmds-spacing--inside-xx-large {
+    padding: rem($cmds-g-space-xx-large);
 }
 
 /**
@@ -44,6 +52,11 @@
     padding-right: rem($cmds-g-space-base);
 }
 
+.cmds-spacing--inside-horizontal-semi {
+    padding-left: rem($cmds-g-space-semi);
+    padding-right: rem($cmds-g-space-semi);
+}
+
 .cmds-spacing--inside-horizontal-large {
     padding-left: rem($cmds-g-space-large);
     padding-right: rem($cmds-g-space-large);
@@ -52,6 +65,11 @@
 .cmds-spacing--inside-horizontal-x-large {
     padding-left: rem($cmds-g-space-x-large);
     padding-right: rem($cmds-g-space-x-large);
+}
+
+.cmds-spacing--inside-horizontal-xx-large {
+    padding-left: rem($cmds-g-space-xx-large);
+    padding-right: rem($cmds-g-space-xx-large);
 }
 
 /**
@@ -73,6 +91,11 @@
     padding-top: rem($cmds-g-space-base);
 }
 
+.cmds-spacing--inside-vertical-semi {
+    padding-bottom: rem($cmds-g-space-semi);
+    padding-top: rem($cmds-g-space-semi);
+}
+
 .cmds-spacing--inside-vertical-large {
     padding-bottom: rem($cmds-g-space-large);
     padding-top: rem($cmds-g-space-large);
@@ -81,6 +104,11 @@
 .cmds-spacing--inside-vertical-x-large {
     padding-bottom: rem($cmds-g-space-x-large);
     padding-top: rem($cmds-g-space-x-large);
+}
+
+.cmds-spacing--inside-vertical-xx-large {
+    padding-bottom: rem($cmds-g-space-xx-large);
+    padding-top: rem($cmds-g-space-xx-large);
 }
 
 /**
@@ -99,12 +127,20 @@
     margin-bottom: rem($cmds-g-space-base);
 }
 
+.cmds-spacing--outside-semi {
+    margin-bottom: rem($cmds-g-space-semi);
+}
+
 .cmds-spacing--outside-large {
     margin-bottom: rem($cmds-g-space-large);
 }
 
 .cmds-spacing--outside-x-large {
     margin-bottom: rem($cmds-g-space-x-large);
+}
+
+.cmds-spacing--outside-xx-large {
+    margin-bottom: rem($cmds-g-space-xx-large);
 }
 
 /**
@@ -123,10 +159,18 @@
     margin-top: rem($cmds-g-space-base);
 }
 
+.cmds-spacing--children-semi > * + * {
+    margin-top: rem($cmds-g-space-semi);
+}
+
 .cmds-spacing--children-large > * + * {
     margin-top: rem($cmds-g-space-large);
 }
 
 .cmds-spacing--children-x-large > * + * {
     margin-top: rem($cmds-g-space-x-large);
+}
+
+.cmds-spacing--children-xx-large > * + * {
+    margin-top: rem($cmds-g-space-xx-large);
 }
