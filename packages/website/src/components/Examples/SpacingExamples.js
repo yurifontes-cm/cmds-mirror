@@ -36,8 +36,10 @@ const SpacingExamples = () => (
                         <li><code>tiny</code></li>
                         <li><code>small</code></li>
                         <li><code>base</code></li>
+                        <li><code>semi</code></li>
                         <li><code>large</code></li>
                         <li><code>x-large</code></li>
+                        <li><code>xx-large</code></li>
                     </ul>
                     <h3 className="doc-h3">Type values</h3>
                     <ul>
@@ -97,6 +99,11 @@ const SpacingExamples = () => (
                         </Spacing>
                     </div>
                     <div className="doc-c-bg-grey-box">
+                        <Spacing size="semi">
+                            <div className="doc-c-bg-white">semi</div>
+                        </Spacing>
+                    </div>
+                    <div className="doc-c-bg-grey-box">
                         <Spacing size="large">
                             <div className="doc-c-bg-white">large</div>
                         </Spacing>
@@ -104,6 +111,11 @@ const SpacingExamples = () => (
                     <div className="x-large doc-c-bg-grey-box">
                         <Spacing size="x-large">
                             <div className="doc-c-bg-white">x-large</div>
+                        </Spacing>
+                    </div>
+                    <div className="x-large doc-c-bg-grey-box">
+                        <Spacing size="xx-large">
+                            <div className="doc-c-bg-white">xx-large</div>
                         </Spacing>
                     </div>
                 </div>
@@ -145,6 +157,12 @@ const SpacingExamples = () => (
                         </Spacing>
                     </div>
                     <div className="doc-c-bg-grey-box">
+                        <Spacing size="semi"
+    type="inside-horizontal">
+                            <div className="doc-c-bg-white">semi</div>
+                        </Spacing>
+                    </div>
+                    <div className="doc-c-bg-grey-box">
                         <Spacing size="large"
     type="inside-horizontal">
                             <div className="doc-c-bg-white">large</div>
@@ -154,6 +172,12 @@ const SpacingExamples = () => (
                         <Spacing size="x-large"
     type="inside-horizontal">
                             <div className="doc-c-bg-white">x-large</div>
+                        </Spacing>
+                    </div>
+                    <div className="x-large doc-c-bg-grey-box">
+                        <Spacing size="xx-large"
+    type="inside-horizontal">
+                            <div className="doc-c-bg-white">xx-large</div>
                         </Spacing>
                     </div>
                 </div>
@@ -195,6 +219,12 @@ const SpacingExamples = () => (
                         </Spacing>
                     </div>
                     <div className="doc-c-bg-grey-box">
+                        <Spacing size="semi"
+    type="inside-vertical">
+                            <div className="doc-c-bg-white">semi</div>
+                        </Spacing>
+                    </div>
+                    <div className="doc-c-bg-grey-box">
                         <Spacing size="large"
     type="inside-vertical">
                             <div className="doc-c-bg-white">large</div>
@@ -204,6 +234,12 @@ const SpacingExamples = () => (
                         <Spacing size="x-large"
     type="inside-vertical">
                             <div className="doc-c-bg-white">x-large</div>
+                        </Spacing>
+                    </div>
+                    <div className="x-large doc-c-bg-grey-box">
+                        <Spacing size="xx-large"
+    type="inside-vertical">
+                            <div className="doc-c-bg-white">xx-large</div>
                         </Spacing>
                     </div>
                 </div>
@@ -263,6 +299,18 @@ const SpacingExamples = () => (
                             base
                         </div>
                     </Spacing>
+                    <Spacing size="semi"
+    type="outside">
+                        <div className="doc-c-bg-grey-box">
+                            semi
+                        </div>
+                    </Spacing>
+                    <Spacing size="semi"
+    type="outside">
+                        <div className="doc-c-bg-grey-box">
+                            semi
+                        </div>
+                    </Spacing>
                     <Spacing size="large"
     type="outside">
                         <div className="doc-c-bg-grey-box">
@@ -277,14 +325,26 @@ const SpacingExamples = () => (
                     </Spacing>
                     <Spacing size="x-large"
     type="outside">
-                        <div className="x-large doc-c-bg-grey-box">
+                        <div className="doc-c-bg-grey-box">
                             x-large
                         </div>
                     </Spacing>
                     <Spacing size="x-large"
     type="outside">
-                        <div className="x-large doc-c-bg-grey-box">
+                        <div className="doc-c-bg-grey-box">
                             x-large
+                        </div>
+                    </Spacing>
+                    <Spacing size="xx-large"
+    type="outside">
+                        <div className="doc-c-bg-grey-box">
+                            xx-large
+                        </div>
+                    </Spacing>
+                    <Spacing size="xx-large"
+    type="outside">
+                        <div className="doc-c-bg-grey-box">
+                            xx-large
                         </div>
                     </Spacing>
                 </div>
@@ -322,6 +382,7 @@ const SpacingExamples = () => (
                             children tiny spacing
                         </div>
                     </Spacing>
+
                     <h3 className="doc-h3">Small</h3>
                     <Spacing size="small"
     type="children">
@@ -335,6 +396,7 @@ const SpacingExamples = () => (
                             children small spacing
                         </div>
                     </Spacing>
+
                     <h3 className="doc-h3">Base</h3>
                     <Spacing size="base"
     type="children">
@@ -348,6 +410,21 @@ const SpacingExamples = () => (
                             children base spacing
                         </div>
                     </Spacing>
+
+                    <h3 className="doc-h3">Semi</h3>
+                    <Spacing size="semi"
+    type="children">
+                        <div className="doc-c-bg-grey-box">
+                            children semi spacing
+                        </div>
+                        <div className="doc-c-bg-grey-box">
+                            children semi spacing
+                        </div>
+                        <div className="doc-c-bg-grey-box">
+                            children semi spacing
+                        </div>
+                    </Spacing>
+
                     <h3 className="doc-h3">Large</h3>
                     <Spacing size="large"
     type="children">
@@ -361,6 +438,7 @@ const SpacingExamples = () => (
                             children large spacing
                         </div>
                     </Spacing>
+
                     <h3 className="doc-h3">Extra large</h3>
                     <Spacing size="x-large"
     type="children">
@@ -372,6 +450,20 @@ const SpacingExamples = () => (
                         </div>
                         <div className="doc-c-bg-grey-box">
                             children x-large spacing
+                        </div>
+                    </Spacing>
+
+                    <h3 className="doc-h3">Extra extra large</h3>
+                    <Spacing size="xx-large"
+    type="children">
+                        <div className="doc-c-bg-grey-box">
+                            children xx-large spacing
+                        </div>
+                        <div className="doc-c-bg-grey-box">
+                            children xx-large spacing
+                        </div>
+                        <div className="doc-c-bg-grey-box">
+                            children xx-large spacing
                         </div>
                     </Spacing>
                 </div>
