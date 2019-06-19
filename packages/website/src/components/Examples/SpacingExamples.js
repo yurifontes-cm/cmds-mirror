@@ -36,7 +36,7 @@ const SpacingExamples = () => (
                         <li><code>tiny</code></li>
                         <li><code>small</code></li>
                         <li><code>base</code></li>
-                        <li><code>semi</code></li>
+                        <li><code>medium</code></li>
                         <li><code>large</code></li>
                         <li><code>x-large</code></li>
                         <li><code>xx-large</code></li>
@@ -99,8 +99,8 @@ const SpacingExamples = () => (
                         </Spacing>
                     </div>
                     <div className="doc-c-bg-grey-box">
-                        <Spacing size="semi">
-                            <div className="doc-c-bg-white">semi</div>
+                        <Spacing size="medium">
+                            <div className="doc-c-bg-white">medium</div>
                         </Spacing>
                     </div>
                     <div className="doc-c-bg-grey-box">
@@ -157,9 +157,9 @@ const SpacingExamples = () => (
                         </Spacing>
                     </div>
                     <div className="doc-c-bg-grey-box">
-                        <Spacing size="semi"
+                        <Spacing size="medium"
     type="inside-horizontal">
-                            <div className="doc-c-bg-white">semi</div>
+                            <div className="doc-c-bg-white">medium</div>
                         </Spacing>
                     </div>
                     <div className="doc-c-bg-grey-box">
@@ -219,9 +219,9 @@ const SpacingExamples = () => (
                         </Spacing>
                     </div>
                     <div className="doc-c-bg-grey-box">
-                        <Spacing size="semi"
+                        <Spacing size="medium"
     type="inside-vertical">
-                            <div className="doc-c-bg-white">semi</div>
+                            <div className="doc-c-bg-white">medium</div>
                         </Spacing>
                     </div>
                     <div className="doc-c-bg-grey-box">
@@ -299,16 +299,16 @@ const SpacingExamples = () => (
                             base
                         </div>
                     </Spacing>
-                    <Spacing size="semi"
+                    <Spacing size="medium"
     type="outside">
                         <div className="doc-c-bg-grey-box">
-                            semi
+                            medium
                         </div>
                     </Spacing>
-                    <Spacing size="semi"
+                    <Spacing size="medium"
     type="outside">
                         <div className="doc-c-bg-grey-box">
-                            semi
+                            medium
                         </div>
                     </Spacing>
                     <Spacing size="large"
@@ -411,17 +411,17 @@ const SpacingExamples = () => (
                         </div>
                     </Spacing>
 
-                    <h3 className="doc-h3">Semi</h3>
-                    <Spacing size="semi"
+                    <h3 className="doc-h3">medium</h3>
+                    <Spacing size="medium"
     type="children">
                         <div className="doc-c-bg-grey-box">
-                            children semi spacing
+                            children medium spacing
                         </div>
                         <div className="doc-c-bg-grey-box">
-                            children semi spacing
+                            children medium spacing
                         </div>
                         <div className="doc-c-bg-grey-box">
-                            children semi spacing
+                            children medium spacing
                         </div>
                     </Spacing>
 
