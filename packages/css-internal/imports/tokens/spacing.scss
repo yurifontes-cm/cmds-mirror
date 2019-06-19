@@ -42,6 +42,9 @@ $cmds-g-spacing-6x-large: 96;
 
 $cmds-g-space-tiny: 8;
 $cmds-g-space-small: 16;
-$cmds-g-space-base: 24;
+$cmds-g-space-regular: 24;
+$cmds-g-space-base: $cmds-g-space-regular;
+$cmds-g-space-medium: 32;
 $cmds-g-space-large: 48;
 $cmds-g-space-x-large: 64;
+$cmds-g-space-xx-large: 96;

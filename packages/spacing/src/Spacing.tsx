@@ -18,7 +18,7 @@ class Spacing extends PureComponent<Props> {
         /**
          * Size of spacing. There are five available options.
          */
-        size: PropTypes.oneOf(['tiny', 'small', 'base', 'large', 'x-large']),
+        size: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'large', 'x-large', 'xx-large']),
         /**
          * Specifies if spacing is applied inside or outside of content, or use `children` to apply outside spacing to the children.
          * `outside` only applies to the bottom of the content itself.
