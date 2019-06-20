@@ -1,3 +1,6 @@
+#### 3.0.4 (20 Jun 2019)
+* Fix: CSS that fails to compile correctly on CMDS website.
+
 #### 3.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
