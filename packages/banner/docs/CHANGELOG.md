@@ -1,3 +1,6 @@
+#### 7.0.6 (20 Jun 2019)
+* Change: Move grid structure to Banner’s own CSS.
+
 #### 7.0.5 (19 Mar 2019)
 * Change: make banner content apply break-word to better handle email addresses.
 
