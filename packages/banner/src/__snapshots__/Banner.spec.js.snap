@@ -1,113 +1,97 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Banner should render 1`] = `
-<Banner
-  appearance="info"
+<div
+  class="cmds-banner cmds-banner--info"
+  role="alert"
 >
   <div
-    className="cmds-banner cmds-banner--info"
-    role="alert"
+    class="cmds-banner__inner"
   >
     <div
-      className="cmds-grid cmds-grid--fluid"
+      class="cmds-banner__icon"
+    >
+      <svg
+        aria-hidden="true"
+        class="cmds-icon cmds-icon--size-28"
+        fill="currentColor"
+        focusable="false"
+        viewBox="0 0 28 28"
+      >
+        <defs>
+          <circle
+            cx="14"
+            cy="14"
+            id="info-a"
+            r="14"
+          />
+          <path
+            d="M10.264 6l-1.89 5.74c-.415 1.094.296 1.231.618 1.094.298-.163.95-.525 1.312-1.026l.696.365C10.134 13.531 8.697 14 7.551 14c-2.37 0-1.057-2.26-1.057-2.26L7.82 7.344S6.12 7.034 6 7.04V6h4.264zM9 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"
+            id="info-c"
+          />
+        </defs>
+        <g
+          fill="none"
+          fill-rule="evenodd"
+        >
+          <mask
+            fill="#fff"
+            id="info-b"
+          >
+            <use
+              href="#info-a"
+            />
+          </mask>
+          <circle
+            cx="14"
+            cy="14"
+            r="13"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <g
+            mask="url(#info-b)"
+          >
+            <g
+              transform="translate(6 6)"
+            >
+              <mask
+                fill="#fff"
+                id="info-d"
+              >
+                <use
+                  href="#info-c"
+                />
+              </mask>
+              <use
+                fill="#434D5D"
+                fill-rule="nonzero"
+                href="#c"
+              />
+              <g
+                mask="url(#info-d)"
+              >
+                <path
+                  d="M0 0h16v16H0z"
+                  fill="currentColor"
+                />
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div
+      class="cmds-banner__content cmds-g-break-word"
     >
       <div
-        className="cmds-banner__icon"
+        class="cmds-banner__text"
       >
-        <_
-          isActive={true}
-          size="28"
-        >
-          <u
-            color="currentColor"
-            isActive={true}
-            size="28"
-            viewBox="0 0 28 28"
-          >
-            <svg
-              aria-hidden="true"
-              className="cmds-icon cmds-icon--size-28"
-              fill="currentColor"
-              focusable="false"
-              viewBox="0 0 28 28"
-            >
-              <defs>
-                <circle
-                  cx="14"
-                  cy="14"
-                  id="info-a"
-                  r="14"
-                />
-                <path
-                  d="M10.264 6l-1.89 5.74c-.415 1.094.296 1.231.618 1.094.298-.163.95-.525 1.312-1.026l.696.365C10.134 13.531 8.697 14 7.551 14c-2.37 0-1.057-2.26-1.057-2.26L7.82 7.344S6.12 7.034 6 7.04V6h4.264zM9 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"
-                  id="info-c"
-                />
-              </defs>
-              <g
-                fill="none"
-                fillRule="evenodd"
-              >
-                <mask
-                  fill="#fff"
-                  id="info-b"
-                >
-                  <use
-                    xlinkHref="#info-a"
-                  />
-                </mask>
-                <circle
-                  cx="14"
-                  cy="14"
-                  r="13"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-                <g
-                  mask="url(#info-b)"
-                >
-                  <g
-                    transform="translate(6 6)"
-                  >
-                    <mask
-                      fill="#fff"
-                      id="info-d"
-                    >
-                      <use
-                        xlinkHref="#info-c"
-                      />
-                    </mask>
-                    <use
-                      fill="#434D5D"
-                      fillRule="nonzero"
-                      xlinkHref="#c"
-                    />
-                    <g
-                      mask="url(#info-d)"
-                    >
-                      <path
-                        d="M0 0h16v16H0z"
-                        fill="currentColor"
-                      />
-                    </g>
-                  </g>
-                </g>
-              </g>
-            </svg>
-          </u>
-        </_>
-      </div>
-      <div
-        className="cmds-banner__content cmds-g-break-word"
-      >
-        <div
-          className="cmds-banner__text"
-        >
-          <p>
-            Campaign Monitor
-          </p>
-        </div>
+        <p>
+          Campaign Monitor
+        </p>
       </div>
     </div>
   </div>
-</Banner>
+</div>
 `;
