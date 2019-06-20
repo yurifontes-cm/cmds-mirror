@@ -1,10 +1,10 @@
-import {mount} from 'enzyme';
+import {mount, render} from 'enzyme';
 import React from 'react';
 import {Banner} from './Banner';
 
 describe('Banner', () => {
     it('should render', () => {
-        const wrapper = mount(
+        const wrapper = render(
             <Banner>
                 <p>Campaign Monitor</p>
             </Banner>

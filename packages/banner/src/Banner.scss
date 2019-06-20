@@ -54,6 +54,12 @@
     }
 }
 
+.cmds-banner__inner {
+    display: flex;
+    max-width: none;
+    width: 100%;
+}
+
 .cmds-banner__content {
     margin-top: 2px;
     padding-left: rem($cmds-g-spacing-large);

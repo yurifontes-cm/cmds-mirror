@@ -83,7 +83,7 @@ class Banner extends PureComponent<Props, {}> {
 
         return (
             <div className={classList} role="alert">
-                <div className="cmds-grid cmds-grid--fluid">
+                <div className="cmds-banner__inner">
                     {appearance && (
                         <div className="cmds-banner__icon">
                             <AppearanceIcon isActive={true} size="28" />
