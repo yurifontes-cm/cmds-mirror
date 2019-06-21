@@ -1,3 +1,6 @@
+#### 3.0.5 (21 Jun 2019)
+* Fix: rem function in CSS.
+
 #### 3.0.4 (20 Jun 2019)
 * Fix: CSS that fails to compile correctly on CMDS website.
 
