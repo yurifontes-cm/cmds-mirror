@@ -58,7 +58,7 @@
     "@cmds/textarea": "^4.0.3",
     "@cmds/toast": "^3.0.1",
     "@cmds/toggle": "^5.0.0-0",
-    "@cmds/tooltip": "^3.0.4",
+    "@cmds/tooltip": "^3.0.5",
     "@cmds/typeahead": "^4.0.1",
     "postcss-hexrgba": "^1.0.1",
     "prismjs": "^1.14.0",
