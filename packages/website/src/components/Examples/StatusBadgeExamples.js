@@ -1,181 +1,155 @@
 import React from 'react';
 import {StatusBadge} from '@cmds/status-badge';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {Spacing} from '@cmds/spacing';
+import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
 
 const StatusBadgeExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<StatusBadge id="default" />`}
-            id="statusbadge-default"
-            title="Default"
-        >
-            <StatusBadge id="default" />
-        </CodeBlockExample>
+        <Spacing type="children" size="large">
+        <p>See props table for details on all available configurations.</p>
+            <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h">
+                <div className="cmds-grid__item">
+                    <StatusBadge id="default" />
+                </div>
+                <div className="cmds-grid__item">
+                    <StatusBadge
+                        badgeValue={0.0}
+                        id="neutral"
+                    />
+                </div>
+                <div className="cmds-grid__item">
+                    <StatusBadge
+                        id="positive-growth"
+                        result="growth"
+                        status="positive"
+                    />
+                </div>
+                <div className="cmds-grid__item">
+                    <StatusBadge
+                        id="positive-reduction"
+                        result="reduction"
+                        status="positive"
+                    />
+                </div>
+                <div className="cmds-grid__item">
+                    <StatusBadge
+                        badgeValue={16.4}
+                        id="positive-growth-value"
+                        result="growth"
+                        status="positive"
+                    />
+                </div>
+                <div className="cmds-grid__item">
+                    <StatusBadge
+                        badgeValue={32.99}
+                        id="positive-reduction-value"
+                        result="reduction"
+                        status="positive"
+                    />
+                </div>
+                <div className="cmds-grid__item">
+                    <StatusBadge
+                        id="negative-growth"
+                        result="growth"
+                        status="negative"
+                    />
+                </div>
+                <div className="cmds-grid__item">
+                    <StatusBadge
+                        id="negative-reduction"
+                        result="reduction"
+                        status="negative"
+                    />
+                </div>
+                <div className="cmds-grid__item">
+                    <StatusBadge
+                        badgeValue={24.6}
+                        id="negative-growth-value"
+                        result="growth"
+                        status="negative"
+                    />
+                </div>
+                <div className="cmds-grid__item">
+                    <StatusBadge
+                        badgeValue={8.6}
+                        id="negative-reduction-value"
+                        result="reduction"
+                        status="negative"
+                    />
+                </div>
+            </div>
+            <CodeBlock>
+{`<StatusBadge id="default" />
 
-        <CodeBlockExample
-            codeString={`<StatusBadge
+<StatusBadge
     badgeValue={0.0}
     id="neutral"
-/>`}
-            id="statusbadge-neutral"
-            title="Neutral with value"
-        >
-            <StatusBadge
-                badgeValue={0.0}
-                id="neutral"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<StatusBadge
+<StatusBadge
     id="positive-growth"
     result="growth"
     status="positive"
-/>`}
-            id="statusbadge-positive-growth"
-            title="Positive growth"
-        >
-            <StatusBadge
-                id="positive-growth"
-                result="growth"
-                status="positive"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<StatusBadge
+<StatusBadge
     id="positive-reduction"
     result="reduction"
     status="positive"
-/>`}
-            id="statusbadge-positive-reduction"
-            title="Positive reduction"
-        >
-            <StatusBadge
-                id="positive-reduction"
-                result="reduction"
-                status="positive"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<StatusBadge
+<StatusBadge
     badgeValue={16.4}
     id="positive-growth-value"
     result="growth"
     status="positive"
-/>`}
-            id="statusbadge-positive-growth-value"
-            title="Positive with growth value"
-        >
-            <StatusBadge
-                badgeValue={16.4}
-                id="positive-growth-value"
-                result="growth"
-                status="positive"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<StatusBadge
+<StatusBadge
     badgeValue={32.99}
     id="positive-reduction-value"
     result="reduction"
     status="positive"
-/>`}
-            id="statusbadge-positive-reduction-value"
-            title="Positive with reduction value"
-        >
-            <StatusBadge
-                badgeValue={32.99}
-                id="positive-reduction-value"
-                result="reduction"
-                status="positive"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<StatusBadge
+<StatusBadge
     id="negative-growth"
     result="growth"
     status="negative"
-/>`}
-            id="statusbadge-negative-growth"
-            title="Negative growth"
-        >
-            <StatusBadge
-                id="negative-growth"
-                result="growth"
-                status="negative"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<StatusBadge
+<StatusBadge
     id="negative-reduction"
     result="reduction"
     status="negative"
-/>`}
-            id="statusbadge-negative-reduction"
-            title="Negative reduction"
-        >
-            <StatusBadge
-                id="negative-reduction"
-                result="reduction"
-                status="negative"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<StatusBadge
+<StatusBadge
     badgeValue={24.6}
     id="negative-growth-value"
     result="growth"
     status="negative"
-/>`}
-            id="statusbadge-negative-growth-value"
-            title="Negative with growth value"
-        >
-            <StatusBadge
-                badgeValue={24.6}
-                id="negative-growth-value"
-                result="growth"
-                status="negative"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<StatusBadge
-    id="negative-reduction-value"
+<StatusBadge
     badgeValue={8.6}
+    id="negative-reduction-value"
     result="reduction"
     status="negative"
 />`}
-            id="statusbadge-negative-reduction-value"
-            title="Negative with reduction value"
-        >
-            <StatusBadge
-                badgeValue={8.6}
-                id="negative-reduction-value"
-                result="reduction"
-                status="negative"
-            />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<StatusBadge
-    id="custom-tooltip-position"
-    tooltipPosition="top-center"
-/>`}
-            id="statusbadge-tooltip-position"
-            title="Tooltip position specified"
-        >
+            </CodeBlock>
+            <h3 className="doc-h3">Change tooltip position (on empty <code>badgeValue</code> only)</h3>
             <StatusBadge
                 id="custom-tooltip-position"
                 tooltipPosition="top-center"
             />
-        </CodeBlockExample>
-
+            <CodeBlock>
+{`<StatusBadge
+    id="custom-tooltip-position"
+    tooltipPosition="top-center"
+/>`}
+            </CodeBlock>
+        </Spacing>
     </React.Fragment>
 );
 
