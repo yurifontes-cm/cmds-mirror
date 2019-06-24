@@ -34,7 +34,7 @@ class Toggle extends PureComponent<Props> {
         /** A unique identifier for the component. */
         id: PropTypes.string.isRequired,
         /** Adds a label of the toggle button */
-        label: PropTypes.string,
+        label: PropTypes.string.isRequired,
         /** On click event listener for the toggle */
         onClick: PropTypes.func,
         /** On change event listener for the toggle */
