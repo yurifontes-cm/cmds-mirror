@@ -24,7 +24,7 @@ const AgencyLogo = ({logoUrl, siteName}: AgencyLogoProps) => {
     const qualifiedSrc = (logoUrl && logoUrl.startsWith('http')) || !logoUrl ? logoUrl : `${baseUrl}${logoUrl}`;
 
     return (
-        <a className="c-site-logo cmds-header__agency-logo" href="/admin/" rel="home">
+        <a aria-label="home" className="c-site-logo cmds-header__agency-logo" href="/admin/" rel="home">
             {qualifiedSrc ? (
                 <img
                     alt={`${siteName} logo`}
