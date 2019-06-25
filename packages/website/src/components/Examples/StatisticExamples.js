@@ -1,59 +1,48 @@
 import React from 'react';
 import {Statistic} from '@cmds/statistic';
 import {Spacing} from '@cmds/spacing';
+import {Divider} from '@cmds/divider';
 import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
 
 const StatisticExamples = () => (
     <React.Fragment>
         <Spacing type="outside" size="large">
             <Spacing type="children" size="large">
-                <p>The Statistic component displays a percentage by default.</p>
+                <p>The Statistic component displays a percentage by default, which can be turned off to show a whole number value instead.</p>
                 <div className="cmds-grid">
                     <div className="cmds-grid-3">
-                        <div className="cmds-spacing--children-base" style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                            <Statistic
-                                id="type"
-                                label="Type of statistic"
-                            />
-                            <p className="doc-small-text">Default</p>
-                        </div>
+                        <Statistic
+                            id="type"
+                            label="Subscribe rate"
+                        />
                     </div>
                     <div className="cmds-grid-3">
-                        <div className="cmds-spacing--children-base" style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                            <Statistic
-                                id="empty-state"
-                                isEmpty={true}
-                                label="Delivery rate"
-                            />
-                            <p className="doc-small-text">Empty state</p>
-                        </div>
+                        <Statistic
+                            id="empty-state"
+                            isEmpty={true}
+                            label="Delivery rate"
+                        />
                     </div>
                     <div className="cmds-grid-3">
-                        <div className="cmds-spacing--children-base" style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                            <Statistic
-                                id="percentage-value"
-                                label="Delivery rate"
-                                value={34.312}
-                            />
-                            <p className="doc-small-text">Percentage value (default)</p>
-                        </div>
+                        <Statistic
+                            id="percentage-value"
+                            label="Delivery rate"
+                            value={34.312}
+                        />
                     </div>
                     <div className="cmds-grid-3">
-                        <div className="cmds-spacing--children-base" style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                            <Statistic
-                                id="whole-number-value"
-                                isValuePercentage={false}
-                                label="Emails sent"
-                                value={354855.9999}
-                            />
-                            <p className="doc-small-text">Whole number value</p>
-                        </div>
+                        <Statistic
+                            id="whole-number-value"
+                            isValuePercentage={false}
+                            label="Emails sent"
+                            value={354855.9999}
+                        />
                     </div>
                 </div>
                 <CodeBlock>
 {`<Statistic
-    id="type"
-    label="Type of statistic"
+    id="subscribe"
+    label="Subscribe rate"
 />
 
 <Statistic
