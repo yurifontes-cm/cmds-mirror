@@ -1,6 +1,8 @@
-import React from 'react';
+import React, {Component} from 'react';
 import {Tooltip} from '@cmds/tooltip';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {Button} from '@cmds/button';
+import {Spacing} from '@cmds/spacing';
+import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
 
 const tooltipExample = {
     backgroundColor: '#fafafb',
@@ -11,247 +13,166 @@ const tooltipExample = {
     textAlign: 'center',
     width: '25rem',
 };
+
+class TooltipContainer extends Component<Props, State> {
+    constructor(props) {
+        super(props);
+        this.state = {
+            isActive: false
+        };
+    }
+
+    onClick = () => {
+        this.setState((state, props) => ({isActive: !state.isActive}));
+    };
+
+    render() {
+        const {children: render} = this.props;
+        const {isActive} = this.state;
+
+        return render({
+            isActive,
+            onClick: this.onClick
+        });
+    }
+}
+
 /* eslint-disable max-len */
-const TooltipDescription = () => (
-    <React.Fragment>
-        <div className="doc-o-container c-section--description">
-            <p>Hover over the bold text in each area to show the tooltip. All <code>position</code> options can be found in the props table.</p>
-        </div>
-        <CodeBlockExample
-            codeString={`<p>The lead singer of <Tooltip id="weezer-tip">
-    <span>Weezer</span>
-    <span>An American rock band formed in Los Angeles in 1992 🎸</span>
-</Tooltip> is Rivers Cuomo.</p>`}
-            id="tooltip-default"
-            title="Default"
-        >
-            <div style={tooltipExample}>
-                <p>The lead singer of <Tooltip id="weezer-tip">
-                    <strong>Weezer</strong>
-                    <span>An American rock band formed in Los Angeles in 1992 🎸</span>
-                 </Tooltip> is Rivers Cuomo.</p>
+const TooltipExamples = () => (
+    <Spacing type="outside" size="large">
+        <Spacing type="children" size="large">
+            <p>See props table for all available configurations.</p>
+            <div className="cmds-grid" style={{textAlign: 'center'}}>
+                <div className="cmds-grid-3">
+                    <TooltipContainer>
+                        {({isActive, onClick}) => (
+                            <Spacing type="children" size="small">
+                                <Tooltip cssControlled={false} id="toggle-bottom-center" isActive={isActive} isInline={false}>
+                                    <Button onClick={onClick}>Click me</Button>
+                                    <span>Tooltip content should only be about one line in length. It should only contain text.</span>
+                                </Tooltip>
+                                <p className="doc-small-text">bottom-center (default) tooltip</p>
+                            </Spacing>
+                        )}
+                    </TooltipContainer>
+                </div>
+                <div className="cmds-grid-3">
+                    <TooltipContainer>
+                        {({isActive, onClick}) => (
+                            <Spacing type="children" size="small">
+                                <Tooltip cssControlled={false} id="toggle-top-left" isActive={isActive} isInline={false} position="top-left">
+                                    <Button onClick={onClick}>Click me</Button>
+                                    <span>Tooltip content should only be about one line in length. It should only contain text.</span>
+                                </Tooltip>
+                                <p className="doc-small-text">top-left tooltip</p>
+                            </Spacing>
+                        )}
+                    </TooltipContainer>
+                </div>
+                <div className="cmds-grid-3">
+                    <TooltipContainer>
+                        {({isActive, onClick}) => (
+                            <Spacing type="children" size="small">
+                                <Tooltip cssControlled={false} id="toggle-left-middle" isActive={isActive} isInline={false} position="left-middle">
+                                    <Button onClick={onClick}>Click me</Button>
+                                    <span>Tooltip content should only be about one line in length. It should only contain text.</span>
+                                </Tooltip>
+                                <p className="doc-small-text">left-middle tooltip</p>
+                            </Spacing>
+                        )}
+                    </TooltipContainer>
+                </div>
+                <div className="cmds-grid-3">
+                    <TooltipContainer>
+                        {({isActive, onClick}) => (
+                            <Spacing type="children" size="small">
+                                <Tooltip cssControlled={false} id="toggle-right-middle" isActive={isActive} isInline={false} position="right-middle">
+                                    <Button onClick={onClick}>Click me</Button>
+                                    <span>Tooltip content should only be about one line in length. It should only contain text.</span>
+                                </Tooltip>
+                                <p className="doc-small-text">right-middle tooltip</p>
+                            </Spacing>
+                        )}
+                    </TooltipContainer>
+                </div>
             </div>
-        </CodeBlockExample>
-    </React.Fragment>
+            <CodeBlock>
+{`<Tooltip id="first-tooltip-example" isInline={false}>
+    <p>Tooltip trigger text</p>
+    <span>Tooltip text</span>
+</Tooltip>
+
+<Tooltip id="second-tooltip-example" isInline={false} position="top-left">
+    <p>Tooltip trigger text</p>
+    <span>Tooltip text</span>
+</Tooltip>
+
+<Tooltip id="third-tooltip-example" isInline={false} position="left-middle">
+    <p>Tooltip trigger text</p>
+    <span>Tooltip text</span>
+</Tooltip>
+
+<Tooltip id="fourth-tooltip-example" isInline={false} position="right-middle">
+    <p>Tooltip trigger text</p>
+    <span>Tooltip text</span>
+</Tooltip>`}
+            </CodeBlock>
+        </Spacing>
+    </Spacing>
 );
 
-const TooltipPosition = () => (
-    <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Tooltip
-    id="top-left-tip"
-    position="top-left"
->
-    <strong>top-left</strong>
-    <div>Good morning hello! 😸</div>
-</Tooltip>`}
-            id="tooltip-tl-pos"
-            title="Top-left positioning"
-        >
-            <div style={tooltipExample}>
-                <Tooltip
-                    id="top-left-tip"
-                    position="top-left"
-                >
-                    <strong>top-left</strong>
-                    <div>Good morning hello! 😸</div>
-                </Tooltip>
+const TooltipInline = () => (
+    <Spacing type="outside" size="large">
+        <h3 class="doc-h3">Inline (default)</h3>
+        <Spacing type="children">
+            <div className="cmds-grid">
+                <p>Hello, why not <Tooltip id="inline-tip">
+                    <strong>hover over this text</strong>
+                    <div>💡 Tip: Don’t use a new line when inserting a tooltip you want to display inline.</div>
+                </Tooltip>?</p>
             </div>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Tooltip
-    id="bottom-right-tip"
-    isInline={false}
-    position="bottom-right"
->
-    <strong>bottom-right</strong>
-    <div>Woah, can you see me? 😅</div>
-</Tooltip>`}
-            id="tooltip-br-pos"
-            title="Bottom-right positioning"
-        >
-            <div style={tooltipExample}>
-                <Tooltip id="bottom-right-tip"
-                    isInline={false}
-                    position="bottom-right">
-                    <strong>bottom-right</strong>
-                    <div>Woah, can you see me? 😅</div>
-                </Tooltip>
-            </div>
-        </CodeBlockExample>
-    </React.Fragment>
+            <CodeBlock>
+{`<p>Hello, why not <Tooltip id="inline-tip">
+    <strong>hover over this text</strong>
+    <div>💡 Tip: Don’t use a new line when inserting a tooltip you want to display inline.</div>
+</Tooltip>?</p>`}
+            </CodeBlock>
+        </Spacing>
+    </Spacing>
 );
 
-const TooltipStyles = () => (
+const TooltipVisible = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Tooltip
+        <h3 class="doc-h3">Always visible</h3>
+        <Spacing type="children">
+            <div className="cmds-grid">
+                <Tooltip id="default-tip"
+                    cssControlled={false}
+                    isActive={true}
+                    position="right-middle">
+                    <strong>Island in the Sun</strong>
+                    <div>🏝 Tooltips should only contain text (and maybe emoji). 🏝</div>
+                </Tooltip>
+            </div>
+            <CodeBlock>
+{`<Tooltip
     id="default-tip"
     cssControlled={false}
     isActive={true}
+    position="right-middle"
 >
     <strong>Island in the Sun</strong>
-    <div>
-        🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝
-    </div>
+    <div>Tooltip text</div>
 </Tooltip>`}
-            id="tooltip-active"
-            title="Always active"
-        >
-            <div style={tooltipExample}>
-                <Tooltip id="default-tip"
-                    cssControlled={false}
-                    isActive={true}>
-                    <strong>Island in the Sun</strong>
-                    <div>🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝 🏝</div>
-                </Tooltip>
-            </div>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Tooltip id="paragraphs-tip">
-    <strong>Island in the Sun</strong>
-    <div>
-        <p>On an island in the sun<br />
-        We’ll be playing and having fun<br />
-        And it makes me feel so fine<br />
-        I can’t control my brain</p>
-        <p>When you’re on a golden sea<br />
-        You don’t need no memory<br />
-        Just a place to call your own<br />
-        As we drift into the zone</p>
-    </div>
-</Tooltip>`}
-            id="tooltip-multiple-paragraphs"
-            title="Multiple paragraphs"
-        >
-            <div style={tooltipExample}>
-                <Tooltip id="paragraphs-tip">
-                    <strong>Island in the Sun</strong>
-                    <div>
-                        <p>
-                            On an island in the sun<br />
-                            We’ll be playing and having fun<br />
-                            And it makes me feel so fine<br />
-                            I can’t control my brain
-                        </p>
-                        <p>
-                            When you’re on a golden sea<br />
-                            You don’t need no memory<br />
-                            Just a place to call your own<br />
-                            As we drift into the zone
-                        </p>
-                    </div>
-                </Tooltip>
-            </div>
-        </CodeBlockExample>
-    </React.Fragment>
-);
-
-const TooltipWidth = () => (
-    <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Tooltip
-    id="width-50-tip"
-    isInline={false}
-    width="50"
->
-    <p><strong>naughty</strong></p>
-    <div>
-        Hi! 🍬🍭🍫
-    </div>
-</Tooltip>`}
-            id="tooltip-width-50"
-            title="Width 50px"
-        >
-            <div style={tooltipExample}>
-                <Tooltip id="width-50-tip"
-                    isInline={false}
-                    width="50">
-                    <p>
-                        <strong>naughty</strong>
-                    </p>
-                    <div>Hi! 🍬🍭🍫</div>
-                </Tooltip>
-            </div>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Tooltip
-    id="width-450-tip"
-    isInline={false}
-    width="450"
->
-    <p><strong>Neil Gaiman</strong></p>
-    <div>
-        <p>Coraline discovered the door a little while after they moved into the house.</p>
-        <p>It was a very old house -- it had an attic under the roof and a cellar under the ground and an overgrown garden with huge old trees in it.</p>
-        <p>Coraline’s family didn’t own all of the house, it was too big for that. Instead they owned part of it.</p>
-        <p>There were other people who lived in the old house.</p>
-    </div>
-</Tooltip>`}
-            id="tooltip-width-450"
-            title="Width 450px"
-        >
-            <div style={tooltipExample}>
-                <Tooltip id="width-450-tip"
-                    isInline={false}
-                    width="450">
-                    <p>
-                        <strong>Neil Gaiman</strong>
-                    </p>
-                    <div>
-                        <p>Coraline discovered the door a little while after they moved into the house.</p>
-                        <p>
-                            It was a very old house -- it had an attic under the roof and a cellar under the ground and an overgrown garden
-                            with huge old trees in it.
-                        </p>
-                        <p>Coraline’s family didn’t own all of the house, it was too big for that. Instead they owned part of it.</p>
-                        <p>There were other people who lived in the old house.</p>
-                    </div>
-                </Tooltip>
-            </div>
-        </CodeBlockExample>
-    </React.Fragment>
-);
-
-const TooltipOffset = () => (
-    <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Tooltip
-    id="info-tip"
-    isActive={true}
-    offset={-9}
-    position="bottom-left"
->
-    <strong>ℹ️</strong>
-    <div>that is some tiny tooltip trigger text</div>
-</Tooltip>`}
-            id="tooltip-offset"
-            title="Offset"
-        >
-            <div style={tooltipExample}>
-                <Tooltip
-                    id="star-tip"
-                    isActive={true}
-                    offset={-9}
-                    position="bottom-left"
-                >
-                    <strong>ℹ️</strong>
-                    <div>that is some tiny tooltip trigger text</div>
-                </Tooltip>
-            </div>
-        </CodeBlockExample>
+            </CodeBlock>
+        </Spacing>
     </React.Fragment>
 );
 
 export const ToolTipExamples = () => (
     <React.Fragment>
-        <TooltipDescription />
-        <TooltipPosition />
-        <TooltipStyles />
-        <TooltipWidth />
-        <TooltipOffset />
+        <TooltipExamples />
+        <TooltipInline />
+        <TooltipVisible />
     </React.Fragment>
 );

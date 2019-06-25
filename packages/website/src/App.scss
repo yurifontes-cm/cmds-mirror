@@ -340,6 +340,11 @@ p {
     }
 }
 
+.doc-small-text {
+    color: $cmds-g-color-grey;
+    font-size: rem($cmds-g-font-size-small);
+}
+
 /**
  * Components
  */
