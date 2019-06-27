@@ -1,101 +1,35 @@
 import React from 'react';
 import {DropMenu, Item} from '@cmds/drop-menu';
-import {CodeBlockExample} from '~components/CodeBlock';
-
-const ExampleExcerpt = (`<div>
-    <DropMenu
-        id="menu-1"
-        onChange={selected => {
-            document.querySelector('#result-1').innerHTML = selected;
-        }}
-        position="bottom-left"
-        trigger={<button>...</button>}
-    >
-        <Item>Duplicate</Item>
-        <Item>Delete</Item>
-    </DropMenu>
-    <div
-        id="result-1"
-        style={{
-            width: 150,
-            borderRadius: 3,
-            border: '1px solid #ddd',
-            textAlign: 'center',
-            padding: 4,
-            margin: '25px 0'
-        }}
-    >
-        Click above
-    </div>
-    <DropMenu
-        id="menu-2"
-        onChange={selected => {
-            document.querySelector('#result-2').innerHTML = selected;
-        }}
-        position="bottom-right"
-        trigger={<button>...</button>}
-    >
-        <Item>Coffee</Item>
-        <Item>Donuts</Item>
-        <Item>Pizza</Item>
-        <Item>Cupcakes</Item>
-        <Item>Bear tartare</Item>
-        <Item>Stringy loins</Item>
-    </DropMenu>
-    <div
-        id="result-2"
-        style={{
-            width: 150,
-            borderRadius: 3,
-            border: '1px solid #ddd',
-            textAlign: 'center',
-            padding: 4,
-            margin: '25px 0'
-        }}
-    >
-        Click above
-    </div>
-</div>`);
+import {Button} from '@cmds/button';
+import {CaretIcon} from '@cmds/icon';
+import {CodeBlock} from '~components/CodeBlock';
 
 const DropMenuExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`${ExampleExcerpt}`}
-            id="editinline-default"
-            title="Default"
-        >
-            <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        <p>Click on the carets to show the DropMenu.</p>
+        <div className="cmds-grid">
+            <div className="cmds-grid-3">
                 <DropMenu
                     id="menu-1"
                     onChange={selected => {
                         document.querySelector('#result-1').innerHTML = selected;
                     }}
                     position="bottom-left"
-                    trigger={<button>...</button>}
+                    trigger={<Button appearance="none" isIconOnly={true}><CaretIcon size="32" /></Button>}
                 >
                     <Item>Duplicate</Item>
                     <Item>Delete</Item>
                 </DropMenu>
-                <div
-                    id="result-1"
-                    style={{
-                        width: 150,
-                        borderRadius: 3,
-                        border: '1px solid #ddd',
-                        textAlign: 'center',
-                        padding: 4,
-                        margin: '25px 0',
-                    }}
-                >
-                    Click above
-                </div>
+                <p className="doc-small-text">bottom-left position</p>
+            </div>
+            <div className="cmds-grid-3">
                 <DropMenu
                     id="menu-2"
                     onChange={selected => {
                         document.querySelector('#result-2').innerHTML = selected;
                     }}
                     position="bottom-right"
-                    trigger={<button>...</button>}
+                    trigger={<Button appearance="none" isIconOnly={true}><CaretIcon size="32" /></Button>}
                 >
                     <Item>Coffee</Item>
                     <Item>Donuts</Item>
@@ -104,21 +38,39 @@ const DropMenuExamples = () => (
                     <Item>Bear tartare</Item>
                     <Item>Stringy loins</Item>
                 </DropMenu>
-                <div
-                    id="result-2"
-                    style={{
-                        width: 150,
-                        borderRadius: 3,
-                        border: '1px solid #ddd',
-                        textAlign: 'center',
-                        padding: 4,
-                        margin: '25px 0',
-                    }}
-                >
-                    Click above
-                </div>
+                <p className="doc-small-text">bottom-right position</p>
             </div>
-        </CodeBlockExample>
+        </div>
+        <CodeBlock>
+{`<DropMenu
+    id="menu-1"
+    onChange={selected => {
+        document.querySelector('#result-1').innerHTML = selected;
+    }}
+    position="bottom-left"
+    trigger={<Button appearance="none" isIconOnly={true}><CaretIcon size="32" /></Button>}
+>
+    <Item>Duplicate</Item>
+    <Item>Delete</Item>
+</DropMenu>
+
+<DropMenu
+    id="menu-2"
+    onChange={selected => {
+        document.querySelector('#result-2').innerHTML = selected;
+    }}
+    position="bottom-right"
+    trigger={<Button appearance="none" isIconOnly={true}><CaretIcon size="32" /></Button>}
+>
+    <Item>Coffee</Item>
+    <Item>Donuts</Item>
+    <Item>Pizza</Item>
+    <Item>Cupcakes</Item>
+    <Item>Bear tartare</Item>
+    <Item>Stringy loins</Item>
+</DropMenu>
+`}
+        </CodeBlock>
     </React.Fragment>
 );
 
