@@ -1,18 +1,15 @@
 import React from 'react';
 import {Divider} from '@cmds/divider';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {CodeBlock} from '~components/CodeBlock';
 
 const DividerExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Divider />`}
-            id="divider-default"
-            title="Default"
-        >
-            Below this is a divider
-            <Divider />
-            Above this is a divider
-        </CodeBlockExample>
+        Below this is a divider. The default size for a Divider is <code>2x-large</code>.
+        <Divider />
+        Above this is a divider.
+        <CodeBlock>
+{`<Divider />`}
+        </CodeBlock>
     </React.Fragment>
 );
 
