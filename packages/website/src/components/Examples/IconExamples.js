@@ -155,6 +155,12 @@ const IconVarieties = () => (
                             <p className="doc-small-text">SearchIcon</p>
                         </Spacing>
                     </div>
+                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
+                        <Spacing type="children" size="small">
+                            <TickIcon isActive={true} size="32" />
+                            <p className="doc-small-text">TickIcon</p>
+                        </Spacing>
+                    </div>
                 </div>
                 <CodeBlock>
 {`import React from 'react';
@@ -186,7 +192,8 @@ import {
 <InfoIcon size="32" />
 <RemoveIcon size="32" />
 <ResetIcon size="32" />
-<SearchIcon size="32" />`}
+<SearchIcon size="32" />
+<TickIcon isActive={true} size="32" />`}
                 </CodeBlock>
             </Spacing>
         </Spacing>
