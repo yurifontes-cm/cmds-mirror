@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import {Button} from '@cmds/button';
 import {Spinner} from '@cmds/spinner';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
+import {CodeBlock} from '~components/CodeBlock';
 
 class SpinnerExamples extends PureComponent {
     constructor() {

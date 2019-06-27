@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import {Button} from '@cmds/button';
 import {Modal} from '@cmds/modal';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
+import {CodeBlock} from '~components/CodeBlock';
 
 class ModalExamples extends PureComponent {
     constructor() {

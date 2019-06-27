@@ -2,7 +2,7 @@ import React from 'react';
 import {Statistic} from '@cmds/statistic';
 import {Spacing} from '@cmds/spacing';
 import {Divider} from '@cmds/divider';
-import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
+import {CodeBlock} from '~components/CodeBlock';
 
 const StatisticExamples = () => (
     <React.Fragment>

@@ -1,7 +1,7 @@
 import React from 'react';
 import {Tabs, Tab} from '@cmds/tabs';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
+import {CodeBlock} from '~components/CodeBlock';
 
 const TabsExamples = () => (
     <React.Fragment>

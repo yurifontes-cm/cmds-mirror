@@ -1,7 +1,7 @@
 import React, {PureComponent} from 'react';
 import {Progress} from '@cmds/progress';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
+import {CodeBlock} from '~components/CodeBlock';
 
 import styled from 'styled-components';
 

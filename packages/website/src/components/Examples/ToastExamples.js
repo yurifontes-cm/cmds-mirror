@@ -1,7 +1,7 @@
 import React from 'react';
 import {Toast} from '@cmds/toast';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
+import {CodeBlock} from '~components/CodeBlock';
 
 const ToastExamples = () => (
     <React.Fragment>

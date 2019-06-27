@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {Radio} from '@cmds/radio';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
+import {CodeBlock} from '~components/CodeBlock';
 
 class StateContainer extends Component {
     constructor() {
