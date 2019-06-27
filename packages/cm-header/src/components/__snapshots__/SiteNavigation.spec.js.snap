@@ -28,6 +28,7 @@ exports[`Navigation should render direct correctly 1`] = `
       <li>
         <DirectLogo>
           <a
+            aria-label="home"
             className="cmds-header__direct-logo"
             href="/"
             rel="home"
@@ -175,6 +176,7 @@ exports[`Navigation should render permissions correctly 1`] = `
       <li>
         <DirectLogo>
           <a
+            aria-label="home"
             className="cmds-header__direct-logo"
             href="/"
             rel="home"
