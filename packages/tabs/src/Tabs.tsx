@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import './Tabs.scss';
 
 interface Props {
-    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
+    children: React.ReactNode | React.ReactNode[];
     label: string;
     onSelect?: (index: number) => void;
 }

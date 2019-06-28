@@ -4,7 +4,7 @@ import React, {PureComponent} from 'react';
 
 interface Props {
     className?: string;
-    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
+    children: React.ReactNode | React.ReactNode[];
     textAlign: string;
     verticalAlign: string;
 }

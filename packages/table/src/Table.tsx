@@ -4,7 +4,7 @@ import React, {PureComponent} from 'react';
 import './Table.scss';
 
 interface Props {
-    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
+    children: React.ReactNode | React.ReactNode[];
     className?: string;
 }
 

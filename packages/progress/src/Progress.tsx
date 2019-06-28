@@ -9,7 +9,7 @@ const reversePercent = (percent: number): number => {
 
 interface Props {
     appearance: 'line' | 'line-top';
-    children?: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
+    children?: React.ReactNode | React.ReactNode[];
     className?: string;
     color: 'green';
     percent: number;

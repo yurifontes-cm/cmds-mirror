@@ -4,7 +4,7 @@ import React, {PureComponent} from 'react';
 import './Lozenge.scss';
 
 interface Props {
-    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[] | string;
+    children: React.ReactNode | React.ReactNode[];
     className?: string;
 }
 

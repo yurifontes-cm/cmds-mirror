@@ -3,7 +3,7 @@ import React, {PureComponent} from 'react';
 
 interface Props {
     className?: string;
-    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
+    children: React.ReactNode | React.ReactNode[];
     id: string;
     supplementaryText?: string;
     title: string;

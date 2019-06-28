@@ -9,7 +9,7 @@ const I18N = {
 };
 
 interface Props {
-    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
+    children: React.ReactNode | React.ReactNode[];
 }
 
 /**

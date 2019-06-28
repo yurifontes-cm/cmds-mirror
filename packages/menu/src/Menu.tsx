@@ -4,7 +4,7 @@ import './Menu.scss';
 
 interface Props {
     ariaLabel?: string;
-    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
+    children: React.ReactNode | React.ReactNode[];
 }
 
 /**
