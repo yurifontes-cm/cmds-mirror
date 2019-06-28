@@ -1,7 +1,8 @@
 import React, {Component} from 'react';
 import {Button} from '@cmds/button';
+import {Spacing} from '@cmds/spacing';
 import {ArrowRightIcon, CloseCircleIcon} from '@cmds/icon';
-import {CodeBlockExample} from '../CodeBlock';
+import {CodeBlock, CodeBlockExample} from '../CodeBlock';
 
 class StateContainer extends Component {
     constructor() {
@@ -34,170 +35,235 @@ class StateContainer extends Component {
 
 const ButtonExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Button id="send-campaign">Send campaign</Button>`}
-            id="button-default"
-            title="Default"
-        >
-            <Button id="send-campaign">Send campaign</Button>
-        </CodeBlockExample>
+        <Spacing type="inside-vertical" size="small">
+            <Spacing type="children" size="large">
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children">
+                            <Button id="send-campaign">Send campaign</Button>
+                            <p className="doc-small-text">Primary (default) button</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children">
+                            <Button
+                                appearance="secondary"
+                                id="send-test-campaign"
+                            >
+                                Send a test campaign
+                            </Button>
+                            <p className="doc-small-text">Secondary button</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children">
+                            <Button
+                                appearance="danger"
+                                id="delete-campaign"
+                            >
+                                Delete this campaign
+                            </Button>
+                            <p className="doc-small-text">Danger button</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children">
+                            <Button
+                                appearance="primary"
+                                id="define-recipients"
+                            >
+                                Define recipients
+                                <ArrowRightIcon />
+                            </Button>
+                            <p className="doc-small-text">Button with icon</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children" size="small">
+                            <Button
+                                appearance="none"
+                                id="dismiss"
+                                isIconOnly="true"
+                            >
+                                <CloseCircleIcon size="32" />
+                            </Button>
+                            <p className="doc-small-text">Icon button</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <CodeBlock>
+{`<Button id="send-campaign">Send campaign</Button>
 
-        <CodeBlockExample
-            codeString={`<Button
-    appearance="primary"
-    id="preview-email"
->
-    Preview email
-</Button>`}
-            id="button-primary"
-            title="Primary"
-        >
-            <Button
-                appearance="primary"
-                id="preview-email"
-            >
-                Preview email
-            </Button>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Button
+<Button
     appearance="secondary"
     id="send-test-campaign"
 >
     Send a test campaign
-</Button>`}
-            id="button-secondary"
-            title="Secondary"
-        >
-            <Button
-                appearance="secondary"
-                id="send-test-campaign"
-            >
-                Send a test campaign
-            </Button>
-        </CodeBlockExample>
+</Button>
 
-        <CodeBlockExample
-            codeString={`<Button
+<Button
     appearance="danger"
     id="delete-campaign"
 >
     Delete this campaign
-</Button>`}
-            id="button-warning"
-            title="Danger"
-        >
-            <Button
-                appearance="danger"
-                id="delete-campaign"
-            >
-                Delete this campaign
-            </Button>
-        </CodeBlockExample>
+</Button>
 
-        <CodeBlockExample
-            codeString={`<Button
-    href="http://campaignmonitor.com"
-    id="duplicate-campaign"
-    isDisabled={true}
->
-    Duplicate campaign
-</Button>`}
-            id="button-disabled"
-            title="Disabled"
-        >
-            <Button
-                href="http://campaignmonitor.com"
-                id="duplicate-campaign"
-                isDisabled={true}
-            >
-                Duplicate campaign
-            </Button>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Button
-    appearance="primary"
-    href="http://campaignmonitor.com"
-    id="campaign-monitor"
->
-    Campaign Monitor
-</Button>`}
-            id="button-link"
-            title="With link"
-        >
-            <Button
-                appearance="primary"
-                href="http://campaignmonitor.com"
-                id="campaign-monitor"
-            >
-                Campaign Monitor
-            </Button>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Button
-    appearance="primary"
-    href="http://campaignmonitor.com"
-    id="campaign-monitor-link"
-    target="_blank"
->
-    Campaign Monitor
-</Button>`}
-            id="button-link-target"
-            title="With link target"
-        >
-            <Button
-                appearance="primary"
-                href="http://campaignmonitor.com"
-                id="campaign-monitor-link"
-                target="_blank"
-            >
-                Campaign Monitor
-            </Button>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Button
+<Button
     appearance="primary"
     id="define-recipients"
 >
     Define recipients
     <ArrowRightIcon />
-</Button>`}
-            id="button-icon"
-            title="With icon after text"
-        >
-            <Button
-                appearance="primary"
-                id="define-recipients"
-            >
-                Define recipients
-                <ArrowRightIcon />
-            </Button>
-        </CodeBlockExample>
+</Button>
 
-        <CodeBlockExample
-            codeString={`<Button
-    id="save-card"
+<Button
+    appearance="none"
+    id="dismiss"
+    isIconOnly="true"
+>
+    <CloseCircleIcon size="32" />
+</Button>`}
+                </CodeBlock>
+                <h3 className="doc-h3">Sizes</h3>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children">
+                            <Button
+                                id="send-campaign"
+                                size="small"
+                            >Send campaign</Button>
+                            <p className="doc-small-text">Small primary button</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children">
+                            <Button
+                                appearance="secondary"
+                                id="send-test-campaign"
+                                size="small"
+                            >
+                                Send a test campaign
+                            </Button>
+                            <p className="doc-small-text">Small secondary button</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children">
+                            <Button
+                                appearance="danger"
+                                id="delete-campaign"
+                                size="small"
+                            >
+                                Delete this campaign
+                            </Button>
+                            <p className="doc-small-text">Small danger button</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children">
+                            <Button
+                                id="send-campaign-full"
+                                size="full"
+                            >Send campaign</Button>
+                            <p className="doc-small-text">Full size primary button</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <CodeBlock>
+{`<Button
+    id="send-campaign"
+    size="small"
+>
+    Send campaign
+</Button>
+
+<Button
+    appearance="secondary"
+    id="send-test-campaign"
+    size="small"
+>
+    Send a test campaign
+</Button>
+
+<Button
+    appearance="danger"
+    id="delete-campaign"
+    size="small"
+>
+    Delete this campaign
+</Button>
+
+<Button
+    id="send-campaign-full"
+    size="full"
+>
+    Send campaign
+</Button>`}
+                </CodeBlock>
+                <h3 className="doc-h3">Disabled</h3>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children" size="small">
+                            <Button
+                                href="http://campaignmonitor.com"
+                                id="duplicate-campaign"
+                                isDisabled={true}
+                            >
+                                Duplicate campaign
+                            </Button>
+                            <p className="doc-small-text">Disabled button</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children" size="small">
+                            <Button
+                                id="saving-card"
+                                isDisabled={true}
+                                isLoading={true}
+                            >
+                                Saving card
+                            </Button>
+                            <p className="doc-small-text">Disabled with loading state</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children" size="small">
+                            <StateContainer>
+                                {({isLoading, onClick}) => (
+                                    <Button
+                                        id="pay-now"
+                                        isDisabled={isLoading}
+                                        isLoading={isLoading}
+                                        onClick={onClick}
+                                    >
+                                        Pay now
+                                    </Button>
+                                )}
+                            </StateContainer>
+                            <p className="doc-small-text">With disabled loading state on click</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <CodeBlock>
+{`<Button
+    href="http://campaignmonitor.com"
+    id="duplicate-campaign"
+    isDisabled={true}
+>
+    Duplicate campaign
+</Button>
+
+<Button
+    id="saving-card"
+    isDisabled={true}
     isLoading={true}
 >
-    Save card
-</Button>`}
-            id="button-loading"
-            title="With loading state"
-        >
-            <Button
-                id="save-card"
-                isLoading={true}
-            >
-                Save card
-            </Button>
-        </CodeBlockExample>
+    Saving card
+</Button>
 
-        <CodeBlockExample
-            codeString={`<StateContainer>
+<StateContainer>
     {({isLoading, onClick}) => (
         <Button
             id="pay-now"
@@ -209,118 +275,49 @@ const ButtonExamples = () => (
         </Button>
     )}
 </StateContainer>`}
-            id="button-loading-click-disabled"
-            title="With disabled loading state on click"
-        >
-            <StateContainer>
-                {({isLoading, onClick}) => (
-                    <Button
-                        id="pay-now"
-                        isDisabled={isLoading}
-                        isLoading={isLoading}
-                        onClick={onClick}
-                    >
-                        Pay now
-                    </Button>
-                )}
-            </StateContainer>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Button
-    id="saving-card"
-    isDisabled={true}
-    isLoading={true}
->
-    Saving card
-</Button>`}
-            id="button-loading-disabled"
-            title="Disabled with loading state"
-        >
-            <Button
-                id="saving-card"
-                isDisabled={true}
-                isLoading={true}
-            >
-                Saving card
-            </Button>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Button
-    appearance="none"
-    id="dismiss"
-    isIconOnly="true"
->
-    <CloseCircleIcon size="64" />
-</Button>`}
-            id="button-icon-only"
-            title="With icon only"
-        >
-            <Button
-                appearance="none"
-                id="dismiss"
-                isIconOnly="true"
-            >
-                <CloseCircleIcon size="64" />
-            </Button>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Button
+                </CodeBlock>
+                <h3 className="doc-h3">As link</h3>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children" size="small">
+                            <Button
+                                appearance="link"
+                                id="watch-video"
+                            >
+                                Watch video
+                            </Button>
+                            <p className="doc-small-text">Link button</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
+                        <Spacing type="children" size="small">
+                            <Button
+                                appearance="link-secondary"
+                                id="skip-step"
+                            >
+                                Skip this step
+                            </Button>
+                            <p className="doc-small-text">Secondary link button</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <CodeBlock>
+{`<Button
     appearance="link"
     id="watch-video"
 >
     Watch video
-</Button>`}
-            id="button-link-button"
-            title="Link button"
-        >
-            <Button
-                appearance="link"
-                id="watch-video"
-            >
-                Watch video
-            </Button>
-        </CodeBlockExample>
+</Button>
 
-        <CodeBlockExample
-            codeString={`<Button
+<Button
     appearance="link-secondary"
     id="skip-step"
 >
     Skip this step
 </Button>`}
-            id="button-link-button-secondary"
-            title="Link button secondary"
-        >
-            <Button
-                appearance="link-secondary"
-                id="skip-step"
-            >
-                Skip this step
-            </Button>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Button
-    appearance="primary"
-    id="continue-gallery"
-    size="full"
->
-    Continue to gallery
-</Button>`}
-            id="button-full"
-            title="Primary button full size"
-        >
-            <Button
-                appearance="primary"
-                id="continue-gallery"
-                size="full"
-            >
-                Continue to gallery
-            </Button>
-        </CodeBlockExample>
+                </CodeBlock>
+            </Spacing>
+        </Spacing>
     </React.Fragment>
 );
 
