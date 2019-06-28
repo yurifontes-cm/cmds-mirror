@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {ArrowRightIcon, CloseCircleIcon} from '@cmds/icon';
-import {CodeBlock, CodeBlockExample} from '../CodeBlock';
+import {CodeBlock} from '../CodeBlock';
 
 class StateContainer extends Component {
     constructor() {
