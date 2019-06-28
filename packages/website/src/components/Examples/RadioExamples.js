@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {Radio} from '@cmds/radio';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {Spacing} from '@cmds/spacing';
+import {CodeBlock} from '~components/CodeBlock';
 
 class StateContainer extends Component {
     constructor() {
@@ -32,20 +33,25 @@ class StateContainer extends Component {
 
 const RadioExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Radio
-    id="buffalo"
-    label="Buffalo buffalo Buffalo buffalo buffalo buffalo Buffalo buffalo 🐃"
-/>`}
-            id="radio-default"
-            title="Single radio button"
-        >
-            <Radio id="buffalo"
-                label="Buffalo buffalo Buffalo buffalo buffalo buffalo Buffalo buffalo 🐃" />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<form>
+        <Spacing type="inside-vertical">
+            <Spacing type="children" size="large">
+                <h3 className="doc-h3">Radio group</h3>
+                <form>
+                    <Radio id="songs_1"
+                        label="Island in the Sun 🌴"
+                        name="songs" />
+                    <Radio id="songs_2"
+                        label="Video Killed the Radio Star 📼"
+                        name="songs" />
+                    <Radio id="songs_3"
+                        label="Lightning Crashes 🌩"
+                        name="songs" />
+                    <Radio id="songs_4"
+                        label="The Ballad of John and Yoko 🎶"
+                        name="songs" />
+                </form>
+                <CodeBlock>
+{`<form>
     <Radio
         id="songs_1"
         label="Island in the Sun 🌴"
@@ -67,27 +73,44 @@ const RadioExamples = () => (
         name="songs"
     />
 </form>`}
-            id="radio-group"
-            title="Radio group"
-        >
-            <form>
-                <Radio id="songs_1"
-                    label="Island in the Sun 🌴"
-                    name="songs" />
-                <Radio id="songs_2"
-                    label="Video Killed the Radio Star 📼"
-                    name="songs" />
-                <Radio id="songs_3"
-                    label="Lightning Crashes 🌩"
-                    name="songs" />
-                <Radio id="songs_4"
-                    label="The Ballad of John and Yoko 🎶"
-                    name="songs" />
-            </form>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<StateContainer>
+                </CodeBlock>
+                <h3 className="doc-h3">Radio group with pre-selected option</h3>
+                <StateContainer>
+                    {({onCheck, checked}) => (
+                        <form>
+                            <Radio
+                                checked={checked === '1'}
+                                onChange={onCheck('1')}
+                                id="songs-pre-selected_1"
+                                label="Island in the Sun 🌴"
+                                name="songs-pre-selected"
+                            />
+                            <Radio
+                                checked={checked === '2'}
+                                onChange={onCheck('2')}
+                                id="songs-pre-selected_2"
+                                label="Video Killed the Radio Star 📼"
+                                name="songs-pre-selected"
+                            />
+                            <Radio
+                                checked={checked === '3'}
+                                onChange={onCheck('3')}
+                                id="songs-pre-selected_3"
+                                label="Lightning Crashes 🌩"
+                                name="songs-pre-selected"
+                            />
+                            <Radio
+                                checked={checked === '4'}
+                                onChange={onCheck('4')}
+                                id="songs-pre-selected_4"
+                                label="The Ballad of John and Yoko 🎶"
+                                name="songs-pre-selected"
+                            />
+                        </form>
+                    )}
+                </StateContainer>
+                <CodeBlock>
+{`<StateContainer>
     {({onCheck, checked}) => (
         <form>
             <Radio
@@ -121,44 +144,9 @@ const RadioExamples = () => (
         </form>
     )}
 </StateContainer>`}
-            id="radio-group-preselected"
-            title="Radio group with pre-selected option"
-        >
-            <StateContainer>
-                {({onCheck, checked}) => (
-                    <form>
-                        <Radio
-                            checked={checked === '1'}
-                            onChange={onCheck('1')}
-                            id="songs-pre-selected_1"
-                            label="Island in the Sun 🌴"
-                            name="songs-pre-selected"
-                        />
-                        <Radio
-                            checked={checked === '2'}
-                            onChange={onCheck('2')}
-                            id="songs-pre-selected_2"
-                            label="Video Killed the Radio Star 📼"
-                            name="songs-pre-selected"
-                        />
-                        <Radio
-                            checked={checked === '3'}
-                            onChange={onCheck('3')}
-                            id="songs-pre-selected_3"
-                            label="Lightning Crashes 🌩"
-                            name="songs-pre-selected"
-                        />
-                        <Radio
-                            checked={checked === '4'}
-                            onChange={onCheck('4')}
-                            id="songs-pre-selected_4"
-                            label="The Ballad of John and Yoko 🎶"
-                            name="songs-pre-selected"
-                        />
-                    </form>
-                )}
-            </StateContainer>
-        </CodeBlockExample>
+                </CodeBlock>
+            </Spacing>
+        </Spacing>
     </React.Fragment>
 );
 

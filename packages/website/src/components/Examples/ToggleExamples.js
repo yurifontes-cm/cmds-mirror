@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Toggle} from '@cmds/toggle';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {CodeBlock} from '~components/CodeBlock';
 
 class StateContainer extends Component {
     constructor() {
@@ -40,60 +40,89 @@ class StateContainer extends Component {
 
 const ToggleExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Toggle
-    id="toggle1"
+        <Spacing type="children" size="large">
+            <p>The Toggle’s label is required. In the examples below, the label is hidden.</p>
+            <div className="cmds-grid" style={{textAlign: 'center'}}>
+                <div className="cmds-grid-3">
+                    <Spacing type="children" size="small">
+                        <form style={{display: 'flex', justifyContent: 'center'}}>
+                            <Toggle
+                                checked={false}
+                                hideLabel={true}
+                                id="toggle-off"
+                                label="Toggle off"
+                            />
+                        </form>
+                        <p className="doc-small-text">Default “off” state</p>
+                    </Spacing>
+                </div>
+                <div className="cmds-grid-3">
+                    <Spacing type="children" size="small">
+                        <form style={{display: 'flex', justifyContent: 'center'}}>
+                            <Toggle
+                                checked={true}
+                                hideLabel={true}
+                                id="toggle-on"
+                                label="Toggle on"
+                            />
+                        </form>
+                        <p className="doc-small-text">“On” state</p>
+                    </Spacing>
+                </div>
+                <div className="cmds-grid-3">
+                    <Spacing type="children" size="small">
+                        <form style={{display: 'flex', justifyContent: 'center'}}>
+                            <Toggle
+                                hideLabel={true}
+                                id="toggle"
+                                label="Working toggle"
+                                onChange={() => {
+                                    console.log('You clicked the Toggle!');
+                                }}
+                            />
+                        </form>
+                        <p className="doc-small-text">Working example</p>
+                    </Spacing>
+                </div>
+            </div>
+            <CodeBlock>
+{`<Toggle
+    hideLabel={true}
+    id="toggle"
+    label="Working toggle"
     onChange={() => {
-        console.log('woo');
+        console.log('You clicked the Toggle!');
     }}
-    label="Journey"
 />`}
-            id="toggle-default"
-            title="Default"
-        >
-            <form>
-                <Toggle
-                    id="toggle1"
-                    name="journey-switch"
-                    onChange={() => {
-                        console.log('woo');
-                    }}
-                    label="Journey"
-                />
-            </form>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<StateContainer>
-    {({handleClick, isActive}) => (
-        <Toggle
-            checked={isActive}
-            id="toggle2"
-            onClick={handleClick}
-            label="Journey" />
-    )}
-</StateContainer>`}
-            id="toggle-delay"
-            title="Using a click delay"
-        >
+            </CodeBlock>
+            <h3 className="doc-h3">Using a click delay</h3>
+            <p>The following example has its label visible. The Toggle has a timeout on <code>handleClick</code> and will fire five seconds after clicking it.</p>
             <form>
                 <StateContainer>
                     {({handleClick, isActive}) => (
                         <Toggle
                             checked={isActive}
-                            id="toggle2"
-                            name="journey-switch"
+                            id="toggle-timeout"
+                            label="Email notifications for updates"
                             onChange={() => {}}
                             onClick={handleClick}
-                            label="Journey"
                         />
                     )}
                 </StateContainer>
-                <Spacing type="inside-vertical">
-                    This will fire five seconds after clicking (handleClick has a timeout)
-                </Spacing>
             </form>
-        </CodeBlockExample>
+            <CodeBlock>
+{`<StateContainer>
+    {({handleClick, isActive}) => (
+        <Toggle
+            checked={isActive}
+            id="toggle-timeout"
+            label="Email notifications for updates"
+            onClick={handleClick}
+        />
+    )}
+</StateContainer>`}
+            </CodeBlock>
+        </Spacing>
     </React.Fragment>
 );
 

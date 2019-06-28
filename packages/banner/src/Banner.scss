@@ -74,6 +74,10 @@
     .cmds-banner__heading + & {
         margin-top: rem($cmds-g-spacing-x-small);
     }
+
+    p {
+        font-size: 1rem; // to have higher specificity than any legacy/monolith code
+    }
 }
 
 .cmds-banner__close {

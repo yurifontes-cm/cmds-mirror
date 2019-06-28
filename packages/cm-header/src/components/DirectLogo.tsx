@@ -2,7 +2,7 @@ import React from 'react';
 import './direct-logo.scss';
 
 const DirectLogo = () => (
-    <a className="cmds-header__direct-logo" href="/" rel="home">
+    <a aria-label="home" className="cmds-header__direct-logo" href="/" rel="home">
         <svg className="cmds-header__direct-logo-svg" height="14" viewBox="0 0 22 14" width="22" xmlns="http://www.w3.org/2000/svg">
             <g fill="currentColor" fillRule="evenodd">
                 {/* eslint-disable-next-line max-len */}

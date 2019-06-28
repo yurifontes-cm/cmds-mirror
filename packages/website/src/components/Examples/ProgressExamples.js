@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import {Progress} from '@cmds/progress';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {Spacing} from '@cmds/spacing';
+import {CodeBlock} from '~components/CodeBlock';
 
 import styled from 'styled-components';
 
@@ -69,45 +70,24 @@ class ProgressExamples extends PureComponent {
 
         return (
             <React.Fragment>
-                <CodeBlockExample
-                    codeString={`<ProgressInner>
-    <Progress percent={percent}
-        text={text}
-    />
-    <ProgressButton>
-        <button onClick={() => this.updateProgress(false)}>-5</button>
-        <button onClick={() => this.updateProgress(true)}>+5</button>
-    </ProgressButton>
-</ProgressInner>`}
-                    id="progress-default"
-                    title="Default"
-                >
+                <Spacing type="children" size="large">
+                <p>Press the buttons to see the Progress component in action.</p>
                     <ProgressInner>
-                        <Progress percent={percent}
-                            text={text}
-                        />
+                        <Progress percent={percent}>
+                            {text}
+                        </Progress>
                         <ProgressButton>
                             <button onClick={() => this.updateProgress(false)}>-5</button>
                             <button onClick={() => this.updateProgress(true)}>+5</button>
                         </ProgressButton>
                     </ProgressInner>
-                </CodeBlockExample>
-
-                <CodeBlockExample
-                    codeString={`<ProgressInner>
-    <Progress
-        appearance="line-top"
-        percent={percent}
-        text={text}
-    />
-    <ProgressButton>
-        <button onClick={() => this.updateProgress(false)}>-5</button>
-        <button onClick={() => this.updateProgress(true)}>+5</button>
-    </ProgressButton>
-</ProgressInner>`}
-                    id="progress-top-line"
-                    title="Top line"
-                >
+                    <CodeBlock>
+{`<Progress percent={percent}>
+    {text}
+</Progress>`}
+                    </CodeBlock>
+                    <h3 className="doc-h3">Top line</h3>
+                    <p>This configuration places the progress bar at the top of the page. See the top of the page and press the buttons to see it in action.</p>
                     <ProgressInner>
                         <Progress appearance="line-top"
                             percent={percent}
@@ -119,7 +99,14 @@ class ProgressExamples extends PureComponent {
                             <button onClick={() => this.updateProgress(true)}>+5</button>
                         </ProgressButton>
                     </ProgressInner>
-                </CodeBlockExample>
+                    <CodeBlock>
+{`<Progress appearance="line-top"
+    percent={percent}
+    stepMax={totalStep}
+    stepNow={curStep}
+/>`}
+                    </CodeBlock>
+                </Spacing>
             </React.Fragment>
         );
     }
