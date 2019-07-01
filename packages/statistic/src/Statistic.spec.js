@@ -62,20 +62,5 @@ describe('Statistic', () => {
         );
 
         expect(wrapper.find('.cmds-statistic__supplementary-label').text()).toEqual('489 emails');
-    });
-    it('should render with Status badge', () => {
-        const wrapper = mount(
-            <Statistic
-                id="status-badge"
-                isValuePercentage={true}
-                label="Emails sent"
-                statusBadgeResult="reduction"
-                statusBadgeStatus="positive"
-                statusBadgeValue={4}
-                value={21}
-            />
-        );
-
-        expect(wrapper.find('.cmds-status-badge').text()).toEqual('positive change–4.0%');
     })
 });

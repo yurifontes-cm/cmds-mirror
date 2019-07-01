@@ -2,6 +2,7 @@ import React, {Component} from 'react';
 
 import {Statistic} from '../src';
 
+import {StatusBadge} from '@cmds/status-badge';
 
 const defaultStatistic = () => <Statistic id="type" label="Type of statistic" />;
 
@@ -48,74 +49,107 @@ const labelDesc = () => (
 
 const statusBadgePosReduction = () => (
     <Statistic
+        connectRight={
+            <StatusBadge
+                badgeValue={8.49}
+                result="reduction"
+                status="positive"
+            />
+        }
         id="status-badge-positive-reduction"
         isValuePercentage={true}
         label="Emails sent"
-        statusBadgeResult="reduction"
-        statusBadgeStatus="positive"
-        statusBadgeValue={8.49}
         value={13.66}
     />
 );
 
 const statusBadgePosGrowth = () => (
     <Statistic
+        connectRight={
+            <StatusBadge
+                badgeValue={2.76}
+                result="growth"
+                status="positive"
+            />
+        }
         id="status-badge-positive-growth"
         isValuePercentage={true}
         label="Emails sent"
-        statusBadgeResult="growth"
-        statusBadgeStatus="positive"
-        statusBadgeValue={2.76}
         value={98.567}
     />
 );
 
 const statusBadgeNegReduction = () => (
     <Statistic
+        connectRight={
+            <StatusBadge
+                badgeValue={1}
+                result="reduction"
+                status="negative"
+            />
+        }
         id="status-badge-negative-reduction"
         isValuePercentage={true}
         label="Emails sent"
-        statusBadgeResult="reduction"
-        statusBadgeStatus="negative"
-        statusBadgeValue={1}
         value={67}
     />
 );
 
 const statusBadgeNegGrowth = () => (
     <Statistic
+        connectRight={
+            <StatusBadge
+                badgeValue={4}
+                result="growth"
+                status="negative"
+            />
+        }
         id="status-badge-negative-growth"
         isValuePercentage={true}
         label="Emails sent"
-        statusBadgeResult="growth"
-        statusBadgeStatus="negative"
-        statusBadgeValue={4}
         value={21}
     />
 );
 
 const statusBadgeNeutral = () => (
     <Statistic
+        connectRight={
+            <StatusBadge
+                badgeValue={0}
+                status="neutral"
+            />
+        }
         id="status-badge-neutral"
         isValuePercentage={true}
         label="Emails sent"
-        statusBadgeStatus="neutral"
-        statusBadgeValue={0}
         value={89.23}
     />
 );
 
 const statusBadgeEmpty = () => (
-    <Statistic id="status-badge-empty-value" isValuePercentage={true} label="Emails sent" statusBadgeStatus="neutral" />
+    <Statistic
+        connectRight={
+            <StatusBadge
+                status="neutral"
+            />
+        }
+        id="status-badge-empty-value"
+        isValuePercentage={true}
+        label="Emails sent"
+    />
 );
 
 const statusBadgeZero = () => (
     <Statistic
+        connectRight={
+            <StatusBadge
+                badgeValue={0}
+                status="neutral"
+            />
+        }
         id="status-badge-neutral"
         isValuePercentage={true}
         label="Emails sent"
-        statusBadgeStatus="neutral"
-        statusBadgeValue={0}
         value={0}
     />
 );

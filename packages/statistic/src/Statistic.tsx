@@ -2,7 +2,6 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Statistic.scss';
-import {StatusBadge} from '@cmds/status-badge';
 import {Tooltip} from '@cmds/tooltip';
 
 const I18N = {
@@ -14,14 +13,12 @@ const I18N = {
 
 interface Props {
     className?: string;
+    connectRight?: React.ReactNode | React.ReactNode[];
     id: string;
     isEmpty: boolean;
     isValuePercentage: boolean;
     label: string;
     labelDescription?: React.ReactNode;
-    statusBadgeResult?: 'growth' | 'neutral' | 'reduction';
-    statusBadgeStatus?: 'empty' | 'negative' | 'neutral' | 'positive';
-    statusBadgeValue?: number;
     supplementaryLabel?: string;
     supplementaryValue?: number;
     value?: number;
@@ -45,6 +42,10 @@ const formatValue = (value: number, type: boolean) =>
 class Statistic extends PureComponent<Props> {
     static propTypes = {
         /**
+         * Allows you to add a [Status badge](/#/status-badge) that appears to the right of `value`.
+         */
+        connectRight: PropTypes.node,
+        /**
          * A unique identifier for the component.
          */
         id: PropTypes.string.isRequired,
@@ -64,18 +65,6 @@ class Statistic extends PureComponent<Props> {
          * A description of the label, rendered in a [Tooltip](/#/tooltip) component.
          */
         labelDescription: PropTypes.node,
-        /**
-         * What type of result should display on the Status badge.
-         */
-        statusBadgeResult: PropTypes.oneOf(['growth', 'neutral', 'reduction']),
-        /**
-         * What type of change the Status badge result suggests.
-         */
-        statusBadgeStatus: PropTypes.oneOf(['empty', 'negative', 'neutral', 'positive']),
-        /**
-         * A value for the Status badge. Will be rounded up to one decimal place.
-         */
-        statusBadgeValue: PropTypes.number,
         /**
          * A shorter, often past tense, version of the `label`, e.g. **bounced**. Only applicable when `isValuePercentage` is `true`.
          */
@@ -104,14 +93,12 @@ class Statistic extends PureComponent<Props> {
     render() {
         const {
             className,
+            connectRight,
             id,
             isEmpty,
             isValuePercentage,
             label,
             labelDescription,
-            statusBadgeResult,
-            statusBadgeStatus,
-            statusBadgeValue,
             supplementaryLabel,
             supplementaryValue,
             value
@@ -157,9 +144,7 @@ class Statistic extends PureComponent<Props> {
                             </span>
                         )}
                     </span>
-                    {statusBadgeStatus ? (
-                        <StatusBadge badgeValue={statusBadgeValue} id={id} result={statusBadgeResult} status={statusBadgeStatus} />
-                    ) : null}
+                    {connectRight}
                 </div>
                 {Boolean(supplementaryLabel) && isValuePercentage && (
                     <p className="cmds-statistic__supplementary-label">
