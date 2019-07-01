@@ -1,6 +1,6 @@
 {
   "name": "@cmds/activity-gauge",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -18,7 +18,7 @@
     "dist"
   ],
   "category": "data-visualization",
-  "cmds:status": "stable", 
+  "cmds:status": "stable",
   "cmds:component": "activity-gauge",
   "cmds:menuname": "ActivityGauge",
   "webpack:entry": "src/index.ts",
