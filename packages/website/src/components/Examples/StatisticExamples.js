@@ -1,6 +1,6 @@
 import React from 'react';
 import {Statistic} from '@cmds/statistic';
-import {Statistic} from '@cmds/status-badge';
+import {StatusBadge} from '@cmds/status-badge';
 import {Spacing} from '@cmds/spacing';
 import {Divider} from '@cmds/divider';
 import {CodeBlock} from '~components/CodeBlock';
