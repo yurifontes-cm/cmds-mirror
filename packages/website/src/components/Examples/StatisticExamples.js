@@ -1,5 +1,6 @@
 import React from 'react';
 import {Statistic} from '@cmds/statistic';
+import {Statistic} from '@cmds/status-badge';
 import {Spacing} from '@cmds/spacing';
 import {Divider} from '@cmds/divider';
 import {CodeBlock} from '~components/CodeBlock';
@@ -90,82 +91,114 @@ const StatisticExamples = () => (
                 <div className="cmds-grid">
                     <div className="cmds-grid-3">
                         <Statistic
+                            connectRight={
+                                <StatusBadge
+                                    badgeValue={8.49}
+                                    result="reduction"
+                                    status="positive"
+                                />
+                            }
                             id="status-badge-positive-reduction"
                             isValuePercentage={true}
                             label="Emails sent"
-                            statusBadgeResult="reduction"
-                            statusBadgeStatus="positive"
-                            statusBadgeValue={8.49}
                             value={13.66}
                         />
                     </div>
                     <div className="cmds-grid-3">
                         <Statistic
+                            connectRight={
+                                <StatusBadge
+                                    badgeValue={0}
+                                    result="reduction"
+                                    status="negative"
+                                />
+                            }
                             id="status-badge-negative-reduction"
                             isValuePercentage={true}
                             label="Emails sent"
-                            statusBadgeResult="reduction"
-                            statusBadgeStatus="negative"
-                            statusBadgeValue={1}
                             value={67}
                         />
                     </div>
                     <div className="cmds-grid-3">
                         <Statistic
+                            connectRight={
+                                <StatusBadge
+                                    badgeValue={0}
+                                    result="neutral"
+                                    status="neutral"
+                                />
+                            }
                             id="status-badge-neutral"
                             isValuePercentage={true}
                             label="Emails sent"
-                            statusBadgeResult="neutral"
-                            statusBadgeStatus="neutral"
-                            statusBadgeValue={0}
                             value={89.23}
                         />
                     </div>
                     <div className="cmds-grid-3">
                         <Statistic
+                            connectRight={
+                                <StatusBadge
+                                    status="neutral"
+                                />
+                            }
                             id="status-badge-empty-state"
                             isValuePercentage={true}
                             label="Emails sent"
-                            statusBadgeStatus="neutral"
                         />
                     </div>
                 </div>
                 <CodeBlock>
 {`<Statistic
+    connectRight={
+        <StatusBadge
+            badgeValue={8.49}
+            result="reduction"
+            status="positive"
+        />
+    }
     id="status-badge-positive-reduction"
     isValuePercentage={true}
     label="Emails sent"
-    statusBadgeResult="reduction"
-    statusBadgeStatus="positive"
-    statusBadgeValue={8.49}
     value={13.66}
 />
 
 <Statistic
+    connectRight={
+        <StatusBadge
+            badgeValue={0}
+            result="reduction"
+            status="negative"
+        />
+    }
     id="status-badge-negative-reduction"
     isValuePercentage={true}
     label="Emails sent"
-    statusBadgeResult="reduction"
-    statusBadgeStatus="negative"
-    statusBadgeValue={1}
     value={67}
 />
 
 <Statistic
+    connectRight={
+        <StatusBadge
+            badgeValue={0}
+            result="neutral"
+            status="neutral"
+        />
+    }
     id="status-badge-neutral"
     isValuePercentage={true}
     label="Emails sent"
-    statusBadgeResult="neutral"
-    statusBadgeStatus="neutral"
-    statusBadgeValue={0}
     value={89.23}
 />
 
 <Statistic
+    connectRight={
+        <StatusBadge
+            status="neutral"
+        />
+    }
     id="status-badge-empty-state"
     isValuePercentage={true}
     label="Emails sent"
-    statusBadgeStatus="neutral"
 />`}
                 </CodeBlock>
             </Spacing>

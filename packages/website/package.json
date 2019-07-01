@@ -51,7 +51,7 @@
     "@cmds/skeleton-loader": "^3.0.0",
     "@cmds/spacing": "^1.2.0",
     "@cmds/spinner": "^3.0.1",
-    "@cmds/statistic": "^3.0.1",
+    "@cmds/statistic": "^4.0.0",
     "@cmds/status-badge": "^4.0.1",
     "@cmds/table": "^3.0.1",
     "@cmds/tabs": "^1.0.1",

@@ -1,3 +1,6 @@
+#### 4.0.0 (1 Jul 2019)
+* Add: `connectRight` prop to add a Status badge that appears to the right of `value`.
+
 #### 3.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
