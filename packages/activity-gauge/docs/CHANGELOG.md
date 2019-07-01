@@ -1,3 +1,6 @@
+#### 3.0.2 (1 Jul 2019)
+* Fix: Update `z-index` values so component renders correctly.
+
 #### 3.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
