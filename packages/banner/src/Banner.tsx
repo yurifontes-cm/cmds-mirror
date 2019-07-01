@@ -95,7 +95,7 @@ class Banner extends PureComponent<Props, {}> {
                     </div>
                 </div>
                 {callBackFn && (
-                    <button className="cmds-banner__close" onClick={callBackFn}>
+                    <button aria-label="Close the banner" className="cmds-banner__close" onClick={callBackFn}>
                         <svg focusable="false" height="16" role="presentation" viewBox="0 0 24 24" width="16">
                             <path d={closeSVGPath} fill="#8e9aad" />
                         </svg>
