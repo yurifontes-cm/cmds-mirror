@@ -82,14 +82,15 @@ class ProgressExamples extends PureComponent {
                         </ProgressButton>
                     </ProgressInner>
                     <CodeBlock>
-{`<Progress percent={percent}>
-    {text}
+{`<Progress percent={completedActions / totalActions * 100}>
+    You have completed {completedActions} of {totalActions} actions
 </Progress>`}
                     </CodeBlock>
                     <h3 className="doc-h3">Top line</h3>
                     <p>This configuration places the progress bar at the top of the page. See the top of the page and press the buttons to see it in action.</p>
                     <ProgressInner>
-                        <Progress appearance="line-top"
+                        <Progress
+                            appearance="line-top"
                             percent={percent}
                             stepMax={totalStep}
                             stepNow={curStep}
@@ -101,9 +102,9 @@ class ProgressExamples extends PureComponent {
                     </ProgressInner>
                     <CodeBlock>
 {`<Progress appearance="line-top"
-    percent={percent}
-    stepMax={totalStep}
-    stepNow={curStep}
+    percent={completedActions / totalActions * 100}
+    stepMax={totalActions}
+    stepNow={currentAction}
 />`}
                     </CodeBlock>
                 </Spacing>

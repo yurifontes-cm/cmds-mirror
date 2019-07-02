@@ -1,10 +1,11 @@
+#### 3.0.5 (2 Jul 2019)
+* Fix: Remove `text` prop that was not included in render.
+
 #### 3.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
 #### 2.0.0 (13 Feb 2018)
-
 * Update to font size and bottom margin.
 
 #### 1.0.0 (30 Jan 2018)
-
 * 🎉 Initial Release
