@@ -77,8 +77,8 @@ class ProgressExamples extends PureComponent {
                             {text}
                         </Progress>
                         <ProgressButton>
-                            <button onClick={() => this.updateProgress(false)}>-5</button>
-                            <button onClick={() => this.updateProgress(true)}>+5</button>
+                            <button onClick={() => this.updateProgress(false)}>–</button>
+                            <button onClick={() => this.updateProgress(true)}>+</button>
                         </ProgressButton>
                     </ProgressInner>
                     <CodeBlock>
@@ -96,8 +96,8 @@ class ProgressExamples extends PureComponent {
                             stepNow={curStep}
                         />
                         <ProgressButton>
-                            <button onClick={() => this.updateProgress(false)}>-5</button>
-                            <button onClick={() => this.updateProgress(true)}>+5</button>
+                            <button onClick={() => this.updateProgress(false)}>–</button>
+                            <button onClick={() => this.updateProgress(true)}>+</button>
                         </ProgressButton>
                     </ProgressInner>
                     <CodeBlock>
