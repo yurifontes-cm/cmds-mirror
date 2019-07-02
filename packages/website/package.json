@@ -43,7 +43,7 @@
     "@cmds/lozenge": "^2.0.1",
     "@cmds/menu": "^2.0.1",
     "@cmds/modal": "^8.1.0",
-    "@cmds/progress": "^3.0.1",
+    "@cmds/progress": "^3.0.4",
     "@cmds/radio": "^4.0.1",
     "@cmds/radio-panel": "^5.0.1",
     "@cmds/search": "^4.0.1",
