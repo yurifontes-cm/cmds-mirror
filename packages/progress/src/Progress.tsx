@@ -15,7 +15,6 @@ interface Props {
     percent: number;
     stepMax: number;
     stepNow?: number;
-    text?: string;
 }
 
 /**
@@ -43,8 +42,6 @@ class Progress extends PureComponent<Props> {
         stepMax: PropTypes.number,
         /** Adds the current step. */
         stepNow: PropTypes.number,
-        /** Adds a text above the progress bar */
-        text: PropTypes.string
     };
 
     static defaultProps = {
@@ -55,7 +52,7 @@ class Progress extends PureComponent<Props> {
     };
 
     render() {
-        const {appearance, children, className, color, percent, stepMax, stepNow, text, ...props} = this.props;
+        const {appearance, children, className, color, percent, stepMax, stepNow, ...props} = this.props;
 
         const appearanceTypes = {
             line: 'line',
