@@ -23,7 +23,7 @@ type RenderProps = {
     hasErrors?: boolean;
 };
 
-interface Props {
+interface HeaderDataProps {
     baseUrl: string;
     clientId: string;
     onHeaderDataError: (errorCode?: number) => void;
@@ -33,7 +33,7 @@ interface Props {
     redirectUrlOnError?: string;
 }
 
-type State = {
+type HeaderDataState = {
     isLoadingClients: boolean;
     isLoadingNavigation: boolean;
     headerData?: CmHeaderProps;
@@ -56,7 +56,7 @@ const handleErrors = (response: Response): Response => {
     return response;
 };
 
-class HeaderDataProvider extends Component<Props, State> {
+class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
     dbPromise: any;
 
     static propTypes = {
@@ -77,7 +77,7 @@ class HeaderDataProvider extends Component<Props, State> {
         onNavigationLoaded: () => {},
     };
 
-    constructor(props: Props) {
+    constructor(props: HeaderDataProps) {
         super(props);
 
         this.state = {
@@ -93,7 +93,7 @@ class HeaderDataProvider extends Component<Props, State> {
         this.loadInitialData(clientId);
     }
 
-    componentDidUpdate(prevProps: Props, prevState: State) {
+    componentDidUpdate(prevProps: HeaderDataProps, prevState: HeaderDataState) {
         const {hasErrors, errorCode} = this.state;
         const {onHeaderDataError} = this.props;
 
