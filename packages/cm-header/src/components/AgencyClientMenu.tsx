@@ -5,20 +5,21 @@ import {CLIENT_FILTER_THRESHOLD} from '../CmHeader.constants';
 import {Client} from '../CmHeader.types';
 import {SearchFilter} from './SearchFilter';
 
-interface Props {
+interface AgencyClientMenuProps {
     clients: Client[];
     clientId: string;
+    id: string;
 }
 
-interface State {
+interface AgencyClientMenuState {
     searchFilter?: string;
 }
 
-class AgencyClientMenu extends Component<Props, State> {
-    constructor(props: Props) {
+class AgencyClientMenu extends Component<AgencyClientMenuProps, AgencyClientMenuState> {
+    constructor(props: AgencyClientMenuProps) {
         super(props);
         this.state = {
-            searchFilter: undefined
+            searchFilter: undefined,
         };
     }
 
@@ -30,29 +31,31 @@ class AgencyClientMenu extends Component<Props, State> {
     };
 
     render() {
-        const {clients, clientId} = this.props;
+        const {clients, clientId, id: dropDownMenuId} = this.props;
 
         const {searchFilter} = this.state;
         const clientAmount = clients.length;
         const clientFilterEnabled = clientAmount > CLIENT_FILTER_THRESHOLD;
 
-        const filteredClients = searchFilter === undefined ? clients : clients.filter(({name}) => name.includes(searchFilter));
+        const filteredClients =
+            searchFilter === undefined ? clients : clients.filter(({name}) => name.includes(searchFilter));
 
         return (
             <DropDownMenu offsetLeft={16} offsetTop={-16} id="menu-button-target-1">
                 <div>
-                    {clientFilterEnabled && <SearchFilter onChange={this.handleChange} filterText={searchFilter} results={clientAmount} />}
+                    {clientFilterEnabled && (
+                        <SearchFilter onChange={this.handleChange} filterText={searchFilter} results={clientAmount} />
+                    )}
                     <ul className="cmds-header__client-filter qa-filter-results">
                         {filteredClients.map(({id, name}) => (
-                            <li key={`clientmenu-${id}`} role="presentation">
+                            <li key={`${dropDownMenuId}-clientmenu-${id}`} role="presentation">
                                 <a
                                     className={classNames({
                                         'cmds-header__drop-down-menu-link': true,
-                                        'is-active': clientId === id
+                                        'is-active': clientId === id,
                                     })}
                                     href={`/?ID=${id}`}
-                                    tabIndex={0}
-                                >
+                                    tabIndex={0}>
                                     {name}
                                 </a>
                             </li>

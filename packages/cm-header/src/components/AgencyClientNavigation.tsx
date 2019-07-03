@@ -69,7 +69,7 @@ const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientI
                                             escape: toggleActive()
                                         }}
                                     >
-                                        <AgencyClientMenu clientId={clientId} clients={clients} />
+                                        <AgencyClientMenu id="clients" clientId={clientId} clients={clients} />
                                     </ReactKeyControls>
                                 </ReactClickOutside>
                             )}
