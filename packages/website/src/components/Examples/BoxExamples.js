@@ -2,7 +2,7 @@ import React from 'react';
 import {Box} from '@cmds/box';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
+import {CodeBlock} from '~components/CodeBlock';
 
 const BoxExamples = () => (
     <React.Fragment>
