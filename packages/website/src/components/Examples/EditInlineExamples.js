@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {EditInline} from '@cmds/edit-inline';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {Spacing} from '@cmds/spacing';
+import {CodeBlock} from '~components/CodeBlock';
 
 class StateContainer extends Component {
     constructor() {
@@ -55,23 +56,7 @@ class StateContainer extends Component {
 
 const EditInlineExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<StateContainer>
-    {({textValue, editTextValue, isEditable, enterEditMode}) => (
-        <EditInline
-            editButtonText="Rename"
-            id="default"
-            isEditable={isEditable}
-            onCancelEditable={exitEditMode}
-            onChange={editTextValue}
-            onEnterEditable={enterEditMode}
-            value={textValue}
-        />
-    )}
-</StateContainer>`}
-            id="editinline-default"
-            title="Default"
-        >
+        <Spacing type="inside-vertical" size="small">
             <StateContainer>
                 {({textValue, editTextValue, isEditable, enterEditMode, exitEditMode}) => (
                     <EditInline
@@ -86,7 +71,22 @@ const EditInlineExamples = () => (
                     />
                 )}
             </StateContainer>
-        </CodeBlockExample>
+            <CodeBlock>
+{`<StateContainer>
+    {({textValue, editTextValue, isEditable, enterEditMode}) => (
+        <EditInline
+            editButtonText="Rename"
+            id="default"
+            isEditable={isEditable}
+            onCancelEditable={exitEditMode}
+            onChange={editTextValue}
+            onEnterEditable={enterEditMode}
+            value={textValue}
+        />
+    )}
+</StateContainer>`}
+            </CodeBlock>
+        </Spacing>
     </React.Fragment>
 );
 
