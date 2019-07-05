@@ -1,109 +1,129 @@
 import React from 'react';
 import {Search} from '@cmds/search';
 import {Button} from '@cmds/button';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {Spacing} from '@cmds/spacing';
+import {CodeBlock} from '~components/CodeBlock';
 
 const SearchExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Search
+        <Spacing type="inside-vertical" size="small">
+            <Spacing type="children">
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Search
+                                id="default-search"
+                                label="Default input"
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Default Search</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Search
+                                id="gallery-search"
+                                label="Default with placeholder"
+                                placeholder="Placeholder"
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Search with placeholder</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Search
+                                id="campaign-search"
+                                description="Write in the input"
+                                label="Default with description"
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Search with description</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Search
+                                errorMessage="Uh oh! Spaghettio"
+                                id="report-search"
+                                isInvalid={true}
+                                label="Default with error"
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Search with error</p>
+                        </Spacing>
+                    </div>
+                </div>
+
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Search
+                                disabled={true}
+                                id="summary-search"
+                                label="Disabled"
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Disabled Search</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <div className="cmds-grid cmds-grid--fluid">
+                                <Search
+                                    id="quick-search"
+                                    label="Default input"
+                                />
+                                <Button>Search</Button>
+                            </div>
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Search with Button</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <CodeBlock>
+{`<Search
     id="default-search"
     label="Default input"
-/>`}
-            id="search-default"
-            title="Default"
-        >
-            <Search
-                id="default-search"
-                label="Default input"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Search
+<Search
     id="gallery-search"
     label="Default with placeholder"
     placeholder="Placeholder"
-/>`}
-            id="search-placeholder"
-            title="Placeholder"
-        >
-            <Search
-                id="gallery-search"
-                label="Default with placeholder"
-                placeholder="Placeholder"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Search
+<Search
     id="campaign-search"
     description="Write in the input"
     label="Default with description"
-/>`}
-            id="search-description"
-            title="Description"
-        >
-            <Search
-                id="campaign-search"
-                description="Write in the input"
-                label="Default with description"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Search
+<Search
     errorMessage="Uh oh! Spaghettio"
     id="report-search"
     isInvalid={true}
     label="Default with error"
-/>`}
-            id="search-error"
-            title="Error"
-        >
-            <Search
-                errorMessage="Uh oh! Spaghettio"
-                id="report-search"
-                isInvalid={true}
-                label="Default with error"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Search
-    id="summary-search"
+<Search
     disabled={true}
+    id="summary-search"
     label="Disabled"
-/>`}
-            id="search-disabled"
-            title="Disabled"
-        >
-            <Search
-                disabled={true}
-                id="summary-search"
-                label="Disabled"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<div className="cmds-grid cmds-grid--fluid">
+<div className="cmds-grid cmds-grid--fluid">
     <Search
         id="quick-search"
         label="Default input"
     />
     <Button>Search</Button>
 </div>`}
-            id="search-button"
-            title="With button"
-        >
-            <div className="cmds-grid cmds-grid--fluid">
-                <Search
-                    id="quick-search"
-                    label="Default input"
-                />
-                <Button>Search</Button>
-            </div>
-        </CodeBlockExample>
+                </CodeBlock>
+            </Spacing>
+        </Spacing>
     </React.Fragment>
 );
 
