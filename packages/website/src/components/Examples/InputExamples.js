@@ -1,153 +1,180 @@
 import React from 'react';
 import {Input} from '@cmds/input';
 import {Button} from '@cmds/button';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {Spacing} from '@cmds/spacing';
+import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
 
 const InputExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Input
+        <Spacing type="inside-vertical" size="small">
+            <Spacing type="children">
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Input
+                                id="input-default"
+                                label="First name"
+                                required={true}
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Default input</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Input
+                                id="input-focus"
+                                isFocused={true}
+                                label="Please type your name"
+                                required={true}
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with focus</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Input
+                                id="input-placeholder"
+                                label="Last name"
+                                placeholder="Smith"
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with placeholder</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Input
+                                id="input-required"
+                                label="Your alias"
+                                required={true}
+                                showRequiredStar={true}
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Required input</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Input
+                                errorMessage="Uh oh! Spaghettio"
+                                id="input-error"
+                                isInvalid={true}
+                                label="Middle name"
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with error</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Input id="input-connectright" label="Your alias" required={true} showRequiredStar={true}
+                                connectRight={<Button>Search</Button>}
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with button</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Input
+                                errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
+                                id="input-error-connectright"
+                                isInvalid={true}
+                                label="Your alias"
+                                required={true}
+                                showRequiredStar={true}
+                                connectRight={<Button>Search</Button>}
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with button and error</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Input
+                                description="This is description text to help clarify"
+                                id="input-default"
+                                label="First name"
+                                required
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with description</p>
+                        </Spacing>
+                    </div>
+                </div>
+            </Spacing>
+            <CodeBlock>
+{`<Input
     id="input-default"
     label="First name"
-    required
-/>`}
-            id="input-default"
-            title="Default"
-        >
-            <Input
-                id="input-default"
-                label="First name"
-                required={true}
-            />
-        </CodeBlockExample>
+    required={true}
+/>
 
-        <CodeBlockExample
-            codeString={`<Input
+<Input
     id="input-focus"
     isFocused={true}
-    label="Nickname"
-    required
-/>`}
-            id="input-focus"
-            title="With focus"
-        >
-            <Input
-                id="input-focus"
-                isFocused={true}
-                label="Please type your name"
-                required={true}
-            />
-        </CodeBlockExample>
+    label="Please type your name"
+    required={true}
+/>
 
-        <CodeBlockExample
-            codeString={`<Input
+<Input
     id="input-placeholder"
     label="Last name"
     placeholder="Smith"
-/>`}
-            id="input-placeholder"
-            title="Placeholder"
-        >
-            <Input
-                id="input-placeholder"
-                label="Last name"
-                placeholder="Smith"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Input
+<Input
     id="input-required"
     label="Your alias"
     required={true}
     showRequiredStar={true}
-/>`}
-            id="input-required"
-            title="With required property"
-        >
-            <Input
-                id="input-required"
-                label="Your alias"
-                required={true}
-                showRequiredStar={true}
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Input
+<Input
     errorMessage="Uh oh! Spaghettio"
     id="input-error"
     isInvalid={true}
     label="Middle name"
-/>`}
-            id="input-error"
-            title="Error"
-        >
-            <Input
-                errorMessage="Uh oh! Spaghettio"
-                id="input-error"
-                isInvalid={true}
-                label="Middle name"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Input
+<Input
     id="input-connectright"
     label="Your alias"
     required={true}
     showRequiredStar={true}
-    connectRight={<Button>Search</Button>}
-/>`}
-            id="input-button"
-            title="With button"
-        >
-            <Input id="input-connectright" label="Your alias" required={true} showRequiredStar={true}
-                connectRight={<Button>Search</Button>}
-            />
-        </CodeBlockExample>
+    connectRight={
+        <Button>Search</Button>
+    }
+/>
 
-        <CodeBlockExample
-            codeString={`<Input
+<Input
     errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
     id="input-error-connectright"
     isInvalid={true}
     label="Your alias"
     required={true}
     showRequiredStar={true}
-    connectRight={<Button>Search</Button>}
-/>`}
-            id="input-button-error"
-            title="With button and error"
-        >
-            <Input
-                errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
-                id="input-error-connectright"
-                isInvalid={true}
-                label="Your alias"
-                required={true}
-                showRequiredStar={true}
-                connectRight={<Button>Search</Button>}
-            />
-        </CodeBlockExample>
+    connectRight={
+        <Button>Search</Button>
+    }
+/>
 
-        <CodeBlockExample
-            codeString={`<Input
+<Input
     description="This is description text to help clarify"
     id="input-default"
     label="First name"
     required
 />`}
-            id="input-description"
-            title="Description text"
-        >
-            <Input
-                description="This is description text to help clarify"
-                id="input-default"
-                label="First name"
-                required
-            />
-        </CodeBlockExample>
+            </CodeBlock>
+        </Spacing>
     </React.Fragment>
 );
 
