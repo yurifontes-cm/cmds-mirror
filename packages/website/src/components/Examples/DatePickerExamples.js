@@ -1,31 +1,39 @@
 import React from 'react';
 import {RangeDatePicker} from '@cmds/date-picker';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {Spacing} from '@cmds/spacing';
+import {CodeBlock} from '~components/CodeBlock';
 
 const RangePickerExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<RangeDatePicker />`}
-            id="datepicker-default"
-            title="Default range date picker"
-        >
-            <RangeDatePicker />
-        </CodeBlockExample>
+        <Spacing type="inside-vertical" size="small">
+            <div className="cmds-grid">
+                <div className="cmds-grid-6">
+                    <Spacing type="children" size="small">
+                        <RangeDatePicker />
+                        <p className="doc-small-text">Default range</p>
+                    </Spacing>
+                </div>
+                <div className="cmds-grid-6">
+                    <Spacing type="children" size="small">
+                        <RangeDatePicker
+                            displayFormat="DD MM YY"
+                            isOutsideRange={() => false}
+                            onClose={() => {}}
+                        />
+                        <p className="doc-small-text">Set range</p>
+                    </Spacing>
+                </div>
+            </div>
+            <CodeBlock>
+{`<RangeDatePicker />
 
-        <CodeBlockExample
-            codeString={`<RangeDatePicker displayFormat="DD MM YY"
+<RangeDatePicker
+    displayFormat="DD MM YY"
     isOutsideRange={() => false}
     onClose={() => {}}
 />`}
-            id="datepicker-set-range"
-            title="Set range date picker"
-        >
-            <RangeDatePicker
-                displayFormat="DD MM YY"
-                isOutsideRange={() => false}
-                onClose={() => {}}
-            />
-        </CodeBlockExample>
+            </CodeBlock>
+        </Spacing>
     </React.Fragment>
 );
 
