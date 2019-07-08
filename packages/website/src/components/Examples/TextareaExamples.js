@@ -1,153 +1,188 @@
 import React from 'react';
 import {Textarea} from '@cmds/textarea';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {Spacing} from '@cmds/spacing';
+import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
 /* eslint-disable max-len */
 const TextareaExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Textarea
-    id="textarea-default"
-    label="Describe your ideal component"
-/>`}
-            id="textarea-default"
-            title="Default"
-        >
-            <Textarea
-                id="textarea-default"
-                label="Describe your ideal component"
-            />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Textarea
-    isFocused={true}
-    id="textarea-autofocus"
-    label="Focus on the fox"
-/>`}
-            id="textarea-autofocus"
-            title="Autofocus"
-        >
-            <Textarea
-                isFocused={true}
-                id="textarea-autofocus"
-                label="Focus on the fox"
-            />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Textarea
-    id="textarea-placeholder"
-    label="What would you like for breakfast?"
-    placeholder="Eggs, spinach, omelette!"
-/>`}
-            id="textarea-placeholder"
-            title="Placeholder"
-        >
-            <Textarea
-                id="textarea-placeholder"
-                label="What would you like for breakfast?"
-                placeholder="Eggs, spinach, omelette!"
-            />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Textarea
-    id="textarea-pre-filled"
-    label="What would you like for breakfast?"
->
-    I want all the food! 🍣🍕🌮🍔🍜🥞
-</Textarea>`}
-            id="textarea-prefilled"
-            title="Pre-filled text"
-        >
-            <Textarea
-                id="textarea-pre-filled"
-                label="What would you like for breakfast?"
-            >
-                I want all the food! 🍣🍕🌮🍔🍜🥞
-            </Textarea>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Textarea
-    id="textarea-placeholder-pre-filled"
-    label="What would you like for breakfast?"
-    placeholder="Wait are you sure you don’t want any food? 😉"
->
-    I want all the food!
-
-    Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
-
-    Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.
-</Textarea>`}
-            id="textarea-placeholder-prefilled"
-            title="Placeholder and pre-filled text"
-        >
-            <Textarea
-                id="textarea-placeholder-pre-filled"
-                label="What would you like for breakfast?"
-                placeholder="Wait are you sure you don’t want any food? 😉"
-            >
-                {`I want all the food!
+        <Spacing type="inside-vertical" size="small">
+            <Spacing type="children" size="large">
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Textarea
+                                id="textarea-default"
+                                label="Describe your ideal component"
+                            />
+                            <p className="doc-small-text">Default Textarea</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Textarea
+                                isFocused={true}
+                                id="textarea-autofocus"
+                                label="Focus on the fox"
+                            />
+                            <p className="doc-small-text">Textarea with focus</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Textarea
+                                id="textarea-placeholder"
+                                label="What would you like for breakfast?"
+                                placeholder="Eggs, spinach, omelette!"
+                            />
+                            <p className="doc-small-text">Textarea with placeholder</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Textarea
+                                id="textarea-pre-filled"
+                                label="What would you like for breakfast?"
+                            >
+                                I want all the food! 🍣🍕🌮🍔🍜🥞
+                            </Textarea>
+                            <p className="doc-small-text">Pre-filled Textarea</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Textarea
+                                id="textarea-placeholder-pre-filled"
+                                label="What would you like for breakfast?"
+                                placeholder="Wait are you sure you don’t want any food? 😉"
+                            >
+                                {`I want all the food!
 
 Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
 
 Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}
-            </Textarea>
-        </CodeBlockExample>
+                            </Textarea>
+                            <p className="doc-small-text">Textarea with placeholder and pre-filled text</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Textarea
+                                description="Describe your ideal component in CMDS. Include details about functionality"
+                                id="textarea-description"
+                                label="Your description"
+                            />
+                            <p className="doc-small-text">Textarea with description</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Textarea
+                                id="textarea-required"
+                                label="Tell us in 50 words or less why CMDS is important"
+                                required={true}
+                                showRequiredStar={true}
+                            />
+                            <p className="doc-small-text">Required Textarea</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Textarea
+                                hideLabel={true}
+                                id="textarea-hidden-label"
+                                label="Describe your ideal component"
+                            />
+                            <p className="doc-small-text">Textarea with hidden label</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Textarea
+                                errorMessage="Sorry, you need a better description"
+                                id="textarea-error-message"
+                                isInvalid={true}
+                                label="Describe your ideal component"
+                                required={true}
+                                showRequiredStar={true}
+                            />
+                            <p className="doc-small-text">Textarea with error</p>
+                        </Spacing>
+                    </div>
+                </div>
+            </Spacing>
+            <CodeBlock>
+{`<Textarea
+    id="textarea-default"
+    label="Describe your ideal component"
+/>
 
-        <CodeBlockExample
-            codeString={`<Textarea
+<Textarea
+    isFocused={true}
+    id="textarea-autofocus"
+    label="Focus on the fox"
+/>
+
+<Textarea
+    id="textarea-placeholder"
+    label="What would you like for breakfast?"
+    placeholder="Eggs, spinach, omelette!"
+/>
+
+<Textarea
+    id="textarea-pre-filled"
+    label="What would you like for breakfast?"
+>
+    I want all the food! 🍣🍕🌮🍔🍜🥞
+</Textarea>
+
+<Textarea
+    id="textarea-placeholder-pre-filled"
+    label="What would you like for breakfast?"
+    placeholder="Wait are you sure you don’t want any food? 😉"
+>
+I want all the food!
+
+Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
+
+Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.
+</Textarea>
+
+<Textarea
     description="Describe your ideal component in CMDS. Include details about functionality"
     id="textarea-description"
     label="Your description"
-/>`}
-            id="textarea-description"
-            title="Description"
-        >
-            <Textarea
-                description="Describe your ideal component in CMDS. Include details about functionality"
-                id="textarea-description"
-                label="Your description"
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Textarea
-    hideLabel={true}
-    id="textarea-hidden-label"
-    label="Describe your ideal component"
-/>`}
-            id="textarea-required"
-            title="With required property"
-        >
-            <Textarea
-                hideLabel={true}
-                id="textarea-hidden-label"
-                label="Describe your ideal component"
-            />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Textarea
+<Textarea
     id="textarea-required"
     label="Tell us in 50 words or less why CMDS is important"
     required={true}
     showRequiredStar={true}
-/>`}
-            id="textarea-hidden-label"
-            title="Hidden label"
-        >
-            <Textarea
-                id="textarea-required"
-                label="Tell us in 50 words or less why CMDS is important"
-                required={true}
-                showRequiredStar={true}
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Textarea
+<Textarea
+    hideLabel={true}
+    id="textarea-hidden-label"
+    label="Describe your ideal component"
+/>
+
+<Textarea
     errorMessage="Sorry, you need a better description"
     id="textarea-error-message"
     isInvalid={true}
@@ -155,18 +190,8 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
     required={true}
     showRequiredStar={true}
 />`}
-            id="textarea-error"
-            title="Error message"
-        >
-            <Textarea
-                errorMessage="Sorry, you need a better description"
-                id="textarea-error-message"
-                isInvalid={true}
-                label="Describe your ideal component"
-                required={true}
-                showRequiredStar={true}
-            />
-        </CodeBlockExample>
+            </CodeBlock>
+        </Spacing>
     </React.Fragment>
 );
 

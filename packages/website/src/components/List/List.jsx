@@ -16,48 +16,43 @@ class List extends PureComponent {
                 <div>
                     <div className="doc-o-container">
                         <h2 className="doc-h2">Bulleted list</h2>
+                        <h3 className="doc-h3">Example 1</h3>
+                        <ul className="c-list">
+                            <li>Red</li>
+                            <li>Orange</li>
+                            <li>Yellow</li>
+                            <li>Green</li>
+                            <li>Blue</li>
+                            <li>Indigo</li>
+                            <li>Violet</li>
+                        </ul>
+                        <h3 className="doc-h3">Example 2</h3>
+                        <ul className="c-list">
+                            <li>
+                                Bacon ipsum dolor amet chicken capicola t-bone, turkey sausage ball tip jerky. Bacon pork chop chicken,
+                                salami tri-tip tenderloin short ribs short loin jowl.
+                            </li>
+                            <li>
+                                Shank landjaeger kevin biltong tri-tip drumstick chicken pork t-bone pork chop leberkas. Jerky porchetta
+                                landjaeger, cow corned beef strip steak frankfurter pork loin jowl tri-tip shoulder meatloaf sausage
+                                pastrami.
+                            </li>
+                            <li>
+                                Rump prosciutto bresaola meatball porchetta. Ribeye turducken porchetta, boudin landjaeger frankfurter spare
+                                ribs kielbasa fatback rump shoulder meatball biltong.
+                            </li>
+                            <li>Turkey flank pork belly, cow fatback sirloin rump leberkas strip steak pig buffalo venison.</li>
+                        </ul>
                         <CodeBlock>
                             {`<ul class="cmds-list">
     <li>List item</li>
 </ul>`}
                         </CodeBlock>
-                        <h3 className="doc-h3">Example 1</h3>
-                        <ul className="c-list">
-                            <li>Red</li>
-                            <li>Orange</li>
-                            <li>Yellow</li>
-                            <li>Green</li>
-                            <li>Blue</li>
-                            <li>Indigo</li>
-                            <li>Violet</li>
-                        </ul>
-                        <h3 className="doc-h3">Example 2</h3>
-                        <ul className="c-list">
-                            <li>
-                                Bacon ipsum dolor amet chicken capicola t-bone, turkey sausage ball tip jerky. Bacon pork chop chicken,
-                                salami tri-tip tenderloin short ribs short loin jowl.
-                            </li>
-                            <li>
-                                Shank landjaeger kevin biltong tri-tip drumstick chicken pork t-bone pork chop leberkas. Jerky porchetta
-                                landjaeger, cow corned beef strip steak frankfurter pork loin jowl tri-tip shoulder meatloaf sausage
-                                pastrami.
-                            </li>
-                            <li>
-                                Rump prosciutto bresaola meatball porchetta. Ribeye turducken porchetta, boudin landjaeger frankfurter spare
-                                ribs kielbasa fatback rump shoulder meatball biltong.
-                            </li>
-                            <li>Turkey flank pork belly, cow fatback sirloin rump leberkas strip steak pig buffalo venison.</li>
-                        </ul>
                     </div>
                 </div>
                 <div>
                     <div className="doc-o-container">
                         <h2 className="doc-h2">Numbered list</h2>
-                        <CodeBlock>
-                            {`<ol class="cmds-numbered-list">
-    <li>List item</li>
-</ol>`}
-                        </CodeBlock>
                         <h3 className="doc-h3">Example 1</h3>
                         <ol className="c-numbered-list">
                             <li>Red</li>
@@ -85,21 +80,17 @@ class List extends PureComponent {
                             </li>
                             <li>Turkey flank pork belly, cow fatback sirloin rump leberkas strip steak pig buffalo venison.</li>
                         </ol>
+                        <CodeBlock>
+                            {`<ol class="cmds-numbered-list">
+    <li>List item</li>
+</ol>`}
+                        </CodeBlock>
                     </div>
                 </div>
                 <div>
                     <div className="doc-o-container">
                         <h2 className="doc-h2">Nested examples</h2>
                         <h3 className="doc-h3">Example 1</h3>
-                        <CodeBlock>
-                            {`<ul class="cmds-list">
-    <li>List item
-        <ul class="cmds-list">
-            <li>List item</li>
-        </ul>
-    </li>
-</ul>`}
-                        </CodeBlock>
                         <ul className="c-list">
                             <li>Red</li>
                             <li>
@@ -141,20 +132,16 @@ class List extends PureComponent {
                                 </ul>
                             </li>
                         </ul>
-                        <h3 className="doc-h3">Example 2</h3>
                         <CodeBlock>
                             {`<ul class="cmds-list">
     <li>List item
-        <ol class="cmds-numbered-list">
-            <li>List item
-                <ul class="cmds-list">
-                    <li>List item</li>
-                </ul>
-            </li>
-        </ol>
+        <ul class="cmds-list">
+            <li>List item</li>
+        </ul>
     </li>
 </ul>`}
                         </CodeBlock>
+                        <h3 className="doc-h3">Example 2</h3>
                         <ul className="c-list">
                             <li>Red</li>
                             <li>
@@ -195,16 +182,20 @@ class List extends PureComponent {
                                 </ul>
                             </li>
                         </ul>
-                        <h3 className="doc-h3">Example 3</h3>
                         <CodeBlock>
-                            {`<ol class="cmds-numbered-list">
+                            {`<ul class="cmds-list">
     <li>List item
-        <ul class="cmds-list">
-            <li>List item</li>
-        </ul>
+        <ol class="cmds-numbered-list">
+            <li>List item
+                <ul class="cmds-list">
+                    <li>List item</li>
+                </ul>
+            </li>
+        </ol>
     </li>
-</ol>`}
+</ul>`}
                         </CodeBlock>
+                        <h3 className="doc-h3">Example 3</h3>
                         <ol className="c-numbered-list">
                             <li>
                                 Bacon ipsum dolor amet chicken capicola t-bone, turkey sausage ball tip jerky. Bacon pork chop chicken,
@@ -231,16 +222,16 @@ class List extends PureComponent {
                             </li>
                             <li>Turkey flank pork belly, cow fatback sirloin rump leberkas strip steak pig buffalo venison.</li>
                         </ol>
-                        <h3 className="doc-h3">Example 4</h3>
                         <CodeBlock>
                             {`<ol class="cmds-numbered-list">
     <li>List item
-        <ol class="cmds-numbered-list">
+        <ul class="cmds-list">
             <li>List item</li>
-        </ol>
+        </ul>
     </li>
 </ol>`}
                         </CodeBlock>
+                        <h3 className="doc-h3">Example 4</h3>
                         <ol className="c-numbered-list">
                             <li>
                                 Alfa
@@ -275,6 +266,15 @@ class List extends PureComponent {
                             <li>Juliett</li>
                             <li>Kilo</li>
                         </ol>
+                        <CodeBlock>
+                            {`<ol class="cmds-numbered-list">
+    <li>List item
+        <ol class="cmds-numbered-list">
+            <li>List item</li>
+        </ol>
+    </li>
+</ol>`}
+                        </CodeBlock>
                     </div>
                 </div>
             </div>

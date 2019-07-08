@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {Checkbox, CheckboxGroup} from '@cmds/checkbox';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {Spacing} from '@cmds/spacing';
+import {CodeBlock} from '~components/CodeBlock';
 
 class StateContainer extends Component {
     constructor() {
@@ -27,20 +28,121 @@ class StateContainer extends Component {
 
 const CheckboxExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Checkbox
-    id="book-copy"
+        <Spacing type="inside-vertical" size="small">
+            <Spacing type="children" size="small">
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-v-4x-large cmds-grid--gutter-h-large">
+                    <div className="cmds-grid__item cmds-grid-6">
+                        <Spacing type="children">
+                            <Checkbox id="book-copy"
+                                label="Please send me a copy of the book" />
+                            <p className="doc-small-text">Default</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid__item cmds-grid-6">
+                        <Spacing type="children">
+                            <Checkbox defaultChecked={true}
+                                id="default-checked"
+                                label="Pre-checked checkbox" />
+                            <p className="doc-small-text">Pre checked</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid__item cmds-grid-6">
+                        <Spacing type="children">
+                            <Checkbox disabled={true}
+                                id="disabled"
+                                label="Disabled checkbox" />
+                            <p className="doc-small-text">Disabled</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid__item cmds-grid-6">
+                        <Spacing type="children">
+                            <Checkbox
+                                checked={true}
+                                disabled={true}
+                                id="disabled-checked"
+                                label="Bring me tacos"
+                            />
+                            <p className="doc-small-text">Disabled and checked</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid__item cmds-grid-6">
+                        <Spacing type="children">
+                                <Checkbox
+                                    description="A hauntingly beautiful flavour that will melt in your mouth"
+                                    id="required-star"
+                                    label="Chocolate"
+                                    required={true}
+                                    showRequiredStar={true}
+                                />
+                            <p className="doc-small-text">With description and required star</p>
+                        </Spacing>
+                    </div>
+                    <div className="cmds-grid__item cmds-grid-6">
+                        <Spacing type="children">
+                            <Checkbox
+                                errorMessage="Sorry, but that is not a valid move in Chess"
+                                id="invalid"
+                                isInvalid={true}
+                                label="You cannot do that"
+                            />
+                            <p className="doc-small-text">Invalid with error message</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <CodeBlock>
+{`<Checkbox id="book-copy"
     label="Please send me a copy of the book"
-/>`}
-            id="checkbox-default"
-            title="Default"
-        >
-            <Checkbox id="book-copy"
-                label="Please send me a copy of the book" />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<StateContainer>
+<Checkbox defaultChecked={true}
+    id="default-checked"
+    label="Pre-checked checkbox"
+/>
+
+<Checkbox disabled={true}
+    id="disabled"
+    label="Disabled checkbox"
+/>
+
+<Checkbox
+    checked={true}
+    disabled={true}
+    id="disabled-checked"
+    label="Bring me tacos"
+/>
+
+<Checkbox
+    description="A hauntingly beautiful flavour that will melt in your mouth"
+    id="required-star"
+    label="Chocolate"
+    required={true}
+    showRequiredStar={true}
+/>
+
+<Checkbox
+    errorMessage="Sorry, but that is not a valid move in Chess"
+    id="invalid"
+    isInvalid={true}
+    label="You cannot do that"
+/>`}
+                </CodeBlock>
+                <h3 className="doc-h3">Checkbox group</h3>
+                <Spacing type="children">
+                    <StateContainer>
+                        {(onChange) => (
+                            <CheckboxGroup
+                                id="food-options"
+                                label="Select your consumables"
+                                onChange={() => {onChange}}
+                            >
+                                <Checkbox id="food" label="Food" />
+                                <Checkbox id="drinks" label="Drinks" />
+                                <Checkbox id="dessert" label="Dessert" defaultChecked={true} />
+                            </CheckboxGroup>
+                        )}
+                    </StateContainer>
+                    <CodeBlock>
+{`<StateContainer>
     {(onChange) => (
         <CheckboxGroup
             id="food-options"
@@ -53,142 +155,10 @@ const CheckboxExamples = () => (
         </CheckboxGroup>
     )}
 </StateContainer>`}
-            id="checkbox-group"
-            title="Checkbox group"
-        >
-            <StateContainer>
-                {(onChange) => (
-                    <CheckboxGroup
-                        id="food-options"
-                        label="Select your consumables"
-                        onChange={() => {onChange}}
-                    >
-                        <Checkbox id="food" label="Food" />
-                        <Checkbox id="drinks" label="Drinks" />
-                        <Checkbox id="dessert" label="Dessert" defaultChecked={true} />
-                    </CheckboxGroup>
-                )}
-            </StateContainer>
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Checkbox
-    disabled={true}
-    id="disabled"
-    label="Disabled checkbox"
-/>`}
-            id="checkbox-disabled"
-            title="Disabled"
-        >
-            <Checkbox disabled={true}
-                id="disabled"
-                label="Disabled checkbox" />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Checkbox
-    defaultChecked={true}
-    id="checked"
-    label="Pre-checked checkbox"
-/>`}
-            id="pre-checked"
-            title="Pre checked"
-        >
-            <Checkbox defaultChecked={true}
-                id="default-checked"
-                label="Pre-checked checkbox" />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Checkbox
-    checked={true}
-    disabled={true}
-    id="checked"
-    label="Bring me tacos"
-/>`}
-            id="disabled-checked"
-            title="Disabled and checked"
-        >
-            <Checkbox
-                checked={true}
-                disabled={true}
-                id="disabled-checked"
-                label="Bring me tacos"
-            />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Checkbox
-    errorMessage="Sorry, but that is not a valid move in Chess"
-    id="invalid"
-    isInvalid={true}
-    label="You cannot do that"
-/>`}
-            id="checkbox-invalid"
-            title="Invalid with error message"
-        >
-            <Checkbox
-                errorMessage="Sorry, but that is not a valid move in Chess"
-                id="invalid"
-                isInvalid={true}
-                label="You cannot do that"
-            />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Checkbox
-    description="A hauntingly beautiful flavour that will melt in your mouth"
-    id="description"
-    label="Chocolate"
-/>`}
-            id="checkbox-description"
-            title="With description"
-        >
-            <Checkbox
-                description="A hauntingly beautiful flavour that will melt in your mouth"
-                id="description"
-                label="Chocolate"
-            />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Checkbox
-    description="A hauntingly beautiful flavour that will melt in your mouth"
-    id="description"
-    label="Chocolate"
-    required={true}
-/>`}
-            id="checkbox-required"
-            title="Required"
-        >
-            <Checkbox
-                description="A hauntingly beautiful flavour that will melt in your mouth"
-                id="checkbox-required"
-                label="Chocolate"
-                required={true}
-            />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<Checkbox
-    description="A hauntingly beautiful flavour that will melt in your mouth"
-    id="description"
-    label="Chocolate"
-    required={true}
-    showRequiredStar={true}
-/>`}
-            id="required-star"
-            title="With required star"
-        >
-            <Checkbox
-                description="A hauntingly beautiful flavour that will melt in your mouth"
-                id="required-star"
-                label="Chocolate"
-                required={true}
-                showRequiredStar={true}
-            />
-        </CodeBlockExample>
-
+                    </CodeBlock>
+                </Spacing>
+            </Spacing>
+        </Spacing>
     </React.Fragment>
 );
 

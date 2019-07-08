@@ -1,113 +1,144 @@
 import React from 'react';
 import {Typeahead} from '@cmds/typeahead';
 import {Button} from '@cmds/button';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {Spacing} from '@cmds/spacing';
+import {CodeBlock} from '~components/CodeBlock';
 
 const names = ['jimmy', 'bob', 'john'];
 const TypeaheadExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<Typeahead
+
+        <Spacing type="inside-vertical" size="small">
+            <Spacing type="children">
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Typeahead
+                                hideLabel={true}
+                                id="items"
+                                items={names}
+                                onChange={() => {}}
+                                onSelect={() => {}}
+                            />
+                            <p className="doc-small-text">Default Typeahead</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Typeahead
+                                id="choose-mate"
+                                items={names}
+                                label="Choose your mate"
+                                onChange={() => {}}
+                                onSelect={() => {}}
+                            />
+                            <p className="doc-small-text">Typeahead with label</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Typeahead
+                                hideLabel={true}
+                                id="enter-text"
+                                items={names}
+                                placeholder="Enter some text please..."
+                            />
+                            <p className="doc-small-text">Typeahead with placeholder</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Typeahead
+                                errorMessage="I am invalid"
+                                hideLabel={true}
+                                id="invalid-typeahead"
+                                isInvalid={true}
+                                items={names}
+                                items={['jimmy', 'bob', 'john']}
+                            />
+                            <p className="doc-small-text">Typeahead with error</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Typeahead
+                                hideLabel={true}
+                                id="names"
+                                isDisabled={true}
+                                items={names}
+                                items={['jimmy', 'bob', 'john']}
+                            />
+                            <p className="doc-small-text">Disabled Typeahead</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <div className="cmds-grid cmds-grid--fluid">
+                                <Typeahead
+                                    hideLabel={true}
+                                    id="search"
+                                    items={names}
+                                    onChange={() => {}}
+                                    onSelect={() => {}}
+                                />
+                                <Button>Search</Button>
+                            </div>
+                            <p className="doc-small-text">Typeahead with button</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <CodeBlock>
+{`<Typeahead
     hideLabel={true}
     id="items"
     items={names}
     onChange={() => {}}
     onSelect={() => {}}
-/>`}
-            id="typeahead-default"
-            title="Default"
-        >
-            <Typeahead
-                hideLabel={true}
-                id="items"
-                items={names}
-                onChange={() => {}}
-                onSelect={() => {}}
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Typeahead
+<Typeahead
     id="choose-mate"
     items={names}
     label="Choose your mate"
     onChange={() => {}}
     onSelect={() => {}}
-/>`}
-            id="typeahead-with-label"
-            title="With label"
-        >
-            <Typeahead
-                id="choose-mate"
-                items={names}
-                label="Choose your mate"
-                onChange={() => {}}
-                onSelect={() => {}}
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Typeahead
+<Typeahead
     hideLabel={true}
     id="enter-text"
     items={names}
     placeholder="Enter some text please..."
-/>`}
-            id="typeahead-with-placeholder"
-            title="With placeholder"
-        >
-            <Typeahead
-                hideLabel={true}
-                id="enter-text"
-                items={names}
-                placeholder="Enter some text please..."
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Typeahead
+<Typeahead
     errorMessage="I am invalid"
     hideLabel={true}
     id="invalid-typeahead"
     isInvalid={true}
     items={names}
     items={['jimmy', 'bob', 'john']}
-/>`}
-            id="typeahead-with-error"
-            title="With error"
-        >
-            <Typeahead
-                errorMessage="I am invalid"
-                hideLabel={true}
-                id="invalid-typeahead"
-                isInvalid={true}
-                items={names}
-                items={['jimmy', 'bob', 'john']}
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<Typeahead
+<Typeahead
     hideLabel={true}
     id="names"
     isDisabled={true}
     items={names}
     items={['jimmy', 'bob', 'john']}
-/>`}
-            id="typeahead-disabled"
-            title="Disabled"
-        >
-            <Typeahead
-                hideLabel={true}
-                id="names"
-                isDisabled={true}
-                items={names}
-                items={['jimmy', 'bob', 'john']}
-            />
-        </CodeBlockExample>
+/>
 
-        <CodeBlockExample
-            codeString={`<div className="cmds-grid cmds-grid--fluid">
+<div className="cmds-grid cmds-grid--fluid">
     <Typeahead
         hideLabel={true}
         id="search"
@@ -117,20 +148,9 @@ const TypeaheadExamples = () => (
     />
     <Button>Search</Button>
 </div>`}
-            id="typeahead-with-button"
-            title="With button"
-        >
-            <div className="cmds-grid cmds-grid--fluid">
-                <Typeahead
-                    hideLabel={true}
-                    id="search"
-                    items={names}
-                    onChange={() => {}}
-                    onSelect={() => {}}
-                />
-                <Button>Search</Button>
-            </div>
-        </CodeBlockExample>
+                </CodeBlock>
+            </Spacing>
+        </Spacing>
     </React.Fragment>
 );
 

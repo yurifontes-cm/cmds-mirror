@@ -1,22 +1,32 @@
 @import '@cmds/css-internal/index.scss';
 
 .c-codeblock {
-    background-color: #282c34;
-    border-radius: 0.5rem;
+    background-color: $cmds-g-color-almost-black;
+    border-radius: 0.35rem;
     color: $cmds-g-color-white;
     line-height: 1.5;
     padding: 1.5rem;
+    position: relative;
 
     > pre {
+        margin: 2.5rem 0;
+        padding: 1.25rem;
         white-space: pre-wrap;
     }
 }
 
-.c-codeblock-trigger {
-    background-color: $cmds-g-color-grey-100;
-    border: 1px solid $cmds-g-color-grey-300;
-    color: $cmds-g-color-grey-900;
-    font-size: 0.85rem;
-    font-weight: $cmds-g-font-weight-bold;
+.c-codeblock-copy {
+    background-color: $cmds-g-color-almost-black;
+    border-radius: 0.35rem 0.35rem 0 0;
+    color: $cmds-g-color-white;
     padding: 0.5rem 1rem;
+    position: absolute;
+    right: 2rem;
+    top: -1.5rem;
+    transition: all 0.25s ease-in;
+
+    &:hover {
+        color: $cmds-g-color-teal;
+        transform: translateY(-0.5rem);
+    }
 }

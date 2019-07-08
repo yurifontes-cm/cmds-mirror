@@ -422,42 +422,9 @@ p {
     }
 }
 
-.c-codeblock-target .c-codeblock {
-    max-height: 0 !important;
-}
-
-.c-codeblock-action {
+.c-codeblock-action,
+.c-codeblock-trigger {
     display: none;
-}
-
-// .c-codeblock-action + div .c-codeblock-trigger span,
-.c-codeblock-action + div .c-codeblock-trigger .c-codeblock-trigger-hide,
-.c-codeblock-action:checked + div .c-codeblock-trigger .c-codeblock-trigger-show {
-    display: none;
-    opacity: 0;
-    transition: all 0.5s ease;
-    visibility: hidden;
-}
-
-.c-codeblock-action + div .c-codeblock-trigger .c-codeblock-trigger-hide {
-    display: none;
-}
-
-// .c-codeblock-action:checked + div .c-codeblock-trigger span,
-.c-codeblock-action + div .c-codeblock-trigger .c-codeblock-trigger-show,
-.c-codeblock-action:checked + div .c-codeblock-trigger .c-codeblock-trigger-hide {
-    display: inline-block;
-    opacity: 1;
-    visibility: visible;
-}
-
-.c-codeblock-action:checked ~ .c-codeblock-target .c-codeblock {
-    margin-bottom: rem(20);
-    max-height: rem(250) !important;
-}
-
-.c-codeblock pre {
-    padding: rem(20);
 }
 
 .doc-c-zebra {
