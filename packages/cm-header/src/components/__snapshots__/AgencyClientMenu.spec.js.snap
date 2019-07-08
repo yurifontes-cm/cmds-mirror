@@ -11,7 +11,7 @@ exports[`AgencyClientMenu should render the clients 1`] = `
       className="cmds-header__client-filter qa-filter-results"
     >
       <li
-        key="clientmenu-1"
+        key="undefined-clientmenu-1"
         role="presentation"
       >
         <a
@@ -23,7 +23,7 @@ exports[`AgencyClientMenu should render the clients 1`] = `
         </a>
       </li>
       <li
-        key="clientmenu-2"
+        key="undefined-clientmenu-2"
         role="presentation"
       >
         <a
