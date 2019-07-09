@@ -192,6 +192,18 @@ class ActivityGauge extends PureComponent<Props, {}> {
                     {heading}
                 </h3>
                 <div className="cmds-activity-gauge__inner">
+                    <svg
+                        aria-hidden={true}
+                        className="cmds-activity-gauge__ring"
+                        height="160"
+                        viewBox="0 0 160 160"
+                        width="160"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        {shadowRing}
+                        {comparisonPercentage !== undefined && ring}
+                    </svg>
+                    {Boolean(comparisonPercentage) && comparisonRing}
                     <div className="cmds-activity-gauge__info-wrapper">
                         {renderTooltipInfo ? (
                             <Tooltip id={tooltipId} position="right-middle" width={144}>
@@ -229,18 +241,6 @@ class ActivityGauge extends PureComponent<Props, {}> {
                             </span>
                         )}
                     </div>
-                    <svg
-                        aria-hidden={true}
-                        className="cmds-activity-gauge__ring"
-                        height="160"
-                        viewBox="0 0 160 160"
-                        width="160"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        {shadowRing}
-                        {comparisonPercentage !== undefined && ring}
-                    </svg>
-                    {Boolean(comparisonPercentage) && comparisonRing}
                 </div>
             </div>
         );

@@ -1,3 +1,6 @@
+#### 3.0.3 (9 Jul 2019)
+* Fix: Update structure of component to fix layering issue.
+
 #### 3.0.2 (1 Jul 2019)
 * Fix: Update `z-index` values so component renders correctly.
 

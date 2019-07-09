@@ -21,9 +21,6 @@
  * Two containers are needed to allow the Tooltip trigger to be the same size as the Activity gauge.
  * `.cmds-activity-gauge__info` is absolutely positioned to the corner, and the inner container uses flexbox for
  * vertical and horizontal centering.
- *
- * 1. This is required so that the Tooltip still appears when the Activity gauge is hovered over. If not applied,
- * the SVG rings of the gauge will prevent the Tooltip from working correctly.
  */
 
 .cmds-activity-gauge__info-wrapper {
@@ -32,7 +29,6 @@
     position: absolute;
     right: rem(8);
     top: rem(8);
-    z-index: 1; // [1]
 }
 
 .cmds-activity-gauge__info {
