@@ -61,6 +61,8 @@ const AgencyNoAdmin = CmHeaderWithData({
     logoUrl: '',
     name: 'Tom Wilson',
     permissions: {
+        admin: false,
+        templates: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -256,6 +258,8 @@ const CmHeaderDirectInsightsSelected = CmHeaderWithData({
         overview: true,
         subscribers: true,
         transactional: true,
+        templates: true,
+        admin: true,
     },
     siteName: 'Campaign Monitor',
 });
@@ -294,6 +298,7 @@ const CmHeaderAgencyBillingNotSelected = CmHeaderWithData({
     logoUrl: '/static/logos/t/DC04DFE4/zoidberg_093648--resized.jpg',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -326,6 +331,7 @@ const CmHeaderAgencyBillingSelected = CmHeaderWithData({
     logoUrl: '/static/logos/t/DC04DFE4/zoidberg_093648--resized.jpg',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -355,6 +361,7 @@ const CmHeaderDirectPermissions = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris',
     permissions: {
+        admin: false,
         automation: false,
         campaigns: false,
         insights: true,
@@ -378,6 +385,7 @@ const CmHeaderDirectSetupGuide = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -402,6 +410,7 @@ const CmHeaderDirectSetupGuideOverviewActive = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -425,6 +434,7 @@ const CmHeaderDirectNoPermisisons = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris',
     permissions: {
+        admin: true,
         automation: false,
         campaigns: false,
         insights: false,
@@ -447,6 +457,7 @@ const CmHeaderAgencyNoLogo = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -477,6 +488,7 @@ const CmHeaderAgencyAdmin = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -507,6 +519,7 @@ const CmHeaderAgencyAdminWhite = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -537,6 +550,7 @@ const CmHeaderAgencyAdminBilling = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -564,6 +578,7 @@ const CmHeaderAgencyNoClients = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -587,6 +602,7 @@ const CmHeaderManyClients = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -631,6 +647,7 @@ const CmHeaderAgencyBackgroundColor = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -654,6 +671,7 @@ const CmHeaderAgencyBackgroundColorLight = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -677,6 +695,7 @@ const CmHeaderAgencyBackgroundColorLightWithClients = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -700,6 +719,7 @@ const CmHeaderAgencyBackgroundColorDark = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -723,6 +743,7 @@ const CmHeaderAgencyChromeOptionsNone = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -747,6 +768,7 @@ const CmHeaderAgencyChromeOptionsTabs = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -771,6 +793,7 @@ const CmHeaderAgencyChromeOptionsAll = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris Wright',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,

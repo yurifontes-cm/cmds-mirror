@@ -58,6 +58,7 @@ const handleErrors = (response: Response): Response => {
 
 class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
     dbPromise: any;
+    isPrivateMode: boolean;
 
     static propTypes = {
         /* String for supplying the starting url for header requests */
@@ -84,6 +85,8 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
             isLoadingClients: true,
             isLoadingNavigation: true,
         };
+
+        this.isPrivateMode = false;
     }
 
     componentDidMount() {
@@ -104,41 +107,54 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
     }
 
     initialiseStore = () => {
-        this.dbPromise = idb.open(STORAGE.DB_NAME, STORAGE.VERSION, (upgradeDb: any) => {
-            upgradeDb.createObjectStore(STORAGE.STORE_NAME, {
-                keyPath: STORAGE.KEY_PATH,
+        this.dbPromise = idb
+            .open(STORAGE.DB_NAME, STORAGE.VERSION, (upgradeDb: any) => {
+                upgradeDb.createObjectStore(STORAGE.STORE_NAME, {
+                    keyPath: STORAGE.KEY_PATH,
+                });
+            })
+            .catch((error: Error) => {
+                // if we detect an error here we'll stop using IDB
+                this.isPrivateMode = true;
             });
-        });
     };
 
     loadInitialData = (clientId: string) => {
-        this.dbPromise
-            .then((db: any) => {
-                const tx = db.transaction(STORAGE.STORE_NAME);
-                const store = tx.objectStore(STORAGE.STORE_NAME);
+        if (this.isPrivateMode) {
+            this.fetchHeader(clientId);
+        } else {
+            this.dbPromise
+                .then((db: any) => {
+                    const tx = db.transaction(STORAGE.STORE_NAME);
+                    const store = tx.objectStore(STORAGE.STORE_NAME);
 
-                return store.get(clientId);
-            })
-            .then((lastState: any) => {
-                if (!lastState) {
-                    return undefined;
-                }
+                    return store.get(clientId);
+                })
+                .then((lastState: any) => {
+                    if (!lastState) {
+                        return undefined;
+                    }
 
-                this.setState(() => ({
-                    ...lastState,
-                    isLoadingNavigation: false,
-                }));
-                return lastState;
-            })
-            .then(() => {
-                this.fetchHeader(clientId);
-                return true;
-            })
-            .catch((error: any) => error);
+                    this.setState(() => ({
+                        ...lastState,
+                        isLoadingNavigation: false,
+                    }));
+                    return lastState;
+                })
+                .then(() => {
+                    this.fetchHeader(clientId);
+                    return true;
+                })
+                .catch((error: any) => error);
+        }
     };
 
     persistState = (payload: object) => {
         const {clientId} = this.props;
+
+        if (this.isPrivateMode) {
+            return;
+        }
 
         this.dbPromise
             .then((db: any) => {

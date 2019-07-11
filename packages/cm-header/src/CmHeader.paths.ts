@@ -43,23 +43,36 @@ export const createSiteNavigationLinks = () => [
 /**
  * Links for the member navigation
  */
-export const memberNavigationLinks = [
+interface MemberNavigationLink {
+    accountType?: 'Direct' | 'Agency';
+    divider?: boolean;
+    link: string;
+    id: string;
+    name: string;
+    permissions: string[];
+    qaHook: string;
+}
+
+export const memberNavigationLinks: MemberNavigationLink[] = [
     {
         link: '/account/',
         id: 'account',
         name: 'Account settings',
+        permissions: ['admin'],
         qaHook: 'manage-account',
     },
     {
         link: '/account/billing/',
         name: 'Billing',
-        requiresAdmin: true,
+        permissions: ['admin'],
         id: 'billing',
+        qaHook: 'billinglink',
     },
     {
         accountType: 'Direct',
         divider: true,
         id: 'team',
+        permissions: ['admin'],
         link: '/team/',
         name: 'Manage team',
         qaHook: 'manage-team',
@@ -67,7 +80,7 @@ export const memberNavigationLinks = [
     {
         accountType: 'Agency',
         divider: true,
-        requiresAdmin: true,
+        permissions: ['admin'],
         id: 'customize',
         link: '/admin/customize/',
         name: 'Customize',
@@ -76,13 +89,16 @@ export const memberNavigationLinks = [
     {
         accountType: 'Direct',
         link: '/integrations/',
+        permissions: ['integrations'],
         name: 'App store',
         id: 'integrations',
+        qaHook: 'integrationstore',
     },
     {
         accountType: 'Direct',
         divider: true,
         link: '/templates/',
+        permissions: ['templates'],
         id: 'templates',
         name: 'My templates',
         qaHook: 'templates',
@@ -90,19 +106,26 @@ export const memberNavigationLinks = [
     {
         accountType: 'Agency',
         divider: true,
-        requiresAdmin: true,
+        // requiresAdmin: true,
+        permissions: ['admin'],
         id: 'admin',
+        link: '/admin/',
         name: 'Manage clients',
         qaHook: 'clients',
     },
     {
         link: '/help-doc/campus-home',
         name: 'Help',
+        permissions: [],
+        qaHook: 'help',
+        id: 'help',
     },
     {
         link: '/logout.aspx',
         name: 'Log out',
+        id: 'logout',
         qaHook: 'logout',
+        permissions: [],
     },
 ];
 
@@ -137,15 +160,24 @@ export const agencyAdminLinks = [
     },
 ];
 
-export const createAgencySiteNavigationSecondaryLinks = (clientId: string) => [
+interface AgencySecondaryLink {
+    link: string;
+    name: string;
+    permissions: string[];
+    qaHook: string;
+}
+
+export const createAgencySiteNavigationSecondaryLinks = (clientId: string): AgencySecondaryLink[] => [
     {
         link: '/templates/',
         name: 'My templates',
+        permissions: ['templates'],
         qaHook: 'templates',
     },
     {
         link: `/admin/client/settings/${clientId}`,
         name: 'Client settings',
+        permissions: ['admin'],
         qaHook: 'client-settings',
     },
 ];

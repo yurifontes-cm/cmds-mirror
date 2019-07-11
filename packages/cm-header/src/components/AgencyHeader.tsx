@@ -44,9 +44,9 @@ const AgencyHeader = ({
     logoUrl,
     siteName,
     permissions,
-    name
+    name,
 }: AgencyHeaderProps) => {
-    const {chromeOptions} = permissions;
+    const {chromeOptions, templates} = permissions;
 
     const isTabsMode = chromeOptions === 'tabs';
 
@@ -57,10 +57,9 @@ const AgencyHeader = ({
             className={classNames({
                 'cmds-cm-header': true,
                 'qa-site-header': true,
-                't-light-header': isLightHeader(backgroundColor)
+                't-light-header': isLightHeader(backgroundColor),
             })}
-            role="banner"
-        >
+            role="banner">
             {!isTabsMode && (
                 <AgencyPanel
                     accountType={accountType}
@@ -79,29 +78,43 @@ const AgencyHeader = ({
             )}
             {!isAgencyAdmin && (
                 <SiteNavigationPanel isAgencyClient={true}>
-                    <SiteNavigation accountType={ACCOUNT_TYPES.agency} active={active} clientId={clientId} permissions={permissions} />
-                    {permissions.isAdmin &&
-                        <nav aria-label="Sub navigation" className="qa-agency-secondary-links" role="navigation">
+                    <SiteNavigation
+                        accountType={ACCOUNT_TYPES.agency}
+                        active={active}
+                        clientId={clientId}
+                        permissions={permissions}
+                    />
+                    <nav aria-label="Sub navigation" className="qa-agency-secondary-links" role="navigation">
                             <ul className="cmds-header__site-navigation-secondary">
-                                {createAgencySiteNavigationSecondaryLinks(clientId).map(({name: linkName, link, qaHook}, index) => {
-                                    return (
-                                        <li key={`agencySiteNavigation-${index}`}>
-                                            <a
-                                                className={classNames({
-                                                    'cmds-header__site-navigation-secondary-link': true,
-                                                    'cmds-header__site-navigation-link--agency': true,
-                                                    [`qa-drop-down-menu-list-link-${qaHook || name}`]: true
-                                                })}
-                                                href={link}
-                                            >
-                                                <span>{linkName}</span>
-                                            </a>
-                                        </li>
-                                    );
-                                })}
+                                {createAgencySiteNavigationSecondaryLinks(clientId)
+                                    .filter((item) => {
+
+                                        const hasNoPermissionRequirement = item.permissions.length === 0;
+    
+                                        if (hasNoPermissionRequirement) {
+                                            return true;
+                                        }
+
+                                        return permissions.admin || item.permissions.every(permission => permissions[permission]);
+
+                                    })
+                                    .map(({name: linkName, link, qaHook}, index) => {
+                                        return (
+                                            <li key={`agencySiteNavigation-${index}`}>
+                                                <a
+                                                    className={classNames({
+                                                        'cmds-header__site-navigation-secondary-link': true,
+                                                        'cmds-header__site-navigation-link--agency': true,
+                                                        [`qa-drop-down-menu-list-link-${qaHook || name}`]: true,
+                                                    })}
+                                                    href={link}>
+                                                    <span>{linkName}</span>
+                                                </a>
+                                            </li>
+                                        );
+                                    })}
                             </ul>
                         </nav>
-                    }
                 </SiteNavigationPanel>
             )}
         </header>

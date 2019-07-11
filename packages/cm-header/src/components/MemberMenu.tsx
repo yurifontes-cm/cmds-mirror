@@ -15,10 +15,16 @@ const MemberMenu = ({accountType, active, permissions}: MemberMenuProps) => (
         <DropDownMenu id="menu-button-target-2" offsetTop={accountType !== 'Direct' ? -14 : undefined} position="right">
             <ul>
                 {memberNavigationLinks
-                    .filter(({accountType: itemAccountType, requiresAdmin}) => {
-                        const hasAccess = !requiresAdmin || (requiresAdmin && permissions.isAdmin);
+                    .filter(({accountType: itemAccountType, permissions: linkPermissions}) => {
+                        const isSameLinkType = !itemAccountType || itemAccountType === accountType;
 
-                        return (!itemAccountType || itemAccountType === accountType) && hasAccess;
+                        const hasAccess =
+                            permissions.admin ||
+                            linkPermissions.every((permission) => {
+                                return permissions[permission];
+                            });
+
+                        return isSameLinkType && hasAccess;
                     })
                     .map(({id, link, divider, name, qaHook}, index) => (
                         <li

@@ -19,12 +19,14 @@ const CmHeader = ({
     clientName,
     logoUrl,
     permissions = {
+        admin: false,
         automation: true,
         campaigns: true,
         insights: true,
         integrations: true,
         overview: true,
         subscribers: true,
+        templates: true,
         transactional: true,
         setupguide: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
@@ -35,10 +37,9 @@ const CmHeader = ({
 }: CmHeaderProps) => {
     const backgroundHexColor = backgroundColor || '#19a9e5';
 
-    const {chromeOptions, integrations} = permissions;
+    const {chromeOptions, admin} = permissions;
 
-    // temporary fix to get admin since we currently don't have a check in the Json yet.
-    const isAdmin = integrations;
+    const isAdmin = admin;
 
     const lowerCaseChromeOptions = chromeOptions ? chromeOptions.toLowerCase() : chromeOptions;
 

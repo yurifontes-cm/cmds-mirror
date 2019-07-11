@@ -85,6 +85,10 @@
     display: flex;
 }
 
+.cmds-header__site-navigation-secondary li:last-child .cmds-header__site-navigation-secondary-link {
+    padding-right: 0;
+}
+
 .cmds-header__site-navigation-secondary > li,
 .cmds-header__site-navigation-secondary-link {
     align-items: center;

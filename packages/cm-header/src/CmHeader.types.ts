@@ -1,6 +1,6 @@
 export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
 
-export type ActivePage = 'overview' | 'campaigns' | 'automation' | 'transactional' | 'insights' | 'integrations';
+export type ActivePage = 'account' | 'team' | 'billing' | 'overview' | 'campaigns' | 'automation' | 'transactional' | 'insights' | 'integrations';
 
 export type Theme = 'purple' | 'blue';
 
@@ -21,6 +21,8 @@ export type Permissions = {
     setupguide: boolean;
     transactional: boolean;
     chromeOptions: ChromeOptions;
+    templates: boolean;
+    admin: boolean;
     [key: string]: string | boolean | ChromeOptions;
 };
 
