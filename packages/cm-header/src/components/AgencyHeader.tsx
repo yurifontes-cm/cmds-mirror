@@ -95,7 +95,7 @@ const AgencyHeader = ({
                                             return true;
                                         }
 
-                                        return permissions.admin || item.permissions.every(permission => permissions[permission]);
+                                        return permissions.admin || item.permissions.every(permission => permissions[permission] as boolean);
 
                                     })
                                     .map(({name: linkName, link, qaHook}, index) => {

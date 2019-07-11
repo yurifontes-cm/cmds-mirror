@@ -21,7 +21,7 @@ const MemberMenu = ({accountType, active, permissions}: MemberMenuProps) => (
                         const hasAccess =
                             permissions.admin ||
                             linkPermissions.every((permission) => {
-                                return permissions[permission];
+                                return permissions[permission] as boolean;
                             });
 
                         return isSameLinkType && hasAccess;
