@@ -31,9 +31,9 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const testComponent = mount(<MyComponent />);
@@ -60,9 +60,9 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const testComponent = mount(<MyComponent />);
@@ -89,9 +89,9 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const directTest = mount(<DirectHeaderTest />);
@@ -117,9 +117,9 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const agencyTest = mount(<AgencyHeaderTest />);
@@ -146,9 +146,9 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const agencyTest = mount(<AgencyHeaderTest />);
@@ -175,9 +175,9 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const agencyTest = mount(<AgencyHeaderTest />);
@@ -205,9 +205,9 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const directTest = mount(<DirectHeaderTest />);
@@ -235,9 +235,9 @@ describe('CMHeader', () => {
                     overview: true,
                     setupguide: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const DirectHeaderOverviewActiveSetupGuide = CmHeaderWithData({
@@ -259,9 +259,9 @@ describe('CMHeader', () => {
                     overview: true,
                     setupguide: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const directTest = mount(<DirectHeaderAutomationActiveSetupGuide />);
@@ -294,9 +294,9 @@ describe('CMHeader', () => {
                     overview: true,
                     setupguide: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const testWrapper = mount(<DirectNoActive />);
@@ -324,9 +324,9 @@ describe('CMHeader', () => {
                     overview: true,
                     setupguide: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const testWrapper = mount(<DirectCampaignsActive />);
@@ -347,22 +347,24 @@ describe('CMHeader', () => {
                 logoUrl: '',
                 name: 'Chris',
                 permissions: {
+                    admin: true,
                     automation: true,
                     campaigns: true,
                     insights: true,
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
+                    templates: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const agencyTest = mount(<AgencyHeaderTest />);
 
             agencyTest.find('.qa-member-menu-trigger').simulate('click');
 
-            expect(agencyTest.find('.qa-drop-down-menu-list-link-Billing.is-active').length).toEqual(1);
+            expect(agencyTest.find('.qa-drop-down-menu-list-link-billinglink.is-active').length).toEqual(1);
         });
     });
 
@@ -383,15 +385,16 @@ describe('CMHeader', () => {
                 logoUrl: '',
                 name: 'Chris',
                 permissions: {
+                    admin: true,
                     automation: true,
                     campaigns: true,
                     insights: true,
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const directTest = mount(<DirectHeaderTest />);
@@ -414,15 +417,16 @@ describe('CMHeader', () => {
                 logoUrl: '',
                 name: 'Chris',
                 permissions: {
+                    admin: true,
                     automation: true,
                     campaigns: true,
                     insights: true,
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
-                siteName: 'Campaign Monitor'
+                siteName: 'Campaign Monitor',
             });
 
             const agencyTest = mount(<AgencyHeaderTest />);
@@ -452,10 +456,10 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
                 siteName: 'Chris Wright design',
-                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}]
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
             });
 
             const agencyTest = mount(<AgencyNoClients />);
@@ -481,10 +485,10 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
                 siteName: 'Chris Wright design',
-                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}]
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
             const agencyTest = mount(<AgencyOneClients />);
@@ -510,7 +514,7 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
                 siteName: 'Chris Wright design',
                 clients: [
@@ -533,8 +537,8 @@ describe('CMHeader', () => {
                     {id: '17', name: 'awa'},
                     {id: '18', name: 'testymctest'},
                     {id: '19', name: 'wat'},
-                    {id: '20', name: 'Why not zoidberg'}
-                ]
+                    {id: '20', name: 'Why not zoidberg'},
+                ],
             });
 
             const agencyTest = mount(<AgencyTenClients />);
@@ -600,62 +604,62 @@ describe('CMHeader', () => {
         //     expect(agencyTest.find('.qa-filter-results li').length).toEqual(4);
         // });
 
-    //     it('should highlight the currently selected client in the client dropdown', () => {
-    //         const AgencyTenClients = CmHeaderWithData({
-    //             accountType: 'Agency',
-    //             backgroundColor: '4967de',
-    //             billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    //             billingPlanSelected: true,
-    //             clientName: 'Why not zoidberg',
-    //             clientId: '900647BE60FD78D9',
-    //             email: 'hello@chriswrightdesign.com',
-    //             logoUrl: '',
-    //             name: 'Chris Wright',
-    //             permissions: {
-    //                 automation: true,
-    //                 campaigns: true,
-    //                 insights: true,
-    //                 integrations: true,
-    //                 overview: true,
-    //                 subscribers: true,
-    //                 transactional: true
-    //             },
-    //             siteName: 'Chris Wright design',
-    //             clients: [
-    //                 {id: '1', name: 'aa'},
-    //                 {id: '2', name: 'awa'},
-    //                 {id: '3', name: 'testymctest'},
-    //                 {id: '4', name: 'wat'},
-    //                 {id: '5', name: 'Why not zoidberg'},
-    //                 {id: '6', name: 'aa'},
-    //                 {id: '7', name: 'awa'},
-    //                 {id: '8', name: 'testymctest'},
-    //                 {id: '9', name: 'wat'},
-    //                 {id: '10', name: 'Why not zoidberg'},
-    //                 {id: '11', name: 'aa'},
-    //                 {id: '12', name: 'awa'},
-    //                 {id: '13', name: 'testymctest'},
-    //                 {id: '14', name: 'wat'},
-    //                 {id: '15', name: 'Why not zoidberg'},
-    //                 {id: '16', name: 'aa'},
-    //                 {id: '17', name: 'awa'},
-    //                 {id: '18', name: 'testymctest'},
-    //                 {id: '19', name: 'wat'},
-    //                 {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
-    //             ]
-    //         });
+        //     it('should highlight the currently selected client in the client dropdown', () => {
+        //         const AgencyTenClients = CmHeaderWithData({
+        //             accountType: 'Agency',
+        //             backgroundColor: '4967de',
+        //             billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+        //             billingPlanSelected: true,
+        //             clientName: 'Why not zoidberg',
+        //             clientId: '900647BE60FD78D9',
+        //             email: 'hello@chriswrightdesign.com',
+        //             logoUrl: '',
+        //             name: 'Chris Wright',
+        //             permissions: {
+        //                 automation: true,
+        //                 campaigns: true,
+        //                 insights: true,
+        //                 integrations: true,
+        //                 overview: true,
+        //                 subscribers: true,
+        //                 transactional: true
+        //             },
+        //             siteName: 'Chris Wright design',
+        //             clients: [
+        //                 {id: '1', name: 'aa'},
+        //                 {id: '2', name: 'awa'},
+        //                 {id: '3', name: 'testymctest'},
+        //                 {id: '4', name: 'wat'},
+        //                 {id: '5', name: 'Why not zoidberg'},
+        //                 {id: '6', name: 'aa'},
+        //                 {id: '7', name: 'awa'},
+        //                 {id: '8', name: 'testymctest'},
+        //                 {id: '9', name: 'wat'},
+        //                 {id: '10', name: 'Why not zoidberg'},
+        //                 {id: '11', name: 'aa'},
+        //                 {id: '12', name: 'awa'},
+        //                 {id: '13', name: 'testymctest'},
+        //                 {id: '14', name: 'wat'},
+        //                 {id: '15', name: 'Why not zoidberg'},
+        //                 {id: '16', name: 'aa'},
+        //                 {id: '17', name: 'awa'},
+        //                 {id: '18', name: 'testymctest'},
+        //                 {id: '19', name: 'wat'},
+        //                 {id: '900647BE60FD78D9', name: 'Why not zoidberg'}
+        //             ]
+        //         });
 
-    //         const agencyTest = mount(<AgencyTenClients />);
+        //         const agencyTest = mount(<AgencyTenClients />);
 
-    //         agencyTest.find('.qa-client-drop-down').simulate('click');
-    //         expect(agencyTest.find('.qa-search-filter').length).toEqual(1);
-    //         expect(agencyTest.find('.qa-filter-results li').length).toEqual(20);
-    //         agencyTest.find(' qa-search-filter').simulate('change', {
-    //             target: {value: 'zoidberg'}
-    //         });
-    //         expect(agencyTest.find('.qa-filter-results li').length).toEqual(4);
-    //         expect(agencyTest.find('.qa-filter-results li a.is-active').text()).toEqual('Why not zoidberg');
-    //     });
+        //         agencyTest.find('.qa-client-drop-down').simulate('click');
+        //         expect(agencyTest.find('.qa-search-filter').length).toEqual(1);
+        //         expect(agencyTest.find('.qa-filter-results li').length).toEqual(20);
+        //         agencyTest.find(' qa-search-filter').simulate('change', {
+        //             target: {value: 'zoidberg'}
+        //         });
+        //         expect(agencyTest.find('.qa-filter-results li').length).toEqual(4);
+        //         expect(agencyTest.find('.qa-filter-results li a.is-active').text()).toEqual('Why not zoidberg');
+        //     });
     });
 
     describe('Logo and customization', () => {
@@ -677,10 +681,10 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
                 siteName: 'Chris Wright design',
-                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}]
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
             const agencyTest = mount(<AgencyOneClients />);
@@ -706,10 +710,10 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
                 siteName: 'Chris Wright design',
-                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}]
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
             const agencyTest = mount(<AgencyOneClients />);
@@ -735,10 +739,10 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
                 siteName: 'Chris Wright design',
-                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}]
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
             const agencyTest = mount(<AgencyOneClients />);
@@ -764,10 +768,10 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
                 siteName: 'Chris Wright design',
-                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}]
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
             const agencyTest = mount(<AgencyColor />);
@@ -795,10 +799,10 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
                 siteName: 'Chris Wright design',
-                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}]
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
             const agencyTest = mount(<AgencyLightColor />);
@@ -824,10 +828,10 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
                 siteName: 'Chris Wright design',
-                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}]
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
             const agencyTest = mount(<AgencyLightColor />);
@@ -856,10 +860,10 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
-                    chromeOptions: 'Tabs'
+                    chromeOptions: 'Tabs',
                 },
                 siteName: 'Chris Wright design',
-                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}]
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
             const chromeOptionsTest = mount(<AgencyChromeOptionsTabs />);
@@ -887,10 +891,10 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
-                    chromeOptions: 'None'
+                    chromeOptions: 'None',
                 },
                 siteName: 'Chris Wright design',
-                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}]
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
             const chromeOptionsTest = mount(<AgencyChromeOptionsNone />);
@@ -918,10 +922,10 @@ describe('CMHeader', () => {
                     overview: true,
                     subscribers: true,
                     transactional: true,
-                    chromeOptions: 'All'
+                    chromeOptions: 'All',
                 },
                 siteName: 'Chris Wright design',
-                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}]
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
             const chromeOptionsTest = mount(<AgencyChromeOptionsAll />);
@@ -948,10 +952,10 @@ describe('CMHeader', () => {
                     integrations: true,
                     overview: true,
                     subscribers: true,
-                    transactional: true
+                    transactional: true,
                 },
                 siteName: 'Chris Wright design',
-                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}]
+                clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '12312441', name: 'dodgy brothers'}],
             });
 
             const chromeOptionsTest = mount(<AgencyChromeOptionsDefault />);
@@ -979,9 +983,9 @@ describe('CMHeader', () => {
                 integrations: true,
                 overview: true,
                 subscribers: true,
-                transactional: true
+                transactional: true,
             },
-            siteName: 'Campaign Monitor'
+            siteName: 'Campaign Monitor',
         });
 
         const testComponent = mount(<BillingComponent />);
@@ -993,7 +997,9 @@ describe('CMHeader', () => {
         it('should link the the billingsource id if the upgrade pill is visible', () => {
             const pill = testComponent.find('.cmds-header__pill');
 
-            expect(pill.props().href).toEqual('/account/billing/plan?s=87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A');
+            expect(pill.props().href).toEqual(
+                '/account/billing/plan?s=87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A'
+            );
         });
     });
 
@@ -1015,9 +1021,9 @@ describe('CMHeader', () => {
                 integrations: true,
                 overview: true,
                 subscribers: true,
-                transactional: true
+                transactional: true,
             },
-            siteName: 'Campaign Monitor'
+            siteName: 'Campaign Monitor',
         });
 
         const testComponent = mount(<AvatarTest />);
