@@ -4,7 +4,7 @@ import {CodeBlock} from '~components/CodeBlock';
 import {ChangelogPanel} from '~components/ChangelogPanel';
 import {Table, Th, Td} from '@cmds/table';
 import {Feedback} from '~components/Feedback';
-import {Spacing} from '@cmds/Spacing';
+import {Spacing} from '@cmds/spacing';
 import {exampleRegister} from '~components/Examples';
 
 const defaultText =
