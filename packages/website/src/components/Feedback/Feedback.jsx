@@ -5,19 +5,21 @@ const FEEDBACK_FORM_LINK = 'https://docs.google.com/forms/d/e/1FAIpQLSf9N9Opqwv6
 
 const Feedback = ({componentName}) => (
     <React.Fragment>
-        <h2 className="cmds-heading-headline--large"
-            id="feedback">
-            Feedback
-        </h2>
-        <p>
-           💬 Was this content helpful?{' '}
-            <a
-                className="c-tag-link"
-                href={`${FEEDBACK_FORM_LINK}${componentName}`}
-            >
-                Please provide feedback
-            </a>
-        </p>
+        <div className="c-feedback">
+            <h2 className="c-feedback__heading cmds-heading-headline--large"
+                id="feedback">
+                Give feedback!
+            </h2>
+            <p>
+               💬 Was this content helpful?{' '}
+                <a
+                    className="c-feedback__link"
+                    href={`${FEEDBACK_FORM_LINK}${componentName}`}
+                >
+                    Please provide feedback
+                </a>
+            </p>
+        </div>
     </React.Fragment>
 );
 

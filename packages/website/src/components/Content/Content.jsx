@@ -4,6 +4,7 @@ import {CodeBlock} from '~components/CodeBlock';
 import {ChangelogPanel} from '~components/ChangelogPanel';
 import {Table, Th, Td} from '@cmds/table';
 import {Feedback} from '~components/Feedback';
+import {Spacing} from '@cmds/Spacing';
 import {exampleRegister} from '~components/Examples';
 
 const defaultText =
@@ -12,11 +13,9 @@ const defaultText =
 const renderProps = props => {
     return (
         <React.Fragment>
-            <div className="c-section">
+            <Spacing type="children">
                 <h1 className="cmds-heading-headline--large"
                     id="props">Props</h1>
-            </div>
-            <div className="c-section">
                 <Table className="c-props-table">
                     <thead>
                         <tr>
@@ -32,7 +31,7 @@ const renderProps = props => {
                             return (
                                 <tr key={`tr-${index}`}>
                                     <Td style={{width: '25%'}}>
-                                        <span className="c-props__name">{`${key} `}</span>
+                                        <code className="c-props__name">{`${key} `}</code>
                                         {required && <span className="c-props--required">required</span>}
                                     </Td>
                                     <Td>
@@ -62,7 +61,7 @@ const renderProps = props => {
                         })}
                     </tbody>
                 </Table>
-            </div>
+            </Spacing>
         </React.Fragment>
     );
 };
@@ -83,84 +82,76 @@ export const Content = ({data}) => {
 
     return (
         <div className="c-content">
-            <div className="c-content__header">
-                <div className="c-section c-section--description cmds-spacing--auto-large">
-                    <h1 className="cmds-heading-headline--large">
-                        {name}
-                    </h1>
-                    <div className="c-component-info">
-                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
-                            <div className="cmds-grid__item">
-                                <span className="c-component-version">v{version}</span>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <span className={`${'c-component-status c-component-status'}--${status}`}>{status}</span>
-                            </div>
-                        </div>
-                        <ReactMarkdown source={`${description || defaultText}`} />
+            <div className="c-section c-section--description">
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                    <div className="cmds-grid__item">
+                        <h1 className="cmds-heading-headline--large">
+                            {name}
+                        </h1>
+                    </div>
+                    <div className="cmds-grid__item">
+                        <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${folderName}`}>Source code</a>
                     </div>
                 </div>
+                <Spacing type="children">
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
+                        <div className="cmds-grid__item">
+                            <span className="c-component-version">v{version}</span>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <span className={`${'c-component-status c-component-status'}--${status}`}>{status}</span>
+                        </div>
+                    </div>
+                    <ReactMarkdown source={`${description || defaultText}`} />
+                    <h2 className="cmds-heading-headline--large">Include this component on the page</h2>
+                    <CodeBlock>
+                        {`import React from 'react';
+import {${imports ? imports : name}} from '@cmds/${folderName}';`}
+                    </CodeBlock>
+                </Spacing>
             </div>
-            <div className="c-details">
-                <div className="c-section c-section--examples">
+            <div className="c-section">
+                <Spacing type="outside" size="x-large">
+                    <div>{props && renderProps(props)}</div>
+                </Spacing>
+            </div>
+            <div className="c-section c-section--examples">
+                <Spacing type="outside">
                     <h1 className="cmds-heading-headline--large"
                         id="examples">
                         Examples
                     </h1>
-                    <div className="c-example">
-                        <div className="c-example-content cmds-spacing--auto-large">
-                            <ExampleMarkup />
-                        </div>
-                    </div>
+                </Spacing>
+                <div className="c-example">
+                    <ExampleMarkup />
                 </div>
-                <div className="c-section c-section--instructions cmds-spacing--auto-large">
-                    <h2 className="cmds-heading-headline--large"
-                        id="instructions">
-                        Instructions for usage
-                    </h2>
-                    <div className="c-tag">
-                        <label className="c-tag-label">Install: </label>
-                        <code>
-                            npm install @cmds/
-                            {folderName}
-                        </code>
-                    </div>
-                    <div className="c-tag">
-                        <label className="c-tag-label">Source: </label>
-                        <a className="c-tag-link"
-                            href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${folderName}`}>
-                            Github
-                        </a>
-                    </div>
-                    <div className="c-imports">
-                        <div className="c-tag">
-                            <label className="c-tag-label">React: </label>
-                        </div>
-                        <CodeBlock>
-                            {`import React from 'react';
-import {${imports ? imports : name}} from '@cmds/${folderName}';`}
-                        </CodeBlock>
-
-                        <div className="c-tag">
-                            <label className="c-tag-label">SASS: </label>
-                        </div>
-                        <CodeBlock>
-                            {createCSSCodeBlock(folderName, cssDependencies)}
-                        </CodeBlock>
-                    </div>
-                </div>
-                <div className="c-section c-section--instructions cmds-spacing--auto-large">
+            </div>
+            <div className="c-section">
+                <Spacing type="outside">
+                    <h2 className="cmds-heading-headline--large">Installation</h2>
+                </Spacing>
+                <p>Install the component dependency:</p>
+                <CodeBlock>
+                    {`npm install @cmds/${folderName}`}
+                </CodeBlock>
+                <p>Import CSS for the component:</p>
+                <CodeBlock>
+                    {createCSSCodeBlock(folderName, cssDependencies)}
+                </CodeBlock>
+            </div>
+            <div className="c-section">
+                <Spacing type="outside" size="x-large">
                     <Feedback componentName={folderName} />
-                </div>
-                <div className="c-section--properties cmds-spacing--auto-large">{props && renderProps(props)}</div>
-
-                <div className="c-section c-section--changelog cmds-spacing--auto-large">
-                    <h2 className="cmds-heading-headline--large"
-                        id="changelog">
-                        Changelog
-                    </h2>
+                </Spacing>
+            </div>
+            <div className="c-section c-section--changelog">
+                <h2 className="cmds-heading-headline--large"
+                    id="changelog">
+                    Changelog
+                </h2>
+                <Spacing type="inside-vertical">
                     {Boolean(changelog) && <ChangelogPanel source={changelogData} />}
-                </div>
+                </Spacing>
             </div>
         </div>
     );

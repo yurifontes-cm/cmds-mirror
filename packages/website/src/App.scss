@@ -66,11 +66,11 @@ pre[class*='language-'] {
 }
 
 code {
-    background-color: $cmds-g-color-grey-200;
-    border-radius: rem($cmds-g-spacing-2x-small);
-    color: $cmds-g-color-black;
-    font-size: 1.1em;
-    padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-x-small) !important;
+    color: $cmds-g-color-periwinkle;
+}
+
+a {
+    color: $cmds-g-color-blue;
 }
 
 .c-main {
@@ -96,7 +96,7 @@ code {
     }
 
     @media (min-width: 60rem) {
-        background: $cmds-g-color-grey-100;
+        background: none;
         border-bottom: 0;
         border-right: 1px solid $cmds-g-color-grey-300;
         flex-grow: 1;
@@ -116,6 +116,10 @@ code {
     display: flex;
     justify-content: space-between;
 
+    ul {
+        margin-left: 1.5rem;
+    }
+
     div:first-child {
         @media (max-width: 60rem) {
             margin-top: 1.5rem;
@@ -127,53 +131,59 @@ code {
     }
 }
 
-.c-tag-link {
-    color: $secondary;
-    text-decoration: none;
-}
-
-.c-imports {
-    margin-top: rem(10);
-
-    > div {
-        margin-bottom: rem(10);
-    }
-
-    pre {
-        font-size: rem(12);
-    }
-}
-
 .c-content {
     background-color: $cmds-g-color-white;
     font-size: rem($cmds-g-font-size);
     height: 100vh;
     line-height: 1.7;
     max-width: 100%;
-
-    .c-anchor-link {
-        color: $primary;
-        text-decoration: none;
-    }
+    padding: 2rem;
 
     @media (min-width: 60rem) {
         margin-left: 20vw;
     }
 }
 
-.c-section {
-    margin: 4rem auto;
-    max-width: 48.75rem; // 780px;
+/**
+ * Object
+ */
 
-    &:first-child {
-        margin-top: 2rem;
+.doc-o-content {
+    background-color: hsla(0, 0%, 100%, 1); // #fff
+    font-size: rem(16);
+    line-height: 1.7;
+    padding: rem(48) rem(32) rem(16);
+
+    @media (min-width: 60rem) {
+        margin-left: 20vw;
+        min-height: 100vh;
+        padding-top: rem(16);
+        width: calc(100% - 20vw);
     }
 }
 
-.c-section--description {
-    margin-bottom: 2rem;
-    max-width: 48.75rem;
+.c-section,
+.doc-o-container {
+    margin: 0 auto;
+    max-width: 52rem;
+}
 
+.c-section--examples {
+    max-width: 70rem;
+}
+
+.doc-o-container {
+    @media (min-width: 60rem) {
+        width: 48.75rem;
+    }
+}
+
+.doc-o-container--wider {
+    max-width: 62.5rem;
+    width: 100%;
+}
+
+.c-section--description {
     h1:not(.c-doc-no) {
         font-size: rem(42);
         margin-bottom: 1.25rem;
@@ -201,118 +211,10 @@ code {
     }
 }
 
-.c-section--wider {
-    margin: 0 auto 2rem;
-    max-width: 62.5rem; // 1000px;
-}
-
-.c-section--fluid {
-    max-width: 0;
-}
-
 .c-section--description ul,
-.c-section--changelog ul {
+.c-changelog ul {
     list-style-type: disc;
     margin-left: 1.5rem;
-}
-
-.c-section--description code,
-.c-section--changelog code,
-.c-section--instructions code,
-.c-section--properties code {
-    font-size: 1.2em;
-}
-
-.c-section--properties td {
-    font-size: rem($cmds-g-font-size);
-}
-
-.c-changelog h4 {
-    font-weight: 500;
-    margin-top: 1rem;
-}
-
-.c-changelog h4:first-child,
-.c-changelog ul {
-    margin-top: 0;
-}
-
-.c-changelog__content {
-    background-color: #f5f6f8;
-    border-radius: rem(3);
-    padding: 1rem;
-}
-
-.c-tag {
-    display: flex;
-    max-width: 25rem;
-    margin-bottom: 0.5rem;
-    margin-top: 0.5rem;
-}
-
-.c-tag-label {
-    color: $primary-light;
-    min-width: rem(60);
-}
-
-.c-details {
-    margin: 0 auto;
-    padding: 1rem 2rem;
-}
-
-.c-props-table th {
-    border-bottom: 3px solid $cmds-g-color-sky-blue-500;
-    color: $cmds-g-color-grey-900;
-    font-weight: $cmds-g-font-weight-bold;
-    padding-bottom: 0.75rem;
-}
-
-.c-props__name {
-    font-weight: $cmds-g-font-weight-semi-bold;
-}
-
-.c-props--required {
-    color: $cmds-g-color-red-700;
-    display: inline-block;
-    font-weight: $cmds-g-font-weight-bold;
-    margin-left: 0.5rem;
-}
-
-/**
- * New doc styles
- */
-
-/**
- * Object
- */
-
-.doc-o-content {
-    background-color: hsla(0, 0%, 100%, 1); // #fff
-    font-size: rem(16);
-    line-height: 1.7;
-    padding: rem(48) rem(32) rem(16);
-
-    @media (min-width: 60rem) {
-        margin-left: 20vw;
-        min-height: 100vh;
-        padding-top: rem(16);
-        width: calc(100% - 20vw);
-    }
-}
-
-.doc-o-container {
-    margin-left: auto;
-    margin-right: auto;
-    max-width: rem(780);
-
-    @media (min-width: 60rem) {
-        width: rem(780);
-    }
-}
-
-.doc-o-container--wider {
-    max-width: rem(1000);
-    width: 100%;
 }
 
 /**
@@ -349,13 +251,6 @@ p {
  * Components
  */
 
-.c-content__header {
-    background-color: $cmds-g-color-grey-50;
-    border-bottom: 3px solid $cmds-g-color-grey-200;
-    margin: 0 auto;
-    padding: 1rem 2rem;
-}
-
 .c-component-version {
     display: inline-block;
 }
@@ -371,11 +266,7 @@ p {
 }
 
 .c-component-status--deprecated {
-    color: $cmds-g-color-red-600;
-}
-
-.c-example {
-    margin-bottom: 2rem;
+    color: $cmds-g-color-red;
 }
 
 .c-example-title {
@@ -386,29 +277,24 @@ p {
     margin-top: 1rem;
 }
 
-.c-example-content {
-    padding-bottom: 2rem;
-    padding-top: 0.5rem;
-}
-
-.c-example-content .cmds-grid--doc {
+.c-example .cmds-grid--doc {
     background-color: #fcfcfc;
     border: 1px solid $cmds-g-color-grey-100;
     padding: 4rem;
     z-index: 1;
 }
 
-.doc-c-codeblock {
-    background-color: hsla(220, 13%, 18%, 1); // #282c34
-    border-radius: 0.5rem;
-    color: hsla(0, 0%, 100%, 1);
-    line-height: 1.5;
-    padding: 1.5rem;
+// .doc-c-codeblock {
+//     background-color: hsla(220, 13%, 18%, 1); // #282c34
+//     border-radius: 0.5rem;
+//     color: hsla(0, 0%, 100%, 1);
+//     line-height: 1.5;
+//     padding: 1.5rem;
 
-    > pre {
-        white-space: pre-wrap;
-    }
-}
+//     > pre {
+//         white-space: pre-wrap;
+//     }
+// }
 
 .c-codeblock {
     font-size: 14px;
@@ -522,6 +408,70 @@ p {
     margin-left: rem(20);
 }
 
+/**
+ * Props table.
+ */
+
+.c-props-table th,
+.c-props-table td {
+    font-size: rem($cmds-g-font-size);
+}
+
+.c-props-table th {
+    border-bottom: 3px solid $cmds-g-color-light-grey;
+    color: $cmds-g-color-almost-black;
+    font-weight: $cmds-g-font-weight-bold;
+    padding-bottom: 0.75rem;
+}
+
+.c-props--required {
+    color: $cmds-g-color-coral;
+    display: inline-block;
+    font-weight: $cmds-g-font-weight-bold;
+    margin-left: 0.5rem;
+}
+
+/**
+ * Feedback box.
+ */
+
+.c-feedback {
+    background-color: $cmds-g-color-teal;
+    border-radius: 0.25rem;
+    color: $cmds-g-color-almost-black;
+    margin: 1rem auto;
+    max-width: 50rem;
+    padding: 4rem 6rem;
+}
+
+.c-feedback__heading {
+    margin-bottom: 1rem;
+    color: $cmds-g-color-almost-black;
+}
+
+.c-feedback__link {
+    color: $cmds-g-color-almost-black;
+}
+
+/**
+ * Changelog box.
+ */
+
+.c-changelog h4 {
+    font-weight: 500;
+    margin-top: 1rem;
+}
+
+.c-changelog h4:first-child,
+.c-changelog ul {
+    margin-top: 0;
+}
+
+.c-changelog__content {
+    background-color: $cmds-g-color-light-grey;
+    border-radius: 0.25rem;
+    padding: 1.5rem;
+}
 /**
  * Guide to usage: Do/Don’t boxes.
  */
