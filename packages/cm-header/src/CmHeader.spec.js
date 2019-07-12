@@ -169,6 +169,7 @@ describe('CMHeader', () => {
                 logoUrl: '',
                 name: 'Chris',
                 permissions: {
+                    admin: true,
                     automation: true,
                     campaigns: true,
                     insights: true,
