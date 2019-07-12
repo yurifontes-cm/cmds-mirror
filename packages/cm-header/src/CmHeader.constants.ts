@@ -37,7 +37,7 @@ export const I18N = {
     UPGRADE: 'Upgrade',
 };
 
-export const AGENCY_ADMIN_PAGES = ['billing', 'customize', 'account', 'admin', 'gettingstarted'];
+export const AGENCY_ADMIN_PAGES = ['getstarted', 'billing', 'customize', 'account', 'admin', 'gettingstarted'];
 
 export const GRAVATAR_BASE_URL = 'https://secure.gravatar.com/avatar';
 

@@ -538,6 +538,36 @@ const CmHeaderAgencyAdminWhite = CmHeaderWithData({
     ],
 });
 
+const CmHeaderAgencyAdminGettingStarted = CmHeaderWithData({
+    active: 'getstarted',
+    accountType: 'Agency',
+    backgroundColor: '4967de',
+    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+    billingPlanSelected: true,
+    clientName: 'Why not zoidberg',
+    clientId: '900647BE60FD78D9',
+    email: 'hello@chriswrightdesign.com',
+    logoUrl: '',
+    name: 'Chris Wright',
+    permissions: {
+        admin: true,
+        getstarted: true,
+        automation: true,
+        campaigns: true,
+        insights: true,
+        integrations: true,
+        overview: true,
+        subscribers: true,
+        transactional: true,
+    },
+    siteName: 'Chris Wright design',
+    clients: [
+        {id: '6BAAC868B1BB6F1C', name: 'aa'},
+        {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+    ],
+});
+
 const CmHeaderAgencyAdminBilling = CmHeaderWithData({
     active: 'billing',
     accountType: 'Agency',
@@ -883,6 +913,10 @@ const examples = [
     {
         name: 'Agency billing active',
         component: CmHeaderAgencyAdminBilling,
+    },
+    {
+        name: 'Get started active',
+        component: CmHeaderAgencyAdminGettingStarted,
     },
     {
         name: 'Agency no logo',

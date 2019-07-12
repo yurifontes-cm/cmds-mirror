@@ -24,29 +24,49 @@ interface AgencyPanelProps {
     permissions: Permissions;
 }
 
-const AgencyPanel = ({active, backgroundColor, permissions, email, isAgencyAdmin, name, ...props}: AgencyPanelProps) => {
+const AgencyPanel = ({
+    active,
+    backgroundColor,
+    permissions,
+    email,
+    isAgencyAdmin,
+    name,
+    clientId,
+    ...props
+}: AgencyPanelProps) => {
     const hexBackground = appendHashToHex(backgroundColor);
 
     return (
         <div
             className={classNames(
                 {
-                    'is-white': hexBackground === '#ffffff' || hexBackground === '#fff'
+                    'is-white': hexBackground === '#ffffff' || hexBackground === '#fff',
                 },
                 'cmds-header__agency-panel qa-agency-panel'
             )}
-            style={{ backgroundColor: hexBackground }}
-        >
+            style={{backgroundColor: hexBackground}}>
             <div className="cmds-header__inner">
                 <div className="cmds-header__agency-panel-inner">
-                    <nav>{isAgencyAdmin ? <AgencyAdminNavigation active={active} {...props} /> : <AgencyClientNavigation {...props} />}</nav>
+                    <nav>
+                        {permissions.admin ? (
+                            <AgencyAdminNavigation clientId={clientId} permissions={permissions} active={active} {...props} />
+                        ) : (
+                            <AgencyClientNavigation clientId={clientId} {...props} />
+                        )}
+                    </nav>
                     <nav aria-label="My Account navigation">
-                        <MemberNavigation accountType={ACCOUNT_TYPES.agency} permissions={permissions} active={active} email={email} name={name} />
+                        <MemberNavigation
+                            accountType={ACCOUNT_TYPES.agency}
+                            permissions={permissions}
+                            active={active}
+                            email={email}
+                            name={name}
+                        />
                     </nav>
                 </div>
             </div>
         </div>
     );
-}
+};
 
 export {AgencyPanel};

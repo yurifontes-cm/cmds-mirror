@@ -1,36 +1,48 @@
 import React, {PureComponent} from 'react';
 import classNames from 'classnames';
 import {AgencyLogo} from './AgencyLogo';
-import {agencyAdminLinks} from '../CmHeader.paths';
-import {ActivePage} from '../CmHeader.types';
+import {createAgencyAdminLinks} from '../CmHeader.paths';
+import {ActivePage, Permissions} from '../CmHeader.types';
 import './agency-admin-navigation.scss';
 
 interface Props {
     active: ActivePage;
     logoUrl: string;
     siteName: string;
+    permissions: Permissions;
+    clientId: string;
 }
 
-const AgencyAdminNavigation = ({active, logoUrl, siteName}: Props) => (
+const AgencyAdminNavigation = ({active, logoUrl, siteName, permissions, clientId}: Props) => (
     <ul className="cmds-header__agency-admin-navigation qa-agency-admin-navigation" id="main-nav">
         <li>
             <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
         </li>
-        {agencyAdminLinks.map(({name: linkName, id, link, qaHook}, index) => (
-            <li key={`${id}-${index}`}>
-                <a
-                    className={classNames({
-                        'cmds-header__agency-admin-link': true,
-                        [`qa-nav-main-link-${qaHook}`]: true,
-                        'is-active': active === id
-                    })}
-                    href={link}
-                    rel={id}
-                >
-                    <span>{linkName}</span>
-                </a>
-            </li>
-        ))}
+        {createAgencyAdminLinks(clientId)
+            .filter((item) => {
+                const hasNoPermissionRequirement = item.permissions.length === 0;
+
+                if (hasNoPermissionRequirement) {
+                    return true;
+                }
+
+                // as this area is already gated by admin permissions we have no admin check
+                return item.permissions.every((permission) => permissions[permission] as boolean);
+            })
+            .map(({name: linkName, id, link, qaHook}, index) => (
+                <li key={`${id}-${index}`}>
+                    <a
+                        className={classNames({
+                            'cmds-header__agency-admin-link': true,
+                            [`qa-nav-main-link-${qaHook}`]: true,
+                            'is-active': active === id,
+                        })}
+                        href={link}
+                        rel={id}>
+                        <span>{linkName}</span>
+                    </a>
+                </li>
+            ))}
     </ul>
 );
 

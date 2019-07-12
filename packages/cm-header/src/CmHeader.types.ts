@@ -1,6 +1,6 @@
 export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
 
-export type ActivePage = 'account' | 'team' | 'billing' | 'overview' | 'campaigns' | 'automation' | 'transactional' | 'insights' | 'integrations';
+export type ActivePage = 'getstarted' | 'account' | 'team' | 'billing' | 'overview' | 'campaigns' | 'automation' | 'transactional' | 'insights' | 'integrations';
 
 export type Theme = 'purple' | 'blue';
 

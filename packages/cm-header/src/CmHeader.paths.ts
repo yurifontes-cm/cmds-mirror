@@ -133,32 +133,54 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
  * Links for the Admin panel in agency mode
  */
 
-export const agencyAdminLinks = [
-    {
-        link: '/admin/',
-        id: 'admin',
-        name: 'Clients',
-        qaHook: 'clients',
-    },
-    {
-        link: '/admin/billing/',
-        id: 'billing',
-        name: 'Billing',
-        qaHook: 'billing',
-    },
-    {
-        link: '/admin/customize/',
-        id: 'customize',
-        name: 'Customize',
-        qaHook: 'customize',
-    },
-    {
-        link: '/admin/account/',
-        id: 'account',
-        name: 'Account settings',
-        qaHook: 'settings',
-    },
-];
+interface AgencyAdminLink {
+    link: string;
+    id: string;
+    permissions: string[];
+    name: string;
+    qaHook: string;
+}
+
+// passing clientId to make it possible for clientId in route
+export const createAgencyAdminLinks = (clientId: string): AgencyAdminLink[] => {
+    return [
+        {
+            link: `/admin/getstarted/${clientId}`,
+            id: 'getstarted',
+            name: 'Get started',
+            permissions: ['getstarted'],
+            qaHook: 'getstarted',
+        },
+        {
+            link: '/admin/',
+            id: 'admin',
+            permissions: ['admin'],
+            name: 'Clients',
+            qaHook: 'clients',
+        },
+        {
+            link: '/admin/billing/',
+            id: 'billing',
+            permissions: ['admin'],
+            name: 'Billing',
+            qaHook: 'billing',
+        },
+        {
+            link: '/admin/customize/',
+            id: 'customize',
+            permissions: ['admin'],
+            name: 'Customize',
+            qaHook: 'customize',
+        },
+        {
+            link: '/admin/account/',
+            id: 'account',
+            permissions: ['admin'],
+            name: 'Account settings',
+            qaHook: 'settings',
+        },
+    ];
+};
 
 interface AgencySecondaryLink {
     link: string;
