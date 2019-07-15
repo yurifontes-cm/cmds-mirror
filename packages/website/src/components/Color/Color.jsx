@@ -92,7 +92,14 @@ class Color extends PureComponent {
             <div className="c-content">
                 <div className="c-content__header">
                     <div className="doc-o-container c-section--description">
-                        <h1 className="doc-h1">Color</h1>
+                        <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                            <div className="cmds-grid__item">
+                                <h1 className="doc-h1">Color</h1>
+                            </div>
+                            <div className="cmds-grid__item cmds-grid--split">
+                                <Feedback componentName="Color" />
+                            </div>
+                        </div>
                         <Banner
                             appearance="info"
                             heading="This page reflects the new Color documentation"
@@ -140,9 +147,6 @@ class Color extends PureComponent {
                                 </ul>
                             </React.Fragment>
                         ))}
-                    </div>
-                    <div className="doc-o-container doc-o-container--wider  cmds-spacing--outer-4x-large">
-                        <Feedback componentName="Color" />
                     </div>
                 </div>
             </div>

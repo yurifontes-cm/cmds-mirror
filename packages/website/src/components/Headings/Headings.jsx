@@ -7,7 +7,14 @@ class Headings extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Headings</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Headings</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Headings" />
+                        </div>
+                    </div>
                     <h2 className="doc-h2">Heading elements</h2>
                     <p>
                         When using headings, the elements <code>h1</code> through to <code>h6</code> should be used and correctly
@@ -115,9 +122,6 @@ class Headings extends PureComponent {
                             </div>
                         </div>
                     </div>
-                </div>
-                <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Headings" />
                 </div>
             </div>
         );

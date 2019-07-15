@@ -12,7 +12,14 @@ class Motion extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container">
-                    <h1 className="doc-h1">Motion</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Motion</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Motion" />
+                        </div>
+                    </div>
                     <p>
                         Motion should support UI and guide the user through their experience.
                         Motion should be subtle, reflect movements in the physical world,
@@ -79,9 +86,6 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                             </div>
                         </div>
                     </div>
-                </div>
-                <div className="doc-o-container doc-o-container--wider  cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Grid" />
                 </div>
             </div>
         );

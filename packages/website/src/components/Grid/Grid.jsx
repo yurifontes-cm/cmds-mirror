@@ -12,7 +12,14 @@ class Grid extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Grid</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Grid</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Grid" />
+                        </div>
+                    </div>
                     <p>The CMDS grid system is based on a 12-column grid.</p>
                     <p>By default the grid columns are of fixed size (i.e. columns set to pixel values). <code>cmds-grid-&lt;number&gt;</code> is assigned to each grid item, where the number represents a fraction of the 12-column grid.</p>
                     <p>When not using all of the available space, <code>cmds-grid--split</code> will push the content to the opposite end of the x-axis, leaving a gap and “splitting” the grid.</p>
@@ -753,10 +760,6 @@ class Grid extends PureComponent {
                         <p>To display the grid guideline, locate to @cmds/css-global/src/imports/grid.scss and change to:</p>
                         <CodeBlock>$cmds-grid: ( debug: true, );</CodeBlock>
                     </div>
-                </div>
-
-                <div className="doc-o-container doc-o-container--wider  cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Grid" />
                 </div>
             </div>
         );

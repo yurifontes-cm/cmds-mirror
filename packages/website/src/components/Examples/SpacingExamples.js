@@ -9,9 +9,14 @@ const SpacingExamples = () => (
     <div className="c-content">
         <div className="c-content__header">
             <div className="doc-o-container">
-                <h1 className="doc-h1">
-                    Spacing
-                </h1>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                    <div className="cmds-grid__item">
+                        <h1 className="doc-h1">Spacing</h1>
+                    </div>
+                    <div className="cmds-grid__item cmds-grid--split">
+                        <Feedback componentName="Spacing" />
+                    </div>
+                </div>
                 <Banner
                     appearance="info"
                     heading="This page reflects the new Spacing documentation"
@@ -493,9 +498,6 @@ import {Spacing} from '@cmds/spacing';`}
                         </div>
                     </div>
                 </div>
-            </div>
-            <div className="doc-o-container cmds-spacing--outer-4x-large">
-                <Feedback componentName="Spacing" />
             </div>
         </div>
     </div>

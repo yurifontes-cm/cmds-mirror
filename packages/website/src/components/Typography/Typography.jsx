@@ -68,7 +68,14 @@ class Typography extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Typography</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Typography</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Typography" />
+                        </div>
+                    </div>
                     <p>
                         The number scale works like lower numbers represent lighter shades of the colour,
                         with the higher numbers representing the darker shades.
@@ -179,11 +186,6 @@ class Typography extends PureComponent {
                     <h2 className="doc-h2">Leading</h2>
                     <CodeBlock>line-height: 1.5;</CodeBlock>
                 </div>
-
-                <div className="doc-o-container cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Typography" />
-                </div>
-
             </div>
         );
     }
