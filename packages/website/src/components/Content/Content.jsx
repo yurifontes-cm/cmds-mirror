@@ -89,8 +89,15 @@ export const Content = ({data}) => {
                             {name}
                         </h1>
                     </div>
-                    <div className="cmds-grid__item">
-                        <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${folderName}`}>Source code</a>
+                    <div className="cmds-grid__item cmds-grid--split">
+                        <div className="cmds-grid cmds-grid--gutter-h-small">
+                            <div className="cmds-grid__item">
+                                <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${folderName}`}>Source code</a>
+                            </div>
+                            <div className="cmds-grid__item">
+                                <Feedback componentName={folderName} />
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <Spacing type="children">
@@ -138,11 +145,6 @@ import {${imports ? imports : name}} from '@cmds/${folderName}';`}
                 <CodeBlock>
                     {createCSSCodeBlock(folderName, cssDependencies)}
                 </CodeBlock>
-            </div>
-            <div className="c-section">
-                <Spacing type="outside" size="x-large">
-                    <Feedback componentName={folderName} />
-                </Spacing>
             </div>
             <div className="c-section c-section--changelog">
                 <h2 className="cmds-heading-headline--large"

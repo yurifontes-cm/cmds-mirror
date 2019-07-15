@@ -432,28 +432,6 @@ p {
 }
 
 /**
- * Feedback box.
- */
-
-.c-feedback {
-    background-color: $cmds-g-color-teal;
-    border-radius: 0.25rem;
-    color: $cmds-g-color-almost-black;
-    margin: 1rem auto;
-    max-width: 50rem;
-    padding: 4rem 6rem;
-}
-
-.c-feedback__heading {
-    margin-bottom: 1rem;
-    color: $cmds-g-color-almost-black;
-}
-
-.c-feedback__link {
-    color: $cmds-g-color-almost-black;
-}
-
-/**
  * Changelog box.
  */
 
