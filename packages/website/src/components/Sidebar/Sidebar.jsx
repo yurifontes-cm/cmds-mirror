@@ -4,18 +4,10 @@ import {NavLink} from 'react-router-dom';
 import {ReactToggleActive} from '@cm-utils/react-toggle-active';
 import {SiteSearch} from '~components/SiteSearch';
 
-const staticComponents = [
-    {
-        folderName: 'list',
-        name: 'List',
-        displayName: 'List',
-    },
-];
-
 const sortComponents = componentList => componentList.concat().sort((a, b) => (a.name < b.name ? -1 : 1));
 
 const Sidebar = ({docs}) => {
-    const components = [...docs, ...staticComponents];
+    const components = [...docs];
     const sortedComponents = sortComponents(components);
 
     return (
