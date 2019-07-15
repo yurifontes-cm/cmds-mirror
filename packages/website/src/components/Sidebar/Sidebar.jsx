@@ -60,40 +60,6 @@ const Sidebar = ({docs}) => {
                                             </li>
                                             <li>
                                                 <NavLink activeClassName="is-active"
-                                                    to="/motion">
-                                                    Motion
-                                                </NavLink>
-                                            </li>
-                                            <li>
-                                                <NavLink activeClassName="is-active"
-                                                    to="/spacing">
-                                                    Spacing
-                                                </NavLink>
-                                            </li>
-                                        </ul>
-                                    )}
-                                </div>
-                            );
-                        }}
-                    </ReactToggleActive>
-                    <ReactToggleActive>
-                        {({activeKey, toggleActive}) => {
-                            return (
-                                <div>
-                                    <h4 className="cmds-heading-sub-title">
-                                        <button
-                                            aria-controls="typographyKey"
-                                            aria-expanded={activeKey.typographyKey}
-                                            onClick={toggleActive('typographyKey')}
-                                            style={{color: 'currentColor'}}
-                                        >
-                                            Typography
-                                        </button>
-                                    </h4>
-                                    {activeKey.typographyKey && (
-                                        <ul id="typographyKey">
-                                            <li>
-                                                <NavLink activeClassName="is-active"
                                                     className="normal"
                                                     exact={true}
                                                     to="/typography">
@@ -106,6 +72,18 @@ const Sidebar = ({docs}) => {
                                                     exact={true}
                                                     to="/headings">
                                                     Headings
+                                                </NavLink>
+                                            </li>
+                                            <li>
+                                                <NavLink activeClassName="is-active"
+                                                    to="/spacing">
+                                                    Spacing
+                                                </NavLink>
+                                            </li>
+                                            <li>
+                                                <NavLink activeClassName="is-active"
+                                                    to="/motion">
+                                                    Motion
                                                 </NavLink>
                                             </li>
                                         </ul>
