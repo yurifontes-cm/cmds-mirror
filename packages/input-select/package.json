@@ -17,9 +17,9 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable",
-  "cmds:component": "input-select",
-  "cmds:menuname": "InputSelect",
+  "status": "stable",
+  "component": "input-select",
+  "menuname": "InputSelect",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
