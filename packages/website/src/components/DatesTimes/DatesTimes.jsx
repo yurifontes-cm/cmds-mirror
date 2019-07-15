@@ -11,7 +11,14 @@ class DatesTimes extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Dates and times</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Dates and times</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Dates-times" />
+                        </div>
+                    </div>
                     <p>
                         Dates can be formatted in several ways, depending on where they&rsquo;re being displayed,
                         space available, and dropdown requirements.
@@ -31,7 +38,7 @@ class DatesTimes extends PureComponent {
 
                     <p>
                         Times should always include minutes, and am or pm indicators.
-                        Ranges are indicated by an <code>&amp;ndash;</code> &mdash; 
+                        Ranges are indicated by an <code>&amp;ndash;</code> &mdash;
                         see <a href="/#/punctuation">punctuation</a> for proper formatting with En dashes.
                     </p>
 
@@ -84,11 +91,6 @@ class DatesTimes extends PureComponent {
                             source={changelog} />
                     </div>
                 </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Dates-Times" />
-                </div>
-
             </div>
         );
     }

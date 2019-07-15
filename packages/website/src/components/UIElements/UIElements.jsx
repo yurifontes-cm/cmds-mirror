@@ -13,7 +13,14 @@ class UIElements extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">UI elements</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">UI Elements</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="UI-Elements" />
+                        </div>
+                    </div>
                     <p>Specific UI elements have specific guidelines.</p>
 
                     <hr />
@@ -324,10 +331,6 @@ class UIElements extends PureComponent {
                         <ReactMarkdown className="c-changelog__content"
                             source={changelog} />
                     </div>
-                </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="UI-Elements" />
                 </div>
             </div>
         );

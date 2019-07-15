@@ -12,7 +12,14 @@ class Lists extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Lists</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Lists</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Lists" />
+                        </div>
+                    </div>
                     <p>
                         We follow the{' '}
                         <a href="https://docs.microsoft.com/en-us/style-guide/scannable-content/lists">Microsoft guidelines</a> for lists.
@@ -82,10 +89,6 @@ class Lists extends PureComponent {
                         <ReactMarkdown className="c-changelog__content"
                             source={changelog} />
                     </div>
-                </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Lists" />
                 </div>
             </div>
         );

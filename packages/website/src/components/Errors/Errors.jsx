@@ -12,7 +12,14 @@ class Errors extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Errors</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Errors</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Errors" />
+                        </div>
+                    </div>
                     <p>
                         How we handle errors defines our personality as a company. Here more than anywhere, it&rsquo;s important to be human
                         and understanding, while not insulting the reader&rsquo;s intelligence. Depending on the severity of the error,
@@ -183,10 +190,6 @@ class Errors extends PureComponent {
                         <ReactMarkdown className="c-changelog__content"
                             source={changelog} />
                     </div>
-                </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Errors" />
                 </div>
             </div>
         );

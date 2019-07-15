@@ -11,7 +11,14 @@ class WordsPhrases extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Words and phrases to avoid</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Words and phrases to avoid</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Words-phrases" />
+                        </div>
+                    </div>
 
                     <p>In addition to words that are discriminatory or offensive,
                         there are certain words and phrases that should be avoided when writing UX copy.
@@ -92,11 +99,6 @@ class WordsPhrases extends PureComponent {
                             source={changelog} />
                     </div>
                 </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Word-phrases" />
-                </div>
-
             </div>
         );
     }

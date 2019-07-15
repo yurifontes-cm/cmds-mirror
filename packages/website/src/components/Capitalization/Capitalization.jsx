@@ -24,7 +24,14 @@ class Capitalization extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Capitalization</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Capitalization</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Capitalization" />
+                        </div>
+                    </div>
                     <p>
                         Use sentence case everywhere, including headings, buttons, navigation, menu items and regular copy.
                         This includes features found within Campaign Monitor. When in doubt, don&rsquo;t capitalize.
@@ -206,11 +213,6 @@ class Capitalization extends PureComponent {
                             source={changelog} />
                     </div>
                 </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Capitalization" />
-                </div>
-
             </div>
         );
     }

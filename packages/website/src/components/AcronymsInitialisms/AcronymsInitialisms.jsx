@@ -8,6 +8,14 @@ class AcronymsInitialisms extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Acronyms and initialisms</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Acronyms" />
+                        </div>
+                    </div>
                     <h1 className="doc-h1">Acronyms and initialisms</h1>
                     <p>Acryonyms and initalisms are in all caps, with no periods.</p>
 
@@ -61,12 +69,6 @@ class AcronymsInitialisms extends PureComponent {
                             source={changelog} />
                     </div>
                 </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Acronyms" />
-                </div>
-
-
             </div>
         );
     }

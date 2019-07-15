@@ -12,7 +12,14 @@ class Validation extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Validation</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Validation</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Validation" />
+                        </div>
+                    </div>
                     <p>Validation is performed as a result of user input. When the user misses something, or doesn’t get a format correct,
                          the message should be direct, specific, in an imperative voice, and non-blaming.
                          The goal is to resolve the issue as quickly as possible.
@@ -227,11 +234,6 @@ class Validation extends PureComponent {
                             source={changelog} />
                     </div>
                 </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Validation" />
-                </div>
-
             </div>
         );
     }

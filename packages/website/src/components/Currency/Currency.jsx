@@ -24,7 +24,14 @@ class Currency extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Currency</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Currency</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Currency" />
+                        </div>
+                    </div>
                     <p>Campaign Monitor supports six currencies:</p>
 
                     <ul>
@@ -251,22 +258,22 @@ class Currency extends PureComponent {
 
                     <p>Many currencies, like the Japanese yen, don’t have a minor component.</p>
 
-                    <h4><strong>Exception: values less than one unit of minor currency</strong></h4>                    
+                    <h4><strong>Exception: values less than one unit of minor currency</strong></h4>
                     <p>Currently there is one exception that uses minor currency formatting: the promotional banner that details how much each <a href="https://help.campaignmonitor.com/email-credits">email credit</a> costs when credits are bought in bulk.</p>
-                    
+
                     <img
                         alt="The credits pricing box in Campaign Monitor"
                         src={require('./credits-price.png')}
                     />
-                    
+
                     <p>This is because:</p>
-                    
+
                     <ul className="doc-margin-paragraph">
                         <li>Email credit costs can include values that are less than one unit of minor currency. For example, values of less than 1 US cent.</li>
                         <li>The width of the container is very small, and to represent the currency using its major component would take up too much space.</li>
                         <li>The individual credits cost so little, that using the minor currency increases readability due to there being less numbers.</li>
                     </ul>
-                    
+
                     <h4 className="cmds-spacing--outer cmds-heading-sub-title">Considerations</h4>
 
                     <ul className="doc-margin-paragraph">
@@ -364,11 +371,6 @@ class Currency extends PureComponent {
                             source={changelog} />
                     </div>
                 </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Currency" />
-                </div>
-
             </div>
         );
     }

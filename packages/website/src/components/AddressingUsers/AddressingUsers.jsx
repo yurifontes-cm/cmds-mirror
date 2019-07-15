@@ -22,7 +22,14 @@ class AddressingUsers extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Addressing users</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Addressing users</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Addressing-users" />
+                        </div>
+                    </div>
                     <p>Keep things conversational, as if addressing the user directly (second person).</p>
 
                     <ul className="doc-margin-paragraph">
@@ -278,11 +285,6 @@ class AddressingUsers extends PureComponent {
                             source={changelog} />
                     </div>
                 </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="addressing-users" />
-                </div>
-
             </div>
         );
     }

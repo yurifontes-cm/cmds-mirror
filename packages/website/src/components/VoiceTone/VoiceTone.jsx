@@ -11,7 +11,14 @@ class VoiceTone extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Voice and tone</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Voice and tone</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="voice-and-tone" />
+                        </div>
+                    </div>
                     <p>
                         Campaign Monitor is approachable, professional, and friendly, with a can-do attitude.
                         We&rsquo;re here to help people get the job done quickly, make tricky jobs easy,
@@ -59,11 +66,6 @@ class VoiceTone extends PureComponent {
                             source={changelog} />
                     </div>
                 </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="VoiceAndTone" />
-                </div>
-
             </div>
         );
     }

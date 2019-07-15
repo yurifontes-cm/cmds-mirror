@@ -13,7 +13,14 @@ class LogInLogOut extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Log in, log out, sign up</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Log in, log out, sign up</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Login-logout" />
+                        </div>
+                    </div>
                     <p>
                         Or is it login, logout, signup? Grammar mistakes are frequently made around login and signup elements.
                         Here&rsquo;s how to make sure you get things right every time.
@@ -129,11 +136,6 @@ class LogInLogOut extends PureComponent {
                             source={changelog} />
                     </div>
                 </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Login-logout" />
-                </div>
-
             </div>
         );
     }

@@ -13,8 +13,14 @@ class Punctuation extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Punctuation</h1>
-
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Punctuation</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Punctuation" />
+                        </div>
+                    </div>
                     <p>
                         UX copy should be kept concise, reducing the punctuation required. For the most part, punctuation usage follows the
                         same standard as <a href="https://material.io/guidelines/style/writing.html">Google&rsquo;s Material Design</a>,
@@ -336,10 +342,6 @@ class Punctuation extends PureComponent {
                         <ReactMarkdown className="c-changelog__content"
                             source={changelog} />
                     </div>
-                </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Punctuation" />
                 </div>
             </div>
         );

@@ -11,7 +11,14 @@ class Numbers extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container c-section--description">
-                    <h1 className="doc-h1">Numbers</h1>
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Numbers</h1>
+                        </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Numbers" />
+                        </div>
+                    </div>
                     <p>If you are describing a value that can change, always use numerals instead of words.</p>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
@@ -102,11 +109,6 @@ class Numbers extends PureComponent {
                             source={changelog} />
                     </div>
                 </div>
-
-                <div className="c-section c-section--changelog cmds-spacing--outer-4x-large">
-                    <Feedback componentName="Numbers" />
-                </div>
-
             </div>
         );
     }
