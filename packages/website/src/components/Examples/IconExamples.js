@@ -177,7 +177,8 @@ import {
     InfoIcon,
     RemoveIcon,
     ResetIcon,
-    SearchIcon
+    SearchIcon,
+    TickIcon
 } from '@cmds/icon';
 
 <AddIcon size="32" />
