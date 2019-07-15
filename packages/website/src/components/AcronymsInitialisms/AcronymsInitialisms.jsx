@@ -16,7 +16,6 @@ class AcronymsInitialisms extends PureComponent {
                             <Feedback componentName="Acronyms" />
                         </div>
                     </div>
-                    <h1 className="doc-h1">Acronyms and initialisms</h1>
                     <p>Acryonyms and initalisms are in all caps, with no periods.</p>
 
                     <div className="cmds-grid cmds-grid--gutter-h">
