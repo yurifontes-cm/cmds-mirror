@@ -17,9 +17,9 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable", 
-  "cmds:component": "breadcrumbs",
-  "cmds:menuname": "Breadcrumbs",
+  "status": "stable",
+  "component": "breadcrumbs",
+  "menuname": "Breadcrumbs",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
