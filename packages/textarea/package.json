@@ -17,6 +17,7 @@
   "files": [
     "dist"
   ],
+  "category": "forms",
   "cmds:status": "stable",
   "cmds:component": "textarea",
   "cmds:menuname": "Textarea",

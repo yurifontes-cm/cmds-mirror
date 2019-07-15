@@ -17,6 +17,7 @@
   "files": [
     "dist"
   ],
+  "category": "data-visualization",
   "cmds:status": "stable",
   "cmds:component": "statistic",
   "cmds:menuname": "Statistic",

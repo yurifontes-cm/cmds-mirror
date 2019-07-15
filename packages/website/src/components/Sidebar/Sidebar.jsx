@@ -257,15 +257,89 @@ const Sidebar = ({docs}) => {
                                     </h4>
                                     {activeKey.componentKey && (
                                         <ul id="componentKey">
+                                            <li>
+                                                <ReactToggleActive>
+                                                    {({activeKey, toggleActive}) => {
+                                                        return (
+                                                            <div>
+                                                                <h4 className="cmds-heading-sub-title">
+                                                                    <button
+                                                                        aria-controls="dataVizKey"
+                                                                        aria-expanded={activeKey.dataVizKey}
+                                                                        onClick={toggleActive('dataVizKey')}
+                                                                        style={{color: 'currentColor'}}
+                                                                    >
+                                                                        Data visualization
+                                                                    </button>
+                                                                </h4>
+                                                                {activeKey.dataVizKey && (
+                                                                    <ul id="dataVizKey">
+                                                                        {sortedComponents.map((x, index) => {
+                                                                            if (x.category === 'data-visualization') {
+                                                                                return (
+                                                                                    <li key={`nav-menu-${index}`}>
+                                                                                        <NavLink activeClassName="is-active"
+                                                                                            to={`/${x.folderName}`}>
+                                                                                            {x.name}
+                                                                                        </NavLink>
+                                                                                    </li>
+                                                                                );
+                                                                            }
+                                                                        })}
+                                                                    </ul>
+                                                                )}
+                                                            </div>
+                                                        );
+                                                    }}
+                                                </ReactToggleActive>
+                                            </li>
+                                            <li>
+                                                <ReactToggleActive>
+                                                    {({activeKey, toggleActive}) => {
+                                                        return (
+                                                            <div>
+                                                                <h4 className="cmds-heading-sub-title">
+                                                                    <button
+                                                                        aria-controls="formsKey"
+                                                                        aria-expanded={activeKey.formsKey}
+                                                                        onClick={toggleActive('formsKey')}
+                                                                        style={{color: 'currentColor'}}
+                                                                    >
+                                                                        Forms
+                                                                    </button>
+                                                                </h4>
+                                                                {activeKey.formsKey && (
+                                                                    <ul id="formsKey">
+                                                                        {sortedComponents.map((x, index) => {
+                                                                            if (x.category === 'forms') {
+                                                                                return (
+                                                                                    <li key={`nav-menu-${index}`}>
+                                                                                        <NavLink activeClassName="is-active"
+                                                                                            to={`/${x.folderName}`}>
+                                                                                            {x.name}
+                                                                                        </NavLink>
+                                                                                    </li>
+                                                                                );
+                                                                            }
+                                                                        })}
+                                                                    </ul>
+                                                                )}
+                                                            </div>
+                                                        );
+                                                    }}
+                                                </ReactToggleActive>
+                                            </li>
                                             {sortedComponents.map((x, index) => {
-                                                return (
-                                                    <li key={`nav-menu-${index}`}>
-                                                        <NavLink activeClassName="is-active"
-                                                            to={`/${x.folderName}`}>
-                                                            {x.name}
-                                                        </NavLink>
-                                                    </li>
-                                                );
+                                                if (!x.category) {
+                                                    return (
+                                                        <li key={`nav-menu-${index}`}>
+                                                            <NavLink activeClassName="is-active"
+                                                                to={`/${x.folderName}`}>
+                                                                {x.name}
+                                                            </NavLink>
+                                                        </li>
+                                                    );
+                                                }
                                             })}
                                         </ul>
                                     )}
