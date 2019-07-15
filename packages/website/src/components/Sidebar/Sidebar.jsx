@@ -32,16 +32,16 @@ const Sidebar = ({docs}) => {
                                 <div>
                                     <h4 className="cmds-heading-sub-title">
                                         <button
-                                            aria-controls="designKey"
-                                            aria-expanded={activeKey.designKey}
-                                            onClick={toggleActive('designKey')}
+                                            aria-controls="foundationKey"
+                                            aria-expanded={activeKey.foundationKey}
+                                            onClick={toggleActive('foundationKey')}
                                             style={{color: 'currentColor'}}
                                         >
-                                            Design
+                                            Foundation
                                         </button>
                                     </h4>
-                                    {activeKey.designKey && (
-                                        <ul id="designKey">
+                                    {activeKey.foundationKey && (
+                                        <ul id="foundationKey">
                                             <li>
                                                 <NavLink activeClassName="is-active"
                                                     className="normal"
