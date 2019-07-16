@@ -144,20 +144,6 @@ const examples = [
                 />
             </div>
         )
-    },
-    {
-        name: 'OLD METHOD to add Button – use connectRight prop instead',
-        component: () => (
-            <div className="cmds-grid cmds-grid--fluid">
-                <Input
-                    id="input-required"
-                    label="Your alias"
-                    required={true}
-                    showRequiredStar={true}
-                />
-                <Button>Search</Button>
-            </div>
-        )
     }
 ];
 

@@ -23,25 +23,6 @@ $cmds-opacity-disabled: 0.6;
  * Styles
  */
 
-/**
- * ⚠️ TO DEPRECATE ⚠️
- * Following the release of @cmds/input@4.1.0, the following rule for
- * `.cmds-input__wrapper` should be deprecated when instances of it have
- * been removed. (There is only one instance.)
- */
-
-.cmds-input__wrapper {
-    flex-grow: 1;
-
-    // Button
-    & + button {
-        align-self: flex-end;
-        height: rem(45);
-        margin-left: rem(10);
-        margin-bottom: rem(1);
-    }
-}
-
 .cmds-input {
     -webkit-appearance: none;
     background-color: $cmds-g-color-white;
@@ -139,27 +120,12 @@ $cmds-opacity-disabled: 0.6;
 }
 
 /*
- * Connecting with Button
- */
-
-.cmds-input__inner + button {
-    align-self: flex-end; // [1]
-    height: rem(45);
-    margin-left: rem(10);
-}
-
-.cmds-input__connect-right button {
-    align-self: flex-start;
-}
-
-/*
- * Connecting with Select
- * 1. Restore these when a solution is found for `connectRight` with Input + Select.
+ * Connecting with Select or Button
  */
 
 .cmds-input__connect-right .cmds-input {
-    // border-bottom-right-radius: 0; // [1]
-    // border-top-right-radius: 0; // [1]
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
     font-size: rem(14);
     line-height: 1;
 
@@ -167,6 +133,13 @@ $cmds-opacity-disabled: 0.6;
         position: relative;
         z-index: $cmds-g-layer-1;
     }
+}
+
+.cmds-input__connect-right .cmds-button {
+    align-self: flex-start;
+    border-bottom-left-radius: 0;
+    border-top-left-radius: 0;
+    height: rem(45);
 }
 
 .cmds-input__connect-right .cmds-select {
