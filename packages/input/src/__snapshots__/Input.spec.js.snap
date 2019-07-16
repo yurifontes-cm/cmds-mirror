@@ -16,12 +16,16 @@ exports[`Input should render correctly 1`] = `
     <div
       class=""
     >
-      <input
-        class="cmds-input qa-input-yep"
-        id="yep"
-        maxlength="255"
-        type="text"
-      />
+      <div
+        class=""
+      >
+        <input
+          class="cmds-input qa-input-yep"
+          id="yep"
+          maxlength="255"
+          type="text"
+        />
+      </div>
     </div>
   </div>
 </div>

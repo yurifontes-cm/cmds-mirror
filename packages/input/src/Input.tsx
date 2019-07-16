@@ -12,6 +12,7 @@ interface Props {
     errorBlock: boolean;
     errorMessage?: string;
     hideLabel: boolean;
+    icon?: React.ReactNode | React.ReactNode[];
     id: string;
     isFocused?: boolean;
     isInvalid?: boolean;
@@ -64,6 +65,10 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
          * Visually hides the label
          */
         hideLabel: PropTypes.bool,
+        /**
+         * Allows you to add an icon to the Input.
+         */
+        icon: PropTypes.node,
         /**
          * A unique identifier for the component.
          */
@@ -120,6 +125,7 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
             errorMessage,
             required,
             hideLabel,
+            icon,
             id,
             isInvalid,
             isFocused,
@@ -156,21 +162,28 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                 </label>
                 <div className={classNames({'cmds-input__connect-right': connectRight})}>
                     <div className={classNames({'cmds-input__inner': connectRight})}>
-                        <input
-                            {...props}
-                            aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
-                            aria-invalid={isInvalid || undefined}
-                            autoFocus={isFocused}
-                            className={classNames({
-                                'cmds-input': true,
-                                [`qa-input-${id}`]: true,
-                                'is-invalid': isInvalid,
-                            })}
-                            id={id}
-                            maxLength={maxLength}
-                            required={required}
-                            type={type}
-                        />
+                        <div className={classNames({'cmds-input-icon-wrapper': icon})}>
+                            {icon && (
+                                <div className="cmds-input__icon">
+                                    {icon}
+                                </div>
+                            )}
+                            <input
+                                {...props}
+                                aria-describedby={description || isInvalid ? `${id}-hint` : undefined}
+                                aria-invalid={isInvalid || undefined}
+                                autoFocus={isFocused}
+                                className={classNames({
+                                    'cmds-input': true,
+                                    [`qa-input-${id}`]: true,
+                                    'is-invalid': isInvalid,
+                                })}
+                                id={id}
+                                maxLength={maxLength}
+                                required={required}
+                                type={type}
+                            />
+                        </div>
                         {Boolean(description || isInvalid) && formHint}
                     </div>
                     {connectRight}

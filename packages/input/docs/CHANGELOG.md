@@ -1,3 +1,6 @@
+#### 4.2.0 (16 Jul 2019)
+* Add: `icon` prop to add an icon to the Input.
+
 #### 4.1.1 (14 Jun 2019)
 * Fix: `border-radius` bug.
 

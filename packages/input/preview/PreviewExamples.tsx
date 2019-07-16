@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {Input} from '../src';
 import {Button} from '@cmds/button';
+import {SearchIcon} from '@cmds/icon';
 import {Select} from '@cmds/select';
 
 
@@ -32,6 +33,22 @@ const examples = [
     {
         name: 'Label hidden',
         component: () => <Input id="hidelabel" hideLabel={true} label="Hide me!" />
+    },
+    {
+        name: 'With icon',
+        component: () => <Input id="searchicon" placeholder="wAOHOH!!" label="Search" icon={<SearchIcon size="32" />} />
+    },
+    {
+        name: 'With icon and hidden label',
+        component: () => <Input hideLabel={true} id="searchicon-hidden-label" placeholder="Search the site" label="Search" icon={<SearchIcon size="32" />} />
+    },
+    {
+        name: 'With icon and description',
+        component: () => <Input description="It’s fun to stay at the YMCA" placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="32" />} />
+    },
+    {
+        name: 'With icon and error',
+        component: () => <Input errorMessage="It’s not fun to stay at the YMCA" isInvalid={true} placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="32" />} />
     },
     {
         name: 'Required prop and required star',
