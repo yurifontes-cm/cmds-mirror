@@ -145,10 +145,10 @@ interface AgencyAdminLink {
 export const createAgencyAdminLinks = (clientId: string): AgencyAdminLink[] => {
     return [
         {
-            link: `/admin/getstarted/${clientId}`,
+            link: `/gettingstarted/account/${clientId}`,
             id: 'getstarted',
             name: 'Get started',
-            permissions: ['getstarted'],
+            permissions: ['setupguide', 'admin'],
             qaHook: 'getstarted',
         },
         {
