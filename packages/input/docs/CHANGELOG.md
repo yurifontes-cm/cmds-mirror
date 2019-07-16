@@ -1,3 +1,6 @@
+#### 4.2.1 (16 Jul 2019)
+* Fix: Update CSS to use global variables.
+
 #### 4.2.0 (16 Jul 2019)
 * Add: `icon` prop to add an icon to the Input.
 
