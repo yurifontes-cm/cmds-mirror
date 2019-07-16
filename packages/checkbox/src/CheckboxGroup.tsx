@@ -106,8 +106,8 @@ class CheckboxGroup extends PureComponent<CheckboxGroupProps, State> {
         });
     }
 
-    onChange = (id?: string) => (event: React.FormEvent<HTMLInputElement>) => {
-        const { checkedItems } = this.state;
+    onChange = (id?: string) => (event: React.FormEvent) => {
+        const {checkedItems} = this.state;
         const itemId = id;
 
         if (id === parentName) {
