@@ -1,4 +1,4 @@
-#### 4.3.0 (17 Jul 2019)
+#### 5.0.0 (17 Jul 2019)
 * Update: Remove old CSS references.
 
 #### 4.2.1 (16 Jul 2019)
