@@ -188,7 +188,6 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                     </div>
                     {connectRight}
                 </div>
-
             </div>
         );
     }
