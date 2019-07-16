@@ -47,6 +47,10 @@ const examples = [
         component: () => <Input description="It’s fun to stay at the YMCA" placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="32" />} />
     },
     {
+        name: 'With icon and error',
+        component: () => <Input errorMessage="It’s not fun to stay at the YMCA" isInvalid={true} placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="32" />} />
+    },
+    {
         name: 'Required prop and required star',
         component: () => <Input id="required" label="Hide me!" required={true} showRequiredStar={true} />
     },
