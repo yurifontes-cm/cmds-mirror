@@ -100,6 +100,32 @@ $cmds-opacity-disabled: 0.6;
 }
 
 /**
+ * Support for adding icon.
+ * 1. Required so that the icon does not disappear when the Input is focused.
+ */
+
+.cmds-input-icon-wrapper {
+    position: relative;
+}
+
+.cmds-input-icon-wrapper .cmds-input {
+    padding-left: rem(40);
+    padding-right: rem(48);
+}
+
+.cmds-input__icon {
+    color: $cmds-g-color-grey-700;
+    height: rem(24);
+    left: rem(12);
+    pointer-events: none;
+    width: rem(24);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2; // [1]
+}
+
+/**
  * Support for connecting blocks in `connectRight`.
  * 1. This is to support the old method of aligning inputs & buttons next to each other.
  */

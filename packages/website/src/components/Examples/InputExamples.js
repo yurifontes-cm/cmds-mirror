@@ -1,6 +1,7 @@
 import React from 'react';
 import {Input} from '@cmds/input';
 import {Button} from '@cmds/button';
+import {SearchIcon} from '@cmds/icon';
 import {Spacing} from '@cmds/spacing';
 import {CodeBlock} from '~components/CodeBlock';
 
@@ -42,6 +43,20 @@ const InputExamples = () => (
                                 placeholder="Smith"
                             />
                             <p className="doc-small-text" style={{textAlign: 'center'}}>Input with placeholder</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Input
+                                hideLabel={true}
+                                id="input-icon"
+                                label="Search"
+                                placeholder="Search the site"
+                                icon={<SearchIcon size="32" />}
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with icon and hidden label</p>
                         </Spacing>
                     </div>
                 </div>
@@ -129,6 +144,14 @@ const InputExamples = () => (
     id="input-placeholder"
     label="Last name"
     placeholder="Smith"
+/>
+
+<Input
+    hideLabel={true}
+    id="input-icon"
+    label="Search"
+    placeholder="Search the site"
+    icon={<SearchIcon size="32" />}
 />
 
 <Input
