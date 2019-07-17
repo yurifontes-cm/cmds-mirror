@@ -19,8 +19,8 @@
   ],
   "category": "forms",
   "cmds:status": "stable",
-  "cmds:component": "typeahead",
-  "cmds:menuname": "Typeahead",
+  "component": "typeahead",
+  "menuname": "Typeahead",
   "webpack:entry": "./src/index.ts",
   "publishConfig": {
     "access": "public",
