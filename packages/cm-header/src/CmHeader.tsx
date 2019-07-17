@@ -4,7 +4,16 @@ import {DirectHeader} from './components/DirectHeader';
 import './CmHeader.scss';
 import {I18N, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES, NAVIGATION_PAGE} from './CmHeader.constants';
 import {LINKS_SKIP} from './CmHeader.paths';
-import {CmHeaderProps} from './CmHeader.types';
+import {CmHeaderProps, Permissions} from './CmHeader.types';
+
+const lowerCasePermissions = (permissions: Permissions) => {
+    return Object.keys(permissions).reduce((acc, permissionKey: string) => {
+        return {
+            ...acc,
+            [permissionKey.toLowerCase()]: permissions[permissionKey],
+        };
+    }, {});
+};
 
 const CmHeader = ({
     accountType = ACCOUNT_TYPES.direct,
@@ -41,6 +50,8 @@ const CmHeader = ({
 
     const isAdmin = admin;
 
+    const normalizedPermissions = lowerCasePermissions(permissions) as Permissions;
+
     const lowerCaseChromeOptions = chromeOptions ? chromeOptions.toLowerCase() : chromeOptions;
 
     const headerProps = {
@@ -52,7 +63,7 @@ const CmHeader = ({
         email,
         name,
         permissions: {
-            ...permissions,
+            ...normalizedPermissions,
             chromeOptions: lowerCaseChromeOptions,
             isAdmin,
         },

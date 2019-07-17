@@ -20,6 +20,7 @@ const AgencyAdminNavigation = ({active, logoUrl, siteName, permissions, clientId
         </li>
         {createAgencyAdminLinks(clientId)
             .filter((item) => {
+
                 const hasNoPermissionRequirement = item.permissions.length === 0;
 
                 if (hasNoPermissionRequirement) {

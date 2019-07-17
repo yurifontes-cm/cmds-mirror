@@ -551,7 +551,7 @@ const CmHeaderAgencyAdminGettingStarted = CmHeaderWithData({
     name: 'Chris Wright',
     permissions: {
         admin: true,
-        getstarted: true,
+        setupguide: true,
         automation: true,
         campaigns: true,
         insights: true,
