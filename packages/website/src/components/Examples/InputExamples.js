@@ -89,8 +89,8 @@ const InputExamples = () => (
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
                         <Spacing type="children">
-                            <Input id="input-connectright" label="Your alias" required={true} showRequiredStar={true}
-                                connectRight={<Button>Search</Button>}
+                            <Input id="input-connectright" label="Amount"
+                                connectRight={<Button>Calculate</Button>}
                             />
                             <p className="doc-small-text" style={{textAlign: 'center'}}>Input with button</p>
                         </Spacing>
@@ -103,10 +103,8 @@ const InputExamples = () => (
                                 errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
                                 id="input-error-connectright"
                                 isInvalid={true}
-                                label="Your alias"
-                                required={true}
-                                showRequiredStar={true}
-                                connectRight={<Button>Search</Button>}
+                                label="Amount"
+                                connectRight={<Button>Calculate</Button>}
                             />
                             <p className="doc-small-text" style={{textAlign: 'center'}}>Input with button and error</p>
                         </Spacing>
@@ -170,11 +168,9 @@ const InputExamples = () => (
 
 <Input
     id="input-connectright"
-    label="Your alias"
-    required={true}
-    showRequiredStar={true}
+    label="Amount"
     connectRight={
-        <Button>Search</Button>
+        <Button>Calculate</Button>
     }
 />
 
@@ -182,11 +178,9 @@ const InputExamples = () => (
     errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
     id="input-error-connectright"
     isInvalid={true}
-    label="Your alias"
-    required={true}
-    showRequiredStar={true}
+    label="Amount"
     connectRight={
-        <Button>Search</Button>
+        <Button>Calculate</Button>
     }
 />
 
