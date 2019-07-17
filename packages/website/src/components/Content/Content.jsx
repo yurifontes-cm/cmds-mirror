@@ -112,8 +112,7 @@ export const Content = ({data}) => {
                     <ReactMarkdown source={`${description || defaultText}`} />
                     <h2 className="cmds-heading-headline--large">Include this component on the page</h2>
                     <CodeBlock>
-                        {`import React from 'react';
-import {${imports ? imports : name}} from '@cmds/${folderName}';`}
+                        {`import {${imports ? imports : name}} from '@cmds/${folderName}';`}
                     </CodeBlock>
                 </Spacing>
             </div>
