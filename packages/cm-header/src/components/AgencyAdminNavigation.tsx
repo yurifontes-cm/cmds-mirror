@@ -7,18 +7,19 @@ import './agency-admin-navigation.scss';
 
 interface Props {
     active: ActivePage;
+    accountId: string;
     logoUrl: string;
     siteName: string;
     permissions: Permissions;
     clientId: string;
 }
 
-const AgencyAdminNavigation = ({active, logoUrl, siteName, permissions, clientId}: Props) => (
+const AgencyAdminNavigation = ({active, accountId, logoUrl, siteName, permissions, clientId}: Props) => (
     <ul className="cmds-header__agency-admin-navigation qa-agency-admin-navigation" id="main-nav">
         <li>
             <AgencyLogo logoUrl={logoUrl} siteName={siteName} />
         </li>
-        {createAgencyAdminLinks(clientId)
+        {createAgencyAdminLinks(accountId, clientId)
             .filter((item) => {
 
                 const hasNoPermissionRequirement = item.permissions.length === 0;

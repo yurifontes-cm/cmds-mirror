@@ -11,6 +11,7 @@ const appendHashToHex = (color: string): string => (color.startsWith('#') ? colo
 
 interface AgencyPanelProps {
     active: ActivePage;
+    accountId: string;
     accountType: AccountType;
     backgroundColor: string;
     email: string;
@@ -26,6 +27,7 @@ interface AgencyPanelProps {
 
 const AgencyPanel = ({
     active,
+    accountId,
     backgroundColor,
     permissions,
     email,
@@ -49,7 +51,7 @@ const AgencyPanel = ({
                 <div className="cmds-header__agency-panel-inner">
                     <nav>
                         {permissions.admin ? (
-                            <AgencyAdminNavigation clientId={clientId} permissions={permissions} active={active} {...props} />
+                            <AgencyAdminNavigation accountId={accountId} clientId={clientId} permissions={permissions} active={active} {...props} />
                         ) : (
                             <AgencyClientNavigation clientId={clientId} {...props} />
                         )}

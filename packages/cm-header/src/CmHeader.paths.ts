@@ -142,10 +142,10 @@ interface AgencyAdminLink {
 }
 
 // passing clientId to make it possible for clientId in route
-export const createAgencyAdminLinks = (clientId: string): AgencyAdminLink[] => {
+export const createAgencyAdminLinks = (accountId: string, clientId: string): AgencyAdminLink[] => {
     return [
         {
-            link: `/gettingstarted/account/${clientId}`,
+            link: `/gettingstarted/account/${accountId}/${clientId}`,
             id: 'getstarted',
             name: 'Get started',
             permissions: ['setupguide'],

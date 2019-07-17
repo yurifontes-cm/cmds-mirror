@@ -17,6 +17,7 @@ const lowerCasePermissions = (permissions: Permissions) => {
 
 const CmHeader = ({
     accountType = ACCOUNT_TYPES.direct,
+    accountId,
     active = 'overview',
     clientId,
     billingPlanSource,
@@ -55,6 +56,7 @@ const CmHeader = ({
     const lowerCaseChromeOptions = chromeOptions ? chromeOptions.toLowerCase() : chromeOptions;
 
     const headerProps = {
+        accountId,
         accountType,
         active,
         backgroundColor: backgroundHexColor,

@@ -28,6 +28,7 @@ export type Permissions = {
 
 export interface CmHeaderProps {
     accountType: AccountType;
+    accountId: string;
     active: ActivePage;
     backgroundColor: string;
     billingPlanSelected: boolean;

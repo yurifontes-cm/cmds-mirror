@@ -20,6 +20,7 @@ const isLightHeader = (backgroundColor: string) => {
 };
 
 interface AgencyHeaderProps {
+    accountId: string;
     accountType: AccountType;
     active: ActivePage;
     email: string;
@@ -34,6 +35,7 @@ interface AgencyHeaderProps {
 }
 
 const AgencyHeader = ({
+    accountId,
     accountType,
     active,
     email,
@@ -62,6 +64,7 @@ const AgencyHeader = ({
             role="banner">
             {!isTabsMode && (
                 <AgencyPanel
+                    accountId={accountId}
                     accountType={accountType}
                     active={active}
                     backgroundColor={backgroundColor}
