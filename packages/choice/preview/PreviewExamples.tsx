@@ -61,7 +61,7 @@ type StatefulState = {
 };
 
 // eslint-disable-next-line react/no-multi-comp
-class StatefulChoiceGroup extends Component<StatefulProps, StatefulState> {
+class StatefulChoicePanelGroup extends Component<StatefulProps, StatefulState> {
     constructor(props) {
         super(props);
         this.state = {
@@ -83,8 +83,10 @@ class StatefulChoiceGroup extends Component<StatefulProps, StatefulState> {
                             key={el}
                             onChange={(evt) => {
                                 const {currentTarget} = evt;
-                               return this.setState({ codename: currentTarget.id })
+                                return this.setState({ codename: currentTarget.id })
                             }}
+                            type="radio"
+                            appearance="panel"
                         />
                     );
                 })}
@@ -94,10 +96,6 @@ class StatefulChoiceGroup extends Component<StatefulProps, StatefulState> {
 }
 
 const examples = [
-    {
-        name: 'Default',
-        component: () => <Choice type="radio" name="choice" id="choice" label="Video Killed the Radio Star 📼" />
-    },
     {
         name: 'Group',
         component: () => (
@@ -121,6 +119,17 @@ const examples = [
         )
     },
     {
+        name: 'Group with disabled option',
+        component: () => (
+            <form>
+                <Choice type="radio" id="songs_1" label="Island in the Sun 🌴" name="songs-pre-selected" />
+                <Choice type="radio" id="songs_2" label="Video Killed the Radio Star 📼" name="songs-pre-selected" />
+                <Choice type="radio" id="songs_3" label="Lightning Crashes 🌩" name="songs-pre-selected" />
+                <Choice type="radio" disabled={true} id="songs_4" label="The Ballad of John and Yoko 🎶" name="songs-pre-selected" />
+            </form>
+        )
+    },
+    {
         name: 'Radio panel',
         component: () => (
             <StoryOuter>
@@ -133,9 +142,9 @@ const examples = [
                                         appearance="panel"
                                         type="radio"
                                         checked={radioKey === 'one'}
-                                        label="This is a label"
-                                        name="story"
-                                        heading="Heading here"
+                                        label="Musician, deceased"
+                                        name="radio-panel"
+                                        heading="David Bowie"
                                         id={uuid.v4()}
                                         onChange={toggleRadio('one')}
                                     />
@@ -145,9 +154,9 @@ const examples = [
                                         appearance="panel"
                                         type="radio"
                                         checked={radioKey === 'two'}
-                                        // defaultChecked={true}
-                                        name="story"
-                                        label="Label (posing as a heading because heading not specified)"
+                                        defaultChecked={true}
+                                        name="radio-panel"
+                                        label="I Bet That You Look Good on the Dancefloor"
                                         id={uuid.v4()}
                                         onChange={toggleRadio('two')}
                                     />
@@ -157,9 +166,9 @@ const examples = [
                                         appearance="panel"
                                         type="radio"
                                         checked={radioKey === 'three'}
-                                        label="This is a label"
-                                        name="story"
-                                        heading="Heading here"
+                                        label="Avocado enthusiast"
+                                        name="radio-panel"
+                                        heading="Christopher Wright"
                                         id={uuid.v4()}
                                         onChange={toggleRadio('three')}
                                     />
@@ -169,9 +178,9 @@ const examples = [
                                         appearance="panel"
                                         type="radio"
                                         checked={radioKey === 'four'}
-                                        label="This is a label"
-                                        name="story"
-                                        heading="Heading here"
+                                        label="That green rubbery dude"
+                                        name="radio-panel"
+                                        heading="Gumbo"
                                         id={uuid.v4()}
                                         onChange={toggleRadio('four')}
                                     />
@@ -182,9 +191,86 @@ const examples = [
                                         type="radio"
                                         id="five"
                                         checked={radioKey === 'five'}
-                                        label="This is a label"
-                                        name="story"
-                                        heading="Heading here"
+                                        label="He doesn’t even go here!"
+                                        name="radio-panel"
+                                        heading="Mitchell Busby"
+                                        onChange={toggleRadio('five')}
+                                    />
+                                </div>
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </StoryOuter>
+        )
+    },
+    {
+        name: 'Radio panel with disabled options',
+        component: () => (
+            <StoryOuter>
+                <StatePanel>
+                    {({toggleRadio, radioKey}) => {
+                        return (
+                            <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
+                                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="panel"
+                                        type="radio"
+                                        checked={radioKey === 'one'}
+                                        disabled={true}
+                                        label="Musician, deceased"
+                                        name="radio-panel-variant"
+                                        heading="David Bowie"
+                                        id={uuid.v4()}
+                                        onChange={toggleRadio('one')}
+                                    />
+                                </div>
+                                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="panel"
+                                        type="radio"
+                                        checked={radioKey === 'two'}
+                                        defaultChecked={true}
+                                        name="radio-panel-variant"
+                                        label="I Bet That You Look Good on the Dancefloor"
+                                        id={uuid.v4()}
+                                        onChange={toggleRadio('two')}
+                                    />
+                                </div>
+                                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="panel"
+                                        type="radio"
+                                        checked={radioKey === 'three'}
+                                        disabled={true}
+                                        label="Avocado enthusiast"
+                                        name="radio-panel-variant"
+                                        heading="Christopher Wright"
+                                        id={uuid.v4()}
+                                        onChange={toggleRadio('three')}
+                                    />
+                                </div>
+                                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="panel"
+                                        type="radio"
+                                        checked={radioKey === 'four'}
+                                        label="That green rubbery dude"
+                                        name="radio-panel-variant"
+                                        heading="Gumbo"
+                                        id={uuid.v4()}
+                                        onChange={toggleRadio('four')}
+                                    />
+                                </div>
+                                <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="panel"
+                                        type="radio"
+                                        id="five"
+                                        checked={radioKey === 'five'}
+                                        label="He doesn’t even go here!"
+                                        name="radio-panel-variant"
+                                        heading="Mitchell Busby"
                                         onChange={toggleRadio('five')}
                                     />
                                 </div>
@@ -208,8 +294,9 @@ const examples = [
                                         appearance="compact-panel"
                                         type="radio"
                                         checked={radioKey === 'one'}
+                                        heading="1 – 10"
                                         name="story"
-                                        label="1 - 10"
+                                        label="That is small"
                                         id={uuid.v4()}
                                         onChange={toggleRadio('one')}
                                     />
@@ -241,8 +328,9 @@ const examples = [
                                         appearance="compact-panel"
                                         type="radio"
                                         checked={radioKey === 'four'}
+                                        heading="1,000+ "
                                         name="story"
-                                        label="1,000+ "
+                                        label="Quite a lot"
                                         id={uuid.v4()}
                                         onChange={toggleRadio('four')}
                                     />
@@ -251,6 +339,14 @@ const examples = [
                         );
                     }}
                 </StatePanel>
+            </StoryOuter>
+        )
+    },
+    {
+        name: 'Stateful',
+        component: () => (
+            <StoryOuter>
+                <StatefulChoicePanelGroup />
             </StoryOuter>
         )
     }

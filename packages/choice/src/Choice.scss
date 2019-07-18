@@ -94,6 +94,10 @@
     }
 }
 
+.cmds-choice-radio--panel .cmds-choice-radio-input.is-disabled + .cmds-choice-radio-label {
+    opacity: $cmds-g-opacity-disabled;
+}
+
 .cmds-choice-radio--panel .cmds-choice-radio-input:checked + .cmds-choice-radio-label {
     border-color: $cmds-g-color-blue-400;
 }
