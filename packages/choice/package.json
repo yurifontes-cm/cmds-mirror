@@ -1,6 +1,6 @@
 {
     "name": "@cmds/choice",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -14,8 +14,10 @@
         "preview": "cd ../.. && npm run preview @cmds/choice react",
         "start": "npm run preview"
     },
-    "files": ["dist"],
-    "cmds:status": "stable", 
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "stable",
     "cmds:component": "choice",
     "cmds:menuname": "Choice",
     "webpack:entry": "src/index.ts",
