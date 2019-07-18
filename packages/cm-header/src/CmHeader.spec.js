@@ -276,7 +276,7 @@ describe('CMHeader', () => {
     });
 
     describe('Active page', () => {
-        it('should highlight the default navigation item if active is not passed to the component', () => {
+        it('should highlight the default navigation item if active is not passed to the component - changing qa hooks can break monolith tests', () => {
             const DirectNoActive = CmHeaderWithData({
                 accountType: 'Direct',
                 backgroundColor: 'ffffff',
@@ -335,7 +335,7 @@ describe('CMHeader', () => {
             expect(testWrapper.find('.qa-nav-main-link-Campaigns.is-active').length).toEqual(1);
         });
 
-        it('should highlight any active link in the member navigation', () => {
+        it('should highlight any active link in the member navigation - changing these can break monolith tests', () => {
             const AgencyHeaderTest = CmHeaderWithData({
                 active: 'billing',
                 accountType: 'Agency',
@@ -365,7 +365,7 @@ describe('CMHeader', () => {
 
             agencyTest.find('.qa-member-menu-trigger').simulate('click');
 
-            expect(agencyTest.find('.qa-drop-down-menu-list-link-billinglink.is-active').length).toEqual(1);
+            expect(agencyTest.find('.qa-drop-down-menu-list-link-billing.is-active').length).toEqual(1);
         });
     });
 
