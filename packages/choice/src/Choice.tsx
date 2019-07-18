@@ -14,7 +14,7 @@ interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
     label: string;
     onChange: (event: React.FormEvent) => void;
     name: string;
-    type: 'radio' | 'checkbox';
+    type: 'radio';
 }
 
 /**
@@ -59,7 +59,7 @@ class Choice extends PureComponent<ChoiceProps> {
         /**
          * Sets the type.
          */
-        type: PropTypes.oneOf(['radio', 'checkbox']).isRequired,
+        type: PropTypes.oneOf(['radio']).isRequired,
     };
 
     static defaultProps = {
