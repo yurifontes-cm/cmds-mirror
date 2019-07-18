@@ -14,12 +14,11 @@ interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
     label: string;
     onChange: (event: React.FormEvent) => void;
     name: string;
-    type: 'radio';
+    type?: 'radio';
 }
 
 /**
- * The Choice component lets you create a list of grouped radio buttons or checkboxes. Radio buttons allow a single choice. Checkboxes
- * allow multiple choices.
+ * The Choice component lets you create a list of grouped radio buttons. Radio buttons allow a single choice.
  */
 class Choice extends PureComponent<ChoiceProps> {
     static propTypes = {
@@ -59,13 +58,14 @@ class Choice extends PureComponent<ChoiceProps> {
         /**
          * Sets the type.
          */
-        type: PropTypes.oneOf(['radio']).isRequired,
+        type: PropTypes.oneOf(['radio']),
     };
 
     static defaultProps = {
         appearance: 'none',
         checked: false,
         disabled: false,
+        type: 'radio',
     }
 
     render() {
