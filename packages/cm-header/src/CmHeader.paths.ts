@@ -163,7 +163,7 @@ export const createAgencyAdminLinks = (accountId: string, clientId: string): Age
             id: 'billing',
             permissions: ['admin'],
             name: 'Billing',
-            qaHook: 'billing',
+            qaHook: 'Billing',
         },
         {
             link: '/admin/customize/',
