@@ -365,7 +365,7 @@ describe('CMHeader', () => {
 
             agencyTest.find('.qa-member-menu-trigger').simulate('click');
 
-            expect(agencyTest.find('.qa-drop-down-menu-list-link-billing.is-active').length).toEqual(1);
+            expect(agencyTest.find('.qa-drop-down-menu-list-link-Billing.is-active').length).toEqual(1);
         });
     });
 
