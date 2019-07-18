@@ -1,0 +1,118 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Choice should render a group of radio buttons 1`] = `
+<form>
+  <Choice
+    appearance="none"
+    checked={false}
+    disabled={false}
+    id="songs_1"
+    label="Island in the Sun 🌴"
+    name="songs"
+    type="radio"
+  >
+    <div
+      className="cmds-choice-radio cmds-choice-radio--none"
+    >
+      <label
+        className="cmds-choice-radio-label cmds-g-break-word"
+        htmlFor="songs_1"
+      >
+        Island in the Sun 🌴
+      </label>
+      <input
+        aria-describedby="Island in the Sun 🌴"
+        className="cmds-choice-radio-input qa-input-songs_1"
+        disabled={false}
+        id="songs_1"
+        name="songs"
+        type="radio"
+      />
+    </div>
+  </Choice>
+  <Choice
+    appearance="none"
+    checked={false}
+    disabled={false}
+    id="songs_2"
+    label="Video Killed the Radio Star 📼"
+    name="songs"
+    type="radio"
+  >
+    <div
+      className="cmds-choice-radio cmds-choice-radio--none"
+    >
+      <label
+        className="cmds-choice-radio-label cmds-g-break-word"
+        htmlFor="songs_2"
+      >
+        Video Killed the Radio Star 📼
+      </label>
+      <input
+        aria-describedby="Video Killed the Radio Star 📼"
+        className="cmds-choice-radio-input qa-input-songs_2"
+        disabled={false}
+        id="songs_2"
+        name="songs"
+        type="radio"
+      />
+    </div>
+  </Choice>
+  <Choice
+    appearance="none"
+    checked={false}
+    disabled={false}
+    id="songs_3"
+    label="Lightning Crashes 🌩"
+    name="songs"
+    type="radio"
+  >
+    <div
+      className="cmds-choice-radio cmds-choice-radio--none"
+    >
+      <label
+        className="cmds-choice-radio-label cmds-g-break-word"
+        htmlFor="songs_3"
+      >
+        Lightning Crashes 🌩
+      </label>
+      <input
+        aria-describedby="Lightning Crashes 🌩"
+        className="cmds-choice-radio-input qa-input-songs_3"
+        disabled={false}
+        id="songs_3"
+        name="songs"
+        type="radio"
+      />
+    </div>
+  </Choice>
+  <Choice
+    appearance="none"
+    checked={false}
+    disabled={false}
+    id="songs_4"
+    label="The Ballad of John and Yoko 🎶"
+    name="songs"
+    type="radio"
+  >
+    <div
+      className="cmds-choice-radio cmds-choice-radio--none"
+    >
+      <label
+        className="cmds-choice-radio-label cmds-g-break-word"
+        htmlFor="songs_4"
+      >
+        The Ballad of John and Yoko 🎶
+      </label>
+      <input
+        aria-describedby="The Ballad of John and Yoko 🎶"
+        className="cmds-choice-radio-input qa-input-songs_4"
+        disabled={false}
+        id="songs_4"
+        name="songs"
+        type="radio"
+      />
+    </div>
+  </Choice>
+</form>
+`;
