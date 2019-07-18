@@ -23,7 +23,7 @@ interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
 class Choice extends PureComponent<ChoiceProps> {
     static propTypes = {
         /**
-         * Sets the appearance of the component. The default is `none`.
+         * Sets the appearance of the component.
          */
         appearance: PropTypes.oneOf(['none', 'panel', 'compact-panel']),
         /**
@@ -35,7 +35,7 @@ class Choice extends PureComponent<ChoiceProps> {
          */
         disabled: PropTypes.bool,
         /**
-         * Add an optional heading. Will display above the `label`, when `appearance` is set to `panel` or `compact-panel`.
+         * Add a heading. Will display above the `label`, when `appearance` is set to `panel` or `compact-panel`.
          */
         heading: PropTypes.string,
         /**

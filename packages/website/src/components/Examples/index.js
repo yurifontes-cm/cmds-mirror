@@ -6,6 +6,7 @@ import {BarChartExamples} from './BarChartExamples';
 import {BoxExamples} from './BoxExamples';
 import {ChartLegendExamples} from './ChartLegendExamples';
 import {CheckboxExamples} from './CheckboxExamples';
+import {ChoiceExamples} from './ChoiceExamples';
 import {RangePickerExamples} from './DatePickerExamples';
 import {DividerExamples} from './DividerExamples';
 import {EditInlineExamples} from './EditInlineExamples';
@@ -44,6 +45,7 @@ export const exampleRegister = {
     Button: ButtonExamples,
     ChartLegend: ChartLegendExamples,
     Checkbox: CheckboxExamples,
+    Choice: ChoiceExamples,
     DatePicker: RangePickerExamples,
     Divider: DividerExamples,
     DropMenu: DropMenuExamples,
