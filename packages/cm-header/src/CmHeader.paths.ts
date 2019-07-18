@@ -66,7 +66,7 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
         name: 'Billing',
         permissions: ['admin'],
         id: 'billing',
-        qaHook: 'billing',
+        qaHook: 'Billing',
     },
     {
         accountType: 'Direct',
