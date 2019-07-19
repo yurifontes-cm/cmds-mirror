@@ -1,5 +1,5 @@
-# cmds
->cmds. Campaign Monitor Design System
+# CMDS
+>CMDS. Campaign Monitor Design System
 
 ## Prereq
  * Install [node/npm](https://nodejs.org/en/)
