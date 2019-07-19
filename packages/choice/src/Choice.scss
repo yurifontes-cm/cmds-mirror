@@ -1,0 +1,145 @@
+@import '@cmds/css-internal/index';
+
+/**
+ * Choice
+ */
+
+.cmds-choice-radio {
+    display: flex;
+    margin-bottom: rem($cmds-g-spacing-x-small);
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/**
+ * Radio
+ *
+ * 1. Fix vertical alignment in IE11.
+ * 2. Visually render the control before the label.
+ * 3. Nudge down the control a bit to get it vertically aligned with its label
+ *    due to the label’s line height.
+ * 4. Have the label take up the majority of the space of its container
+ *    leaving the control to only take up the space it needs to.
+ * 5. Apply a gutter between the input and the label using `padding` not
+ *    `margin` so we don’t have any non-interactive gaps.
+ */
+
+.cmds-choice-radio--none .cmds-choice-radio-input {
+    align-self: flex-start; // [1]
+    order: -1; // [2]
+    position: relative; // [3]
+    top: rem(3); // [3]
+
+    &:disabled {
+        opacity: $cmds-g-opacity-disabled;
+    }
+}
+
+.cmds-choice-radio-label {
+    flex: 1; // [4]
+    font-size: rem($cmds-g-font-size-small);
+    padding-left: rem($cmds-g-spacing-x-small); // [5]
+}
+
+.cmds-choice-radio-heading {
+    color: $cmds-g-color-grey-800;
+    font-weight: $cmds-g-font-weight-bold;
+    transition: color $cmds-g-transition-base $cmds-g-transition-ease;
+}
+
+.cmds-choice-radio-description {
+    color: $cmds-g-color-grey-500;
+    transition: color $cmds-g-transition-base $cmds-g-transition-ease;
+}
+
+.cmds-choice-radio-heading + .cmds-choice-radio-description {
+    margin-top: rem(8);
+}
+
+.cmds-choice-radio-icon {
+    fill: $cmds-g-color-blue-400;
+    opacity: 0;
+    position: absolute;
+    right: rem(14);
+    top: rem(14);
+    transition: all $cmds-g-transition-base $cmds-g-transition-ease;
+    visibility: hidden;
+}
+
+/**
+ * Choice
+ * type: radio
+ * appearance: panel
+ */
+
+.cmds-choice-radio--panel {
+    display: flex;
+    position: relative;
+    width: 100%;
+}
+
+.cmds-choice-radio--panel .cmds-choice-radio-label {
+    border: 1px solid $cmds-g-color-grey-300;
+    border-radius: 3px;
+    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3);
+    display: block;
+    padding: 23px 32px;
+    transition: border-color $cmds-g-transition-base $cmds-g-transition-ease;
+    width: 100%;
+
+    &::after {
+        content: '';
+    }
+}
+
+.cmds-choice-radio--panel .cmds-choice-radio-input.is-disabled + .cmds-choice-radio-label {
+    opacity: $cmds-g-opacity-disabled;
+}
+
+.cmds-choice-radio--panel .cmds-choice-radio-input:checked + .cmds-choice-radio-label {
+    border-color: $cmds-g-color-blue-400;
+}
+
+.cmds-choice-radio--panel .cmds-choice-radio-input:focus + .cmds-choice-radio-label {
+    border: 1px solid $cmds-g-color-blue-400;
+    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3),
+                0 0 2px rgba($cmds-g-color-blue-500, 0.5);
+}
+
+.cmds-choice-radio--panel .cmds-choice-radio-input:checked + .cmds-choice-radio-label > .cmds-choice-radio-heading {
+    color: $cmds-g-color-grey-900;
+}
+
+.cmds-choice-radio--panel .cmds-choice-radio-input:checked + .cmds-choice-radio-label > .cmds-choice-radio-description {
+    color: $cmds-g-color-grey-700;
+}
+
+.cmds-choice-radio--panel .cmds-choice-radio-input:checked ~ .cmds-choice-radio-icon {
+    opacity: 1;
+    visibility: visible;
+}
+
+/**
+ * Choice
+ * type: radio
+ * appearance: compact-panel
+ */
+
+.cmds-choice-radio--compact-panel .cmds-choice-radio-label {
+    background-color: $cmds-g-color-grey-50;
+    padding: rem(12) rem(32) rem(12) rem(42);
+}
+
+.cmds-choice-radio--compact-panel .cmds-choice-radio-heading {
+    font-size: rem($cmds-g-font-size-small);
+    font-weight: $cmds-g-font-weight-normal;
+}
+
+.cmds-choice-radio--compact-panel .cmds-choice-radio-icon {
+    left: rem(15);
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+}

@@ -30,6 +30,7 @@
     "@cmds/button": "^7.0.9",
     "@cmds/chart-legend": "^2.0.1",
     "@cmds/checkbox": "^9.1.0",
+    "@cmds/choice": "^0.2.0",
     "@cmds/css-global": "^9.0.1",
     "@cmds/css-internal": "3.2.0",
     "@cmds/date-picker": "^2.0.2",
