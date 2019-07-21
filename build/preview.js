@@ -41,11 +41,7 @@ const getPlugins = (presetType) => {
     return presetType === 'preact' ? preactPluginSet : [];
 };
 
-const defaultPluginSet = [
-    'array-includes',
-    '@babel/plugin-proposal-class-properties',
-    '@babel/plugin-proposal-object-rest-spread',
-];
+const defaultPluginSet = ['@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'];
 
 const configuredPlugins = [...defaultPluginSet, ...getPlugins(preset), 'react-hot-loader/babel'];
 
@@ -53,6 +49,7 @@ const legacyBrowserList = ['ie >= 11', 'last 2 versions'];
 
 const configureBabel = ({browsers = [], presets = [], plugins = []}) => {
     return {
+        cacheDirectory: true,
         plugins,
         presets: [
             [
@@ -97,7 +94,7 @@ const cssRule = {
         {
             loader: 'css-loader',
             options: {
-                minimize: true || {},
+                minimize: false,
             },
         },
         {
@@ -159,22 +156,22 @@ const baseConfiguration = {
         open: true,
         overlay: true,
         stats: {
-            assets: true,
+            assets: false,
             cached: false,
             cachedAssets: false,
             children: false,
             chunks: false,
             chunkModules: false,
             chunkOrigins: false,
-            colors: true,
+            colors: false,
             depth: false,
             entrypoints: false,
-            errors: true,
-            errorDetails: true,
+            errors: false,
+            errorDetails: false,
             hash: false,
             maxModules: 0,
             modules: false,
-            performance: true,
+            performance: false,
         },
         watchContentBase: false,
         watchOptions: {
@@ -183,6 +180,7 @@ const baseConfiguration = {
         },
     },
     optimization: {
+        
         splitChunks: {
             cacheGroups: {
                 commons: {
@@ -195,13 +193,13 @@ const baseConfiguration = {
     },
     stats: {
         colors: false,
-        hash: true,
-        timings: true,
-        assets: true,
-        chunks: true,
-        chunkModules: true,
-        modules: true,
-        children: true,
+        hash: false,
+        timings: false,
+        assets: false,
+        chunks: false,
+        chunkModules: false,
+        modules: false,
+        children: false,
     },
     resolve: {
         extensions: ['.js', '.jsx', '.css', '.ts', '.tsx', '.mjs'],
@@ -235,6 +233,7 @@ module.exports = function(env = 'dev') {
             chunkFilename: '[name].bundle.js',
             filename: '[name].js',
             path: paths.dist,
+            pathinfo: false,
         },
         plugins: [
             new HtmlWebpackPlugin({
