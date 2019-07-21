@@ -20,6 +20,7 @@
     "cmds:status": "stable",
     "cmds:component": "choice",
     "cmds:menuname": "Choice",
+    "category": "forms",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
