@@ -33,20 +33,19 @@ module.exports = function(env = 'dev') {
             inline: true,
             open: false,
             watchContentBase: false,
-            overlay: true,
             stats: {
                 assets: false,
-                chunks: true,
-                colors: true,
-                errors: true,
+                chunks: false,
+                colors: false,
+                errors: false,
                 errorDetails: false,
                 hash: false,
                 version: false,
-                timings: true,
+                timings: false,
                 modules: false,
                 reasons: false,
                 children: false,
-                performance: true,
+                performance: false,
                 source: false,
                 publicPath: false,
                 warnings: false,
@@ -210,6 +209,9 @@ module.exports = function(env = 'dev') {
                 {
                     loader: 'babel-loader',
                     test: /\.(t|j)sx?$/,
+                    options: {
+                        cacheDirectory: true,
+                    }
                 },
                 {
                     test: /\.md$/,
