@@ -4,6 +4,7 @@ import {docs} from './docs';
 import {ContentErrorBoundary} from '~components/ContentErrorBoundary';
 import {Color} from '~components/Color';
 import {ColorLegacy} from '~components/ColorLegacy';
+import {Variables} from '~components/Variables';
 import {List} from '~components/List';
 import {SpacingLegacy} from '~components/SpacingLegacy';
 import {SpacingExamples} from '~components/Examples/SpacingExamples';
@@ -49,6 +50,10 @@ const App = () => (
             <Route exact={true}
                 path="/color-legacy"
                 render={() => <ColorLegacy />}
+            />
+            <Route exact={true}
+                path="/variables"
+                render={() => <Variables />}
             />
             <Route exact={true}
                 path="/visibility"

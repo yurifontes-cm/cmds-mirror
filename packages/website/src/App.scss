@@ -453,6 +453,7 @@ p {
 
 /**
  * Props table.
+ * 1. To override cmds-table purely for the variables table, as it has nested `th` for groups of items.
  */
 
 .c-props-table th,
@@ -467,11 +468,35 @@ p {
     padding-bottom: 0.75rem;
 }
 
+.c-props-table .c-props-table__group-heading {
+    font-weight: $cmds-g-font-weight-semi-bold;
+    padding-top: 1.5rem;
+}
+
+.c-props-table .c-props-table__row-heading {
+    border-bottom-width: 1px;
+    font-weight: $cmds-g-font-weight-normal;
+    padding-bottom: 0;
+    text-align: left;
+}
+
 .c-props--required {
     color: $cmds-g-color-coral;
     display: inline-block;
     font-weight: $cmds-g-font-weight-bold;
     margin-left: 0.5rem;
+}
+
+.c-props-table tr:last-child .cmds-td {
+    border-bottom: 1px solid $cmds-g-color-grey-200; // [1]
+}
+
+.c-props-table__swatch {
+    border-radius: 3px;
+    display: block;
+    height: 1rem;
+    width: 1rem;
+    vertical-align: middle;
 }
 
 /**

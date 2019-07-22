@@ -1,5 +1,6 @@
 import React, {PureComponent} from 'react';
 import {CodeBlock, CodeBlockExample} from '../CodeBlock';
+import {Spacing} from '@cmds/spacing';
 import {Feedback} from '~components/Feedback';
 import './Grid.scss';
 
@@ -11,7 +12,7 @@ class Grid extends PureComponent {
     render() {
         return (
             <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+                <div className="c-section c-section--description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Grid</h1>
@@ -138,7 +139,7 @@ class Grid extends PureComponent {
                     </CodeBlockExample>
                 </div>
 
-                <div className="doc-o-container c-section--description">
+                <div className="c-section c-section--description">
                     <h2 className="doc-h2">Fluid grid</h2>
                     <p>To get a fluid and fractional grid that fills your container, use the <code>cmds-grid--fluid</code> class modifier. Use <code>cmds-grid--wrap</code> to allow the items to wrap.</p>
                     <p>All direct children in a fluid grid container must have the class <code>cmds-grid__item</code>. This should behave as the outermost wrapper of the content of that grid item: you must separate layout from content.</p>
@@ -247,7 +248,7 @@ class Grid extends PureComponent {
                     </CodeBlockExample>
                 </div>
 
-                <div className="doc-o-container c-section--description">
+                <div className="c-section c-section--description">
                     <h2 className="doc-h2">Grid gutters</h2>
                     <p>Adding a vertical or horizontal gutter to your grid can be done by adding <code>cmds-grid--gutter-&lt;direction&gt;-&lt;size&gt;</code> to your grid (<code>cmds-grid</code>).</p>
                     <p>Replace <code>&lt;direction&gt;-&lt;size&gt;</code> with one of the following options:</p>
@@ -677,12 +678,12 @@ class Grid extends PureComponent {
                     </CodeBlockExample>
                 </div>
 
-                <div className="doc-o-container">
+                <div className="c-section">
                     <h2 className="doc-h2">Grid classes reference table</h2>
                 </div>
 
                 <div>
-                    <div className="doc-o-container">
+                    <div className="c-section">
                         <h3 className="doc-h3">Base</h3>
                     </div>
                     <div className="doc-o-container doc-o-container--wider">
@@ -706,7 +707,7 @@ class Grid extends PureComponent {
                 </div>
 
                 <div>
-                    <div className="doc-o-container">
+                    <div className="c-section">
                         <h3 className="doc-h3">Modifiers</h3>
                     </div>
                     <div className="doc-o-container doc-o-container--wider">
@@ -753,13 +754,12 @@ class Grid extends PureComponent {
                         </table>
                     </div>
                 </div>
-
-                <div className="doc-o-container  cmds-spacing--outer-4x-large">
-                    <div className="cmds-spacing--auto">
+                <div className="c-section">
+                    <Spacing type="children">
                         <h3 className="doc-h3">Debug</h3>
                         <p>To display the grid guideline, locate to @cmds/css-global/src/imports/grid.scss and change to:</p>
                         <CodeBlock>$cmds-grid: ( debug: true, );</CodeBlock>
-                    </div>
+                    </Spacing>
                 </div>
             </div>
         );

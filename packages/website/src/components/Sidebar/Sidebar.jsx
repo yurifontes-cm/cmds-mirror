@@ -98,6 +98,12 @@ const Sidebar = ({docs}) => {
                                                         Motion
                                                     </NavLink>
                                                 </li>
+                                                <li>
+                                                    <NavLink activeClassName="is-active"
+                                                        to="/variables">
+                                                        Variables
+                                                    </NavLink>
+                                                </li>
                                             </ul>
                                         )}
                                     </div>

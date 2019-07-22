@@ -91,7 +91,7 @@ class Color extends PureComponent {
         return (
             <div className="c-content">
                 <div className="c-content__header">
-                    <div className="doc-o-container c-section--description">
+                    <div className="c-section c-section--description">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
                                 <h1 className="doc-h1">Color</h1>
