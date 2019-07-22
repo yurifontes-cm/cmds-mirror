@@ -2,6 +2,7 @@ import React from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
+import {Input} from '@cmds/input';
 import {Feedback} from '~components/Feedback';
 import {CodeBlock} from '~components/CodeBlock';
 
@@ -33,6 +34,10 @@ const SpacingExamples = () => (
                         Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside
                         spacing to its children.
                     </p>
+                    <h2 className="cmds-heading-headline--large">Include this component on the page</h2>
+                    <CodeBlock>
+                        {`import {Spacing} from '@cmds/spacing';`}
+                    </CodeBlock>
                     <p>
                         Spacing comes with two properties, <code>size</code> and <code>type</code>.
                     </p>
@@ -77,8 +82,8 @@ const SpacingExamples = () => (
                 <Spacing size="large"
     type="outside">
                     <CodeBlock>
-                        {`<Spacing type="inside">
-    inside spacing
+                        {`<Spacing size={size} type="inside">
+    <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
 </Spacing>`}
                     </CodeBlock>
                 </Spacing>
@@ -86,54 +91,82 @@ const SpacingExamples = () => (
             <div className="doc-c-example">
                 <div className="doc-o-container">
                     <h3 className="doc-h3">Examples</h3>
+                    <Spacing type="outside" size="large">
+                        <p>These examples apply spacing to the paragraph of text.</p>
+                    </Spacing>
                 </div>
                 <div className="doc-o-container doc-o-container--wider cmds-spacing--children-base">
                     <div className="doc-c-bg-grey-box">
                         <Spacing size="tiny">
-                            <div className="doc-c-bg-white">tiny</div>
+                            <div className="doc-c-bg-white">
+                                <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
+                            </div>
                         </Spacing>
                     </div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
                     <div className="doc-c-bg-grey-box">
                         <Spacing size="small">
-                            <div className="doc-c-bg-white">small</div>
+                            <div className="doc-c-bg-white">
+                                <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
+                            </div>
                         </Spacing>
                     </div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>small</p>
                     <div className="doc-c-bg-grey-box">
                         <Spacing size="base">
-                            <div className="doc-c-bg-white">base</div>
+                            <div className="doc-c-bg-white">
+                                <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
+                            </div>
                         </Spacing>
                     </div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>base</p>
                     <div className="doc-c-bg-grey-box">
                         <Spacing size="medium">
-                            <div className="doc-c-bg-white">medium</div>
+                            <div className="doc-c-bg-white">
+                                <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
+                            </div>
                         </Spacing>
                     </div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>medium</p>
                     <div className="doc-c-bg-grey-box">
                         <Spacing size="large">
-                            <div className="doc-c-bg-white">large</div>
+                            <div className="doc-c-bg-white">
+                                <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
+                            </div>
                         </Spacing>
                     </div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>large</p>
                     <div className="x-large doc-c-bg-grey-box">
                         <Spacing size="x-large">
-                            <div className="doc-c-bg-white">x-large</div>
+                            <div className="doc-c-bg-white">
+                                <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
+                            </div>
                         </Spacing>
                     </div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>x-large</p>
                     <div className="x-large doc-c-bg-grey-box">
                         <Spacing size="xx-large">
-                            <div className="doc-c-bg-white">xx-large</div>
+                            <div className="doc-c-bg-white">
+                                <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
+                            </div>
                         </Spacing>
                     </div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>xx-large</p>
                 </div>
             </div>
             <div className="doc-o-container c-section--description">
                 <h2 className="doc-h2">Inside horizontal spacing</h2>
                 <h3 className="doc-h3">Usage</h3>
-                <p>Applies inside spacing horizontally only. Use <code>type="inside-horizontal"</code> and the desired <code>size</code> value.</p>
+                <p>Applies inside spacing horizontally only. Use <code>type="inside-horizontal"</code> and the desired <code>size</code> value. The examples below show it being applied to the sides of the form.</p>
                 <Spacing size="large"
     type="outside">
                     <CodeBlock>
-                        {`<Spacing type="inside-horizontal">
-    inside horizontal spacing
+                        {`<Spacing size={size} type="inside-horizontal">
+    <h2 className="cmds-heading-sub-title">Reimbursement</h2>
+    <p>Use the form below to calculate how much you will be reimbursed.</p>
+    <Input id="input-connectright" label="Amount spent"
+        connectRight={<Button>Calculate</Button>}
+    />
 </Spacing>`}
                     </CodeBlock>
                 </Spacing>
@@ -143,59 +176,104 @@ const SpacingExamples = () => (
                     <h3 className="doc-h3">Examples</h3>
                 </div>
                 <div className="doc-o-container doc-o-container--wider cmds-spacing--children-base">
-                    <div className="doc-c-bg-grey-box">
-                        <Spacing size="tiny"
-    type="inside-horizontal">
-                            <div className="doc-c-bg-white">tiny</div>
+                    <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                        <Spacing size="tiny" type="inside-horizontal">
+                            <div className="doc-c-bg-white">
+                                <h2 className="cmds-heading-sub-title">Reimbursement</h2>
+                                <p>Use the form below to calculate how much you will be reimbursed.</p>
+                                <Input id="input-connectright" label="Amount spent"
+                                    connectRight={<Button>Calculate</Button>}
+                                />
+                            </div>
                         </Spacing>
                     </div>
-                    <div className="doc-c-bg-grey-box">
-                        <Spacing size="small"
-    type="inside-horizontal">
-                            <div className="doc-c-bg-white">small</div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
+                    <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                        <Spacing size="small" type="inside-horizontal">
+                            <div className="doc-c-bg-white">
+                                <h2 className="cmds-heading-sub-title">Reimbursement</h2>
+                                <p>Use the form below to calculate how much you will be reimbursed.</p>
+                                <Input id="input-connectright" label="Amount spent"
+                                    connectRight={<Button>Calculate</Button>}
+                                />
+                            </div>
                         </Spacing>
                     </div>
-                    <div className="doc-c-bg-grey-box">
-                        <Spacing size="base"
-    type="inside-horizontal">
-                            <div className="doc-c-bg-white">base</div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>small</p>
+                    <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                        <Spacing size="base" type="inside-horizontal">
+                            <div className="doc-c-bg-white">
+                                <h2 className="cmds-heading-sub-title">Reimbursement</h2>
+                                <p>Use the form below to calculate how much you will be reimbursed.</p>
+                                <Input id="input-connectright" label="Amount spent"
+                                    connectRight={<Button>Calculate</Button>}
+                                />
+                            </div>
                         </Spacing>
                     </div>
-                    <div className="doc-c-bg-grey-box">
-                        <Spacing size="medium"
-    type="inside-horizontal">
-                            <div className="doc-c-bg-white">medium</div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>base</p>
+                    <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                        <Spacing size="medium" type="inside-horizontal">
+                            <div className="doc-c-bg-white">
+                                <h2 className="cmds-heading-sub-title">Reimbursement</h2>
+                                <p>Use the form below to calculate how much you will be reimbursed.</p>
+                                <Input id="input-connectright" label="Amount spent"
+                                    connectRight={<Button>Calculate</Button>}
+                                />
+                            </div>
                         </Spacing>
                     </div>
-                    <div className="doc-c-bg-grey-box">
-                        <Spacing size="large"
-    type="inside-horizontal">
-                            <div className="doc-c-bg-white">large</div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>medium</p>
+                    <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                        <Spacing size="large" type="inside-horizontal">
+                            <div className="doc-c-bg-white">
+                                <h2 className="cmds-heading-sub-title">Reimbursement</h2>
+                                <p>Use the form below to calculate how much you will be reimbursed.</p>
+                                <Input id="input-connectright" label="Amount spent"
+                                    connectRight={<Button>Calculate</Button>}
+                                />
+                            </div>
                         </Spacing>
                     </div>
-                    <div className="x-large doc-c-bg-grey-box">
-                        <Spacing size="x-large"
-    type="inside-horizontal">
-                            <div className="doc-c-bg-white">x-large</div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>large</p>
+                    <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                        <Spacing size="x-large" type="inside-horizontal">
+                            <div className="doc-c-bg-white">
+                                <h2 className="cmds-heading-sub-title">Reimbursement</h2>
+                                <p>Use the form below to calculate how much you will be reimbursed.</p>
+                                <Input id="input-connectright" label="Amount spent"
+                                    connectRight={<Button>Calculate</Button>}
+                                />
+                            </div>
                         </Spacing>
                     </div>
-                    <div className="x-large doc-c-bg-grey-box">
-                        <Spacing size="xx-large"
-    type="inside-horizontal">
-                            <div className="doc-c-bg-white">xx-large</div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>extra large</p>
+                    <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                        <Spacing size="xx-large" type="inside-horizontal">
+                            <div className="doc-c-bg-white">
+                                <h2 className="cmds-heading-sub-title">Reimbursement</h2>
+                                <p>Use the form below to calculate how much you will be reimbursed.</p>
+                                <Input id="input-connectright" label="Amount spent"
+                                    connectRight={<Button>Calculate</Button>}
+                                />
+                            </div>
                         </Spacing>
                     </div>
+                    <p class="doc-small-text" style={{textAlign: 'center'}}>extra extra large</p>
                 </div>
             </div>
             <div className="doc-o-container c-section--description">
                 <h2 className="doc-h2">Inside vertical spacing</h2>
                 <h3 className="doc-h3">Usage</h3>
-                <p>Applies inside spacing vertically only. Use <code>type="inside-vertical"</code> and the desired <code>size</code> value.</p>
-                <Spacing size="large"
-    type="outside">
+                <p>Applies inside spacing vertically only. Use <code>type="inside-vertical"</code> and the desired <code>size</code> value. The examples below show it being applied above and below the Input.</p>
+                <Spacing size="large" type="outside">
                     <CodeBlock>
-                        {`<Spacing type="inside-vertical">
-    inside vertical spacing
+                        {`<Spacing size={size} type="inside-vertical">
+    <Input
+        id="input-placeholder"
+        label="Last name"
+        placeholder="Smith"
+    />
 </Spacing>`}
                     </CodeBlock>
                 </Spacing>
@@ -205,61 +283,94 @@ const SpacingExamples = () => (
                     <h3 className="doc-h3">Examples</h3>
                 </div>
                 <div className="doc-o-container doc-o-container--wider cmds-spacing--children-base">
-                    <div className="doc-c-bg-grey-box">
-                        <Spacing size="tiny"
-    type="inside-vertical">
-                            <div className="doc-c-bg-white">tiny</div>
-                        </Spacing>
-                    </div>
-                    <div className="doc-c-bg-grey-box">
-                        <Spacing size="small"
-    type="inside-vertical">
-                            <div className="doc-c-bg-white">small</div>
-                        </Spacing>
-                    </div>
-                    <div className="doc-c-bg-grey-box">
-                        <Spacing size="base"
-    type="inside-vertical">
-                            <div className="doc-c-bg-white">base</div>
-                        </Spacing>
-                    </div>
-                    <div className="doc-c-bg-grey-box">
-                        <Spacing size="medium"
-    type="inside-vertical">
-                            <div className="doc-c-bg-white">medium</div>
-                        </Spacing>
-                    </div>
-                    <div className="doc-c-bg-grey-box">
-                        <Spacing size="large"
-    type="inside-vertical">
-                            <div className="doc-c-bg-white">large</div>
-                        </Spacing>
-                    </div>
-                    <div className="x-large doc-c-bg-grey-box">
-                        <Spacing size="x-large"
-    type="inside-vertical">
-                            <div className="doc-c-bg-white">x-large</div>
-                        </Spacing>
-                    </div>
-                    <div className="x-large doc-c-bg-grey-box">
-                        <Spacing size="xx-large"
-    type="inside-vertical">
-                            <div className="doc-c-bg-white">xx-large</div>
-                        </Spacing>
-                    </div>
+                    <Spacing type="children">
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="tiny" type="inside-vertical">
+                                <Input
+                                    id="input-placeholder"
+                                    label="Last name"
+                                    placeholder="Smith"
+                                />
+                            </Spacing>
+                        </div>
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="small" type="inside-vertical">
+                                <Input
+                                    id="input-placeholder"
+                                    label="Last name"
+                                    placeholder="Smith"
+                                />
+                            </Spacing>
+                        </div>
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>small</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="base" type="inside-vertical">
+                                <Input
+                                    id="input-placeholder"
+                                    label="Last name"
+                                    placeholder="Smith"
+                                />
+                            </Spacing>
+                        </div>
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>base</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="medium" type="inside-vertical">
+                                <Input
+                                    id="input-placeholder"
+                                    label="Last name"
+                                    placeholder="Smith"
+                                />
+                            </Spacing>
+                        </div>
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>medium</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="large" type="inside-vertical">
+                                <Input
+                                    id="input-placeholder"
+                                    label="Last name"
+                                    placeholder="Smith"
+                                />
+                            </Spacing>
+                        </div>
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>large</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="x-large" type="inside-vertical">
+                                <Input
+                                    id="input-placeholder"
+                                    label="Last name"
+                                    placeholder="Smith"
+                                />
+                            </Spacing>
+                        </div>
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>extra large</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="xx-large" type="inside-vertical">
+                                <Input
+                                    id="input-placeholder"
+                                    label="Last name"
+                                    placeholder="Smith"
+                                />
+                            </Spacing>
+                        </div>
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>extra extra large</p>
+                    </Spacing>
                 </div>
             </div>
             <div className="doc-o-container c-section--description">
                 <h2 className="doc-h2">Outside spacing</h2>
                 <h3 className="doc-h3">Usage</h3>
                 <p>Use <code>type="outside"</code> and the desired <code>size</code> value. Outside spacing applies to the bottom of the
-                content.</p>
-                <Spacing size="large"
-    type="outside">
+                content, and is often used to adjust spacing below a single component and the first component of the next section of content. The examples below show it being applied under a Banner, before a page title.</p>
+                <Spacing size="large" type="outside">
                     <CodeBlock>
-                        {`<Spacing type="outside">
-    outside spacing
-</Spacing>`}
+                        {`<Spacing size={size} type="outside">
+    <Banner appearance="success"
+        heading="Your card has been saved"
+    />
+</Spacing>
+<h2 className="cmds-heading-sub-title">Update card details</h2>
+<p>Update your card details below...</p>`}
                     </CodeBlock>
                 </Spacing>
             </div>
@@ -268,89 +379,77 @@ const SpacingExamples = () => (
                     <h3 className="doc-h3">Examples</h3>
                 </div>
                 <div className="doc-o-container doc-o-container--wider">
-                    <Spacing size="tiny"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            tiny
+                    <Spacing type="children">
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="tiny" type="outside">
+                                <Banner appearance="success"
+                                    heading="Your card has been saved"
+                                />
+                            </Spacing>
+                            <h2 className="cmds-heading-sub-title">Update card details</h2>
+                            <p>Update your card details below...</p>
                         </div>
-                    </Spacing>
-                    <Spacing size="tiny"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            tiny
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="small" type="outside">
+                                <Banner appearance="success"
+                                    heading="Your card has been saved"
+                                />
+                            </Spacing>
+                            <h2 className="cmds-heading-sub-title">Update card details</h2>
+                            <p>Update your card details below...</p>
                         </div>
-                    </Spacing>
-                    <Spacing size="small"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            small
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>small</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="base" type="outside">
+                                <Banner appearance="success"
+                                    heading="Your card has been saved"
+                                />
+                            </Spacing>
+                            <h2 className="cmds-heading-sub-title">Update card details</h2>
+                            <p>Update your card details below...</p>
                         </div>
-                    </Spacing>
-                    <Spacing size="small"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            small
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>base</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="medium" type="outside">
+                                <Banner appearance="success"
+                                    heading="Your card has been saved"
+                                />
+                            </Spacing>
+                            <h2 className="cmds-heading-sub-title">Update card details</h2>
+                            <p>Update your card details below...</p>
                         </div>
-                    </Spacing>
-                    <Spacing size="base"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            base
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>medium</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="large" type="outside">
+                                <Banner appearance="success"
+                                    heading="Your card has been saved"
+                                />
+                            </Spacing>
+                            <h2 className="cmds-heading-sub-title">Update card details</h2>
+                            <p>Update your card details below...</p>
                         </div>
-                    </Spacing>
-                    <Spacing size="base"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            base
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>large</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="x-large" type="outside">
+                                <Banner appearance="success"
+                                    heading="Your card has been saved"
+                                />
+                            </Spacing>
+                            <h2 className="cmds-heading-sub-title">Update card details</h2>
+                            <p>Update your card details below...</p>
                         </div>
-                    </Spacing>
-                    <Spacing size="medium"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            medium
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>extra large</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="xx-large" type="outside">
+                                <Banner appearance="success"
+                                    heading="Your card has been saved"
+                                />
+                            </Spacing>
+                            <h2 className="cmds-heading-sub-title">Update card details</h2>
+                            <p>Update your card details below...</p>
                         </div>
-                    </Spacing>
-                    <Spacing size="medium"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            medium
-                        </div>
-                    </Spacing>
-                    <Spacing size="large"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            large
-                        </div>
-                    </Spacing>
-                    <Spacing size="large"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            large
-                        </div>
-                    </Spacing>
-                    <Spacing size="x-large"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            x-large
-                        </div>
-                    </Spacing>
-                    <Spacing size="x-large"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            x-large
-                        </div>
-                    </Spacing>
-                    <Spacing size="xx-large"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            xx-large
-                        </div>
-                    </Spacing>
-                    <Spacing size="xx-large"
-    type="outside">
-                        <div className="doc-c-bg-grey-box">
-                            xx-large
-                        </div>
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>extra extra large</p>
                     </Spacing>
                 </div>
             </div>
@@ -361,10 +460,18 @@ const SpacingExamples = () => (
                 <Spacing size="large"
     type="outside">
                     <CodeBlock>
-                        {`<Spacing type="children">
-    <div>children spacing</div>
-    <div>children spacing</div>
-    <div>children spacing</div>
+                        {`<Spacing size={size} type="children">
+    <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+    <p>Paragraph of text: Children spacing applies outside spacing to child elements, so the elements become visually spaced out.</p>
+    <Banner
+        appearance="info"
+        heading="Your card has been saved"
+    >
+        <p>Make sure you purchase a ticket for the lottery.</p>
+    </Banner>
+    <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+    <p>Do you want to click the button below?</p>
+    <Button>Approve</Button>
 </Spacing>`}
                     </CodeBlock>
                 </Spacing>
@@ -374,130 +481,134 @@ const SpacingExamples = () => (
                     <h3 className="doc-h3">Examples</h3>
                 </div>
                 <div className="doc-o-container doc-o-container--wider">
-                    <h3 className="doc-h3">Tiny</h3>
-                    <Spacing size="tiny"
-    type="children">
-                        <div className="doc-c-bg-grey-box">
-                            children tiny spacing
+                    <Spacing type="children">
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="tiny" type="children">
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Paragraph of text: Children spacing applies outside spacing to child elements, so the elements become visually spaced out.</p>
+                                <Banner
+                                    appearance="info"
+                                    heading="Your card has been saved"
+                                >
+                                    <p>Make sure you purchase a ticket for the lottery.</p>
+                                </Banner>
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Do you want to click the button below?</p>
+                                <Button>Approve</Button>
+                            </Spacing>
                         </div>
-                        <div className="doc-c-bg-grey-box">
-                            children tiny spacing
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="small" type="children">
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Paragraph of text: Children spacing applies outside spacing to child elements, so the elements become visually spaced out.</p>
+                                <Banner
+                                    appearance="info"
+                                    heading="Your card has been saved"
+                                >
+                                    <p>Make sure you purchase a ticket for the lottery.</p>
+                                </Banner>
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Do you want to click the button below?</p>
+                                <Button>Approve</Button>
+                            </Spacing>
                         </div>
-                        <div className="doc-c-bg-grey-box">
-                            children tiny spacing
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>small</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="base" type="children">
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Paragraph of text: Children spacing applies outside spacing to child elements, so the elements become visually spaced out.</p>
+                                <Banner
+                                    appearance="info"
+                                    heading="Your card has been saved"
+                                >
+                                    <p>Make sure you purchase a ticket for the lottery.</p>
+                                </Banner>
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Do you want to click the button below?</p>
+                                <Button>Approve</Button>
+                            </Spacing>
                         </div>
-                    </Spacing>
-
-                    <h3 className="doc-h3">Small</h3>
-                    <Spacing size="small"
-    type="children">
-                        <div className="doc-c-bg-grey-box">
-                            children small spacing
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>base</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="medium" type="children">
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Paragraph of text: Children spacing applies outside spacing to child elements, so the elements become visually spaced out.</p>
+                                <Banner
+                                    appearance="info"
+                                    heading="Your card has been saved"
+                                >
+                                    <p>Make sure you purchase a ticket for the lottery.</p>
+                                </Banner>
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Do you want to click the button below?</p>
+                                <Button>Approve</Button>
+                            </Spacing>
                         </div>
-                        <div className="doc-c-bg-grey-box">
-                            children small spacing
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>medium</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="large" type="children">
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Paragraph of text: Children spacing applies outside spacing to child elements, so the elements become visually spaced out.</p>
+                                <Banner
+                                    appearance="info"
+                                    heading="Your card has been saved"
+                                >
+                                    <p>Make sure you purchase a ticket for the lottery.</p>
+                                </Banner>
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Do you want to click the button below?</p>
+                                <Button>Approve</Button>
+                            </Spacing>
                         </div>
-                        <div className="doc-c-bg-grey-box">
-                            children small spacing
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>large</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="x-large" type="children">
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Paragraph of text: Children spacing applies outside spacing to child elements, so the elements become visually spaced out.</p>
+                                <Banner
+                                    appearance="info"
+                                    heading="Your card has been saved"
+                                >
+                                    <p>Make sure you purchase a ticket for the lottery.</p>
+                                </Banner>
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Do you want to click the button below?</p>
+                                <Button>Approve</Button>
+                            </Spacing>
                         </div>
-                    </Spacing>
-
-                    <h3 className="doc-h3">Base</h3>
-                    <Spacing size="base"
-    type="children">
-                        <div className="doc-c-bg-grey-box">
-                            children base spacing
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>extra large</p>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <Spacing size="xx-large" type="children">
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Paragraph of text: Children spacing applies outside spacing to child elements, so the elements become visually spaced out.</p>
+                                <Banner
+                                    appearance="info"
+                                    heading="Your card has been saved"
+                                >
+                                    <p>Make sure you purchase a ticket for the lottery.</p>
+                                </Banner>
+                                <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
+                                <p>Do you want to click the button below?</p>
+                                <Button>Approve</Button>
+                            </Spacing>
                         </div>
-                        <div className="doc-c-bg-grey-box">
-                            children base spacing
-                        </div>
-                        <div className="doc-c-bg-grey-box">
-                            children base spacing
-                        </div>
-                    </Spacing>
-
-                    <h3 className="doc-h3">medium</h3>
-                    <Spacing size="medium"
-    type="children">
-                        <div className="doc-c-bg-grey-box">
-                            children medium spacing
-                        </div>
-                        <div className="doc-c-bg-grey-box">
-                            children medium spacing
-                        </div>
-                        <div className="doc-c-bg-grey-box">
-                            children medium spacing
-                        </div>
-                    </Spacing>
-
-                    <h3 className="doc-h3">Large</h3>
-                    <Spacing size="large"
-    type="children">
-                        <div className="doc-c-bg-grey-box">
-                            children large spacing
-                        </div>
-                        <div className="doc-c-bg-grey-box">
-                            children large spacing
-                        </div>
-                        <div className="doc-c-bg-grey-box">
-                            children large spacing
-                        </div>
-                    </Spacing>
-
-                    <h3 className="doc-h3">Extra large</h3>
-                    <Spacing size="x-large"
-    type="children">
-                        <div className="doc-c-bg-grey-box">
-                            children x-large spacing
-                        </div>
-                        <div className="doc-c-bg-grey-box">
-                            children x-large spacing
-                        </div>
-                        <div className="doc-c-bg-grey-box">
-                            children x-large spacing
-                        </div>
-                    </Spacing>
-
-                    <h3 className="doc-h3">Extra extra large</h3>
-                    <Spacing size="xx-large"
-    type="children">
-                        <div className="doc-c-bg-grey-box">
-                            children xx-large spacing
-                        </div>
-                        <div className="doc-c-bg-grey-box">
-                            children xx-large spacing
-                        </div>
-                        <div className="doc-c-bg-grey-box">
-                            children xx-large spacing
-                        </div>
+                        <p class="doc-small-text" style={{textAlign: 'center'}}>extra extra large</p>
                     </Spacing>
                 </div>
             </div>
-            <div className="c-section c-section--instructions cmds-spacing--auto-large">
-                <h2 className="cmds-heading-headline--large">Instructions for usage</h2>
-                <div className="c-tag">
-                    <label className="c-tag-label">Install: </label>
-                    <code>npm install @cmds/spacing</code></div>
-                <div className="c-tag">
-                    <label className="c-tag-label">Source: </label>
-                    <a className="c-tag-link" href="https://git.campmon.com/CMDS/cmds/tree/master/packages/drop-menu">Github</a></div>
-                <div className="c-imports">
-                    <div className="c-tag">
-                        <label className="c-tag-label">React: </label>
-                    </div>
-                    <div className="cmds-spacing--auto">
-                        <CodeBlock>
-    {`import React from 'react';
-import {Spacing} from '@cmds/spacing';`}
-                        </CodeBlock>
-                        <div className="c-tag"><label className="c-tag-label">SASS: </label></div>
-                        <div className="cmds-spacing--auto">
-                            <CodeBlock>
-    {`@import '@cmds/spacing/dist/component.css';`}
-                            </CodeBlock>
-                        </div>
-                    </div>
-                </div>
+            <div className="c-section">
+                <Spacing type="outside">
+                    <h2 className="cmds-heading-headline--large">Installation</h2>
+                </Spacing>
+                <p>Install the component dependency:</p>
+                <CodeBlock>
+                    {`npm install @cmds/spacing`}
+                </CodeBlock>
+                <p>Import CSS for the component:</p>
+                <CodeBlock>
+                    {`@import '@cmds/spacing/dist/component.css';`}
+                </CodeBlock>
             </div>
         </div>
     </div>
