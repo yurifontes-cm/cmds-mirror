@@ -11,6 +11,13 @@ class Preview extends Component {
     }
 }
 
+const LabelExample = () => (
+    <div>
+        <label className="cmds-label" htmlFor="something">How does html work?</label>
+        <input type="text" value="hi" />
+    </div>
+);
+
 const BackgroundElement = ({width = '100%', bgcolor = '#666', color = '#fff', children}) => (
     <div style={{backgroundColor: bgcolor, color, width}}>{children}</div>
 );
@@ -850,7 +857,7 @@ const linkSecondary = () => (
 
 const listBulleted = () => (
     <div>
-        <ul class="cmds-list">
+        <ul className="cmds-list">
             <li>Red</li>
             <li>Orange</li>
             <li>Yellow</li>
@@ -864,7 +871,7 @@ const listBulleted = () => (
 
 const listNumbered = () => (
     <div>
-        <ol class="cmds-numbered-list">
+        <ol className="cmds-numbered-list">
             <li>Red</li>
             <li>Orange</li>
             <li>Yellow</li>
@@ -878,35 +885,35 @@ const listNumbered = () => (
 
 const listBulletedNested = () => (
     <div>
-        <ul class="cmds-list">
+        <ul className="cmds-list">
             <li>Red</li>
             <li>Orange
-                <ul class="cmds-list">
+                <ul className="cmds-list">
                     <li>Tangerine</li>
                     <li>Peach</li>
                 </ul>
             </li>
             <li>Yellow
-                <ul class="cmds-list">
+                <ul className="cmds-list">
                     <li>Lemon</li>
                 </ul>
             </li>
             <li>Green
-                <ul class="cmds-list">
+                <ul className="cmds-list">
                     <li>Chartreuse</li>
                     <li>Emerald</li>
                     <li>Lime</li>
                 </ul>
             </li>
             <li>Blue
-                <ul class="cmds-list">
+                <ul className="cmds-list">
                     <li>Azure</li>
                     <li>Cobalt</li>
                     <li>Cerulean</li>
                 </ul></li>
             <li>Indigo</li>
             <li>Violet
-                <ul class="cmds-list">
+                <ul className="cmds-list">
                     <li>Lavender</li>
                     <li>Mauve</li>
                     <li>Plum</li>
@@ -918,15 +925,15 @@ const listBulletedNested = () => (
 
 const listBulletedNestedNumberedAndBulleted = () => (
     <div>
-        <ul class="cmds-list">
+        <ul className="cmds-list">
             <li>Red</li>
             <li>Orange
-                <ol class="cmds-numbered-list">
+                <ol className="cmds-numbered-list">
                     <li>Amber</li>
                     <li>Apricot</li>
                     <li>Champagne</li>
                     <li>Coral
-                        <ul class="cmds-list">
+                        <ul className="cmds-list">
                             <li>Hex: #FF7F50</li>
                             <li>RGB: (255, 127, 80)</li>
                             <li>CMYK: (0, 50, 69, 0)</li>
@@ -939,7 +946,7 @@ const listBulletedNestedNumberedAndBulleted = () => (
                     <li>Pumpkin</li>
                     <li>Rust</li>
                     <li>Salmon
-                        <ul class="cmds-list">
+                        <ul className="cmds-list">
                             <li>Hex: #FA8072</li>
                             <li>RGB: (250, 128, 114)</li>
                             <li>CMYK: (0, 45, 69, 0)</li>
@@ -949,7 +956,7 @@ const listBulletedNestedNumberedAndBulleted = () => (
                 </ol>
             </li>
             <li>Yellow
-                <ul class="cmds-list">
+                <ul className="cmds-list">
                     <li>Lemon</li>
                 </ul>
             </li>
@@ -959,9 +966,9 @@ const listBulletedNestedNumberedAndBulleted = () => (
 
 const listNumberedNestedBulleted = () => (
     <div>
-        <ol class="cmds-numbered-list">
+        <ol className="cmds-numbered-list">
             <li>Bacon ipsum dolor amet chicken capicola t-bone, turkey sausage ball tip jerky. Bacon pork chop chicken, salami tri-tip tenderloin short ribs short loin jowl.
-                <ul class="cmds-list">
+                <ul className="cmds-list">
                     <li>turkey</li>
                     <li>sausage</li>
                     <li>short ribs</li>
@@ -969,7 +976,7 @@ const listNumberedNestedBulleted = () => (
             </li>
             <li>Shank landjaeger kevin biltong tri-tip drumstick chicken pork t-bone pork chop leberkas. Jerky porchetta landjaeger, cow corned beef strip steak frankfurter pork loin jowl tri-tip shoulder meatloaf sausage pastrami.</li>
             <li>Rump prosciutto bresaola meatball porchetta. Ribeye turducken porchetta, boudin landjaeger frankfurter spare ribs kielbasa fatback rump shoulder meatball biltong.
-                <ul class="cmds-list">
+                <ul className="cmds-list">
                     <li>prosciutto</li>
                     <li>porchetta</li>
                     <li>spare ribs</li>
@@ -982,9 +989,9 @@ const listNumberedNestedBulleted = () => (
 
 const listNumberedNestedNumbered = () => (
     <div>
-        <ol class="cmds-numbered-list">
+        <ol className="cmds-numbered-list">
             <li>Alfa
-                <ol class="cmds-numbered-list">
+                <ol className="cmds-numbered-list">
                     <li>One</li>
                     <li>Two</li>
                     <li>Three</li>
@@ -994,7 +1001,7 @@ const listNumberedNestedNumbered = () => (
             <li>Charlie</li>
             <li>Delta</li>
             <li>Echo
-                <ol class="cmds-numbered-list">
+                <ol className="cmds-numbered-list">
                     <li>Four</li>
                     <li>Five</li>
                     <li>Six</li>
@@ -1004,7 +1011,7 @@ const listNumberedNestedNumbered = () => (
             <li>Golf</li>
             <li>Hotel</li>
             <li>India
-                <ol class="cmds-numbered-list">
+                <ol className="cmds-numbered-list">
                     <li>Seven</li>
                     <li>Eight</li>
                     <li>Nine</li>
@@ -1256,6 +1263,10 @@ const examples = [
     {
         name: 'List: Numbered nested numbered',
         component: listNumberedNestedNumbered
+    },
+    {
+        name: 'Label for inputs',
+        component: LabelExample,
     }
 ];
 
