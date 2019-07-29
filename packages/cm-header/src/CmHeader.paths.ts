@@ -150,7 +150,7 @@ export const createAgencyAdminLinks = (accountId: string, clientId: string): Age
             qaHook: 'getstarted',
         },
         {
-            link: '/admin/',
+            link: '/admin/clients/',
             id: 'admin',
             permissions: ['admin'],
             name: 'Clients',
