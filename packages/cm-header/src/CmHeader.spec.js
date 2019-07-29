@@ -402,7 +402,7 @@ describe('CMHeader', () => {
 
             directTest.find('.qa-member-menu-trigger').simulate('click');
 
-            expect(directTest.find('.qa-menu-target li').length).toEqual(memberDirectLinks.length);
+            expect(directTest.find('.qa-menu-target li').length).toEqual(7);
         });
 
         it('the member menu should have the correct link configuration for the agency header', () => {
@@ -434,7 +434,7 @@ describe('CMHeader', () => {
 
             agencyTest.find('.qa-member-menu-trigger').simulate('click');
 
-            expect(agencyTest.find('.qa-menu-target li').length).toEqual(memberAgencyLinks.length);
+            expect(agencyTest.find('.qa-menu-target li').length).toEqual(6);
         });
     });
 

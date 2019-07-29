@@ -15,7 +15,7 @@ const MemberMenu = ({accountType, active, permissions}: MemberMenuProps) => (
         <DropDownMenu id="menu-button-target-2" offsetTop={accountType !== 'Direct' ? -14 : undefined} position="right">
             <ul>
                 {memberNavigationLinks
-                    .filter(({accountType: itemAccountType, permissions: linkPermissions}) => {
+                    .filter(({accountType: itemAccountType, permissions: linkPermissions, exclusions}) => {
                         const isSameLinkType = !itemAccountType || itemAccountType === accountType;
 
                         const hasAccess =
@@ -24,7 +24,11 @@ const MemberMenu = ({accountType, active, permissions}: MemberMenuProps) => (
                                 return permissions[permission] as boolean;
                             });
 
-                        return isSameLinkType && hasAccess;
+                        const isExcluded = exclusions.some((exclusion) => {
+                            return permissions[exclusion] as boolean;
+                        });
+
+                        return isSameLinkType && hasAccess && !isExcluded;
                     })
                     .map(({id, link, divider, name, qaHook}, index) => (
                         <li

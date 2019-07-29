@@ -50,15 +50,25 @@ interface MemberNavigationLink {
     id: string;
     name: string;
     permissions: string[];
+    exclusions: string[];
     qaHook: string;
 }
 
 export const memberNavigationLinks: MemberNavigationLink[] = [
     {
+        link: '/settings/',
+        id: 'account',
+        name: 'Account settings',
+        permissions: [],
+        exclusions: ['admin'],
+        qaHook: 'manage-account',
+    },
+    {
         link: '/account/',
         id: 'account',
         name: 'Account settings',
         permissions: ['admin'],
+        exclusions: [],
         qaHook: 'manage-account',
     },
     {
@@ -67,6 +77,7 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
         permissions: ['admin'],
         id: 'billing',
         qaHook: 'Billing',
+        exclusions: [],
     },
     {
         accountType: 'Direct',
@@ -76,6 +87,7 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
         link: '/team/',
         name: 'Manage team',
         qaHook: 'manage-team',
+        exclusions: [],
     },
     {
         accountType: 'Agency',
@@ -85,6 +97,7 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
         link: '/admin/customize/',
         name: 'Customize',
         qaHook: 'Customize',
+        exclusions: [],
     },
     {
         accountType: 'Direct',
@@ -93,6 +106,7 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
         name: 'App store',
         id: 'integrations',
         qaHook: 'integrationstore',
+        exclusions: [],
     },
     {
         accountType: 'Direct',
@@ -102,6 +116,7 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
         id: 'templates',
         name: 'My templates',
         qaHook: 'templates',
+        exclusions: [],
     },
     {
         accountType: 'Agency',
@@ -111,6 +126,7 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
         link: '/admin/clients/',
         name: 'Manage clients',
         qaHook: 'clients',
+        exclusions: [],
     },
     {
         link: '/help-doc/campus-home',
@@ -118,6 +134,7 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
         permissions: [],
         qaHook: 'help',
         id: 'help',
+        exclusions: [],
     },
     {
         link: '/logout.aspx',
@@ -125,6 +142,7 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
         id: 'logout',
         qaHook: 'logout',
         permissions: [],
+        exclusions: [],
     },
 ];
 

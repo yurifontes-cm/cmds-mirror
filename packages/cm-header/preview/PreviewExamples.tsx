@@ -182,6 +182,7 @@ const CmHeaderDirectTeamActive = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris',
     permissions: {
+        admin: true,
         automation: true,
         campaigns: true,
         insights: true,
@@ -362,11 +363,11 @@ const CmHeaderDirectPermissions = CmHeaderWithData({
     name: 'Chris',
     permissions: {
         admin: false,
-        automation: false,
-        campaigns: false,
+        automation: true,
+        campaigns: true,
         insights: true,
-        integrations: true,
-        overview: false,
+        integrations: false,
+        overview: true,
         subscribers: true,
         transactional: true,
     },
@@ -434,7 +435,7 @@ const CmHeaderDirectNoPermisisons = CmHeaderWithData({
     logoUrl: '',
     name: 'Chris',
     permissions: {
-        admin: true,
+        admin: false,
         automation: false,
         campaigns: false,
         insights: false,

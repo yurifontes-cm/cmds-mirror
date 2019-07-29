@@ -68,6 +68,7 @@ const CmHeader = ({
             ...normalizedPermissions,
             chromeOptions: lowerCaseChromeOptions,
             isAdmin,
+            nonadmin: !admin,
         },
         siteName,
         theme,
