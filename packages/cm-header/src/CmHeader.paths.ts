@@ -106,10 +106,9 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
     {
         accountType: 'Agency',
         divider: true,
-        // requiresAdmin: true,
         permissions: ['admin'],
         id: 'admin',
-        link: '/admin/',
+        link: '/admin/clients/',
         name: 'Manage clients',
         qaHook: 'clients',
     },
