@@ -131,7 +131,6 @@ export const memberNavigationLinks: MemberNavigationLink[] = [
 /**
  * Links for the Admin panel in agency mode
  */
-
 interface AgencyAdminLink {
     link: string;
     id: string;
