@@ -17,7 +17,7 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable", 
+  "cmds:status": "stable",
   "cmds:component": "box",
   "cmds:menuname": "Box",
   "webpack:entry": "src/index.ts",
@@ -35,5 +35,8 @@
   "peerDependencies": {
     "react": "^16.3.2"
   },
-  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
+  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
+  "devDependencies": {
+    "@cm-utils/react-preview-app": "^3.3.2"
+  }
 }

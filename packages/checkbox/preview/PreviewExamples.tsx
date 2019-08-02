@@ -146,7 +146,7 @@ const examples = [
     },
     {
         name: 'Checkbox group',
-        component: CheckboxGroupContainer
+        component: () => <div><CheckboxGroupContainer /></div>
     },
 ];
 

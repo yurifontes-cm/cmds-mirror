@@ -18,7 +18,7 @@
     "dist"
   ],
   "category": "data-visualization",
-  "cmds:status": "stable", 
+  "cmds:status": "stable",
   "cmds:component": "bar-chart",
   "cmds:menuname": "BarChart",
   "webpack:entry": "src/index.ts",
@@ -33,6 +33,7 @@
     "prop-types": "^15.6.1"
   },
   "devDependencies": {
+    "@cm-utils/react-preview-app": "^3.3.2",
     "cross-env": "^5.2.0"
   },
   "peerDependencies": {
