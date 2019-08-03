@@ -42,801 +42,913 @@ class ExampleApp extends Component {
     }
 }
 
-const CmHeaderWithData = (data: any) => {
-    return class extends Component {
-        render() {
-            return <CmHeader {...data} />;
-        }
-    };
-};
+export const AgencyNoAdmin = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: null,
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: false,
+            clientName: 'Bobby droptables',
+            clientId: '645B2382AC753E7B',
+            email: 'bob@tables.com',
+            logoUrl: '',
+            name: 'Tom Wilson',
+            permissions: {
+                admin: false,
+                templates: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: false,
+                overview: true,
+                setupGuide: false,
+                subscribers: true,
+                transactional: true,
+                chromeOptions: null,
+            },
+            siteName: 'Emails',
+        }}
+    />
+);
 
-const AgencyNoAdmin = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: null,
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: false,
-    clientName: 'Bobby droptables',
-    clientId: '645B2382AC753E7B',
-    email: 'bob@tables.com',
-    logoUrl: '',
-    name: 'Tom Wilson',
-    permissions: {
-        admin: false,
-        templates: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: false,
-        overview: true,
-        setupGuide: false,
-        subscribers: true,
-        transactional: true,
-        chromeOptions: null,
-    },
-    siteName: 'Emails',
-});
+const OLAData = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: null,
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: false,
+            clientName: 'Wenbridge',
+            clientId: '645B2382AC753E7B',
+            email: 'tom@blah.com',
+            logoUrl: '',
+            name: 'Tim Wilsan',
+            permissions: {
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                setupGuide: false,
+                subscribers: true,
+                transactional: true,
+                chromeOptions: null,
+            },
+            siteName: 'Emails',
+        }}
+    />
+);
 
-const OLAData = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: null,
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: false,
-    clientName: 'Wenbridge',
-    clientId: '645B2382AC753E7B',
-    email: 'tom@blah.com',
-    logoUrl: '',
-    name: 'Tim Wilsan',
-    permissions: {
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        setupGuide: false,
-        subscribers: true,
-        transactional: true,
-        chromeOptions: null,
-    },
-    siteName: 'Emails',
-});
+export const CmHeaderDirectBillingNotSelected = () => (
+    <CmHeader
+        {...{
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: false,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                setupguide: false,
+                chromeOptions: 'All',
+            },
+            siteName: 'Campaign Monitor',
+        }}
+    />
+);
 
-const CmHeaderDirectBillingNotSelected = CmHeaderWithData({
-    accountType: 'Direct',
-    backgroundColor: 'ffffff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: false,
-    clientName: 'chrisw',
-    clientId: '7A9C2FC7378FE3A5',
-    email: 'chrisw@campaignmonitor.com',
-    logoUrl: '',
-    name: 'Chris',
-    permissions: {
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-        setupguide: false,
-        chromeOptions: 'All',
-    },
-    siteName: 'Campaign Monitor',
-});
+const CmHeaderDirectBillingNotSelectedPurpleTheme = () => (
+    <CmHeader
+        {...{
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: false,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Campaign Monitor',
+            theme: 'purple',
+        }}
+    />
+);
 
-const CmHeaderDirectBillingNotSelectedPurpleTheme = CmHeaderWithData({
-    accountType: 'Direct',
-    backgroundColor: 'ffffff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: false,
-    clientName: 'chrisw',
-    clientId: '7A9C2FC7378FE3A5',
-    email: 'chrisw@campaignmonitor.com',
-    logoUrl: '',
-    name: 'Chris',
-    permissions: {
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Campaign Monitor',
-    theme: 'purple',
-});
+const CmHeaderDirectAutomationActive = () => (
+    <CmHeader
+        {...{
+            active: 'automation',
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Campaign Monitor',
+        }}
+    />
+);
 
-const CmHeaderDirectAutomationActive = CmHeaderWithData({
-    active: 'automation',
-    accountType: 'Direct',
-    backgroundColor: 'ffffff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'chrisw',
-    clientId: '7A9C2FC7378FE3A5',
-    email: 'chrisw@campaignmonitor.com',
-    logoUrl: '',
-    name: 'Chris',
-    permissions: {
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Campaign Monitor',
-});
+const CmHeaderDirectTeamActive = () => (
+    <CmHeader
+        {...{
+            active: 'team',
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Campaign Monitor',
+        }}
+    />
+);
 
-const CmHeaderDirectTeamActive = CmHeaderWithData({
-    active: 'team',
-    accountType: 'Direct',
-    backgroundColor: 'ffffff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'chrisw',
-    clientId: '7A9C2FC7378FE3A5',
-    email: 'chrisw@campaignmonitor.com',
-    logoUrl: '',
-    name: 'Chris',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Campaign Monitor',
-});
+const CmHeaderDirectTeamActivePurple = () => (
+    <CmHeader
+        {...{
+            active: 'team',
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Campaign Monitor',
+            theme: 'purple',
+        }}
+    />
+);
 
-const CmHeaderDirectTeamActivePurple = CmHeaderWithData({
-    active: 'team',
-    accountType: 'Direct',
-    backgroundColor: 'ffffff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'chrisw',
-    clientId: '7A9C2FC7378FE3A5',
-    email: 'chrisw@campaignmonitor.com',
-    logoUrl: '',
-    name: 'Chris',
-    permissions: {
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Campaign Monitor',
-    theme: 'purple',
-});
+const CmHeaderDirectBillingSelected = () => (
+    <CmHeader
+        {...{
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Campaign Monitor',
+        }}
+    />
+);
 
-const CmHeaderDirectBillingSelected = CmHeaderWithData({
-    accountType: 'Direct',
-    backgroundColor: 'ffffff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'chrisw',
-    clientId: '7A9C2FC7378FE3A5',
-    email: 'chrisw@campaignmonitor.com',
-    logoUrl: '',
-    name: 'Chris',
-    permissions: {
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Campaign Monitor',
-});
+const CmHeaderDirectInsightsSelected = () => (
+    <CmHeader
+        {...{
+            active: 'insights',
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                templates: true,
+                admin: true,
+            },
+            siteName: 'Campaign Monitor',
+        }}
+    />
+);
 
-const CmHeaderDirectInsightsSelected = CmHeaderWithData({
-    active: 'insights',
-    accountType: 'Direct',
-    backgroundColor: 'ffffff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'chrisw',
-    clientId: '7A9C2FC7378FE3A5',
-    email: 'chrisw@campaignmonitor.com',
-    logoUrl: '',
-    name: 'Chris',
-    permissions: {
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-        templates: true,
-        admin: true,
-    },
-    siteName: 'Campaign Monitor',
-});
+const CmHeaderDirectBillingSelectedPurple = () => (
+    <CmHeader
+        {...{
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Campaign Monitor',
+            theme: 'purple',
+        }}
+    />
+);
 
-const CmHeaderDirectBillingSelectedPurple = CmHeaderWithData({
-    accountType: 'Direct',
-    backgroundColor: 'ffffff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'chrisw',
-    clientId: '7A9C2FC7378FE3A5',
-    email: 'chrisw@campaignmonitor.com',
-    logoUrl: '',
-    name: 'Chris',
-    permissions: {
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Campaign Monitor',
-    theme: 'purple',
-});
-
-const CmHeaderAgencyBillingNotSelected = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: '4967de',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: false,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '/static/logos/t/DC04DFE4/zoidberg_093648--resized.jpg',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [
-        {id: '6BAAC868B1BB6F1C', name: 'aa'},
-        {id: 'BA82556ED49ADE7D', name: 'awa'},
-        {id: 'EC641DD2562EC5BF', name: 'testymctest'},
-        {id: 'D200B4C147B835E7', name: 'wat'},
-        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-    ],
-});
+const CmHeaderAgencyBillingNotSelected = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: '4967de',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: false,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '/static/logos/t/DC04DFE4/zoidberg_093648--resized.jpg',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [
+                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                {id: 'BA82556ED49ADE7D', name: 'awa'},
+                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                {id: 'D200B4C147B835E7', name: 'wat'},
+                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+            ],
+        }}
+    />
+);
 
 // what happens if you have no clients but are an agency?
 // TODO: explore this case on the monolith
 
-const CmHeaderAgencyBillingSelected = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: '4967de',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '/static/logos/t/DC04DFE4/zoidberg_093648--resized.jpg',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [
-        {id: '6BAAC868B1BB6F1C', name: 'aa'},
-        {id: 'BA82556ED49ADE7D', name: 'awa'},
-        {id: 'EC641DD2562EC5BF', name: 'testymctest'},
-        {id: 'D200B4C147B835E7', name: 'wat'},
-        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-    ],
-});
+const CmHeaderAgencyBillingSelected = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: '4967de',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '/static/logos/t/DC04DFE4/zoidberg_093648--resized.jpg',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [
+                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                {id: 'BA82556ED49ADE7D', name: 'awa'},
+                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                {id: 'D200B4C147B835E7', name: 'wat'},
+                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+            ],
+        }}
+    />
+);
 
-const CmHeaderDirectPermissions = CmHeaderWithData({
-    accountType: 'Direct',
-    backgroundColor: 'ffffff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'chrisw',
-    clientId: '7A9C2FC7378FE3A5',
-    email: 'chrisw@campaignmonitor.com',
-    logoUrl: '',
-    name: 'Chris',
-    permissions: {
-        admin: false,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: false,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Campaign Monitor',
-});
+const CmHeaderDirectPermissions = () => (
+    <CmHeader
+        {...{
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                admin: false,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: false,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Campaign Monitor',
+        }}
+    />
+);
 
-const CmHeaderDirectSetupGuide = CmHeaderWithData({
-    active: 'campaigns',
-    accountType: 'Direct',
-    backgroundColor: 'ffffff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'chrisw',
-    clientId: '7A9C2FC7378FE3A5',
-    email: 'chrisw@campaignmonitor.com',
-    logoUrl: '',
-    name: 'Chris',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-        setupguide: true,
-    },
-    siteName: 'Campaign Monitor',
-});
+const CmHeaderDirectSetupGuide = () => (
+    <CmHeader
+        {...{
+            active: 'campaigns',
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                setupguide: true,
+            },
+            siteName: 'Campaign Monitor',
+        }}
+    />
+);
 
-const CmHeaderDirectSetupGuideOverviewActive = CmHeaderWithData({
-    active: 'overview',
-    accountType: 'Direct',
-    backgroundColor: 'ffffff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'chrisw',
-    clientId: '7A9C2FC7378FE3A5',
-    email: 'chrisw@campaignmonitor.com',
-    logoUrl: '',
-    name: 'Chris',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-        setupguide: true,
-    },
-    siteName: 'Campaign Monitor',
-});
+const CmHeaderDirectSetupGuideOverviewActive = () => (
+    <CmHeader
+        {...{
+            active: 'overview',
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                setupguide: true,
+            },
+            siteName: 'Campaign Monitor',
+        }}
+    />
+);
 
-const CmHeaderDirectNoPermisisons = CmHeaderWithData({
-    accountType: 'Direct',
-    backgroundColor: 'ffffff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'chrisw',
-    clientId: '7A9C2FC7378FE3A5',
-    email: 'chrisw@campaignmonitor.com',
-    logoUrl: '',
-    name: 'Chris',
-    permissions: {
-        admin: false,
-        automation: false,
-        campaigns: false,
-        insights: false,
-        integrations: false,
-        overview: false,
-        subscribers: false,
-        transactional: false,
-    },
-    siteName: 'Campaign Monitor',
-});
+const CmHeaderDirectNoPermisisons = () => (
+    <CmHeader
+        {...{
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                admin: false,
+                automation: false,
+                campaigns: false,
+                insights: false,
+                integrations: false,
+                overview: false,
+                subscribers: false,
+                transactional: false,
+            },
+            siteName: 'Campaign Monitor',
+        }}
+    />
+);
 
-const CmHeaderAgencyNoLogo = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: '4967de',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [
-        {id: '6BAAC868B1BB6F1C', name: 'aa'},
-        {id: 'BA82556ED49ADE7D', name: 'awa'},
-        {id: 'EC641DD2562EC5BF', name: 'testymctest'},
-        {id: 'D200B4C147B835E7', name: 'wat'},
-        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-    ],
-});
+const CmHeaderAgencyNoLogo = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: '4967de',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [
+                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                {id: 'BA82556ED49ADE7D', name: 'awa'},
+                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                {id: 'D200B4C147B835E7', name: 'wat'},
+                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+            ],
+        }}
+    />
+);
 
-const CmHeaderAgencyAdmin = CmHeaderWithData({
-    active: 'account',
-    accountType: 'Agency',
-    backgroundColor: '4967de',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [
-        {id: '6BAAC868B1BB6F1C', name: 'aa'},
-        {id: 'BA82556ED49ADE7D', name: 'awa'},
-        {id: 'EC641DD2562EC5BF', name: 'testymctest'},
-        {id: 'D200B4C147B835E7', name: 'wat'},
-        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-    ],
-});
+const CmHeaderAgencyAdmin = () => (
+    <CmHeader
+        {...{
+            active: 'account',
+            accountType: 'Agency',
+            backgroundColor: '4967de',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [
+                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                {id: 'BA82556ED49ADE7D', name: 'awa'},
+                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                {id: 'D200B4C147B835E7', name: 'wat'},
+                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+            ],
+        }}
+    />
+);
 
-const CmHeaderAgencyAdminWhite = CmHeaderWithData({
-    active: 'account',
-    accountType: 'Agency',
-    backgroundColor: 'fff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [
-        {id: '6BAAC868B1BB6F1C', name: 'aa'},
-        {id: 'BA82556ED49ADE7D', name: 'awa'},
-        {id: 'EC641DD2562EC5BF', name: 'testymctest'},
-        {id: 'D200B4C147B835E7', name: 'wat'},
-        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-    ],
-});
+const CmHeaderAgencyAdminWhite = () => (
+    <CmHeader
+        {...{
+            active: 'account',
+            accountType: 'Agency',
+            backgroundColor: 'fff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [
+                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                {id: 'BA82556ED49ADE7D', name: 'awa'},
+                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                {id: 'D200B4C147B835E7', name: 'wat'},
+                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+            ],
+        }}
+    />
+);
 
-const CmHeaderAgencyAdminGettingStarted = CmHeaderWithData({
-    active: 'getstarted',
-    accountType: 'Agency',
-    backgroundColor: '4967de',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        setupguide: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [
-        {id: '6BAAC868B1BB6F1C', name: 'aa'},
-        {id: 'EC641DD2562EC5BF', name: 'testymctest'},
-        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-    ],
-});
+const CmHeaderAgencyAdminGettingStarted = () => (
+    <CmHeader
+        {...{
+            active: 'getstarted',
+            accountType: 'Agency',
+            backgroundColor: '4967de',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                setupguide: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [
+                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+            ],
+        }}
+    />
+);
 
-const CmHeaderAgencyAdminBilling = CmHeaderWithData({
-    active: 'billing',
-    accountType: 'Agency',
-    backgroundColor: '4967de',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [
-        {id: '6BAAC868B1BB6F1C', name: 'aa'},
-        {id: 'EC641DD2562EC5BF', name: 'testymctest'},
-        {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
-    ],
-});
+const CmHeaderAgencyAdminBilling = () => (
+    <CmHeader
+        {...{
+            active: 'billing',
+            accountType: 'Agency',
+            backgroundColor: '4967de',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [
+                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+            ],
+        }}
+    />
+);
 
-const CmHeaderAgencyNoClients = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: '4967de',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
-});
+const CmHeaderAgencyNoClients = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: '4967de',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+        }}
+    />
+);
 
-const CmHeaderManyClients = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: '4967de',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [
-        {id: '1', name: 'aa'},
-        {id: '2', name: 'awa'},
-        {id: '3', name: 'testymctest'},
-        {id: '4', name: 'wat'},
-        {id: '5', name: 'Why not zoidberg'},
-        {id: '6', name: 'aa'},
-        {id: '7', name: 'awa'},
-        {id: '8', name: 'testymctest'},
-        {id: '9', name: 'wat'},
-        {id: '10', name: 'Why not zoidberg'},
-        {id: '11', name: 'aa'},
-        {id: '12', name: 'awa'},
-        {id: '13', name: 'testymctest'},
-        {id: '14', name: 'wat'},
-        {id: '15', name: 'Why not zoidberg'},
-        {id: '16', name: 'aa'},
-        {id: '17', name: 'awa'},
-        {id: '18', name: 'testymctest'},
-        {id: '19', name: 'wat'},
-        {id: '20', name: 'Why not zoidberg'},
-    ],
-});
+const CmHeaderManyClients = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: '4967de',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [
+                {id: '1', name: 'aa'},
+                {id: '2', name: 'awa'},
+                {id: '3', name: 'testymctest'},
+                {id: '4', name: 'wat'},
+                {id: '5', name: 'Why not zoidberg'},
+                {id: '6', name: 'aa'},
+                {id: '7', name: 'awa'},
+                {id: '8', name: 'testymctest'},
+                {id: '9', name: 'wat'},
+                {id: '10', name: 'Why not zoidberg'},
+                {id: '11', name: 'aa'},
+                {id: '12', name: 'awa'},
+                {id: '13', name: 'testymctest'},
+                {id: '14', name: 'wat'},
+                {id: '15', name: 'Why not zoidberg'},
+                {id: '16', name: 'aa'},
+                {id: '17', name: 'awa'},
+                {id: '18', name: 'testymctest'},
+                {id: '19', name: 'wat'},
+                {id: '20', name: 'Why not zoidberg'},
+            ],
+        }}
+    />
+);
 
-const CmHeaderAgencyBackgroundColor = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: '19a9e5',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
-});
+const CmHeaderAgencyBackgroundColor = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: '19a9e5',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+        }}
+    />
+);
 
-const CmHeaderAgencyBackgroundColorLight = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: 'fff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
-});
+const CmHeaderAgencyBackgroundColorLight = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: 'fff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+        }}
+    />
+);
 
-const CmHeaderAgencyBackgroundColorLightWithClients = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: 'fff',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '900647BE60FD78D9', name: 'Bob'}],
-});
+const CmHeaderAgencyBackgroundColorLightWithClients = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: 'fff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}, {id: '900647BE60FD78D9', name: 'Bob'}],
+        }}
+    />
+);
 
-const CmHeaderAgencyBackgroundColorDark = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: '000',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-    },
-    siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
-});
+const CmHeaderAgencyBackgroundColorDark = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: '000',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+        }}
+    />
+);
 
-const CmHeaderAgencyChromeOptionsNone = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: '000',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-        chromeOptions: 'none',
-    },
-    siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
-});
+const CmHeaderAgencyChromeOptionsNone = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: '000',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                chromeOptions: 'none',
+            },
+            siteName: 'Chris Wright design',
+            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+        }}
+    />
+);
 
-const CmHeaderAgencyChromeOptionsTabs = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: '000',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-        chromeOptions: 'tabs',
-    },
-    siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
-});
+const CmHeaderAgencyChromeOptionsTabs = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: '000',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                chromeOptions: 'tabs',
+            },
+            siteName: 'Chris Wright design',
+            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+        }}
+    />
+);
 
-const CmHeaderAgencyChromeOptionsAll = CmHeaderWithData({
-    accountType: 'Agency',
-    backgroundColor: '000',
-    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-    billingPlanSelected: true,
-    clientName: 'Why not zoidberg',
-    clientId: '900647BE60FD78D9',
-    email: 'hello@chriswrightdesign.com',
-    logoUrl: '',
-    name: 'Chris Wright',
-    permissions: {
-        admin: true,
-        automation: true,
-        campaigns: true,
-        insights: true,
-        integrations: true,
-        overview: true,
-        subscribers: true,
-        transactional: true,
-        chromeOptions: 'All',
-    },
-    siteName: 'Chris Wright design',
-    clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
-});
+const CmHeaderAgencyChromeOptionsAll = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: '000',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                chromeOptions: 'All',
+            },
+            siteName: 'Chris Wright design',
+            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+        }}
+    />
+);
 
 const examples = [
     {
@@ -958,10 +1070,6 @@ const examples = [
     {
         name: 'Agency Chrome Options All',
         component: CmHeaderAgencyChromeOptionsAll,
-    },
-    {
-        name: 'Example app',
-        component: ExampleApp,
     },
 ];
 
