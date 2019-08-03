@@ -954,122 +954,152 @@ const examples = [
     {
         name: 'Agency no admin',
         component: AgencyNoAdmin,
+        category: 'Agency',
     },
     {
         name: 'OLA investigation',
         component: OLAData,
+        category: 'Agency',
     },
     {
         name: 'Direct upgrade',
         component: CmHeaderDirectBillingNotSelected,
+        category: 'Direct',
     },
     {
         name: 'Direct upgrade purple',
         component: CmHeaderDirectBillingNotSelectedPurpleTheme,
+        category: 'Direct',
     },
     {
         name: 'Direct no upgrade',
         component: CmHeaderDirectBillingSelected,
+        category: 'Direct',
     },
     {
         name: 'Direct insights active',
         component: CmHeaderDirectInsightsSelected,
+        category: 'Direct',
     },
     {
         name: 'Direct no upgrade purple',
         component: CmHeaderDirectBillingSelectedPurple,
+        category: 'Direct',
     },
     {
         name: 'Direct team active',
         component: CmHeaderDirectTeamActive,
+        category: 'Direct',
     },
     {
         name: 'Direct team active purple',
         component: CmHeaderDirectTeamActivePurple,
+        category: 'Direct',
     },
     {
         name: 'Direct automation active',
         component: CmHeaderDirectAutomationActive,
+        category: 'Direct',
     },
     {
         name: 'Direct some permissions',
         component: CmHeaderDirectPermissions,
+        category: 'Direct',
     },
     {
         name: 'Direct no permissions',
         component: CmHeaderDirectNoPermisisons,
+        category: 'Direct',
     },
     {
         name: 'Direct setupguide',
         component: CmHeaderDirectSetupGuide,
+        category: 'Direct',
     },
     {
         name: 'Direct setupguide overview active',
         component: CmHeaderDirectSetupGuideOverviewActive,
+        category: 'Direct',
     },
     {
         name: 'Agency upgrade',
         component: CmHeaderAgencyBillingNotSelected,
+        category: 'Agency',
     },
     {
         name: 'Agency no upgrade',
         component: CmHeaderAgencyBillingSelected,
+        category: 'Agency',
     },
     {
         name: 'Agency admin active',
         component: CmHeaderAgencyAdmin,
+        category: 'Agency Admin',
     },
     {
         name: 'Agency admin active white',
         component: CmHeaderAgencyAdminWhite,
+        category: 'Agency Admin',
     },
     {
         name: 'Agency billing active',
         component: CmHeaderAgencyAdminBilling,
+        category: 'Agency Admin',
     },
     {
         name: 'Get started active',
         component: CmHeaderAgencyAdminGettingStarted,
+        category: 'Agency Admin',
     },
     {
         name: 'Agency no logo',
         component: CmHeaderAgencyNoLogo,
+        category: 'Agency',
     },
     {
         name: 'Agency no clients',
         component: CmHeaderAgencyNoClients,
+        category: 'Agency',
     },
     {
         name: 'Agency many clients',
         component: CmHeaderManyClients,
+        category: 'Agency',
     },
     {
         name: 'Agency bg color',
         component: CmHeaderAgencyBackgroundColor,
+        category: 'Agency Colors',
     },
     {
         name: 'Agency bg light',
         component: CmHeaderAgencyBackgroundColorLight,
+        category: 'Agency Colors',
     },
     {
         name: 'Agency bg light with clients',
         component: CmHeaderAgencyBackgroundColorLightWithClients,
+        category: 'Agency Colors',
     },
     {
         name: 'Agency bg dark',
         component: CmHeaderAgencyBackgroundColorDark,
+        category: 'Agency Colors',
     },
     {
         name: 'Agency Chrome Options None',
         component: CmHeaderAgencyChromeOptionsNone,
+        category: 'Chrome options',
     },
     {
         name: 'Agency Chrome Options Tabs',
         component: CmHeaderAgencyChromeOptionsTabs,
+        category: 'Chrome options',
     },
     {
         name: 'Agency Chrome Options All',
         component: CmHeaderAgencyChromeOptionsAll,
+        category: 'Chrome options',
     },
 ];
 

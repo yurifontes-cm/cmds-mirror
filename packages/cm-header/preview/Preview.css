@@ -5,16 +5,3 @@
 @import '@cmds/tooltip/dist/component.css';
 @import '@cmds/divider/dist/component.css';
 @import '@cmds/status-badge/dist/component.css';
-.preview__sidebar {
-    max-width: 233px;
-}
-
-.preview__heading {
-    font-size: 1.1rem;
-    font-weight: 700;
-}
-
-.preview__list {
-    max-height: 80vh;
-    margin-bottom: 5rem;
-}
