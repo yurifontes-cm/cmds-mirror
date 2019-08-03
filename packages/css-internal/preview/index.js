@@ -1,21 +1,9 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
-import {AppContainer} from 'react-hot-loader';
 import {Preview} from './Preview';
+import * as React from 'react';
+import {render} from 'react-dom';
 
-const render = Component => {
-    ReactDOM.render(
-        <AppContainer>
-            <Component />
-        </AppContainer>,
-        document.getElementById('root')
-    );
-};
+const root = document.createElement('div');
 
-render(Preview);
+document.body.appendChild(root);
 
-if (module.hot) {
-    module.hot.accept('./Preview', () => {
-        render(Preview);
-    });
-}
+render(<Preview />, root);

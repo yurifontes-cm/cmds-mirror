@@ -1,23 +1,8 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
-import {AppContainer} from 'react-hot-loader';
-import App from './App';
-import '@cm-utils/polyfills';
+import {Preview} from './Preview';
+import * as React from 'react';
+import {render} from 'react-dom';
 
-const render = Component => {
-    ReactDOM.render(
-        <AppContainer>
-            <Component />
-        </AppContainer>,
-        document.getElementById('root')
-    );
-};
+const root = document.createElement('div');
+document.body.appendChild(root);
 
-render(App);
-
-// Webpack Hot Module Replacement API
-if (module.hot) {
-    module.hot.accept('./App', () => {
-        render(App);
-    });
-}
+render(<Preview />, root);
