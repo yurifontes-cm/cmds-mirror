@@ -17,7 +17,7 @@
   "files": [
     "dist"
   ],
-  "cmds:status": "stable", 
+  "cmds:status": "stable",
   "cmds:component": "spinner",
   "cmds:menuname": "Spinner",
   "webpack:entry": "src/index.ts",
@@ -31,6 +31,7 @@
     "react": "^16.3.2"
   },
   "devDependencies": {
+    "@cm-utils/react-preview-app": "^3.3.2",
     "@cmds/css-internal": "^3.0.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

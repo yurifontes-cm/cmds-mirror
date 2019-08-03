@@ -35,6 +35,7 @@
     "react": ">=16.0.0"
   },
   "devDependencies": {
+    "@cm-utils/react-preview-app": "^3.3.2",
     "cross-env": "^5.2.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
