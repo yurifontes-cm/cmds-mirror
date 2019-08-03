@@ -18,7 +18,7 @@
     "dist"
   ],
   "category": "data-visualization",
-  "cmds:status": "stable", 
+  "cmds:status": "stable",
   "cmds:component": "status-badge",
   "cmds:menuname": "StatusBadge",
   "webpack:entry": "src/index.ts",
@@ -38,6 +38,7 @@
     "react": ">=16.3.2"
   },
   "devDependencies": {
+    "@cm-utils/react-preview-app": "^3.3.2",
     "@cmds/tooltip": "^3.0.1",
     "cross-env": "^5.2.0"
   },
