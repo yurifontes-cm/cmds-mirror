@@ -1,3 +1,6 @@
+#### 8.2.0 (6 Aug 2019)
+* Add: `scrollable` as option for `position` prop.
+
 #### 8.1.0 (1 May 2019)
 * Add: class based api to the modal overlay
 
