@@ -25,7 +25,7 @@ interface Props {
     height?: number;
     onClose: () => void;
     onOpen: () => void;
-    position: 'fixed' | 'absolute';
+    position: 'fixed' | 'absolute' | 'scrollable';
     width?: number;
 }
 
@@ -53,8 +53,8 @@ class Modal extends PureComponent<Props> {
         onClose: PropTypes.func.isRequired,
         /** Triggers when the modal is open */
         onOpen: PropTypes.func,
-        /** Sets the position of the modal relative to the window or the last positioned parent */
-        position: PropTypes.oneOf(['fixed', 'absolute']),
+        /** Sets the position of the modal, whether it is fixed or requires scrolling. */
+        position: PropTypes.oneOf(['fixed', 'scrollable']),
         /**
          * Sets the width of the modal. Provide a pixel value and it will be converted to rem value automatically.
          * If not provided, will be as wide as the content within.
@@ -139,7 +139,7 @@ class Modal extends PureComponent<Props> {
 
         const modalStyle = {
             width: width ? this.convertPxToRem(width) : 'auto',
-            position
+            position: (position === 'scrollable') ? 'absolute' : position,
         };
 
         return (

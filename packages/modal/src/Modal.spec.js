@@ -42,4 +42,28 @@ describe('Modal', () => {
 
         expect(wrapper.find('.cmds-modal__footer-text').text()).toEqual('Note: this is footer text.');
     });
+
+    it('opens modal with `position: absolute` when position prop set to `absolute`', () => {
+        const wrapper = mount(<Modal position="scrollable">Scroll!</Modal>);
+
+        expect(wrapper.find('.cmds-modal__inner').props().style.position).toEqual('absolute');
+    });
+
+    it('opens modal with `position: absolute` when position prop set to `scrollable`', () => {
+        const wrapper = mount(<Modal position="scrollable">Scroll!</Modal>);
+
+        expect(wrapper.find('.cmds-modal__inner').props().style.position).toEqual('absolute');
+    });
+
+    it('opens modal with `position: fixed` when position is not set', () => {
+        const wrapper = mount(<Modal>Fixed!</Modal>);
+
+        expect(wrapper.find('.cmds-modal__inner').props().style.position).toEqual('fixed');
+    });
+
+    it('opens modal with `position: fixed` when position prop is set to `fixed`', () => {
+        const wrapper = mount(<Modal position="fixed">Fixed!</Modal>);
+
+        expect(wrapper.find('.cmds-modal__inner').props().style.position).toEqual('fixed');
+    });
 });
