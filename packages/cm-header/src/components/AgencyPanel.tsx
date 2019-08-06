@@ -1,6 +1,6 @@
 import React, {PureComponent} from 'react';
 import classNames from 'classnames';
-import {ACCOUNT_TYPES} from '../CmHeader.constants';
+import {ACCOUNT_TYPES, AGENCY_ADMIN_PAGES} from '../CmHeader.constants';
 import {AgencyAdminNavigation} from './AgencyAdminNavigation';
 import {AgencyClientNavigation} from './AgencyClientNavigation';
 import {MemberNavigation} from './MemberNavigation';
@@ -38,6 +38,10 @@ const AgencyPanel = ({
 }: AgencyPanelProps) => {
     const hexBackground = appendHashToHex(backgroundColor);
 
+    const isAgencyAdminPageActive = AGENCY_ADMIN_PAGES.includes(active);
+
+    const isAgencyPanelActive = permissions.admin === true && isAgencyAdminPageActive;
+
     return (
         <div
             className={classNames(
@@ -50,8 +54,14 @@ const AgencyPanel = ({
             <div className="cmds-header__inner">
                 <div className="cmds-header__agency-panel-inner">
                     <nav>
-                        {permissions.admin ? (
-                            <AgencyAdminNavigation accountId={accountId} clientId={clientId} permissions={permissions} active={active} {...props} />
+                        {isAgencyPanelActive ? (
+                            <AgencyAdminNavigation
+                                accountId={accountId}
+                                clientId={clientId}
+                                permissions={permissions}
+                                active={active}
+                                {...props}
+                            />
                         ) : (
                             <AgencyClientNavigation clientId={clientId} {...props} />
                         )}
