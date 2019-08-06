@@ -180,7 +180,7 @@ const scrollable = () => (
                         actions={actions}
                         footerText="Note: this is footer text."
                         heading="Are you sure you want to skip?"
-                        position="hello"
+                        position="scrollable"
                         onOpen={scrollToTop}
                         onClose={onClose}
                         width={665}
