@@ -1,3 +1,7 @@
+#### 10.3.0 (8 Aug 2019)
+* Add new Envelop typography styles including size, weights and titles.
+* Move the old typography styles to legacy.
+
 #### 10.2.0 (7 Aug 2019)
 * Remove the -ms-word-break as it does not behave well on IE11.
 
