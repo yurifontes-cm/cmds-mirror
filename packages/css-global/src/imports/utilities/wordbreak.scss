@@ -5,7 +5,6 @@
 .cmds-g-break-word {
     overflow-wrap: break-word;
     word-wrap: break-word;
-    -ms-word-break: break-all;
     /* Required for firefox */
     word-break: break-all;
     /* Works in safari and chrome */

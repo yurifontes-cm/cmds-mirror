@@ -1,3 +1,6 @@
+#### 10.2.0 (7 Aug 2019)
+* Remove the -ms-break-word as it does not behave well on IE11.
+
 #### 9.0.2 (19 Mar 2019)
 * Change the break-word utility to work better with firefox.
 
