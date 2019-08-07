@@ -17,42 +17,42 @@ html {
 /* Font sizes
    ========================================================================= */
 .cmds-font-size--x-small {
-    font-size: rem(12);
+    font-size: rem($cmds-g-font-size--x-small);
 }
 
 .cmds-font-size--small {
-    font-size: rem(14);
+    font-size: rem($cmds-g-font-size--small);
 }
 
 .cmds-font-size--base {
-    font-size: rem(16);
+    font-size: rem($cmds-g-font-size);
 }
 
 .cmds-font-size--large {
-    font-size: rem(18);
+    font-size: rem($cmds-g-font-size--large);
 }
 
 .cmds-font-size--x-large {
-    font-size: rem(24);
+    font-size: rem($cmds-g-font-size--x-large);
 }
 
 .cmds-font-size--2x-large {
-    font-size: rem(36);
+    font-size: rem($cmds-g-font-size--2x-large);
 }
 
 .cmds-font-size--3x-large {
-    font-size: rem(42);
+    font-size: rem($cmds-g-font-size--3x-large);
 }
 
 /* Font weights.
    ========================================================================= */
 
 .cmds-font-weight--normal {
-    font-weight: 400;
+    font-weight: $cmds-g-font-weight--normal;
 }
 
 .cmds-font-weight--medium {
-    font-weight: 500;
+    font-weight: $cmds-g-font-weight--medium;
 }
 
 /* Titles
