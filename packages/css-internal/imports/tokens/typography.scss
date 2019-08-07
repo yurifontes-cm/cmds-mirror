@@ -2,7 +2,7 @@
    TYPOGRAPHY (GLOBAL)
    ========================================================================= */
 
-$cmds-g-typography-size: $cmds-g-base-number;
+$cmds-g-font-size: $cmds-g-base-number;
 
 /**
  * Legacy: The scale based on 16
@@ -17,28 +17,28 @@ $cmds-g-typography-size: $cmds-g-base-number;
  */
 
 // Decrease based on the base: 14, 12.
-$cmds-g-typography-size-small: 14;
-$cmds-g-typography-size-x-small: 12;
+$cmds-g-font-size--small: 14;
+$cmds-g-font-size--x-small: 12;
 
 // Increase based on the base: 18, 24, 36, 42.
-$cmds-g-typography-size-large: 18;
-$cmds-g-typography-size-x-large: 24;
-$cmds-g-typography-size-2x-large: 36;
-$cmds-g-typography-size-3x-large: 42;
+$cmds-g-font-size--large: 18;
+$cmds-g-font-size--x-large: 24;
+$cmds-g-font-size--2x-large: 36;
+$cmds-g-font-size--3x-large: 42;
 
 /**
  * Weights.
  */
 
-$cmds-g-typography-weight-normal: 400;
-$cmds-g-typography-weight-medium: 500;
+$cmds-g-font-weight--normal: 400;
+$cmds-g-font-weight--medium: 500;
 
 /**
  * Families.
  */
 
 // Base
-$cmds-g-typography-family: 'Helvetica Neue', sans-serif;
+$cmds-g-font-family: 'Helvetica Neue', sans-serif;
 
 /**
  * Headings.
@@ -60,8 +60,6 @@ $cmds-g-typography-family: 'Helvetica Neue', sans-serif;
  * 6x-large - 56
  * 7x-large - 72 (Documentation - Heading)
  */
-
-$cmds-g-font-size: $cmds-g-base-number;
 
 // Decrease based on the base: 14, 13, 12.
 $cmds-g-font-size-small: 14;

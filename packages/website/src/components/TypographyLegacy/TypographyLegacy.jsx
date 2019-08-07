@@ -1,13 +1,13 @@
 import React, {PureComponent} from 'react';
 import {Feedback} from '~components/Feedback';
 import {CodeBlock} from '../CodeBlock';
-import './Typography.scss';
+import './TypographyLegacy.scss';
 
 const cmdsFontStack = '$cmds-g-font-family: \'Helvetica Neue\', sans-serif;';
 
 const cmdsRemFontSize = 'font-size: rem($cmds-g-font-size-x-large);';
 
-class Typography extends PureComponent {
+class TypographyLegacy extends PureComponent {
     constructor(props) {
         super(props);
 
@@ -281,4 +281,4 @@ class Typography extends PureComponent {
     }
 }
 
-export {Typography};
+export {TypographyLegacy};

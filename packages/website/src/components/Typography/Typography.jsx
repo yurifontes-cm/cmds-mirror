@@ -2,11 +2,12 @@ import React, {PureComponent} from 'react';
 import {Feedback} from '~components/Feedback';
 import {CodeBlock} from '../CodeBlock';
 import {Banner} from '@cmds/banner';
+import {Button} from '@cmds/button';
 import './Typography.scss';
 
 const cmdsFontStack = '$cmds-g-font-family: \'Helvetica Neue\', sans-serif;';
 
-const cmdsRemFontSize = 'font-size: rem($cmds-g-font-size-x-large);';
+const cmdsRemFontSize = 'font-size: rem($cmds-g-font-size--x-large);';
 
 class Typography extends PureComponent {
     constructor(props) {
@@ -15,27 +16,11 @@ class Typography extends PureComponent {
         this.state = {
             fontSize: [
                 {
-                    size: 72,
-                    token: '7x-large',
-                },
-                {
-                    size: 56,
-                    token: '6x-large',
-                },
-                {
-                    size: 48,
-                    token: '5x-large',
-                },
-                {
-                    size: 40,
-                    token: '4x-large',
-                },
-                {
-                    size: 32,
+                    size: 42,
                     token: '3x-large',
                 },
                 {
-                    size: 28,
+                    size: 36,
                     token: '2x-large',
                 },
                 {
@@ -54,12 +39,8 @@ class Typography extends PureComponent {
                     token: 'small',
                 },
                 {
-                    size: 13,
-                    token: 'x-small',
-                },
-                {
                     size: 12,
-                    token: '2x-small',
+                    token: 'x-small',
                 },
             ],
         };
@@ -84,10 +65,104 @@ class Typography extends PureComponent {
                         <p>
                             <Button
                                 appearance="link"
-                                href="/#/color-legacy"
+                                href="/#/font-legacy"
                             >Visit legacy Typography documentation</Button>
                         </p>
                     </Banner>
+                </div>
+
+                <div className="c-section c-section--description">
+                    <h2 className="doc-h2">Headings</h2>
+                    <p>
+                        When using headings, the elements <code>h1</code> through to <code>h6</code> should be used and correctly
+                        represent hierarchy.
+                    </p>
+                    <p>
+                        There should only be one <code>h1</code> in a <code>section</code> – the title of the section. <code>h2</code> should be used for the
+                        first subheading level, <code>h3</code> for the second subheading level, and so on.
+                    </p>
+                    <p>
+                        Heading classes should only be used if the default appearance of the correct heading element is
+                        not desired. Use the class on the heading element that requires modification.
+                    </p>
+                    <CodeBlock>
+                        {`<h2 class="cmds-title-large">Coffee queue</h2>`}
+                    </CodeBlock>
+                </div>
+
+                <div className="doc-o-container doc-o-container--wider doc-c-zebra">
+                    <div className="doc-c-samplebox">
+                        <h3 className="doc-c-samplebox_example cmds-title">
+                            Title
+                        </h3>
+                        <div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">CSS Class:</div>
+                                <div className="doc-c-subtitle__value">.cmds-title</div>
+                            </div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__value">$cmds-g-font-size--x-large</div>
+                            </div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font weight:</div>
+                                <div className="doc-c-subtitle__value">$cmds-g-font-weight--medium</div>
+                            </div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Color:</div>
+                                <div className="doc-c-subtitle__value">$cmds-g-color-almost-black</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="doc-c-samplebox">
+                        <h3 className="doc-c-samplebox_example cmds-title-large">
+                            Title Large
+                        </h3>
+                        <div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">CSS Class:</div>
+                                <div className="doc-c-subtitle__value">.cmds-title--large</div>
+                            </div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__value">$cmds-g-font-size--2x-large</div>
+                            </div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font weight:</div>
+                                <div className="doc-c-subtitle__value">$cmds-g-font-weight--medium</div>
+                            </div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Color:</div>
+                                <div className="doc-c-subtitle__value">$cmds-g-color-almost-black</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="doc-c-samplebox">
+                        <h3 className="doc-c-samplebox_example cmds-title-x-large">
+                            Title Extra Large
+                        </h3>
+                        <div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">CSS Class:</div>
+                                <div className="doc-c-subtitle__value">.cmds-title--x-large</div>
+                            </div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__value">$cmds-g-font-size--3x-large</div>
+                            </div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font weight:</div>
+                                <div className="doc-c-subtitle__value">$cmds-g-font-weight--medium</div>
+                            </div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Color:</div>
+                                <div className="doc-c-subtitle__value">$cmds-g-color-almost-black</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="doc-o-container doc-o-container--wider">
                     <h2 className="doc-h2">Font stacks</h2>
                     <CodeBlock>{cmdsFontStack}</CodeBlock>
                     <h2 className="doc-h2">Font sizes</h2>
@@ -101,7 +176,7 @@ class Typography extends PureComponent {
                 <div className="doc-o-container doc-o-container--wider doc-c-zebra">
                     {this.state.fontSize.map(font => (
                         <div className="doc-c-samplebox">
-                            <h3 className={`doc-c-samplebox_example c-font__size-${font.token}`}>
+                            <h3 className={`doc-c-samplebox_example c-typography__size--${font.token}`}>
                                 Text size {font.token || <span>base</span>}
                             </h3>
                             <div>
@@ -110,9 +185,15 @@ class Typography extends PureComponent {
                                     <div className="doc-c-subtitle__value">{font.size}px</div>
                                 </div>
                                 <div className="doc-c-subtitle">
+                                    <div className="doc-c-subtitle__heading">CSS Class:</div>
+                                    <div className="doc-c-subtitle__value">
+                                        .cmds-font-size{font.token && <span>--{font.token}</span>}
+                                    </div>
+                                </div>
+                                <div className="doc-c-subtitle">
                                     <div className="doc-c-subtitle__heading">SASS token:</div>
                                     <div className="doc-c-subtitle__value">
-                                        $cmds-g-font-size{font.token && <span>-{font.token}</span>}
+                                        $cmds-g-font-size{font.token && <span>--{font.token}</span>}
                                     </div>
                                 </div>
                             </div>
@@ -125,22 +206,7 @@ class Typography extends PureComponent {
                 </div>
                 <div className="doc-o-container doc-o-container--wider doc-c-zebra">
                     <div className="doc-c-samplebox">
-                        <h3 className="doc-c-samplebox_example c-font__weight-300">
-                            Font weight 300
-                        </h3>
-                        <div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font weight:</div>
-                                <div className="doc-c-subtitle__value">300</div>
-                            </div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">SASS token:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-weight-light</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="doc-c-samplebox">
-                        <h3 className="doc-c-samplebox_example c-font__weight-400">
+                        <h3 className="doc-c-samplebox_example c-font__weight--400">
                             Font weight 400
                         </h3>
                         <div>
@@ -149,13 +215,17 @@ class Typography extends PureComponent {
                                 <div className="doc-c-subtitle__value">400</div>
                             </div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">CSS Class:</div>
+                                <div className="doc-c-subtitle__value">.cmds-font-weight--normal</div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">SASS token:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-weight-normal</div>
+                                <div className="doc-c-subtitle__value">$cmds-g-font-weight--normal</div>
                             </div>
                         </div>
                     </div>
                     <div className="doc-c-samplebox">
-                        <h3 className="doc-c-samplebox_example c-font__weight-500">
+                        <h3 className="doc-c-samplebox_example c-font__weight--500">
                             Font weight 500
                         </h3>
                         <div>
@@ -164,23 +234,12 @@ class Typography extends PureComponent {
                                 <div className="doc-c-subtitle__value">500</div>
                             </div>
                             <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">SASS token:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-weight-semi-bold</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="doc-c-samplebox">
-                        <h3 className="doc-c-samplebox_example c-font__weight-700">
-                            Font weight 700
-                        </h3>
-                        <div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font weight:</div>
-                                <div className="doc-c-subtitle__value">700</div>
+                                <div className="doc-c-subtitle__heading">CSS Class:</div>
+                                <div className="doc-c-subtitle__value">.cmds-font-weight--medium</div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">SASS token:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-weight-bold</div>
+                                <div className="doc-c-subtitle__value">$cmds-g-font-weight--medium</div>
                             </div>
                         </div>
                     </div>
@@ -189,104 +248,6 @@ class Typography extends PureComponent {
                 <div className="c-section c-section--description">
                     <h2 className="doc-h2">Leading</h2>
                     <CodeBlock>line-height: 1.5;</CodeBlock>
-                    <h2 className="doc-h2">Headings</h2>
-                    <p>
-                        When using headings, the elements <code>h1</code> through to <code>h6</code> should be used and correctly
-                        represent hierarchy.
-                    </p>
-                    <p>
-                        There should only be one <code>h1</code> on a page – the title of the page. <code>h2</code> should be used for the
-                        first subheading level, <code>h3</code> for the second subheading level, and so on.
-                    </p>
-                    <p>
-                        Heading classes should only be used if the default appearance of the correct heading element is
-                        not desired. Use the class on the heading element that requires modification.
-                    </p>
-                    <CodeBlock>
-                        {`<h2 class="cmds-heading-title">Coffee queue</h2>`}
-                    </CodeBlock>
-                </div>
-                <div className="doc-o-container doc-o-container--wider doc-c-zebra">
-                    <div className="doc-c-samplebox">
-                        <h3 className="doc-c-samplebox_example cmds-heading-headline">
-                            Headline
-                        </h3>
-                        <div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                <div className="doc-c-subtitle__value">.cmds-heading-headline</div>
-                            </div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-size-x-large</div>
-                            </div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font weight:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-weight-bold</div>
-                            </div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Color:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-color-text</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="doc-c-samplebox">
-                        <h3 className="doc-c-samplebox_example cmds-heading-headline--large">
-                            Headline Large
-                        </h3>
-                        <div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                <div className="doc-c-subtitle__value">.cmds-heading-headline--large</div>
-                            </div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-size-2x-large</div>
-                            </div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font weight:</div>
-                                <div className="doc-c-subtitle__value"><em>inherit</em></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="doc-c-samplebox">
-                        <h3 className="doc-c-samplebox_example cmds-heading-title">
-                            Title
-                        </h3>
-                        <div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                <div className="doc-c-subtitle__value">.cmds-heading-title</div>
-                            </div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-size-large</div>
-                            </div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font weight:</div>
-                                <div className="doc-c-subtitle__value"><em>inherit</em></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="doc-c-samplebox">
-                        <h3 className="doc-c-samplebox_example cmds-heading-sub-title">
-                            Subtitle
-                        </h3>
-                        <div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                <div className="doc-c-subtitle__value">.cmds-heading-sub-title</div>
-                            </div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
-                                <div className="doc-c-subtitle__value"><em>inherit</em></div>
-                            </div>
-                            <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font weight:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-weight-bold</div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         );

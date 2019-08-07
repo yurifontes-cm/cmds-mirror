@@ -14,37 +14,62 @@ html {
     line-height: $cmds-g-line-height;
 }
 
-/* Titles
+/* Font sizes
+   ========================================================================= */
+.cmds-font-size--x-small {
+    font-size: rem(12);
+}
+
+.cmds-font-size--small {
+    font-size: rem(14);
+}
+
+.cmds-font-size--base {
+    font-size: rem(16);
+}
+
+.cmds-font-size--large {
+    font-size: rem(18);
+}
+
+.cmds-font-size--x-large {
+    font-size: rem(24);
+}
+
+.cmds-font-size--2x-large {
+    font-size: rem(36);
+}
+
+.cmds-font-size--3x-large {
+    font-size: rem(42);
+}
+
+/* Font weights.
    ========================================================================= */
 
-$cmds-g-color-almost-black: #2A2941;
-$cmds-g-typography-size-small: 14;
-$cmds-g-typography-size-x-small: 12;
-$cmds-g-typography-size-large: 18;
-$cmds-g-typography-size-x-large: 24;
-$cmds-g-typography-size-2x-large: 36;
-$cmds-g-typography-size-3x-large: 42;
+.cmds-font-weight--normal {
+    font-weight: 400;
+}
 
-/**
- * Weights.
- */
+.cmds-font-weight--medium {
+    font-weight: 500;
+}
 
-$cmds-g-typography-weight-normal: 400;
-$cmds-g-typography-weight-medium: 500;
-
-.cmds-title-x-large {
+/* Titles
+   ========================================================================= */
+.cmds-title--x-large {
     color: $cmds-g-color-almost-black;
-    font-size: $cmds-g-typography-size-3x-large;
-    font-weight: $cmds-g-typography-weight-medium;
+    font-size: $cmds-g-font-size--3x-large;
+    font-weight: $cmds-g-font-weight--medium;
     letter-spacing: rem(-0.25);
     line-height: 1.19;
     margin: rem(16) 0;
 }
 
-.cmds-title-large {
+.cmds-title--large {
     color: $cmds-g-color-almost-black;
-    font-size: $cmds-g-typography-size-2x-large;
-    font-weight: $cmds-g-typography-weight-medium;
+    font-size: $cmds-g-font-size--2x-large;
+    font-weight: $cmds-g-font-weight--medium;
     letter-spacing: rem(-0.28);
     line-height: 1.16;
     margin: rem(16) 0;
@@ -52,8 +77,8 @@ $cmds-g-typography-weight-medium: 500;
 
 .cmds-title {
     color: $cmds-g-color-almost-black;
-    font-size: $cmds-g-typography-size-x-large;
-    font-weight: $cmds-g-typography-weight-medium;
+    font-size: $cmds-g-font-size--x-large;
+    font-weight: $cmds-g-font-weight--medium;
     letter-spacing: rem(-0.25);
     line-height: 1.42;
     margin: rem(8) 0;
