@@ -14,8 +14,77 @@ html {
     line-height: $cmds-g-line-height;
 }
 
+/* Font sizes
+   ========================================================================= */
+.cmds-font-size--x-small {
+    font-size: rem($cmds-g-font-size--x-small);
+}
 
-/* Headings
+.cmds-font-size--small {
+    font-size: rem($cmds-g-font-size--small);
+}
+
+.cmds-font-size--base {
+    font-size: rem($cmds-g-font-size);
+}
+
+.cmds-font-size--large {
+    font-size: rem($cmds-g-font-size--large);
+}
+
+.cmds-font-size--x-large {
+    font-size: rem($cmds-g-font-size--x-large);
+}
+
+.cmds-font-size--2x-large {
+    font-size: rem($cmds-g-font-size--2x-large);
+}
+
+.cmds-font-size--3x-large {
+    font-size: rem($cmds-g-font-size--3x-large);
+}
+
+/* Font weights.
+   ========================================================================= */
+
+.cmds-font-weight--normal {
+    font-weight: $cmds-g-font-weight--normal;
+}
+
+.cmds-font-weight--medium {
+    font-weight: $cmds-g-font-weight--medium;
+}
+
+/* Titles
+   ========================================================================= */
+.cmds-title--x-large {
+    color: $cmds-g-color-almost-black;
+    font-size: $cmds-g-font-size--3x-large;
+    font-weight: $cmds-g-font-weight--medium;
+    letter-spacing: rem(-0.25);
+    line-height: 1.19;
+    margin: rem(16) 0;
+}
+
+.cmds-title--large {
+    color: $cmds-g-color-almost-black;
+    font-size: $cmds-g-font-size--2x-large;
+    font-weight: $cmds-g-font-weight--medium;
+    letter-spacing: rem(-0.28);
+    line-height: 1.16;
+    margin: rem(16) 0;
+}
+
+.cmds-title {
+    color: $cmds-g-color-almost-black;
+    font-size: $cmds-g-font-size--x-large;
+    font-weight: $cmds-g-font-weight--medium;
+    letter-spacing: rem(-0.25);
+    line-height: 1.42;
+    margin: rem(8) 0;
+}
+
+/* Legacy: Headings
    ========================================================================= */
 
 /**

@@ -9,6 +9,7 @@ import {List} from '~components/List';
 import {SpacingLegacy} from '~components/SpacingLegacy';
 import {SpacingExamples} from '~components/Examples/SpacingExamples';
 import {Typography} from '~components/Typography';
+import {TypographyLegacy} from '~components/TypographyLegacy';
 import {Grid} from '~components/Grid';
 import {Motion} from '~components/Motion';
 import {Visibility, BreakWord, Layering, Opacity} from '~components/Utilities';
@@ -94,6 +95,10 @@ const App = () => (
             <Route exact={true}
                 path="/typography"
                 render={() => <Typography />}
+            />
+            <Route exact={true}
+                path="/typography-legacy"
+                render={() => <TypographyLegacy />}
             />
             <Route exact={true}
                 path="/voice-tone"
