@@ -807,6 +807,14 @@ const heading = () => (
     </div>
 );
 
+const titleGroup = () => (
+    <div>
+        <h1 className="cmds-title-x-large">Heading with class cmds-title-x-large</h1>
+        <h2 className="cmds-title-large">Heading with class cmds-title-large</h2>
+        <h3 className="cmds-title">Heading with class cmds-title</h3>
+    </div>
+);
+
 const headingHeadline = () => (
     <div>
         <h1 className="cmds-heading-headline">Heading with class cmds-heading-headline</h1>
@@ -1211,6 +1219,10 @@ const examples = [
     {
         name: 'Heading',
         component: heading
+    },
+    {
+        name: 'Titles',
+        component: titleGroup
     },
     {
         name: 'Heading: Headline',

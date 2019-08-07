@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import {Feedback} from '~components/Feedback';
 import {CodeBlock} from '../CodeBlock';
+import {Banner} from '@cmds/banner';
 import './Typography.scss';
 
 const cmdsFontStack = '$cmds-g-font-family: \'Helvetica Neue\', sans-serif;';
@@ -76,6 +77,17 @@ class Typography extends PureComponent {
                             <Feedback componentName="Typography" />
                         </div>
                     </div>
+                    <Banner
+                        appearance="info"
+                        heading="This page reflects the new Typography documentation"
+                    >
+                        <p>
+                            <Button
+                                appearance="link"
+                                href="/#/color-legacy"
+                            >Visit legacy Typography documentation</Button>
+                        </p>
+                    </Banner>
                     <h2 className="doc-h2">Font stacks</h2>
                     <CodeBlock>{cmdsFontStack}</CodeBlock>
                     <h2 className="doc-h2">Font sizes</h2>

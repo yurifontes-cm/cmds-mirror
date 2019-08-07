@@ -14,8 +14,52 @@ html {
     line-height: $cmds-g-line-height;
 }
 
+/* Titles
+   ========================================================================= */
 
-/* Headings
+$cmds-g-color-almost-black: #2A2941;
+$cmds-g-typography-size-small: 14;
+$cmds-g-typography-size-x-small: 12;
+$cmds-g-typography-size-large: 18;
+$cmds-g-typography-size-x-large: 24;
+$cmds-g-typography-size-2x-large: 36;
+$cmds-g-typography-size-3x-large: 42;
+
+/**
+ * Weights.
+ */
+
+$cmds-g-typography-weight-normal: 400;
+$cmds-g-typography-weight-medium: 500;
+
+.cmds-title-x-large {
+    color: $cmds-g-color-almost-black;
+    font-size: $cmds-g-typography-size-3x-large;
+    font-weight: $cmds-g-typography-weight-medium;
+    letter-spacing: rem(-0.25);
+    line-height: 1.19;
+    margin: rem(16) 0;
+}
+
+.cmds-title-large {
+    color: $cmds-g-color-almost-black;
+    font-size: $cmds-g-typography-size-2x-large;
+    font-weight: $cmds-g-typography-weight-medium;
+    letter-spacing: rem(-0.28);
+    line-height: 1.16;
+    margin: rem(16) 0;
+}
+
+.cmds-title {
+    color: $cmds-g-color-almost-black;
+    font-size: $cmds-g-typography-size-x-large;
+    font-weight: $cmds-g-typography-weight-medium;
+    letter-spacing: rem(-0.25);
+    line-height: 1.42;
+    margin: rem(8) 0;
+}
+
+/* Legacy: Headings
    ========================================================================= */
 
 /**
