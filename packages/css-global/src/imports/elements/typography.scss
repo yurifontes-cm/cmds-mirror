@@ -59,7 +59,7 @@ html {
    ========================================================================= */
 .cmds-title--x-large {
     color: $cmds-g-color-almost-black;
-    font-size: $cmds-g-font-size--3x-large;
+    font-size: rem($cmds-g-font-size--3x-large);
     font-weight: $cmds-g-font-weight--medium;
     letter-spacing: rem(-0.25);
     line-height: 1.19;
@@ -68,7 +68,7 @@ html {
 
 .cmds-title--large {
     color: $cmds-g-color-almost-black;
-    font-size: $cmds-g-font-size--2x-large;
+    font-size: rem($cmds-g-font-size--2x-large);
     font-weight: $cmds-g-font-weight--medium;
     letter-spacing: rem(-0.28);
     line-height: 1.16;
@@ -77,7 +77,7 @@ html {
 
 .cmds-title {
     color: $cmds-g-color-almost-black;
-    font-size: $cmds-g-font-size--x-large;
+    font-size: rem($cmds-g-font-size--x-large);
     font-weight: $cmds-g-font-weight--medium;
     letter-spacing: rem(-0.25);
     line-height: 1.42;
