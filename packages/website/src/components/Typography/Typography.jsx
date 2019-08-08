@@ -176,7 +176,7 @@ class Typography extends PureComponent {
                 <div className="doc-o-container doc-o-container--wider doc-c-zebra">
                     {this.state.fontSize.map(font => (
                         <div className="doc-c-samplebox">
-                            <h3 className={`doc-c-samplebox_example c-font-size--${font.token}`}>
+                            <h3 className={`doc-c-samplebox_example cmds-font-size--${font.token}`}>
                                 Text size {font.token || <span>base</span>}
                             </h3>
                             <div>
@@ -206,7 +206,7 @@ class Typography extends PureComponent {
                 </div>
                 <div className="doc-o-container doc-o-container--wider doc-c-zebra">
                     <div className="doc-c-samplebox">
-                        <h3 className="doc-c-samplebox_example c-font-weight--normal">
+                        <h3 className="doc-c-samplebox_example cmds-font-weight--normal">
                             Font weight 400
                         </h3>
                         <div>
@@ -225,7 +225,7 @@ class Typography extends PureComponent {
                         </div>
                     </div>
                     <div className="doc-c-samplebox">
-                        <h3 className="doc-c-samplebox_example c-font-weight--medium">
+                        <h3 className="doc-c-samplebox_example cmds-font-weight--medium">
                             Font weight 500
                         </h3>
                         <div>
