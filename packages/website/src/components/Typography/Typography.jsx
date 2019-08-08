@@ -65,7 +65,7 @@ class Typography extends PureComponent {
                         <p>
                             <Button
                                 appearance="link"
-                                href="/#/font-legacy"
+                                href="/#/typography-legacy"
                             >Visit legacy Typography documentation</Button>
                         </p>
                     </Banner>
