@@ -115,7 +115,7 @@ class Typography extends PureComponent {
                         </div>
                     </div>
                     <div className="doc-c-samplebox">
-                        <h3 className="doc-c-samplebox_example cmds-title-large">
+                        <h3 className="doc-c-samplebox_example cmds-title--large">
                             Title Large
                         </h3>
                         <div>
@@ -138,7 +138,7 @@ class Typography extends PureComponent {
                         </div>
                     </div>
                     <div className="doc-c-samplebox">
-                        <h3 className="doc-c-samplebox_example cmds-title-x-large">
+                        <h3 className="doc-c-samplebox_example cmds-title--x-large">
                             Title Extra Large
                         </h3>
                         <div>
