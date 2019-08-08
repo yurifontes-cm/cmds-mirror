@@ -1,3 +1,6 @@
+#### 10.3.1 (8 Aug 2019)
+* Fix rem function missing from title font sizes.
+
 #### 10.3.0 (8 Aug 2019)
 * Add new Envelop typography styles including size, weights and titles.
 * Move the old typography styles to legacy.
