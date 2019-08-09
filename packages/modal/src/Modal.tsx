@@ -150,7 +150,7 @@ class Modal extends PureComponent<Props> {
         };
 
         const modalContentStyle = {
-            overflowY: (scrollableContent === true) ? 'auto' : 'initial',
+            overflowY: scrollableContent ? 'auto' : 'initial',
         };
 
         return (
