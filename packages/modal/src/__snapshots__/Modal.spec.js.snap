@@ -41,6 +41,11 @@ exports[`Modal renders correctly 1`] = `
     </header>
     <div
       className="cmds-modal__content"
+      style={
+        Object {
+          "overflowY": "auto",
+        }
+      }
     >
       Button
     </div>

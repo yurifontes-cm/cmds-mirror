@@ -671,6 +671,29 @@ const scrollable = () => (
     </ModalContainer>
 );
 
+const scrollableContent = () => (
+    <ModalContainer>
+        {({actions, isActive, onClose}) => (
+            <div>
+                <Button onClick={onClose}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal
+                        closeButton={false}
+                        footerText="Note: this is footer text."
+                        heading="Are you sure you want to skip?"
+                        onClose={onClose}
+                        scrollableContent={false}
+                        width={665}
+                    >
+                        <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                        <Button>A button that shouldn’t create a scrollbar when it’s active!</Button>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+);
+
 const examples = [
     {
         name: 'Default',
@@ -695,6 +718,10 @@ const examples = [
     {
         name: 'Scrollable',
         component: scrollable
+    },
+    {
+        name: 'Scrollable content',
+        component: scrollableContent
     }
 ];
 

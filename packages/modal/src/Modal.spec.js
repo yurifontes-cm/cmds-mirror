@@ -66,4 +66,16 @@ describe('Modal', () => {
 
         expect(wrapper.find('.cmds-modal__inner').props().style.position).toEqual('fixed');
     });
+
+    it('opens modal with `overflow-y: auto` when scrollableContent prop is set to true', () => {
+        const wrapper = mount(<Modal scrollableContent={true}>Scrollable content!</Modal>);
+
+        expect(wrapper.find('.cmds-modal__content').props().style.overflowY).toEqual('auto');
+    });
+
+    it('opens modal with `overflow-y: initial` when scrollableContent prop is set to false', () => {
+        const wrapper = mount(<Modal scrollableContent={false}>Not scrollable content!</Modal>);
+
+        expect(wrapper.find('.cmds-modal__content').props().style.overflowY).toEqual('initial');
+    });
 });

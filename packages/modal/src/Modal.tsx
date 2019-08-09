@@ -26,6 +26,7 @@ interface Props {
     onClose: () => void;
     onOpen: () => void;
     position: 'fixed' | 'absolute' | 'scrollable';
+    scrollableContent: boolean;
     width?: number;
 }
 
@@ -56,9 +57,13 @@ class Modal extends PureComponent<Props> {
         /** Sets the position of the modal, whether it is fixed or requires scrolling. */
         position: PropTypes.oneOf(['fixed', 'scrollable']),
         /**
+         * Specifies if the content of the Modal should be scrollable.
+         */
+        scrollableContent: PropTypes.bool,
+        /**
          * Sets the width of the modal. Provide a pixel value and it will be converted to rem value automatically.
          * If not provided, will be as wide as the content within.
-         * */
+         */
         width: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
     };
 
@@ -67,7 +72,8 @@ class Modal extends PureComponent<Props> {
         closeButton: true,
         onClose: () => {},
         onOpen: () => {},
-        position: 'fixed'
+        position: 'fixed',
+        scrollableContent: true,
     };
 
     componentDidMount() {
@@ -126,6 +132,7 @@ class Modal extends PureComponent<Props> {
             heading,
             onClose,
             onOpen,
+            scrollableContent,
             width,
             ...props
         } = this.props;
@@ -140,6 +147,10 @@ class Modal extends PureComponent<Props> {
         const modalStyle = {
             width: width ? this.convertPxToRem(width) : 'auto',
             position: (position === 'scrollable') ? 'absolute' : position,
+        };
+
+        const modalContentStyle = {
+            overflowY: (scrollableContent === true) ? 'auto' : 'initial',
         };
 
         return (
@@ -164,7 +175,12 @@ class Modal extends PureComponent<Props> {
                         )}
                     </header>
 
-                    <div className="cmds-modal__content">{children}</div>
+                    <div
+                        className="cmds-modal__content"
+                        style={modalContentStyle}
+                    >
+                        {children}
+                    </div>
 
                     <footer className="cmds-modal__footer">
                         {actions.map((action, index) => {
