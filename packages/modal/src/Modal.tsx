@@ -149,10 +149,6 @@ class Modal extends PureComponent<Props> {
             position: (position === 'scrollable') ? 'absolute' : position,
         };
 
-        const modalContentStyle = {
-            overflowY: scrollableContent ? 'auto' : 'initial',
-        };
-
         return (
             <div className={modalClassList}>
                 <div
@@ -177,7 +173,9 @@ class Modal extends PureComponent<Props> {
 
                     <div
                         className="cmds-modal__content"
-                        style={modalContentStyle}
+                        style={{
+                            overflowY: scrollableContent ? 'auto' : 'initial',
+                        }}
                     >
                         {children}
                     </div>
