@@ -103,42 +103,11 @@ $cmds-grid: (
 /* =Styles
 ----------------------------------------------------------------------------- */
 .cmds-grid {
-    /* stylelint-disable */
-    // @if (map-get($cmds-grid, debug)) {
-    //     background-clip: content-box;
-    //     background-image: linear-gradient(
-    //                         to right,
-    //                         rgba(102, 102, 255, 0.25),
-    //                         rgba(179, 179, 255, 0.25) 85.84071%,
-    //                         rgba(0, 0, 0, 0) 85.84071%
-    //                     );
-    //     background-origin: content-box;
-    //     background-position: left top;
-    //     background-size: 8.43284%;
-
-    //     &::after {
-    //         content: ' ';
-    //         display: block;
-    //         clear: both;
-    //     }
-
-    //     &:not(.cmds-grid--wrap) > div,
-    //     &:not(.cmds-grid--wrap) > aside {
-    //         margin-top: 0;
-    //     }
-    // }
-    /* stylelint-enable */
-
     @extend %cmds-l-container;
     display: flex;
 }
 
 .cmds-grid__item {
-    /* stylelint-disable */
-    // @if (map-get($cmds-grid, debug)) {
-    //     background-color: rgba($cmds-g-color-red-200, 0.85);
-    // }
-    /* stylelint-enable */
 
     &:last-child {
         margin-right: 0;
