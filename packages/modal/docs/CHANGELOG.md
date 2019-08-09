@@ -1,3 +1,6 @@
+#### 8.3.0 (9 Aug 2019)
+* Add: `scrollableContent` prop.
+
 #### 8.2.0 (6 Aug 2019)
 * Add: `scrollable` as option for `position` prop.
 
