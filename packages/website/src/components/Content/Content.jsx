@@ -15,7 +15,7 @@ const renderProps = props => {
         <React.Fragment>
             <Spacing type="children">
                 <h1 className="cmds-heading-headline--large"
-                    id="props">Props</h1>
+                    id="props">Component API</h1>
                 <Table className="c-props-table">
                     <thead>
                         <tr>
@@ -112,7 +112,7 @@ export const Content = ({data}) => {
                     </div>
                     </Spacing>
                     {false && <ReactMarkdown source={`${description || defaultText}`} />}
-                    <p>Include the component</p>
+                    <p>Include this component in your application</p>
                     <CodeBlock>
                         {`import {${imports ? imports : name}} from '@cmds/${folderName}';`}
                     </CodeBlock>
