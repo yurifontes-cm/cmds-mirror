@@ -33,6 +33,7 @@ import {WordsPhrases} from '~components/WordsPhrases';
 import {Content} from '~components/Content';
 import {HomeContent} from '~components/HomeContent';
 import {Sidebar} from '~components/Sidebar';
+import {GettingStarted} from '~components/GettingStarted'
 import './App.scss';
 
 const App = () => (
@@ -43,6 +44,10 @@ const App = () => (
             <Route exact={true}
                 path="/"
                 render={() => <HomeContent />}
+            />
+            <Route exact={true}
+                path="/getting-started"
+                render={() => <GettingStarted />}
             />
             <Route exact={true}
                 path="/color"

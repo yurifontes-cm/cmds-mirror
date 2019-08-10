@@ -112,10 +112,7 @@ export const Content = ({data}) => {
                     </div>
                     </Spacing>
                     {false && <ReactMarkdown source={`${description || defaultText}`} />}
-                    <p>Include this component in your application</p>
-                    <CodeBlock>
-                        {`import {${imports ? imports : name}} from '@cmds/${folderName}';`}
-                    </CodeBlock>
+                    
                 </div>
             </div>
             <div className="c-section">
@@ -141,6 +138,10 @@ export const Content = ({data}) => {
                 <p>Install the component dependency:</p>
                 <CodeBlock>
                     {`npm install @cmds/${folderName}`}
+                </CodeBlock>
+                <p>Include this component in your application</p>
+                <CodeBlock>
+                    {`import {${imports ? imports : name}} from '@cmds/${folderName}';`}
                 </CodeBlock>
                 <p>Import CSS for the component:</p>
                 <CodeBlock>
