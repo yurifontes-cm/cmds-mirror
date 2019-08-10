@@ -1,8 +1,7 @@
 import React from 'react';
-import {Menu} from '@cmds/menu';
 import {NavLink} from 'react-router-dom';
 import {ReactToggleActive} from '@cm-utils/react-toggle-active';
-import {SiteSearch} from '~components/SiteSearch';
+import classNames from 'classnames';
 
 const sidebarToggle = () => {
     const sidebar = document.querySelector('.c-sidebar');
@@ -55,7 +54,7 @@ const Sidebar = ({docs}) => {
 
                     <div className="c-sidebar__menus cmds-spacing--auto-large">
                         <h3 className="c-sidebar__heading-components">
-                            Components
+                            Cmds
                         </h3>
                         <ReactToggleActive>
                             {({activeKey, toggleActive}) => {
@@ -66,16 +65,31 @@ const Sidebar = ({docs}) => {
                                                 aria-controls="foundationKey"
                                                 aria-expanded={activeKey.foundationKey}
                                                 onClick={toggleActive('foundationKey')}
+
+                                                className={classNames({
+                                                    'c-sidebar__category-button': true,
+                                                    'c-sidebar__category-button--is-open': activeKey.foundationKey,
+                                                })}
                                                 style={{color: 'currentColor'}}
                                             >
                                                 Foundation
+                                                 <svg
+                                                    aria-hidden="true"
+                                                    className="c-sidebar__category-button-caret"
+                                                    fill="currentColor"
+                                                    focusable="false"
+                                                    viewBox="0 0 8 4"
+                                                    >
+                                                        <path d="M0 0l4 4 4-4"
+                                                            fillRule="evenodd" />
+                                                </svg>
                                             </button>
                                         </h4>
                                         {activeKey.foundationKey && (
-                                            <ul id="foundationKey">
+                                            <ul id="foundationKey" className="c-sidebar__category-list">
                                                 <li>
                                                     <NavLink activeClassName="is-active"
-                                                        className="normal"
+                                                        className="c-sidebar__link"
                                                         exact={true}
                                                         to="/typography">
                                                         Typography
@@ -83,7 +97,7 @@ const Sidebar = ({docs}) => {
                                                 </li>
                                                 <li>
                                                     <NavLink activeClassName="is-active"
-                                                        className="normal"
+                                                        className="c-sidebar__link"
                                                         exact={true}
                                                         to="/color">
                                                         Color
@@ -91,26 +105,26 @@ const Sidebar = ({docs}) => {
                                                 </li>
                                                 <li>
                                                     <NavLink activeClassName="is-active"
-                                                        className="normal"
+                                                        className="c-sidebar__link"
                                                         exact={true}
                                                         to="/grid">
                                                         Grid
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/spacing">
                                                         Spacing
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/motion">
                                                         Motion
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/variables">
                                                         Variables
                                                     </NavLink>
@@ -130,111 +144,126 @@ const Sidebar = ({docs}) => {
                                                 aria-controls="copyKey"
                                                 aria-expanded={activeKey.copyKey}
                                                 onClick={toggleActive('copyKey')}
+                                                className={classNames({
+                                                    'c-sidebar__category-button': true,
+                                                    'c-sidebar__category-button--is-open': activeKey.copyKey,
+                                                })}
                                                 style={{color: 'currentColor'}}>
                                                 Copy
+                                                <svg
+                                                aria-hidden="true"
+                                                className="c-sidebar__category-button-caret"
+                                                fill="currentColor"
+                                                focusable="false"
+                                                viewBox="0 0 8 4"
+                                            >
+                                                <path d="M0 0l4 4 4-4"
+                                                    fillRule="evenodd" />
+                                            </svg>
                                             </button>
                                         </h4>
                                         {activeKey.copyKey && (
-                                            <ul id="copyKey">
+                                            <ul id="copyKey" className="c-sidebar__category-list">
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/voice-tone">
                                                         Voice and tone
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/acronyms">
                                                         Acronyms and initialisms
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/addressing-users">
                                                         Addressing users
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/brands-companies-products">
                                                         Brands, companies, and products
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/capitalization">
                                                         Capitalization
                                                     </NavLink>
                                                 </li>
                                                 <li>
                                                     <NavLink
+                                                        className="c-sidebar__link"
                                                         activeClassName="is-active"
                                                         to="/currency"
                                                     >Currency
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/dates-times">
                                                         Dates and times
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/errors">
                                                         Errors
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/file-extensions">
                                                         File extensions
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/lists">
                                                         Lists
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/log-in-log-out">
                                                         Log in, log out, sign up
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/numbers">
                                                         Numbers
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/punctuation">
                                                         Punctuation
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/ui-elements">
                                                         UI elements
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/validation">
                                                         Validation
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/words">
                                                         Word list
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/words-phrases">
                                                         Words and phrases to avoid
                                                     </NavLink>
@@ -254,18 +283,32 @@ const Sidebar = ({docs}) => {
                                                 aria-controls="formsKey"
                                                 aria-expanded={activeKey.formsKey}
                                                 onClick={toggleActive('formsKey')}
+                                                className={classNames({
+                                                    'c-sidebar__category-button': true,
+                                                    'c-sidebar__category-button--is-open': activeKey.formsKey,
+                                                })}
                                                 style={{color: 'currentColor'}}
                                             >
                                                 Forms
+                                                <svg
+                                                    aria-hidden="true"
+                                                    className="c-sidebar__category-button-caret"
+                                                    fill="currentColor"
+                                                    focusable="false"
+                                                    viewBox="0 0 8 4"
+                                                >
+                                                    <path d="M0 0l4 4 4-4"
+                                                        fillRule="evenodd" />
+                                                </svg>
                                             </button>
                                         </h4>
                                         {activeKey.formsKey && (
-                                            <ul id="formsKey">
+                                            <ul id="formsKey" className="c-sidebar__category-list">
                                                 {sortedComponents.map((x, index) => {
                                                     if (x.category === 'forms') {
                                                         return (
                                                             <li key={`nav-menu-${index}`}>
-                                                                <NavLink activeClassName="is-active"
+                                                                <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                                     to={`/${x.folderName}`}>
                                                                     {x.name}
                                                                 </NavLink>
@@ -287,19 +330,33 @@ const Sidebar = ({docs}) => {
                                             <button
                                                 aria-controls="dataVizKey"
                                                 aria-expanded={activeKey.dataVizKey}
+                                                className={classNames({
+                                                    'c-sidebar__category-button': true,
+                                                    'c-sidebar__category-button--is-open': activeKey.dataVizKey,
+                                                })}
                                                 onClick={toggleActive('dataVizKey')}
                                                 style={{color: 'currentColor'}}
                                             >
                                                 Data visualization
+                                                <svg
+                                                    aria-hidden="true"
+                                                    className="c-sidebar__category-button-caret"
+                                                    fill="currentColor"
+                                                    focusable="false"
+                                                    viewBox="0 0 8 4"
+                                                >
+                                                    <path d="M0 0l4 4 4-4"
+                                                        fillRule="evenodd" />
+                                                </svg>
                                             </button>
                                         </h4>
                                         {activeKey.dataVizKey && (
-                                            <ul id="dataVizKey">
+                                            <ul id="dataVizKey" className="c-sidebar__category-list">
                                                 {sortedComponents.map((x, index) => {
                                                     if (x.category === 'data-visualization') {
                                                         return (
                                                             <li key={`nav-menu-${index}`}>
-                                                                <NavLink activeClassName="is-active"
+                                                                <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                                     to={`/${x.folderName}`}>
                                                                     {x.name}
                                                                 </NavLink>
@@ -321,19 +378,33 @@ const Sidebar = ({docs}) => {
                                             <button
                                                 aria-controls="componentKey"
                                                 aria-expanded={activeKey.componentKey}
+                                                className={classNames({
+                                                    'c-sidebar__category-button': true,
+                                                    'c-sidebar__category-button--is-open': activeKey.componentKey,
+                                                })}
                                                 onClick={toggleActive('componentKey')}
                                                 style={{color: 'currentColor'}}
                                             >
                                                 Components
+                                                <svg
+                                                    aria-hidden="true"
+                                                    className="c-sidebar__category-button-caret"
+                                                    fill="currentColor"
+                                                    focusable="false"
+                                                    viewBox="0 0 8 4"
+                                                >
+                                                    <path d="M0 0l4 4 4-4"
+                                                        fillRule="evenodd" />
+                                                </svg>
                                             </button>
                                         </h4>
                                         {activeKey.componentKey && (
-                                            <ul id="componentKey">
+                                            <ul id="componentKey" className="c-sidebar__category-list">
                                                 {sortedComponents.map((x, index) => {
                                                     if (!x.category) {
                                                         return (
                                                             <li key={`nav-menu-${index}`}>
-                                                                <NavLink activeClassName="is-active"
+                                                                <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                                     to={`/${x.folderName}`}>
                                                                     {x.name}
                                                                 </NavLink>
@@ -359,18 +430,29 @@ const Sidebar = ({docs}) => {
                                                 style={{color: 'currentColor'}}
                                             >
                                                 CSS Utilities
+
+                                                <svg
+                                                    aria-hidden="true"
+                                                    className="c-sidebar__category-button-caret"
+                                                    fill="currentColor"
+                                                    focusable="false"
+                                                    viewBox="0 0 8 4"
+                                                >
+                                                    <path d="M0 0l4 4 4-4"
+                                                        fillRule="evenodd" />
+                                                </svg>
                                             </button>
                                         </h4>
                                         {activeKey.utilityKey && (
-                                            <ul id="utilityKey">
+                                            <ul id="utilityKey" className="c-sidebar__category-list">
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/visibility">
                                                         Visibility
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/break-word">
                                                         Break word
                                                     </NavLink>
@@ -382,7 +464,7 @@ const Sidebar = ({docs}) => {
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/opacity">
                                                         Opacity
                                                     </NavLink>
