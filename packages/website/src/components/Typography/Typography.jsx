@@ -3,6 +3,7 @@ import {Feedback} from '~components/Feedback';
 import {CodeBlock} from '../CodeBlock';
 import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
+import {Spacing} from '@cmds/spacing';
 import './Typography.scss';
 
 const cmdsFontStack = '$cmds-g-font-family: \'Helvetica Neue\', sans-serif;';
@@ -50,6 +51,7 @@ class Typography extends PureComponent {
         return (
             <div className="c-content">
                 <div className="c-section c-section--description">
+                    <Spacing type="outside" size="large">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Typography</h1>
@@ -58,6 +60,7 @@ class Typography extends PureComponent {
                             <Feedback componentName="Typography" />
                         </div>
                     </div>
+                    </Spacing>
                     <Banner
                         appearance="info"
                         heading="This page reflects the new Typography documentation"

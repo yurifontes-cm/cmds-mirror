@@ -2,6 +2,7 @@ import React, {PureComponent} from 'react';
 import {ColorPalette} from './ColorPalette';
 import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
+import {Spacing} from '@cmds/spacing';
 import {Feedback} from '~components/Feedback';
 import './Color.scss';
 
@@ -92,6 +93,7 @@ class Color extends PureComponent {
             <div className="c-content">
                 <div className="c-content__header">
                     <div className="c-section c-section--description">
+                        <Spacing type="outside" size="large">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
                                 <h1 className="doc-h1">Color</h1>
@@ -100,6 +102,7 @@ class Color extends PureComponent {
                                 <Feedback componentName="Color" />
                             </div>
                         </div>
+                        </Spacing>
                         <Banner
                             appearance="info"
                             heading="This page reflects the new Color documentation"
