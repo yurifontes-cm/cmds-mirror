@@ -141,6 +141,7 @@ a {
     line-height: 1.7;
     max-width: 100%;
     padding: 2rem;
+    padding-top: 7rem;
 
     @media (min-width: 60rem) {
         margin-left: 20vw;
@@ -156,11 +157,11 @@ a {
     font-size: rem(16);
     line-height: 1.7;
     padding: rem(48) rem(32) rem(16);
+    padding-top: 7rem;
 
     @media (min-width: 60rem) {
         margin-left: 20vw;
         min-height: 100vh;
-        padding-top: rem(16);
         transition: margin-left 0.5s ease-in;
         width: calc(100% - 20vw);
     }
@@ -228,7 +229,9 @@ a {
  */
 
 .doc-h1 {
-    font-size: rem(42);
+    font-size: 5rem;
+    line-height: 1.05;
+    font-weight: 700;
     margin: rem(20) 0;
 }
 
