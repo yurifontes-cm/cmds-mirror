@@ -79,38 +79,17 @@ a {
 }
 
 .c-sidebar {
-    background: linear-gradient($cmds-g-color-grey-100 rem(176), $cmds-g-color-grey-300);
-    border-bottom: rem(24) solid $cmds-g-color-sky-blue-500;
-    font-size: rem($cmds-g-font-size-small);
-    height: rem(320);
-    left: 0;
-    overflow: scroll;
-    padding: rem(32);
-    position: absolute;
-    top: rem(-296);
-    transition: top 0.5s ease;
-    width: 100%;
-    z-index: 1;
-
-    &:hover {
-        top: 0;
-    }
-
-    @media (min-width: 60rem) {
-        background: none;
-        border-bottom: 0;
-        border-right: 1px solid $cmds-g-color-grey-300;
-        flex-grow: 1;
-        flex-shrink: 0;
-        height: 100vh;
-        min-width: rem(192);
-        overflow: auto;
-        padding: 1.5rem 2rem;
-        position: fixed;
-        top: auto;
-        transition: left 0.5s ease-in;
-        width: 20vw;
-    }
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 2rem;
+    padding-left: 64px;
+    padding-top: 64px;
+    width: 256px;
+    padding-bottom: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    transition: margin 0.5s ease-in;
 }
 
 .c-sidebar-toggle {
@@ -173,7 +152,7 @@ a {
 }
 
 .c-content {
-    background-color: $cmds-g-color-white;
+    background-color: rgb(250, 250, 250);
     font-size: rem($cmds-g-font-size);
     height: 100vh;
     line-height: 1.7;
@@ -603,4 +582,17 @@ p {
 .doc-o-content .cmds-checkbox,
 .c-content .cmds-checkbox {
     line-height: 1.5;
+}
+
+.c-sidebar__heading-components {
+    margin: 0;
+    padding: 0;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.c-sidebar__logo {
+    margin-bottom: 2rem;
 }

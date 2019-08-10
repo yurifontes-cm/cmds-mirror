@@ -7,6 +7,7 @@ import {SiteSearch} from '~components/SiteSearch';
 const sidebarToggle = () => {
     const sidebar = document.querySelector('.c-sidebar');
     const sidebarToggle = document.querySelector('.c-sidebar-toggle');
+
     sidebar.classList.toggle('is-closed');
     sidebarToggle.classList.toggle('is-on')
 }
@@ -32,25 +33,35 @@ const Sidebar = ({docs}) => {
                 </span>
             </button>
             <div className="c-sidebar">
-                <Menu>
                     <div>
-                        <h4 className="cmds-heading-sub-title">
-                            <NavLink className="normal"
-                                exact={true}
-                                to="/">
-                                CMDS
+                        <h2 className="cmds-heading-sub-title">
+                            <div className="c-sidebar__logo">
+                            <NavLink to="/" style={{color: '#111'}} title="cmds home">
+                                <svg height="20"
+                                    viewBox="0 0 22 14"
+                                    width="30"
+                                    xmlns="https://www.w3.org/2000/svg">
+                                    <g fill="currentColor"
+                                        fillRule="evenodd">
+                                        {/* eslint-disable-next-line */}
+                                        <path d="M21.77.344c-.264-.355-.783-.442-1.16-.193L.157 13.64c.15.2.4.334.682.333h20.248c.46 0 .834-.35.834-.785V.782c-.003-.152-.052-.304-.15-.438M1.32.15C.942-.097.423-.01.158.344.058.477.01.63.008.78v12.43L9.745 5.7 1.32.15" />
+                                    </g>
+                                </svg>
                             </NavLink>
-                        </h4>
+                        </div>
+                        </h2>
+                        
                     </div>
 
-                    <SiteSearch docs={docs} />
-
                     <div className="c-sidebar__menus cmds-spacing--auto-large">
+                        <h3 className="c-sidebar__heading-components">
+                            Components
+                        </h3>
                         <ReactToggleActive>
                             {({activeKey, toggleActive}) => {
                                 return (
                                     <div>
-                                        <h4 className="cmds-heading-sub-title">
+                                        <h4>
                                             <button
                                                 aria-controls="foundationKey"
                                                 aria-expanded={activeKey.foundationKey}
@@ -114,7 +125,7 @@ const Sidebar = ({docs}) => {
                             {({activeKey, toggleActive}) => {
                                 return (
                                     <div>
-                                        <h4 className="cmds-heading-sub-title">
+                                        <h4>
                                             <button
                                                 aria-controls="copyKey"
                                                 aria-expanded={activeKey.copyKey}
@@ -238,7 +249,7 @@ const Sidebar = ({docs}) => {
                             {({activeKey, toggleActive}) => {
                                 return (
                                     <div>
-                                        <h4 className="cmds-heading-sub-title">
+                                        <h4>
                                             <button
                                                 aria-controls="formsKey"
                                                 aria-expanded={activeKey.formsKey}
@@ -272,7 +283,7 @@ const Sidebar = ({docs}) => {
                             {({activeKey, toggleActive}) => {
                                 return (
                                     <div>
-                                        <h4 className="cmds-heading-sub-title">
+                                        <h4>
                                             <button
                                                 aria-controls="dataVizKey"
                                                 aria-expanded={activeKey.dataVizKey}
@@ -306,7 +317,7 @@ const Sidebar = ({docs}) => {
                             {({activeKey, toggleActive}) => {
                                 return (
                                     <div>
-                                        <h4 className="cmds-heading-sub-title">
+                                        <h4>
                                             <button
                                                 aria-controls="componentKey"
                                                 aria-expanded={activeKey.componentKey}
@@ -340,7 +351,7 @@ const Sidebar = ({docs}) => {
                             {({activeKey, toggleActive}) => {
                                 return (
                                     <div>
-                                        <h4 className="cmds-heading-sub-title">
+                                        <h4>
                                             <button
                                                 aria-controls="utilityKey"
                                                 aria-expanded={activeKey.utilityKey}
@@ -383,7 +394,6 @@ const Sidebar = ({docs}) => {
                             }}
                         </ReactToggleActive>
                     </div>
-                </Menu>
             </div>
         </React.Fragment>
     );
