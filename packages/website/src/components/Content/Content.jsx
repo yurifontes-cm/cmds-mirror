@@ -100,8 +100,9 @@ export const Content = ({data}) => {
                         </div>
                     </div>
                 </div>
-                <Spacing type="children">
-                    <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
+                <div>
+                    <Spacing type="outside" size="large">
+                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
                         <div className="cmds-grid__item">
                             <span className="c-component-version">v{version}</span>
                         </div>
@@ -109,12 +110,13 @@ export const Content = ({data}) => {
                             <span className={`${'c-component-status c-component-status'}--${status}`}>{status}</span>
                         </div>
                     </div>
-                    <ReactMarkdown source={`${description || defaultText}`} />
-                    <h2 className="cmds-heading-headline--large">Include this component on the page</h2>
+                    </Spacing>
+                    {false && <ReactMarkdown source={`${description || defaultText}`} />}
+                    <p>Include the component</p>
                     <CodeBlock>
                         {`import {${imports ? imports : name}} from '@cmds/${folderName}';`}
                     </CodeBlock>
-                </Spacing>
+                </div>
             </div>
             <div className="c-section">
                 <Spacing type="outside" size="x-large">

@@ -37,7 +37,7 @@ import './App.scss';
 
 const App = () => (
     <Router>
-        <div>
+        <div className="l-docs-app">
             <Sidebar docs={docs} />
 
             <Route exact={true}
