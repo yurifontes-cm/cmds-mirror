@@ -26,7 +26,7 @@ interface Props {
     onClose: () => void;
     onOpen: () => void;
     position: 'fixed' | 'absolute' | 'scrollable';
-    scrollableContent: boolean;
+    scrollableContent?: boolean;
     width?: number;
 }
 
