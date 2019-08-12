@@ -48,7 +48,7 @@
     "@cmds/click-outside": "^2.0.2",
     "@cmds/cm-header": "^5.0.3",
     "@cmds/confetti": "^2.0.1",
-    "@cmds/css-global": "^9.0.1",
+    "@cmds/css-global": "^10.3.2",
     "@cmds/css-internal": "^3.3.0",
     "@cmds/date-picker": "^2.0.2",
     "@cmds/divider": "^2.0.1",
