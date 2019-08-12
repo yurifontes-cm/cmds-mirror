@@ -25,7 +25,6 @@ interface Props {
     height?: number;
     onClose: () => void;
     onOpen: () => void;
-    position: 'fixed' | 'absolute' | 'scrollable';
     scrollableContent?: boolean;
     width?: number;
 }
@@ -54,8 +53,6 @@ class Modal extends PureComponent<Props> {
         onClose: PropTypes.func.isRequired,
         /** Triggers when the modal is open */
         onOpen: PropTypes.func,
-        /** Sets the position of the modal, whether it is fixed or requires scrolling. */
-        position: PropTypes.oneOf(['fixed', 'scrollable']),
         /**
          * Specifies if the content of the Modal should be scrollable.
          */
@@ -72,7 +69,6 @@ class Modal extends PureComponent<Props> {
         closeButton: true,
         onClose: () => {},
         onOpen: () => {},
-        position: 'fixed',
         scrollableContent: true,
     };
 
@@ -121,7 +117,6 @@ class Modal extends PureComponent<Props> {
             children,
             className,
             closeButton,
-            position,
             footerText,
             heading,
             onClose,
@@ -140,7 +135,6 @@ class Modal extends PureComponent<Props> {
 
         const modalStyle = {
             width: width ? width + 'px' : 'auto',
-            position: (position === 'scrollable') ? 'absolute' : position,
         };
 
         return (
