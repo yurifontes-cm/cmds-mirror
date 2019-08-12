@@ -73,7 +73,6 @@
 .cmds-modal__content {
     @extend %cmds-modal-padding-side;
     color: $cmds-g-color-grey-700;
-    overflow-y: auto;
 
     > p:first-child {
         margin-top: 0;

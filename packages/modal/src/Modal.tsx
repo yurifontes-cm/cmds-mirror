@@ -26,6 +26,7 @@ interface Props {
     onClose: () => void;
     onOpen: () => void;
     position: 'fixed' | 'absolute' | 'scrollable';
+    scrollableContent?: boolean;
     width?: number;
 }
 
@@ -56,9 +57,13 @@ class Modal extends PureComponent<Props> {
         /** Sets the position of the modal, whether it is fixed or requires scrolling. */
         position: PropTypes.oneOf(['fixed', 'scrollable']),
         /**
-         * Sets the width of the modal. Provide a pixel value and it will be converted to rem value automatically.
+         * Specifies if the content of the Modal should be scrollable.
+         */
+        scrollableContent: PropTypes.bool,
+        /**
+         * Sets the width of the modal. Provide a pixel value (without the unit).
          * If not provided, will be as wide as the content within.
-         * */
+         */
         width: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
     };
 
@@ -67,7 +72,8 @@ class Modal extends PureComponent<Props> {
         closeButton: true,
         onClose: () => {},
         onOpen: () => {},
-        position: 'fixed'
+        position: 'fixed',
+        scrollableContent: true,
     };
 
     componentDidMount() {
@@ -108,12 +114,6 @@ class Modal extends PureComponent<Props> {
         }
     };
 
-    convertPxToRem = (pxVal: number) => {
-        // Extract to util
-        // Sometimes the border of modal dialog gets unclear so rounded up the number to get the crispy border.
-        return `${(Math.floor(pxVal) / 16).toFixed(2)}rem`;
-    };
-
     render() {
         const {
             actions,
@@ -126,6 +126,7 @@ class Modal extends PureComponent<Props> {
             heading,
             onClose,
             onOpen,
+            scrollableContent,
             width,
             ...props
         } = this.props;
@@ -138,7 +139,7 @@ class Modal extends PureComponent<Props> {
         const modalClassList = classNames('cmds-modal', className);
 
         const modalStyle = {
-            width: width ? this.convertPxToRem(width) : 'auto',
+            width: width ? width + 'px' : 'auto',
             position: (position === 'scrollable') ? 'absolute' : position,
         };
 
@@ -164,7 +165,14 @@ class Modal extends PureComponent<Props> {
                         )}
                     </header>
 
-                    <div className="cmds-modal__content">{children}</div>
+                    <div
+                        className="cmds-modal__content"
+                        style={{
+                            overflowY: scrollableContent ? 'auto' : 'initial',
+                        }}
+                    >
+                        {children}
+                    </div>
 
                     <footer className="cmds-modal__footer">
                         {actions.map((action, index) => {

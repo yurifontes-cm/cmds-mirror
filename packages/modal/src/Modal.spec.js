@@ -43,6 +43,12 @@ describe('Modal', () => {
         expect(wrapper.find('.cmds-modal__footer-text').text()).toEqual('Note: this is footer text.');
     });
 
+    it('opens modal with width set to pixels when width prop is used', () => {
+        const wrapper = mount(<Modal width={651}>651 pixels!</Modal>);
+
+        expect(wrapper.find('.cmds-modal__inner').props().style.width).toEqual('651px');
+    });
+
     it('opens modal with `position: absolute` when position prop set to `absolute`', () => {
         const wrapper = mount(<Modal position="scrollable">Scroll!</Modal>);
 
@@ -65,5 +71,17 @@ describe('Modal', () => {
         const wrapper = mount(<Modal position="fixed">Fixed!</Modal>);
 
         expect(wrapper.find('.cmds-modal__inner').props().style.position).toEqual('fixed');
+    });
+
+    it('opens modal with `overflow-y: auto` when scrollableContent prop is set to true', () => {
+        const wrapper = mount(<Modal scrollableContent={true}>Scrollable content!</Modal>);
+
+        expect(wrapper.find('.cmds-modal__content').props().style.overflowY).toEqual('auto');
+    });
+
+    it('opens modal with `overflow-y: initial` when scrollableContent prop is set to false', () => {
+        const wrapper = mount(<Modal scrollableContent={false}>Not scrollable content!</Modal>);
+
+        expect(wrapper.find('.cmds-modal__content').props().style.overflowY).toEqual('initial');
     });
 });
