@@ -33,6 +33,7 @@ class Typography extends PureComponent {
                 },
                 {
                     size: 16,
+                    token: 'base',
                 },
                 {
                     size: 14,
