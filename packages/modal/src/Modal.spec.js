@@ -49,30 +49,6 @@ describe('Modal', () => {
         expect(wrapper.find('.cmds-modal__inner').props().style.width).toEqual('651px');
     });
 
-    it('opens modal with `position: absolute` when position prop set to `absolute`', () => {
-        const wrapper = mount(<Modal position="scrollable">Scroll!</Modal>);
-
-        expect(wrapper.find('.cmds-modal__inner').props().style.position).toEqual('absolute');
-    });
-
-    it('opens modal with `position: absolute` when position prop set to `scrollable`', () => {
-        const wrapper = mount(<Modal position="scrollable">Scroll!</Modal>);
-
-        expect(wrapper.find('.cmds-modal__inner').props().style.position).toEqual('absolute');
-    });
-
-    it('opens modal with `position: fixed` when position is not set', () => {
-        const wrapper = mount(<Modal>Fixed!</Modal>);
-
-        expect(wrapper.find('.cmds-modal__inner').props().style.position).toEqual('fixed');
-    });
-
-    it('opens modal with `position: fixed` when position prop is set to `fixed`', () => {
-        const wrapper = mount(<Modal position="fixed">Fixed!</Modal>);
-
-        expect(wrapper.find('.cmds-modal__inner').props().style.position).toEqual('fixed');
-    });
-
     it('opens modal with `overflow-y: auto` when scrollableContent prop is set to true', () => {
         const wrapper = mount(<Modal scrollableContent={true}>Scrollable content!</Modal>);
 
