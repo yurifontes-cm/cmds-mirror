@@ -61,7 +61,7 @@ class Modal extends PureComponent<Props> {
          */
         scrollableContent: PropTypes.bool,
         /**
-         * Sets the width of the modal. Provide a pixel value and it will be converted to rem value automatically.
+         * Sets the width of the modal. Provide a pixel value (without the unit).
          * If not provided, will be as wide as the content within.
          */
         width: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
@@ -114,12 +114,6 @@ class Modal extends PureComponent<Props> {
         }
     };
 
-    convertPxToRem = (pxVal: number) => {
-        // Extract to util
-        // Sometimes the border of modal dialog gets unclear so rounded up the number to get the crispy border.
-        return `${(Math.floor(pxVal) / 16).toFixed(2)}rem`;
-    };
-
     render() {
         const {
             actions,
@@ -145,7 +139,7 @@ class Modal extends PureComponent<Props> {
         const modalClassList = classNames('cmds-modal', className);
 
         const modalStyle = {
-            width: width ? this.convertPxToRem(width) : 'auto',
+            width: width ? width + 'px' : 'auto',
             position: (position === 'scrollable') ? 'absolute' : position,
         };
 

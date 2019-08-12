@@ -43,6 +43,12 @@ describe('Modal', () => {
         expect(wrapper.find('.cmds-modal__footer-text').text()).toEqual('Note: this is footer text.');
     });
 
+    it('opens modal with width set to pixels when width prop is used', () => {
+        const wrapper = mount(<Modal width={651}>651 pixels!</Modal>);
+
+        expect(wrapper.find('.cmds-modal__inner').props().style.width).toEqual('651px');
+    });
+
     it('opens modal with `position: absolute` when position prop set to `absolute`', () => {
         const wrapper = mount(<Modal position="scrollable">Scroll!</Modal>);
 

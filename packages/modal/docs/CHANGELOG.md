@@ -1,3 +1,9 @@
+#### 8.3.2 (12 Aug 2019)
+* Fix: Remove rem conversion for `width` value to avoid subpixel rendering.
+
+#### 8.3.1 (12 Aug 2019)
+* Fix: Make `scrollableContent` optional in Type definitions.
+
 #### 8.3.0 (9 Aug 2019)
 * Add: `scrollableContent` prop.
 
