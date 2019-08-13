@@ -4,11 +4,11 @@ import {ReactToggleActive} from '@cm-utils/react-toggle-active';
 import classNames from 'classnames';
 
 const sidebarToggle = () => {
-    const sidebar = document.querySelector('.c-sidebar');
+    const docsApp = document.querySelector('.c-docs-app');
     const sidebarToggle = document.querySelector('.c-sidebar-toggle');
 
-    sidebar.classList.toggle('is-closed');
-    sidebarToggle.classList.toggle('is-on')
+    docsApp.classList.toggle('is-full-screen');
+    sidebarToggle.classList.toggle('is-on');
 }
 
 const sortComponents = componentList => componentList.concat().sort((a, b) => (a.name < b.name ? -1 : 1));
@@ -49,7 +49,7 @@ const Sidebar = ({docs}) => {
                             </NavLink>
                         </div>
                         </h2>
-                        
+
                     </div>
 
                     <div className="c-sidebar__menus cmds-spacing--auto-large">
