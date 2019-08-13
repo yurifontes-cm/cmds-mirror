@@ -4,7 +4,7 @@ import ReactDOM from 'react-dom';
 import classNames from 'classnames';
 import {clamp} from '@cm-utils/clamp';
 
-const getDocument = element => element.ownerDocument;
+const getDocument = (element: HTMLElement) => element.ownerDocument;
 
 class MapSquare extends PureComponent {
 
