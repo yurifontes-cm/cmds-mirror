@@ -15,13 +15,16 @@ const StoryOuter = styled.div`
 
 interface RenderProps {
     radioKey: string | null;
-    toggleRadio: (radioKey: string) => (event: React.FormEvent<HTMLInputElement>) => void;
+    checkbox: {};
+    radioChoice: (radioKey: string) => (event: React.FormEvent<HTMLInputElement>) => void;
+    handleCheckboxChange: any;
 }
 
 type RenderCallback = (args: RenderProps) => JSX.Element;
 
 type State = {
     radioKey: null | string;
+    checkbox: {};
 };
 interface Props {
     children: RenderCallback;
@@ -32,10 +35,11 @@ class StatePanel extends Component<Props, State> {
         super(props);
         this.state = {
             radioKey: null,
+            checkbox: {},
         };
     }
 
-    toggleRadio = (key: string) => (event: React.FormEvent<HTMLInputElement>) => {
+    radioChoice = (key: string) => (event: React.FormEvent<HTMLInputElement>) => {
         this.setState(() => {
             return {
                 radioKey: key,
@@ -43,13 +47,27 @@ class StatePanel extends Component<Props, State> {
         });
     };
 
+    handleCheckboxChange = (event) => {
+        const target = event.target;
+        const value = target.checked;
+        const name = target.name;
+
+        this.setState({
+            checkbox: {
+                [name]: value,
+            },
+        });
+    };
+
     render() {
         const {children: render} = this.props;
-        const {radioKey} = this.state;
+        const {radioKey, checkbox} = this.state;
 
         return render({
             radioKey,
-            toggleRadio: this.toggleRadio,
+            checkbox,
+            radioChoice: this.radioChoice,
+            handleCheckboxChange: this.handleCheckboxChange,
         });
     }
 }
@@ -146,7 +164,7 @@ const examples = [
         component: () => (
             <StoryOuter>
                 <StatePanel>
-                    {({toggleRadio, radioKey}) => {
+                    {({radioChoice, radioKey}) => {
                         return (
                             <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -158,7 +176,7 @@ const examples = [
                                         name="radio-panel"
                                         heading="David Bowie"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('one')}
+                                        onChange={radioChoice('one')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -170,7 +188,7 @@ const examples = [
                                         name="radio-panel"
                                         label="I Bet That You Look Good on the Dancefloor"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('two')}
+                                        onChange={radioChoice('two')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -182,7 +200,7 @@ const examples = [
                                         name="radio-panel"
                                         heading="Christopher Wright"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('three')}
+                                        onChange={radioChoice('three')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -194,7 +212,7 @@ const examples = [
                                         name="radio-panel"
                                         heading="Gumbo"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('four')}
+                                        onChange={radioChoice('four')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -206,7 +224,7 @@ const examples = [
                                         label="He doesn’t even go here!"
                                         name="radio-panel"
                                         heading="Mitchell Busby"
-                                        onChange={toggleRadio('five')}
+                                        onChange={radioChoice('five')}
                                     />
                                 </div>
                             </div>
@@ -221,7 +239,7 @@ const examples = [
         component: () => (
             <StoryOuter>
                 <StatePanel>
-                    {({toggleRadio, radioKey}) => {
+                    {({radioChoice, radioKey}) => {
                         return (
                             <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -234,7 +252,7 @@ const examples = [
                                         name="radio-panel-variant"
                                         heading="David Bowie"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('one')}
+                                        onChange={radioChoice('one')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -246,7 +264,7 @@ const examples = [
                                         name="radio-panel-variant"
                                         label="I Bet That You Look Good on the Dancefloor"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('two')}
+                                        onChange={radioChoice('two')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -259,7 +277,7 @@ const examples = [
                                         name="radio-panel-variant"
                                         heading="Christopher Wright"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('three')}
+                                        onChange={radioChoice('three')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -271,7 +289,7 @@ const examples = [
                                         name="radio-panel-variant"
                                         heading="Gumbo"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('four')}
+                                        onChange={radioChoice('four')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -283,7 +301,7 @@ const examples = [
                                         label="He doesn’t even go here!"
                                         name="radio-panel-variant"
                                         heading="Mitchell Busby"
-                                        onChange={toggleRadio('five')}
+                                        onChange={radioChoice('five')}
                                     />
                                 </div>
                             </div>
@@ -298,7 +316,7 @@ const examples = [
         component: () => (
             <StoryOuter>
                 <StatePanel>
-                    {({toggleRadio, radioKey}) => {
+                    {({radioChoice, radioKey}) => {
                         return (
                             <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
@@ -310,7 +328,7 @@ const examples = [
                                         name="story"
                                         label="That is small"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('one')}
+                                        onChange={radioChoice('one')}
                                     />
                                 </div>
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
@@ -321,7 +339,7 @@ const examples = [
                                         name="story"
                                         label="11 - 100"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('two')}
+                                        onChange={radioChoice('two')}
                                     />
                                 </div>
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
@@ -332,7 +350,7 @@ const examples = [
                                         name="story"
                                         label="101 - 1,000"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('three')}
+                                        onChange={radioChoice('three')}
                                     />
                                 </div>
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
@@ -344,7 +362,7 @@ const examples = [
                                         name="story"
                                         label="Quite a lot"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('four')}
+                                        onChange={radioChoice('four')}
                                     />
                                 </div>
                             </div>
@@ -367,7 +385,7 @@ const examples = [
         component: () => (
             <StoryOuter>
                 <StatePanel>
-                    {({toggleRadio, radioKey}) => {
+                    {({handleCheckboxChange, radioKey, checkbox}) => {
                         return (
                             <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
@@ -375,30 +393,31 @@ const examples = [
                                         appearance="compact-panel"
                                         type="checkbox"
                                         heading="1 – 10"
-                                        name="story"
+                                        name="storyOne"
                                         label="That is small"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('one')}
+                                        checked={checkbox === 'four'}
+                                        onChange={handleCheckboxChange}
                                     />
                                 </div>
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="compact-panel"
                                         type="checkbox"
-                                        name="story"
+                                        name="storyTwo"
                                         label="11 - 100"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('two')}
+                                        onChange={handleCheckboxChange}
                                     />
                                 </div>
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="compact-panel"
                                         type="checkbox"
-                                        name="story"
+                                        name="storyThree"
                                         label="101 - 1,000"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('three')}
+                                        onChange={handleCheckboxChange}
                                     />
                                 </div>
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
@@ -406,10 +425,10 @@ const examples = [
                                         appearance="compact-panel"
                                         type="checkbox"
                                         heading="1,000+ "
-                                        name="story"
+                                        name="storyFour"
                                         label="Quite a lot"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('four')}
+                                        onChange={handleCheckboxChange}
                                     />
                                 </div>
                             </div>
