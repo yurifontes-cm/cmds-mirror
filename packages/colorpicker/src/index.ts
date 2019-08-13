@@ -1,1 +1,1 @@
-export { Colorpicker } from './Colorpicker';
+export {ColorPicker} from './Colorpicker';
