@@ -1,3 +1,9 @@
+#### 9.0.0 (12 Aug 2019)
+Change: Remove unneeded `position` prop.
+
+#### 8.3.3 (12 Aug 2019)
+* Fix: Add `will-change: transform` for subpixel rendering in Firefox.
+
 #### 8.3.2 (12 Aug 2019)
 * Fix: Remove rem conversion for `width` value to avoid subpixel rendering.
 
