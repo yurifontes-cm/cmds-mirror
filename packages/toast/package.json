@@ -20,6 +20,7 @@
   "cmds:status": "stable",
   "cmds:component": "toast",
   "cmds:menuname": "Toast",
+  "cmds:shortdesc": "The Toast component is a notification-style component that can be dismissed by the user. The Toast component is usually in a corner of the user interface, and sits on top of elements.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

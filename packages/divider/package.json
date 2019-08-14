@@ -20,6 +20,7 @@
   "cmds:status": "stable",
   "cmds:component": "divider",
   "cmds:menuname": "Divider",
+  "cmds:shortdesc": "A Divider is a component that visually separates two elements.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

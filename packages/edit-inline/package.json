@@ -20,6 +20,7 @@
   "cmds:status": "stable",
   "cmds:component": "edit-inline",
   "cmds:menuname": "EditInline",
+  "cmds:shortdesc": "A component that allows text to be edited inline. The functionality becomes available when the non-editable version of the text is clicked. An optional button or “cancel” link can be added.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

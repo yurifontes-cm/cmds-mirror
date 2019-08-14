@@ -27,6 +27,7 @@ const packages = fs.readdirSync('..').map(key => {
     const name = packageFile['cmds:component'] || key;
     const status = packageFile['cmds:status'] || status;
     const menuName = packageFile['cmds:menuname'] || name;
+    const shortdesc = packageFile['cmds:shortdesc'];
     const category = packageFile['category'];
     const imports = packageFile['cmds:imports'] ? (packageFile['cmds:imports'] || imports) : null;
     const {version} = packageFile;
@@ -71,6 +72,7 @@ const packages = fs.readdirSync('..').map(key => {
         return Object.assign(gen, {
             name: menuName,
             category,
+            shortdesc,
             cssDependencies,
             folderName,
             imports,

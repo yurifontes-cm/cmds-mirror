@@ -21,6 +21,7 @@
   "cmds:status": "stable",
   "cmds:component": "statistic",
   "cmds:menuname": "Statistic",
+  "cmds:shortdesc": "The Statistic component displays a statistic with a label, optional subtext, and optional inclusion of the Status badge component.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

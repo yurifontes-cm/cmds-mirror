@@ -240,6 +240,11 @@ p {
     font-size: rem($cmds-g-font-size-small);
 }
 
+.doc-shortdesc {
+    font-size: rem($cmds-g-font-size--large);
+    max-width: 45rem;
+}
+
 /**
  * Components
  */
