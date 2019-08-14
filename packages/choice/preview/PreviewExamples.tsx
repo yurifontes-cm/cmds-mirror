@@ -17,7 +17,7 @@ interface RenderProps {
     radioKey: string | null;
     checkbox: {};
     radioChoice: (radioKey: string) => (event: React.FormEvent<HTMLInputElement>) => void;
-    handleCheckboxChange: any;
+    handleCheckboxChange: (event: React.FormEvent<HTMLInputElement>) => void;
 }
 
 type RenderCallback = (args: RenderProps) => JSX.Element;
@@ -47,7 +47,7 @@ class StatePanel extends Component<Props, State> {
         });
     };
 
-    handleCheckboxChange = (event) => {
+    handleCheckboxChange = (event: React.FormEvent<HTMLInputElement>) => {
         const target = event.target;
         const value = target.checked;
         const name = target.name;
@@ -396,7 +396,6 @@ const examples = [
                                         name="storyOne"
                                         label="That is small"
                                         id={uuid.v4()}
-                                        checked={checkbox === 'four'}
                                         onChange={handleCheckboxChange}
                                     />
                                 </div>
