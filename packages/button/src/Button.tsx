@@ -81,6 +81,7 @@ class Button extends PureComponent<Props, {}> {
             isLoading,
             size,
             target,
+            type,
             ...props
         } = this.props;
 
@@ -115,6 +116,7 @@ class Button extends PureComponent<Props, {}> {
                 id,
                 role: href ? 'button' : null,
                 tabIndex: href && isDisabled ? -1 : undefined,
+                type: href ? undefined : type,
                 target: href && target ? target : undefined
             },
             <span className="cmds-button__inner">
