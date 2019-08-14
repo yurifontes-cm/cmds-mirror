@@ -51,30 +51,30 @@ class Typography extends PureComponent {
         return (
             <div className="c-content">
                 <div className="c-section c-section--description">
-                    <Spacing type="outside" size="large">
-                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
-                        <div className="cmds-grid__item">
-                            <h1 className="doc-h1">Typography</h1>
-                        </div>
-                        <div className="cmds-grid__item cmds-grid--split">
-                            <Feedback componentName="Typography" />
-                        </div>
-                    </div>
+                    <Spacing type="outside" size="xx-large">
+                        <Spacing type="children">
+                            <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                                <div className="cmds-grid__item">
+                                    <h1 className="doc-h1">Typography</h1>
+                                </div>
+                                <div className="cmds-grid__item cmds-grid--split">
+                                    <Feedback componentName="Typography" />
+                                </div>
+                            </div>
+                            <Banner
+                                appearance="info"
+                                heading="This page reflects the new Typography documentation"
+                            >
+                                <p>
+                                    <Button
+                                        appearance="link"
+                                        href="/#/typography-legacy"
+                                    >Visit legacy Typography documentation</Button>
+                                </p>
+                            </Banner>
+                            <p className="doc-shortdesc">Typography consists of heading sizes, font sizes, and font weights. Where possible, an existing heading class should be used.</p>
+                        </Spacing>
                     </Spacing>
-                    <Banner
-                        appearance="info"
-                        heading="This page reflects the new Typography documentation"
-                    >
-                        <p>
-                            <Button
-                                appearance="link"
-                                href="/#/typography-legacy"
-                            >Visit legacy Typography documentation</Button>
-                        </p>
-                    </Banner>
-                </div>
-
-                <div className="c-section c-section--description">
                     <h2 className="doc-h2">Headings</h2>
                     <p>
                         When using headings, the elements <code>h1</code> through to <code>h6</code> should be used and correctly
