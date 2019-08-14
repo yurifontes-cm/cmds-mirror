@@ -35,6 +35,7 @@
     appearance: none; // [2]
     background: none; // [2]
     border: 0; // [2]
+    box-sizing: border-box;
     color: $cmds-g-color-text;
     cursor: pointer; // [1]
     display: block; // [3]
