@@ -9,12 +9,12 @@ interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
     appearance: 'none' | 'panel' | 'compact-panel';
     checked?: boolean;
     disabled?: boolean;
-    heading?: string,
+    heading?: string;
     id: string;
     label: string;
     onChange: (event: React.FormEvent) => void;
     name: string;
-    type?: 'radio';
+    type: 'radio' | 'checkbox';
 }
 
 /**
@@ -58,7 +58,7 @@ class Choice extends PureComponent<ChoiceProps> {
         /**
          * Sets the type.
          */
-        type: PropTypes.oneOf(['radio']),
+        type: PropTypes.oneOf(['radio', 'checkbox']),
     };
 
     static defaultProps = {
@@ -66,21 +66,10 @@ class Choice extends PureComponent<ChoiceProps> {
         checked: false,
         disabled: false,
         type: 'radio',
-    }
+    };
 
     render() {
-        const {
-            appearance,
-            checked,
-            disabled,
-            heading,
-            id,
-            label,
-            name,
-            required,
-            type,
-            ...inputProps
-        } = this.props;
+        const {appearance, checked, disabled, heading, id, label, name, required, type, ...inputProps} = this.props;
 
         const conditionalProps = {
             ...(checked ? {checked} : {}),
@@ -95,21 +84,19 @@ class Choice extends PureComponent<ChoiceProps> {
         const appearanceType = appearanceTypes[appearance];
 
         return (
-            <div className={
-                classNames({
-                    [`cmds-choice-${type}`]: true,
-                    [`cmds-choice-${type}--panel`]: appearance !== 'none',
-                    [`cmds-choice-${type}--${appearanceType}`]: appearanceType,
-                })
-            }>
+            <div
+                className={classNames({
+                    [`cmds-choice`]: true,
+                    [`cmds-choice--panel`]: appearance !== 'none',
+                    [`cmds-choice--${appearanceType}`]: appearanceType,
+                })}>
                 {appearance === 'none' && (
                     <label
                         className={classNames({
-                            'cmds-choice-radio-label': true,
+                            'cmds-choice-label': true,
                             'cmds-g-break-word': true,
                         })}
-                        htmlFor={id}
-                    >
+                        htmlFor={id}>
                         {label}
                     </label>
                 )}
@@ -119,7 +106,7 @@ class Choice extends PureComponent<ChoiceProps> {
                     aria-describedby={heading ? heading : label}
                     className={classNames({
                         'cmds-g-visuallyhidden': appearance !== 'none',
-                        'cmds-choice-radio-input': true,
+                        'cmds-choice-input': true,
                         'is-disabled': disabled,
                         [`qa-input-${id}`]: true,
                     })}
@@ -130,20 +117,16 @@ class Choice extends PureComponent<ChoiceProps> {
                 />
                 {appearance !== 'none' && (
                     <React.Fragment>
-                        <label className="cmds-choice-radio-label"
-                            htmlFor={id}>
-                            <h2 className="cmds-choice-radio-heading">{heading ? heading : label}</h2>
-                            {heading && label && <p className="cmds-choice-radio-description">{label}</p>}
+                        <label className="cmds-choice-label" htmlFor={id}>
+                            <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>
+                            {heading && label && <p className="cmds-choice-description">{label}</p>}
                         </label>
-                        <CheckIcon
-                            className="cmds-choice-radio-icon"
-                            size="16"
-                        />
+                        <CheckIcon className="cmds-choice-icon" size="16" />
                     </React.Fragment>
                 )}
             </div>
         );
     }
-};
+}
 
 export {Choice};

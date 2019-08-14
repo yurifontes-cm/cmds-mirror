@@ -15,13 +15,16 @@ const StoryOuter = styled.div`
 
 interface RenderProps {
     radioKey: string | null;
+    checkbox: {};
     toggleRadio: (radioKey: string) => (event: React.FormEvent<HTMLInputElement>) => void;
+    handleCheckboxChange: (event: React.FormEvent<HTMLInputElement>) => void;
 }
 
 type RenderCallback = (args: RenderProps) => JSX.Element;
 
 type State = {
     radioKey: null | string;
+    checkbox: {};
 };
 interface Props {
     children: RenderCallback;
@@ -31,25 +34,40 @@ class StatePanel extends Component<Props, State> {
     constructor(props) {
         super(props);
         this.state = {
-            radioKey: null
+            radioKey: null,
+            checkbox: {},
         };
     }
 
     toggleRadio = (key: string) => (event: React.FormEvent<HTMLInputElement>) => {
         this.setState(() => {
             return {
-                radioKey: key
+                radioKey: key,
             };
+        });
+    };
+
+    handleCheckboxChange = (event: React.FormEvent<HTMLInputElement>) => {
+        const target = event.target;
+        const value = target.checked;
+        const name = target.name;
+
+        this.setState({
+            checkbox: {
+                [name]: value,
+            },
         });
     };
 
     render() {
         const {children: render} = this.props;
-        const {radioKey} = this.state;
+        const {radioKey, checkbox} = this.state;
 
         return render({
             radioKey,
-            toggleRadio: this.toggleRadio
+            checkbox,
+            toggleRadio: this.toggleRadio,
+            handleCheckboxChange: this.handleCheckboxChange,
         });
     }
 }
@@ -65,7 +83,7 @@ class StatefulChoicePanelGroup extends Component<StatefulProps, StatefulState> {
     constructor(props) {
         super(props);
         this.state = {
-            codename: null
+            codename: null,
         };
     }
     render() {
@@ -73,7 +91,7 @@ class StatefulChoicePanelGroup extends Component<StatefulProps, StatefulState> {
 
         return (
             <div>
-                {['alpha', 'bravo', 'charlie'].map(el => {
+                {['alpha', 'bravo', 'charlie'].map((el) => {
                     return (
                         <Choice
                             checked={el === codename}
@@ -83,7 +101,7 @@ class StatefulChoicePanelGroup extends Component<StatefulProps, StatefulState> {
                             key={el}
                             onChange={(evt) => {
                                 const {currentTarget} = evt;
-                                return this.setState({ codename: currentTarget.id })
+                                return this.setState({codename: currentTarget.id});
                             }}
                             type="radio"
                             appearance="panel"
@@ -105,18 +123,24 @@ const examples = [
                 <Choice type="radio" id="songs_3" label="Lightning Crashes 🌩" name="songs" />
                 <Choice type="radio" id="songs_4" label="The Ballad of John and Yoko 🎶" name="songs" />
             </form>
-        )
+        ),
     },
     {
         name: 'Group with preselected option',
         component: () => (
             <form>
                 <Choice type="radio" id="songs_1" label="Island in the Sun 🌴" name="songs-pre-selected" />
-                <Choice type="radio" defaultChecked={true} id="songs_2" label="Video Killed the Radio Star 📼" name="songs-pre-selected" />
+                <Choice
+                    type="radio"
+                    defaultChecked={true}
+                    id="songs_2"
+                    label="Video Killed the Radio Star 📼"
+                    name="songs-pre-selected"
+                />
                 <Choice type="radio" id="songs_3" label="Lightning Crashes 🌩" name="songs-pre-selected" />
                 <Choice type="radio" id="songs_4" label="The Ballad of John and Yoko 🎶" name="songs-pre-selected" />
             </form>
-        )
+        ),
     },
     {
         name: 'Group with disabled option',
@@ -125,9 +149,15 @@ const examples = [
                 <Choice type="radio" id="songs_1" label="Island in the Sun 🌴" name="songs-pre-selected" />
                 <Choice type="radio" id="songs_2" label="Video Killed the Radio Star 📼" name="songs-pre-selected" />
                 <Choice type="radio" id="songs_3" label="Lightning Crashes 🌩" name="songs-pre-selected" />
-                <Choice type="radio" disabled={true} id="songs_4" label="The Ballad of John and Yoko 🎶" name="songs-pre-selected" />
+                <Choice
+                    type="radio"
+                    disabled={true}
+                    id="songs_4"
+                    label="The Ballad of John and Yoko 🎶"
+                    name="songs-pre-selected"
+                />
             </form>
-        )
+        ),
     },
     {
         name: 'Radio panel',
@@ -202,7 +232,7 @@ const examples = [
                     }}
                 </StatePanel>
             </StoryOuter>
-        )
+        ),
     },
     {
         name: 'Radio panel with disabled options',
@@ -279,7 +309,7 @@ const examples = [
                     }}
                 </StatePanel>
             </StoryOuter>
-        )
+        ),
     },
     {
         name: 'Radio panel compact',
@@ -340,7 +370,7 @@ const examples = [
                     }}
                 </StatePanel>
             </StoryOuter>
-        )
+        ),
     },
     {
         name: 'Stateful',
@@ -348,8 +378,65 @@ const examples = [
             <StoryOuter>
                 <StatefulChoicePanelGroup />
             </StoryOuter>
-        )
-    }
+        ),
+    },
+    {
+        name: 'Checkbox panel compact',
+        component: () => (
+            <StoryOuter>
+                <StatePanel>
+                    {({handleCheckboxChange, radioKey, checkbox}) => {
+                        return (
+                            <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        heading="1 – 10"
+                                        name="storyOne"
+                                        label="That is small"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        name="storyTwo"
+                                        label="11 - 100"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        name="storyThree"
+                                        label="101 - 1,000"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        heading="1,000+ "
+                                        name="storyFour"
+                                        label="Quite a lot"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </StoryOuter>
+        ),
+    },
 ];
 
 export {examples};

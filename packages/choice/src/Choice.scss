@@ -4,7 +4,7 @@
  * Choice
  */
 
-.cmds-choice-radio {
+.cmds-choice {
     display: flex;
     margin-bottom: rem($cmds-g-spacing-x-small);
 
@@ -26,7 +26,7 @@
  *    `margin` so we don’t have any non-interactive gaps.
  */
 
-.cmds-choice-radio--none .cmds-choice-radio-input {
+.cmds-choice--none .cmds-choice-input {
     align-self: flex-start; // [1]
     order: -1; // [2]
     position: relative; // [3]
@@ -37,28 +37,28 @@
     }
 }
 
-.cmds-choice-radio-label {
+.cmds-choice-label {
     flex: 1; // [4]
     font-size: rem($cmds-g-font-size-small);
     padding-left: rem($cmds-g-spacing-x-small); // [5]
 }
 
-.cmds-choice-radio-heading {
+.cmds-choice-heading {
     color: $cmds-g-color-grey-800;
     font-weight: $cmds-g-font-weight-bold;
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
 
-.cmds-choice-radio-description {
+.cmds-choice-description {
     color: $cmds-g-color-grey-500;
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
 
-.cmds-choice-radio-heading + .cmds-choice-radio-description {
+.cmds-choice-heading + .cmds-choice-description {
     margin-top: rem(8);
 }
 
-.cmds-choice-radio-icon {
+.cmds-choice-icon {
     fill: $cmds-g-color-blue-400;
     opacity: 0;
     position: absolute;
@@ -74,13 +74,13 @@
  * appearance: panel
  */
 
-.cmds-choice-radio--panel {
+.cmds-choice--panel {
     display: flex;
     position: relative;
     width: 100%;
 }
 
-.cmds-choice-radio--panel .cmds-choice-radio-label {
+.cmds-choice--panel .cmds-choice-label {
     border: 1px solid $cmds-g-color-grey-300;
     border-radius: 3px;
     box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3);
@@ -94,29 +94,29 @@
     }
 }
 
-.cmds-choice-radio--panel .cmds-choice-radio-input.is-disabled + .cmds-choice-radio-label {
+.cmds-choice--panel .cmds-choice-input.is-disabled + .cmds-choice-label {
     opacity: $cmds-g-opacity-disabled;
 }
 
-.cmds-choice-radio--panel .cmds-choice-radio-input:checked + .cmds-choice-radio-label {
+.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label {
     border-color: $cmds-g-color-blue-400;
 }
 
-.cmds-choice-radio--panel .cmds-choice-radio-input:focus + .cmds-choice-radio-label {
+.cmds-choice--panel .cmds-choice-input:focus + .cmds-choice-label {
     border: 1px solid $cmds-g-color-blue-400;
     box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3),
                 0 0 2px rgba($cmds-g-color-blue-500, 0.5);
 }
 
-.cmds-choice-radio--panel .cmds-choice-radio-input:checked + .cmds-choice-radio-label > .cmds-choice-radio-heading {
+.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-heading {
     color: $cmds-g-color-grey-900;
 }
 
-.cmds-choice-radio--panel .cmds-choice-radio-input:checked + .cmds-choice-radio-label > .cmds-choice-radio-description {
+.cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-description {
     color: $cmds-g-color-grey-700;
 }
 
-.cmds-choice-radio--panel .cmds-choice-radio-input:checked ~ .cmds-choice-radio-icon {
+.cmds-choice--panel .cmds-choice-input:checked ~ .cmds-choice-icon {
     opacity: 1;
     visibility: visible;
 }
@@ -127,17 +127,17 @@
  * appearance: compact-panel
  */
 
-.cmds-choice-radio--compact-panel .cmds-choice-radio-label {
+.cmds-choice--compact-panel .cmds-choice-label {
     background-color: $cmds-g-color-grey-50;
     padding: rem(12) rem(32) rem(12) rem(42);
 }
 
-.cmds-choice-radio--compact-panel .cmds-choice-radio-heading {
+.cmds-choice--compact-panel .cmds-choice-heading {
     font-size: rem($cmds-g-font-size-small);
     font-weight: $cmds-g-font-weight-normal;
 }
 
-.cmds-choice-radio--compact-panel .cmds-choice-radio-icon {
+.cmds-choice--compact-panel .cmds-choice-icon {
     left: rem(15);
     right: auto;
     top: 50%;
