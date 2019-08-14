@@ -17,6 +17,7 @@
   "files": [
     "dist"
   ],
+  "category": "icons-labels",
   "cmds:status": "stable",
   "cmds:component": "icon",
   "cmds:menuname": "Icon",

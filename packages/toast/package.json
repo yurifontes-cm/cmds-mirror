@@ -17,6 +17,7 @@
   "files": [
     "dist"
   ],
+  "category": "feedback-indicators",
   "cmds:status": "stable",
   "cmds:component": "toast",
   "cmds:menuname": "Toast",

@@ -280,6 +280,54 @@ const Sidebar = ({docs}) => {
                                     <div>
                                         <h4>
                                             <button
+                                                aria-controls="structureKey"
+                                                aria-expanded={activeKey.structureKey}
+                                                onClick={toggleActive('structureKey')}
+                                                className={classNames({
+                                                    'c-sidebar__category-button': true,
+                                                    'c-sidebar__category-button--is-open': activeKey.structureKey,
+                                                })}
+                                                style={{color: 'currentColor'}}
+                                            >
+                                                Structure
+                                                <svg
+                                                    aria-hidden="true"
+                                                    className="c-sidebar__category-button-caret"
+                                                    fill="currentColor"
+                                                    focusable="false"
+                                                    viewBox="0 0 8 4"
+                                                >
+                                                    <path d="M0 0l4 4 4-4"
+                                                        fillRule="evenodd" />
+                                                </svg>
+                                            </button>
+                                        </h4>
+                                        {activeKey.structureKey && (
+                                            <ul id="structureKey" className="c-sidebar__category-list">
+                                                {sortedComponents.map((x, index) => {
+                                                    if (x.category === 'structure') {
+                                                        return (
+                                                            <li key={`nav-menu-${index}`}>
+                                                                <NavLink className="c-sidebar__link" activeClassName="is-active"
+                                                                    to={`/${x.folderName}`}>
+                                                                    {x.name}
+                                                                </NavLink>
+                                                            </li>
+                                                        );
+                                                    }
+                                                })}
+                                            </ul>
+                                        )}
+                                    </div>
+                                );
+                            }}
+                        </ReactToggleActive>
+                        <ReactToggleActive>
+                            {({activeKey, toggleActive}) => {
+                                return (
+                                    <div>
+                                        <h4>
+                                            <button
                                                 aria-controls="formsKey"
                                                 aria-expanded={activeKey.formsKey}
                                                 onClick={toggleActive('formsKey')}
@@ -328,6 +376,150 @@ const Sidebar = ({docs}) => {
                                     <div>
                                         <h4>
                                             <button
+                                                aria-controls="feedbackKey"
+                                                aria-expanded={activeKey.feedbackKey}
+                                                className={classNames({
+                                                    'c-sidebar__category-button': true,
+                                                    'c-sidebar__category-button--is-open': activeKey.feedbackKey,
+                                                })}
+                                                onClick={toggleActive('feedbackKey')}
+                                                style={{color: 'currentColor'}}
+                                            >
+                                                Feedback indicators
+                                                <svg
+                                                    aria-hidden="true"
+                                                    className="c-sidebar__category-button-caret"
+                                                    fill="currentColor"
+                                                    focusable="false"
+                                                    viewBox="0 0 8 4"
+                                                >
+                                                    <path d="M0 0l4 4 4-4"
+                                                        fillRule="evenodd" />
+                                                </svg>
+                                            </button>
+                                        </h4>
+                                        {activeKey.feedbackKey && (
+                                            <ul id="feedbackKey" className="c-sidebar__category-list">
+                                                {sortedComponents.map((x, index) => {
+                                                    if (x.category === 'feedback-indicators') {
+                                                        return (
+                                                            <li key={`nav-menu-${index}`}>
+                                                                <NavLink className="c-sidebar__link" activeClassName="is-active"
+                                                                    to={`/${x.folderName}`}>
+                                                                    {x.name}
+                                                                </NavLink>
+                                                            </li>
+                                                        );
+                                                    }
+                                                })}
+                                            </ul>
+                                        )}
+                                    </div>
+                                );
+                            }}
+                        </ReactToggleActive>
+                        <ReactToggleActive>
+                            {({activeKey, toggleActive}) => {
+                                return (
+                                    <div>
+                                        <h4>
+                                            <button
+                                                aria-controls="iconsLabelsKey"
+                                                aria-expanded={activeKey.iconsLabelsKey}
+                                                className={classNames({
+                                                    'c-sidebar__category-button': true,
+                                                    'c-sidebar__category-button--is-open': activeKey.iconsLabelsKey,
+                                                })}
+                                                onClick={toggleActive('iconsLabelsKey')}
+                                                style={{color: 'currentColor'}}
+                                            >
+                                                Icons &amp; labels
+                                                <svg
+                                                    aria-hidden="true"
+                                                    className="c-sidebar__category-button-caret"
+                                                    fill="currentColor"
+                                                    focusable="false"
+                                                    viewBox="0 0 8 4"
+                                                >
+                                                    <path d="M0 0l4 4 4-4"
+                                                        fillRule="evenodd" />
+                                                </svg>
+                                            </button>
+                                        </h4>
+                                        {activeKey.iconsLabelsKey && (
+                                            <ul id="iconsLabelsKey" className="c-sidebar__category-list">
+                                                {sortedComponents.map((x, index) => {
+                                                    if (x.category === 'icons-labels') {
+                                                        return (
+                                                            <li key={`nav-menu-${index}`}>
+                                                                <NavLink className="c-sidebar__link" activeClassName="is-active"
+                                                                    to={`/${x.folderName}`}>
+                                                                    {x.name}
+                                                                </NavLink>
+                                                            </li>
+                                                        );
+                                                    }
+                                                })}
+                                            </ul>
+                                        )}
+                                    </div>
+                                );
+                            }}
+                        </ReactToggleActive>
+                        <ReactToggleActive>
+                            {({activeKey, toggleActive}) => {
+                                return (
+                                    <div>
+                                        <h4>
+                                            <button
+                                                aria-controls="overlaysKey"
+                                                aria-expanded={activeKey.overlaysKey}
+                                                className={classNames({
+                                                    'c-sidebar__category-button': true,
+                                                    'c-sidebar__category-button--is-open': activeKey.overlaysKey,
+                                                })}
+                                                onClick={toggleActive('overlaysKey')}
+                                                style={{color: 'currentColor'}}
+                                            >
+                                                Overlays
+                                                <svg
+                                                    aria-hidden="true"
+                                                    className="c-sidebar__category-button-caret"
+                                                    fill="currentColor"
+                                                    focusable="false"
+                                                    viewBox="0 0 8 4"
+                                                >
+                                                    <path d="M0 0l4 4 4-4"
+                                                        fillRule="evenodd" />
+                                                </svg>
+                                            </button>
+                                        </h4>
+                                        {activeKey.overlaysKey && (
+                                            <ul id="overlaysKey" className="c-sidebar__category-list">
+                                                {sortedComponents.map((x, index) => {
+                                                    if (x.category === 'overlays') {
+                                                        return (
+                                                            <li key={`nav-menu-${index}`}>
+                                                                <NavLink className="c-sidebar__link" activeClassName="is-active"
+                                                                    to={`/${x.folderName}`}>
+                                                                    {x.name}
+                                                                </NavLink>
+                                                            </li>
+                                                        );
+                                                    }
+                                                })}
+                                            </ul>
+                                        )}
+                                    </div>
+                                );
+                            }}
+                        </ReactToggleActive>
+                        <ReactToggleActive>
+                            {({activeKey, toggleActive}) => {
+                                return (
+                                    <div>
+                                        <h4>
+                                            <button
                                                 aria-controls="dataVizKey"
                                                 aria-expanded={activeKey.dataVizKey}
                                                 className={classNames({
@@ -354,54 +546,6 @@ const Sidebar = ({docs}) => {
                                             <ul id="dataVizKey" className="c-sidebar__category-list">
                                                 {sortedComponents.map((x, index) => {
                                                     if (x.category === 'data-visualization') {
-                                                        return (
-                                                            <li key={`nav-menu-${index}`}>
-                                                                <NavLink className="c-sidebar__link" activeClassName="is-active"
-                                                                    to={`/${x.folderName}`}>
-                                                                    {x.name}
-                                                                </NavLink>
-                                                            </li>
-                                                        );
-                                                    }
-                                                })}
-                                            </ul>
-                                        )}
-                                    </div>
-                                );
-                            }}
-                        </ReactToggleActive>
-                        <ReactToggleActive>
-                            {({activeKey, toggleActive}) => {
-                                return (
-                                    <div>
-                                        <h4>
-                                            <button
-                                                aria-controls="componentKey"
-                                                aria-expanded={activeKey.componentKey}
-                                                className={classNames({
-                                                    'c-sidebar__category-button': true,
-                                                    'c-sidebar__category-button--is-open': activeKey.componentKey,
-                                                })}
-                                                onClick={toggleActive('componentKey')}
-                                                style={{color: 'currentColor'}}
-                                            >
-                                                Components
-                                                <svg
-                                                    aria-hidden="true"
-                                                    className="c-sidebar__category-button-caret"
-                                                    fill="currentColor"
-                                                    focusable="false"
-                                                    viewBox="0 0 8 4"
-                                                >
-                                                    <path d="M0 0l4 4 4-4"
-                                                        fillRule="evenodd" />
-                                                </svg>
-                                            </button>
-                                        </h4>
-                                        {activeKey.componentKey && (
-                                            <ul id="componentKey" className="c-sidebar__category-list">
-                                                {sortedComponents.map((x, index) => {
-                                                    if (!x.category) {
                                                         return (
                                                             <li key={`nav-menu-${index}`}>
                                                                 <NavLink className="c-sidebar__link" activeClassName="is-active"

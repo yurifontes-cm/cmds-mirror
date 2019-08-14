@@ -17,6 +17,7 @@
   "files": [
     "dist"
   ],
+  "category": "structure",
   "cmds:status": "stable",
   "cmds:component": "tabs",
   "cmds:menuname": "Tabs",

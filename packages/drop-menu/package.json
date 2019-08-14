@@ -17,6 +17,7 @@
   "files": [
     "dist"
   ],
+  "category": "overlays",
   "cmds:status": "stable",
   "cmds:component": "drop-menu",
   "cmds:menuname": "DropMenu",
