@@ -87,7 +87,7 @@ export const Content = ({data}) => {
                     <Spacing type="children">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
-                                <h1 className="cmds-heading-headline--large">
+                                <h1 className="doc-h1">
                                     {name}
                                 </h1>
                             </div>

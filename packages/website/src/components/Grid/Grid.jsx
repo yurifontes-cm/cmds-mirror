@@ -12,20 +12,23 @@ class Grid extends PureComponent {
     render() {
         return (
             <div className="doc-o-content">
-                <div className="c-section c-section--description">
-                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
-                        <div className="cmds-grid__item">
-                            <h1 className="doc-h1">Grid</h1>
+                <Spacing type="outside" size="xx-large">
+                    <Spacing type="children">
+                        <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                            <div className="cmds-grid__item">
+                                <h1 className="doc-h1">Grid</h1>
+                            </div>
+                            <div className="cmds-grid__item cmds-grid--split">
+                                <Feedback componentName="Grid" />
+                            </div>
                         </div>
-                        <div className="cmds-grid__item cmds-grid--split">
-                            <Feedback componentName="Grid" />
-                        </div>
-                    </div>
-                    <p>The CMDS grid system is based on a 12-column grid.</p>
-                    <p>By default the grid columns are of fixed size (i.e. columns set to pixel values). <code>cmds-grid-&lt;number&gt;</code> is assigned to each grid item, where the number represents a fraction of the 12-column grid.</p>
-                    <p>When not using all of the available space, <code>cmds-grid--split</code> will push the content to the opposite end of the x-axis, leaving a gap and “splitting” the grid.</p>
-                    <p>Nested grids can be created by adding a new grid directly inside of a grid item.</p>
-                </div>
+                        <p className="doc-shortdesc">The CMDS grid system is used to lay out UI on a page or on parts of a page. It is based on a 12-column grid, but there is also an option for a fluid grid. Different sized gutters can be applied on both the horizontal and vertical axis.</p>
+                    </Spacing>
+                </Spacing>
+
+                <p>By default the grid columns are of fixed size (i.e. columns set to pixel values). <code>cmds-grid-&lt;number&gt;</code> is assigned to each grid item, where the number represents a fraction of the 12-column grid.</p>
+                <p>When not using all of the available space, <code>cmds-grid--split</code> will push the content to the opposite end of the x-axis, leaving a gap and “splitting” the grid.</p>
+                <p>Nested grids can be created by adding a new grid directly inside of a grid item.</p>
 
                 <div className="doc-c-example">
                     <CodeBlockExample

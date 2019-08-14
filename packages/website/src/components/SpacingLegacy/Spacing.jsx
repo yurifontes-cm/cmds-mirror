@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {Spacing} from '@cmds/spacing';
 import {Feedback} from '~components/Feedback';
 import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
@@ -21,21 +22,21 @@ class SpacingLegacy extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container">
-                    <h1 className="doc-h1">Spacing</h1>
-                    <Banner
-                        appearance="info"
-                        heading="This page reflects the legacy Spacing documentation"
-                    >
-                        <p>
-                            <Button
-                                appearance="link"
-                                href="/#/spacing"
-                            >Visit new Spacing documentation</Button>
-                        </p>
-                    </Banner>
-                    <div className="c-section--description">
+            <div className="c-content">
+                <Spacing type="outside" size="xx-large">
+                    <Spacing type="children">
+                        <h1 className="doc-h1">Spacing</h1>
+                        <Banner
+                            appearance="info"
+                            heading="This page reflects the legacy Spacing documentation"
+                        >
+                            <p>
+                                <Button
+                                    appearance="link"
+                                    href="/#/spacing"
+                                >Visit new Spacing documentation</Button>
+                            </p>
+                        </Banner>
                         <p>
                             Spacing can be applied within the boundaries of an element (“inner spacing” or padding), or between elements
                             (“outer spacing” or margin). Spacing in CMDS currently covers the following scenarios:
@@ -94,8 +95,8 @@ class SpacingLegacy extends PureComponent {
                         <CodeBlock>
                             {`<div class="c-sample cmds-spacing--inner-large"></div>`}
                         </CodeBlock>
-                    </div>
-                </div>
+                    </Spacing>
+                </Spacing>
                 <div className="doc-c-example">
                     <div className="doc-o-container">
                         <h4 className="doc-h3">Examples</h4>
