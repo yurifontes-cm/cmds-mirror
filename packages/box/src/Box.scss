@@ -5,12 +5,13 @@
  */
 
 .cmds-box {
+    background-color: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-grey-300;
     border-radius: 3px;
     box-shadow: 0 2px 0 0 rgba(142, 154, 173, 0.1);
 }
 
-.cmds-box--dark {
+.cmds-box.cmds-box--dark {
     background-color: $cmds-g-color-grey-100;
     box-shadow: none;
 }
