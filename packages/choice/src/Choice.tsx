@@ -9,12 +9,12 @@ interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
     appearance: 'none' | 'panel' | 'compact-panel';
     checked?: boolean;
     disabled?: boolean;
-    heading?: string,
+    heading?: string;
     id: string;
     label: string;
     onChange: (event: React.FormEvent) => void;
     name: string;
-    type?: 'radio' | 'checkbox';
+    type: 'radio' | 'checkbox';
 }
 
 /**
@@ -66,21 +66,10 @@ class Choice extends PureComponent<ChoiceProps> {
         checked: false,
         disabled: false,
         type: 'radio',
-    }
+    };
 
     render() {
-        const {
-            appearance,
-            checked,
-            disabled,
-            heading,
-            id,
-            label,
-            name,
-            required,
-            type,
-            ...inputProps
-        } = this.props;
+        const {appearance, checked, disabled, heading, id, label, name, required, type, ...inputProps} = this.props;
 
         const conditionalProps = {
             ...(checked ? {checked} : {}),
@@ -95,21 +84,19 @@ class Choice extends PureComponent<ChoiceProps> {
         const appearanceType = appearanceTypes[appearance];
 
         return (
-            <div className={
-                classNames({
+            <div
+                className={classNames({
                     [`cmds-choice`]: true,
                     [`cmds-choice--panel`]: appearance !== 'none',
                     [`cmds-choice--${appearanceType}`]: appearanceType,
-                })
-            }>
+                })}>
                 {appearance === 'none' && (
                     <label
                         className={classNames({
                             'cmds-choice-label': true,
                             'cmds-g-break-word': true,
                         })}
-                        htmlFor={id}
-                    >
+                        htmlFor={id}>
                         {label}
                     </label>
                 )}
@@ -130,20 +117,16 @@ class Choice extends PureComponent<ChoiceProps> {
                 />
                 {appearance !== 'none' && (
                     <React.Fragment>
-                        <label className="cmds-choice-label"
-                            htmlFor={id}>
+                        <label className="cmds-choice-label" htmlFor={id}>
                             <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>
                             {heading && label && <p className="cmds-choice-description">{label}</p>}
                         </label>
-                        <CheckIcon
-                            className="cmds-choice-icon"
-                            size="16"
-                        />
+                        <CheckIcon className="cmds-choice-icon" size="16" />
                     </React.Fragment>
                 )}
             </div>
         );
     }
-};
+}
 
 export {Choice};
