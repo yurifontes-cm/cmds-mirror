@@ -35,7 +35,7 @@ export interface Props {
 class Button extends PureComponent<Props, {}> {
     static propTypes = {
         /** Adds a base styling to the button */
-        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'link-secondary', 'none']),
+        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'link-secondary']),
         /** Adds ARIA label */
         ariaLabel: PropTypes.string,
         /** Allows you to extend the classes of the icon */
@@ -89,10 +89,11 @@ class Button extends PureComponent<Props, {}> {
         const classList = classNames(
             {
                 'cmds-button': true,
-                [`cmds-button--${appearance}`]: true,
+                [`cmds-button--${appearance}`]: appearance && !isIconOnly,
                 [`cmds-button--${size}`]: size,
                 'is-disabled': isDisabled && href,
                 'is-loading': isLoading,
+                'cmds-button--none': isIconOnly,
                 'cmds-button--icon-only': isIconOnly,
                 [`qa-button-${id}`]: id
             },
