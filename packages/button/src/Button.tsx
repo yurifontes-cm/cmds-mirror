@@ -5,7 +5,7 @@ import './Button.scss';
 import {Spinner} from '@cmds/spinner';
 
 export interface Props {
-    appearance: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary';
+    appearance: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'none';
     ariaLabel?: string;
     className?: string;
     children?: React.ReactNode | React.ReactNode[];

@@ -1,4 +1,4 @@
-#### 8.0.0 (15 Aug 2019)
+#### 7.1.0 (16 Aug 2019)
 * Change: Remove `none` appearance option and apply automatically when `isIconOnly` is set to `true`.
 
 #### 7.0.9 (13 Jun 2019)
