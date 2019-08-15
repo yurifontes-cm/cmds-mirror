@@ -570,6 +570,10 @@ const Sidebar = ({docs}) => {
                                             <button
                                                 aria-controls="utilityKey"
                                                 aria-expanded={activeKey.utilityKey}
+                                                className={classNames({
+                                                    'c-sidebar__category-button': true,
+                                                    'c-sidebar__category-button--is-open': activeKey.utilityKey,
+                                                })}
                                                 onClick={toggleActive('utilityKey')}
                                                 style={{color: 'currentColor'}}
                                             >
@@ -602,7 +606,7 @@ const Sidebar = ({docs}) => {
                                                     </NavLink>
                                                 </li>
                                                 <li>
-                                                    <NavLink activeClassName="is-active"
+                                                    <NavLink className="c-sidebar__link" activeClassName="is-active"
                                                         to="/layering">
                                                         Layering
                                                     </NavLink>

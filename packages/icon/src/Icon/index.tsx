@@ -13,9 +13,6 @@ interface Props {
     size: IconSize;
 }
 
-/**
- * Icon package which contains base 'Icon' component and other importable premade icon components.
- */
 class Icon extends PureComponent<Props> {
     static propTypes = {
         /** Allows extension of classnames */

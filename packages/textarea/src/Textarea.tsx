@@ -19,7 +19,6 @@ interface Props {
 }
 
 /**
- * A component that accepts text as an input. Unlike the [Input](/#/input) component, Textarea can display multi-line text.
  *
  * ## Accessibility
  *

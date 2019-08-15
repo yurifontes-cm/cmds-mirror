@@ -12,9 +12,6 @@ interface SpacingDictionary {
 }
 // need to make typescript understand a default prop
 
-/**
- * A divider is a component that visually separates two elements.
- */
 class Divider extends PureComponent<Props> {
     static propTypes = {
         /**

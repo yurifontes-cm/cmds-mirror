@@ -20,9 +20,6 @@ const inputStates = {
     Off: 'Off',
 };
 
-/**
- * A toggle with two options. One of the options is always selected and the user can switch between the two options.
- */
 class Toggle extends PureComponent<Props> {
     static propTypes = {
         /** Signals that the toggle is on or off. */

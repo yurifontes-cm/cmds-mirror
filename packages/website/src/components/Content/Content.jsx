@@ -1,14 +1,12 @@
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import {CodeBlock} from '~components/CodeBlock';
+import {DescriptionPanel} from '~components/DescriptionPanel';
 import {ChangelogPanel} from '~components/ChangelogPanel';
 import {Table, Th, Td} from '@cmds/table';
 import {Feedback} from '~components/Feedback';
 import {Spacing} from '@cmds/spacing';
 import {exampleRegister} from '~components/Examples';
-
-const defaultText =
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
 
 const renderProps = props => {
     return (
@@ -115,7 +113,11 @@ export const Content = ({data}) => {
                         </div>
                     </Spacing>
                 </Spacing>
-                {false && <ReactMarkdown source={`${description || defaultText}`} />}
+                {description && (
+                    <Spacing type="outside" size="large">
+                        <DescriptionPanel source={`${description}`} />
+                    </Spacing>
+                )}
             </div>
             <div className="c-section">
                 <Spacing type="outside" size="x-large">

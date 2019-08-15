@@ -9,8 +9,6 @@ interface Props {
     size?: 'small' | 'large';
 }
 /**
- * A component used to indicate that loading of the page or page elements is in progress.
- *
  * ## Accessibility
  *
  * When the spinner is loaded, the screenreaders will announce, "Loading, please wait".
