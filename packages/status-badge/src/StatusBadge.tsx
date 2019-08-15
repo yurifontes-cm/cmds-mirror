@@ -35,9 +35,6 @@ interface Props {
     tooltipPosition?: Position
 }
 
-/**
- * A label that displays positive or negative status with the option for a numeric value.
- */
 class StatusBadge extends PureComponent<Props> {
     static propTypes = {
         /**

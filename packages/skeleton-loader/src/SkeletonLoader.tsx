@@ -13,10 +13,6 @@ interface Props {
 }
 
 /**
- * A placeholder for UI that is waiting for its data to load. A placeholder can be used for an entire page’s UI or for only parts of it.
- *
- * The [Spinner](/#/spinner) component is used when waiting on slow computations.
- *
  * SkeletonLoaders can be built with several building blocks:
  *
  * - **Section**: `.cmds-skeleton-loader__section`

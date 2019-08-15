@@ -17,9 +17,11 @@
   "files": [
     "dist"
   ],
+  "category": "icons-labels",
   "cmds:status": "stable",
   "cmds:component": "icon",
   "cmds:menuname": "Icon",
+  "cmds:shortdesc": "The Icon component contains premade icons that can be imported individually as needed.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

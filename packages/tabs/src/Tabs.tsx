@@ -12,9 +12,6 @@ type State = {
     currentIndex: number;
 };
 
-/**
- * Tabs are used to quickly navigate between views within the same context.
- */
 class Tabs extends PureComponent<Props, State> {
     static propTypes = {
         /**

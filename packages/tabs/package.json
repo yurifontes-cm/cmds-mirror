@@ -17,9 +17,11 @@
   "files": [
     "dist"
   ],
+  "category": "structure",
   "cmds:status": "stable",
   "cmds:component": "tabs",
   "cmds:menuname": "Tabs",
+  "cmds:shortdesc": "Tabs are used to quickly navigate between views within the same context.",
   "cmds:imports": "Tabs, Tab",
   "webpack:entry": "src/index.ts",
   "publishConfig": {

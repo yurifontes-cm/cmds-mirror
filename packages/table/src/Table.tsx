@@ -9,8 +9,6 @@ interface Props {
 }
 
 /**
- * The main table that is used for displaying tabular data in the table element (`<table>`).
- *
  * Only the table header element (`<thead>`) and the table body element (`<tbody>`) can be a direct child of this component. The table
  * body element is required, but the table header is optional.
  *

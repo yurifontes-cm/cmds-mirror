@@ -17,9 +17,11 @@
   "files": [
     "dist"
   ],
+  "category": "forms",
   "cmds:status": "stable",
   "cmds:component": "toggle",
   "cmds:menuname": "Toggle",
+  "cmds:shortdesc": "A toggle with two options. One of the options is always selected and the user can switch between the two options.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

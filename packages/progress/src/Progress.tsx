@@ -18,8 +18,6 @@ interface Props {
 }
 
 /**
- * The progress displaying the current progress of an operation flow.
- *
  * ## Accessibility
  *
  * The progress bar will contain ARIA attributes to indicate the application is making progress toward completing the requested action.

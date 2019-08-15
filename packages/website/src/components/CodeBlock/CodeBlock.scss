@@ -11,24 +11,29 @@
     position: relative;
 
     > pre {
-        margin: 2.5rem 0;
+        margin: 0 0 2.5rem;
         padding: 1.25rem;
         white-space: pre-wrap;
     }
+}
+
+
+.c-codeblock:hover .c-codeblock-copy {
+    display: block;
 }
 
 .c-codeblock-copy {
     background-color: $cmds-g-color-almost-black;
     border-radius: 0.35rem 0.35rem 0 0;
     color: $cmds-g-color-white;
+    display: none;
     padding: 0.5rem 1rem;
     position: absolute;
-    right: 2rem;
-    top: -1.5rem;
+    right: 0;
+    top: 0;
     transition: all 0.25s ease-in;
 
     &:hover {
         color: $cmds-g-color-teal;
-        transform: translateY(-0.5rem);
     }
 }

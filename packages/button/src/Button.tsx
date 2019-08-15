@@ -22,8 +22,6 @@ export interface Props {
 }
 
 /**
- * The main button that is used as Call to Actions (CTAs) or form submit buttons.
- *
  * ## Accessibility
  *
  * ### 1. Button with Link

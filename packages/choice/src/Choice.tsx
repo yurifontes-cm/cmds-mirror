@@ -17,9 +17,6 @@ interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
     type: 'radio' | 'checkbox';
 }
 
-/**
- * The Choice component lets you create a list of grouped radio buttons. Radio buttons allow a single choice.
- */
 class Choice extends PureComponent<ChoiceProps> {
     static propTypes = {
         /**

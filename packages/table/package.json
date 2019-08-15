@@ -17,9 +17,11 @@
   "files": [
     "dist"
   ],
+  "category": "structure",
   "cmds:status": "stable",
   "cmds:component": "table",
   "cmds:menuname": "Table",
+  "cmds:shortdesc": "A component that is used for displaying tabular data. Used in conjunction with the Th and Td components.",
   "cmds:imports": "Table, Th, Td",
   "webpack:entry": "src/index.ts",
   "publishConfig": {

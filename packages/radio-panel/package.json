@@ -18,9 +18,9 @@
     "dist"
   ],
   "category": "forms",
-  "cmds:status": "stable",
-  "cmds:component": "radio-panel",
-  "cmds:menuname": "RadioPanel",
+  "status": "stable",
+  "component": "radio-panel",
+  "menuname": "RadioPanel",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

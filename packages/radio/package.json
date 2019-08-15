@@ -18,9 +18,9 @@
     "dist"
   ],
   "category": "forms",
-  "cmds:status": "stable",
-  "cmds:component": "radio",
-  "cmds:menuname": "Radio",
+  "status": "stable",
+  "component": "radio",
+  "menuname": "Radio",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

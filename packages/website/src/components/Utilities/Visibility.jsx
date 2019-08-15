@@ -1,5 +1,6 @@
 import React, {PureComponent} from 'react';
 import {CodeBlock} from '../CodeBlock';
+import {Spacing} from '@cmds/spacing';
 
 class Visibility extends PureComponent {
     constructor(props) {
@@ -15,8 +16,12 @@ class Visibility extends PureComponent {
         return (
             <div className="doc-o-content">
                 <div className="doc-o-container">
-                    <h1 className="doc-h1">Visibility</h1>
-                    <p>CSS classes that are used to modify the visibility of an existing element.</p>
+                    <Spacing type="outside" size="xx-large">
+                        <Spacing type="children">
+                            <h1 className="doc-h1">Visibility</h1>
+                            <p className="doc-shortdesc">CSS classes that are used to modify the visibility of an existing element.</p>
+                        </Spacing>
+                    </Spacing>
 
                     <h2 className="doc-h2">Visually hidden</h2>
                     <p className="cmds-spacing--outer-large">

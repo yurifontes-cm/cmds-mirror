@@ -21,6 +21,7 @@
   "cmds:status": "stable",
   "cmds:component": "bar-chart",
   "cmds:menuname": "BarChart",
+  "cmds:shortdesc": "A set of horizontal bars that visually represents data.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
