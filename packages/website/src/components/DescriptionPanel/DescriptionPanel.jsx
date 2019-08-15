@@ -36,7 +36,7 @@ class DescriptionPanel extends PureComponent {
             <div
                 className={classNames({
                     'doc-longdesc': true,
-                    'doc-longdesc--closed': !isAccordionToggled,
+                    'doc-longdesc--closed': !isAccordionToggled && height >= MAX_DESC_HEIGHT,
                 })}
                 ref={elem => (this.divElement = elem)}
             >
