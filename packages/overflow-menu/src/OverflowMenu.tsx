@@ -11,12 +11,12 @@ type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle'
 interface Props {
     className?: string;
     children: React.ReactNode | React.ReactNode[];
-    trigger?: React.ReactElement<any> | JSX.Element;
+    trigger: React.ReactElement<any> | JSX.Element;
     id: string;
     isActive?: boolean;
     position?: Position;
     onChange: (item: any) => void;
-    width?: number;
+    width?: string | number;
 }
 
 type State = {
@@ -68,7 +68,7 @@ class OverflowMenu extends PureComponent<Props, State> {
         /**
          * Handler which is called when the user selects an item from the menu.
          */
-        onChange: PropTypes.func,
+        onChange: PropTypes.func.isRequired,
         /**
          * Sets the width of the overflow menu. The default size is 250 pixels.
          */
