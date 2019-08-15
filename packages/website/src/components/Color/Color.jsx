@@ -14,6 +14,10 @@ class Color extends PureComponent {
             {
                 colors: [
                     {
+                        hex: 'ffffff',
+                        name: 'white',
+                    },
+                    {
                         hex: '5d5d65',
                         name: 'dark-grey',
                     },

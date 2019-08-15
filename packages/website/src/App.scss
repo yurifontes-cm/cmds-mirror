@@ -272,6 +272,10 @@ p {
     color: $cmds-g-color-red;
 }
 
+.c-component-status--under-review {
+    color: #ce7007;
+}
+
 .c-example-title {
     border-bottom: 1px solid $cmds-g-color-grey-400;
     font-weight: 500;

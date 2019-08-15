@@ -105,7 +105,7 @@ export const Content = ({data}) => {
                                 <span className="c-component-version">v{version}</span>
                             </div>
                             <div className="cmds-grid__item">
-                                <span className={`${'c-component-status c-component-status'}--${status}`}>{status}</span>
+                                <span className={`${'c-component-status c-component-status'}--${status}`}>{status === 'under-review' ? 'Under review' : status}</span>
                             </div>
                         </div>
                         <div className="doc-shortdesc">
