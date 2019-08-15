@@ -63,7 +63,6 @@ const withEmoji = () => (
 const primary = () => <Button id="primary" appearance="primary">Hello Button1</Button>;
 const secondary = () => <Button id="secondary" appearance="secondary">Hello Button1</Button>;
 const danger = () => <Button id="danger" appearance="danger">Hello Button</Button>;
-const none = () => <Button id="none" appearance="none">Good for icon only button</Button>;
 const disabled = () => <Button id="disabled" isDisabled={true}>Hello Button</Button>;
 const isLoading = () => (
     <Button id="isLoading" appearance="primary" isLoading={true}>
@@ -132,7 +131,7 @@ const buttonIconLeft = () => (
 );
 
 const iconOnly = () => (
-    <Button id="noneaddicon" appearance="none" iconTitle="Add icon" isIconOnly={true}>
+    <Button id="noneaddicon" iconTitle="Add icon" isIconOnly={true}>
         <CloseCircleIcon size="32" />
     </Button>
 );

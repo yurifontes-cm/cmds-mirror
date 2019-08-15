@@ -113,7 +113,7 @@ describe('Button component', () => {
 
     it('should render `cmds-button--none` class', () => {
         const wrapper = shallow(
-            <Button appearance="none"
+            <Button isIconOnly={true}
                 id="button"
             >
                 Button
