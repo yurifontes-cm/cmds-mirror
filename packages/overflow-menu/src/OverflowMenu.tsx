@@ -29,17 +29,7 @@ class OverflowMenu extends PureComponent<Props, State> {
         /**
          * Child elements. It takes in the Item element.
          */
-        children: (props: any, propName: any, componentName: any) => {
-            const prop = props[propName];
-            let error = null;
-
-            React.Children.forEach(prop, (child: any) => {
-                if (child.type !== Item) {
-                    error = new Error(`'${componentName}' children is ${child.type} should be of type Item.`);
-                }
-            });
-            return error;
-        },
+        children: PropTypes.node.isRequired,
         /**
          * Renderable toggle element which opens the menu. (Usually a button)
          */
