@@ -66,6 +66,7 @@ $cmds-edit-inline-underline-weight: 1px;
 }
 
 .cmds-edit-inline__input {
+    background-color: transparent;
     border: 0;
     border-bottom: $cmds-edit-inline-underline-weight solid $cmds-g-color-grey-300;
     box-shadow: 0 1px 0 rgba($cmds-g-color-grey-700, 0.3);
