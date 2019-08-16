@@ -45,12 +45,14 @@
 
 .cmds-choice-heading {
     color: $cmds-g-color-grey-800;
+    font-size: rem($cmds-g-font-size--base);
     font-weight: $cmds-g-font-weight-bold;
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
 
 .cmds-choice-description {
     color: $cmds-g-color-grey-500;
+    font-size: rem($cmds-g-font-size-small);
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
 
