@@ -18,9 +18,9 @@
     "dist"
   ],
   "category": "overlays",
-  "cmds:status": "stable",
-  "cmds:component": "drop-menu",
-  "cmds:menuname": "DropMenu",
+  "status": "stable",
+  "component": "drop-menu",
+  "menuname": "DropMenu",
   "cmds:shortdesc": "A DropMenu is a transient menu that appears above other content, and provides the user with available actions. It can be dismissed by interacting outside of the menu.",
   "cmds:imports": "DropMenu, Item",
   "webpack:entry": "src/index.ts",
