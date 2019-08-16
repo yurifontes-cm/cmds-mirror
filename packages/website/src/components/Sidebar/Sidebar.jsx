@@ -149,7 +149,7 @@ const Sidebar = ({docs}) => {
                                                     'c-sidebar__category-button--is-open': activeKey.copyKey,
                                                 })}
                                                 style={{color: 'currentColor'}}>
-                                                Copy
+                                                Writing
                                                 <svg
                                                 aria-hidden="true"
                                                 className="c-sidebar__category-button-caret"
