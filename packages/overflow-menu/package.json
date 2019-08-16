@@ -1,6 +1,6 @@
 {
     "name": "@cmds/overflow-menu",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -14,7 +14,9 @@
         "preview": "cd ../.. && npm run preview @cmds/overflow-menu react",
         "start": "npm run preview"
     },
-    "files": ["dist"],
+    "files": [
+        "dist"
+    ],
     "category": "overlays",
     "cmds:status": "stable",
     "cmds:component": "overflow-menu",
