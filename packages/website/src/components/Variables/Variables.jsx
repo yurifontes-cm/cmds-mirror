@@ -294,7 +294,7 @@ class Variables extends PureComponent {
                                 </tr>
                                 <tr>
                                     <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-2x-large</code></th>
-                                    <Td>128x</Td>
+                                    <Td>28px</Td>
                                 </tr>
                                 <tr>
                                     <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-3x-large</code></th>
