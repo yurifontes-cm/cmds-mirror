@@ -269,52 +269,32 @@ class Variables extends PureComponent {
                                     <Th scope="rowgroup" className="c-props-table__group-heading" colspan="2" textAlign="left">Font size (use with <code>rem($value)</code>)</Th>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-2x-small</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size--x-small</code></th>
                                     <Td>12px</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-x-small</code></th>
-                                    <Td>13px</Td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-small</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size--small</code></th>
                                     <Td>14px</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size--base</code></th>
                                     <Td>16px</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-large</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size--large</code></th>
                                     <Td>18px</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-x-large</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size--x-large</code></th>
                                     <Td>24px</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-2x-large</code></th>
-                                    <Td>28px</Td>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size--2x-large</code></th>
+                                    <Td>36px</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-3x-large</code></th>
-                                    <Td>32px</Td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-4x-large</code></th>
-                                    <Td>40px</Td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-5x-large</code></th>
-                                    <Td>48px</Td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-6x-large</code></th>
-                                    <Td>56px</Td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-7x-large</code></th>
-                                    <Td>72px</Td>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size--3x-large</code></th>
+                                    <Td>42px</Td>
                                 </tr>
                             </tbody>
                             <tbody>
@@ -322,20 +302,12 @@ class Variables extends PureComponent {
                                     <Th scope="rowgroup" className="c-props-table__group-heading" colspan="2" textAlign="left">Font weight</Th>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-weight-light</code></th>
-                                    <Td>300</Td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-weight-normal</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-weight--normal</code></th>
                                     <Td>400</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-weight-semi-bold</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-weight--medium</code></th>
                                     <Td>500</Td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-weight-bold</code></th>
-                                    <Td>700</Td>
                                 </tr>
                             </tbody>
                             <tbody>
