@@ -6,7 +6,7 @@
 
 .cmds-choice {
     display: flex;
-    margin-bottom: rem($cmds-g-spacing-x-small);
+    margin-bottom: rem($cmds-g-space-tiny);
 
     &:last-child {
         margin-bottom: 0;
@@ -14,33 +14,35 @@
 }
 
 /**
- * Radio
+ * type: checkbox and radio
  *
- * 1. Fix vertical alignment in IE11.
- * 2. Visually render the control before the label.
+ * 1. Set height to normalise across different browsers (so it doesn’t appear blurry).
+ * 2. Fix vertical alignment in IE11.
  * 3. Nudge down the control a bit to get it vertically aligned with its label
  *    due to the label’s line height.
  * 4. Have the label take up the majority of the space of its container
  *    leaving the control to only take up the space it needs to.
- * 5. Apply a gutter between the input and the label using `padding` not
- *    `margin` so we don’t have any non-interactive gaps.
  */
 
-.cmds-choice--none .cmds-choice-input {
-    align-self: flex-start; // [1]
-    order: -1; // [2]
-    position: relative; // [3]
-    top: rem(3); // [3]
+.cmds-choice-input {
+    height: 1rem; // [1]
+    width: 1rem; // [1]
 
     &:disabled {
         opacity: $cmds-g-opacity-disabled;
     }
 }
 
+.cmds-choice--none .cmds-choice-input {
+    align-self: flex-start; // [2]
+    position: relative; // [3]
+    top: rem(3); // [3]
+}
+
 .cmds-choice-label {
     flex: 1; // [4]
     font-size: rem($cmds-g-font-size-small);
-    padding-left: rem($cmds-g-spacing-x-small); // [5]
+    padding-left: rem($cmds-g-space-tiny);
 }
 
 .cmds-choice-heading {
@@ -72,7 +74,7 @@
 
 /**
  * Choice
- * type: radio
+ * type: radio and checkbox
  * appearance: panel
  */
 
@@ -126,7 +128,7 @@
 
 /**
  * Choice
- * type: radio
+ * type: radio and checkbox
  * appearance: compact-panel
  */
 
@@ -145,4 +147,41 @@
     right: auto;
     top: 50%;
     transform: translateY(-50%);
+}
+
+/**
+ * Choice
+ * type: checkbox
+ *
+ * 1. Align checkbox with label in Firefox.
+ * 2. Don’t let the checkbox change size because of flex, particularly if the label
+ *    is multi-line.
+ * 3. Value of `$cmds-g-space-small` + 3 (`.cmds-choice--none .cmds-choice-input` rule).
+ */
+
+.cmds-choice-input--checkbox {
+    align-self: flex-start;
+    flex-shrink: 0; // [2]
+    position: relative;
+    top: rem(19); // [3]
+}
+
+/**
+ * Choice
+ * type: checkbox
+ * appearance: list
+ */
+
+.cmds-choice--list {
+    border-bottom: 1px solid $cmds-g-color-medium-grey;
+    margin-bottom: 0;
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.cmds-choice--list .cmds-choice-label {
+    font-size: rem($cmds-g-font-size);
+    padding: rem($cmds-g-space-small) 0 rem($cmds-g-space-small) rem($cmds-g-space-regular);
 }
