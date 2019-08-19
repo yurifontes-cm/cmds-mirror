@@ -103,7 +103,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
                 <div className="doc-c-bg-grey-box">
                     <Spacing size="small">
                         <div className="doc-c-bg-white">
@@ -111,7 +111,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>small</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>small</p>
                 <div className="doc-c-bg-grey-box">
                     <Spacing size="base">
                         <div className="doc-c-bg-white">
@@ -119,7 +119,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>base</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>base</p>
                 <div className="doc-c-bg-grey-box">
                     <Spacing size="medium">
                         <div className="doc-c-bg-white">
@@ -127,7 +127,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>medium</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>medium</p>
                 <div className="doc-c-bg-grey-box">
                     <Spacing size="large">
                         <div className="doc-c-bg-white">
@@ -135,7 +135,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>large</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>large</p>
                 <div className="x-large doc-c-bg-grey-box">
                     <Spacing size="x-large">
                         <div className="doc-c-bg-white">
@@ -143,7 +143,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>x-large</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>x-large</p>
                 <div className="x-large doc-c-bg-grey-box">
                     <Spacing size="xx-large">
                         <div className="doc-c-bg-white">
@@ -151,7 +151,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>xx-large</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>xx-large</p>
             </div>
         </div>
         <div className="doc-o-container c-section--description">
@@ -187,7 +187,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
                 <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                     <Spacing size="small" type="inside-horizontal">
                         <div className="doc-c-bg-white">
@@ -199,7 +199,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>small</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>small</p>
                 <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                     <Spacing size="base" type="inside-horizontal">
                         <div className="doc-c-bg-white">
@@ -211,7 +211,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>base</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>base</p>
                 <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                     <Spacing size="medium" type="inside-horizontal">
                         <div className="doc-c-bg-white">
@@ -223,7 +223,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>medium</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>medium</p>
                 <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                     <Spacing size="large" type="inside-horizontal">
                         <div className="doc-c-bg-white">
@@ -235,7 +235,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>large</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>large</p>
                 <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                     <Spacing size="x-large" type="inside-horizontal">
                         <div className="doc-c-bg-white">
@@ -247,7 +247,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>extra large</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>extra large</p>
                 <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                     <Spacing size="xx-large" type="inside-horizontal">
                         <div className="doc-c-bg-white">
@@ -259,7 +259,7 @@ type="outside">
                         </div>
                     </Spacing>
                 </div>
-                <p class="doc-small-text" style={{textAlign: 'center'}}>extra extra large</p>
+                <p className="doc-small-text" style={{textAlign: 'center'}}>extra extra large</p>
             </div>
         </div>
         <div className="doc-o-container c-section--description">
@@ -293,7 +293,7 @@ type="outside">
                             />
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="small" type="inside-vertical">
                             <Input
@@ -303,7 +303,7 @@ type="outside">
                             />
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>small</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>small</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="base" type="inside-vertical">
                             <Input
@@ -313,7 +313,7 @@ type="outside">
                             />
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>base</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>base</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="medium" type="inside-vertical">
                             <Input
@@ -323,7 +323,7 @@ type="outside">
                             />
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>medium</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>medium</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="large" type="inside-vertical">
                             <Input
@@ -333,7 +333,7 @@ type="outside">
                             />
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>large</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>large</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="x-large" type="inside-vertical">
                             <Input
@@ -343,7 +343,7 @@ type="outside">
                             />
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>extra large</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>extra large</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="xx-large" type="inside-vertical">
                             <Input
@@ -353,7 +353,7 @@ type="outside">
                             />
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>extra extra large</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>extra extra large</p>
                 </Spacing>
             </div>
         </div>
@@ -389,7 +389,7 @@ type="outside">
                         <h2 className="cmds-heading-sub-title">Update card details</h2>
                         <p>Update your card details below...</p>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="small" type="outside">
                             <Banner appearance="success"
@@ -399,7 +399,7 @@ type="outside">
                         <h2 className="cmds-heading-sub-title">Update card details</h2>
                         <p>Update your card details below...</p>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>small</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>small</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="base" type="outside">
                             <Banner appearance="success"
@@ -409,7 +409,7 @@ type="outside">
                         <h2 className="cmds-heading-sub-title">Update card details</h2>
                         <p>Update your card details below...</p>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>base</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>base</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="medium" type="outside">
                             <Banner appearance="success"
@@ -419,7 +419,7 @@ type="outside">
                         <h2 className="cmds-heading-sub-title">Update card details</h2>
                         <p>Update your card details below...</p>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>medium</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>medium</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="large" type="outside">
                             <Banner appearance="success"
@@ -429,7 +429,7 @@ type="outside">
                         <h2 className="cmds-heading-sub-title">Update card details</h2>
                         <p>Update your card details below...</p>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>large</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>large</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="x-large" type="outside">
                             <Banner appearance="success"
@@ -439,7 +439,7 @@ type="outside">
                         <h2 className="cmds-heading-sub-title">Update card details</h2>
                         <p>Update your card details below...</p>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>extra large</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>extra large</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="xx-large" type="outside">
                             <Banner appearance="success"
@@ -449,7 +449,7 @@ type="outside">
                         <h2 className="cmds-heading-sub-title">Update card details</h2>
                         <p>Update your card details below...</p>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>extra extra large</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>extra extra large</p>
                 </Spacing>
             </div>
         </div>
@@ -497,7 +497,7 @@ type="outside">
                             <Button>Approve</Button>
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="small" type="children">
                             <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
@@ -513,7 +513,7 @@ type="outside">
                             <Button>Approve</Button>
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>small</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>small</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="base" type="children">
                             <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
@@ -529,7 +529,7 @@ type="outside">
                             <Button>Approve</Button>
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>base</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>base</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="medium" type="children">
                             <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
@@ -545,7 +545,7 @@ type="outside">
                             <Button>Approve</Button>
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>medium</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>medium</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="large" type="children">
                             <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
@@ -561,7 +561,7 @@ type="outside">
                             <Button>Approve</Button>
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>large</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>large</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="x-large" type="children">
                             <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
@@ -577,7 +577,7 @@ type="outside">
                             <Button>Approve</Button>
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>extra large</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>extra large</p>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <Spacing size="xx-large" type="children">
                             <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
@@ -593,7 +593,7 @@ type="outside">
                             <Button>Approve</Button>
                         </Spacing>
                     </div>
-                    <p class="doc-small-text" style={{textAlign: 'center'}}>extra extra large</p>
+                    <p className="doc-small-text" style={{textAlign: 'center'}}>extra extra large</p>
                 </Spacing>
             </div>
         </div>
@@ -603,7 +603,7 @@ type="outside">
             </Spacing>
             <p>Install the component dependency:</p>
             <CodeBlock>
-                {`npm install @cmds/spacing`}
+                {`yarn add @cmds/spacing`}
             </CodeBlock>
             <p>Import CSS for the component:</p>
             <CodeBlock>

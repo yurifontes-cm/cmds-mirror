@@ -141,7 +141,7 @@ export const Content = ({data}) => {
                 </Spacing>
                 <p>Install the component dependency:</p>
                 <CodeBlock>
-                    {`npm install @cmds/${folderName}`}
+                    {`yarn add @cmds/${folderName}`}
                 </CodeBlock>
                 <p>Include this component in your application</p>
                 <CodeBlock>
