@@ -40,7 +40,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#5d5d65'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#5d5d65'}} />
                                             </div>
                                             <div className="cmds-grid__item">#5d5d65</div>
                                         </div>
@@ -51,7 +51,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#8a8b93'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#8a8b93'}} />
                                             </div>
                                             <div className="cmds-grid__item">#8a8b93</div>
                                         </div>
@@ -62,7 +62,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#bebec2'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#bebec2'}} />
                                             </div>
                                             <div className="cmds-grid__item">#bebec2</div>
                                         </div>
@@ -73,7 +73,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#ececed'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#ececed'}} />
                                             </div>
                                             <div className="cmds-grid__item">#ececed</div>
                                         </div>
@@ -84,7 +84,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#111324'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#111324'}} />
                                             </div>
                                             <div className="cmds-grid__item">#111324</div>
                                         </div>
@@ -95,7 +95,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#2a2941'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#2a2941'}} />
                                             </div>
                                             <div className="cmds-grid__item">#2a2941</div>
                                         </div>
@@ -106,7 +106,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#7856ff'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#7856ff'}} />
                                             </div>
                                             <div className="cmds-grid__item">#7856ff</div>
                                         </div>
@@ -117,7 +117,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#51cfdb'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#51cfdb'}} />
                                             </div>
                                             <div className="cmds-grid__item">#51cfdb</div>
                                         </div>
@@ -128,7 +128,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#65b9ff'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#65b9ff'}} />
                                             </div>
                                             <div className="cmds-grid__item">#65b9ff</div>
                                         </div>
@@ -139,7 +139,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#ff7055'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#ff7055'}} />
                                             </div>
                                             <div className="cmds-grid__item">#ff7055</div>
                                         </div>
@@ -155,7 +155,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#5675dc'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#5675dc'}} />
                                             </div>
                                             <div className="cmds-grid__item">#5675dc</div>
                                         </div>
@@ -166,7 +166,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#3cd7ab'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#3cd7ab'}} />
                                             </div>
                                             <div className="cmds-grid__item">#3cd7ab</div>
                                         </div>
@@ -177,7 +177,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#a6dc56'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#a6dc56'}} />
                                             </div>
                                             <div className="cmds-grid__item">#a6dc56</div>
                                         </div>
@@ -188,7 +188,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#dcbd56'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#dcbd56'}} />
                                             </div>
                                             <div className="cmds-grid__item">#dcbd56</div>
                                         </div>
@@ -199,7 +199,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#dc7e56'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#dc7e56'}} />
                                             </div>
                                             <div className="cmds-grid__item">#dc7e56</div>
                                         </div>
@@ -210,7 +210,7 @@ class Variables extends PureComponent {
                                     <Td>
                                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
                                             <div className="cmds-grid__item">
-                                                <div className="c-props-table__swatch" style={{backgroundColor: '#d63838'}}></div>
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#d63838'}} />
                                             </div>
                                             <div className="cmds-grid__item">#d63838</div>
                                         </div>
@@ -277,7 +277,7 @@ class Variables extends PureComponent {
                                     <Td>14px</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size--base</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size</code></th>
                                     <Td>16px</Td>
                                 </tr>
                                 <tr>
