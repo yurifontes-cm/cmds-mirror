@@ -35,7 +35,7 @@
 @import '@cmds/skeleton-loader/dist/component.css';
 @import '@cmds/input/dist/component.css';
 @import '@cmds/breadcrumbs/dist/component.css';
-@import '@cmds/drop-menu/dist/component.css';
+@import '@cmds/overflow-menu/dist/component.css';
 @import '@cmds/choice/dist/component.css';
 
 $primary: $cmds-g-color-grey-900;
@@ -48,8 +48,8 @@ body {
     color: $primary;
     font-family: $cmds-g-font-family;
     font-size: rem($cmds-g-font-size);
+    background-color: #fafafb;
     margin: 0;
-    height: 100%;
     overflow: auto;
 }
 
@@ -79,111 +79,72 @@ a {
 }
 
 .c-sidebar {
-    background: linear-gradient($cmds-g-color-grey-100 rem(176), $cmds-g-color-grey-300);
-    border-bottom: rem(24) solid $cmds-g-color-sky-blue-500;
-    font-size: rem($cmds-g-font-size-small);
-    height: rem(320);
-    left: 0;
-    overflow: scroll;
-    padding: rem(32);
-    position: absolute;
-    top: rem(-296);
-    transition: top 0.5s ease;
-    width: 100%;
-    z-index: 1;
-
-    &:hover {
-        top: 0;
-    }
-
-    @media (min-width: 60rem) {
-        background: none;
-        border-bottom: 0;
-        border-right: 1px solid $cmds-g-color-grey-300;
-        flex-grow: 1;
-        flex-shrink: 0;
-        height: 100vh;
-        min-width: rem(192);
-        overflow: auto;
-        padding: 1.5rem 2rem;
-        position: fixed;
-        top: auto;
-        transition: left 0.5s ease-in;
-        width: 20vw;
-    }
+    background-color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 2rem;
+    padding-left: 64px;
+    padding-top: 64px;
+    width: 300px;
+    padding-bottom: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    max-height: 100vh;
+    transition: transform 0.5s ease-in;
+    position: fixed;
+    z-index: 2;
 }
 
 .c-sidebar-toggle {
     color: $cmds-g-color-medium-grey;
-    display: none;
+    display: block;
     font-size: 1.5rem;
-    left: 20vw;
+    left: 300px;
     line-height: 1;
     padding: 0.5rem 0.75rem;
     position: fixed;
-    top: 0;
+    transition: left 0.5s ease-in;
+    z-index: 1;
+}
 
-    @media (min-width: 60rem) {
-        display: block;
-        transition: left 0.5s ease-in;
-    }
+.c-docs-app {
+    transition: margin 0.5s ease-in;
+}
+
+.c-docs-app.is-full-screen {
+    margin-left: -300px;
 }
 
 .c-sidebar-toggle.is-on {
     left: 0;
 }
 
+.c-sidebar-toggle__icon {
+    position: absolute;
+}
+
 .c-sidebar-toggle.is-on .c-sidebar-toggle__icon,
 .c-sidebar-toggle .c-sidebar-toggle__icon-menu {
-    display: none;
+    opacity: 0;
 }
 
 .c-sidebar-toggle .c-sidebar-toggle__icon,
 .c-sidebar-toggle.is-on .c-sidebar-toggle__icon-menu {
-    display: inline-block;
-}
-
-.c-sidebar.is-closed {
-    left: -20vw;
-}
-
-.c-sidebar.is-closed + .c-content,
-.c-sidebar.is-closed + .doc-o-content {
-    margin-left: 0;
-}
-
-.c-sidebar__menus {
-    box-sizing: border-box;
-    display: flex;
-    justify-content: space-between;
-
-    ul {
-        margin-left: 1.5rem;
-    }
-
-    div:first-child {
-        @media (max-width: 60rem) {
-            margin-top: 1.5rem;
-        }
-    }
-
-    @media (min-width: 60rem) {
-        display: block;
-    }
+    opacity: 1;
 }
 
 .c-content {
-    background-color: $cmds-g-color-white;
+    background-color: rgb(250, 250, 250);
     font-size: rem($cmds-g-font-size);
+    grid-column-start: 2;
     height: 100vh;
     line-height: 1.7;
     max-width: 100%;
-    padding: 2rem;
-
-    @media (min-width: 60rem) {
-        margin-left: 20vw;
-        transition: margin-left 0.5s ease-in;
-    }
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 7rem;
+    transition: transform 0.5s ease-in, width 0.5s ease-in;
 }
 
 /**
@@ -191,48 +152,29 @@ a {
  */
 
 .doc-o-content {
-    background-color: hsla(0, 0%, 100%, 1); // #fff
     font-size: rem(16);
     line-height: 1.7;
-    padding: rem(48) rem(32) rem(16);
-
-    @media (min-width: 60rem) {
-        margin-left: 20vw;
-        min-height: 100vh;
-        padding-top: rem(16);
-        transition: margin-left 0.5s ease-in;
-        width: calc(100% - 20vw);
-    }
+    overflow-x: hidden;
+    padding: 7rem;
+    min-height: 100vh;
+    grid-column-start: 2;
 }
 
 .c-section,
 .doc-o-container {
-    margin: 0 auto;
-    max-width: 52rem;
 }
 
 .c-section--examples {
-    max-width: 70rem;
 }
 
 .doc-o-container {
-    @media (min-width: 60rem) {
-        width: 48.75rem;
-    }
 }
 
 .doc-o-container--wider {
-    max-width: 62.5rem;
     width: 100%;
 }
 
 .c-section--description {
-    h1:not(.c-doc-no) {
-        font-size: rem(42);
-        margin-bottom: 1.25rem;
-        margin-top: 0.5rem;
-    }
-
     h2:not(.cmds-banner__heading) {
         font-size: rem(32);
         margin-bottom: 1.25rem;
@@ -243,10 +185,6 @@ a {
         font-size: rem(25);
         margin-bottom: 1.5rem;
         margin-top: 1.5rem;
-    }
-
-    p {
-        margin: rem($cmds-g-spacing) 0;
     }
 
     .cmds-banner__text p {
@@ -265,8 +203,9 @@ a {
  */
 
 .doc-h1 {
-    font-size: rem(42);
-    margin: rem(20) 0;
+    font-size: 5rem;
+    line-height: 1.05;
+    font-weight: 700;
 }
 
 .doc-h2 {
@@ -280,6 +219,8 @@ a {
 }
 
 p {
+    margin: rem($cmds-g-spacing) 0;
+
     .doc-o-paragraph & {
         margin: rem(20) 0;
     }
@@ -288,6 +229,25 @@ p {
 .doc-small-text {
     color: $cmds-g-color-grey;
     font-size: rem($cmds-g-font-size-small);
+}
+
+.doc-shortdesc {
+    font-size: rem($cmds-g-font-size--large);
+    max-width: 45rem;
+}
+
+.doc-longdesc--closed {
+    position: relative;
+}
+
+.doc-longdesc--closed::before {
+    background-image: linear-gradient(transparent 50%, rgb(250, 250, 250));
+    content: '';
+    height: 150px;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
 }
 
 /**
@@ -310,6 +270,10 @@ p {
 
 .c-component-status--deprecated {
     color: $cmds-g-color-red;
+}
+
+.c-component-status--under-review {
+    color: #ce7007;
 }
 
 .c-example-title {
@@ -603,4 +567,60 @@ p {
 .doc-o-content .cmds-checkbox,
 .c-content .cmds-checkbox {
     line-height: 1.5;
+}
+
+.c-sidebar__heading-components {
+    margin: 0;
+    padding: 0;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.c-sidebar__logo {
+    margin-bottom: 2rem;
+}
+
+.c-sidebar__category-button-caret {
+    color: rgb(93, 93, 101);
+    display: inline-block;
+    height: 0.5rem;
+    margin-bottom: 0.15rem;
+    margin-left: 0.35rem;
+    transform: rotate(270deg);
+    width: 0.5rem;
+    vertical-align: middle;
+}
+
+
+.c-sidebar__category-button--is-open .c-sidebar__category-button-caret {
+    transform: none;
+}
+
+.c-sidebar__link {
+    color: rgb(66, 94, 120);
+    display: block;
+    font-size: 0.9rem;
+    margin-left: 0.5rem;
+    padding: 0.5rem 0px;
+    text-decoration: none;
+}
+
+.c-sidebar__link.is-active {
+    color: rgb(0, 108, 209);
+    font-weight: 500;
+}
+
+.c-sidebar__category-list {
+    margin-top: 0.5rem;
+}
+
+.l-docs-app {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+}
+
+html {
+    background: transparent;
 }

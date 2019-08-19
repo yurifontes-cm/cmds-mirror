@@ -17,9 +17,11 @@
   "files": [
     "dist"
   ],
+  "category": "icons-labels",
   "cmds:status": "stable",
   "cmds:component": "lozenge",
   "cmds:menuname": "Lozenge",
+  "cmds:shortdesc": "The Lozenge is a component that highlights an item’s status.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

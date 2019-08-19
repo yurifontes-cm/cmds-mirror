@@ -16,9 +16,6 @@ interface Props {
     data: BarData[];
 }
 
-/**
- * A set of horizontal bars that visually represents data.
- */
 class BarChart extends PureComponent<Props, {}> {
     static propTypes = {
         /**

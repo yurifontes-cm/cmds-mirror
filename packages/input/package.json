@@ -1,6 +1,6 @@
 {
   "name": "@cmds/input",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -21,6 +21,7 @@
   "cmds:status": "stable",
   "cmds:component": "input",
   "cmds:menuname": "Input",
+  "cmds:shortdesc": "A component that accepts text as an input.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

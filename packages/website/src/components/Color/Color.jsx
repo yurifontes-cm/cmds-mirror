@@ -2,6 +2,7 @@ import React, {PureComponent} from 'react';
 import {ColorPalette} from './ColorPalette';
 import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
+import {Spacing} from '@cmds/spacing';
 import {Feedback} from '~components/Feedback';
 import './Color.scss';
 
@@ -12,6 +13,10 @@ class Color extends PureComponent {
         this.state = [
             {
                 colors: [
+                    {
+                        hex: 'ffffff',
+                        name: 'white',
+                    },
                     {
                         hex: '5d5d65',
                         name: 'dark-grey',
@@ -92,26 +97,31 @@ class Color extends PureComponent {
             <div className="c-content">
                 <div className="c-content__header">
                     <div className="c-section c-section--description">
-                        <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
-                            <div className="cmds-grid__item">
-                                <h1 className="doc-h1">Color</h1>
-                            </div>
-                            <div className="cmds-grid__item cmds-grid--split">
-                                <Feedback componentName="Color" />
-                            </div>
-                        </div>
-                        <Banner
-                            appearance="info"
-                            heading="This page reflects the new Color documentation"
-                        >
-                            <p>
-                                <Button
-                                    appearance="link"
-                                    href="/#/color-legacy"
-                                >Visit legacy Color documentation</Button>
-                            </p>
-                        </Banner>
-                        <p>The color palette is designed into 2 groups, primary and secondary. Each color is provided with its SASS variable, color codes in various formats and contrast ratio whether it is passed the WCAG.</p>
+                        <Spacing type="outside" size="xx-large">
+                            <Spacing type="children">
+                                <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                                    <div className="cmds-grid__item">
+                                        <h1 className="doc-h1">Color</h1>
+                                    </div>
+                                    <div className="cmds-grid__item cmds-grid--split">
+                                        <Feedback componentName="Color" />
+                                    </div>
+                                </div>
+                                <Banner
+                                    appearance="info"
+                                    heading="This page reflects the new Color documentation"
+                                >
+                                    <p>
+                                        <Button
+                                            appearance="link"
+                                            href="/#/color-legacy"
+                                        >Visit legacy Color documentation</Button>
+                                    </p>
+                                </Banner>
+                                <p className="doc-shortdesc">The color palette is organised into two groups, primary and secondary. Each color is provided with a variable, color codes in various formats and contrast ratio indicating if it passes WCAG.</p>
+                            </Spacing>
+                        </Spacing>
+
                         <p>By clicking on the color section, it changes the background color allowing you to see the font color on both black and white background.</p>
                         <p>Please make sure that the color you choose passes the WCAG depending on the black or white background.</p>
 

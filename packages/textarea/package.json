@@ -21,6 +21,7 @@
   "cmds:status": "stable",
   "cmds:component": "textarea",
   "cmds:menuname": "Textarea",
+  "cmds:shortdesc": "A component that accepts multi-line text as an input.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

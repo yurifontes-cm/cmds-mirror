@@ -57,21 +57,22 @@ class StateContainer extends Component {
 const EditInlineExamples = () => (
     <React.Fragment>
         <Spacing type="inside-vertical" size="small">
-            <StateContainer>
-                {({textValue, editTextValue, isEditable, enterEditMode, exitEditMode}) => (
-                    <EditInline
-                        editButtonText="Rename"
-                        id="default"
-                        isEditable={isEditable}
-                        label="editable text"
-                        onCancelEditable={exitEditMode}
-                        onChange={editTextValue}
-                        onEnterEditable={enterEditMode}
-                        value={textValue}
-                    />
-                )}
-            </StateContainer>
-            <CodeBlock>
+            <Spacing type="children">
+                <StateContainer>
+                    {({textValue, editTextValue, isEditable, enterEditMode, exitEditMode}) => (
+                        <EditInline
+                            editButtonText="Rename"
+                            id="default"
+                            isEditable={isEditable}
+                            label="editable text"
+                            onCancelEditable={exitEditMode}
+                            onChange={editTextValue}
+                            onEnterEditable={enterEditMode}
+                            value={textValue}
+                        />
+                    )}
+                </StateContainer>
+                <CodeBlock>
 {`<StateContainer>
     {({textValue, editTextValue, isEditable, enterEditMode}) => (
         <EditInline
@@ -85,7 +86,8 @@ const EditInlineExamples = () => (
         />
     )}
 </StateContainer>`}
-            </CodeBlock>
+                </CodeBlock>
+            </Spacing>
         </Spacing>
     </React.Fragment>
 );

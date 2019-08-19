@@ -1,6 +1,6 @@
 {
     "name": "@cmds/choice",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -20,6 +20,7 @@
     "cmds:status": "stable",
     "cmds:component": "choice",
     "cmds:menuname": "Choice",
+    "cmds:shortdesc": "The Choice component lets you create a checkbox, a group of checkboxes, or a list of grouped radio buttons. Radio buttons allow a single choice and checkboxes allow multiple choice.",
     "category": "forms",
     "webpack:entry": "src/index.ts",
     "publishConfig": {

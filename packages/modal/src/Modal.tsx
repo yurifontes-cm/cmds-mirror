@@ -29,10 +29,6 @@ interface Props {
     width?: number;
 }
 
-/**
- * A secondary window with information that catches the attention of the user and temporarily covers the content of the page,
- * but is still within the context of the task.
- */
 class Modal extends PureComponent<Props> {
     static propTypes = {
         /** Adds button or text in the footer with its func. */

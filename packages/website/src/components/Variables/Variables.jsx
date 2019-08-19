@@ -11,17 +11,19 @@ class Variables extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <div className="c-section c-section--description">
-                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
-                        <div className="cmds-grid__item">
-                            <h1 className="doc-h1">Variables</h1>
+                <Spacing type="outside" size="xx-large">
+                    <Spacing type="children">
+                        <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                            <div className="cmds-grid__item">
+                                <h1 className="doc-h1">Variables</h1>
+                            </div>
+                            <div className="cmds-grid__item cmds-grid--split">
+                                <Feedback componentName="Variables" />
+                            </div>
                         </div>
-                        <div className="cmds-grid__item cmds-grid--split">
-                            <Feedback componentName="Variables" />
-                        </div>
-                    </div>
-                    <p>The following table contains all of the variables in CMDS along with their corresponding value.</p>
-                </div>
+                        <p className="doc-shortdesc">The following table contains all of the variables in CMDS along with their corresponding value.</p>
+                    </Spacing>
+                </Spacing>
                 <div className="c-section">
                     <Spacing type="inside-vertical" size="large">
                         <Table className="c-props-table">

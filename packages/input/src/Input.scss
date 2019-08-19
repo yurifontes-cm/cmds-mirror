@@ -28,6 +28,7 @@ $cmds-opacity-disabled: 0.6;
     background-color: $cmds-g-color-white;
     border: 0;
     border-radius: rem($cmds-input-border-radius);
+    box-sizing: border-box;
     box-shadow: $cmds-input-box-shadow;
     color: $cmds-g-color-text;
     font-size: rem($cmds-g-font-size-small);

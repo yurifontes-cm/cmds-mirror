@@ -10,10 +10,6 @@ interface Props {
     children: React.ReactNode | React.ReactNode[];
     className?: string;
 }
-/**
- * The box is a flexible outlined component. It serves as an entry point to more detailed information. Boxes grow in height but will remain
- * the width of their parent.
- */
 
 class Box extends PureComponent<Props, {}> {
     static propTypes = {

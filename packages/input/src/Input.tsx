@@ -24,8 +24,6 @@ interface Props {
 }
 
 /**
- * A component that accepts text as an input.
- *
  * ## Accessibility
  *
  * `required` prop is to make the input field mandatory and will add the `required` attribute to the input field.

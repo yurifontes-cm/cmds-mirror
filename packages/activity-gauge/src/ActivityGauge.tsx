@@ -58,9 +58,6 @@ export interface Props {
     valuePercentage: number;
 }
 
-/**
- * A circular chart with inner rings that visually represents data.
- */
 class ActivityGauge extends PureComponent<Props, {}> {
     static propTypes = {
         /**

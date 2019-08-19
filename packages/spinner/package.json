@@ -17,9 +17,11 @@
   "files": [
     "dist"
   ],
+  "category": "feedback-indicators",
   "cmds:status": "stable",
   "cmds:component": "spinner",
   "cmds:menuname": "Spinner",
+  "cmds:shortdesc": "A component used to indicate that loading of the page or page elements is in progress.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

@@ -1,6 +1,6 @@
 {
   "name": "@cmds/banner",
-  "version": "7.0.7",
+  "version": "7.0.16",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -18,9 +18,11 @@
   "files": [
     "dist"
   ],
+  "category": "feedback-indicators",
   "cmds:status": "stable",
   "cmds:component": "banner",
   "cmds:menuname": "Banner",
+  "cmds:shortdesc": "The Banner is a box displaying information that is colour coded based on its purpose. The Banner can also be dismissed with an onClose event.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

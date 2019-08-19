@@ -18,9 +18,9 @@
     "dist"
   ],
   "category": "forms",
-  "cmds:status": "stable",
-  "cmds:component": "checkbox",
-  "cmds:menuname": "Checkbox",
+  "status": "stable",
+  "component": "checkbox",
+  "menuname": "Checkbox",
   "cmds:imports": "Checkbox, CheckboxGroup",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
