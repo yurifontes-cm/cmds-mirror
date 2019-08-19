@@ -25,8 +25,8 @@
  */
 
 .cmds-choice-input {
-    height: 1rem; // [1]
-    width: 1rem; // [1]
+    height: rem($cmds-g-font-size); // [1]
+    width: rem($cmds-g-font-size); // [1]
 
     &:disabled {
         opacity: $cmds-g-opacity-disabled;

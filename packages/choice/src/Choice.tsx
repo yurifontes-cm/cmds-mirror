@@ -108,10 +108,7 @@ class Choice extends PureComponent<ChoiceProps> {
                 />
                 {!panelAppearance && (
                     <label
-                        className={classNames({
-                            'cmds-choice-label': true,
-                            'cmds-g-break-word': true,
-                        })}
+                        className={classNames('cmds-choice-label cmds-g-break-word')}
                         htmlFor={id}>
                         {label}
                     </label>
