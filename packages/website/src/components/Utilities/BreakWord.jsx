@@ -13,7 +13,7 @@ class BreakWord extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
+            <div className="c-content">
                 <div className="doc-description">
                     <Spacing type="outside" size="xx-large">
                         <Spacing type="children">
