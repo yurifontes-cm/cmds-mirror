@@ -51,31 +51,31 @@ class Typography extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <div className="doc-description">
-                    <Spacing type="outside" size="xx-large">
-                        <Spacing type="children">
-                            <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
-                                <div className="cmds-grid__item">
-                                    <h1 className="doc-h1">Typography</h1>
-                                </div>
-                                <div className="cmds-grid__item cmds-grid--split">
-                                    <Feedback componentName="Typography" />
-                                </div>
+                <Spacing type="outside" size="xx-large">
+                    <Spacing type="children">
+                        <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                            <div className="cmds-grid__item">
+                                <h1 className="doc-h1">Typography</h1>
                             </div>
-                            <Banner
-                                appearance="info"
-                                heading="This page reflects the new Typography documentation"
-                            >
-                                <p>
-                                    <Button
-                                        appearance="link"
-                                        href="/#/typography-legacy"
-                                    >Visit legacy Typography documentation</Button>
-                                </p>
-                            </Banner>
-                            <p className="doc-shortdesc">Typography consists of heading sizes, font sizes, and font weights. Where possible, an existing heading class should be used.</p>
-                        </Spacing>
+                            <div className="cmds-grid__item cmds-grid--split">
+                                <Feedback componentName="Typography" />
+                            </div>
+                        </div>
+                        <Banner
+                            appearance="info"
+                            heading="This page reflects the new Typography documentation"
+                        >
+                            <p>
+                                <Button
+                                    appearance="link"
+                                    href="/#/typography-legacy"
+                                >Visit legacy Typography documentation</Button>
+                            </p>
+                        </Banner>
+                        <p className="doc-shortdesc">Typography consists of heading sizes, font sizes, and font weights. Where possible, an existing heading class should be used.</p>
                     </Spacing>
+                </Spacing>
+                <div className="doc-description">
                     <h2 className="doc-h2">Headings</h2>
                     <p>
                         When using headings, the elements <code>h1</code> through to <code>h6</code> should be used and correctly
@@ -205,9 +205,7 @@ class Typography extends PureComponent {
                     ))}
                 </div>
 
-                <div className="c-section">
-                    <h2 className="doc-h2">Font weights</h2>
-                </div>
+                <h2 className="doc-h2">Font weights</h2>
                 <div className="doc-c-zebra">
                     <div className="doc-c-samplebox">
                         <h3 className="doc-c-samplebox_example cmds-font-weight--normal">
