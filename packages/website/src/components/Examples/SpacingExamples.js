@@ -46,13 +46,13 @@ const SpacingExamples = () => (
             </p>
             <h3 className="doc-h3">Size values</h3>
             <ul>
-                <li><code>tiny</code></li>
-                <li><code>small</code></li>
-                <li><code>base</code></li>
-                <li><code>medium</code></li>
-                <li><code>large</code></li>
-                <li><code>x-large</code></li>
-                <li><code>xx-large</code></li>
+                <li><code>tiny</code> (8px)</li>
+                <li><code>small</code> (16px)</li>
+                <li><code>base</code> (24px)</li>
+                <li><code>medium</code> (32px)</li>
+                <li><code>large</code> (48px)</li>
+                <li><code>x-large</code> (64px)</li>
+                <li><code>xx-large</code> (96px)</li>
             </ul>
             <h3 className="doc-h3">Type values</h3>
             <ul>

@@ -72,8 +72,8 @@ class ModalExamples extends PureComponent {
                                         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
                                     </Modal>
                                 )}
-                                <p className="doc-small-text">Default</p>
                             </div>
+                            <p className="doc-small-text">Default</p>
                         </Spacing>
                         </div>
                         <div className="cmds-grid-3">

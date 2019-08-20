@@ -1,3 +1,6 @@
+#### 9.0.1 (15 Aug 2019)
+Fix: Add box sizing.
+
 #### 9.0.0 (12 Aug 2019)
 Change: Remove unneeded `position` prop.
 
