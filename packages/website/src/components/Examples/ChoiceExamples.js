@@ -75,7 +75,7 @@ class StatePanel extends Component<Props, State> {
 
 const ChoiceExamples = () => (
     <React.Fragment>
-        <Spacing type="children" size="large">
+        <Spacing type="children">
             <h3 className="doc-h3">Radio group</h3>
             <form>
                 <Choice id="songs_1"
@@ -479,7 +479,7 @@ const ChoiceExamples = () => (
     }}
 </StatePanel>`}
             </CodeBlock>
-            <h3 className="doc-h3">Choice radio group with compact panel appearance</h3>
+            <h3 className="doc-h3">Choice checkbox group with compact panel appearance</h3>
             <StatePanel>
                 {({handleCheckboxChange, checkbox}) => {
                     return (
@@ -558,6 +558,169 @@ const ChoiceExamples = () => (
                     onChange={handleCheckboxChange}
                 />
             </Spacing>
+        );
+    }}
+</StatePanel>`}
+            </CodeBlock>
+            <h3 className="doc-h3">Choice checkbox group with list appearance</h3>
+            <StatePanel>
+                {({handleCheckboxChange, checkbox}) => {
+                    return (
+                        <div>
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Multi-Love"
+                                id="choice-1"
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Like Acid Rain"
+                                id="choice-2"
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Ur Life One Night"
+                                id="choice-3"
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Can’t Keep Checking My Phone"
+                                id="choice-4"
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Extreme Wealth and Casual Cruelty"
+                                id="choice-5"
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="The World Is Crowded"
+                                id="choice-6"
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Stage or Screen"
+                                id="choice-7"
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Necessary Evil"
+                                id="choice-8"
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Puzzles"
+                                id="choice-9"
+                                onChange={handleCheckboxChange}
+                            />
+                        </div>
+                    );
+                }}
+            </StatePanel>
+            <CodeBlock>
+{`<StatePanel>
+    {({handleCheckboxChange, checkbox}) => {
+        return (
+            <div>
+                <Choice
+                    appearance="list"
+                    type="checkbox"
+                    name="storyCheckList"
+                    label="Multi-Love"
+                    id="choice-1"
+                    onChange={handleCheckboxChange}
+                />
+                <Choice
+                    appearance="list"
+                    type="checkbox"
+                    name="storyCheckList"
+                    label="Like Acid Rain"
+                    id="choice-2"
+                    onChange={handleCheckboxChange}
+                />
+                <Choice
+                    appearance="list"
+                    type="checkbox"
+                    name="storyCheckList"
+                    label="Ur Life One Night"
+                    id="choice-3"
+                    onChange={handleCheckboxChange}
+                />
+                <Choice
+                    appearance="list"
+                    type="checkbox"
+                    name="storyCheckList"
+                    label="Can’t Keep Checking My Phone"
+                    id="choice-4"
+                    onChange={handleCheckboxChange}
+                />
+                <Choice
+                    appearance="list"
+                    type="checkbox"
+                    name="storyCheckList"
+                    label="Extreme Wealth and Casual Cruelty"
+                    id="choice-5"
+                    onChange={handleCheckboxChange}
+                />
+                <Choice
+                    appearance="list"
+                    type="checkbox"
+                    name="storyCheckList"
+                    label="The World Is Crowded"
+                    id="choice-6"
+                    onChange={handleCheckboxChange}
+                />
+                <Choice
+                    appearance="list"
+                    type="checkbox"
+                    name="storyCheckList"
+                    label="Stage or Screen"
+                    id="choice-7"
+                    onChange={handleCheckboxChange}
+                />
+                <Choice
+                    appearance="list"
+                    type="checkbox"
+                    name="storyCheckList"
+                    label="Necessary Evil"
+                    id="choice-8"
+                    onChange={handleCheckboxChange}
+                />
+                <Choice
+                    appearance="list"
+                    type="checkbox"
+                    name="storyCheckList"
+                    label="Puzzles"
+                    id="choice-9"
+                    onChange={handleCheckboxChange}
+                />
+            </div>
         );
     }}
 </StatePanel>`}
