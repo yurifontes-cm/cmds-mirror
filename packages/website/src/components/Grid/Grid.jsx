@@ -26,9 +26,11 @@ class Grid extends PureComponent {
                     </Spacing>
                 </Spacing>
 
-                <p>By default the grid columns are of fixed size (i.e. columns set to pixel values). <code>cmds-grid-&lt;number&gt;</code> is assigned to each grid item, where the number represents a fraction of the 12-column grid.</p>
-                <p>When not using all of the available space, <code>cmds-grid--split</code> will push the content to the opposite end of the x-axis, leaving a gap and “splitting” the grid.</p>
-                <p>Nested grids can be created by adding a new grid directly inside of a grid item.</p>
+                <div className="doc-description">
+                    <p>By default the grid columns are of fixed size (i.e. columns set to pixel values). <code>cmds-grid-&lt;number&gt;</code> is assigned to each grid item, where the number represents a fraction of the 12-column grid.</p>
+                    <p>When not using all of the available space, <code>cmds-grid--split</code> will push the content to the opposite end of the x-axis, leaving a gap and “splitting” the grid.</p>
+                    <p>Nested grids can be created by adding a new grid directly inside of a grid item.</p>
+                </div>
 
                 <div className="doc-c-example">
                     <CodeBlockExample

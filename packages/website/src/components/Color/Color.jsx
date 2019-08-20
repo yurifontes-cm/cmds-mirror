@@ -125,7 +125,7 @@ class Color extends PureComponent {
                         <p>By clicking on the color section, it changes the background color allowing you to see the font color on both black and white background.</p>
                         <p>Please make sure that the color you choose passes the WCAG depending on the black or white background.</p>
 
-                        <h2>Accessibility - Contrast Ratio</h2>
+                        <h2 className="doc-h2">Accessibility - Contrast Ratio</h2>
                         <p>
                             <strong>
                                 <a
