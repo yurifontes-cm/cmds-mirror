@@ -17,7 +17,23 @@ const examples = [
                     Georgie likes orange
                 </Tab>
             </Tabs>
-        )
+        ),
+    },
+    {
+        name: 'Bright',
+        component: () => (
+            <Tabs appearance="bright" label="UI Services">
+                <Tab id="ryan" supplementaryText="2017" title="Ryan Yu">
+                    Ryan likes basketball
+                </Tab>
+                <Tab id="chris" supplementaryText="2015" title="Chris Wright">
+                    Chris likes avocado
+                </Tab>
+                <Tab id="georgie" supplementaryText="2015" title="Georgie Cooke">
+                    Georgie likes orange
+                </Tab>
+            </Tabs>
+        ),
     },
     {
         name: 'No supp text',
@@ -33,8 +49,8 @@ const examples = [
                     Georgie likes orange
                 </Tab>
             </Tabs>
-        )
-    }
+        ),
+    },
 ];
 
 export {examples};

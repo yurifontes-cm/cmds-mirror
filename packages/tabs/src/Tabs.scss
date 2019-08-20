@@ -6,8 +6,15 @@
 
 .cmds-tabs {
     display: flex;
-    color: $cmds-g-color-grey-900;
     flex-direction: column;
+}
+
+.cmds-tabs.cmds-tabs--appearance-bright {
+    color: $cmds-g-color-blue-500;
+}
+
+.cmds-tabs.cmds-tabs--appearance-dark {
+    color: $cmds-g-color-grey-900;
 }
 
 .cmds-tabs__tab-list {
@@ -33,16 +40,21 @@
 }
 
 .cmds-tabs__tab.is-active .cmds-tabs__label {
-    border-bottom: 5px solid $cmds-g-color-blue-500;
+    border-bottom: 5px solid currentColor;
 }
 
 .cmds-tabs__tab.is-active .cmds-tabs__title {
-    color: $cmds-g-color-blue-500;
+    color: currentColor;
     font-weight: $cmds-g-font-weight-bold;
 }
 
 .cmds-tabs__panel {
+    color: $cmds-g-color-grey-900;
     padding: rem($cmds-g-space-small) 0;
+}
+
+.cmds-tabs__supplementary {
+    color: $cmds-g-color-grey-900;
 }
 
 /**
