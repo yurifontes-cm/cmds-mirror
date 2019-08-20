@@ -37,6 +37,39 @@ describe('Tabs', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
+    it('should render a bright appearance', () => {
+        const wrapper = mount(
+            <Tabs label="Subscribers" appearance="bright">
+                <Tab
+                    id="active"
+                    title="Active"
+                >
+                    Active subscribers
+                </Tab>
+                <Tab
+                    id="unsubscribed"
+                    title="Unsubscribed"
+                >
+                    Unsubscribed
+                </Tab>
+                <Tab
+                    id="bounced"
+                    title="Bounced"
+                >
+                    Bounced
+                </Tab>
+                <Tab
+                    id="deleted"
+                    title="Deleted"
+                >
+                    Deleted
+                </Tab>
+            </Tabs>
+        );
+
+        expect(wrapper.find('.cmds-tabs--appearance-bright').length).toEqual(1);
+    });
+
     it('should hide the radio input', () => {
         const wrapper = mount(
             <Tabs label="Subscribers">

@@ -60,7 +60,7 @@ class Tabs extends PureComponent<Props, State> {
             <div
                 className={classNames(
                     {
-                        [`cmds-tabs--appearance-${appearance}`]: true,
+                        [`cmds-tabs--appearance-${appearance}`]: appearance,
                     },
                     'cmds-tabs'
                 )}>
