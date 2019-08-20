@@ -53,6 +53,54 @@ describe('Choice', () => {
         expect(wrapper.find('.cmds-choice--compact-panel').length).toEqual(1);
     });
 
+    it('should accept list as its appearance', () => {
+        const wrapper = mount(
+            <form>
+                <Choice
+                    appearance="list"
+                    id="songs_1"
+                    label="Island in the Sun 🌴"
+                    name="songs"
+                    type="checkbox"
+                />
+            </form>
+        );
+
+        expect(wrapper.find('.cmds-choice--list').length).toEqual(1);
+    });
+
+    it('should default to type radio', () => {
+        const wrapper = mount(
+            <form>
+                <Choice
+                    appearance="list"
+                    id="songs_1"
+                    label="Island in the Sun 🌴"
+                    name="songs"
+                    type="radio"
+                />
+            </form>
+        );
+
+        expect(wrapper.find('.cmds-choice-input').props().type).toEqual('radio');
+    });
+
+    it('should render type as checkbox if set', () => {
+        const wrapper = mount(
+            <form>
+                <Choice
+                    appearance="list"
+                    id="songs_1"
+                    label="Island in the Sun 🌴"
+                    name="songs"
+                    type="checkbox"
+                />
+            </form>
+        );
+
+        expect(wrapper.find('.cmds-choice-input').props().type).toEqual('checkbox');
+    });
+
     it('should not accept blah as its appearance', () => {
         const wrapper = mount(
             <form>

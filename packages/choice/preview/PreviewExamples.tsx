@@ -13,6 +13,11 @@ const StoryOuter = styled.div`
     }
 `;
 
+const CheckboxOuter = styled.div`
+    margin: 50px auto;
+    width: 50%;
+`;
+
 interface RenderProps {
     radioKey: string | null;
     checkbox: {};
@@ -385,7 +390,7 @@ const examples = [
         component: () => (
             <StoryOuter>
                 <StatePanel>
-                    {({handleCheckboxChange, radioKey, checkbox}) => {
+                    {({handleCheckboxChange, checkbox}) => {
                         return (
                             <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
@@ -435,6 +440,221 @@ const examples = [
                     }}
                 </StatePanel>
             </StoryOuter>
+        ),
+    },
+    {
+        name: 'Checkboxes',
+        component: () => (
+            <CheckboxOuter>
+                <StatePanel>
+                    {({handleCheckboxChange, checkbox}) => {
+                        return (
+                            <div>
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="Ur Life One Night"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="Can’t Keep Checking My Phone"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="Extreme Wealth and Casual Cruelty"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="The World Is Crowded"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </CheckboxOuter>
+        ),
+    },
+    {
+        name: 'Checkbox list appearance',
+        component: () => (
+            <StatePanel>
+                {({handleCheckboxChange, checkbox}) => {
+                    return (
+                        <div>
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Multi-Love"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Like Acid Rain"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Ur Life One Night"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Can’t Keep Checking My Phone"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Extreme Wealth and Casual Cruelty"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="The World Is Crowded"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Stage or Screen"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Necessary Evil"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Puzzles"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                        </div>
+                    );
+                }}
+            </StatePanel>
+        ),
+    },
+    {
+        name: 'Checkbox list appearance long version',
+        component: () => (
+            <CheckboxOuter>
+                <StatePanel>
+                    {({handleCheckboxChange, checkbox}) => {
+                        return (
+                            <div>
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Multi-Love checked into my heart and trashed it like a hotel room, who is your god? Where is she? She wants me to bury me in Austin under Uchiko"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Like Acid Rain Jesus doesn’t know my name, he charge me fifty bucks a gram"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Ur Life One Night if she’d fallen in love, first blood, you didn’t notice, it’s not love it’s a close call, you poor thing"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Can’t Keep Checking My Phone Aurora Borealis me for her for real it’s lust the love can’t be heard above"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Extreme Wealth and Casual Cruelty"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="The World Is Crowded did your doctor prescribe me for what ails you"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Stage or Screen actor but never for stage or screen in a cauldron of crime did she want him or want to be him?"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Necessary Evil transform into the animal you need to fly from a destiny infested with chemicals"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Puzzles"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </CheckboxOuter>
         ),
     },
 ];

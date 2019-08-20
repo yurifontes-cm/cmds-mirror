@@ -14,20 +14,20 @@ exports[`Choice should render a group of radio buttons 1`] = `
     <div
       className="cmds-choice cmds-choice--none"
     >
-      <label
-        className="cmds-choice-label cmds-g-break-word"
-        htmlFor="songs_1"
-      >
-        Island in the Sun 🌴
-      </label>
       <input
-        aria-describedby="Island in the Sun 🌴"
+        aria-label="Island in the Sun 🌴"
         className="cmds-choice-input qa-input-songs_1"
         disabled={false}
         id="songs_1"
         name="songs"
         type="radio"
       />
+      <label
+        className="cmds-choice-label cmds-g-break-word"
+        htmlFor="songs_1"
+      >
+        Island in the Sun 🌴
+      </label>
     </div>
   </Choice>
   <Choice
@@ -42,20 +42,20 @@ exports[`Choice should render a group of radio buttons 1`] = `
     <div
       className="cmds-choice cmds-choice--none"
     >
-      <label
-        className="cmds-choice-label cmds-g-break-word"
-        htmlFor="songs_2"
-      >
-        Video Killed the Radio Star 📼
-      </label>
       <input
-        aria-describedby="Video Killed the Radio Star 📼"
+        aria-label="Video Killed the Radio Star 📼"
         className="cmds-choice-input qa-input-songs_2"
         disabled={false}
         id="songs_2"
         name="songs"
         type="radio"
       />
+      <label
+        className="cmds-choice-label cmds-g-break-word"
+        htmlFor="songs_2"
+      >
+        Video Killed the Radio Star 📼
+      </label>
     </div>
   </Choice>
   <Choice
@@ -70,20 +70,20 @@ exports[`Choice should render a group of radio buttons 1`] = `
     <div
       className="cmds-choice cmds-choice--none"
     >
-      <label
-        className="cmds-choice-label cmds-g-break-word"
-        htmlFor="songs_3"
-      >
-        Lightning Crashes 🌩
-      </label>
       <input
-        aria-describedby="Lightning Crashes 🌩"
+        aria-label="Lightning Crashes 🌩"
         className="cmds-choice-input qa-input-songs_3"
         disabled={false}
         id="songs_3"
         name="songs"
         type="radio"
       />
+      <label
+        className="cmds-choice-label cmds-g-break-word"
+        htmlFor="songs_3"
+      >
+        Lightning Crashes 🌩
+      </label>
     </div>
   </Choice>
   <Choice
@@ -98,20 +98,20 @@ exports[`Choice should render a group of radio buttons 1`] = `
     <div
       className="cmds-choice cmds-choice--none"
     >
-      <label
-        className="cmds-choice-label cmds-g-break-word"
-        htmlFor="songs_4"
-      >
-        The Ballad of John and Yoko 🎶
-      </label>
       <input
-        aria-describedby="The Ballad of John and Yoko 🎶"
+        aria-label="The Ballad of John and Yoko 🎶"
         className="cmds-choice-input qa-input-songs_4"
         disabled={false}
         id="songs_4"
         name="songs"
         type="radio"
       />
+      <label
+        className="cmds-choice-label cmds-g-break-word"
+        htmlFor="songs_4"
+      >
+        The Ballad of John and Yoko 🎶
+      </label>
     </div>
   </Choice>
 </form>

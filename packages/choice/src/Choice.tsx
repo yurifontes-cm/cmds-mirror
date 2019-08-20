@@ -6,7 +6,7 @@ import {isNil} from '@cm-utils/is-nil';
 import './Choice.scss';
 
 interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
-    appearance: 'none' | 'panel' | 'compact-panel';
+    appearance: 'none' | 'list' | 'panel' | 'compact-panel';
     checked?: boolean;
     disabled?: boolean;
     heading?: string;
@@ -22,7 +22,7 @@ class Choice extends PureComponent<ChoiceProps> {
         /**
          * Sets the appearance of the component.
          */
-        appearance: PropTypes.oneOf(['none', 'panel', 'compact-panel']),
+        appearance: PropTypes.oneOf(['none', 'list', 'panel', 'compact-panel']),
         /**
          * Signals that the component is checked.
          */
@@ -74,36 +74,30 @@ class Choice extends PureComponent<ChoiceProps> {
 
         const appearanceTypes = {
             none: 'none',
+            list: 'list',
             panel: 'panel',
             'compact-panel': 'compact-panel',
         };
 
         const appearanceType = appearanceTypes[appearance];
 
+        const panelAppearance = (appearance === 'panel' || appearance === 'compact-panel');
+
         return (
             <div
                 className={classNames({
                     [`cmds-choice`]: true,
-                    [`cmds-choice--panel`]: appearance !== 'none',
+                    [`cmds-choice--panel`]: panelAppearance,
                     [`cmds-choice--${appearanceType}`]: appearanceType,
                 })}>
-                {appearance === 'none' && (
-                    <label
-                        className={classNames({
-                            'cmds-choice-label': true,
-                            'cmds-g-break-word': true,
-                        })}
-                        htmlFor={id}>
-                        {label}
-                    </label>
-                )}
                 <input
                     {...inputProps}
                     {...conditionalProps}
-                    aria-describedby={heading ? heading : label}
+                    aria-label={heading ? heading : label}
                     className={classNames({
-                        'cmds-g-visuallyhidden': appearance !== 'none',
                         'cmds-choice-input': true,
+                        'cmds-choice-input--checkbox': type === 'checkbox' && !panelAppearance,
+                        'cmds-g-visuallyhidden': panelAppearance,
                         'is-disabled': disabled,
                         [`qa-input-${id}`]: true,
                     })}
@@ -112,7 +106,14 @@ class Choice extends PureComponent<ChoiceProps> {
                     name={name}
                     type={type}
                 />
-                {appearance !== 'none' && (
+                {!panelAppearance && (
+                    <label
+                        className={classNames('cmds-choice-label cmds-g-break-word')}
+                        htmlFor={id}>
+                        {label}
+                    </label>
+                )}
+                {panelAppearance && (
                     <React.Fragment>
                         <label className="cmds-choice-label" htmlFor={id}>
                             <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>
