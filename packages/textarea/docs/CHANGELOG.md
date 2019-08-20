@@ -1,3 +1,6 @@
+#### 5.0.0 (21 Aug 2019)
+Change: Update font size to match that of Input component.
+
 #### 4.0.3 (11 Jun 2019)
 Fix: Error state and focused error state.
 
