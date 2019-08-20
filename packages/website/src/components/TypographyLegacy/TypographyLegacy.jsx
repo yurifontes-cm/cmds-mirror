@@ -67,7 +67,7 @@ class TypographyLegacy extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <div className="c-section c-section--description">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Typography</h1>
@@ -86,7 +86,7 @@ class TypographyLegacy extends PureComponent {
                     <CodeBlock>{cmdsRemFontSize}</CodeBlock>
                 </div>
 
-                <div className="doc-o-container doc-o-container--wider doc-c-zebra">
+                <div className="doc-c-zebra">
                     {this.state.fontSize.map(font => (
                         <div className="doc-c-samplebox">
                             <h3 className={`doc-c-samplebox_example c-font__size-${font.token}`}>
@@ -111,7 +111,7 @@ class TypographyLegacy extends PureComponent {
                 <div className="c-section">
                     <h2 className="doc-h2">Font weights</h2>
                 </div>
-                <div className="doc-o-container doc-o-container--wider doc-c-zebra">
+                <div className="doc-c-zebra">
                     <div className="doc-c-samplebox">
                         <h3 className="doc-c-samplebox_example c-font__weight-300">
                             Font weight 300
@@ -174,7 +174,7 @@ class TypographyLegacy extends PureComponent {
                     </div>
                 </div>
 
-                <div className="c-section c-section--description">
+                <div className="doc-description">
                     <h2 className="doc-h2">Leading</h2>
                     <CodeBlock>line-height: 1.5;</CodeBlock>
                     <h2 className="doc-h2">Headings</h2>
@@ -194,7 +194,7 @@ class TypographyLegacy extends PureComponent {
                         {`<h2 class="cmds-heading-title">Coffee queue</h2>`}
                     </CodeBlock>
                 </div>
-                <div className="doc-o-container doc-o-container--wider doc-c-zebra">
+                <div className="doc-c-zebra">
                     <div className="doc-c-samplebox">
                         <h3 className="doc-c-samplebox_example cmds-heading-headline">
                             Headline

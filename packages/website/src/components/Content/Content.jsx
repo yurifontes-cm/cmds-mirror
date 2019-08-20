@@ -39,14 +39,14 @@ const renderProps = props => {
                                         <ReactMarkdown source={description} />
                                         {defaultValue && (
                                             <div>
-                                                <h3 className="doc-enum__heading">Default value:</h3>
+                                                <h3 className="doc-props-heading">Default value:</h3>
                                                 <code>{defaultValue.value}</code>
                                             </div>
                                         )}
                                         {type && type.name === 'enum' && (
                                             <div>
-                                                <h3 className="doc-enum__heading">Available values:</h3>
-                                                <ul className="doc-enum__list">
+                                                <h3 className="doc-props-heading">Available values:</h3>
+                                                <ul className="doc-props-list">
                                                     {type.value.map(val => {
                                                         return <li><code>{val.value}</code></li>;
                                                     })}
@@ -80,7 +80,7 @@ export const Content = ({data}) => {
 
     return (
         <div className="c-content">
-            <div className="c-section c-section--description">
+            <div className="doc-description">
                 <Spacing type="outside" size="xx-large">
                     <Spacing type="children">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
@@ -119,12 +119,12 @@ export const Content = ({data}) => {
                     </Spacing>
                 )}
             </div>
-            <div className="c-section">
+            <div className="doc-props">
                 <Spacing type="outside" size="x-large">
                     <div>{props && renderProps(props)}</div>
                 </Spacing>
             </div>
-            <div className="c-section c-section--examples">
+            <div className="dox-examples">
                 <Spacing type="outside">
                     <h1 className="cmds-heading-headline--large"
                         id="examples">
@@ -135,7 +135,7 @@ export const Content = ({data}) => {
                     <ExampleMarkup />
                 </div>
             </div>
-            <div className="c-section">
+            <div className="doc-install">
                 <Spacing type="outside">
                     <h2 className="cmds-heading-headline--large">Installation</h2>
                 </Spacing>
@@ -152,7 +152,7 @@ export const Content = ({data}) => {
                     {createCSSCodeBlock(folderName, cssDependencies)}
                 </CodeBlock>
             </div>
-            <div className="c-section c-section--changelog">
+            <div className="doc-changelog">
                 <h2 className="cmds-heading-headline--large"
                     id="changelog">
                     Changelog

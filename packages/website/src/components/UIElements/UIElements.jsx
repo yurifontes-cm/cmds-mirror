@@ -11,8 +11,8 @@ class UIElements extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">UI Elements</h1>
@@ -25,7 +25,7 @@ class UIElements extends PureComponent {
 
                     <hr />
 
-                    <h2 id="buttons">Buttons</h2>
+                    <h2 className="doc-h2" id="buttons">Buttons</h2>
                     <p>
                         Button text should be descriptive, short, and relevant. Ensure the primary CTA describes the action that will be
                         performed.
@@ -79,7 +79,7 @@ class UIElements extends PureComponent {
                         </div>
                     </div>
 
-                    <h3 id="button-labels">Button labels</h3>
+                    <h3 className="doc-h3" id="button-labels">Button labels</h3>
                     <p>Always make clear exactly what action each button represents, unlike this classic screenshot.</p>
 
                     <img
@@ -234,7 +234,7 @@ class UIElements extends PureComponent {
 
                     <hr />
 
-                    <h2 id="headings">Headings and subheadings</h2>
+                    <h2 className="doc-h2" id="headings">Headings and subheadings</h2>
                     <p>Headings and subheadings have no periods. Subheadings should be no longer than one sentence in length.</p>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
@@ -279,7 +279,7 @@ class UIElements extends PureComponent {
 
                     <hr />
 
-                    <h2 id="links">Links</h2>
+                    <h2 className="doc-h2" id="links">Links</h2>
                     <p>If a sentence ends with a link, don&rsquo;t follow it with a period.</p>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
@@ -322,7 +322,7 @@ class UIElements extends PureComponent {
                     </div>
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large cmds-spacing--outer-4x-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">
                         Changelog

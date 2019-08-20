@@ -44,6 +44,10 @@ $secondary: $cmds-g-color-green-600;
 
 $c-nav-size: 12vw;
 
+html {
+    background: transparent;
+}
+
 body {
     color: $primary;
     font-family: $cmds-g-font-family;
@@ -74,9 +78,39 @@ a {
     color: $cmds-g-color-blue;
 }
 
+.c-docs-app {
+    transition: margin 0.5s ease-in;
+}
+
+.l-docs-app {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+}
+
+.c-docs-app.is-full-screen {
+    margin-left: -300px;
+}
+
 .c-main {
     display: flex;
 }
+
+.c-content {
+    background-color: rgb(250, 250, 250);
+    font-size: rem($cmds-g-font-size);
+    grid-column-start: 2;
+    height: 100vh;
+    line-height: 1.7;
+    max-width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 7rem;
+    transition: transform 0.5s ease-in, width 0.5s ease-in;
+}
+
+/**
+ * Sidebar
+ */
 
 .c-sidebar {
     background-color: #fff;
@@ -96,6 +130,56 @@ a {
     z-index: 2;
 }
 
+.c-sidebar__heading-components {
+    margin: 0;
+    padding: 0;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.c-sidebar__logo {
+    margin-bottom: 2rem;
+}
+
+.c-sidebar__category-button-caret {
+    color: rgb(93, 93, 101);
+    display: inline-block;
+    height: 0.5rem;
+    margin-bottom: 0.15rem;
+    margin-left: 0.35rem;
+    transform: rotate(270deg);
+    width: 0.5rem;
+    vertical-align: middle;
+}
+
+.c-sidebar__category-button--is-open .c-sidebar__category-button-caret {
+    transform: none;
+}
+
+.c-sidebar__link {
+    color: rgb(66, 94, 120);
+    display: block;
+    font-size: 0.9rem;
+    margin-left: 0.5rem;
+    padding: 0.5rem 0px;
+    text-decoration: none;
+}
+
+.c-sidebar__link.is-active {
+    color: rgb(0, 108, 209);
+    font-weight: 500;
+}
+
+.c-sidebar__category-list {
+    margin-top: 0.5rem;
+}
+
+/**
+ * Sidebar toggle
+ */
+
 .c-sidebar-toggle {
     color: $cmds-g-color-medium-grey;
     display: block;
@@ -106,14 +190,6 @@ a {
     position: fixed;
     transition: left 0.5s ease-in;
     z-index: 1;
-}
-
-.c-docs-app {
-    transition: margin 0.5s ease-in;
-}
-
-.c-docs-app.is-full-screen {
-    margin-left: -300px;
 }
 
 .c-sidebar-toggle.is-on {
@@ -134,72 +210,8 @@ a {
     opacity: 1;
 }
 
-.c-content {
-    background-color: rgb(250, 250, 250);
-    font-size: rem($cmds-g-font-size);
-    grid-column-start: 2;
-    height: 100vh;
-    line-height: 1.7;
-    max-width: 100%;
-    min-height: 100vh;
-    overflow-x: hidden;
-    padding: 7rem;
-    transition: transform 0.5s ease-in, width 0.5s ease-in;
-}
-
 /**
- * Object
- */
-
-.doc-o-content {
-    font-size: rem(16);
-    line-height: 1.7;
-    overflow-x: hidden;
-    padding: 7rem;
-    min-height: 100vh;
-    grid-column-start: 2;
-}
-
-.c-section,
-.doc-o-container {
-}
-
-.c-section--examples {
-}
-
-.doc-o-container {
-}
-
-.doc-o-container--wider {
-    width: 100%;
-}
-
-.c-section--description {
-    h2:not(.cmds-banner__heading) {
-        font-size: rem(32);
-        margin-bottom: 1.25rem;
-        margin-top: 2rem;
-    }
-
-    h3 {
-        font-size: rem(25);
-        margin-bottom: 1.5rem;
-        margin-top: 1.5rem;
-    }
-
-    .cmds-banner__text p {
-        margin: 0;
-    }
-}
-
-.c-section--description ul,
-.c-changelog ul {
-    list-style-type: disc;
-    margin-left: 1.5rem;
-}
-
-/**
- * Elements
+ * Documentation typography
  */
 
 .doc-h1 {
@@ -218,11 +230,17 @@ a {
     margin: rem(20) 0;
 }
 
-p {
-    margin: rem($cmds-g-spacing) 0;
+.doc-longdesc {
+    h2 {
+        font-size: rem(32);
+        margin-bottom: 1.25rem;
+        margin-top: 2rem;
+    }
 
-    .doc-o-paragraph & {
-        margin: rem(20) 0;
+    h3 {
+        font-size: rem(25);
+        margin-bottom: 1.5rem;
+        margin-top: 1.5rem;
     }
 }
 
@@ -234,6 +252,50 @@ p {
 .doc-shortdesc {
     font-size: rem($cmds-g-font-size--large);
     max-width: 45rem;
+}
+
+.doc-install p,
+.doc-description p,
+.doc-longdesc p {
+    margin: rem($cmds-g-spacing) 0;
+}
+
+.doc-props-heading {
+    font-weight: 500;
+    margin-top: rem(10);
+}
+
+.doc-props-list {
+    list-style-type: disc;
+    margin-left: rem(20);
+}
+
+.doc-c-subtitle {
+    margin-bottom: rem(15);
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.doc-c-subtitle__heading {
+    color: hsla(218, 14%, 62%, 1);
+    font-size: rem(14);
+}
+
+/**
+ * Documentation styling
+ */
+
+.doc-description ul,
+.doc-longdesc ul,
+.doc-changelog ul {
+    list-style-type: disc;
+    margin-left: 1.5rem;
+}
+
+.doc-description ul + * {
+    margin-top: 1.5rem;
 }
 
 .doc-longdesc--closed {
@@ -248,76 +310,6 @@ p {
     position: absolute;
     top: 0;
     width: 100%;
-}
-
-/**
- * Components
- */
-
-.c-component-version {
-    display: inline-block;
-}
-
-.c-component-status {
-    display: inline-block;
-    font-weight: $cmds-g-font-weight-bold;
-    text-transform: capitalize;
-}
-
-.c-component-status--stable {
-    color: $cmds-g-color-green-500;
-}
-
-.c-component-status--deprecated {
-    color: $cmds-g-color-red;
-}
-
-.c-component-status--under-review {
-    color: #ce7007;
-}
-
-.c-example-title {
-    border-bottom: 1px solid $cmds-g-color-grey-400;
-    font-weight: 500;
-    font-size: rem($cmds-g-font-size-x-large);
-    margin-bottom: 1rem;
-    margin-top: 1rem;
-}
-
-.c-example .cmds-grid--doc {
-    background-color: #fcfcfc;
-    border: 1px solid $cmds-g-color-grey-100;
-    padding: 4rem;
-    z-index: 1;
-}
-
-// .doc-c-codeblock {
-//     background-color: hsla(220, 13%, 18%, 1); // #282c34
-//     border-radius: 0.5rem;
-//     color: hsla(0, 0%, 100%, 1);
-//     line-height: 1.5;
-//     padding: 1.5rem;
-
-//     > pre {
-//         white-space: pre-wrap;
-//     }
-// }
-
-.c-codeblock {
-    font-size: 14px;
-    padding: 0;
-    transition: all 0.5s ease;
-
-    code {
-        background: inherit;
-        color: inherit;
-        padding: 0 !important;
-    }
-}
-
-.c-codeblock-action,
-.c-codeblock-trigger {
-    display: none;
 }
 
 .doc-c-zebra {
@@ -339,19 +331,6 @@ p {
     align-self: center;
     text-align: center;
     width: 70%;
-}
-
-.doc-c-subtitle {
-    margin-bottom: rem(15);
-
-    &:last-child {
-        margin-bottom: 0;
-    }
-}
-
-.doc-c-subtitle__heading {
-    color: hsla(218, 14%, 62%, 1);
-    font-size: rem(14);
 }
 
 .doc-c-table {
@@ -395,28 +374,78 @@ p {
     background-color: hsla(0, 0%, 100%, 1);
 }
 
-.doc-margin-paragraph {
-    margin: rem(20) 0;
-}
-
-// .doc--style > * {
-//     background-color: hsla(220, 20%, 97%, 1);
-//     margin: rem(5);
-//     padding: rem(20);
-// }
-
-// .cmds-grid--doc > * {
-//     border: 1px solid $cmds-g-color-blue-300;
-// }
-
-.doc-enum__heading {
+.c-example-title {
+    border-bottom: 1px solid $cmds-g-color-grey-400;
     font-weight: 500;
-    margin-top: rem(10);
+    font-size: rem($cmds-g-font-size-x-large);
+    margin-bottom: 1rem;
+    margin-top: 1rem;
 }
 
-.doc-enum__list {
-    list-style-type: disc;
-    margin-left: rem(20);
+.c-example .cmds-grid--doc {
+    background-color: #fcfcfc;
+    border: 1px solid $cmds-g-color-grey-100;
+    padding: 4rem;
+    z-index: 1;
+}
+
+/**
+ * Component status
+ */
+
+.c-component-version {
+    display: inline-block;
+}
+
+.c-component-status {
+    display: inline-block;
+    font-weight: $cmds-g-font-weight-bold;
+    text-transform: capitalize;
+}
+
+.c-component-status--stable {
+    color: $cmds-g-color-green-500;
+}
+
+.c-component-status--deprecated {
+    color: $cmds-g-color-red;
+}
+
+.c-component-status--under-review {
+    color: #ce7007;
+}
+
+/**
+ * Codeblock
+ */
+
+// .doc-c-codeblock {
+//     background-color: hsla(220, 13%, 18%, 1); // #282c34
+//     border-radius: 0.5rem;
+//     color: hsla(0, 0%, 100%, 1);
+//     line-height: 1.5;
+//     padding: 1.5rem;
+
+//     > pre {
+//         white-space: pre-wrap;
+//     }
+// }
+
+.c-codeblock {
+    font-size: 14px;
+    padding: 0;
+    transition: all 0.5s ease;
+
+    code {
+        background: inherit;
+        color: inherit;
+        padding: 0 !important;
+    }
+}
+
+.c-codeblock-action,
+.c-codeblock-trigger {
+    display: none;
 }
 
 /**
@@ -486,6 +515,7 @@ p {
     border-radius: 0.25rem;
     padding: 1.5rem;
 }
+
 /**
  * Guide to usage: Do/Don’t boxes.
  */
@@ -564,63 +594,6 @@ p {
  * Checkbox override
  */
 
-.doc-o-content .cmds-checkbox,
 .c-content .cmds-checkbox {
     line-height: 1.5;
-}
-
-.c-sidebar__heading-components {
-    margin: 0;
-    padding: 0;
-    margin-bottom: 1rem;
-    font-weight: 700;
-    font-size: 12px;
-    text-transform: uppercase;
-}
-
-.c-sidebar__logo {
-    margin-bottom: 2rem;
-}
-
-.c-sidebar__category-button-caret {
-    color: rgb(93, 93, 101);
-    display: inline-block;
-    height: 0.5rem;
-    margin-bottom: 0.15rem;
-    margin-left: 0.35rem;
-    transform: rotate(270deg);
-    width: 0.5rem;
-    vertical-align: middle;
-}
-
-
-.c-sidebar__category-button--is-open .c-sidebar__category-button-caret {
-    transform: none;
-}
-
-.c-sidebar__link {
-    color: rgb(66, 94, 120);
-    display: block;
-    font-size: 0.9rem;
-    margin-left: 0.5rem;
-    padding: 0.5rem 0px;
-    text-decoration: none;
-}
-
-.c-sidebar__link.is-active {
-    color: rgb(0, 108, 209);
-    font-weight: 500;
-}
-
-.c-sidebar__category-list {
-    margin-top: 0.5rem;
-}
-
-.l-docs-app {
-    display: grid;
-    grid-template-columns: 300px 1fr;
-}
-
-html {
-    background: transparent;
 }

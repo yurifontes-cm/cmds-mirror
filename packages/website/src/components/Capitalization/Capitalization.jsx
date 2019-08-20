@@ -22,8 +22,8 @@ class Capitalization extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Capitalization</h1>
@@ -39,7 +39,7 @@ class Capitalization extends PureComponent {
 
                     <p>There are only a few situations where sentence case isn&rsquo;t used:</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li><Button appearance="link"
                             onClick={this.handleClick('#positions')}>Positions and departments</Button></li>
                         <li><a href="/#/brands-companies-products">Brands, companies, and products</a></li>
@@ -163,7 +163,7 @@ class Capitalization extends PureComponent {
 
                     <hr />
 
-                    <h2 id="positions">Positions and departments</h2>
+                    <h2 className="doc-h2" id="positions">Positions and departments</h2>
                     <p>
                         Positions and departments are spelled in title case.
                         If you need to add the word &ldquo;team&rdquo; or &ldquo;department&rdquo;, they are spelled lower case.
@@ -205,7 +205,7 @@ class Capitalization extends PureComponent {
 
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>
                     <div className="c-changelog">

@@ -7,8 +7,8 @@ class BrandsCompaniesProducts extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Brands, companies, and products</h1>
@@ -59,10 +59,10 @@ class BrandsCompaniesProducts extends PureComponent {
 
                     <hr />
 
-                    <h2 id="spelling-capitalization">Spelling and capitalization</h2>
+                    <h2 className="doc-h2" id="spelling-capitalization">Spelling and capitalization</h2>
                     <p>Try to spell the company name as the company itself spells it. There are exceptions when the company uses:</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>All caps and isn&rsquo;t an acronym/initalism.</li>
                         <li>Punctuation that causes comprehension problems.</li>
                         <li>Spelling or punctuation that disrupts the flow of the sentence.</li>
@@ -140,7 +140,7 @@ class BrandsCompaniesProducts extends PureComponent {
 
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>
                     <div className="c-changelog">

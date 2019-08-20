@@ -96,7 +96,7 @@ class Color extends PureComponent {
         return (
             <div className="c-content">
                 <div className="c-content__header">
-                    <div className="c-section c-section--description">
+                    <div className="doc-description">
                         <Spacing type="outside" size="xx-large">
                             <Spacing type="children">
                                 <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
@@ -148,7 +148,7 @@ class Color extends PureComponent {
                 </div>
 
                 <div className="c-details">
-                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                    <div className="cmds-spacing--outer-4x-large">
                         {this.state.map(color => (
                             <React.Fragment>
                                 <h2 className="doc-h2">{color.name}</h2>

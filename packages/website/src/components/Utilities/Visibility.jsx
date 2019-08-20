@@ -14,8 +14,8 @@ class Visibility extends PureComponent {
     render() {
 
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container">
+            <div className="c-content">
+                <div className="doc-description">
                     <Spacing type="outside" size="xx-large">
                         <Spacing type="children">
                             <h1 className="doc-h1">Visibility</h1>

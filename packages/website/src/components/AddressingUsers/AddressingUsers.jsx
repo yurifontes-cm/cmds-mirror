@@ -20,8 +20,8 @@ class AddressingUsers extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Addressing users</h1>
@@ -32,7 +32,7 @@ class AddressingUsers extends PureComponent {
                     </div>
                     <p>Keep things conversational, as if addressing the user directly (second person).</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li><Button appearance="link"
                             onClick={this.handleClick('#user-focused')}>Focus on what the user can do</Button></li>
                         <li><Button appearance="link"
@@ -46,7 +46,7 @@ class AddressingUsers extends PureComponent {
                     </ul>
 
                     <hr />
-                    <h2 id="user-focused">Focus on what the user can do</h2>
+                    <h2 className="doc-h2" id="user-focused">Focus on what the user can do</h2>
                     <p>
                         When addressing a user, focus on what they can achieve with our product, rather than what our product does for them.
                     </p>
@@ -88,7 +88,7 @@ class AddressingUsers extends PureComponent {
 
                     <hr />
 
-                    <h2 id="no-user-shame">No user shame</h2>
+                    <h2 className="doc-h2" id="no-user-shame">No user shame</h2>
                     <p>Don&rsquo;t bully a user into a choice, or make them feel that their choice is wrong.</p>
 
                     <div className="cmds-grid cmds-grid--gutter-h">
@@ -125,7 +125,7 @@ class AddressingUsers extends PureComponent {
 
                     <hr />
 
-                    <h2 id="you-your">You and your</h2>
+                    <h2 className="doc-h2" id="you-your">You and your</h2>
                     <p>Use these wherever appropriate, as if talking directly to the user.</p>
 
                     <p>Even if someone technically doesn&rsquo;t own, or didn&rsquo;t create something, still use &ldquo;your&rdquo;.</p>
@@ -167,10 +167,10 @@ class AddressingUsers extends PureComponent {
 
                     <hr />
 
-                    <h2 id="i-me-my">I, me, and my</h2>
+                    <h2 className="doc-h2" id="i-me-my">I, me, and my</h2>
                     <p>Only use these when you need to write from the user&rsquo;s point of view. For example:</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>I agree with the terms and conditions</li>
                         <li>Remind me tomorrow</li>
                         <li>Change my location</li>
@@ -178,7 +178,7 @@ class AddressingUsers extends PureComponent {
 
                     <hr />
 
-                    <h2 id="cm-features">Referring to Campaign Monitor and its features</h2>
+                    <h2 className="doc-h2" id="cm-features">Referring to Campaign Monitor and its features</h2>
                     <p>
                         Avoid the word &lsquo;we&rsquo; &mdash; focus on what a user can do with Campaign Monitor,
                         rather than what we&rsquo;re doing for them.
@@ -277,7 +277,7 @@ class AddressingUsers extends PureComponent {
 
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>
                     <div className="c-changelog">

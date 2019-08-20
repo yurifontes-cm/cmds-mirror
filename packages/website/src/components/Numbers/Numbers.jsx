@@ -9,8 +9,8 @@ class Numbers extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Numbers</h1>
@@ -93,7 +93,7 @@ class Numbers extends PureComponent {
 
                     <p>When using values four digits or longer in length, comma delineate.</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>200</li>
                         <li>1,567</li>
                         <li>2,523,908</li>
@@ -101,7 +101,7 @@ class Numbers extends PureComponent {
 
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large cmds-spacing--outer-4x-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>
                     <div className="c-changelog">

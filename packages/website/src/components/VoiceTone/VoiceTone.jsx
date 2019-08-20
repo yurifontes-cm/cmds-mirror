@@ -9,8 +9,8 @@ class VoiceTone extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Voice and tone</h1>
@@ -27,7 +27,7 @@ class VoiceTone extends PureComponent {
 
                     <p>When writing UX copy:</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li><strong>Start with the most important thing first</strong> &mdash; Otherwise the point can be lost.</li>
                         <li>
                             <strong>Brevity and detail</strong> &mdash; Be concise, keep things scannable,
@@ -58,7 +58,7 @@ class VoiceTone extends PureComponent {
 
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large cmds-spacing--outer-4x-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>
                     <div className="c-changelog">

@@ -51,7 +51,7 @@ class Typography extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <div className="c-section c-section--description">
+                <div className="doc-description">
                     <Spacing type="outside" size="xx-large">
                         <Spacing type="children">
                             <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
@@ -94,7 +94,7 @@ class Typography extends PureComponent {
                     </CodeBlock>
                 </div>
 
-                <div className="doc-o-container doc-o-container--wider doc-c-zebra">
+                <div className="doc-c-zebra">
                     <div className="doc-c-samplebox">
                         <h3 className="doc-c-samplebox_example cmds-title">
                             Title
@@ -166,7 +166,7 @@ class Typography extends PureComponent {
                     </div>
                 </div>
 
-                <div className="doc-o-container doc-o-container--wider">
+                <Spacing type="children">
                     <h2 className="doc-h2">Font stacks</h2>
                     <CodeBlock>{cmdsFontStack}</CodeBlock>
                     <h2 className="doc-h2">Font sizes</h2>
@@ -175,9 +175,9 @@ class Typography extends PureComponent {
                         which will convert the value into <code>rem</code> units:
                     </p>
                     <CodeBlock>{cmdsRemFontSize}</CodeBlock>
-                </div>
+                </Spacing>
 
-                <div className="doc-o-container doc-o-container--wider doc-c-zebra">
+                <div className="doc-c-zebra">
                     {this.state.fontSize.map(font => (
                         <div className="doc-c-samplebox">
                             <h3 className={`doc-c-samplebox_example cmds-font-size--${font.token}`}>
@@ -208,7 +208,7 @@ class Typography extends PureComponent {
                 <div className="c-section">
                     <h2 className="doc-h2">Font weights</h2>
                 </div>
-                <div className="doc-o-container doc-o-container--wider doc-c-zebra">
+                <div className="doc-c-zebra">
                     <div className="doc-c-samplebox">
                         <h3 className="doc-c-samplebox_example cmds-font-weight--normal">
                             Font weight 400
@@ -249,10 +249,8 @@ class Typography extends PureComponent {
                     </div>
                 </div>
 
-                <div className="c-section c-section--description">
-                    <h2 className="doc-h2">Leading</h2>
-                    <CodeBlock>line-height: 1.5;</CodeBlock>
-                </div>
+                <h2 className="doc-h2">Leading</h2>
+                <CodeBlock>line-height: 1.5;</CodeBlock>
             </div>
         );
     }

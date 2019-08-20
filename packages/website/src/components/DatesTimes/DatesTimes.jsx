@@ -9,8 +9,8 @@ class DatesTimes extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Dates and times</h1>
@@ -25,7 +25,7 @@ class DatesTimes extends PureComponent {
                         Standard formats are:
                     </p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>23 Sep 2018</li>
                         <li>23 September, 2018</li>
                         <li>Monday, 23 September</li>
@@ -42,14 +42,14 @@ class DatesTimes extends PureComponent {
                         see <a href="/#/punctuation">punctuation</a> for proper formatting with En dashes.
                     </p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>7:00pm</li>
                         <li>6:00am&ndash;6:30am</li>
                     </ul>
 
                     <p>You can also use relative, approximate times. Round down to the largest and most recent date or time unit.</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>In 7 minutes</li>
                         <li>3 days ago</li>
                         <li>About a week ago</li>
@@ -59,12 +59,12 @@ class DatesTimes extends PureComponent {
 
                     <hr />
 
-                    <h2>Time zones</h2>
+                    <h2 className="doc-h2">Time zones</h2>
                     <p>
                         For time zones, use UTC. Make sure to respect daylight saving shifts.
                         Formatting may change depending on dropdown requirements. Standard formats are:
                     </p>
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>6:00am AEDST (UTC+11:00)</li>
                         <li>(UTC+11:00) Canberra, Melbourne, Sydney</li>
                         <li>(UTC+10:00) Canberra, Melbourne, Sydney</li>
@@ -72,10 +72,10 @@ class DatesTimes extends PureComponent {
 
                     <hr />
 
-                    <h2>Date and time combinations</h2>
+                    <h2 className="doc-h2">Date and time combinations</h2>
                     <p>For combinations of date and time, try to minimise the commas used.</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>23 September 2018, 7:00pm</li>
                         <li>23 October 2018, 7:00pm AEDST (UTC+11:00)</li>
                         <li>Today, 7:00pm</li>
@@ -83,7 +83,7 @@ class DatesTimes extends PureComponent {
                     </ul>
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large cmds-spacing--outer-4x-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>
                     <div className="c-changelog">

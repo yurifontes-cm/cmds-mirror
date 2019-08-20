@@ -11,7 +11,7 @@ class Motion extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
+            <div className="c-content">
                 <Spacing type="outside" size="xx-large">
                     <Spacing type="children">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
@@ -45,7 +45,7 @@ $cmds-g-transition-ease-out: cubic-bezier(0, 0, 0.58, 1);
 $cmds-g-transition-ease-in: cubic-bezier(0.42, 0, 1, 1);
 $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                 </CodeBlock>
-                <div className="doc-o-container">
+                <div>
                     <h2 className="doc-h2">Animation</h2>
                     <p>
                         Animation duration should be relatively quick and should feel responsive.
@@ -59,7 +59,7 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                 </div>
                 <div>
                     <div className="doc-c-example">
-                        <div className="doc-o-container">
+                        <div>
                             <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small">
                                 <div className="cmds-grid__item">
                                     <div className="c-motion__circle" />
@@ -72,7 +72,7 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                     </div>
                 </div>
 
-                <div className="doc-o-container">
+                <div>
                     <h3 className="doc-h3">Scale horizontally</h3>
                     <CodeBlock>
                         {'animation: cmds-scale-x $cmds-g-transition-base;'}
@@ -80,7 +80,7 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                 </div>
                 <div className="cmds-spacing--outer-4x-large">
                     <div className="doc-c-example">
-                        <div className="doc-o-container">
+                        <div>
                             <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small">
                                 <div className="cmds-grid__item">
                                     <div className="c-motion__box" />

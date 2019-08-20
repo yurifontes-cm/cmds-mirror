@@ -5,8 +5,8 @@ import './List.scss';
 class List extends PureComponent {
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container">
+            <div className="c-content">
+                <div>
                     <h1 className="doc-h1">List</h1>
                     <p>
                         There are two options for lists: a regular list (bullets), or a numbered list. The two can also be used together for
@@ -14,7 +14,7 @@ class List extends PureComponent {
                     </p>
                 </div>
                 <div>
-                    <div className="doc-o-container">
+                    <div>
                         <h2 className="doc-h2">Bulleted list</h2>
                         <h3 className="doc-h3">Example 1</h3>
                         <ul className="c-list">
@@ -51,7 +51,7 @@ class List extends PureComponent {
                     </div>
                 </div>
                 <div>
-                    <div className="doc-o-container">
+                    <div>
                         <h2 className="doc-h2">Numbered list</h2>
                         <h3 className="doc-h3">Example 1</h3>
                         <ol className="c-numbered-list">
@@ -88,7 +88,7 @@ class List extends PureComponent {
                     </div>
                 </div>
                 <div>
-                    <div className="doc-o-container">
+                    <div>
                         <h2 className="doc-h2">Nested examples</h2>
                         <h3 className="doc-h3">Example 1</h3>
                         <ul className="c-list">
