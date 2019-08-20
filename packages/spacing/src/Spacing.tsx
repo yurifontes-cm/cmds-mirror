@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import './Spacing.scss';
 
 interface Props {
-    size: 'tiny' | 'small' | 'base' | 'large' | 'x-large';
+    size: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large';
     type: 'inside' | 'inside-horizontal' | 'inside-vertical' | 'outside' | 'children';
     children: React.ReactNode | React.ReactNode[];
 }
