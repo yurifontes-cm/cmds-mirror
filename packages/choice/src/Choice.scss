@@ -40,6 +40,7 @@
 }
 
 .cmds-choice-label {
+    color: $cmds-g-color-grey-900;
     flex: 1; // [4]
     font-size: rem($cmds-g-font-size-small);
     padding-left: rem($cmds-g-space-tiny);

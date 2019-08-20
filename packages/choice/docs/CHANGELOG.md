@@ -1,3 +1,6 @@
+#### 0.4.1 (20 Aug 2019)
+-   Fix: Explicitly set label color.
+
 #### 0.4.0 (19 Aug 2019)
 -   Add: New appearance `list`.
 -   Add: `height` and `width` on inputs to normalise them across browsers.
