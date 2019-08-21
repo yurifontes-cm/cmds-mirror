@@ -5,6 +5,10 @@
  * Inner spacing, applies padding
  */
 
+.cmds-spacing--inside-none {
+    padding: initial;
+}
+
 .cmds-spacing--inside-tiny {
     padding: rem($cmds-g-space-tiny);
 }
@@ -37,6 +41,11 @@
 /**
  * Inner spacing, horizontal only
  */
+
+.cmds-spacing--inside-horizontal-none {
+    padding-left: initial;
+    padding-right: initial;
+}
 
 .cmds-spacing--inside-horizontal-tiny {
     padding-left: rem($cmds-g-space-tiny);
@@ -78,6 +87,11 @@
  * Inner spacing, vertical only
  */
 
+.cmds-spacing--inside-vertical-none {
+    padding-bottom: 0;
+    padding-top: 0;
+}
+
 .cmds-spacing--inside-vertical-tiny {
     padding-bottom: rem($cmds-g-space-tiny);
     padding-top: rem($cmds-g-space-tiny);
@@ -118,6 +132,10 @@
  * Outer spacing - applies margin bottom to the component
  */
 
+.cmds-spacing--outside-none {
+    margin-bottom: initial;
+}
+
 .cmds-spacing--outside-tiny {
     margin-bottom: rem($cmds-g-space-tiny);
 }
@@ -150,6 +168,10 @@
 /**
  * Auto spacing - Applies a margin to all children
  */
+
+.cmds-spacing--children-none > * + * {
+    margin-top: initial;
+}
 
 .cmds-spacing--children-tiny > * + * {
     margin-top: rem($cmds-g-space-tiny);
