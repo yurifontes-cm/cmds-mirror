@@ -40,7 +40,7 @@ class Choice extends PureComponent<ChoiceProps> {
          */
         id: PropTypes.string.isRequired,
         /**
-         * A label that clearly describes the component.
+         * Provides a label for the component. Hide with `hideLabel`.
          */
         label: PropTypes.string.isRequired,
         /**

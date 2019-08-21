@@ -50,9 +50,9 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
          */
         className: PropTypes.string,
         /**
-         *  Signals if the input is required
+         *  Provides a label for the component.
          */
-        label: PropTypes.string,
+        label: PropTypes.string.isRequired,
         /**
          *  Signals if the editInline is in an invalid state
          */

@@ -48,8 +48,8 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
         id: PropTypes.string.isRequired,
         /** Signals that the input is in an invalid state */
         isInvalid: PropTypes.bool,
-        /** label text */
-        label: PropTypes.string,
+        /** Provides a label for the component. Hide with `hideLabel`. */
+        label: PropTypes.string.isRequired,
         /** Allows you to set the text of the placeholder */
         placeholderText: PropTypes.string,
         /** Shows a required star next to the label */

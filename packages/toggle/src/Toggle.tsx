@@ -30,7 +30,7 @@ class Toggle extends PureComponent<Props> {
         hideLabel: PropTypes.bool,
         /** A unique identifier for the component. */
         id: PropTypes.string.isRequired,
-        /** Adds a label of the toggle button */
+        /** Provides a label for the component. Hide with `hideLabel`. */
         label: PropTypes.string.isRequired,
         /** On click event listener for the toggle */
         onClick: PropTypes.func,

@@ -80,9 +80,9 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
          */
         isInvalid: PropTypes.bool,
         /**
-         *  Provides a label for the input.
+         *  Provides a label for the component. Hide with `hideLabel`.
          */
-        label: PropTypes.string,
+        label: PropTypes.string.isRequired,
         /**
          * Specifies the maximum number of characters allowed in the input
          */

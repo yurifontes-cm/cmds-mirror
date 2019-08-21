@@ -61,9 +61,9 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
          */
         isInvalid: PropTypes.bool,
         /**
-         * Provides a label for the textarea.
+         * Provides a label for the component. Hide with `hideLabel`.
          */
-        label: PropTypes.string,
+        label: PropTypes.string.isRequired,
         /**
          * Shows a required star next to the label.
          */
