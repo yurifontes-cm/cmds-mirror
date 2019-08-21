@@ -222,7 +222,7 @@ export const createAgencySiteNavigationSecondaryLinks = (clientId: string): Agen
 ];
 
 export const GENERAL_LINKS = {
-    ADMIN: '/admin/',
+    ADMIN: '/admin/clients/',
     BILLING_PLAN: '/account/billing/plan?s=',
     HELP: '/help-doc/campus-home',
 };
