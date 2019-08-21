@@ -4,7 +4,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
 <form>
   <Choice
     appearance="none"
-    checked={false}
     disabled={false}
     id="songs_1"
     label="Island in the Sun 🌴"
@@ -32,7 +31,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
   </Choice>
   <Choice
     appearance="none"
-    checked={false}
     disabled={false}
     id="songs_2"
     label="Video Killed the Radio Star 📼"
@@ -60,7 +58,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
   </Choice>
   <Choice
     appearance="none"
-    checked={false}
     disabled={false}
     id="songs_3"
     label="Lightning Crashes 🌩"
@@ -88,7 +85,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
   </Choice>
   <Choice
     appearance="none"
-    checked={false}
     disabled={false}
     id="songs_4"
     label="The Ballad of John and Yoko 🎶"
