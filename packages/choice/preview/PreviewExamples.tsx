@@ -6,7 +6,7 @@ import styled from 'styled-components';
 
 const StoryOuter = styled.div`
     margin: 50px auto;
-    width: 50%;
+    width: 75%;
 
     > div > div {
         margin: 5px;
@@ -31,6 +31,7 @@ type State = {
     radioKey: null | string;
     checkbox: {};
 };
+
 interface Props {
     children: RenderCallback;
 }
@@ -41,6 +42,7 @@ class StatePanel extends Component<Props, State> {
         this.state = {
             radioKey: null,
             checkbox: {},
+            checked: '2'
         };
     }
 
@@ -66,11 +68,16 @@ class StatePanel extends Component<Props, State> {
 
     render() {
         const {children: render} = this.props;
-        const {radioKey, checkbox} = this.state;
+        const {
+            radioKey,
+            checkbox,
+            checked
+        } = this.state;
 
         return render({
             radioKey,
             checkbox,
+            checked,
             toggleRadio: this.toggleRadio,
             handleCheckboxChange: this.handleCheckboxChange,
         });
@@ -120,52 +127,92 @@ class StatefulChoicePanelGroup extends Component<StatefulProps, StatefulState> {
 
 const examples = [
     {
-        name: 'Group',
+        name: 'Default',
+        category: 'Radio',
         component: () => (
-            <form>
-                <Choice type="radio" id="songs_1" label="Island in the Sun 🌴" name="songs" />
-                <Choice type="radio" id="songs_2" label="Video Killed the Radio Star 📼" name="songs" />
-                <Choice type="radio" id="songs_3" label="Lightning Crashes 🌩" name="songs" />
-                <Choice type="radio" id="songs_4" label="The Ballad of John and Yoko 🎶" name="songs" />
-            </form>
+            <StatePanel>
+                {({toggleRadio, checked}) => (
+                    <form>
+                        <Choice
+                            checked={checked === '1'}
+                            onChange={toggleRadio('1')}
+                            id="songs-pre-selected_1"
+                            label="Island in the Sun 🌴"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '2'}
+                            onChange={toggleRadio('2')}
+                            id="songs-pre-selected_2"
+                            label="Video Killed the Radio Star 📼"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '3'}
+                            onChange={toggleRadio('3')}
+                            id="songs-pre-selected_3"
+                            label="Lightning Crashes 🌩"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '4'}
+                            onChange={toggleRadio('4')}
+                            id="songs-pre-selected_4"
+                            label="The Ballad of John and Yoko 🎶"
+                            name="songs-pre-selected"
+                        />
+                    </form>
+                )}
+            </StatePanel>
         ),
     },
     {
-        name: 'Group with preselected option',
+        name: 'Disabled options',
+        category: 'Radio',
         component: () => (
-            <form>
-                <Choice type="radio" id="songs_1" label="Island in the Sun 🌴" name="songs-pre-selected" />
-                <Choice
-                    type="radio"
-                    defaultChecked={true}
-                    id="songs_2"
-                    label="Video Killed the Radio Star 📼"
-                    name="songs-pre-selected"
-                />
-                <Choice type="radio" id="songs_3" label="Lightning Crashes 🌩" name="songs-pre-selected" />
-                <Choice type="radio" id="songs_4" label="The Ballad of John and Yoko 🎶" name="songs-pre-selected" />
-            </form>
+            <StatePanel>
+                {({toggleRadio, checked}) => (
+                    <form>
+                        <Choice
+                            checked={checked === '1'}
+                            disabled={true}
+                            onChange={toggleRadio('1')}
+                            id="songs-pre-selected_1"
+                            label="Island in the Sun 🌴"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '2'}
+                            disabled={true}
+                            onChange={toggleRadio('2')}
+                            id="songs-pre-selected_2"
+                            label="Video Killed the Radio Star 📼"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '3'}
+                            disabled={true}
+                            onChange={toggleRadio('3')}
+                            id="songs-pre-selected_3"
+                            label="Lightning Crashes 🌩"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '4'}
+                            disabled={true}
+                            onChange={toggleRadio('4')}
+                            id="songs-pre-selected_4"
+                            label="The Ballad of John and Yoko 🎶"
+                            name="songs-pre-selected"
+                        />
+                    </form>
+                )}
+            </StatePanel>
         ),
     },
     {
-        name: 'Group with disabled option',
-        component: () => (
-            <form>
-                <Choice type="radio" id="songs_1" label="Island in the Sun 🌴" name="songs-pre-selected" />
-                <Choice type="radio" id="songs_2" label="Video Killed the Radio Star 📼" name="songs-pre-selected" />
-                <Choice type="radio" id="songs_3" label="Lightning Crashes 🌩" name="songs-pre-selected" />
-                <Choice
-                    type="radio"
-                    disabled={true}
-                    id="songs_4"
-                    label="The Ballad of John and Yoko 🎶"
-                    name="songs-pre-selected"
-                />
-            </form>
-        ),
-    },
-    {
-        name: 'Radio panel',
+        name: 'Panel',
+        category: 'Radio',
         component: () => (
             <StoryOuter>
                 <StatePanel>
@@ -240,7 +287,8 @@ const examples = [
         ),
     },
     {
-        name: 'Radio panel with disabled options',
+        name: 'Panel with disabled options',
+        category: 'Radio',
         component: () => (
             <StoryOuter>
                 <StatePanel>
@@ -290,6 +338,7 @@ const examples = [
                                         appearance="panel"
                                         type="radio"
                                         checked={radioKey === 'four'}
+                                        disabled={true}
                                         label="That green rubbery dude"
                                         name="radio-panel-variant"
                                         heading="Gumbo"
@@ -303,6 +352,7 @@ const examples = [
                                         type="radio"
                                         id="five"
                                         checked={radioKey === 'five'}
+                                        disabled={true}
                                         label="He doesn’t even go here!"
                                         name="radio-panel-variant"
                                         heading="Mitchell Busby"
@@ -317,7 +367,8 @@ const examples = [
         ),
     },
     {
-        name: 'Radio panel compact',
+        name: 'Compact panel',
+        category: 'Radio',
         component: () => (
             <StoryOuter>
                 <StatePanel>
@@ -378,7 +429,8 @@ const examples = [
         ),
     },
     {
-        name: 'Stateful',
+        name: 'Stateful panel',
+        category: 'Radio',
         component: () => (
             <StoryOuter>
                 <StatefulChoicePanelGroup />
@@ -386,7 +438,52 @@ const examples = [
         ),
     },
     {
-        name: 'Checkbox panel compact',
+        name: 'Default',
+        category: 'Checkbox',
+        component: () => (
+            <CheckboxOuter>
+                <StatePanel>
+                    {({handleCheckboxChange, checkbox}) => {
+                        return (
+                            <div>
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="Ur Life One Night"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="Can’t Keep Checking My Phone"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="Extreme Wealth and Casual Cruelty"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="The World Is Crowded"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </CheckboxOuter>
+        ),
+    },
+    {
+        name: 'Compact panel',
+        category: 'Checkbox',
         component: () => (
             <StoryOuter>
                 <StatePanel>
@@ -443,50 +540,8 @@ const examples = [
         ),
     },
     {
-        name: 'Checkboxes',
-        component: () => (
-            <CheckboxOuter>
-                <StatePanel>
-                    {({handleCheckboxChange, checkbox}) => {
-                        return (
-                            <div>
-                                <Choice
-                                    type="checkbox"
-                                    name="storyCheck"
-                                    label="Ur Life One Night"
-                                    id={uuid.v4()}
-                                    onChange={handleCheckboxChange}
-                                />
-                                <Choice
-                                    type="checkbox"
-                                    name="storyCheck"
-                                    label="Can’t Keep Checking My Phone"
-                                    id={uuid.v4()}
-                                    onChange={handleCheckboxChange}
-                                />
-                                <Choice
-                                    type="checkbox"
-                                    name="storyCheck"
-                                    label="Extreme Wealth and Casual Cruelty"
-                                    id={uuid.v4()}
-                                    onChange={handleCheckboxChange}
-                                />
-                                <Choice
-                                    type="checkbox"
-                                    name="storyCheck"
-                                    label="The World Is Crowded"
-                                    id={uuid.v4()}
-                                    onChange={handleCheckboxChange}
-                                />
-                            </div>
-                        );
-                    }}
-                </StatePanel>
-            </CheckboxOuter>
-        ),
-    },
-    {
-        name: 'Checkbox list appearance',
+        name: 'List appearance',
+        category: 'Checkbox',
         component: () => (
             <StatePanel>
                 {({handleCheckboxChange, checkbox}) => {
@@ -571,7 +626,8 @@ const examples = [
         ),
     },
     {
-        name: 'Checkbox list appearance long version',
+        name: 'List with long items',
+        category: 'Checkbox',
         component: () => (
             <CheckboxOuter>
                 <StatePanel>

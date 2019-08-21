@@ -1,3 +1,7 @@
+#### 0.5.0 (21 Aug 2019)
+-   Add: `hideLabel` prop to hide label.
+-   Fix: Remove specific background color.
+
 #### 0.4.1 (20 Aug 2019)
 -   Fix: Explicitly set label color.
 

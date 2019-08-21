@@ -10,6 +10,7 @@ interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
     checked?: boolean;
     disabled?: boolean;
     heading?: string;
+    hideLabel?: boolean;
     id: string;
     label: string;
     onChange: (event: React.FormEvent) => void;
@@ -35,6 +36,10 @@ class Choice extends PureComponent<ChoiceProps> {
          * Add a heading. Will display above the `label`, when `appearance` is set to `panel` or `compact-panel`.
          */
         heading: PropTypes.string,
+        /**
+         * Visually hides the label.
+         */
+        hideLabel: PropTypes.bool,
         /**
          * A unique identifier for the component.
          */
@@ -62,11 +67,24 @@ class Choice extends PureComponent<ChoiceProps> {
         appearance: 'none',
         checked: false,
         disabled: false,
+        hideLabel: false,
         type: 'radio',
     };
 
     render() {
-        const {appearance, checked, disabled, heading, id, label, name, required, type, ...inputProps} = this.props;
+        const {
+            appearance,
+            checked,
+            disabled,
+            heading,
+            hideLabel,
+            id,
+            label,
+            name,
+            required,
+            type,
+            ...inputProps
+        } = this.props;
 
         const conditionalProps = {
             ...(checked ? {checked} : {}),
@@ -108,8 +126,12 @@ class Choice extends PureComponent<ChoiceProps> {
                 />
                 {!panelAppearance && (
                     <label
-                        className={classNames('cmds-choice-label cmds-g-break-word')}
-                        htmlFor={id}>
+                        className={classNames({
+                            'cmds-choice-label cmds-g-break-word': true,
+                            'cmds-g-visuallyhidden': hideLabel,
+                        })}
+                        htmlFor={id}
+                    >
                         {label}
                     </label>
                 )}
