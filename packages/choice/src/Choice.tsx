@@ -2,12 +2,11 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {CheckIcon} from '@cmds/icon';
-import {isNil} from '@cm-utils/is-nil';
 import './Choice.scss';
 
 interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
     appearance: 'none' | 'list' | 'panel' | 'compact-panel';
-    checked?: boolean;
+    checked: boolean;
     disabled?: boolean;
     heading?: string;
     id: string;
@@ -60,17 +59,12 @@ class Choice extends PureComponent<ChoiceProps> {
 
     static defaultProps = {
         appearance: 'none',
-        checked: false,
         disabled: false,
         type: 'radio',
     };
 
     render() {
         const {appearance, checked, disabled, heading, id, label, name, required, type, ...inputProps} = this.props;
-
-        const conditionalProps = {
-            ...(checked ? {checked} : {}),
-        };
 
         const appearanceTypes = {
             none: 'none',
@@ -92,7 +86,7 @@ class Choice extends PureComponent<ChoiceProps> {
                 })}>
                 <input
                     {...inputProps}
-                    {...conditionalProps}
+                    checked={checked}
                     aria-label={heading ? heading : label}
                     className={classNames({
                         'cmds-choice-input': true,
