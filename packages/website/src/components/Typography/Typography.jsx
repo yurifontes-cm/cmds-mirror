@@ -101,11 +101,15 @@ class Typography extends PureComponent {
                         </h3>
                         <div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__value">24px</div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
                                 <div className="doc-c-subtitle__value">.cmds-title</div>
                             </div>
                             <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__heading">Font size variable:</div>
                                 <div className="doc-c-subtitle__value">$cmds-g-font-size--x-large</div>
                             </div>
                             <div className="doc-c-subtitle">
@@ -124,11 +128,15 @@ class Typography extends PureComponent {
                         </h3>
                         <div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__value">36px</div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
                                 <div className="doc-c-subtitle__value">.cmds-title--large</div>
                             </div>
                             <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__heading">Font size variable:</div>
                                 <div className="doc-c-subtitle__value">$cmds-g-font-size--2x-large</div>
                             </div>
                             <div className="doc-c-subtitle">
@@ -147,11 +155,15 @@ class Typography extends PureComponent {
                         </h3>
                         <div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__value">42px</div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
                                 <div className="doc-c-subtitle__value">.cmds-title--x-large</div>
                             </div>
                             <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__heading">Font size variable:</div>
                                 <div className="doc-c-subtitle__value">$cmds-g-font-size--3x-large</div>
                             </div>
                             <div className="doc-c-subtitle">

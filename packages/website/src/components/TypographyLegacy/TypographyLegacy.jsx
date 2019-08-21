@@ -201,11 +201,15 @@ class TypographyLegacy extends PureComponent {
                         </h3>
                         <div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__value">24px</div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
                                 <div className="doc-c-subtitle__value">.cmds-heading-headline</div>
                             </div>
                             <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__heading">Font size variable:</div>
                                 <div className="doc-c-subtitle__value">$cmds-g-font-size-x-large</div>
                             </div>
                             <div className="doc-c-subtitle">
@@ -224,11 +228,15 @@ class TypographyLegacy extends PureComponent {
                         </h3>
                         <div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__value">28px</div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
                                 <div className="doc-c-subtitle__value">.cmds-heading-headline--large</div>
                             </div>
                             <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__heading">Font size variable:</div>
                                 <div className="doc-c-subtitle__value">$cmds-g-font-size-2x-large</div>
                             </div>
                             <div className="doc-c-subtitle">
@@ -243,11 +251,15 @@ class TypographyLegacy extends PureComponent {
                         </h3>
                         <div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__value">18px</div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
                                 <div className="doc-c-subtitle__value">.cmds-heading-title</div>
                             </div>
                             <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__heading">Font size variable:</div>
                                 <div className="doc-c-subtitle__value">$cmds-g-font-size-large</div>
                             </div>
                             <div className="doc-c-subtitle">
@@ -262,12 +274,12 @@ class TypographyLegacy extends PureComponent {
                         </h3>
                         <div>
                             <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                <div className="doc-c-subtitle__value">.cmds-heading-sub-title</div>
-                            </div>
-                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">Font size:</div>
                                 <div className="doc-c-subtitle__value"><em>inherit</em></div>
+                            </div>
+                            <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">CSS Class:</div>
+                                <div className="doc-c-subtitle__value">.cmds-heading-sub-title</div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">Font weight:</div>
