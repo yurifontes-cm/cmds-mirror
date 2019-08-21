@@ -1,3 +1,6 @@
+#### 1.3.0 (21 Aug 2019)
+* Add: the ability to conditionally apply spacing with size 'none'
+
 #### 1.2.1 (20 Aug 2019)
 * Fix: Add missing types.
 
