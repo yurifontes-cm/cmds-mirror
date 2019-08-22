@@ -28,7 +28,6 @@ const SelectExamples = () => (
                     <div className="cmds-grid-12 cmds-grid__item">
                         <Spacing type="children">
                             <Select
-                                defaultValue=""
                                 id="select-fruit"
                                 label="What is your preferred fruit?"
                                 name="q-fruit"
@@ -45,19 +44,18 @@ const SelectExamples = () => (
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
                         <Spacing type="children">
-                            <div className="cmds-grid cmds-grid--fluid">
-                                <Select
-                                    defaultValue=""
-                                    id="select-fave-vegetable"
-                                    label="What is your preferred vegetable?"
-                                    name="q-vegetable"
-                                >
-                                    <option>Carrot</option>
-                                    <option>Potato</option>
-                                    <option>Spinach</option>
-                                </Select>
-                                <Button>Choose</Button>
-                            </div>
+                            <Select
+                                id="select-fave-food"
+                                label="What is your preferred food?"
+                                name="q-food"
+                                connectRight={
+                                    <Button>Choose</Button>
+                                }
+                            >
+                                <option>Ramen</option>
+                                <option>Mie Goreng</option>
+                                <option>Beef Pho</option>
+                            </Select>
                             <p className="doc-small-text" style={{textAlign: 'center'}}>Select with Button</p>
                         </Spacing>
                     </div>
@@ -140,7 +138,6 @@ const SelectExamples = () => (
 </Select>
 
 <Select
-    defaultValue=""
     id="select-fruit"
     label="What is your preferred fruit?"
     name="q-fruit"
@@ -151,19 +148,18 @@ const SelectExamples = () => (
     <option>Oranges</option>
 </Select>
 
-<div className="cmds-grid cmds-grid--fluid">
-    <Select
-        defaultValue=""
-        id="select-fave-vegetable"
-        label="What is your preferred vegetable?"
-        name="q-vegetable"
-    >
-        <option>Carrot</option>
-        <option>Potato</option>
-        <option>Spinach</option>
-    </Select>
-    <Button>Choose</Button>
-</div>
+<Select
+    id="select-fave-food"
+    label="What is your preferred food?"
+    name="q-food"
+    connectRight={
+        <Button>Choose</Button>
+    }
+>
+    <option>Ramen</option>
+    <option>Mie Goreng</option>
+    <option>Beef Pho</option>
+</Select>
 
 <Select
     errorMessage="Please select an option"

@@ -49,7 +49,7 @@
     "@cmds/radio": "^4.0.1",
     "@cmds/radio-panel": "^5.0.1",
     "@cmds/search": "^4.0.1",
-    "@cmds/select": "^6.1.3",
+    "@cmds/select": "^8.0.0",
     "@cmds/skeleton-loader": "^3.0.0",
     "@cmds/spacing": "^1.3.0",
     "@cmds/spinner": "^3.0.1",
