@@ -1,6 +1,7 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Choice} from './Choice';
+import {ChoiceGroup} from './ChoiceGroup';
 
 describe('Choice', () => {
     it('should render a group of radio buttons', () => {
@@ -179,5 +180,37 @@ describe('Choice', () => {
         );
 
         expect(wrapper.find('.qa-input-songs_2').props().defaultChecked).toEqual(true);
+    });
+});
+
+describe('ChoiceGroup', () => {
+    it('should render', () => {
+        const wrapper = mount(
+            <ChoiceGroup id="test-1-tip">
+                <Choice type="checkbox" id="child1" label="food" defaultChecked={true} />
+                <Choice type="checkbox" id="child2" label="drinks" defaultChecked={true} />
+                <Choice type="checkbox" id="child3" label="dessert" />
+                <Choice type="checkbox" id="child4" label="food" defaultChecked={true} />
+                <Choice type="checkbox" id="child5" label="drinks" defaultChecked={true} />
+                <Choice type="checkbox" id="child6" label="dessert" />
+            </ChoiceGroup>
+        );
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
+    it('should render `ul` with items when ChoiceGroup is used', () => {
+        const wrapper = mount(
+            <ChoiceGroup
+                id="parent"
+                label="food selection"
+            >
+                <Choice type="checkbox" id="child1" label="food" />
+                <Choice type="checkbox" id="child2" label="drinks" />
+                <Choice type="checkbox" id="child3" label="dessert" defaultChecked={true} />
+            </ChoiceGroup>
+        );
+
+        expect(wrapper.find('.cmds-choice-group-list').length).toEqual(1);
     });
 });

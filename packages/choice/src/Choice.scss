@@ -185,3 +185,21 @@
     font-size: rem($cmds-g-font-size);
     padding: rem($cmds-g-space-small) 0 rem($cmds-g-space-small) rem($cmds-g-space-regular);
 }
+
+/**
+ * Choice Group (indeterminate checkbox)
+ * 1. Explicitly applying the original bottom margin to Choices in a list,
+ *    to override the last-child rule above.
+ */
+
+.cmds-choice-group-list + .cmds-choice-group-list {
+    margin-top: rem($cmds-g-space-small);
+}
+
+.cmds-choice-group-child-list {
+    margin-left: rem($cmds-g-space-small);
+}
+
+.cmds-choice-group-child-list > li > .cmds-choice {
+    margin-bottom: rem($cmds-g-space-tiny); // [1]
+}

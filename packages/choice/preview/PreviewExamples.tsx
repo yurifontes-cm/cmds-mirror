@@ -1,8 +1,9 @@
-import React, {Component} from 'react';
+import React, {Component, PureComponent} from 'react';
 
-import {Choice} from '../src';
+import {Choice, ChoiceGroup} from '../src';
 import uuid from 'uuid';
 import styled from 'styled-components';
+import {Spacing} from '@cmds/spacing';
 
 const StoryOuter = styled.div`
     margin: 50px auto;
@@ -122,6 +123,65 @@ class StatefulChoicePanelGroup extends Component<StatefulProps, StatefulState> {
                 })}
             </div>
         );
+    }
+}
+
+class ChoiceGroupContainer extends PureComponent {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            counter: 0,
+        };
+    }
+
+    onChange = (activeCheckboxes) => {
+        let counter = 0;
+
+        for (let key in activeCheckboxes) {
+            activeCheckboxes[key] && counter++;
+        }
+
+        this.setState(() => ({
+            counter
+        }));
+    }
+
+    render() {
+        const {counter} = this.state;
+
+        return(
+            <Spacing type="children" size="large">
+                <div>
+                    <ChoiceGroup
+                        id="parent1"
+                        label="Supposedly unique foods"
+                        onChange={this.onChange}
+                    >
+                        <Choice type="checkbox" id="child1" label="Potato" defaultChecked={true} />
+                        <Choice type="checkbox" id="child2" label="Green eggs" defaultChecked={true} />
+                        <Choice type="checkbox" id="child3" label="Ham" />
+                        <Choice type="checkbox" id="child4" label="Proscuitto Chilli Eggs" defaultChecked={true} />
+                        <Choice type="checkbox" id="child5" label="Vegan Matcha Bowl" defaultChecked={true} />
+                        <Choice type="checkbox" id="child6" label="Tonkotsu Ramen" />
+                        <Choice type="checkbox" id="child7" label="Passionfruit and Mango Smoothie" defaultChecked={true} />
+                        <Choice type="checkbox" id="child8" label="Spaghetti carbonara" />
+                        <Choice type="checkbox" id="child9" label="Supreme pizza" defaultChecked={true} />
+                        <Choice type="checkbox" id="child10" label="Nasi goreng" defaultChecked={true} />
+                    </ChoiceGroup>
+                    <ChoiceGroup
+                        id="parent2"
+                        label="Drinks"
+                        onChange={this.onChange}
+                    >
+                        <Choice type="checkbox" id="child11" label="Slurm" />
+                        <Choice type="checkbox" id="child12" label="Coca Cola" />
+                        <Choice type="checkbox" id="child13" label="Boba" defaultChecked={true} />
+                    </ChoiceGroup>
+                </div>
+                <p>Count {counter}</p>
+            </Spacing>
+        )
     }
 }
 
@@ -712,6 +772,13 @@ const examples = [
                 </StatePanel>
             </CheckboxOuter>
         ),
+    },
+    {
+        name: 'Indeterminate checkbox',
+        category: 'Choice group',
+        component: () => (
+            <ChoiceGroupContainer />
+        )
     },
 ];
 
