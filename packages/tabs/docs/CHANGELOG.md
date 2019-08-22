@@ -1,3 +1,6 @@
+#### 3.0.1 (23 Aug 2019)
+* Fix: Remove highlight color from inactive tab titles.
+
 #### 3.0.0 (21 Aug 2019)
 * Change: Remove padding bottom on the tabs panel
 

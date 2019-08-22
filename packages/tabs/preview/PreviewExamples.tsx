@@ -51,6 +51,22 @@ const examples = [
             </Tabs>
         ),
     },
+    {
+        name: 'No supp text, bright',
+        component: () => (
+            <Tabs label="UI Services" appearance="bright">
+                <Tab id="ryan" title="Ryan Yu">
+                    Ryan likes basketball
+                </Tab>
+                <Tab id="chris" title="Chris Wright">
+                    Chris likes avocado
+                </Tab>
+                <Tab id="georgie" title="Georgie Cooke">
+                    Georgie likes orange
+                </Tab>
+            </Tabs>
+        ),
+    },
 ];
 
 export {examples};
