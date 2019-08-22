@@ -154,6 +154,7 @@ exports[`ChoiceGroup should render 1`] = `
             hideLabel={false}
             id="child1"
             label="food"
+            name="child1-list"
             onChange={[Function]}
             type="checkbox"
           >
@@ -166,6 +167,7 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice-input cmds-choice-input--checkbox qa-input-child1"
                 disabled={false}
                 id="child1"
+                name="child1-list"
                 onChange={[Function]}
                 type="checkbox"
               />
@@ -188,6 +190,7 @@ exports[`ChoiceGroup should render 1`] = `
             hideLabel={false}
             id="child2"
             label="drinks"
+            name="child2-list"
             onChange={[Function]}
             type="checkbox"
           >
@@ -200,6 +203,7 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice-input cmds-choice-input--checkbox qa-input-child2"
                 disabled={false}
                 id="child2"
+                name="child2-list"
                 onChange={[Function]}
                 type="checkbox"
               />
@@ -222,6 +226,7 @@ exports[`ChoiceGroup should render 1`] = `
             hideLabel={false}
             id="child3"
             label="dessert"
+            name="child3-list"
             onChange={[Function]}
             type="checkbox"
           >
@@ -234,6 +239,7 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice-input cmds-choice-input--checkbox qa-input-child3"
                 disabled={false}
                 id="child3"
+                name="child3-list"
                 onChange={[Function]}
                 type="checkbox"
               />
@@ -256,6 +262,7 @@ exports[`ChoiceGroup should render 1`] = `
             hideLabel={false}
             id="child4"
             label="food"
+            name="child4-list"
             onChange={[Function]}
             type="checkbox"
           >
@@ -268,6 +275,7 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice-input cmds-choice-input--checkbox qa-input-child4"
                 disabled={false}
                 id="child4"
+                name="child4-list"
                 onChange={[Function]}
                 type="checkbox"
               />
@@ -290,6 +298,7 @@ exports[`ChoiceGroup should render 1`] = `
             hideLabel={false}
             id="child5"
             label="drinks"
+            name="child5-list"
             onChange={[Function]}
             type="checkbox"
           >
@@ -302,6 +311,7 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice-input cmds-choice-input--checkbox qa-input-child5"
                 disabled={false}
                 id="child5"
+                name="child5-list"
                 onChange={[Function]}
                 type="checkbox"
               />
@@ -324,6 +334,7 @@ exports[`ChoiceGroup should render 1`] = `
             hideLabel={false}
             id="child6"
             label="dessert"
+            name="child6-list"
             onChange={[Function]}
             type="checkbox"
           >
@@ -336,6 +347,7 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice-input cmds-choice-input--checkbox qa-input-child6"
                 disabled={false}
                 id="child6"
+                name="child6-list"
                 onChange={[Function]}
                 type="checkbox"
               />

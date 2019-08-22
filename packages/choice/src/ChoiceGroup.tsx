@@ -194,6 +194,7 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
                                         checked={isChecked}
                                         id={childId}
                                         label={childLabel}
+                                        name={`${childId}-list`}
                                         onChange={this.onChange(childId)}
                                         type="checkbox"
                                     />
