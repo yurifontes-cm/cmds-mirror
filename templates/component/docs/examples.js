@@ -1,30 +1,17 @@
 import React from 'react';
 import { {{PascalName}} } from '@cmds/{{KebabName}}';
+import {Spacing} from '@cmds/spacing';
 import {CodeBlock} from '~components/CodeBlock';
 
 const {{Name}}Examples = () => (
     <React.Fragment>
-        <div className="c-example">
-            <div className="c-example-content cmds-spacing--auto-large">
-                <input type="checkbox" className="c-codeblock-action" id="default" />
-                <div className="cmds-grid cmds-grid--v-center">
-                    <h3 className="doc-h3">Default</h3>
-                    <div className="cmds-grid--split">
-                        <label className="c-codeblock-trigger" htmlFor="default">
-                            ＜<span>⁄</span>＞
-                        </label>
-                    </div>
-                </div>
-                <div className="c-codeblock-target">
-                    <CodeBlock>
-                        {`<{{Name}} />`}
-                    </CodeBlock>
-                </div>
-            </div>
-            <div className="cmds-grid--doc doc--no-style">
-                <{{Name}} />
-            </div>
-        </div>
+        <Spacing type="children">
+            <{{Name}} />
+            <p className="doc-small-text">Default example</p>
+        </Spacing>
+        <CodeBlock>
+            {`<{{Name}} />`}
+        </CodeBlock>
     </React.Fragment>
 );
 
