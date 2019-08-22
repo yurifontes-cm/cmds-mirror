@@ -4,7 +4,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
 <form>
   <Choice
     appearance="none"
-    checked={false}
     disabled={false}
     hideLabel={false}
     id="songs_1"
@@ -33,7 +32,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
   </Choice>
   <Choice
     appearance="none"
-    checked={false}
     disabled={false}
     hideLabel={false}
     id="songs_2"
@@ -62,7 +60,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
   </Choice>
   <Choice
     appearance="none"
-    checked={false}
     disabled={false}
     hideLabel={false}
     id="songs_3"
@@ -91,7 +88,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
   </Choice>
   <Choice
     appearance="none"
-    checked={false}
     disabled={false}
     hideLabel={false}
     id="songs_4"
@@ -234,6 +230,7 @@ exports[`ChoiceGroup should render 1`] = `
             >
               <input
                 aria-label="dessert"
+                checked={false}
                 className="cmds-choice-input cmds-choice-input--checkbox qa-input-child3"
                 disabled={false}
                 id="child3"
@@ -335,6 +332,7 @@ exports[`ChoiceGroup should render 1`] = `
             >
               <input
                 aria-label="dessert"
+                checked={false}
                 className="cmds-choice-input cmds-choice-input--checkbox qa-input-child6"
                 disabled={false}
                 id="child6"
