@@ -1,8 +1,11 @@
+#### 7.0.0 (22 Aug 2019)
+* Add: `connectRight` prop to add a component or element to the right of the component.
+
 #### 6.1.2 (11 Jun 2019)
-Fix: Error state and focused error state.
+* Fix: Error state and focused error state.
 
 #### 6.1.1 (5 Jun 2019)
-Add: External dependency for `form-hint`.
+* Add: External dependency for `form-hint`.
 
 #### 6.0.4 (14 Mar 2019)
 * Fix: Remove CSS reference that is now covered in `css-global`.
@@ -39,6 +42,5 @@ Add: External dependency for `form-hint`.
 * Change the way the className works to make it more extensible rather than override the entire class name
 
 #### 1.0.0
-
 * Initial release
 
