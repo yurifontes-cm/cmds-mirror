@@ -116,7 +116,12 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
 
         return (
             <div
-                className="cmds-select"
+                className={classNames(
+                    {
+                        'cmds-select': true
+                    },
+                    className
+                )}
             >
                 <label
                     className={classNames({
