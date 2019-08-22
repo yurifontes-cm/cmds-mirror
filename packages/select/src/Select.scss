@@ -1,6 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 
-.cmds-select {
+.cmds-select-inner {
     background-color: $cmds-g-color-grey-50;
     border-radius: rem(3);
     box-shadow: inset 0 2px 0 0 $cmds-g-color-white,
@@ -8,16 +8,6 @@
                 0 3px 0 0 rgba($cmds-g-color-grey-700, 0.1);
     position: relative;
     display: block;
-}
-
-.cmds-select__wrapper {
-    // Button
-    & + button {
-        align-self: flex-end;
-        height: rem(45);
-        margin-left: rem(10);
-        margin-bottom: rem(1);
-    }
 }
 
 /**
@@ -93,6 +83,37 @@
 
 .cmds-select.is-disabled .cmds-select__icon {
     opacity: $cmds-g-opacity-disabled;
+}
+
+/**
+ * Support old method of connecting with button.
+ */
+
+.cmds-select + .cmds-button {
+    align-self: flex-end;
+    height: rem(45);
+    margin-left: rem(10);
+    margin-bottom: rem(1);
+}
+
+/**
+ * Connecting with Button
+ */
+
+.cmds-select__connect-right {
+    display: flex;
+}
+
+.cmds-select__connect-right .cmds-select-inner,
+.cmds-select__connect-right-inner {
+    flex-grow: 1;
+}
+
+.cmds-select__connect-right .cmds-button {
+    align-self: flex-start;
+    height: rem(47);
+    line-height: 1;
+    margin-left: rem($cmds-g-space-tiny);
 }
 
 // TODO: Move help text to its own component

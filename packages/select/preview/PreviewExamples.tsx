@@ -20,6 +20,7 @@ const optionList = [
 const examples = [
     {
         name: 'Default',
+        category: 'Default',
         component: () => (
             <div className="example">
                 <Select label="bob" id="yep">
@@ -32,6 +33,7 @@ const examples = [
     },
     {
         name: 'Disabled select',
+        category: 'Default',
         component: () => (
             <div className="example">
                 <Select id="no" label="hi" disabled={true}>
@@ -43,6 +45,7 @@ const examples = [
     },
     {
         name: 'With button',
+        category: 'Default',
         component: () => (
             <div className="cmds-grid">
                 <Select id="y" label="ho">
@@ -56,6 +59,7 @@ const examples = [
     },
     {
         name: 'Empty default',
+        category: 'Default',
         component: () => (
             <div className="example">
                 <Select label="j" id="k" defaultValue="">
@@ -68,6 +72,7 @@ const examples = [
     },
     {
         name: 'With default value',
+        category: 'Default',
         component: () => (
             <div className="example">
                 <Select id="o" label="arr" defaultValue="hokay">
@@ -80,6 +85,7 @@ const examples = [
     },
     {
         name: 'Empty placeholder',
+        category: 'Default',
         component: () => (
             <div className="example">
                 <Select id="m" label="moo" defaultValue="" placeholderText="">
@@ -92,6 +98,7 @@ const examples = [
     },
     {
         name: 'Placeholder custom',
+        category: 'Default',
         component: () => (
             <div className="example">
                 <Select id="p" label="g" defaultValue="" placeholderText="Choose...">
@@ -104,6 +111,7 @@ const examples = [
     },
     {
         name: 'Required',
+        category: 'Default',
         component: () => (
             <div className="example">
                 <Select id="a" label="ha" showRequiredStar={true} required={true} defaultValue="">
@@ -116,6 +124,7 @@ const examples = [
     },
     {
         name: 'Hidden label',
+        category: 'Default',
         component: () => (
             <div className="example">
                 <Select id="b" label="b" hideLabel={true}>
@@ -127,6 +136,7 @@ const examples = [
     },
     {
         name: 'With description',
+        category: 'Default',
         component: () => (
             <div className="example">
                 <Select id="c" label="c" description="help meeeee">
@@ -139,6 +149,7 @@ const examples = [
     },
     {
         name: 'Validation error',
+        category: 'Default',
         component: () => (
             <div className="example">
                 <Select id="d" label="d" errorMessage="this is really invalid" isInvalid={true}>
@@ -149,18 +160,8 @@ const examples = [
         )
     },
     {
-        name: 'Error placement',
-        component: () => (
-            <div className="example">
-                <Select id="e" label="e" errorMessage="this is really invalid" isInvalid={true}>
-                    <option selected={true}>wat</option>
-                    <option>hokay</option>
-                </Select>
-            </div>
-        )
-    },
-    {
         name: 'Opt group',
+        category: 'Default',
         component: () => (
             <div className="example">
                 <Select id="f" label="f">
@@ -179,7 +180,64 @@ const examples = [
                 </Select>
             </div>
         )
-    }
+    },
+    {
+        name: 'Default',
+        category: 'connectRight',
+        component: () => (
+            <Select
+                id="abc"
+                label="coffee!!!"
+                connectRight={
+                    <Button>Click me</Button>
+                }
+            >
+                <option>wat</option>
+                <option>hokay</option>
+                <option>yeaaay</option>
+            </Select>
+        )
+    },
+    {
+        name: 'With description and button',
+        category: 'connectRight',
+        component: () => (
+            <div className="example">
+                <Select
+                    id="c"
+                    label="beatles"
+                    description="help meeeee I need somebody help not just anybody help I need someone heeeeeelp when I was younger so much younger than toDAAAAY"
+                    connectRight={
+                        <Button>help!</Button>
+                    }
+                >
+                    <option disabled={true}>Select...</option>
+                    <option selected={true}>wat</option>
+                    <option>hokay</option>
+                </Select>
+            </div>
+        )
+    },
+    {
+        name: 'Validation error',
+        category: 'connectRight',
+        component: () => (
+            <div className="example">
+                <Select
+                    id="d"
+                    label="d"
+                    errorMessage="this is really invalid this is really invalid this is really invalid this is really invalid"
+                    isInvalid={true}
+                    connectRight={
+                        <Button>help!</Button>
+                    }
+                >
+                    <option selected={true}>wat</option>
+                    <option>hokay</option>
+                </Select>
+            </div>
+        )
+    },
 ];
 
 export {examples};
