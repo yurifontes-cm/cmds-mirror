@@ -116,12 +116,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
 
         return (
             <div
-                className={classNames(
-                    {
-                        'cmds-select': true
-                    },
-                    className
-                )}
+                className="cmds-select"
             >
                 <label
                     className={classNames({
@@ -134,7 +129,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                 </label>
                 <div className={classNames({'cmds-select__connect-right': connectRight})}>
                     <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
-                        <span className={classNames('cmds-select-inner')}>
+                        <span className="cmds-select-inner">
                             <select
                                 {...props}
                                 aria-invalid={isInvalid && true}
@@ -154,7 +149,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
 
                                 {children}
                             </select>
-                            <CaretIcon className={classNames('cmds-select__icon')} size="16" />
+                            <CaretIcon className="cmds-select__icon" size="16" />
                         </span>
                         {Boolean(description || isInvalid) && (
                             <FormHint
