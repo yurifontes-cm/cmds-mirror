@@ -7,7 +7,6 @@ import './Choice.scss';
 interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
     appearance: 'none' | 'list' | 'panel' | 'compact-panel';
     checked?: boolean;
-    // defaultChecked?: boolean;
     disabled?: boolean;
     heading?: string;
     hideLabel?: boolean;
@@ -28,10 +27,6 @@ class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElemen
          * Signals that the component is checked.
          */
         checked: PropTypes.bool,
-        /**
-         * Signals that the component is checked by default.
-         */
-        // defaultChecked: PropTypes.bool,
         /**
          * Signals that the component is disabled.
          */
