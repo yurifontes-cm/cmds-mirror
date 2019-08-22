@@ -2,7 +2,6 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {Choice} from './Choice';
-// import './ChoiceGroup.scss';
 
 interface ChoiceGroupProps {
     children: React.ReactElement<Choice>[] | JSX.Element[];

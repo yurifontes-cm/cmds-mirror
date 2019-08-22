@@ -126,7 +126,7 @@ class StatefulChoicePanelGroup extends Component<StatefulProps, StatefulState> {
     }
 }
 
-class ChoiceGroupContainer extends PureComponent {
+class ChoiceGroupContainer extends Component {
     constructor(props) {
         super(props);
 

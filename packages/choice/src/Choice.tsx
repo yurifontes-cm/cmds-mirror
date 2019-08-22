@@ -2,12 +2,12 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {CheckIcon} from '@cmds/icon';
-import {isNil} from '@cm-utils/is-nil';
 import './Choice.scss';
 
 interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
     appearance: 'none' | 'list' | 'panel' | 'compact-panel';
     checked?: boolean;
+    // defaultChecked?: boolean;
     disabled?: boolean;
     heading?: string;
     hideLabel?: boolean;
@@ -18,7 +18,7 @@ interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
     type: 'radio' | 'checkbox';
 }
 
-class Choice extends PureComponent<ChoiceProps> {
+class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElement>, {}> {
     static propTypes = {
         /**
          * Sets the appearance of the component.
@@ -28,6 +28,10 @@ class Choice extends PureComponent<ChoiceProps> {
          * Signals that the component is checked.
          */
         checked: PropTypes.bool,
+        /**
+         * Signals that the component is checked by default.
+         */
+        // defaultChecked: PropTypes.bool,
         /**
          * Signals that the component is disabled.
          */
@@ -65,7 +69,6 @@ class Choice extends PureComponent<ChoiceProps> {
 
     static defaultProps = {
         appearance: 'none',
-        checked: false,
         disabled: false,
         hideLabel: false,
         type: 'radio',
@@ -74,7 +77,6 @@ class Choice extends PureComponent<ChoiceProps> {
     render() {
         const {
             appearance,
-            checked,
             disabled,
             heading,
             hideLabel,
@@ -85,10 +87,6 @@ class Choice extends PureComponent<ChoiceProps> {
             type,
             ...inputProps
         } = this.props;
-
-        const conditionalProps = {
-            ...(checked ? {checked} : {}),
-        };
 
         const appearanceTypes = {
             none: 'none',
@@ -110,7 +108,6 @@ class Choice extends PureComponent<ChoiceProps> {
                 })}>
                 <input
                     {...inputProps}
-                    {...conditionalProps}
                     aria-label={heading ? heading : label}
                     className={classNames({
                         'cmds-choice-input': true,
@@ -124,7 +121,15 @@ class Choice extends PureComponent<ChoiceProps> {
                     name={name}
                     type={type}
                 />
-                {!panelAppearance && (
+                {panelAppearance ? (
+                    <React.Fragment>
+                        <label className="cmds-choice-label" htmlFor={id}>
+                            <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>
+                            {heading && label && <p className="cmds-choice-description">{label}</p>}
+                        </label>
+                        <CheckIcon className="cmds-choice-icon" size="16" />
+                    </React.Fragment>
+                ) : (
                     <label
                         className={classNames({
                             'cmds-choice-label cmds-g-break-word': true,
@@ -134,15 +139,6 @@ class Choice extends PureComponent<ChoiceProps> {
                     >
                         {label}
                     </label>
-                )}
-                {panelAppearance && (
-                    <React.Fragment>
-                        <label className="cmds-choice-label" htmlFor={id}>
-                            <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>
-                            {heading && label && <p className="cmds-choice-description">{label}</p>}
-                        </label>
-                        <CheckIcon className="cmds-choice-icon" size="16" />
-                    </React.Fragment>
                 )}
             </div>
         );
