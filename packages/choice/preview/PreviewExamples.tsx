@@ -50,7 +50,7 @@ class StatePanel extends Component<Props, State> {
     toggleRadio = (key: string) => (event: React.FormEvent<HTMLInputElement>) => {
         this.setState(() => {
             return {
-                radioKey: key,
+                checked: key,
             };
         });
     };
@@ -276,55 +276,54 @@ const examples = [
         component: () => (
             <StoryOuter>
                 <StatePanel>
-                    {({toggleRadio, radioKey}) => {
+                    {({toggleRadio, checked}) => {
                         return (
                             <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'one'}
+                                        checked={checked === '1'}
                                         label="Musician, deceased"
                                         name="radio-panel"
                                         heading="David Bowie"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('one')}
+                                        onChange={toggleRadio('1')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'two'}
-                                        defaultChecked={true}
+                                        checked={checked === '2'}
                                         name="radio-panel"
                                         label="I Bet That You Look Good on the Dancefloor"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('two')}
+                                        onChange={toggleRadio('2')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'three'}
+                                        checked={checked === '3'}
                                         label="Avocado enthusiast"
                                         name="radio-panel"
                                         heading="Christopher Wright"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('three')}
+                                        onChange={toggleRadio('3')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'four'}
+                                        checked={checked === '4'}
                                         label="That green rubbery dude"
                                         name="radio-panel"
                                         heading="Gumbo"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('four')}
+                                        onChange={toggleRadio('4')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -332,11 +331,11 @@ const examples = [
                                         appearance="panel"
                                         type="radio"
                                         id="five"
-                                        checked={radioKey === 'five'}
+                                        checked={checked === '5'}
                                         label="He doesn’t even go here!"
                                         name="radio-panel"
                                         heading="Mitchell Busby"
-                                        onChange={toggleRadio('five')}
+                                        onChange={toggleRadio('5')}
                                     />
                                 </div>
                             </div>
@@ -352,58 +351,58 @@ const examples = [
         component: () => (
             <StoryOuter>
                 <StatePanel>
-                    {({toggleRadio, radioKey}) => {
+                    {({toggleRadio, checked}) => {
                         return (
                             <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'one'}
+                                        checked={checked === '1'}
                                         disabled={true}
                                         label="Musician, deceased"
                                         name="radio-panel-variant"
                                         heading="David Bowie"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('one')}
+                                        onChange={toggleRadio('1')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'two'}
+                                        checked={checked === '2'}
                                         defaultChecked={true}
                                         name="radio-panel-variant"
                                         label="I Bet That You Look Good on the Dancefloor"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('two')}
+                                        onChange={toggleRadio('2')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'three'}
+                                        checked={checked === '3'}
                                         disabled={true}
                                         label="Avocado enthusiast"
                                         name="radio-panel-variant"
                                         heading="Christopher Wright"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('three')}
+                                        onChange={toggleRadio('3')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'four'}
+                                        checked={checked === '4'}
                                         disabled={true}
                                         label="That green rubbery dude"
                                         name="radio-panel-variant"
                                         heading="Gumbo"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('four')}
+                                        onChange={toggleRadio('4')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -411,12 +410,12 @@ const examples = [
                                         appearance="panel"
                                         type="radio"
                                         id="five"
-                                        checked={radioKey === 'five'}
+                                        checked={checked === '5'}
                                         disabled={true}
                                         label="He doesn’t even go here!"
                                         name="radio-panel-variant"
                                         heading="Mitchell Busby"
-                                        onChange={toggleRadio('five')}
+                                        onChange={toggleRadio('5')}
                                     />
                                 </div>
                             </div>
@@ -432,53 +431,53 @@ const examples = [
         component: () => (
             <StoryOuter>
                 <StatePanel>
-                    {({toggleRadio, radioKey}) => {
+                    {({toggleRadio, checked}) => {
                         return (
                             <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="compact-panel"
                                         type="radio"
-                                        checked={radioKey === 'one'}
+                                        checked={checked === '1'}
                                         heading="1 – 10"
                                         name="story"
                                         label="That is small"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('one')}
+                                        onChange={toggleRadio('1')}
                                     />
                                 </div>
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="compact-panel"
                                         type="radio"
-                                        checked={radioKey === 'two'}
+                                        checked={checked === '2'}
                                         name="story"
                                         label="11 - 100"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('two')}
+                                        onChange={toggleRadio('2')}
                                     />
                                 </div>
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="compact-panel"
                                         type="radio"
-                                        checked={radioKey === 'three'}
+                                        checked={checked === '3'}
                                         name="story"
                                         label="101 - 1,000"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('three')}
+                                        onChange={toggleRadio('3')}
                                     />
                                 </div>
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="compact-panel"
                                         type="radio"
-                                        checked={radioKey === 'four'}
+                                        checked={checked === '4'}
                                         heading="1,000+ "
                                         name="story"
                                         label="Quite a lot"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('four')}
+                                        onChange={toggleRadio('4')}
                                     />
                                 </div>
                             </div>
