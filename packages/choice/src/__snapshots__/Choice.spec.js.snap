@@ -126,7 +126,7 @@ exports[`ChoiceGroup should render 1`] = `
   >
     <li>
       <div
-        className="cmds-choice"
+        className="cmds-choice cmds-choice--none"
       >
         <input
           checked={true}

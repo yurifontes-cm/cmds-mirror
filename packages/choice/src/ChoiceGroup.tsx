@@ -164,7 +164,7 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
         return (
             <ul className="cmds-choice-group-list">
                 <li>
-                    <div className="cmds-choice">
+                    <div className="cmds-choice cmds-choice--none">
                         <input
                             className="cmds-choice-input"
                             ref={(input) => {this.parentInput = input}}

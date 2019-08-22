@@ -1,3 +1,6 @@
+#### 0.5.2 (22 Aug 2019)
+-   Fix: Add CSS class to ChoiceGroup.
+
 #### 0.5.0 (22 Aug 2019)
 -   Add: ChoiceGroup feature for indeterminate checkbox.
 -   Add: `hideLabel` prop to hide label.
