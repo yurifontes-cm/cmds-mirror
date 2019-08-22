@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {Choice} from '@cmds/choice';
+import {Choice, ChoiceGroup} from '@cmds/choice';
 import {Spacing} from '@cmds/spacing';
 import {CodeBlock} from '~components/CodeBlock';
 
@@ -11,10 +11,16 @@ class StateContainer extends Component {
         };
     }
 
-    onCheck = key => () => {
+    onChange = (activeCheckboxes) => {
+        for (let key in activeCheckboxes) {
+            activeCheckboxes[key];
+        }
+    }
+
+    toggleCheck = (key: string) => (event: React.FormEvent<HTMLInputElement>) => {
         this.setState(() => {
             return {
-                checked: key,
+                checked: key
             };
         });
     };
@@ -22,53 +28,14 @@ class StateContainer extends Component {
     render() {
         const {children: render} = this.props;
 
-        const {checked} = this.state;
-
-        return render({
-            onCheck: this.onCheck,
+        const {
             checked,
-        });
-    }
-}
-
-interface RenderProps {
-    radioKey: string | null;
-    toggleRadio: (radioKey: string) => (event: React.FormEvent<HTMLInputElement>) => void;
-}
-
-type RenderCallback = (args: RenderProps) => JSX.Element;
-
-type State = {
-    radioKey: null | string;
-};
-
-interface Props {
-    children: RenderCallback;
-}
-
-class StatePanel extends Component<Props, State> {
-    constructor(props) {
-        super(props);
-        this.state = {
-            radioKey: null
-        };
-    }
-
-    toggleRadio = (key: string) => (event: React.FormEvent<HTMLInputElement>) => {
-        this.setState(() => {
-            return {
-                radioKey: key
-            };
-        });
-    };
-
-    render() {
-        const {children: render} = this.props;
-        const {radioKey} = this.state;
+        } = this.state;
 
         return render({
-            radioKey,
-            toggleRadio: this.toggleRadio
+            onChange: this.onChange,
+            toggleCheck: this.toggleCheck,
+            checked,
         });
     }
 }
@@ -78,32 +45,32 @@ const ChoiceExamples = () => (
         <Spacing type="children">
             <h3 className="doc-h3">Radio group</h3>
             <StateContainer>
-                {({onCheck, checked}) => (
+                {({toggleCheck, checked}) => (
                     <form>
                         <Choice
                             checked={checked === '1'}
-                            onChange={onCheck('1')}
+                            onChange={toggleCheck('1')}
                             id="songs-pre-selected_1"
                             label="Island in the Sun 🌴"
                             name="songs-pre-selected"
                         />
                         <Choice
                             checked={checked === '2'}
-                            onChange={onCheck('2')}
+                            onChange={toggleCheck('2')}
                             id="songs-pre-selected_2"
                             label="Video Killed the Radio Star 📼"
                             name="songs-pre-selected"
                         />
                         <Choice
                             checked={checked === '3'}
-                            onChange={onCheck('3')}
+                            onChange={toggleCheck('3')}
                             id="songs-pre-selected_3"
                             label="Lightning Crashes 🌩"
                             name="songs-pre-selected"
                         />
                         <Choice
                             checked={checked === '4'}
-                            onChange={onCheck('4')}
+                            onChange={toggleCheck('4')}
                             id="songs-pre-selected_4"
                             label="The Ballad of John and Yoko 🎶"
                             name="songs-pre-selected"
@@ -113,33 +80,33 @@ const ChoiceExamples = () => (
             </StateContainer>
             <CodeBlock>
 {`<StateContainer>
-    {({onCheck, checked}) => {
+    {({toggleCheck, checked}) => {
         return (
             <form>
                 <Choice
                     checked={checked === '1'}
-                    onChange={onCheck('1')}
+                    onChange={toggleCheck('1')}
                     id="songs-pre-selected_1"
                     label="Island in the Sun 🌴"
                     name="songs-pre-selected"
                 />
                 <Choice
                     checked={checked === '2'}
-                    onChange={onCheck('2')}
+                    onChange={toggleCheck('2')}
                     id="songs-pre-selected_2"
                     label="Video Killed the Radio Star 📼"
                     name="songs-pre-selected"
                 />
                 <Choice
                     checked={checked === '3'}
-                    onChange={onCheck('3')}
+                    onChange={toggleCheck('3')}
                     id="songs-pre-selected_3"
                     label="Lightning Crashes 🌩"
                     name="songs-pre-selected"
                 />
                 <Choice
                     checked={checked === '4'}
-                    onChange={onCheck('4')}
+                    onChange={toggleCheck('4')}
                     id="songs-pre-selected_4"
                     label="The Ballad of John and Yoko 🎶"
                     name="songs-pre-selected"
@@ -150,7 +117,7 @@ const ChoiceExamples = () => (
 </StateContainer>`}
             </CodeBlock>
             <h3 className="doc-h3">Checkbox group</h3>
-            <StatePanel>
+            <StateContainer>
                 {({handleCheckboxChange, checkbox}) => {
                     return (
                         <div>
@@ -185,7 +152,7 @@ const ChoiceExamples = () => (
                         </div>
                     );
                 }}
-            </StatePanel>
+            </StateContainer>
             <CodeBlock>
 {`<StateContainer>
     {({handleCheckboxChange, checked}) => {
@@ -225,223 +192,223 @@ const ChoiceExamples = () => (
 </StateContainer>`}
             </CodeBlock>
             <h3 className="doc-h3">Choice radio group with panel appearance</h3>
-            <StatePanel>
-                {({toggleRadio, radioKey}) => {
+            <StateContainer>
+                {({toggleCheck, checked}) => {
                     return (
                         <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--gutter-v">
                             <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
                                 <Choice
                                     appearance="panel"
-                                    checked={radioKey === 'one'}
+                                    checked={checked === 'one'}
                                     label="Musician, deceased"
                                     name="radio-panel"
                                     heading="David Bowie"
                                     id="panel-1"
-                                    onChange={toggleRadio('one')}
+                                    onChange={toggleCheck('one')}
                                 />
                             </div>
                             <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
                                 <Choice
                                     appearance="panel"
-                                    checked={radioKey === 'two'}
+                                    checked={checked === 'two'}
                                     defaultChecked={true}
                                     name="radio-panel"
                                     label="I Bet That You Look Good on the Dancefloor"
                                     id="panel-2"
-                                    onChange={toggleRadio('two')}
+                                    onChange={toggleCheck('two')}
                                 />
                             </div>
                             <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
                                 <Choice
                                     appearance="panel"
-                                    checked={radioKey === 'three'}
+                                    checked={checked === 'three'}
                                     label="Avocado enthusiast"
                                     name="radio-panel"
                                     heading="Christopher Wright"
                                     id="panel-3"
-                                    onChange={toggleRadio('three')}
+                                    onChange={toggleCheck('three')}
                                 />
                             </div>
                             <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
                                 <Choice
                                     appearance="panel"
-                                    checked={radioKey === 'four'}
+                                    checked={checked === 'four'}
                                     label="That green rubbery dude"
                                     name="radio-panel"
                                     heading="Gumbo"
                                     id="panel-4"
-                                    onChange={toggleRadio('four')}
+                                    onChange={toggleCheck('four')}
                                 />
                             </div>
                             <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
                                 <Choice
                                     appearance="panel"
-                                    checked={radioKey === 'five'}
+                                    checked={checked === 'five'}
                                     label="He doesn’t even go here!"
                                     name="radio-panel"
                                     heading="Mitchell Busby"
                                     id="panel-5"
-                                    onChange={toggleRadio('five')}
+                                    onChange={toggleCheck('five')}
                                 />
                             </div>
                         </div>
                     );
                 }}
-            </StatePanel>
+            </StateContainer>
             <CodeBlock>
-{`<StatePanel>
-    {({toggleRadio, radioKey}) => {
+{`<StateContainer>
+    {({toggleCheck, checked}) => {
         return (
             <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--gutter-v">
                 <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
                     <Choice
                         appearance="panel"
-                        checked={radioKey === 'one'}
+                        checked={checked === 'one'}
                         label="Musician, deceased"
                         name="radio-panel"
                         heading="David Bowie"
                         id="panel-1"
-                        onChange={toggleRadio('one')}
+                        onChange={toggleCheck('one')}
                     />
                 </div>
                 <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
                     <Choice
                         appearance="panel"
-                        checked={radioKey === 'two'}
+                        checked={checked === 'two'}
                         defaultChecked={true}
                         name="radio-panel"
                         label="I Bet That You Look Good on the Dancefloor"
                         id="panel-2"
-                        onChange={toggleRadio('two')}
+                        onChange={toggleCheck('two')}
                     />
                 </div>
                 <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
                     <Choice
                         appearance="panel"
-                        checked={radioKey === 'three'}
+                        checked={checked === 'three'}
                         label="Avocado enthusiast"
                         name="radio-panel"
                         heading="Christopher Wright"
                         id="panel-3"
-                        onChange={toggleRadio('three')}
+                        onChange={toggleCheck('three')}
                     />
                 </div>
                 <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
                     <Choice
                         appearance="panel"
-                        checked={radioKey === 'four'}
+                        checked={checked === 'four'}
                         label="That green rubbery dude"
                         name="radio-panel"
                         heading="Gumbo"
                         id="panel-4"
-                        onChange={toggleRadio('four')}
+                        onChange={toggleCheck('four')}
                     />
                 </div>
                 <div className="cmds-grid-6 cmds-grid__item cmds-grid cmds-grid--fluid">
                     <Choice
                         appearance="panel"
-                        checked={radioKey === 'five'}
+                        checked={checked === 'five'}
                         label="He doesn’t even go here!"
                         name="radio-panel"
                         heading="Mitchell Busby"
                         id="panel-5"
-                        onChange={toggleRadio('five')}
+                        onChange={toggleCheck('five')}
                     />
                 </div>
             </div>
         );
     }}
-</StatePanel>`}
+</StateContainer>`}
             </CodeBlock>
             <h3 className="doc-h3">Choice radio group with compact panel appearance</h3>
-            <StatePanel>
-                {({toggleRadio, radioKey}) => {
+            <StateContainer>
+                {({toggleCheck, checked}) => {
                     return (
                         <Spacing type="children" size="small">
                             <Choice
                                 appearance="compact-panel"
-                                checked={radioKey === 'compact-one'}
+                                checked={checked === 'compact-one'}
                                 heading="1 – 10"
                                 name="radio-compact-panel"
                                 label="That is small"
                                 id="compact-panel-1"
-                                onChange={toggleRadio('compact-one')}
+                                onChange={toggleCheck('compact-one')}
                             />
                             <Choice
                                 appearance="compact-panel"
-                                checked={radioKey === 'compact-two'}
+                                checked={checked === 'compact-two'}
                                 name="radio-compact-panel"
                                 label="11 - 100"
                                 id="compact-panel-2"
-                                onChange={toggleRadio('compact-two')}
+                                onChange={toggleCheck('compact-two')}
                             />
                             <Choice
                                 appearance="compact-panel"
-                                checked={radioKey === 'compact-three'}
+                                checked={checked === 'compact-three'}
                                 name="radio-compact-panel"
                                 label="101 - 1,000"
                                 id="compact-panel-3"
-                                onChange={toggleRadio('compact-three')}
+                                onChange={toggleCheck('compact-three')}
                             />
                             <Choice
                                 appearance="compact-panel"
-                                checked={radioKey === 'compact-four'}
+                                checked={checked === 'compact-four'}
                                 heading="1,000+ "
                                 name="radio-compact-panel"
                                 label="Quite a lot"
                                 id="compact-panel-4"
-                                onChange={toggleRadio('compact-four')}
+                                onChange={toggleCheck('compact-four')}
                             />
                         </Spacing>
                     );
                 }}
-            </StatePanel>
+            </StateContainer>
             <CodeBlock>
-{`<StatePanel>
-    {({toggleRadio, radioKey}) => {
+{`<StateContainer>
+    {({toggleCheck, checked}) => {
         return (
             <Spacing type="children" size="small">
                 <Choice
                     appearance="compact-panel"
-                    checked={radioKey === 'compact-one'}
+                    checked={checked === 'compact-one'}
                     heading="1 – 10"
                     name="radio-compact-panel"
                     label="That is small"
                     id="compact-panel-1"
-                    onChange={toggleRadio('compact-one')}
+                    onChange={toggleCheck('compact-one')}
                 />
                 <Choice
                     appearance="compact-panel"
-                    checked={radioKey === 'compact-two'}
+                    checked={checked === 'compact-two'}
                     name="radio-compact-panel"
                     label="11 - 100"
                     id="compact-panel-2"
-                    onChange={toggleRadio('compact-two')}
+                    onChange={toggleCheck('compact-two')}
                 />
                 <Choice
                     appearance="compact-panel"
-                    checked={radioKey === 'compact-three'}
+                    checked={checked === 'compact-three'}
                     name="radio-compact-panel"
                     label="101 - 1,000"
                     id="compact-panel-3"
-                    onChange={toggleRadio('compact-three')}
+                    onChange={toggleCheck('compact-three')}
                 />
                 <Choice
                     appearance="compact-panel"
-                    checked={radioKey === 'compact-four'}
+                    checked={checked === 'compact-four'}
                     heading="1,000+ "
                     name="radio-compact-panel"
                     label="Quite a lot"
                     id="compact-panel-4"
-                    onChange={toggleRadio('compact-four')}
+                    onChange={toggleCheck('compact-four')}
                 />
             </Spacing>
         );
     }}
-</StatePanel>`}
+</StateContainer>`}
             </CodeBlock>
             <h3 className="doc-h3">Choice checkbox group with compact panel appearance</h3>
-            <StatePanel>
+            <StateContainer>
                 {({handleCheckboxChange, checkbox}) => {
                     return (
                         <Spacing type="children" size="small">
@@ -480,9 +447,9 @@ const ChoiceExamples = () => (
                         </Spacing>
                     );
                 }}
-            </StatePanel>
+            </StateContainer>
             <CodeBlock>
-{`<StatePanel>
+{`<StateContainer>
     {({handleCheckboxChange, checkbox}) => {
         return (
             <Spacing type="children" size="small">
@@ -521,10 +488,10 @@ const ChoiceExamples = () => (
             </Spacing>
         );
     }}
-</StatePanel>`}
+</StateContainer>`}
             </CodeBlock>
             <h3 className="doc-h3">Choice checkbox group with list appearance</h3>
-            <StatePanel>
+            <StateContainer>
                 {({handleCheckboxChange, checkbox}) => {
                     return (
                         <div>
@@ -603,9 +570,9 @@ const ChoiceExamples = () => (
                         </div>
                     );
                 }}
-            </StatePanel>
+            </StateContainer>
             <CodeBlock>
-{`<StatePanel>
+{`<StateContainer>
     {({handleCheckboxChange, checkbox}) => {
         return (
             <div>
@@ -684,7 +651,57 @@ const ChoiceExamples = () => (
             </div>
         );
     }}
-</StatePanel>`}
+</StateContainer>`}
+            </CodeBlock>
+            <h3 className="doc-h3">Choice checkbox group with indeterminate state</h3>
+            <StateContainer>
+                {(onChange) => (
+                    <React.Fragment>
+                        <ChoiceGroup
+                            id="parent1"
+                            label="Supposedly unique foods"
+                            onChange={() => {onChange}}
+                        >
+                            <Choice type="checkbox" id="child1" label="Potato" defaultChecked={true} />
+                            <Choice type="checkbox" id="child2" label="Green eggs" defaultChecked={true} />
+                            <Choice type="checkbox" id="child3" label="Ham" />
+                            <Choice type="checkbox" id="child4" label="Proscuitto Chilli Eggs" defaultChecked={true} />
+                            <Choice type="checkbox" id="child5" label="Vegan Matcha Bowl" defaultChecked={true} />
+                            <Choice type="checkbox" id="child6" label="Tonkotsu Ramen" />
+                            <Choice type="checkbox" id="child7" label="Passionfruit and Mango Smoothie" defaultChecked={true} />
+                            <Choice type="checkbox" id="child8" label="Spaghetti carbonara" />
+                            <Choice type="checkbox" id="child9" label="Supreme pizza" defaultChecked={true} />
+                            <Choice type="checkbox" id="child10" label="Nasi goreng" defaultChecked={true} />
+                        </ChoiceGroup>
+                    </React.Fragment>
+                )}
+            </StateContainer>
+            <CodeBlock>
+{`<ChoiceGroup
+    id="parent1"
+    label="Supposedly unique foods"
+    onChange={this.onChange}
+>
+    <Choice type="checkbox" id="child1" label="Potato" defaultChecked={true} />
+    <Choice type="checkbox" id="child2" label="Green eggs" defaultChecked={true} />
+    <Choice type="checkbox" id="child3" label="Ham" />
+    <Choice type="checkbox" id="child4" label="Proscuitto Chilli Eggs" defaultChecked={true} />
+    <Choice type="checkbox" id="child5" label="Vegan Matcha Bowl" defaultChecked={true} />
+    <Choice type="checkbox" id="child6" label="Tonkotsu Ramen" />
+    <Choice type="checkbox" id="child7" label="Passionfruit and Mango Smoothie" defaultChecked={true} />
+    <Choice type="checkbox" id="child8" label="Spaghetti carbonara" />
+    <Choice type="checkbox" id="child9" label="Supreme pizza" defaultChecked={true} />
+    <Choice type="checkbox" id="child10" label="Nasi goreng" defaultChecked={true} />
+</ChoiceGroup>
+<ChoiceGroup
+    id="parent2"
+    label="Drinks"
+    onChange={this.onChange}
+>
+    <Choice type="checkbox" id="child11" label="Slurm" />
+    <Choice type="checkbox" id="child12" label="Coca Cola" />
+    <Choice type="checkbox" id="child13" label="Boba" defaultChecked={true} />
+</ChoiceGroup>`}
             </CodeBlock>
         </Spacing>
     </React.Fragment>
