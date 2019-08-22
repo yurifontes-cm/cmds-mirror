@@ -1,3 +1,6 @@
+#### 8.0.0 (22 Aug 2019)
+* Fix: Explicitly add `line-height` to the component.
+
 #### 7.0.0 (22 Aug 2019)
 * Add: `connectRight` prop to add a component or element to the right of the component.
 

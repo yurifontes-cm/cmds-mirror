@@ -1,5 +1,9 @@
 @import '@cmds/css-internal/index.scss';
 
+.cmds-select {
+    line-height: 1.5;
+}
+
 .cmds-select-inner {
     background-color: $cmds-g-color-grey-50;
     border-radius: rem(3);
