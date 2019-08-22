@@ -1,1 +1,4 @@
-export {Choice} from './Choice';
+import {Choice} from './Choice';
+import {ChoiceGroup} from './ChoiceGroup';
+
+export {Choice, ChoiceGroup};

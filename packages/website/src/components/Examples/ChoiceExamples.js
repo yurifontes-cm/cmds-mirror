@@ -77,43 +77,77 @@ const ChoiceExamples = () => (
     <React.Fragment>
         <Spacing type="children">
             <h3 className="doc-h3">Radio group</h3>
-            <form>
-                <Choice id="songs_1"
-                    label="Island in the Sun 🌴"
-                    name="songs" />
-                <Choice id="songs_2"
-                    label="Video Killed the Radio Star 📼"
-                    name="songs" />
-                <Choice id="songs_3"
-                    label="Lightning Crashes 🌩"
-                    name="songs" />
-                <Choice id="songs_4"
-                    label="The Ballad of John and Yoko 🎶"
-                    name="songs" />
-            </form>
+            <StateContainer>
+                {({onCheck, checked}) => (
+                    <form>
+                        <Choice
+                            checked={checked === '1'}
+                            onChange={onCheck('1')}
+                            id="songs-pre-selected_1"
+                            label="Island in the Sun 🌴"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '2'}
+                            onChange={onCheck('2')}
+                            id="songs-pre-selected_2"
+                            label="Video Killed the Radio Star 📼"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '3'}
+                            onChange={onCheck('3')}
+                            id="songs-pre-selected_3"
+                            label="Lightning Crashes 🌩"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '4'}
+                            onChange={onCheck('4')}
+                            id="songs-pre-selected_4"
+                            label="The Ballad of John and Yoko 🎶"
+                            name="songs-pre-selected"
+                        />
+                    </form>
+                )}
+            </StateContainer>
             <CodeBlock>
-{`<form>
-    <Choice
-        id="songs_1"
-        label="Island in the Sun 🌴"
-        name="songs"
-    />
-    <Choice
-        id="songs_2"
-        label="Video Killed the Radio Star 📼"
-        name="songs"
-    />
-    <Choice
-        id="songs_3"
-        label="Lightning Crashes 🌩"
-        name="songs"
-    />
-    <Choice
-        id="songs_4"
-        label="The Ballad of John and Yoko 🎶"
-        name="songs"
-    />
-</form>`}
+{`<StateContainer>
+    {({onCheck, checked}) => {
+        return (
+            <form>
+                <Choice
+                    checked={checked === '1'}
+                    onChange={onCheck('1')}
+                    id="songs-pre-selected_1"
+                    label="Island in the Sun 🌴"
+                    name="songs-pre-selected"
+                />
+                <Choice
+                    checked={checked === '2'}
+                    onChange={onCheck('2')}
+                    id="songs-pre-selected_2"
+                    label="Video Killed the Radio Star 📼"
+                    name="songs-pre-selected"
+                />
+                <Choice
+                    checked={checked === '3'}
+                    onChange={onCheck('3')}
+                    id="songs-pre-selected_3"
+                    label="Lightning Crashes 🌩"
+                    name="songs-pre-selected"
+                />
+                <Choice
+                    checked={checked === '4'}
+                    onChange={onCheck('4')}
+                    id="songs-pre-selected_4"
+                    label="The Ballad of John and Yoko 🎶"
+                    name="songs-pre-selected"
+                />
+            </form>
+        )
+    }}
+</StateContainer>`}
             </CodeBlock>
             <h3 className="doc-h3">Checkbox group</h3>
             <StatePanel>
@@ -187,79 +221,6 @@ const ChoiceExamples = () => (
                 />
             </form>
         );
-    }}
-</StateContainer>`}
-            </CodeBlock>
-            <h3 className="doc-h3">Radio group with pre-selected option</h3>
-            <StateContainer>
-                {({onCheck, checked}) => (
-                    <form>
-                        <Choice
-                            checked={checked === '1'}
-                            onChange={onCheck('1')}
-                            id="songs-pre-selected_1"
-                            label="Island in the Sun 🌴"
-                            name="songs-pre-selected"
-                        />
-                        <Choice
-                            checked={checked === '2'}
-                            onChange={onCheck('2')}
-                            id="songs-pre-selected_2"
-                            label="Video Killed the Radio Star 📼"
-                            name="songs-pre-selected"
-                        />
-                        <Choice
-                            checked={checked === '3'}
-                            onChange={onCheck('3')}
-                            id="songs-pre-selected_3"
-                            label="Lightning Crashes 🌩"
-                            name="songs-pre-selected"
-                        />
-                        <Choice
-                            checked={checked === '4'}
-                            onChange={onCheck('4')}
-                            id="songs-pre-selected_4"
-                            label="The Ballad of John and Yoko 🎶"
-                            name="songs-pre-selected"
-                        />
-                    </form>
-                )}
-            </StateContainer>
-            <CodeBlock>
-{`<StateContainer>
-    {({onCheck, checked}) => {
-        return (
-            <form>
-                <Choice
-                    checked={checked === '1'}
-                    onChange={onCheck('1')}
-                    id="songs-pre-selected_1"
-                    label="Island in the Sun 🌴"
-                    name="songs-pre-selected"
-                />
-                <Choice
-                    checked={checked === '2'}
-                    onChange={onCheck('2')}
-                    id="songs-pre-selected_2"
-                    label="Video Killed the Radio Star 📼"
-                    name="songs-pre-selected"
-                />
-                <Choice
-                    checked={checked === '3'}
-                    onChange={onCheck('3')}
-                    id="songs-pre-selected_3"
-                    label="Lightning Crashes 🌩"
-                    name="songs-pre-selected"
-                />
-                <Choice
-                    checked={checked === '4'}
-                    onChange={onCheck('4')}
-                    id="songs-pre-selected_4"
-                    label="The Ballad of John and Yoko 🎶"
-                    name="songs-pre-selected"
-                />
-            </form>
-        )
     }}
 </StateContainer>`}
             </CodeBlock>
