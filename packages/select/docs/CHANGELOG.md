@@ -1,3 +1,6 @@
+#### 8.0.1 (23 Aug 2019)
+* Fix: Inherit `border-radius` value when component is in a focused state.
+
 #### 8.0.0 (22 Aug 2019)
 * Fix: Explicitly add `line-height` to the component.
 
