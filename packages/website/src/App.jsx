@@ -36,10 +36,20 @@ import {Sidebar} from '~components/Sidebar';
 import {GettingStarted} from '~components/GettingStarted'
 import './App.scss';
 
+const componentsByCategory = docs.reduce((acc, curr) => {
+    
+    const {category, folderName} = curr;
+
+    return {
+        ...acc,
+        [`/${folderName}`]: category,
+    }
+}, {});
+
 const App = () => (
     <Router>
         <div className="l-docs-app c-docs-app">
-            <Sidebar docs={docs} />
+            <Sidebar docs={docs} componentCategories={componentsByCategory} />
 
             <Route exact={true}
                 path="/"

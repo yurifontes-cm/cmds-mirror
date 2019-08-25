@@ -1,68 +1,12 @@
 import React from 'react';
-import ReactMarkdown from 'react-markdown';
+
 import {CodeBlock} from '~components/CodeBlock';
 import {DescriptionPanel} from '~components/DescriptionPanel';
 import {ChangelogPanel} from '~components/ChangelogPanel';
-import {Table, Th, Td} from '@cmds/table';
 import {Feedback} from '~components/Feedback';
 import {Spacing} from '@cmds/spacing';
 import {exampleRegister} from '~components/Examples';
-
-const renderProps = props => {
-    return (
-        <React.Fragment>
-            <Spacing type="children">
-                <h1 className="cmds-heading-headline--large"
-                    id="props">Component API</h1>
-                <Table className="c-props-table">
-                    <thead>
-                        <tr>
-                            <Th style={{width: '25%'}} textAlign="left" verticalAlign="center">Name</Th>
-                            <Th textAlign="left" verticalAlign="center">Type</Th>
-                            <Th style={{width: '55%'}} textAlign="left" verticalAlign="center">Description</Th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {Object.keys(props).map((key, index) => {
-                            const {description, defaultValue, required, type} = props[key];
-
-                            return (
-                                <tr key={`tr-${index}`}>
-                                    <Td style={{width: '25%'}}>
-                                        <code className="c-props__name">{`${key} `}</code>
-                                        {required && <span className="c-props--required">required</span>}
-                                    </Td>
-                                    <Td>
-                                        <span>{type && type.name}</span>
-                                    </Td>
-                                    <Td style={{width: '40%'}}>
-                                        <ReactMarkdown source={description} />
-                                        {defaultValue && (
-                                            <div>
-                                                <h3 className="doc-props-heading">Default value:</h3>
-                                                <code>{defaultValue.value}</code>
-                                            </div>
-                                        )}
-                                        {type && type.name === 'enum' && (
-                                            <div>
-                                                <h3 className="doc-props-heading">Available values:</h3>
-                                                <ul className="doc-props-list">
-                                                    {type.value.map(val => {
-                                                        return <li><code>{val.value}</code></li>;
-                                                    })}
-                                                </ul>
-                                            </div>
-                                        )}
-                                    </Td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </Table>
-            </Spacing>
-        </React.Fragment>
-    );
-};
+import {ComponentAPI} from './ComponentAPI';
 
 const createCSSCodeBlock = (folderName, dependencies) => {
 
@@ -75,6 +19,7 @@ ${dependencyString}`;
 };
 
 export const Content = ({data}) => {
+
     const {folderName, version, status, name, shortdesc, imports, props, cssDependencies, description, changelog, changelogData} = data;
     const ExampleMarkup = exampleRegister[name];
 
@@ -121,7 +66,7 @@ export const Content = ({data}) => {
             </div>
             <div className="doc-props">
                 <Spacing type="outside" size="x-large">
-                    <div>{props && renderProps(props)}</div>
+                    <div>{props && ComponentAPI(props)}</div>
                 </Spacing>
             </div>
             <div className="dox-examples">
