@@ -10,12 +10,14 @@
         "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
         "typescript:watch": "tsc --watch --noEmit",
         "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublish": "cd ../.. && npm run prepub @cmds/colorpicker",
+        "prepublishe": "cd ../.. && npm run prepub @cmds/colorpicker",
         "preview": "cd ../.. && npm run preview @cmds/colorpicker react",
         "start": "npm run preview"
     },
-    "files": ["dist"],
-    "cmds:status": "stable", 
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "stable",
     "component": "colorpicker",
     "cmds:menuname": "Colorpicker",
     "webpack:entry": "src/index.ts",
@@ -29,6 +31,7 @@
         "@cmds/css-internal": "*"
     },
     "devDependencies": {
+        "@cm-utils/react-preview-app": "^3.3.7",
         "cross-env": "^5.2.0"
     },
     "peerDependencies": {
