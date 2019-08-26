@@ -15,9 +15,6 @@ interface Props {
 }
 
 /**
- * The Toast component is a notification-style component that can be dismissed by the user. Unlike the [Banner](/#/banner) component, the
- * Toast component is usually in a corner of the user interface, and sits on top of elements rather than inline.
- *
  * ## Accessibility
  *
  * This component uses `role="alert"` which will send out an accessible alert event to assistive technologies, which notifies the user.

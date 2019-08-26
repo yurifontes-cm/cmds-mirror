@@ -11,7 +11,7 @@ exports[`Select should render correctly 1`] = `
   showRequiredStar={false}
 >
   <div
-    className="cmds-select__wrapper"
+    className="cmds-select"
   >
     <label
       className="cmds-label"
@@ -19,55 +19,63 @@ exports[`Select should render correctly 1`] = `
     >
        
     </label>
-    <span
-      className="cmds-select"
+    <div
+      className=""
     >
-      <select
-        className="cmds-select__control qa-select-yep"
-        disabled={false}
-        id="yep"
+      <div
+        className=""
       >
-        <option
-          disabled={true}
-          value=""
+        <span
+          className="cmds-select-inner"
         >
-          Select...
-        </option>
-        <option>
-          wat
-        </option>
-        <option>
-          hokay
-        </option>
-        <option>
-          yeaaay
-        </option>
-      </select>
-      <t
-        className="cmds-select__icon"
-        size="16"
-      >
-        <t
-          className="cmds-select__icon"
-          color="currentColor"
-          size="16"
-          viewBox="0 0 10 14"
-        >
-          <svg
-            aria-hidden="true"
-            className="cmds-icon cmds-icon--size-16 cmds-select__icon"
-            fill="currentColor"
-            viewBox="0 0 10 14"
+          <select
+            className="cmds-select__control qa-select-yep"
+            disabled={false}
+            id="yep"
           >
-            <path
-              d="M4.95 4.07L2.12 1.244c-.39-.39-1.023-.39-1.413 0-.39.39-.39 1.024 0 1.414L3.95 5.9c.187.187.44.292.707.292h.585c.266 0 .52-.105.708-.292l3.242-3.243c.39-.39.39-1.024 0-1.414-.39-.39-1.024-.39-1.414 0L4.95 4.07z"
-              fillRule="evenodd"
-              transform="translate(0 4)"
-            />
-          </svg>
-        </t>
-      </t>
-    </span>
+            <option
+              disabled={true}
+              value=""
+            >
+              Select...
+            </option>
+            <option>
+              wat
+            </option>
+            <option>
+              hokay
+            </option>
+            <option>
+              yeaaay
+            </option>
+          </select>
+          <t
+            className="cmds-select__icon"
+            size="16"
+          >
+            <t
+              className="cmds-select__icon"
+              color="currentColor"
+              size="16"
+              viewBox="0 0 10 14"
+            >
+              <svg
+                aria-hidden="true"
+                className="cmds-icon cmds-icon--size-16 cmds-select__icon"
+                fill="currentColor"
+                viewBox="0 0 10 14"
+              >
+                <path
+                  d="M4.95 4.07L2.12 1.244c-.39-.39-1.023-.39-1.413 0-.39.39-.39 1.024 0 1.414L3.95 5.9c.187.187.44.292.707.292h.585c.266 0 .52-.105.708-.292l3.242-3.243c.39-.39.39-1.024 0-1.414-.39-.39-1.024-.39-1.414 0L4.95 4.07z"
+                  fillRule="evenodd"
+                  transform="translate(0 4)"
+                />
+              </svg>
+            </t>
+          </t>
+        </span>
+      </div>
+    </div>
   </div>
 </Select>
 `;

@@ -35,6 +35,7 @@ import {ToolTipExamples} from './ToolTipExamples';
 import {TypeaheadExamples} from './TypeaheadExamples';
 import {FormHintExamples} from './FormHintExamples';
 import {DropMenuExamples} from './DropMenuExamples';
+import {OverflowMenuExamples} from './OverflowMenuExamples';
 
 export const exampleRegister = {
     ActivityGauge: ActivityGaugeExamples,
@@ -57,6 +58,7 @@ export const exampleRegister = {
     Lozenge: LozengeExamples,
     Menu: MenuExamples,
     Modal: ModalExamples,
+    OverflowMenu: OverflowMenuExamples,
     Progress: ProgressExamples,
     Radio: RadioExamples,
     RadioPanel: RadioPanelExamples,

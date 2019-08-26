@@ -22,8 +22,8 @@ class Currency extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Currency</h1>
@@ -48,7 +48,7 @@ class Currency extends PureComponent {
                         region, country, and whether or not multiple languages are spoken
                         within a country. It can also change depending on              <em>where</em> you are referring to the currency.</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li><Button appearance="link"
                             onClick={this.handleClick('#formatting')}>Currency formatting</Button>
                             <ul>
@@ -64,7 +64,7 @@ class Currency extends PureComponent {
 
                     <hr />
 
-                    <h2 id="formatting">Currency formatting</h2>
+                    <h2 className="doc-h2" id="formatting">Currency formatting</h2>
 
                     <p>We reference the work Microsoft has done in Windows for formatting currencies.</p>
 
@@ -268,7 +268,7 @@ class Currency extends PureComponent {
 
                     <p>This is because:</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>Email credit costs can include values that are less than one unit of minor currency. For example, values of less than 1 US cent.</li>
                         <li>The width of the container is very small, and to represent the currency using its major component would take up too much space.</li>
                         <li>The individual credits cost so little, that using the minor currency increases readability due to there being less numbers.</li>
@@ -276,7 +276,7 @@ class Currency extends PureComponent {
 
                     <h4 className="cmds-spacing--outer cmds-heading-sub-title">Considerations</h4>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>Don't mix minor currency formatting with major.</li>
                         <li>In a list of prices, make sure to use the same number of significant figures.</li>
                     </ul>
@@ -321,7 +321,7 @@ class Currency extends PureComponent {
 
                     <hr />
 
-                    <h2 id="multiple">Multiple currencies on one page</h2>
+                    <h2 className="doc-h2" id="multiple">Multiple currencies on one page</h2>
                     <p>When including multiple currencies on the one page, start with the currency code, followed by a non-breaking space, then the numerical amount with no currency symbol.</p>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
@@ -363,7 +363,7 @@ class Currency extends PureComponent {
                     </div>
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>
                     <div className="c-changelog">

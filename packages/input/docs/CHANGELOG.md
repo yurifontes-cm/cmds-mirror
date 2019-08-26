@@ -1,3 +1,10 @@
+#### 7.0.0 (23 Aug 2019)
+* Fix: Incorrect line height.
+* Fix: Remove border from Select added with `connectRight`.
+
+#### 6.0.0 (23 Aug 2019)
+* Update: Add space between component and a Button or Select added with `connectRight`.
+
 #### 5.0.0 (17 Jul 2019)
 * Update: Remove old CSS references.
 

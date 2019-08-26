@@ -43,11 +43,6 @@ type EditInlineState = {
     savedValue: string;
 };
 
-/**
- * A component that allows text to be edited inline. The functionality becomes available when the non-editable version of the text is
- * clicked. This component accepts additional children so that a button or “cancel” link can be added.
- */
-
 class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
     static propTypes = {
         /**
@@ -55,9 +50,9 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
          */
         className: PropTypes.string,
         /**
-         *  Signals if the input is required
+         *  Provides a label for the component.
          */
-        label: PropTypes.string,
+        label: PropTypes.string.isRequired,
         /**
          *  Signals if the editInline is in an invalid state
          */

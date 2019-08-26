@@ -1,28 +1,38 @@
-import React, {Component} from 'react';
+import React, {Component, PureComponent} from 'react';
 
-import {Choice} from '../src';
+import {Choice, ChoiceGroup} from '../src';
 import uuid from 'uuid';
 import styled from 'styled-components';
+import {Spacing} from '@cmds/spacing';
 
 const StoryOuter = styled.div`
     margin: 50px auto;
-    width: 50%;
+    width: 75%;
 
     > div > div {
         margin: 5px;
     }
 `;
 
+const CheckboxOuter = styled.div`
+    margin: 50px auto;
+    width: 50%;
+`;
+
 interface RenderProps {
     radioKey: string | null;
+    checkbox: {};
     toggleRadio: (radioKey: string) => (event: React.FormEvent<HTMLInputElement>) => void;
+    handleCheckboxChange: (event: React.FormEvent<HTMLInputElement>) => void;
 }
 
 type RenderCallback = (args: RenderProps) => JSX.Element;
 
 type State = {
     radioKey: null | string;
+    checkbox: {};
 };
+
 interface Props {
     children: RenderCallback;
 }
@@ -31,25 +41,46 @@ class StatePanel extends Component<Props, State> {
     constructor(props) {
         super(props);
         this.state = {
-            radioKey: null
+            radioKey: null,
+            checkbox: {},
+            checked: '2'
         };
     }
 
     toggleRadio = (key: string) => (event: React.FormEvent<HTMLInputElement>) => {
         this.setState(() => {
             return {
-                radioKey: key
+                checked: key,
             };
+        });
+    };
+
+    handleCheckboxChange = (event: React.FormEvent<HTMLInputElement>) => {
+        const target = event.target;
+        const value = target.checked;
+        const name = target.name;
+
+        this.setState({
+            checkbox: {
+                [name]: value,
+            },
         });
     };
 
     render() {
         const {children: render} = this.props;
-        const {radioKey} = this.state;
+        const {
+            radioKey,
+            checkbox,
+            checked
+        } = this.state;
 
         return render({
             radioKey,
-            toggleRadio: this.toggleRadio
+            checkbox,
+            checked,
+            toggleRadio: this.toggleRadio,
+            handleCheckboxChange: this.handleCheckboxChange,
         });
     }
 }
@@ -65,7 +96,7 @@ class StatefulChoicePanelGroup extends Component<StatefulProps, StatefulState> {
     constructor(props) {
         super(props);
         this.state = {
-            codename: null
+            codename: null,
         };
     }
     render() {
@@ -73,7 +104,7 @@ class StatefulChoicePanelGroup extends Component<StatefulProps, StatefulState> {
 
         return (
             <div>
-                {['alpha', 'bravo', 'charlie'].map(el => {
+                {['alpha', 'bravo', 'charlie'].map((el) => {
                     return (
                         <Choice
                             checked={el === codename}
@@ -83,7 +114,7 @@ class StatefulChoicePanelGroup extends Component<StatefulProps, StatefulState> {
                             key={el}
                             onChange={(evt) => {
                                 const {currentTarget} = evt;
-                                return this.setState({ codename: currentTarget.id })
+                                return this.setState({codename: currentTarget.id});
                             }}
                             type="radio"
                             appearance="panel"
@@ -95,94 +126,204 @@ class StatefulChoicePanelGroup extends Component<StatefulProps, StatefulState> {
     }
 }
 
+class ChoiceGroupContainer extends Component {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            counter: 0,
+        };
+    }
+
+    onChange = (activeCheckboxes) => {
+        let counter = 0;
+
+        for (let key in activeCheckboxes) {
+            activeCheckboxes[key] && counter++;
+        }
+
+        this.setState(() => ({
+            counter
+        }));
+    }
+
+    render() {
+        const {counter} = this.state;
+
+        return(
+            <Spacing type="children" size="large">
+                <div>
+                    <ChoiceGroup
+                        id="parent1"
+                        label="Supposedly unique foods"
+                        onChange={this.onChange}
+                    >
+                        <Choice type="checkbox" id="child1" label="Potato" defaultChecked={true} />
+                        <Choice type="checkbox" id="child2" label="Green eggs" defaultChecked={true} />
+                        <Choice type="checkbox" id="child3" label="Ham" />
+                        <Choice type="checkbox" id="child4" label="Proscuitto Chilli Eggs" defaultChecked={true} />
+                        <Choice type="checkbox" id="child5" label="Vegan Matcha Bowl" defaultChecked={true} />
+                        <Choice type="checkbox" id="child6" label="Tonkotsu Ramen" />
+                        <Choice type="checkbox" id="child7" label="Passionfruit and Mango Smoothie" defaultChecked={true} />
+                        <Choice type="checkbox" id="child8" label="Spaghetti carbonara" />
+                        <Choice type="checkbox" id="child9" label="Supreme pizza" defaultChecked={true} />
+                        <Choice type="checkbox" id="child10" label="Nasi goreng" defaultChecked={true} />
+                    </ChoiceGroup>
+                    <ChoiceGroup
+                        id="parent2"
+                        label="Drinks"
+                        onChange={this.onChange}
+                    >
+                        <Choice type="checkbox" id="child11" label="Slurm" />
+                        <Choice type="checkbox" id="child12" label="Coca Cola" />
+                        <Choice type="checkbox" id="child13" label="Boba" defaultChecked={true} />
+                    </ChoiceGroup>
+                </div>
+                <p>Count {counter}</p>
+            </Spacing>
+        )
+    }
+}
+
 const examples = [
     {
-        name: 'Group',
+        name: 'Default',
+        category: 'Radio',
         component: () => (
-            <form>
-                <Choice type="radio" id="songs_1" label="Island in the Sun 🌴" name="songs" />
-                <Choice type="radio" id="songs_2" label="Video Killed the Radio Star 📼" name="songs" />
-                <Choice type="radio" id="songs_3" label="Lightning Crashes 🌩" name="songs" />
-                <Choice type="radio" id="songs_4" label="The Ballad of John and Yoko 🎶" name="songs" />
-            </form>
-        )
+            <StatePanel>
+                {({toggleRadio, checked}) => (
+                    <form>
+                        <Choice
+                            checked={checked === '1'}
+                            onChange={toggleRadio('1')}
+                            id="songs-pre-selected_1"
+                            label="Island in the Sun 🌴"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '2'}
+                            onChange={toggleRadio('2')}
+                            id="songs-pre-selected_2"
+                            label="Video Killed the Radio Star 📼"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '3'}
+                            onChange={toggleRadio('3')}
+                            id="songs-pre-selected_3"
+                            label="Lightning Crashes 🌩"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '4'}
+                            onChange={toggleRadio('4')}
+                            id="songs-pre-selected_4"
+                            label="The Ballad of John and Yoko 🎶"
+                            name="songs-pre-selected"
+                        />
+                    </form>
+                )}
+            </StatePanel>
+        ),
     },
     {
-        name: 'Group with preselected option',
+        name: 'Disabled options',
+        category: 'Radio',
         component: () => (
-            <form>
-                <Choice type="radio" id="songs_1" label="Island in the Sun 🌴" name="songs-pre-selected" />
-                <Choice type="radio" defaultChecked={true} id="songs_2" label="Video Killed the Radio Star 📼" name="songs-pre-selected" />
-                <Choice type="radio" id="songs_3" label="Lightning Crashes 🌩" name="songs-pre-selected" />
-                <Choice type="radio" id="songs_4" label="The Ballad of John and Yoko 🎶" name="songs-pre-selected" />
-            </form>
-        )
+            <StatePanel>
+                {({toggleRadio, checked}) => (
+                    <form>
+                        <Choice
+                            checked={checked === '1'}
+                            disabled={true}
+                            onChange={toggleRadio('1')}
+                            id="songs-pre-selected_1"
+                            label="Island in the Sun 🌴"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '2'}
+                            disabled={true}
+                            onChange={toggleRadio('2')}
+                            id="songs-pre-selected_2"
+                            label="Video Killed the Radio Star 📼"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '3'}
+                            disabled={true}
+                            onChange={toggleRadio('3')}
+                            id="songs-pre-selected_3"
+                            label="Lightning Crashes 🌩"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '4'}
+                            disabled={true}
+                            onChange={toggleRadio('4')}
+                            id="songs-pre-selected_4"
+                            label="The Ballad of John and Yoko 🎶"
+                            name="songs-pre-selected"
+                        />
+                    </form>
+                )}
+            </StatePanel>
+        ),
     },
     {
-        name: 'Group with disabled option',
-        component: () => (
-            <form>
-                <Choice type="radio" id="songs_1" label="Island in the Sun 🌴" name="songs-pre-selected" />
-                <Choice type="radio" id="songs_2" label="Video Killed the Radio Star 📼" name="songs-pre-selected" />
-                <Choice type="radio" id="songs_3" label="Lightning Crashes 🌩" name="songs-pre-selected" />
-                <Choice type="radio" disabled={true} id="songs_4" label="The Ballad of John and Yoko 🎶" name="songs-pre-selected" />
-            </form>
-        )
-    },
-    {
-        name: 'Radio panel',
+        name: 'Panel',
+        category: 'Radio',
         component: () => (
             <StoryOuter>
                 <StatePanel>
-                    {({toggleRadio, radioKey}) => {
+                    {({toggleRadio, checked}) => {
                         return (
                             <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'one'}
+                                        checked={checked === '1'}
                                         label="Musician, deceased"
                                         name="radio-panel"
                                         heading="David Bowie"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('one')}
+                                        onChange={toggleRadio('1')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'two'}
-                                        defaultChecked={true}
+                                        checked={checked === '2'}
                                         name="radio-panel"
                                         label="I Bet That You Look Good on the Dancefloor"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('two')}
+                                        onChange={toggleRadio('2')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'three'}
+                                        checked={checked === '3'}
                                         label="Avocado enthusiast"
                                         name="radio-panel"
                                         heading="Christopher Wright"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('three')}
+                                        onChange={toggleRadio('3')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'four'}
+                                        checked={checked === '4'}
                                         label="That green rubbery dude"
                                         name="radio-panel"
                                         heading="Gumbo"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('four')}
+                                        onChange={toggleRadio('4')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -190,11 +331,11 @@ const examples = [
                                         appearance="panel"
                                         type="radio"
                                         id="five"
-                                        checked={radioKey === 'five'}
+                                        checked={checked === '5'}
                                         label="He doesn’t even go here!"
                                         name="radio-panel"
                                         heading="Mitchell Busby"
-                                        onChange={toggleRadio('five')}
+                                        onChange={toggleRadio('5')}
                                     />
                                 </div>
                             </div>
@@ -202,64 +343,66 @@ const examples = [
                     }}
                 </StatePanel>
             </StoryOuter>
-        )
+        ),
     },
     {
-        name: 'Radio panel with disabled options',
+        name: 'Panel with disabled options',
+        category: 'Radio',
         component: () => (
             <StoryOuter>
                 <StatePanel>
-                    {({toggleRadio, radioKey}) => {
+                    {({toggleRadio, checked}) => {
                         return (
                             <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'one'}
+                                        checked={checked === '1'}
                                         disabled={true}
                                         label="Musician, deceased"
                                         name="radio-panel-variant"
                                         heading="David Bowie"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('one')}
+                                        onChange={toggleRadio('1')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'two'}
+                                        checked={checked === '2'}
                                         defaultChecked={true}
                                         name="radio-panel-variant"
                                         label="I Bet That You Look Good on the Dancefloor"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('two')}
+                                        onChange={toggleRadio('2')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'three'}
+                                        checked={checked === '3'}
                                         disabled={true}
                                         label="Avocado enthusiast"
                                         name="radio-panel-variant"
                                         heading="Christopher Wright"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('three')}
+                                        onChange={toggleRadio('3')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="panel"
                                         type="radio"
-                                        checked={radioKey === 'four'}
+                                        checked={checked === '4'}
+                                        disabled={true}
                                         label="That green rubbery dude"
                                         name="radio-panel-variant"
                                         heading="Gumbo"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('four')}
+                                        onChange={toggleRadio('4')}
                                     />
                                 </div>
                                 <div className="cmds-grid-6 cmds-grid cmds-grid--fluid">
@@ -267,11 +410,12 @@ const examples = [
                                         appearance="panel"
                                         type="radio"
                                         id="five"
-                                        checked={radioKey === 'five'}
+                                        checked={checked === '5'}
+                                        disabled={true}
                                         label="He doesn’t even go here!"
                                         name="radio-panel-variant"
                                         heading="Mitchell Busby"
-                                        onChange={toggleRadio('five')}
+                                        onChange={toggleRadio('5')}
                                     />
                                 </div>
                             </div>
@@ -279,60 +423,61 @@ const examples = [
                     }}
                 </StatePanel>
             </StoryOuter>
-        )
+        ),
     },
     {
-        name: 'Radio panel compact',
+        name: 'Compact panel',
+        category: 'Radio',
         component: () => (
             <StoryOuter>
                 <StatePanel>
-                    {({toggleRadio, radioKey}) => {
+                    {({toggleRadio, checked}) => {
                         return (
                             <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="compact-panel"
                                         type="radio"
-                                        checked={radioKey === 'one'}
+                                        checked={checked === '1'}
                                         heading="1 – 10"
                                         name="story"
                                         label="That is small"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('one')}
+                                        onChange={toggleRadio('1')}
                                     />
                                 </div>
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="compact-panel"
                                         type="radio"
-                                        checked={radioKey === 'two'}
+                                        checked={checked === '2'}
                                         name="story"
                                         label="11 - 100"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('two')}
+                                        onChange={toggleRadio('2')}
                                     />
                                 </div>
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="compact-panel"
                                         type="radio"
-                                        checked={radioKey === 'three'}
+                                        checked={checked === '3'}
                                         name="story"
                                         label="101 - 1,000"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('three')}
+                                        onChange={toggleRadio('3')}
                                     />
                                 </div>
                                 <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
                                     <Choice
                                         appearance="compact-panel"
                                         type="radio"
-                                        checked={radioKey === 'four'}
+                                        checked={checked === '4'}
                                         heading="1,000+ "
                                         name="story"
                                         label="Quite a lot"
                                         id={uuid.v4()}
-                                        onChange={toggleRadio('four')}
+                                        onChange={toggleRadio('4')}
                                     />
                                 </div>
                             </div>
@@ -340,16 +485,300 @@ const examples = [
                     }}
                 </StatePanel>
             </StoryOuter>
-        )
+        ),
     },
     {
-        name: 'Stateful',
+        name: 'Stateful panel',
+        category: 'Radio',
         component: () => (
             <StoryOuter>
                 <StatefulChoicePanelGroup />
             </StoryOuter>
+        ),
+    },
+    {
+        name: 'Default',
+        category: 'Checkbox',
+        component: () => (
+            <CheckboxOuter>
+                <StatePanel>
+                    {({handleCheckboxChange, checkbox}) => {
+                        return (
+                            <div>
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="Ur Life One Night"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="Can’t Keep Checking My Phone"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="Extreme Wealth and Casual Cruelty"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    name="storyCheck"
+                                    label="The World Is Crowded"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </CheckboxOuter>
+        ),
+    },
+    {
+        name: 'Compact panel',
+        category: 'Checkbox',
+        component: () => (
+            <StoryOuter>
+                <StatePanel>
+                    {({handleCheckboxChange, checkbox}) => {
+                        return (
+                            <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        heading="1 – 10"
+                                        name="storyOne"
+                                        label="That is small"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        name="storyTwo"
+                                        label="11 - 100"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        name="storyThree"
+                                        label="101 - 1,000"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        heading="1,000+ "
+                                        name="storyFour"
+                                        label="Quite a lot"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </StoryOuter>
+        ),
+    },
+    {
+        name: 'List appearance',
+        category: 'Checkbox',
+        component: () => (
+            <StatePanel>
+                {({handleCheckboxChange, checkbox}) => {
+                    return (
+                        <div>
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Multi-Love"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Like Acid Rain"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Ur Life One Night"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Can’t Keep Checking My Phone"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Extreme Wealth and Casual Cruelty"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="The World Is Crowded"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Stage or Screen"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Necessary Evil"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                            <Choice
+                                appearance="list"
+                                type="checkbox"
+                                name="storyCheckList"
+                                label="Puzzles"
+                                id={uuid.v4()}
+                                onChange={handleCheckboxChange}
+                            />
+                        </div>
+                    );
+                }}
+            </StatePanel>
+        ),
+    },
+    {
+        name: 'List with long items',
+        category: 'Checkbox',
+        component: () => (
+            <CheckboxOuter>
+                <StatePanel>
+                    {({handleCheckboxChange, checkbox}) => {
+                        return (
+                            <div>
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Multi-Love checked into my heart and trashed it like a hotel room, who is your god? Where is she? She wants me to bury me in Austin under Uchiko"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Like Acid Rain Jesus doesn’t know my name, he charge me fifty bucks a gram"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Ur Life One Night if she’d fallen in love, first blood, you didn’t notice, it’s not love it’s a close call, you poor thing"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Can’t Keep Checking My Phone Aurora Borealis me for her for real it’s lust the love can’t be heard above"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Extreme Wealth and Casual Cruelty"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="The World Is Crowded did your doctor prescribe me for what ails you"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Stage or Screen actor but never for stage or screen in a cauldron of crime did she want him or want to be him?"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Necessary Evil transform into the animal you need to fly from a destiny infested with chemicals"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                                <Choice
+                                    appearance="list"
+                                    type="checkbox"
+                                    name="storyCheckList"
+                                    label="Puzzles"
+                                    id={uuid.v4()}
+                                    onChange={handleCheckboxChange}
+                                />
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </CheckboxOuter>
+        ),
+    },
+    {
+        name: 'Indeterminate checkbox',
+        category: 'Choice group',
+        component: () => (
+            <ChoiceGroupContainer />
         )
-    }
+    },
 ];
 
 export {examples};

@@ -3,6 +3,7 @@ import {Feedback} from '~components/Feedback';
 import {CodeBlock} from '../CodeBlock';
 import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
+import {Spacing} from '@cmds/spacing';
 import './Typography.scss';
 
 const cmdsFontStack = '$cmds-g-font-family: \'Helvetica Neue\', sans-serif;';
@@ -50,29 +51,31 @@ class Typography extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <div className="c-section c-section--description">
-                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
-                        <div className="cmds-grid__item">
-                            <h1 className="doc-h1">Typography</h1>
+                <Spacing type="outside" size="xx-large">
+                    <Spacing type="children">
+                        <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                            <div className="cmds-grid__item">
+                                <h1 className="doc-h1">Typography</h1>
+                            </div>
+                            <div className="cmds-grid__item cmds-grid--split">
+                                <Feedback componentName="Typography" />
+                            </div>
                         </div>
-                        <div className="cmds-grid__item cmds-grid--split">
-                            <Feedback componentName="Typography" />
-                        </div>
-                    </div>
-                    <Banner
-                        appearance="info"
-                        heading="This page reflects the new Typography documentation"
-                    >
-                        <p>
-                            <Button
-                                appearance="link"
-                                href="/#/typography-legacy"
-                            >Visit legacy Typography documentation</Button>
-                        </p>
-                    </Banner>
-                </div>
-
-                <div className="c-section c-section--description">
+                        <Banner
+                            appearance="info"
+                            heading="This page reflects the new Typography documentation"
+                        >
+                            <p>
+                                <Button
+                                    appearance="link"
+                                    href="/#/typography-legacy"
+                                >Visit legacy Typography documentation</Button>
+                            </p>
+                        </Banner>
+                        <p className="doc-shortdesc">Typography consists of heading sizes, font sizes, and font weights. Where possible, an existing heading class should be used.</p>
+                    </Spacing>
+                </Spacing>
+                <div className="doc-description">
                     <h2 className="doc-h2">Headings</h2>
                     <p>
                         When using headings, the elements <code>h1</code> through to <code>h6</code> should be used and correctly
@@ -91,18 +94,22 @@ class Typography extends PureComponent {
                     </CodeBlock>
                 </div>
 
-                <div className="doc-o-container doc-o-container--wider doc-c-zebra">
+                <div className="doc-c-zebra">
                     <div className="doc-c-samplebox">
                         <h3 className="doc-c-samplebox_example cmds-title">
                             Title
                         </h3>
                         <div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__value">24px</div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
                                 <div className="doc-c-subtitle__value">.cmds-title</div>
                             </div>
                             <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__heading">Font size variable:</div>
                                 <div className="doc-c-subtitle__value">$cmds-g-font-size--x-large</div>
                             </div>
                             <div className="doc-c-subtitle">
@@ -121,11 +128,15 @@ class Typography extends PureComponent {
                         </h3>
                         <div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__value">36px</div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
                                 <div className="doc-c-subtitle__value">.cmds-title--large</div>
                             </div>
                             <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__heading">Font size variable:</div>
                                 <div className="doc-c-subtitle__value">$cmds-g-font-size--2x-large</div>
                             </div>
                             <div className="doc-c-subtitle">
@@ -144,11 +155,15 @@ class Typography extends PureComponent {
                         </h3>
                         <div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__value">42px</div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
                                 <div className="doc-c-subtitle__value">.cmds-title--x-large</div>
                             </div>
                             <div className="doc-c-subtitle">
-                                <div className="doc-c-subtitle__heading">Font size:</div>
+                                <div className="doc-c-subtitle__heading">Font size variable:</div>
                                 <div className="doc-c-subtitle__value">$cmds-g-font-size--3x-large</div>
                             </div>
                             <div className="doc-c-subtitle">
@@ -163,7 +178,7 @@ class Typography extends PureComponent {
                     </div>
                 </div>
 
-                <div className="doc-o-container doc-o-container--wider">
+                <Spacing type="children">
                     <h2 className="doc-h2">Font stacks</h2>
                     <CodeBlock>{cmdsFontStack}</CodeBlock>
                     <h2 className="doc-h2">Font sizes</h2>
@@ -172,9 +187,9 @@ class Typography extends PureComponent {
                         which will convert the value into <code>rem</code> units:
                     </p>
                     <CodeBlock>{cmdsRemFontSize}</CodeBlock>
-                </div>
+                </Spacing>
 
-                <div className="doc-o-container doc-o-container--wider doc-c-zebra">
+                <div className="doc-c-zebra">
                     {this.state.fontSize.map(font => (
                         <div className="doc-c-samplebox">
                             <h3 className={`doc-c-samplebox_example cmds-font-size--${font.token}`}>
@@ -202,10 +217,8 @@ class Typography extends PureComponent {
                     ))}
                 </div>
 
-                <div className="c-section">
-                    <h2 className="doc-h2">Font weights</h2>
-                </div>
-                <div className="doc-o-container doc-o-container--wider doc-c-zebra">
+                <h2 className="doc-h2">Font weights</h2>
+                <div className="doc-c-zebra">
                     <div className="doc-c-samplebox">
                         <h3 className="doc-c-samplebox_example cmds-font-weight--normal">
                             Font weight 400
@@ -246,10 +259,8 @@ class Typography extends PureComponent {
                     </div>
                 </div>
 
-                <div className="c-section c-section--description">
-                    <h2 className="doc-h2">Leading</h2>
-                    <CodeBlock>line-height: 1.5;</CodeBlock>
-                </div>
+                <h2 className="doc-h2">Leading</h2>
+                <CodeBlock>line-height: 1.5;</CodeBlock>
             </div>
         );
     }

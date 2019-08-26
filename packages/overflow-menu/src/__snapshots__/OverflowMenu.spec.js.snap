@@ -1,0 +1,119 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`OverflowMenu should match snapshot style 1`] = `
+<OverflowMenu
+  isActive={true}
+>
+  <div
+    className="cmds-overflow-menu qa-overflow-menu-undefined"
+    onKeyDown={[Function]}
+    qa-hook="qa-hook-overflow-menu-undefined"
+  >
+    <div
+      className="cmds-overflow-menu__inner"
+    >
+      <ul
+        aria-labelledby="overflow-menu-trigger-undefined"
+        className="cmds-overflow-menu__box"
+        role="menu"
+        style={
+          Object {
+            "width": undefined,
+          }
+        }
+      >
+        <Item
+          isHighlighted={true}
+          key=".0"
+          onClick={[Function]}
+          onMouseEnter={[Function]}
+          tabIndex={-1}
+        >
+          <li
+            className="cmds-overflow-menu__item cmds-overflow-menu__item--highlighted"
+            onClick={[Function]}
+            onKeyPress={[Function]}
+            onMouseEnter={[Function]}
+            role="none"
+            tabIndex={-1}
+          >
+            <a
+              role="menuitem"
+            >
+              Duplicate
+            </a>
+          </li>
+        </Item>
+        <Item
+          isDisabled={true}
+          isHighlighted={false}
+          key=".1"
+          onClick={[Function]}
+          onMouseEnter={[Function]}
+          tabIndex={-1}
+        >
+          <li
+            className="cmds-overflow-menu__item"
+            onClick={[Function]}
+            onKeyPress={[Function]}
+            onMouseEnter={[Function]}
+            role="none"
+            tabIndex={-1}
+          >
+            <a
+              role="menuitem"
+            >
+              Move
+            </a>
+          </li>
+        </Item>
+        <Item
+          isHidden={true}
+          isHighlighted={false}
+          key=".2"
+          onClick={[Function]}
+          onMouseEnter={[Function]}
+          tabIndex={-1}
+        >
+          <li
+            className="cmds-overflow-menu__item"
+            onClick={[Function]}
+            onKeyPress={[Function]}
+            onMouseEnter={[Function]}
+            role="none"
+            tabIndex={-1}
+          >
+            <a
+              role="menuitem"
+            >
+              Hide me
+            </a>
+          </li>
+        </Item>
+        <Item
+          isHighlighted={false}
+          key=".3"
+          onClick={[Function]}
+          onMouseEnter={[Function]}
+          tabIndex={-1}
+        >
+          <li
+            className="cmds-overflow-menu__item"
+            onClick={[Function]}
+            onKeyPress={[Function]}
+            onMouseEnter={[Function]}
+            role="none"
+            tabIndex={-1}
+          >
+            <a
+              role="menuitem"
+            >
+              Delete
+            </a>
+          </li>
+        </Item>
+      </ul>
+    </div>
+  </div>
+</OverflowMenu>
+`;

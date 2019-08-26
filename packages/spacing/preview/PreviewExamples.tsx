@@ -1,12 +1,38 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {Spacing} from '../src';
 
 
 const BorderElement = ({children}) => <div style={{border: `1px solid forestgreen`, backgroundColor: 'peachpuff'}}>{children}</div>;
 
+
+const toggleNoneSpacing = () => {
+    const [isActive, setActive] = useState(true);
+
+    return (
+        <BorderElement>
+            <Spacing size={isActive ? 'large' : 'none'} type="outside">
+                What is this large spacing?{' '}
+                <button
+                    onClick={() => {
+                        setActive(!isActive);
+                    }}>
+                    Change spacing
+                </button>
+            </Spacing>
+        </BorderElement>
+    );
+};
+
+
 const defaultSpacing = () => (
     <BorderElement>
         <Spacing>Good morning!</Spacing>
+    </BorderElement>
+);
+
+const defaultSpacingNone = () => (
+    <BorderElement>
+        <Spacing size="none">Good morning!</Spacing>
     </BorderElement>
 );
 
@@ -46,6 +72,14 @@ const insideSpacingXLarge = () => (
     <BorderElement>
         <Spacing size="x-large" type="inside">
             inside x-large spacing
+        </Spacing>
+    </BorderElement>
+);
+
+const insideSpacingNone = () => (
+    <BorderElement>
+        <Spacing size="none" type="inside">
+            inside none spacing
         </Spacing>
     </BorderElement>
 );
@@ -205,6 +239,17 @@ const outsideSpacingXLarge = () => (
     </div>
 );
 
+const outsideSpacingNone = () => (
+    <div>
+        <Spacing size="none" type="outside">
+            <BorderElement>outside none spacing</BorderElement>
+        </Spacing>
+        <Spacing size="none" type="outside">
+            <BorderElement>next element</BorderElement>
+        </Spacing>
+    </div>
+);
+
 const childrenSpacingTiny = () => (
     <Spacing size="tiny" type="children">
         <BorderElement>children tiny spacing</BorderElement>
@@ -304,117 +349,165 @@ const nestedOutsideSpacingLargeInnerSpacingBase = () => (
 
 const examples = [
     {
+        category: 'Default',
         name: 'Default',
-        component: defaultSpacing
+        component: defaultSpacing,
     },
     {
+        category: 'Default',
+        name: 'Default size: none',
+        component: defaultSpacingNone,
+    },
+    {
+        category: 'Inside',
         name: 'Inside spacing: tiny',
-        component: insideSpacingTiny
+        component: insideSpacingTiny,
     },
     {
+        category: 'Inside',
         name: 'Inside spacing: small',
-        component: insideSpacingSmall
+        component: insideSpacingSmall,
     },
     {
+        category: 'Inside',
         name: 'Inside spacing: base',
-        component: insideSpacingBase
+        component: insideSpacingBase,
     },
     {
+        category: 'Inside',
         name: 'Inside spacing: large',
-        component: insideSpacingLarge
+        component: insideSpacingLarge,
     },
     {
+        category: 'Inside',
         name: 'Inside spacing: x-large',
-        component: insideSpacingXLarge
+        component: insideSpacingXLarge,
     },
     {
+        category: 'Inside',
+        name: 'Inside spacing: none',
+        component: insideSpacingNone,
+    },
+    {
+        category: 'Inside horizontal',
         name: 'Inside horizontal spacing: tiny',
-        component: insideHorizontalSpacingTiny
+        component: insideHorizontalSpacingTiny,
     },
     {
+        category: 'Inside horizontal',
         name: 'Inside horizontal spacing: small',
-        component: insideHorizontalSpacingSmall
+        component: insideHorizontalSpacingSmall,
     },
     {
+        category: 'Inside horizontal',
         name: 'Inside horizontal spacing: base',
-        component: insideHorizontalSpacingBase
+        component: insideHorizontalSpacingBase,
     },
     {
+        category: 'Inside horizontal',
         name: 'Inside horizontal spacing: large',
-        component: insideHorizontalSpacingLarge
+        component: insideHorizontalSpacingLarge,
     },
     {
+        category: 'Inside horizontal',
         name: 'Inside horizontal spacing: x-large',
-        component: insideHorizontalSpacingXLarge
+        component: insideHorizontalSpacingXLarge,
     },
     {
+        category: 'Inside vertical',
         name: 'Inside vertical spacing: tiny',
-        component: insideVerticalSpacingTiny
+        component: insideVerticalSpacingTiny,
     },
     {
+        category: 'Inside vertical',
         name: 'Inside vertical spacing: small',
-        component: insideVerticalSpacingSmall
+        component: insideVerticalSpacingSmall,
     },
     {
+        category: 'Inside vertical',
         name: 'Inside vertical spacing: base',
-        component: insideVerticalSpacingBase
+        component: insideVerticalSpacingBase,
     },
     {
+        category: 'Inside vertical',
         name: 'Inside vertical spacing: large',
-        component: insideVerticalSpacingLarge
+        component: insideVerticalSpacingLarge,
     },
     {
+        category: 'Inside vertical',
         name: 'Inside vertical spacing: x-large',
-        component: insideVerticalSpacingXLarge
+        component: insideVerticalSpacingXLarge,
     },
     {
+        category: 'Outside',
         name: 'Outside spacing: tiny',
-        component: outsideSpacingTiny
+        component: outsideSpacingTiny,
     },
     {
+        category: 'Outside',
         name: 'Outside spacing: small',
-        component: outsideSpacingSmall
+        component: outsideSpacingSmall,
     },
     {
+        category: 'Outside',
         name: 'Outside spacing: base',
-        component: outsideSpacingBase
+        component: outsideSpacingBase,
     },
     {
+        category: 'Outside',
         name: 'Outside spacing: large',
-        component: outsideSpacingLarge
+        component: outsideSpacingLarge,
     },
     {
+        category: 'Outside',
         name: 'Outside spacing: x-large',
-        component: outsideSpacingXLarge
+        component: outsideSpacingXLarge,
     },
     {
+        category: 'Outside',
+        name: 'Outside spacing: none',
+        component: outsideSpacingNone,
+    },
+    {
+        category: 'Children',
         name: 'Children spacing: tiny',
-        component: childrenSpacingTiny
+        component: childrenSpacingTiny,
     },
     {
+        category: 'Children',
         name: 'Children spacing: small',
-        component: childrenSpacingSmall
+        component: childrenSpacingSmall,
     },
     {
+        category: 'Children',
         name: 'Children spacing: base',
-        component: childrenSpacingBase
+        component: childrenSpacingBase,
     },
     {
+        category: 'Children',
         name: 'Children spacing: large',
-        component: childrenSpacingLarge
+        component: childrenSpacingLarge,
     },
     {
+        category: 'Children',
         name: 'Children spacing: x-large',
-        component: childrenSpacingXLarge
+        component: childrenSpacingXLarge,
     },
     {
+        category: 'Children',
         name: 'Nested spacing: Children spacing: small + inner spacing: large',
-        component: nestedChildrenSpacingSmallInnerSpacingLarge
+        component: nestedChildrenSpacingSmallInnerSpacingLarge,
     },
     {
+        category: 'Children',
         name: 'Nested spacing: Outside spacing: large + inner spacing: base',
-        component: nestedOutsideSpacingLargeInnerSpacingBase
-    }
+        component: nestedOutsideSpacingLargeInnerSpacingBase,
+    },
+    {
+        category: 'Conditional',
+        name: 'Outside toggle',
+        component: toggleNoneSpacing,
+    },
 ];
 
 export {examples};

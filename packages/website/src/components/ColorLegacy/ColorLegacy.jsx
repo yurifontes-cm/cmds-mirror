@@ -235,14 +235,14 @@ class ColorLegacy extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <h1 className="doc-h1">Color</h1>
                     <p>
                         The number scale works like the standard typography numbering system, lower numbers represent lighter shades of the
                         colour, with the higher numbers representing the darker shades.
                     </p>
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>
                             <strong>50</strong> - The lightiest of lights
                         </li>
@@ -275,7 +275,7 @@ class ColorLegacy extends PureComponent {
                         </li>
                     </ul>
 
-                    <h2>Accessibility - Contrast Ratio</h2>
+                    <h2 className="doc-h2">Accessibility - Contrast Ratio</h2>
                     <p>
                         <strong>
                             <a
@@ -296,7 +296,7 @@ class ColorLegacy extends PureComponent {
                     <p>To switch the color between the background and foreground, click on the color area for each color palette.</p>
                 </div>
 
-                <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                <div className="cmds-spacing--outer-4x-large">
                     {this.state.map(color => (
                         <React.Fragment>
                             <h2 className="doc-h2">{color.name}</h2>
@@ -307,7 +307,7 @@ class ColorLegacy extends PureComponent {
                         </React.Fragment>
                     ))}
                 </div>
-                <div className="doc-o-container doc-o-container--wider  cmds-spacing--outer-4x-large">
+                <div className="cmds-spacing--outer-4x-large">
                     <Feedback componentName="Color" />
                 </div>
             </div>

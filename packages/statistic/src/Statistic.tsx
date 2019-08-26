@@ -35,10 +35,6 @@ const convertToDecimal = (num: number, decCount: number = 0) => {
 const formatValue = (value: number, type: boolean) =>
     type ? appendPercentageSymbol(convertToDecimal(value, 1)) : numberWithCommas(convertToDecimal(value));
 
-/**
- * The Statistic component displays a statistic with a label, optional subtext,
- * and optional inclusion of the [Status badge](/#/status-badge).
- */
 class Statistic extends PureComponent<Props> {
     static propTypes = {
         /**

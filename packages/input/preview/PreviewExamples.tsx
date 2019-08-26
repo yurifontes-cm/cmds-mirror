@@ -8,54 +8,67 @@ import {Select} from '@cmds/select';
 const examples = [
     {
         name: 'Default',
+        category: 'Default',
         component: () => <Input id="standard" label="Standard input" />
     },
     {
         name: 'Focused',
+        category: 'Default',
         component: () => <Input id="focused" isFocused={true} label="Standard with focus" placeholder="The focus should be here" />
     },
     {
         name: 'Placeholder',
+        category: 'Default',
         component: () => <Input id="placheoleder" label="Standard with placeholder" placeholder="wat" />
     },
     {
         name: 'Description',
+        category: 'Default',
         component: () => <Input id="desc" description="Write in the input" label="Standard with description" />
     },
     {
         name: 'Error',
+        category: 'Default',
         component: () => <Input id="errormessage" errorMessage="Uh oh! Spaghettio" isInvalid={true} label="Standard with error" />
     },
     {
         name: 'Disabled',
+        category: 'Default',
         component: () => <Input id="disabled" disabled={true} label="Disabled" />
     },
     {
         name: 'Label hidden',
+        category: 'Default',
         component: () => <Input id="hidelabel" hideLabel={true} label="Hide me!" />
     },
     {
         name: 'With icon',
+        category: 'Default',
         component: () => <Input id="searchicon" placeholder="wAOHOH!!" label="Search" icon={<SearchIcon size="32" />} />
     },
     {
         name: 'With icon and hidden label',
+        category: 'Default',
         component: () => <Input hideLabel={true} id="searchicon-hidden-label" placeholder="Search the site" label="Search" icon={<SearchIcon size="32" />} />
     },
     {
         name: 'With icon and description',
+        category: 'Default',
         component: () => <Input description="It’s fun to stay at the YMCA" placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="32" />} />
     },
     {
         name: 'With icon and error',
+        category: 'Default',
         component: () => <Input errorMessage="It’s not fun to stay at the YMCA" isInvalid={true} placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="32" />} />
     },
     {
         name: 'Required prop and required star',
+        category: 'Default',
         component: () => <Input id="required" label="Hide me!" required={true} showRequiredStar={true} />
     },
     {
         name: 'Button added with connectRight',
+        category: 'connectRight',
         component: () => (
             <div>
                 <Input id="input-connectright" label="Your alias" required={true} showRequiredStar={true}
@@ -66,6 +79,7 @@ const examples = [
     },
     {
         name: 'Error and Button added with connectRight',
+        category: 'connectRight',
         component: () => (
             <div>
                 <Input
@@ -82,6 +96,7 @@ const examples = [
     },
     {
         name: 'Select added with connectRight',
+        category: 'connectRight',
         component: () => (
             <div>
                 <Input
@@ -113,6 +128,7 @@ const examples = [
     },
     {
         name: 'Error and Select added with connectRight',
+        category: 'connectRight',
         component: () => (
             <div>
                 <Input

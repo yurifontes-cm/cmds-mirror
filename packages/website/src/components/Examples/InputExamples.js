@@ -1,6 +1,7 @@
 import React from 'react';
 import {Input} from '@cmds/input';
 import {Button} from '@cmds/button';
+import {Select} from '@cmds/select';
 import {SearchIcon} from '@cmds/icon';
 import {Spacing} from '@cmds/spacing';
 import {CodeBlock} from '~components/CodeBlock';
@@ -83,6 +84,37 @@ const InputExamples = () => (
                                 label="Middle name"
                             />
                             <p className="doc-small-text" style={{textAlign: 'center'}}>Input with error</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing type="children">
+                            <Input
+                                id="input-select-connectright"
+                                label="Your full name"
+                                required={true}
+                                showRequiredStar={true}
+                                connectRight={
+                                    <Select
+                                        defaultValue=""
+                                        hideLabel={true}
+                                        id="name-suffix"
+                                        placeholderText="Choose name suffix..."
+                                    >
+                                        <option>esq.</option>
+                                        <option>B.A.</option>
+                                        <option>B.A., Hons.</option>
+                                        <option>M.A.</option>
+                                        <option>M.Sc.</option>
+                                        <option>M.Eng</option>
+                                        <option>M.D.</option>
+                                        <option>Ph.D.</option>
+                                        <option>D.Phil.</option>
+                                    </Select>
+                                }
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with select</p>
                         </Spacing>
                     </div>
                 </div>

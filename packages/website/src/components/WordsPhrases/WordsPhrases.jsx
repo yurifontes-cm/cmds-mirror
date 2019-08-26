@@ -9,8 +9,8 @@ class WordsPhrases extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Words and phrases to avoid</h1>
@@ -26,8 +26,8 @@ class WordsPhrases extends PureComponent {
                         but sometimes there may be certain connotations attached to a word that should be avoided.
                     </p>
 
-                    <h2 id="esp">ESP-specific</h2>
-                    <ul className="doc-margin-paragraph">
+                    <h2 className="doc-h2" id="esp">ESP-specific</h2>
+                    <ul>
                         <li><strong>Clean</strong> &mdash; specifically to do with lists.
                         There are &ldquo;list cleaning&rdquo; services that are illegitimate operators.
                         Use &ldquo;list health&rdquo; instead.</li>
@@ -35,11 +35,11 @@ class WordsPhrases extends PureComponent {
                         Use &ldquo;sent&rdquo; instead.</li>
                     </ul>
 
-                    <h2 id="absolutes">Absolutes</h2>
+                    <h2 className="doc-h2" id="absolutes">Absolutes</h2>
 
                     <p>There are exceptions when you want to emphasise security with users. Otherwise, don&rsquo;t use the words below.</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li><strong>Absolutely</strong></li>
                         <li><strong>Always</strong></li>
                         <li><strong>Best</strong></li>
@@ -52,11 +52,11 @@ class WordsPhrases extends PureComponent {
                         If you can&rsquo;t guarantee something will happen, don&rsquo;t use it.</li>
                     </ul>
 
-                    <h2 id="exclusion">Exclusionaries</h2>
+                    <h2 className="doc-h2" id="exclusion">Exclusionaries</h2>
                     <p>Speak to the reader as if they&rsquo;re an equal.
                         The following words and phrases run the risk of sounding condescending.</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li><strong>Clearly</strong></li>
                         <li><strong>Just</strong></li>
                         <li><strong>Obviously</strong></li>
@@ -64,19 +64,19 @@ class WordsPhrases extends PureComponent {
                         <li><strong>Only</strong></li>
                     </ul>
 
-                    <h2 id="negatives">Negatives</h2>
+                    <h2 className="doc-h2" id="negatives">Negatives</h2>
                     <p>There are exceptions when you want to emphasise security with users. Otherwise, don&rsquo;t use the words below.</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li><strong>Can&rsquo;t</strong></li>
                         <li><strong>Don&rsquo;t</strong></li>
                         <li><strong>Shouldn&rsquo;t</strong></li>
                         <li><strong>Won&rsquo;t</strong></li>
                     </ul>
 
-                    <h2 id="weasel-words">Weasel words</h2>
+                    <h2 className="doc-h2" id="weasel-words">Weasel words</h2>
                     <p>These words can make your sentence sound unsure, or are superfluous.</p>
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li><strong>Could</strong></li>
                         <li><strong>Few</strong></li>
                         <li><strong>If</strong> &mdash; There are exceptions, but &ldquo;if&rdquo; can make your sentence wordy.</li>
@@ -91,7 +91,7 @@ class WordsPhrases extends PureComponent {
                     </ul>
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>
                     <div className="c-changelog">

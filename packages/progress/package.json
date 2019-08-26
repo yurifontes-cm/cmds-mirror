@@ -17,9 +17,11 @@
   "files": [
     "dist"
   ],
+  "category": "feedback-indicators",
   "cmds:status": "stable",
   "cmds:component": "progress",
   "cmds:menuname": "Progress",
+  "cmds:shortdesc": "The Progress component is a visual representation of the current progress of an operation.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

@@ -10,8 +10,8 @@ class Validation extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Validation</h1>
@@ -33,7 +33,7 @@ class Validation extends PureComponent {
 
                     <hr />
 
-                    <h2 id="specific">Be direct, be specific, and use an imperative voice</h2>
+                    <h2 className="doc-h2" id="specific">Be direct, be specific, and use an imperative voice</h2>
                     <p>We want users to be able to resolve issues as quickly as possible.</p>
 
                     <div className="cmds-grid cmds-grid--gutter-h cmds-spacing--outer-large">
@@ -128,7 +128,7 @@ class Validation extends PureComponent {
 
                     <hr />
 
-                    <h2 id="no-sorry">Don&rsquo;t soften the tone unless it&rsquo;s our fault</h2>
+                    <h2 className="doc-h2" id="no-sorry">Don&rsquo;t soften the tone unless it&rsquo;s our fault</h2>
 
                     <p>With validation messaging, <em>sorry</em> and <em>please</em> get in the way of resolving the issue quickly.</p>
                     <p>If it&rsquo;s our fault, including issues with third party vendors, absolutely apologise.
@@ -226,7 +226,7 @@ class Validation extends PureComponent {
 
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large  cmds-spacing--outer-4x-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>
                     <div className="c-changelog">

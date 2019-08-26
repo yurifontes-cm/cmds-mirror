@@ -2,30 +2,27 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {CheckIcon} from '@cmds/icon';
-import {isNil} from '@cm-utils/is-nil';
 import './Choice.scss';
 
 interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
-    appearance: 'none' | 'panel' | 'compact-panel';
+    appearance: 'none' | 'list' | 'panel' | 'compact-panel';
     checked?: boolean;
     disabled?: boolean;
-    heading?: string,
+    heading?: string;
+    hideLabel?: boolean;
     id: string;
     label: string;
     onChange: (event: React.FormEvent) => void;
     name: string;
-    type?: 'radio';
+    type: 'radio' | 'checkbox';
 }
 
-/**
- * The Choice component lets you create a list of grouped radio buttons. Radio buttons allow a single choice.
- */
-class Choice extends PureComponent<ChoiceProps> {
+class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElement>, {}> {
     static propTypes = {
         /**
          * Sets the appearance of the component.
          */
-        appearance: PropTypes.oneOf(['none', 'panel', 'compact-panel']),
+        appearance: PropTypes.oneOf(['none', 'list', 'panel', 'compact-panel']),
         /**
          * Signals that the component is checked.
          */
@@ -39,11 +36,15 @@ class Choice extends PureComponent<ChoiceProps> {
          */
         heading: PropTypes.string,
         /**
+         * Visually hides the label.
+         */
+        hideLabel: PropTypes.bool,
+        /**
          * A unique identifier for the component.
          */
         id: PropTypes.string.isRequired,
         /**
-         * A label that clearly describes the component.
+         * Provides a label for the component. Hide with `hideLabel`.
          */
         label: PropTypes.string.isRequired,
         /**
@@ -58,22 +59,22 @@ class Choice extends PureComponent<ChoiceProps> {
         /**
          * Sets the type.
          */
-        type: PropTypes.oneOf(['radio']),
+        type: PropTypes.oneOf(['radio', 'checkbox']),
     };
 
     static defaultProps = {
         appearance: 'none',
-        checked: false,
         disabled: false,
+        hideLabel: false,
         type: 'radio',
-    }
+    };
 
     render() {
         const {
             appearance,
-            checked,
             disabled,
             heading,
+            hideLabel,
             id,
             label,
             name,
@@ -82,44 +83,31 @@ class Choice extends PureComponent<ChoiceProps> {
             ...inputProps
         } = this.props;
 
-        const conditionalProps = {
-            ...(checked ? {checked} : {}),
-        };
-
         const appearanceTypes = {
             none: 'none',
+            list: 'list',
             panel: 'panel',
             'compact-panel': 'compact-panel',
         };
 
         const appearanceType = appearanceTypes[appearance];
 
+        const panelAppearance = (appearance === 'panel' || appearance === 'compact-panel');
+
         return (
-            <div className={
-                classNames({
-                    [`cmds-choice-${type}`]: true,
-                    [`cmds-choice-${type}--panel`]: appearance !== 'none',
-                    [`cmds-choice-${type}--${appearanceType}`]: appearanceType,
-                })
-            }>
-                {appearance === 'none' && (
-                    <label
-                        className={classNames({
-                            'cmds-choice-radio-label': true,
-                            'cmds-g-break-word': true,
-                        })}
-                        htmlFor={id}
-                    >
-                        {label}
-                    </label>
-                )}
+            <div
+                className={classNames({
+                    [`cmds-choice`]: true,
+                    [`cmds-choice--panel`]: panelAppearance,
+                    [`cmds-choice--${appearanceType}`]: appearanceType,
+                })}>
                 <input
                     {...inputProps}
-                    {...conditionalProps}
-                    aria-describedby={heading ? heading : label}
+                    aria-label={heading ? heading : label}
                     className={classNames({
-                        'cmds-g-visuallyhidden': appearance !== 'none',
-                        'cmds-choice-radio-input': true,
+                        'cmds-choice-input': true,
+                        'cmds-choice-input--checkbox': type === 'checkbox' && !panelAppearance,
+                        'cmds-g-visuallyhidden': panelAppearance,
                         'is-disabled': disabled,
                         [`qa-input-${id}`]: true,
                     })}
@@ -128,22 +116,28 @@ class Choice extends PureComponent<ChoiceProps> {
                     name={name}
                     type={type}
                 />
-                {appearance !== 'none' && (
+                {panelAppearance ? (
                     <React.Fragment>
-                        <label className="cmds-choice-radio-label"
-                            htmlFor={id}>
-                            <h2 className="cmds-choice-radio-heading">{heading ? heading : label}</h2>
-                            {heading && label && <p className="cmds-choice-radio-description">{label}</p>}
+                        <label className="cmds-choice-label" htmlFor={id}>
+                            <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>
+                            {heading && label && <p className="cmds-choice-description">{label}</p>}
                         </label>
-                        <CheckIcon
-                            className="cmds-choice-radio-icon"
-                            size="16"
-                        />
+                        <CheckIcon className="cmds-choice-icon" size="16" />
                     </React.Fragment>
+                ) : (
+                    <label
+                        className={classNames({
+                            'cmds-choice-label cmds-g-break-word': true,
+                            'cmds-g-visuallyhidden': hideLabel,
+                        })}
+                        htmlFor={id}
+                    >
+                        {label}
+                    </label>
                 )}
             </div>
         );
     }
-};
+}
 
 export {Choice};

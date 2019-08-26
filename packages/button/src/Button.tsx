@@ -22,8 +22,6 @@ export interface Props {
 }
 
 /**
- * The main button that is used as Call to Actions (CTAs) or form submit buttons.
- *
  * ## Accessibility
  *
  * ### 1. Button with Link
@@ -37,7 +35,7 @@ export interface Props {
 class Button extends PureComponent<Props, {}> {
     static propTypes = {
         /** Adds a base styling to the button */
-        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'link-secondary', 'none']),
+        appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'link-secondary']),
         /** Adds ARIA label */
         ariaLabel: PropTypes.string,
         /** Allows you to extend the classes of the icon */
@@ -81,6 +79,7 @@ class Button extends PureComponent<Props, {}> {
             isLoading,
             size,
             target,
+            type,
             ...props
         } = this.props;
 
@@ -90,10 +89,11 @@ class Button extends PureComponent<Props, {}> {
         const classList = classNames(
             {
                 'cmds-button': true,
-                [`cmds-button--${appearance}`]: true,
+                [`cmds-button--${appearance}`]: appearance && !isIconOnly,
                 [`cmds-button--${size}`]: size,
                 'is-disabled': isDisabled && href,
                 'is-loading': isLoading,
+                'cmds-button--none': isIconOnly,
                 'cmds-button--icon-only': isIconOnly,
                 [`qa-button-${id}`]: id
             },
@@ -115,6 +115,7 @@ class Button extends PureComponent<Props, {}> {
                 id,
                 role: href ? 'button' : null,
                 tabIndex: href && isDisabled ? -1 : undefined,
+                type: href ? undefined : type,
                 target: href && target ? target : undefined
             },
             <span className="cmds-button__inner">

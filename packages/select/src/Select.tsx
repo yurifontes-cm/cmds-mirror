@@ -7,6 +7,7 @@ import {FormHint} from '@cmds/form-hint';
 
 interface Props {
     className?: string;
+    connectRight?: React.ReactNode | React.ReactNode[];
     description?: string;
     defaultValue?: string;
     disabled: boolean;
@@ -25,37 +26,62 @@ interface Props {
 }
 
 /**
- * A dropdown menu of options. This is the styled version of the `select` element and should only be used in forms. For a menu of actions
- * that appears above other content, see [DropMenu](/#/drop-menu).
- *
  * ## Placeholders
  * When using `placeholderText`, you also need to apply an empty value attribute: `value=""`. See the corresponding example below.
  */
 class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
     static propTypes = {
-        /** Extension for classes of the select element itself */
+        /**
+         * Extension for classes of the select element itself
+         */
         className: PropTypes.string,
-        /** Description helper text */
+        /**
+         * Allows you to add a component or element that appears to the right of the Select.
+         */
+        connectRight: PropTypes.node,
+        /**
+         * Description helper text
+         */
         description: PropTypes.string,
-        /** Disable the select box */
+        /**
+         * Disable the select box
+         */
         disabled: PropTypes.bool,
-        /** Sets the form hint to be a block or be positioned absolutely */
+        /**
+         * Sets the form hint to be a block or be positioned absolutely
+         */
         errorBlock: PropTypes.bool,
-        /** Error message */
+        /**
+         * Error message
+         */
         errorMessage: PropTypes.string,
-        /** Allows you to set a disabled placeholder  */
+        /**
+         * Allows you to set a disabled placeholder
+         */
         hasPlaceholder: PropTypes.bool,
-        /** Hide the label */
+        /**
+         * Hide the label
+         */
         hideLabel: PropTypes.bool,
-        /** Override the default id */
+        /**
+         * Override the default id
+         */
         id: PropTypes.string.isRequired,
-        /** Signals that the input is in an invalid state */
+        /**
+         * Signals that the input is in an invalid state
+         */
         isInvalid: PropTypes.bool,
-        /** label text */
-        label: PropTypes.string,
-        /** Allows you to set the text of the placeholder */
+        /**
+         * Provides a label for the component. Hide with `hideLabel`.
+         */
+        label: PropTypes.string.isRequired,
+        /**
+         * Allows you to set the text of the placeholder
+         */
         placeholderText: PropTypes.string,
-        /** Shows a required star next to the label */
+        /**
+         * Shows a required star next to the label
+         */
         showRequiredStar: PropTypes.bool
     };
 
@@ -71,6 +97,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
     render() {
         const {
             className = '',
+            connectRight,
             hasPlaceholder,
             placeholderText,
             errorBlock,
@@ -91,7 +118,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
             <div
                 className={classNames(
                     {
-                        'cmds-select__wrapper': true
+                        'cmds-select': true
                     },
                     className
                 )}
@@ -105,37 +132,42 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                 >
                     {label} {required && showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
-                <span className={classNames('cmds-select')}>
-                    <select
-                        {...props}
-                        aria-invalid={isInvalid && true}
-                        className={classNames({
-                            'cmds-select__control': true,
-                            [`qa-select-${id}`]: true,
-                            'is-invalid': isInvalid
-                        })}
-                        disabled={disabled}
-                        id={id}
-                    >
-                        {Boolean(hasPlaceholder) && (
-                            <option disabled={true} value="">
-                                {placeholderText}
-                            </option>
-                        )}
+                <div className={classNames({'cmds-select__connect-right': connectRight})}>
+                    <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
+                        <span className="cmds-select-inner">
+                            <select
+                                {...props}
+                                aria-invalid={isInvalid && true}
+                                className={classNames({
+                                    'cmds-select__control': true,
+                                    [`qa-select-${id}`]: true,
+                                    'is-invalid': isInvalid
+                                })}
+                                disabled={disabled}
+                                id={id}
+                            >
+                                {Boolean(hasPlaceholder) && (
+                                    <option disabled={true} value="">
+                                        {placeholderText}
+                                    </option>
+                                )}
 
-                        {children}
-                    </select>
-                    <CaretIcon className={classNames('cmds-select__icon')} size="16" />
-                </span>
-                {Boolean(description || isInvalid) && (
-                    <FormHint
-                        block={errorBlock}
-                        description={description}
-                        errorMessage={errorMessage}
-                        id={`${id}-helper`}
-                        isInvalid={isInvalid}
-                    />
-                )}
+                                {children}
+                            </select>
+                            <CaretIcon className="cmds-select__icon" size="16" />
+                        </span>
+                        {Boolean(description || isInvalid) && (
+                            <FormHint
+                                block={errorBlock}
+                                description={description}
+                                errorMessage={errorMessage}
+                                id={`${id}-helper`}
+                                isInvalid={isInvalid}
+                            />
+                        )}
+                    </div>
+                    {connectRight}
+                </div>
             </div>
         );
     }

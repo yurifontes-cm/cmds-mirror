@@ -24,8 +24,6 @@ interface Props {
 }
 
 /**
- * A component that accepts text as an input.
- *
  * ## Accessibility
  *
  * `required` prop is to make the input field mandatory and will add the `required` attribute to the input field.
@@ -82,9 +80,9 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
          */
         isInvalid: PropTypes.bool,
         /**
-         *  Provides a label for the input.
+         *  Provides a label for the component. Hide with `hideLabel`.
          */
-        label: PropTypes.string,
+        label: PropTypes.string.isRequired,
         /**
          * Specifies the maximum number of characters allowed in the input
          */

@@ -62,29 +62,33 @@ class ModalExamples extends PureComponent {
                     <div className="cmds-grid">
                         <div className="cmds-grid-3">
                         <Spacing type="children" size="small">
-                            <Button onClick={this.openModal('standardModal')}>Open modal dialog</Button>
-                            {standardModal && (
-                                <Modal actions={actions}
-                                    heading="Are you sure you want to skip?"
-                                    onClose={this.onClose}
-                                    width="665">
-                                    <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
-                                </Modal>
-                            )}
-                            <p className="doc-small-text">Default</p>
-                        </Spacing>
-                        </div>
-                        <div className="cmds-grid-3">
-                            <Spacing type="children" size="small">
-                                <Button onClick={this.openModal('extendedModal')}>Open modal dialog</Button>
-                                {extendedModal && (
-                                    <Modal actions={extendedActions}
+                            <div>
+                                <Button onClick={this.openModal('standardModal')}>Open modal dialog</Button>
+                                {standardModal && (
+                                    <Modal actions={actions}
                                         heading="Are you sure you want to skip?"
                                         onClose={this.onClose}
                                         width="665">
                                         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
                                     </Modal>
                                 )}
+                            </div>
+                            <p className="doc-small-text">Default</p>
+                        </Spacing>
+                        </div>
+                        <div className="cmds-grid-3">
+                            <Spacing type="children" size="small">
+                                <div>
+                                    <Button onClick={this.openModal('extendedModal')}>Open modal dialog</Button>
+                                    {extendedModal && (
+                                        <Modal actions={extendedActions}
+                                            heading="Are you sure you want to skip?"
+                                            onClose={this.onClose}
+                                            width="665">
+                                            <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                                        </Modal>
+                                    )}
+                                </div>
                                 <p className="doc-small-text">Extended actions</p>
                             </Spacing>
                         </div>

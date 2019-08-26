@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {Spacing} from '@cmds/spacing';
 import {Feedback} from '~components/Feedback';
 import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
@@ -21,26 +22,26 @@ class SpacingLegacy extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container">
-                    <h1 className="doc-h1">Spacing</h1>
-                    <Banner
-                        appearance="info"
-                        heading="This page reflects the legacy Spacing documentation"
-                    >
-                        <p>
-                            <Button
-                                appearance="link"
-                                href="/#/spacing"
-                            >Visit new Spacing documentation</Button>
-                        </p>
-                    </Banner>
-                    <div className="c-section--description">
+            <div className="c-content">
+                <Spacing type="outside" size="xx-large">
+                    <Spacing type="children">
+                        <h1 className="doc-h1">Spacing</h1>
+                        <Banner
+                            appearance="info"
+                            heading="This page reflects the legacy Spacing documentation"
+                        >
+                            <p>
+                                <Button
+                                    appearance="link"
+                                    href="/#/spacing"
+                                >Visit new Spacing documentation</Button>
+                            </p>
+                        </Banner>
                         <p>
                             Spacing can be applied within the boundaries of an element (“inner spacing” or padding), or between elements
                             (“outer spacing” or margin). Spacing in CMDS currently covers the following scenarios:
                         </p>
-                        <ul className="doc-margin-paragraph">
+                        <ul>
                             <li>
                                 <Button
                                     appearance="link"
@@ -94,46 +95,42 @@ class SpacingLegacy extends PureComponent {
                         <CodeBlock>
                             {`<div class="c-sample cmds-spacing--inner-large"></div>`}
                         </CodeBlock>
-                    </div>
-                </div>
+                    </Spacing>
+                </Spacing>
                 <div className="doc-c-example">
-                    <div className="doc-o-container">
-                        <h4 className="doc-h3">Examples</h4>
+                    <h4 className="doc-h3">Examples</h4>
+                    <div className="cmds-spacing--inner-2x-small doc-c-bg-grey-box cmds-spacing--outer">
+                        <div className="doc-c-bg-white">.cmds-spacing--inner-2x-small</div>
                     </div>
-                    <div className="doc-o-container doc-o-container--wider">
-                        <div className="cmds-spacing--inner-2x-small doc-c-bg-grey-box cmds-spacing--outer">
-                            <div className="doc-c-bg-white">.cmds-spacing--inner-2x-small</div>
-                        </div>
-                        <div className="cmds-spacing--inner-x-small doc-c-bg-grey-box cmds-spacing--outer">
-                            <div className="doc-c-bg-white">.cmds-spacing--inner-x-small</div>
-                        </div>
-                        <div className="cmds-spacing--inner doc-c-bg-grey-box cmds-spacing--outer">
-                            <div className="doc-c-bg-white">.cmds-spacing--inner</div>
-                        </div>
-                        <div className="cmds-spacing--inner-large doc-c-bg-grey-box cmds-spacing--outer">
-                            <div className="doc-c-bg-white">.cmds-spacing--inner-large</div>
-                        </div>
-                        <div className="cmds-spacing--inner-x-large doc-c-bg-grey-box cmds-spacing--outer">
-                            <div className="doc-c-bg-white">.cmds-spacing--inner-x-large</div>
-                        </div>
-                        <div className="cmds-spacing--inner-2x-large doc-c-bg-grey-box cmds-spacing--outer">
-                            <div className="doc-c-bg-white">.cmds-spacing--inner-2x-large</div>
-                        </div>
-                        <div className="cmds-spacing--inner-3x-large doc-c-bg-grey-box cmds-spacing--outer">
-                            <div className="doc-c-bg-white">.cmds-spacing--inner-3x-large</div>
-                        </div>
-                        <div className="cmds-spacing--inner-4x-large doc-c-bg-grey-box cmds-spacing--outer">
-                            <div className="doc-c-bg-white">.cmds-spacing--inner-4x-large</div>
-                        </div>
-                        <div className="cmds-spacing--inner-5x-large doc-c-bg-grey-box cmds-spacing--outer">
-                            <div className="doc-c-bg-white">.cmds-spacing--inner-5x-large</div>
-                        </div>
-                        <div className="cmds-spacing--inner-6x-large doc-c-bg-grey-box cmds-spacing--outer">
-                            <div className="doc-c-bg-white">.cmds-spacing--inner-6x-large</div>
-                        </div>
+                    <div className="cmds-spacing--inner-x-small doc-c-bg-grey-box cmds-spacing--outer">
+                        <div className="doc-c-bg-white">.cmds-spacing--inner-x-small</div>
+                    </div>
+                    <div className="cmds-spacing--inner doc-c-bg-grey-box cmds-spacing--outer">
+                        <div className="doc-c-bg-white">.cmds-spacing--inner</div>
+                    </div>
+                    <div className="cmds-spacing--inner-large doc-c-bg-grey-box cmds-spacing--outer">
+                        <div className="doc-c-bg-white">.cmds-spacing--inner-large</div>
+                    </div>
+                    <div className="cmds-spacing--inner-x-large doc-c-bg-grey-box cmds-spacing--outer">
+                        <div className="doc-c-bg-white">.cmds-spacing--inner-x-large</div>
+                    </div>
+                    <div className="cmds-spacing--inner-2x-large doc-c-bg-grey-box cmds-spacing--outer">
+                        <div className="doc-c-bg-white">.cmds-spacing--inner-2x-large</div>
+                    </div>
+                    <div className="cmds-spacing--inner-3x-large doc-c-bg-grey-box cmds-spacing--outer">
+                        <div className="doc-c-bg-white">.cmds-spacing--inner-3x-large</div>
+                    </div>
+                    <div className="cmds-spacing--inner-4x-large doc-c-bg-grey-box cmds-spacing--outer">
+                        <div className="doc-c-bg-white">.cmds-spacing--inner-4x-large</div>
+                    </div>
+                    <div className="cmds-spacing--inner-5x-large doc-c-bg-grey-box cmds-spacing--outer">
+                        <div className="doc-c-bg-white">.cmds-spacing--inner-5x-large</div>
+                    </div>
+                    <div className="cmds-spacing--inner-6x-large doc-c-bg-grey-box cmds-spacing--outer">
+                        <div className="doc-c-bg-white">.cmds-spacing--inner-6x-large</div>
                     </div>
                 </div>
-                <div className="doc-o-container c-section--description">
+                <div className="doc-description">
                     <h2
                         className="doc-h2"
                         id="single-custom-inner"
@@ -159,7 +156,7 @@ class SpacingLegacy extends PureComponent {
                         {`padding: rem($cmds-g-spacing-large) rem($cmds-g-spacing);`}
                     </CodeBlock>
                     <h3 className="doc-h3">Variables list</h3>
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>
                             <strong>$cmds-g-spacing-2x-small</strong> - 4px / 0.25rem
                         </li>
@@ -195,7 +192,7 @@ class SpacingLegacy extends PureComponent {
                         </li>
                     </ul>
                 </div>
-                <div className="doc-o-container c-section--description">
+                <div className="doc-description">
                     <h2
                         className="doc-h2"
                         id="single-outer"
@@ -210,10 +207,8 @@ class SpacingLegacy extends PureComponent {
                     </CodeBlock>
                 </div>
                 <div className="doc-c-example">
-                    <div className="doc-o-container">
-                        <h4 className="doc-h3">Examples</h4>
-                    </div>
-                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                    <h4 className="doc-h3">Examples</h4>
+                    <div className="cmds-spacing--outer-4x-large">
                         <div className="cmds-spacing--inner doc-c-bg-grey-box cmds-spacing--outer-2x-small">
                             <div className="doc-c-bg-white">.cmds-spacing--outer-2x-small</div>
                         </div>
@@ -249,7 +244,7 @@ class SpacingLegacy extends PureComponent {
                         </div>
                     </div>
                 </div>
-                <div className="doc-o-container c-section--description">
+                <div className="doc-description">
                     <h2
                         className="doc-h2"
                         id="multiple"
@@ -276,10 +271,8 @@ class SpacingLegacy extends PureComponent {
                     </CodeBlock>
                 </div>
                 <div className="doc-c-example">
-                    <div className="doc-o-container">
-                        <h4 className="doc-h3">Spacing auto example</h4>
-                    </div>
-                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                    <h4 className="doc-h3">Spacing auto example</h4>
+                    <div className="cmds-spacing--outer-4x-large">
                         <div className="cmds-spacing--auto">
                             <div className="cmds-spacing--inner doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--auto (set on parent)</div>
@@ -300,10 +293,8 @@ class SpacingLegacy extends PureComponent {
                     </div>
                 </div>
                 <div className="doc-c-example">
-                    <div className="doc-o-container">
-                        <h4 className="doc-h3">Spacing auto-large example</h4>
-                    </div>
-                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                    <h4 className="doc-h3">Spacing auto-large example</h4>
+                    <div className="cmds-spacing--outer-4x-large">
                         <div className="cmds-spacing--auto-large">
                             <div className="cmds-spacing--inner doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--auto-large (set on parent)</div>
@@ -324,7 +315,7 @@ class SpacingLegacy extends PureComponent {
                     </div>
                 </div>
 
-                <div className="doc-o-container c-section--description">
+                <div className="doc-description">
                     <h2
                         className="doc-h2"
                         id="horizontal-vertical"
@@ -345,10 +336,8 @@ class SpacingLegacy extends PureComponent {
                     </CodeBlock>
                 </div>
                 <div className="doc-c-example">
-                    <div className="doc-o-container">
-                        <h4 className="doc-h3">Horizontal only example</h4>
-                    </div>
-                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                    <h4 className="doc-h3">Horizontal only example</h4>
+                    <div className="cmds-spacing--outer-4x-large">
                         <div className="cmds-spacing--auto-large">
                             <div className="cmds-spacing--inner cmds-spacing--horizontal-only doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--horizontal-only</div>
@@ -369,10 +358,8 @@ class SpacingLegacy extends PureComponent {
                     </div>
                 </div>
                 <div className="doc-c-example">
-                    <div className="doc-o-container">
-                        <h4 className="doc-h3">Vertical only example</h4>
-                    </div>
-                    <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                    <h4 className="doc-h3">Vertical only example</h4>
+                    <div className="cmds-spacing--outer-4x-large">
                         <div className="cmds-spacing--auto-large">
                             <div className="cmds-spacing--inner cmds-spacing--vertical-only doc-c-bg-grey-box">
                                 <div className="doc-c-bg-white">.cmds-spacing--inner .cmds-spacing--vertical-only</div>
@@ -392,7 +379,7 @@ class SpacingLegacy extends PureComponent {
                         </div>
                     </div>
                 </div>
-                <div className="doc-o-container doc-o-container--wider cmds-spacing--outer-4x-large">
+                <div className="cmds-spacing--outer-4x-large">
                     <Feedback componentName="SpacingLegacy" />
                 </div>
             </div>

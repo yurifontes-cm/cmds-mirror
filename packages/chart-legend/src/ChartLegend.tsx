@@ -15,9 +15,6 @@ interface Props {
     isStacked: boolean;
 }
 
-/**
- * The Chart legend is a legend/key that gives context to a chart.
- */
 class ChartLegend extends PureComponent<Props, {}> {
     static propTypes = {
         /**

@@ -22,9 +22,6 @@ interface AppearanceDictionary {
 }
 
 /**
- * The Banner is a box displaying information that is colour coded based on its purpose. The Banner can also be dismissed if `onClose` is
- * specified.
- *
  * ## Accessibility
  *
  * This component uses `role="alert"` which will send out an accessible alert event to assistive technologies, which notifies the user.

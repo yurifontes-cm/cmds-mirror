@@ -81,9 +81,8 @@ const ButtonExamples = () => (
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
                         <Spacing type="children" size="small">
                             <Button
-                                appearance="none"
                                 id="dismiss"
-                                isIconOnly="true"
+                                isIconOnly={true}
                             >
                                 <CloseCircleIcon size="32" />
                             </Button>
@@ -117,9 +116,8 @@ const ButtonExamples = () => (
 </Button>
 
 <Button
-    appearance="none"
     id="dismiss"
-    isIconOnly="true"
+    isIconOnly={true}
 >
     <CloseCircleIcon size="32" />
 </Button>`}

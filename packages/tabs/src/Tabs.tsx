@@ -1,22 +1,25 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
+import classNames from 'classnames';
 import './Tabs.scss';
 
 interface Props {
     children: React.ReactNode | React.ReactNode[];
     label: string;
     onSelect?: (index: number) => void;
+    appearance: 'bright' | 'dark';
 }
 
 type State = {
     currentIndex: number;
 };
 
-/**
- * Tabs are used to quickly navigate between views within the same context.
- */
 class Tabs extends PureComponent<Props, State> {
     static propTypes = {
+        /**
+         * Allows for different themes.
+         */
+        appearance: PropTypes.oneOf(['bright', 'dark']),
         /**
          * Child elements.
          */
@@ -28,14 +31,14 @@ class Tabs extends PureComponent<Props, State> {
         /**
          * Function that is called when a Tab is selected.
          */
-        onSelect: PropTypes.func
+        onSelect: PropTypes.func,
     };
 
     constructor(props: Props) {
         super(props);
 
         this.state = {
-            currentIndex: 0
+            currentIndex: 0,
         };
     }
 
@@ -50,16 +53,23 @@ class Tabs extends PureComponent<Props, State> {
     };
 
     render() {
-        const {children, label} = this.props;
+        const {children, label, appearance = ''} = this.props;
         const {currentIndex} = this.state;
 
         return (
-            <div className="cmds-tabs">
+            <div
+                className={classNames(
+                    {
+                        [`cmds-tabs--appearance-${appearance}`]: appearance,
+                    },
+                    'cmds-tabs'
+                )}>
                 <ul aria-label={label} className="cmds-tabs__tab-list" role="tablist">
                     {React.Children.toArray(children).map((tab: any, index: number) => {
                         const {id, supplementaryText, title} = tab.props;
                         const ariaSelected = index === currentIndex ? 'true' : 'false';
-                        const tabStyles = index === currentIndex ? 'cmds-tabs__tab is-active' : 'cmds-tabs__tab';
+                        const tabStyles =
+                            index === currentIndex ? 'cmds-tabs__tab is-active' : 'cmds-tabs__tab';
                         const tabindex = index === currentIndex ? undefined : -1;
 
                         return (
@@ -69,8 +79,7 @@ class Tabs extends PureComponent<Props, State> {
                                 className={tabStyles}
                                 key={`item-${id}`}
                                 onClick={this.onTabSelect(index)}
-                                role="tab"
-                            >
+                                role="tab">
                                 <input
                                     className="cmds-tabs__input cmds-g-visuallyhidden"
                                     id={`input-${id}`}
@@ -82,7 +91,9 @@ class Tabs extends PureComponent<Props, State> {
                                     <div id={`tab-name-${id}`} className="cmds-tabs__title" title={title}>
                                         {title}
                                     </div>
-                                    {supplementaryText && <span className="cmds-tabs__supplementary">{supplementaryText}</span>}
+                                    {supplementaryText && (
+                                        <span className="cmds-tabs__supplementary">{supplementaryText}</span>
+                                    )}
                                 </label>
                             </li>
                         );

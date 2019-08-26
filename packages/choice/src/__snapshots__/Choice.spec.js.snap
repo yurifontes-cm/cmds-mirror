@@ -4,115 +4,364 @@ exports[`Choice should render a group of radio buttons 1`] = `
 <form>
   <Choice
     appearance="none"
-    checked={false}
     disabled={false}
+    hideLabel={false}
     id="songs_1"
     label="Island in the Sun 🌴"
     name="songs"
     type="radio"
   >
     <div
-      className="cmds-choice-radio cmds-choice-radio--none"
+      className="cmds-choice cmds-choice--none"
     >
-      <label
-        className="cmds-choice-radio-label cmds-g-break-word"
-        htmlFor="songs_1"
-      >
-        Island in the Sun 🌴
-      </label>
       <input
-        aria-describedby="Island in the Sun 🌴"
-        className="cmds-choice-radio-input qa-input-songs_1"
+        aria-label="Island in the Sun 🌴"
+        className="cmds-choice-input qa-input-songs_1"
         disabled={false}
         id="songs_1"
         name="songs"
         type="radio"
       />
+      <label
+        className="cmds-choice-label cmds-g-break-word"
+        htmlFor="songs_1"
+      >
+        Island in the Sun 🌴
+      </label>
     </div>
   </Choice>
   <Choice
     appearance="none"
-    checked={false}
     disabled={false}
+    hideLabel={false}
     id="songs_2"
     label="Video Killed the Radio Star 📼"
     name="songs"
     type="radio"
   >
     <div
-      className="cmds-choice-radio cmds-choice-radio--none"
+      className="cmds-choice cmds-choice--none"
     >
-      <label
-        className="cmds-choice-radio-label cmds-g-break-word"
-        htmlFor="songs_2"
-      >
-        Video Killed the Radio Star 📼
-      </label>
       <input
-        aria-describedby="Video Killed the Radio Star 📼"
-        className="cmds-choice-radio-input qa-input-songs_2"
+        aria-label="Video Killed the Radio Star 📼"
+        className="cmds-choice-input qa-input-songs_2"
         disabled={false}
         id="songs_2"
         name="songs"
         type="radio"
       />
+      <label
+        className="cmds-choice-label cmds-g-break-word"
+        htmlFor="songs_2"
+      >
+        Video Killed the Radio Star 📼
+      </label>
     </div>
   </Choice>
   <Choice
     appearance="none"
-    checked={false}
     disabled={false}
+    hideLabel={false}
     id="songs_3"
     label="Lightning Crashes 🌩"
     name="songs"
     type="radio"
   >
     <div
-      className="cmds-choice-radio cmds-choice-radio--none"
+      className="cmds-choice cmds-choice--none"
     >
-      <label
-        className="cmds-choice-radio-label cmds-g-break-word"
-        htmlFor="songs_3"
-      >
-        Lightning Crashes 🌩
-      </label>
       <input
-        aria-describedby="Lightning Crashes 🌩"
-        className="cmds-choice-radio-input qa-input-songs_3"
+        aria-label="Lightning Crashes 🌩"
+        className="cmds-choice-input qa-input-songs_3"
         disabled={false}
         id="songs_3"
         name="songs"
         type="radio"
       />
+      <label
+        className="cmds-choice-label cmds-g-break-word"
+        htmlFor="songs_3"
+      >
+        Lightning Crashes 🌩
+      </label>
     </div>
   </Choice>
   <Choice
     appearance="none"
-    checked={false}
     disabled={false}
+    hideLabel={false}
     id="songs_4"
     label="The Ballad of John and Yoko 🎶"
     name="songs"
     type="radio"
   >
     <div
-      className="cmds-choice-radio cmds-choice-radio--none"
+      className="cmds-choice cmds-choice--none"
     >
-      <label
-        className="cmds-choice-radio-label cmds-g-break-word"
-        htmlFor="songs_4"
-      >
-        The Ballad of John and Yoko 🎶
-      </label>
       <input
-        aria-describedby="The Ballad of John and Yoko 🎶"
-        className="cmds-choice-radio-input qa-input-songs_4"
+        aria-label="The Ballad of John and Yoko 🎶"
+        className="cmds-choice-input qa-input-songs_4"
         disabled={false}
         id="songs_4"
         name="songs"
         type="radio"
       />
+      <label
+        className="cmds-choice-label cmds-g-break-word"
+        htmlFor="songs_4"
+      >
+        The Ballad of John and Yoko 🎶
+      </label>
     </div>
   </Choice>
 </form>
+`;
+
+exports[`ChoiceGroup should render 1`] = `
+<ChoiceGroup
+  id="test-1-tip"
+>
+  <ul
+    className="cmds-choice-group-list"
+  >
+    <li>
+      <div
+        className="cmds-choice cmds-choice--none"
+      >
+        <input
+          checked={true}
+          className="cmds-choice-input"
+          id="test-1-tip"
+          key="test-1-tip"
+          onChange={[Function]}
+          type="checkbox"
+        />
+        <label
+          className="cmds-choice-label cmds-g-break-word"
+          htmlFor="test-1-tip"
+        />
+      </div>
+      <ul
+        className="cmds-choice-group-child-list"
+      >
+        <li
+          key="child1"
+        >
+          <Choice
+            appearance="none"
+            checked={true}
+            disabled={false}
+            hideLabel={false}
+            id="child1"
+            label="food"
+            name="child1-list"
+            onChange={[Function]}
+            type="checkbox"
+          >
+            <div
+              className="cmds-choice cmds-choice--none"
+            >
+              <input
+                aria-label="food"
+                checked={true}
+                className="cmds-choice-input cmds-choice-input--checkbox qa-input-child1"
+                disabled={false}
+                id="child1"
+                name="child1-list"
+                onChange={[Function]}
+                type="checkbox"
+              />
+              <label
+                className="cmds-choice-label cmds-g-break-word"
+                htmlFor="child1"
+              >
+                food
+              </label>
+            </div>
+          </Choice>
+        </li>
+        <li
+          key="child2"
+        >
+          <Choice
+            appearance="none"
+            checked={true}
+            disabled={false}
+            hideLabel={false}
+            id="child2"
+            label="drinks"
+            name="child2-list"
+            onChange={[Function]}
+            type="checkbox"
+          >
+            <div
+              className="cmds-choice cmds-choice--none"
+            >
+              <input
+                aria-label="drinks"
+                checked={true}
+                className="cmds-choice-input cmds-choice-input--checkbox qa-input-child2"
+                disabled={false}
+                id="child2"
+                name="child2-list"
+                onChange={[Function]}
+                type="checkbox"
+              />
+              <label
+                className="cmds-choice-label cmds-g-break-word"
+                htmlFor="child2"
+              >
+                drinks
+              </label>
+            </div>
+          </Choice>
+        </li>
+        <li
+          key="child3"
+        >
+          <Choice
+            appearance="none"
+            checked={false}
+            disabled={false}
+            hideLabel={false}
+            id="child3"
+            label="dessert"
+            name="child3-list"
+            onChange={[Function]}
+            type="checkbox"
+          >
+            <div
+              className="cmds-choice cmds-choice--none"
+            >
+              <input
+                aria-label="dessert"
+                checked={false}
+                className="cmds-choice-input cmds-choice-input--checkbox qa-input-child3"
+                disabled={false}
+                id="child3"
+                name="child3-list"
+                onChange={[Function]}
+                type="checkbox"
+              />
+              <label
+                className="cmds-choice-label cmds-g-break-word"
+                htmlFor="child3"
+              >
+                dessert
+              </label>
+            </div>
+          </Choice>
+        </li>
+        <li
+          key="child4"
+        >
+          <Choice
+            appearance="none"
+            checked={true}
+            disabled={false}
+            hideLabel={false}
+            id="child4"
+            label="food"
+            name="child4-list"
+            onChange={[Function]}
+            type="checkbox"
+          >
+            <div
+              className="cmds-choice cmds-choice--none"
+            >
+              <input
+                aria-label="food"
+                checked={true}
+                className="cmds-choice-input cmds-choice-input--checkbox qa-input-child4"
+                disabled={false}
+                id="child4"
+                name="child4-list"
+                onChange={[Function]}
+                type="checkbox"
+              />
+              <label
+                className="cmds-choice-label cmds-g-break-word"
+                htmlFor="child4"
+              >
+                food
+              </label>
+            </div>
+          </Choice>
+        </li>
+        <li
+          key="child5"
+        >
+          <Choice
+            appearance="none"
+            checked={true}
+            disabled={false}
+            hideLabel={false}
+            id="child5"
+            label="drinks"
+            name="child5-list"
+            onChange={[Function]}
+            type="checkbox"
+          >
+            <div
+              className="cmds-choice cmds-choice--none"
+            >
+              <input
+                aria-label="drinks"
+                checked={true}
+                className="cmds-choice-input cmds-choice-input--checkbox qa-input-child5"
+                disabled={false}
+                id="child5"
+                name="child5-list"
+                onChange={[Function]}
+                type="checkbox"
+              />
+              <label
+                className="cmds-choice-label cmds-g-break-word"
+                htmlFor="child5"
+              >
+                drinks
+              </label>
+            </div>
+          </Choice>
+        </li>
+        <li
+          key="child6"
+        >
+          <Choice
+            appearance="none"
+            checked={false}
+            disabled={false}
+            hideLabel={false}
+            id="child6"
+            label="dessert"
+            name="child6-list"
+            onChange={[Function]}
+            type="checkbox"
+          >
+            <div
+              className="cmds-choice cmds-choice--none"
+            >
+              <input
+                aria-label="dessert"
+                checked={false}
+                className="cmds-choice-input cmds-choice-input--checkbox qa-input-child6"
+                disabled={false}
+                id="child6"
+                name="child6-list"
+                onChange={[Function]}
+                type="checkbox"
+              />
+              <label
+                className="cmds-choice-label cmds-g-break-word"
+                htmlFor="child6"
+              >
+                dessert
+              </label>
+            </div>
+          </Choice>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</ChoiceGroup>
 `;

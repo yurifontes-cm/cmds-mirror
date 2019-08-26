@@ -1,5 +1,11 @@
+#### 10.0.0 (23 Aug 2019)
+* Change: Conditionally display header element based on `heading`.
+
+#### 9.0.1 (15 Aug 2019)
+* Fix: Add box sizing.
+
 #### 9.0.0 (12 Aug 2019)
-Change: Remove unneeded `position` prop.
+* Change: Remove unneeded `position` prop.
 
 #### 8.3.3 (12 Aug 2019)
 * Fix: Add `will-change: transform` for subpixel rendering in Firefox.

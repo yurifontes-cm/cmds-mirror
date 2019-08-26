@@ -1,6 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 
 .cmds-banner {
+    background-color: $cmds-g-color-white;
     border: 1px solid transparent;
     border-radius: 3px;
     padding: rem($cmds-g-spacing-large) rem($cmds-g-spacing-x-large);

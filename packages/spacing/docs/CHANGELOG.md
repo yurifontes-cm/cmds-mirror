@@ -1,6 +1,11 @@
-#### 2.0.0 (18 Jan 2019)
+#### 1.3.0 (21 Aug 2019)
+* Add: the ability to conditionally apply spacing with size 'none'
+
+#### 1.2.1 (20 Aug 2019)
+* Fix: Add missing types.
+
+#### 1.2.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
 #### 1.0.0
-
 * 🎉 Initial Release

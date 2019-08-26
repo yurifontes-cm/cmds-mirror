@@ -10,8 +10,8 @@ class Errors extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Errors</h1>
@@ -40,7 +40,7 @@ class Errors extends PureComponent {
 
                     <hr />
 
-                    <h2 id="specific">Be specific, be sincere</h2>
+                    <h2 className="doc-h2" id="specific">Be specific, be sincere</h2>
                     <p>
                         Non-specific, or &ldquo;humorous&rdquo; error messages can quickly become infuriating, especially after seeing them
                         multiple times.
@@ -82,7 +82,7 @@ class Errors extends PureComponent {
 
                     <hr />
 
-                    <h2 id="actionable">Give the reader something to do</h2>
+                    <h2 className="doc-h2" id="actionable">Give the reader something to do</h2>
                     <p>
                         If a reader can possibly resolve an issue themselves, give them the agency to do so. If not, show respect for their
                         time and let them know we&rsquo;re aware of the problem.
@@ -134,7 +134,7 @@ class Errors extends PureComponent {
 
                     <hr />
 
-                    <h2 id="precise">Don&rsquo;t be too technical, but don&rsquo;t insult their intelligence</h2>
+                    <h2 className="doc-h2" id="precise">Don&rsquo;t be too technical, but don&rsquo;t insult their intelligence</h2>
                     <p>
                         There&rsquo;s no point getting down to the nitty gritty of how our system is architected &mdash; leave that for
                         logs. But non-specific, or intentionally obscure error messages only lead to frustration. Give users the information
@@ -181,7 +181,7 @@ class Errors extends PureComponent {
                     </div>
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">
                         Changelog

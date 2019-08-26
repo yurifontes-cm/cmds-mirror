@@ -1,40 +1,10 @@
 import React from 'react';
+import {Link} from 'react-router-dom';
 
 const HomeContent = () => {
     return (
-        <div className="doc-o-content">
-            <div className="doc-o-container doc-o-paragraph">
-                <h1 className="doc-h1">CMDS</h1>
-                <p>
-                    <strong>CMDS</strong> stands for the Campaign Monitor Design System, built with 💙.
-                    CMDS is also the name of the Campaign Monitor component library.
-                </p>
-
-                <h2 className="doc-h2">Getting Started</h2>
-                <p>
-                    To learn how to get CMDS into your projects, check out the{' '}
-                    <a href="https://git.campmon.com/CMDS/cmds"
-                        target="_blank">
-                        instructions here
-                    </a>.
-                </p>
-                <p>
-                    To start with the CMDS blueprint (includes recommended build tooling for a modern web app), check out the{' '}
-                    <a href="https://git.campmon.com/CMDS/cm-tools/tree/master/packages/blueprint-react-app"
-                        target="_blank">
-                        instructions here
-                    </a>.
-                </p>
-
-                <h2 className="doc-h2">Getting involved</h2>
-                <p>
-                    We welcome issue and code contributions. Please start by joining our Slack channel{', '}
-                    <strong>
-                        #ui-cm
-                    </strong>, and contributing on the <a href="https://git.campmon.com/CMDS/cmds"
-                        target="_blank">internal Github repository</a>.
-                </p>
-            </div>
+        <div className="c-content">
+            <h1 style={{color: '#111', marginBottom: '1.5rem', fontSize: '5rem', maxWidth: '700px', fontWeight: 700, lineHeight: '1.15'}}>A foundation for teams to <span style={{color: '#989fb8'}}>create</span> consistent experiences</h1>
         </div>
     );
 };

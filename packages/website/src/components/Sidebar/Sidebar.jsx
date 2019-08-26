@@ -1,392 +1,350 @@
 import React from 'react';
-import {Menu} from '@cmds/menu';
 import {NavLink} from 'react-router-dom';
-import {ReactToggleActive} from '@cm-utils/react-toggle-active';
-import {SiteSearch} from '~components/SiteSearch';
+import {withRouter} from 'react-router';
+import {CategoryHeading} from './CategoryHeading';
+import {foundationRoutes} from './foundationRoutes';
+import {utilityRoutes} from './utilityRoutes';
 
-const sidebarToggle = () => {
-    const sidebar = document.querySelector('.c-sidebar');
+import {copyRoutes} from './copyRoutes';
+import {Logo} from './Logo';
+
+const toggleSidebar = () => {
+    const docsApp = document.querySelector('.c-docs-app');
     const sidebarToggle = document.querySelector('.c-sidebar-toggle');
-    sidebar.classList.toggle('is-closed');
-    sidebarToggle.classList.toggle('is-on')
-}
 
-const sortComponents = componentList => componentList.concat().sort((a, b) => (a.name < b.name ? -1 : 1));
+    docsApp.classList.toggle('is-full-screen');
+    sidebarToggle.classList.toggle('is-on');
+};
 
-const Sidebar = ({docs}) => {
-    const components = [...docs];
-    const sortedComponents = sortComponents(components);
+const createHashMapFromRoutes = (routesArray, key) =>
+    routesArray.reduce((acc, curr) => {
+        const {folderName} = curr;
 
-    return (
-        <React.Fragment>
-            <button
-                className="c-sidebar-toggle"
-                onClick={sidebarToggle}
-                type="button"
-            >
-                <span className="c-sidebar-toggle__icon">
-                    ×
-                </span>
-                <span className="c-sidebar-toggle__icon-menu">
-                    🍔
-                </span>
-            </button>
-            <div className="c-sidebar">
-                <Menu>
+        return {
+            ...acc,
+            [folderName]: key,
+        };
+    }, {});
+
+const copyKeys = createHashMapFromRoutes(copyRoutes, 'copy');
+
+const foundationKeys = createHashMapFromRoutes(foundationRoutes, 'foundation');
+
+const utilityKeys = createHashMapFromRoutes(utilityRoutes, 'utilities');
+
+const routesGroupedByPathName = {
+    ...copyKeys,
+    ...foundationKeys,
+    ...utilityKeys,
+};
+
+const sortComponents = (componentList) => componentList.concat().sort((a, b) => (a.name < b.name ? -1 : 1));
+
+class SidebarApp extends React.Component {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            activeKeys: {},
+        };
+    }
+    componentDidMount() {
+        const {location, componentCategories} = this.props;
+        const {pathname} = location;
+
+        const categorized = {
+            ...routesGroupedByPathName,
+            ...componentCategories,
+        };
+
+        const activeCategory = categorized[pathname];
+
+        // eslint-disable-next-line
+        this.setState(() => {
+            return {
+                activeKeys: {
+                    [activeCategory]: true,
+                },
+            };
+        });
+    }
+
+    toggleActiveKey = (key) => () => {
+        this.setState((currentState) => {
+            const {activeKeys} = currentState;
+            const currentKey = activeKeys[key];
+
+            return {
+                activeKeys: {
+                    ...activeKeys,
+                    [key]: !currentKey,
+                },
+            };
+        });
+    };
+
+    render() {
+        const {docs} = this.props;
+        const {activeKeys} = this.state;
+
+        console.log('active keys', activeKeys);
+
+        const components = [...docs];
+        const sortedComponents = sortComponents(components);
+
+        return (
+            <React.Fragment>
+                <button className="c-sidebar-toggle" onClick={toggleSidebar} type="button">
+                    <span className="c-sidebar-toggle__icon">×</span>
+                    <span className="c-sidebar-toggle__icon-menu">🍔</span>
+                </button>
+                <div className="c-sidebar">
                     <div>
-                        <h4 className="cmds-heading-sub-title">
-                            <NavLink className="normal"
-                                exact={true}
-                                to="/">
-                                CMDS
-                            </NavLink>
-                        </h4>
+                        <h2 className="cmds-heading-sub-title">
+                            <div className="c-sidebar__logo">
+                                <NavLink to="/" style={{color: '#111'}} title="cmds home">
+                                    <Logo />
+                                </NavLink>
+                            </div>
+                        </h2>
                     </div>
-
-                    <SiteSearch docs={docs} />
 
                     <div className="c-sidebar__menus cmds-spacing--auto-large">
-                        <ReactToggleActive>
-                            {({activeKey, toggleActive}) => {
-                                return (
-                                    <div>
-                                        <h4 className="cmds-heading-sub-title">
-                                            <button
-                                                aria-controls="foundationKey"
-                                                aria-expanded={activeKey.foundationKey}
-                                                onClick={toggleActive('foundationKey')}
-                                                style={{color: 'currentColor'}}
-                                            >
-                                                Foundation
-                                            </button>
-                                        </h4>
-                                        {activeKey.foundationKey && (
-                                            <ul id="foundationKey">
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        className="normal"
-                                                        exact={true}
-                                                        to="/typography">
-                                                        Typography
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        className="normal"
-                                                        exact={true}
-                                                        to="/color">
-                                                        Color
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        className="normal"
-                                                        exact={true}
-                                                        to="/grid">
-                                                        Grid
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/spacing">
-                                                        Spacing
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/motion">
-                                                        Motion
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/variables">
-                                                        Variables
-                                                    </NavLink>
-                                                </li>
-                                            </ul>
-                                        )}
-                                    </div>
-                                );
-                            }}
-                        </ReactToggleActive>
-                        <ReactToggleActive>
-                            {({activeKey, toggleActive}) => {
-                                return (
-                                    <div>
-                                        <h4 className="cmds-heading-sub-title">
-                                            <button
-                                                aria-controls="copyKey"
-                                                aria-expanded={activeKey.copyKey}
-                                                onClick={toggleActive('copyKey')}
-                                                style={{color: 'currentColor'}}>
-                                                Copy
-                                            </button>
-                                        </h4>
-                                        {activeKey.copyKey && (
-                                            <ul id="copyKey">
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/voice-tone">
-                                                        Voice and tone
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/acronyms">
-                                                        Acronyms and initialisms
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/addressing-users">
-                                                        Addressing users
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/brands-companies-products">
-                                                        Brands, companies, and products
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/capitalization">
-                                                        Capitalization
-                                                    </NavLink>
-                                                </li>
-                                                <li>
+                        <h3 className="c-sidebar__heading-components">Cmds</h3>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys.foundation}
+                                ariaControls="list-foundation"
+                                onClick={this.toggleActiveKey('foundation')}>
+                                Foundation
+                            </CategoryHeading>
+                            {activeKeys.foundation && (
+                                <ul id="list-foundation" className="c-sidebar__category-list">
+                                    {foundationRoutes.map(({name, folderName}) => (
+                                        <li key={folderName}>
+                                            <NavLink
+                                                activeClassName="is-active"
+                                                className="c-sidebar__link"
+                                                exact={true}
+                                                to={folderName}>
+                                                {name}
+                                            </NavLink>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys.copy}
+                                ariaControls="list-copy"
+                                onClick={this.toggleActiveKey('copy')}>
+                                Writing
+                            </CategoryHeading>
+                            {activeKeys.copy && (
+                                <ul id="list-copy" className="c-sidebar__category-list">
+                                    {copyRoutes.map(({name, folderName}) => (
+                                        <li key={folderName}>
+                                            <NavLink
+                                                className="c-sidebar__link"
+                                                activeClassName="is-active"
+                                                to={folderName}>
+                                                {name}
+                                            </NavLink>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys.structure}
+                                ariaControls="list-structure"
+                                onClick={this.toggleActiveKey('structure')}>
+                                Structure
+                            </CategoryHeading>
+                            {activeKeys.structure && (
+                                <ul id="list-structure" className="c-sidebar__category-list">
+                                    {sortedComponents
+                                        .filter(({category}) => category === 'structure')
+                                        .map((x) => {
+                                            return (
+                                                <li key={x.folderName}>
                                                     <NavLink
+                                                        className="c-sidebar__link"
                                                         activeClassName="is-active"
-                                                        to="/currency"
-                                                    >Currency
+                                                        to={`/${x.folderName}`}>
+                                                        {x.name}
                                                     </NavLink>
                                                 </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/dates-times">
-                                                        Dates and times
+                                            );
+                                        })}
+                                </ul>
+                            )}
+                        </div>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys.forms}
+                                ariaControls="list-forms"
+                                onClick={this.toggleActiveKey('forms')}>
+                                Forms
+                            </CategoryHeading>
+                            {activeKeys.forms && (
+                                <ul id="formsKey" className="c-sidebar__category-list">
+                                    {sortedComponents
+                                        .filter(({category}) => category === 'forms')
+                                        .map((x) => {
+                                            return (
+                                                <li key={x.folderName}>
+                                                    <NavLink
+                                                        className="c-sidebar__link"
+                                                        activeClassName="is-active"
+                                                        to={`/${x.folderName}`}>
+                                                        {x.name}
                                                     </NavLink>
                                                 </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/errors">
-                                                        Errors
+                                            );
+                                        })}
+                                </ul>
+                            )}
+                        </div>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys['feedback-indicators']}
+                                ariaControls="list-feedback"
+                                onClick={this.toggleActiveKey('feedback-indicators')}>
+                                Feedback indicators
+                            </CategoryHeading>
+                            {activeKeys['feedback-indicators'] && (
+                                <ul id="list-feedback" className="c-sidebar__category-list">
+                                    {sortedComponents
+                                        .filter(({category}) => category === 'feedback-indicators')
+                                        .map((x) => {
+                                            return (
+                                                <li key={x.folderName}>
+                                                    <NavLink
+                                                        className="c-sidebar__link"
+                                                        activeClassName="is-active"
+                                                        to={`/${x.folderName}`}>
+                                                        {x.name}
                                                     </NavLink>
                                                 </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/file-extensions">
-                                                        File extensions
+                                            );
+                                        })}
+                                </ul>
+                            )}
+                        </div>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys['icons-labels']}
+                                ariaControls="list-icons-labels"
+                                onClick={this.toggleActiveKey('icons-labels')}>
+                                Icons &amp; labels
+                            </CategoryHeading>
+
+                            {activeKeys['icons-labels'] && (
+                                <ul id="list-icons-labels" className="c-sidebar__category-list">
+                                    {sortedComponents
+                                        .filter(({category}) => category === 'icons-labels')
+                                        .map((x) => {
+                                            return (
+                                                <li key={x.folderName}>
+                                                    <NavLink
+                                                        className="c-sidebar__link"
+                                                        activeClassName="is-active"
+                                                        to={`/${x.folderName}`}>
+                                                        {x.name}
                                                     </NavLink>
                                                 </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/lists">
-                                                        Lists
+                                            );
+                                        })}
+                                </ul>
+                            )}
+                        </div>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys.overlays}
+                                ariaControls="list-overlays"
+                                onClick={this.toggleActiveKey('overlays')}>
+                                Overlays
+                            </CategoryHeading>
+
+                            {activeKeys.overlays && (
+                                <ul id="list-overlays" className="c-sidebar__category-list">
+                                    {sortedComponents
+                                        .filter(({category}) => category === 'overlays')
+                                        .map((x) => {
+                                            return (
+                                                <li key={x.folderName}>
+                                                    <NavLink
+                                                        className="c-sidebar__link"
+                                                        activeClassName="is-active"
+                                                        to={`/${x.folderName}`}>
+                                                        {x.name}
                                                     </NavLink>
                                                 </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/log-in-log-out">
-                                                        Log in, log out, sign up
+                                            );
+                                        })}
+                                </ul>
+                            )}
+                        </div>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys['data-visualization']}
+                                ariaControls="list-data-visualization"
+                                onClick={this.toggleActiveKey('data-visualization')}>
+                                Data visualization
+                            </CategoryHeading>
+
+                            {activeKeys['data-visualization'] && (
+                                <ul id="list-data-visualization" className="c-sidebar__category-list">
+                                    {sortedComponents
+                                        .filter(({category}) => category === 'data-visualization')
+                                        .map((x) => {
+                                            return (
+                                                <li key={x.folderName}>
+                                                    <NavLink
+                                                        className="c-sidebar__link"
+                                                        activeClassName="is-active"
+                                                        to={`/${x.folderName}`}>
+                                                        {x.name}
                                                     </NavLink>
                                                 </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/numbers">
-                                                        Numbers
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/punctuation">
-                                                        Punctuation
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/ui-elements">
-                                                        UI elements
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/validation">
-                                                        Validation
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/words">
-                                                        Word list
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/words-phrases">
-                                                        Words and phrases to avoid
-                                                    </NavLink>
-                                                </li>
-                                            </ul>
-                                        )}
-                                    </div>
-                                );
-                            }}
-                        </ReactToggleActive>
-                        <ReactToggleActive>
-                            {({activeKey, toggleActive}) => {
-                                return (
-                                    <div>
-                                        <h4 className="cmds-heading-sub-title">
-                                            <button
-                                                aria-controls="formsKey"
-                                                aria-expanded={activeKey.formsKey}
-                                                onClick={toggleActive('formsKey')}
-                                                style={{color: 'currentColor'}}
-                                            >
-                                                Forms
-                                            </button>
-                                        </h4>
-                                        {activeKey.formsKey && (
-                                            <ul id="formsKey">
-                                                {sortedComponents.map((x, index) => {
-                                                    if (x.category === 'forms') {
-                                                        return (
-                                                            <li key={`nav-menu-${index}`}>
-                                                                <NavLink activeClassName="is-active"
-                                                                    to={`/${x.folderName}`}>
-                                                                    {x.name}
-                                                                </NavLink>
-                                                            </li>
-                                                        );
-                                                    }
-                                                })}
-                                            </ul>
-                                        )}
-                                    </div>
-                                );
-                            }}
-                        </ReactToggleActive>
-                        <ReactToggleActive>
-                            {({activeKey, toggleActive}) => {
-                                return (
-                                    <div>
-                                        <h4 className="cmds-heading-sub-title">
-                                            <button
-                                                aria-controls="dataVizKey"
-                                                aria-expanded={activeKey.dataVizKey}
-                                                onClick={toggleActive('dataVizKey')}
-                                                style={{color: 'currentColor'}}
-                                            >
-                                                Data visualization
-                                            </button>
-                                        </h4>
-                                        {activeKey.dataVizKey && (
-                                            <ul id="dataVizKey">
-                                                {sortedComponents.map((x, index) => {
-                                                    if (x.category === 'data-visualization') {
-                                                        return (
-                                                            <li key={`nav-menu-${index}`}>
-                                                                <NavLink activeClassName="is-active"
-                                                                    to={`/${x.folderName}`}>
-                                                                    {x.name}
-                                                                </NavLink>
-                                                            </li>
-                                                        );
-                                                    }
-                                                })}
-                                            </ul>
-                                        )}
-                                    </div>
-                                );
-                            }}
-                        </ReactToggleActive>
-                        <ReactToggleActive>
-                            {({activeKey, toggleActive}) => {
-                                return (
-                                    <div>
-                                        <h4 className="cmds-heading-sub-title">
-                                            <button
-                                                aria-controls="componentKey"
-                                                aria-expanded={activeKey.componentKey}
-                                                onClick={toggleActive('componentKey')}
-                                                style={{color: 'currentColor'}}
-                                            >
-                                                Components
-                                            </button>
-                                        </h4>
-                                        {activeKey.componentKey && (
-                                            <ul id="componentKey">
-                                                {sortedComponents.map((x, index) => {
-                                                    if (!x.category) {
-                                                        return (
-                                                            <li key={`nav-menu-${index}`}>
-                                                                <NavLink activeClassName="is-active"
-                                                                    to={`/${x.folderName}`}>
-                                                                    {x.name}
-                                                                </NavLink>
-                                                            </li>
-                                                        );
-                                                    }
-                                                })}
-                                            </ul>
-                                        )}
-                                    </div>
-                                );
-                            }}
-                        </ReactToggleActive>
-                        <ReactToggleActive>
-                            {({activeKey, toggleActive}) => {
-                                return (
-                                    <div>
-                                        <h4 className="cmds-heading-sub-title">
-                                            <button
-                                                aria-controls="utilityKey"
-                                                aria-expanded={activeKey.utilityKey}
-                                                onClick={toggleActive('utilityKey')}
-                                                style={{color: 'currentColor'}}
-                                            >
-                                                CSS Utilities
-                                            </button>
-                                        </h4>
-                                        {activeKey.utilityKey && (
-                                            <ul id="utilityKey">
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/visibility">
-                                                        Visibility
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/break-word">
-                                                        Break word
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/layering">
-                                                        Layering
-                                                    </NavLink>
-                                                </li>
-                                                <li>
-                                                    <NavLink activeClassName="is-active"
-                                                        to="/opacity">
-                                                        Opacity
-                                                    </NavLink>
-                                                </li>
-                                            </ul>
-                                        )}
-                                    </div>
-                                );
-                            }}
-                        </ReactToggleActive>
+                                            );
+                                        })}
+                                </ul>
+                            )}
+                        </div>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys.utilities}
+                                ariaControls="list-utilities"
+                                onClick={this.toggleActiveKey('utilities')}>
+                                CSS Utilities
+                            </CategoryHeading>
+
+                            {activeKeys.utilities && (
+                                <ul id="list-utilities" className="c-sidebar__category-list">
+                                    {utilityRoutes.map(({name, folderName}) => (
+                                        <li key={folderName}>
+                                            <NavLink
+                                                className="c-sidebar__link"
+                                                activeClassName="is-active"
+                                                to={folderName}>
+                                                {name}
+                                            </NavLink>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
                     </div>
-                </Menu>
-            </div>
-        </React.Fragment>
-    );
-};
+                </div>
+            </React.Fragment>
+        );
+    }
+}
+
+const Sidebar = withRouter(SidebarApp);
 
 export {Sidebar};

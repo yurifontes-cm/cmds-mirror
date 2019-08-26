@@ -10,8 +10,8 @@ class Lists extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Lists</h1>
@@ -26,7 +26,7 @@ class Lists extends PureComponent {
                         Parts of this standard are reproduced below.
                     </p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>
                             <strong>Ordered lists</strong> &mdash; Only use ordered lists for instructions.
                         </li>
@@ -80,7 +80,7 @@ class Lists extends PureComponent {
                     </Banner>
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large cmds-spacing--outer-4x-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">
                         Changelog

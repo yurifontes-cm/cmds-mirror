@@ -11,8 +11,8 @@ class LogInLogOut extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Log in, log out, sign up</h1>
@@ -28,12 +28,12 @@ class LogInLogOut extends PureComponent {
 
                     <hr />
 
-                    <h2 id="verb">Buttons, menu items</h2>
+                    <h2 className="doc-h2" id="verb">Buttons, menu items</h2>
                     <p>
                         If the user is performing the action, by clicking a button, menu item or otherwise, you want the verb form:
                     </p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>Log in</li>
                         <li>Log out</li>
                         <li>Sign up</li>
@@ -80,10 +80,10 @@ class LogInLogOut extends PureComponent {
 
                     <hr />
 
-                    <h2 id="noun">The page or form itself</h2>
+                    <h2 className="doc-h2" id="noun">The page or form itself</h2>
                     <p>If you&rsquo;re referring to the login page or signup form itself, you want the noun form:</p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>The login page</li>
                         <li>The signup form</li>
                     </ul>
@@ -128,7 +128,7 @@ class LogInLogOut extends PureComponent {
                     </Banner>
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large cmds-spacing--outer-4x-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>
                     <div className="c-changelog">

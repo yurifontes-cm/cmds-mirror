@@ -1,6 +1,6 @@
 {
   "name": "@cmds/button",
-  "version": "7.0.9",
+  "version": "7.1.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -21,6 +21,7 @@
   "cmds:status": "stable",
   "cmds:component": "button",
   "cmds:menuname": "Button",
+  "cmds:shortdesc": "The main button that is used as Call to Actions (CTAs) or form submit buttons.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

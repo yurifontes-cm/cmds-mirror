@@ -11,17 +11,22 @@ class Grid extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="c-section c-section--description">
-                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
-                        <div className="cmds-grid__item">
-                            <h1 className="doc-h1">Grid</h1>
+            <div className="c-content">
+                <Spacing type="outside" size="xx-large">
+                    <Spacing type="children">
+                        <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                            <div className="cmds-grid__item">
+                                <h1 className="doc-h1">Grid</h1>
+                            </div>
+                            <div className="cmds-grid__item cmds-grid--split">
+                                <Feedback componentName="Grid" />
+                            </div>
                         </div>
-                        <div className="cmds-grid__item cmds-grid--split">
-                            <Feedback componentName="Grid" />
-                        </div>
-                    </div>
-                    <p>The CMDS grid system is based on a 12-column grid.</p>
+                        <p className="doc-shortdesc">The CMDS grid system is used to lay out UI on a page or on parts of a page. It is based on a 12-column grid, but there is also an option for a fluid grid. Different sized gutters can be applied on both the horizontal and vertical axis.</p>
+                    </Spacing>
+                </Spacing>
+
+                <div className="doc-description">
                     <p>By default the grid columns are of fixed size (i.e. columns set to pixel values). <code>cmds-grid-&lt;number&gt;</code> is assigned to each grid item, where the number represents a fraction of the 12-column grid.</p>
                     <p>When not using all of the available space, <code>cmds-grid--split</code> will push the content to the opposite end of the x-axis, leaving a gap and “splitting” the grid.</p>
                     <p>Nested grids can be created by adding a new grid directly inside of a grid item.</p>
@@ -139,7 +144,7 @@ class Grid extends PureComponent {
                     </CodeBlockExample>
                 </div>
 
-                <div className="c-section c-section--description">
+                <div className="doc-description">
                     <h2 className="doc-h2">Fluid grid</h2>
                     <p>To get a fluid and fractional grid that fills your container, use the <code>cmds-grid--fluid</code> class modifier. Use <code>cmds-grid--wrap</code> to allow the items to wrap.</p>
                     <p>All direct children in a fluid grid container must have the class <code>cmds-grid__item</code>. This should behave as the outermost wrapper of the content of that grid item: you must separate layout from content.</p>
@@ -248,7 +253,7 @@ class Grid extends PureComponent {
                     </CodeBlockExample>
                 </div>
 
-                <div className="c-section c-section--description">
+                <div className="doc-description">
                     <h2 className="doc-h2">Grid gutters</h2>
                     <p>Adding a vertical or horizontal gutter to your grid can be done by adding <code>cmds-grid--gutter-&lt;direction&gt;-&lt;size&gt;</code> to your grid (<code>cmds-grid</code>).</p>
                     <p>Replace <code>&lt;direction&gt;-&lt;size&gt;</code> with one of the following options:</p>
@@ -686,7 +691,7 @@ class Grid extends PureComponent {
                     <div className="c-section">
                         <h3 className="doc-h3">Base</h3>
                     </div>
-                    <div className="doc-o-container doc-o-container--wider">
+                    <div>
                         <table className="doc-c-table">
                             <tbody>
                                 <tr>
@@ -710,7 +715,7 @@ class Grid extends PureComponent {
                     <div className="c-section">
                         <h3 className="doc-h3">Modifiers</h3>
                     </div>
-                    <div className="doc-o-container doc-o-container--wider">
+                    <div>
                         <table className="doc-c-table">
                             <tbody>
                                 <tr>

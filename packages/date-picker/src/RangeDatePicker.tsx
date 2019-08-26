@@ -46,9 +46,6 @@ interface DateChangeEvent {
     startDate: object;
 }
 
-/**
- * A Datepicker allows a user to select a single date and time, or range of dates and times.
- */
 class RangeDatePicker extends PureComponent<Props, State> {
     static propTypes = {
         /**

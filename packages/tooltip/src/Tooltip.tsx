@@ -63,9 +63,6 @@ interface Props {
 }
 
 /**
- * A tooltip is a type of popup that provides descriptive or advisory text, for example, a “hint” or “tip”, to a piece of text or a button.
- * By default, it is controlled by CSS on hover.
- *
  * ### Usage
  *
  * Tooltip content should only be about one line in length. Avoid using a new line to insert the component, as this will remove the

@@ -6,8 +6,8 @@ class AcronymsInitialisms extends PureComponent {
 
     render() {
         return (
-            <div className="doc-o-content">
-                <div className="doc-o-container c-section--description">
+            <div className="c-content">
+                <div className="doc-description">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Acronyms and initialisms</h1>
@@ -52,7 +52,7 @@ class AcronymsInitialisms extends PureComponent {
                         If the acronym or initialism begins with a vowel, whether you prefix it with <em>a</em> or <em>an</em> depends on pronunciation.
                     </p>
 
-                    <ul className="doc-margin-paragraph">
+                    <ul>
                         <li>An ESP</li>
                         <li>An IP</li>
                         <li>A URL</li>
@@ -60,7 +60,7 @@ class AcronymsInitialisms extends PureComponent {
 
                 </div>
 
-                <div className="c-section c-section--changelog cmds-spacing--auto-large cmds-spacing--outer-4x-large">
+                <div className="doc-changelog cmds-spacing--auto-large cmds-spacing--inside-vertical-base">
                     <h2 className="cmds-heading-headline--large"
                         id="changelog">Changelog</h2>
                     <div className="c-changelog">

@@ -159,39 +159,39 @@ module.exports = function(env = 'dev') {
             new MiniCssExtractPlugin({
                 filename: 'cmds-website.css',
             }),
-            new workboxPlugin.GenerateSW({
-                clientsClaim: true,
-                include: [/\.html$/, /\.js$/],
-                runtimeCaching: [
-                    {
-                        handler: 'cacheFirst',
-                        urlPattern: /\.(?:png|jpg|jpeg|svg)$/,
-                        options: {
-                            expiration: {
-                                maxEntries: 60,
-                                maxAgeSeconds: 30 * 24 * 60 * 60, // 30 Days
-                            },
-                            cacheName: 'cmds-images',
-                        },
-                    },
-                    {
-                        handler: 'staleWhileRevalidate',
-                        urlPattern: /\.(?:js|css)$/,
-                        options: {
-                            cacheName: 'cmds-static-resources',
-                        },
-                    },
-                    {
-                        handler: 'cacheFirst',
-                        urlPattern: /vendors.+.js$/,
-                        options: {
-                            cacheName: 'cmds-vendors-cache',
-                        },
-                    },
-                ],
-                skipWaiting: true,
-                swDest: `${SW_NAME}.js`,
-            }),
+            // new workboxPlugin.GenerateSW({
+            //     clientsClaim: true,
+            //     include: [/\.html$/, /\.js$/],
+            //     runtimeCaching: [
+            //         {
+            //             handler: 'cacheFirst',
+            //             urlPattern: /\.(?:png|jpg|jpeg|svg)$/,
+            //             options: {
+            //                 expiration: {
+            //                     maxEntries: 60,
+            //                     maxAgeSeconds: 30 * 24 * 60 * 60, // 30 Days
+            //                 },
+            //                 cacheName: 'cmds-images',
+            //             },
+            //         },
+            //         {
+            //             handler: 'staleWhileRevalidate',
+            //             urlPattern: /\.(?:js|css)$/,
+            //             options: {
+            //                 cacheName: 'cmds-static-resources',
+            //             },
+            //         },
+            //         {
+            //             handler: 'cacheFirst',
+            //             urlPattern: /vendors.+.js$/,
+            //             options: {
+            //                 cacheName: 'cmds-vendors-cache',
+            //             },
+            //         },
+            //     ],
+            //     skipWaiting: true,
+            //     swDest: `${SW_NAME}.js`,
+            // }),
         ],
 
         performance: {

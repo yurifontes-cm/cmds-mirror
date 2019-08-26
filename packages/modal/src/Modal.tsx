@@ -29,10 +29,6 @@ interface Props {
     width?: number;
 }
 
-/**
- * A secondary window with information that catches the attention of the user and temporarily covers the content of the page,
- * but is still within the context of the task.
- */
 class Modal extends PureComponent<Props> {
     static propTypes = {
         /** Adds button or text in the footer with its func. */
@@ -148,16 +144,19 @@ class Modal extends PureComponent<Props> {
                     style={modalStyle}
                     tabIndex={0}
                 >
-                    <header className="cmds-modal__header">
-                        {heading && <h1 className="cmds-modal__heading">{heading}</h1>}
-                        {closeButton && (
-                            <button className="cmds-modal__close" onClick={onClose}>
-                                <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24">
-                                    <path d={closeSVGPath} fill="currentColor" />
-                                </svg>
-                            </button>
-                        )}
-                    </header>
+                    {closeButton && (
+                        <button className="cmds-modal__close" onClick={onClose}>
+                            <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24">
+                                <path d={closeSVGPath} fill="currentColor" />
+                            </svg>
+                        </button>
+                    )}
+
+                    {heading && (
+                        <header className="cmds-modal__header">
+                            <h1 className="cmds-modal__heading">{heading}</h1>
+                        </header>
+                    )}
 
                     <div
                         className="cmds-modal__content"

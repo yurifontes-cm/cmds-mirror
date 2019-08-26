@@ -1,3 +1,12 @@
+#### 3.0.1 (23 Aug 2019)
+* Fix: Remove highlight color from inactive tab titles.
+
+#### 3.0.0 (21 Aug 2019)
+* Change: Remove padding bottom on the tabs panel
+
+#### 2.0.0 (20 Aug 2019)
+* Change: by default tabs will now be a dark grey, it now takes an appearance and that appearance will give it a dark or bright (blue) appearance.
+
 #### 1.0.3 (12 Mar 2019)
 * Update: Remove redundant `isActive` prop.
 

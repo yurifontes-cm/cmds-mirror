@@ -8,10 +8,6 @@ interface Props {
     className?: string;
 }
 
-/**
- * The lozenge is a component that highlights an item’s status.
- */
-
 class Lozenge extends PureComponent<Props> {
     static propTypes = {
         /**
