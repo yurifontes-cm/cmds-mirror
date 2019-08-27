@@ -101,40 +101,42 @@ class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElemen
                     [`cmds-choice--panel`]: panelAppearance,
                     [`cmds-choice--${appearanceType}`]: appearanceType,
                 })}>
-                <input
-                    {...inputProps}
-                    aria-label={heading ? heading : label}
-                    className={classNames({
-                        'cmds-choice-input': true,
-                        'cmds-choice-input--checkbox': type === 'checkbox' && !panelAppearance,
-                        'cmds-g-visuallyhidden': panelAppearance,
-                        'is-disabled': disabled,
-                        [`qa-input-${id}`]: true,
-                    })}
-                    disabled={disabled}
-                    id={id}
-                    name={name}
-                    type={type}
-                />
-                {panelAppearance ? (
-                    <React.Fragment>
-                        <label className="cmds-choice-label" htmlFor={id}>
-                            <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>
-                            {heading && label && <p className="cmds-choice-description">{label}</p>}
-                        </label>
-                        <CheckIcon className="cmds-choice-icon" size="16" />
-                    </React.Fragment>
-                ) : (
-                    <label
+                <div className="cmds-choice__inner">
+                    <input
+                        {...inputProps}
+                        aria-label={heading ? heading : label}
                         className={classNames({
-                            'cmds-choice-label cmds-g-break-word': true,
-                            'cmds-g-visuallyhidden': hideLabel,
+                            'cmds-choice-input': true,
+                            [`cmds-choice-input--${type}`]: !panelAppearance,
+                            'cmds-g-visuallyhidden': panelAppearance,
+                            'is-disabled': disabled,
+                            [`qa-input-${id}`]: true,
                         })}
-                        htmlFor={id}
-                    >
-                        {label}
-                    </label>
-                )}
+                        disabled={disabled}
+                        id={id}
+                        name={name}
+                        type={type}
+                    />
+                    {panelAppearance ? (
+                        <React.Fragment>
+                            <label className="cmds-choice-label" htmlFor={id}>
+                                <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>
+                                {heading && label && <p className="cmds-choice-description">{label}</p>}
+                            </label>
+                            <CheckIcon className="cmds-choice-icon" size="16" />
+                        </React.Fragment>
+                    ) : (
+                        <label
+                            className={classNames({
+                                'cmds-choice-label cmds-g-break-word': true,
+                                'cmds-g-visuallyhidden': hideLabel,
+                            })}
+                            htmlFor={id}
+                        >
+                            {label}
+                        </label>
+                    )}
+                </div>
             </div>
         );
     }

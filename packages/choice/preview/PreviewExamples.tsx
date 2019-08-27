@@ -5,6 +5,8 @@ import uuid from 'uuid';
 import styled from 'styled-components';
 import {Spacing} from '@cmds/spacing';
 
+import '@cm-utils/polyfills';
+
 const StoryOuter = styled.div`
     margin: 50px auto;
     width: 75%;
@@ -211,14 +213,14 @@ const examples = [
                             checked={checked === '3'}
                             onChange={toggleRadio('3')}
                             id="songs-pre-selected_3"
-                            label="Lightning Crashes 🌩"
+                            label="Lightning Crashes 🌩 green eggs and ham green eggs and ham green eggs and ham green eggs and ham green eggs and ham green eggs and ham green eggs and ham "
                             name="songs-pre-selected"
                         />
                         <Choice
                             checked={checked === '4'}
                             onChange={toggleRadio('4')}
                             id="songs-pre-selected_4"
-                            label="The Ballad of John and Yoko 🎶"
+                            label="The Ballad of John and Yoko 🎶 ur life one night ur life one night ur life one night ur life one night ur life one night ur life one night"
                             name="songs-pre-selected"
                         />
                     </form>
