@@ -16,6 +16,7 @@
 .cmds-choice__inner {
     align-items: flex-start;
     display: flex;
+    position: relative;
 }
 
 /**
@@ -31,9 +32,9 @@
     height: rem($cmds-g-font-size); // [1]
     width: rem($cmds-g-font-size); // [1]
 
-    &:disabled {
-        opacity: $cmds-g-opacity-disabled;
-    }
+    // &:disabled {
+    //     opacity: $cmds-g-opacity-disabled;
+    // }
 }
 
 .cmds-choice--none .cmds-choice-input {
@@ -77,6 +78,66 @@
 
 /**
  * Choice
+ * type: radio
+ * appearance: none
+ *
+ * This will appear in any modern browser that supports @supports, so this will not show in IE11.
+ *
+ * 1. Allows the original input to still be clicked.
+ */
+
+@supports (-webkit-appearance: none) {
+    .cmds-choice-styled-radio {
+        align-items: center;
+        border-radius: 50%;
+        border: 1px solid $cmds-g-color-medium-grey;
+        display: flex;
+        flex: 0 0 auto;
+        height: rem($cmds-g-space-small);
+        justify-content: center;
+        position: absolute;
+        top: rem(3);
+        transition: background 200ms ease 0s,
+                    box-shadow 150ms ease-out 0s;
+        width: rem($cmds-g-space-small);
+    }
+
+    .cmds-choice-styled-radio__inner {
+        background-color: $cmds-g-color-white;
+        border-radius: 50%;
+        height: rem(6);
+        opacity: 0;
+        transition: opacity 200ms ease 0s;
+        width: rem(6);
+    }
+
+    .cmds-choice-input--radio {
+        opacity: 0;
+        z-index: 1; // [1]
+    }
+
+    .cmds-choice-input--radio:checked {
+        & + .cmds-choice-styled-radio {
+            background: $cmds-g-color-blue-400;
+            border-color: $cmds-g-color-blue-400;
+        }
+
+        & + .cmds-choice-styled-radio .cmds-choice-styled-radio__inner {
+            opacity: 1;
+        }
+    }
+
+    .cmds-choice-input--radio:disabled + .cmds-choice-styled-radio {
+        opacity: $cmds-g-opacity-disabled;
+    }
+
+    .cmds-choice__inner:hover .cmds-choice-input--radio:not(:checked):not(:disabled) + .cmds-choice-styled-radio {
+        box-shadow: rgb(240, 240, 240) 0 0 0 rem(6);
+    }
+}
+
+/**
+ * Choice
  * type: radio and checkbox
  * appearance: panel
  */
@@ -84,10 +145,6 @@
 .cmds-choice--panel {
     display: flex;
     position: relative;
-    width: 100%;
-}
-
-.cmds-choice--panel .cmds-choice__inner {
     width: 100%;
 }
 
@@ -99,6 +156,7 @@
     display: block;
     padding: 23px 32px;
     transition: border-color $cmds-g-transition-base $cmds-g-transition-ease;
+    width: 100%;
 
     &::after {
         content: '';
@@ -152,15 +210,6 @@
     right: auto;
     top: 50%;
     transform: translateY(-50%);
-}
-
-/**
- * Choice
- * type: radio
- */
-
-.cmds-choice-input--radio {
-
 }
 
 /**
