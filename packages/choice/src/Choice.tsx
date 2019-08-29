@@ -101,23 +101,20 @@ class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElemen
                     [`cmds-choice--panel`]: panelAppearance,
                     [`cmds-choice--${appearanceType}`]: appearanceType,
                 })}>
-                <input
-                    {...inputProps}
-                    aria-label={heading ? heading : label}
-                    className={classNames({
-                        'cmds-choice-input': true,
-                        'cmds-choice-input--checkbox': type === 'checkbox' && !panelAppearance,
-                        'cmds-g-visuallyhidden': panelAppearance,
-                        'is-disabled': disabled,
-                        [`qa-input-${id}`]: true,
-                    })}
-                    disabled={disabled}
-                    id={id}
-                    name={name}
-                    type={type}
-                />
                 {panelAppearance ? (
                     <React.Fragment>
+                        <input
+                            {...inputProps}
+                            aria-label={heading ? heading : label}
+                            className={classNames({
+                                'is-disabled': disabled,
+                                [`qa-input-${id}`]: true,
+                            }, 'cmds-choice-input cmds-g-visuallyhidden')}
+                            disabled={disabled}
+                            id={id}
+                            name={name}
+                            type={type}
+                        />
                         <label className="cmds-choice-label" htmlFor={id}>
                             <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>
                             {heading && label && <p className="cmds-choice-description">{label}</p>}
@@ -125,15 +122,38 @@ class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElemen
                         <CheckIcon className="cmds-choice-icon" size="16" />
                     </React.Fragment>
                 ) : (
-                    <label
-                        className={classNames({
-                            'cmds-choice-label cmds-g-break-word': true,
-                            'cmds-g-visuallyhidden': hideLabel,
-                        })}
-                        htmlFor={id}
-                    >
-                        {label}
-                    </label>
+                    <div className="cmds-choice__inner">
+                        <input
+                            {...inputProps}
+                            aria-label={heading ? heading : label}
+                            className={classNames({
+                                'cmds-choice-input': true,
+                                [`cmds-choice-input--${type}`]: true,
+                                'is-disabled': disabled,
+                                [`qa-input-${id}`]: true,
+                            })}
+                            disabled={disabled}
+                            id={id}
+                            name={name}
+                            type={type}
+                        />
+                        <div
+                            className={classNames({
+                                'cmds-choice-styled': true,
+                                [`cmds-choice-styled--${type}`]: true,
+                            })}
+                        >
+                            <div className="cmds-choice-styled__inner" />
+                        </div>
+                        <label
+                            className={classNames({
+                                'cmds-g-visuallyhidden': hideLabel,
+                            },'cmds-choice-label cmds-g-break-word')}
+                            htmlFor={id}
+                        >
+                            {label}
+                        </label>
+                    </div>
                 )}
             </div>
         );

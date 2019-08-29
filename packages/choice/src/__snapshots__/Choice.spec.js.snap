@@ -14,20 +14,31 @@ exports[`Choice should render a group of radio buttons 1`] = `
     <div
       className="cmds-choice cmds-choice--none"
     >
-      <input
-        aria-label="Island in the Sun 🌴"
-        className="cmds-choice-input qa-input-songs_1"
-        disabled={false}
-        id="songs_1"
-        name="songs"
-        type="radio"
-      />
-      <label
-        className="cmds-choice-label cmds-g-break-word"
-        htmlFor="songs_1"
+      <div
+        className="cmds-choice__inner"
       >
-        Island in the Sun 🌴
-      </label>
+        <input
+          aria-label="Island in the Sun 🌴"
+          className="cmds-choice-input cmds-choice-input--radio qa-input-songs_1"
+          disabled={false}
+          id="songs_1"
+          name="songs"
+          type="radio"
+        />
+        <div
+          className="cmds-choice-styled cmds-choice-styled--radio"
+        >
+          <div
+            className="cmds-choice-styled__inner"
+          />
+        </div>
+        <label
+          className="cmds-choice-label cmds-g-break-word"
+          htmlFor="songs_1"
+        >
+          Island in the Sun 🌴
+        </label>
+      </div>
     </div>
   </Choice>
   <Choice
@@ -42,20 +53,31 @@ exports[`Choice should render a group of radio buttons 1`] = `
     <div
       className="cmds-choice cmds-choice--none"
     >
-      <input
-        aria-label="Video Killed the Radio Star 📼"
-        className="cmds-choice-input qa-input-songs_2"
-        disabled={false}
-        id="songs_2"
-        name="songs"
-        type="radio"
-      />
-      <label
-        className="cmds-choice-label cmds-g-break-word"
-        htmlFor="songs_2"
+      <div
+        className="cmds-choice__inner"
       >
-        Video Killed the Radio Star 📼
-      </label>
+        <input
+          aria-label="Video Killed the Radio Star 📼"
+          className="cmds-choice-input cmds-choice-input--radio qa-input-songs_2"
+          disabled={false}
+          id="songs_2"
+          name="songs"
+          type="radio"
+        />
+        <div
+          className="cmds-choice-styled cmds-choice-styled--radio"
+        >
+          <div
+            className="cmds-choice-styled__inner"
+          />
+        </div>
+        <label
+          className="cmds-choice-label cmds-g-break-word"
+          htmlFor="songs_2"
+        >
+          Video Killed the Radio Star 📼
+        </label>
+      </div>
     </div>
   </Choice>
   <Choice
@@ -70,20 +92,31 @@ exports[`Choice should render a group of radio buttons 1`] = `
     <div
       className="cmds-choice cmds-choice--none"
     >
-      <input
-        aria-label="Lightning Crashes 🌩"
-        className="cmds-choice-input qa-input-songs_3"
-        disabled={false}
-        id="songs_3"
-        name="songs"
-        type="radio"
-      />
-      <label
-        className="cmds-choice-label cmds-g-break-word"
-        htmlFor="songs_3"
+      <div
+        className="cmds-choice__inner"
       >
-        Lightning Crashes 🌩
-      </label>
+        <input
+          aria-label="Lightning Crashes 🌩"
+          className="cmds-choice-input cmds-choice-input--radio qa-input-songs_3"
+          disabled={false}
+          id="songs_3"
+          name="songs"
+          type="radio"
+        />
+        <div
+          className="cmds-choice-styled cmds-choice-styled--radio"
+        >
+          <div
+            className="cmds-choice-styled__inner"
+          />
+        </div>
+        <label
+          className="cmds-choice-label cmds-g-break-word"
+          htmlFor="songs_3"
+        >
+          Lightning Crashes 🌩
+        </label>
+      </div>
     </div>
   </Choice>
   <Choice
@@ -98,20 +131,31 @@ exports[`Choice should render a group of radio buttons 1`] = `
     <div
       className="cmds-choice cmds-choice--none"
     >
-      <input
-        aria-label="The Ballad of John and Yoko 🎶"
-        className="cmds-choice-input qa-input-songs_4"
-        disabled={false}
-        id="songs_4"
-        name="songs"
-        type="radio"
-      />
-      <label
-        className="cmds-choice-label cmds-g-break-word"
-        htmlFor="songs_4"
+      <div
+        className="cmds-choice__inner"
       >
-        The Ballad of John and Yoko 🎶
-      </label>
+        <input
+          aria-label="The Ballad of John and Yoko 🎶"
+          className="cmds-choice-input cmds-choice-input--radio qa-input-songs_4"
+          disabled={false}
+          id="songs_4"
+          name="songs"
+          type="radio"
+        />
+        <div
+          className="cmds-choice-styled cmds-choice-styled--radio"
+        >
+          <div
+            className="cmds-choice-styled__inner"
+          />
+        </div>
+        <label
+          className="cmds-choice-label cmds-g-break-word"
+          htmlFor="songs_4"
+        >
+          The Ballad of John and Yoko 🎶
+        </label>
+      </div>
     </div>
   </Choice>
 </form>
@@ -128,18 +172,29 @@ exports[`ChoiceGroup should render 1`] = `
       <div
         className="cmds-choice cmds-choice--none"
       >
-        <input
-          checked={true}
-          className="cmds-choice-input"
-          id="test-1-tip"
-          key="test-1-tip"
-          onChange={[Function]}
-          type="checkbox"
-        />
-        <label
-          className="cmds-choice-label cmds-g-break-word"
-          htmlFor="test-1-tip"
-        />
+        <div
+          className="cmds-choice__inner"
+        >
+          <input
+            checked={true}
+            className="cmds-choice-input"
+            id="test-1-tip"
+            key="test-1-tip"
+            onChange={[Function]}
+            type="checkbox"
+          />
+          <div
+            className="is-indeterminate cmds-choice-styled cmds-choice-styled--checkbox"
+          >
+            <div
+              className="cmds-choice-styled__inner cmds-choice-styled-checkbox__inner"
+            />
+          </div>
+          <label
+            className="cmds-choice-label cmds-g-break-word"
+            htmlFor="test-1-tip"
+          />
+        </div>
       </div>
       <ul
         className="cmds-choice-group-child-list"
@@ -161,22 +216,33 @@ exports[`ChoiceGroup should render 1`] = `
             <div
               className="cmds-choice cmds-choice--none"
             >
-              <input
-                aria-label="food"
-                checked={true}
-                className="cmds-choice-input cmds-choice-input--checkbox qa-input-child1"
-                disabled={false}
-                id="child1"
-                name="child1-list"
-                onChange={[Function]}
-                type="checkbox"
-              />
-              <label
-                className="cmds-choice-label cmds-g-break-word"
-                htmlFor="child1"
+              <div
+                className="cmds-choice__inner"
               >
-                food
-              </label>
+                <input
+                  aria-label="food"
+                  checked={true}
+                  className="cmds-choice-input cmds-choice-input--checkbox qa-input-child1"
+                  disabled={false}
+                  id="child1"
+                  name="child1-list"
+                  onChange={[Function]}
+                  type="checkbox"
+                />
+                <div
+                  className="cmds-choice-styled cmds-choice-styled--checkbox"
+                >
+                  <div
+                    className="cmds-choice-styled__inner"
+                  />
+                </div>
+                <label
+                  className="cmds-choice-label cmds-g-break-word"
+                  htmlFor="child1"
+                >
+                  food
+                </label>
+              </div>
             </div>
           </Choice>
         </li>
@@ -197,22 +263,33 @@ exports[`ChoiceGroup should render 1`] = `
             <div
               className="cmds-choice cmds-choice--none"
             >
-              <input
-                aria-label="drinks"
-                checked={true}
-                className="cmds-choice-input cmds-choice-input--checkbox qa-input-child2"
-                disabled={false}
-                id="child2"
-                name="child2-list"
-                onChange={[Function]}
-                type="checkbox"
-              />
-              <label
-                className="cmds-choice-label cmds-g-break-word"
-                htmlFor="child2"
+              <div
+                className="cmds-choice__inner"
               >
-                drinks
-              </label>
+                <input
+                  aria-label="drinks"
+                  checked={true}
+                  className="cmds-choice-input cmds-choice-input--checkbox qa-input-child2"
+                  disabled={false}
+                  id="child2"
+                  name="child2-list"
+                  onChange={[Function]}
+                  type="checkbox"
+                />
+                <div
+                  className="cmds-choice-styled cmds-choice-styled--checkbox"
+                >
+                  <div
+                    className="cmds-choice-styled__inner"
+                  />
+                </div>
+                <label
+                  className="cmds-choice-label cmds-g-break-word"
+                  htmlFor="child2"
+                >
+                  drinks
+                </label>
+              </div>
             </div>
           </Choice>
         </li>
@@ -233,22 +310,33 @@ exports[`ChoiceGroup should render 1`] = `
             <div
               className="cmds-choice cmds-choice--none"
             >
-              <input
-                aria-label="dessert"
-                checked={false}
-                className="cmds-choice-input cmds-choice-input--checkbox qa-input-child3"
-                disabled={false}
-                id="child3"
-                name="child3-list"
-                onChange={[Function]}
-                type="checkbox"
-              />
-              <label
-                className="cmds-choice-label cmds-g-break-word"
-                htmlFor="child3"
+              <div
+                className="cmds-choice__inner"
               >
-                dessert
-              </label>
+                <input
+                  aria-label="dessert"
+                  checked={false}
+                  className="cmds-choice-input cmds-choice-input--checkbox qa-input-child3"
+                  disabled={false}
+                  id="child3"
+                  name="child3-list"
+                  onChange={[Function]}
+                  type="checkbox"
+                />
+                <div
+                  className="cmds-choice-styled cmds-choice-styled--checkbox"
+                >
+                  <div
+                    className="cmds-choice-styled__inner"
+                  />
+                </div>
+                <label
+                  className="cmds-choice-label cmds-g-break-word"
+                  htmlFor="child3"
+                >
+                  dessert
+                </label>
+              </div>
             </div>
           </Choice>
         </li>
@@ -269,22 +357,33 @@ exports[`ChoiceGroup should render 1`] = `
             <div
               className="cmds-choice cmds-choice--none"
             >
-              <input
-                aria-label="food"
-                checked={true}
-                className="cmds-choice-input cmds-choice-input--checkbox qa-input-child4"
-                disabled={false}
-                id="child4"
-                name="child4-list"
-                onChange={[Function]}
-                type="checkbox"
-              />
-              <label
-                className="cmds-choice-label cmds-g-break-word"
-                htmlFor="child4"
+              <div
+                className="cmds-choice__inner"
               >
-                food
-              </label>
+                <input
+                  aria-label="food"
+                  checked={true}
+                  className="cmds-choice-input cmds-choice-input--checkbox qa-input-child4"
+                  disabled={false}
+                  id="child4"
+                  name="child4-list"
+                  onChange={[Function]}
+                  type="checkbox"
+                />
+                <div
+                  className="cmds-choice-styled cmds-choice-styled--checkbox"
+                >
+                  <div
+                    className="cmds-choice-styled__inner"
+                  />
+                </div>
+                <label
+                  className="cmds-choice-label cmds-g-break-word"
+                  htmlFor="child4"
+                >
+                  food
+                </label>
+              </div>
             </div>
           </Choice>
         </li>
@@ -305,22 +404,33 @@ exports[`ChoiceGroup should render 1`] = `
             <div
               className="cmds-choice cmds-choice--none"
             >
-              <input
-                aria-label="drinks"
-                checked={true}
-                className="cmds-choice-input cmds-choice-input--checkbox qa-input-child5"
-                disabled={false}
-                id="child5"
-                name="child5-list"
-                onChange={[Function]}
-                type="checkbox"
-              />
-              <label
-                className="cmds-choice-label cmds-g-break-word"
-                htmlFor="child5"
+              <div
+                className="cmds-choice__inner"
               >
-                drinks
-              </label>
+                <input
+                  aria-label="drinks"
+                  checked={true}
+                  className="cmds-choice-input cmds-choice-input--checkbox qa-input-child5"
+                  disabled={false}
+                  id="child5"
+                  name="child5-list"
+                  onChange={[Function]}
+                  type="checkbox"
+                />
+                <div
+                  className="cmds-choice-styled cmds-choice-styled--checkbox"
+                >
+                  <div
+                    className="cmds-choice-styled__inner"
+                  />
+                </div>
+                <label
+                  className="cmds-choice-label cmds-g-break-word"
+                  htmlFor="child5"
+                >
+                  drinks
+                </label>
+              </div>
             </div>
           </Choice>
         </li>
@@ -341,22 +451,33 @@ exports[`ChoiceGroup should render 1`] = `
             <div
               className="cmds-choice cmds-choice--none"
             >
-              <input
-                aria-label="dessert"
-                checked={false}
-                className="cmds-choice-input cmds-choice-input--checkbox qa-input-child6"
-                disabled={false}
-                id="child6"
-                name="child6-list"
-                onChange={[Function]}
-                type="checkbox"
-              />
-              <label
-                className="cmds-choice-label cmds-g-break-word"
-                htmlFor="child6"
+              <div
+                className="cmds-choice__inner"
               >
-                dessert
-              </label>
+                <input
+                  aria-label="dessert"
+                  checked={false}
+                  className="cmds-choice-input cmds-choice-input--checkbox qa-input-child6"
+                  disabled={false}
+                  id="child6"
+                  name="child6-list"
+                  onChange={[Function]}
+                  type="checkbox"
+                />
+                <div
+                  className="cmds-choice-styled cmds-choice-styled--checkbox"
+                >
+                  <div
+                    className="cmds-choice-styled__inner"
+                  />
+                </div>
+                <label
+                  className="cmds-choice-label cmds-g-break-word"
+                  htmlFor="child6"
+                >
+                  dessert
+                </label>
+              </div>
             </div>
           </Choice>
         </li>
