@@ -1,7 +1,9 @@
 @import '@cmds/css-internal/index';
-// html{font-size: 30px;}
+
 /**
  * Choice
+ *
+ * 1. Allows any whitespace in the list appearance to form part of the label target.
  */
 
 .cmds-choice {
@@ -14,32 +16,28 @@
 }
 
 .cmds-choice__inner {
-    align-items: flex-start;
+    // align-items: flex-start;
     display: flex;
     position: relative;
+    width: 100%; // [1]
 }
 
 /**
  * type: checkbox and radio
  *
- * 1. Set height to normalise across different browsers (so it doesn’t appear blurry).
- * 2. Nudge down the control a bit to get it vertically aligned with its label
+ * 1. Nudge down the control a bit to get it vertically aligned with its label
  *    due to the label’s line height.
  */
 
 .cmds-choice-input {
     flex: 0 0 auto;
-    height: rem($cmds-g-font-size); // [1]
-    width: rem($cmds-g-font-size); // [1]
-
-    // &:disabled {
-    //     opacity: $cmds-g-opacity-disabled;
-    // }
+    height: rem($cmds-g-font-size);
+    width: rem($cmds-g-font-size);
 }
 
 .cmds-choice--none .cmds-choice-input {
-    position: relative; // [2]
-    top: rem(3); // [2]
+    position: relative; // [1]
+    top: rem(3); // [1]
 }
 
 .cmds-choice-label {
@@ -77,8 +75,8 @@
 }
 
 /**
- * Choice
- * type: radio
+ * Choice custom style
+ * type: radio and checkbox
  * appearance: none
  *
  * This will appear in any modern browser that supports @supports, so this will not show in IE11.
@@ -87,22 +85,56 @@
  */
 
 @supports (-webkit-appearance: none) {
-    .cmds-choice-styled-radio {
+    .cmds-choice-input {
+        opacity: 0;
+        z-index: 1; // [1]
+    }
+
+    .cmds-choice-styled {
         align-items: center;
-        border-radius: 50%;
         border: 1px solid $cmds-g-color-medium-grey;
         display: flex;
-        flex: 0 0 auto;
         height: rem($cmds-g-space-small);
         justify-content: center;
         position: absolute;
-        top: rem(3);
         transition: background 200ms ease 0s,
                     box-shadow 150ms ease-out 0s;
         width: rem($cmds-g-space-small);
     }
 
-    .cmds-choice-styled-radio__inner {
+    .cmds-choice-input:checked {
+        & + .cmds-choice-styled {
+            background: $cmds-g-color-blue-400;
+            border-color: $cmds-g-color-blue-400;
+        }
+
+        & + .cmds-choice-styled .cmds-choice-styled__inner {
+            opacity: 1;
+        }
+    }
+
+    .cmds-choice-input:disabled + .cmds-choice-styled {
+        opacity: $cmds-g-opacity-disabled;
+    }
+
+    .cmds-choice__inner:hover .cmds-choice-input:not(:checked):not(:disabled) + .cmds-choice-styled {
+        box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
+    }
+}
+
+/**
+ * Choice custom style
+ * type: radio
+ * appearance: none
+ */
+
+@supports (-webkit-appearance: none) {
+    .cmds-choice-styled--radio {
+        border-radius: 50%;
+        top: rem(3);
+    }
+
+    .cmds-choice-styled--radio .cmds-choice-styled__inner {
         background-color: $cmds-g-color-white;
         border-radius: 50%;
         height: rem(6);
@@ -110,29 +142,36 @@
         transition: opacity 200ms ease 0s;
         width: rem(6);
     }
+}
 
-    .cmds-choice-input--radio {
-        opacity: 0;
-        z-index: 1; // [1]
+/**
+ * Choice custom style
+ * type: checkbox
+ * appearance: none
+ */
+
+@supports (-webkit-appearance: none) {
+    .cmds-choice-styled--checkbox {
+        border-radius: rem(2);
     }
 
-    .cmds-choice-input--radio:checked {
-        & + .cmds-choice-styled-radio {
-            background: $cmds-g-color-blue-400;
-            border-color: $cmds-g-color-blue-400;
-        }
-
-        & + .cmds-choice-styled-radio .cmds-choice-styled-radio__inner {
-            opacity: 1;
-        }
+    .cmds-choice--none .cmds-choice-styled--checkbox {
+        top: rem(3);
     }
 
-    .cmds-choice-input--radio:disabled + .cmds-choice-styled-radio {
-        opacity: $cmds-g-opacity-disabled;
+    .cmds-choice--list .cmds-choice-styled--checkbox {
+        top: rem(19);
     }
 
-    .cmds-choice__inner:hover .cmds-choice-input--radio:not(:checked):not(:disabled) + .cmds-choice-styled-radio {
-        box-shadow: rgb(240, 240, 240) 0 0 0 rem(6);
+    .cmds-choice-styled--checkbox .cmds-choice-styled__inner {
+        border: 2px solid $cmds-g-color-white;
+        border-right: none;
+        border-top: none;
+        height: rem(6);
+        position: absolute;
+        top: rem(3);
+        transform: rotate(-50deg);
+        width: rem(10);
     }
 }
 

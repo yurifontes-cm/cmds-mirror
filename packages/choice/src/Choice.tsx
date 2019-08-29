@@ -139,11 +139,13 @@ class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElemen
                         />
                         <div
                             className={classNames({
-                                [`cmds-choice-styled-${type}`]: true,
+                                'cmds-choice-styled': true,
+                                [`cmds-choice-styled--${type}`]: true,
                             })}
                         >
                             <div
                                 className={classNames({
+                                    'cmds-choice-styled__inner': true,
                                     [`cmds-choice-styled-${type}__inner`]: true,
                                 })}
                             />
