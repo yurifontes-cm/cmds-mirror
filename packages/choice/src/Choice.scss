@@ -16,7 +16,6 @@
 }
 
 .cmds-choice__inner {
-    // align-items: flex-start;
     display: flex;
     position: relative;
     width: 100%; // [1]
@@ -177,7 +176,7 @@
         width: rem(10);
     }
 
-    .is-indeterminate .cmds-choice-styled__inner {
+    .cmds-choice-styled--checkbox.is-indeterminate .cmds-choice-styled__inner {
         border-bottom: 2px solid $cmds-g-color-white;
         border-left: none;
         top: rem(2);
@@ -265,17 +264,16 @@
  * Choice
  * type: checkbox
  *
- * 1. Align checkbox with label in Firefox.
- * 2. Don’t let the checkbox change size because of flex, particularly if the label
+ * 1. Don’t let the checkbox change size because of flex, particularly if the label
  *    is multi-line.
- * 3. Value of `$cmds-g-space-small` + 3 (`.cmds-choice--none .cmds-choice-input` rule).
+ * 2. Value of `$cmds-g-space-small` + 3 (`.cmds-choice--none .cmds-choice-input` rule).
  */
 
 .cmds-choice-input--checkbox {
     align-self: flex-start;
-    flex-shrink: 0; // [2]
+    flex-shrink: 0; // [1]
     position: relative;
-    top: rem(19); // [3]
+    top: rem(19); // [2]
 }
 
 /**
@@ -300,6 +298,7 @@
 
 /**
  * Choice Group (indeterminate checkbox)
+ *
  * 1. Explicitly applying the original bottom margin to Choices in a list,
  *    to override the last-child rule above.
  */
