@@ -1,3 +1,6 @@
+#### 1.0.0 (30 Aug 2019)
+-   Update: Add custom styling to component inputs.
+
 #### 0.5.2 (22 Aug 2019)
 -   Fix: Add CSS class to ChoiceGroup.
 
