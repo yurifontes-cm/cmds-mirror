@@ -129,6 +129,18 @@ describe('Choice', () => {
         expect(wrapper.find('.cmds-choice-label').text()).toEqual('This is a label');
     });
 
+    it('should render the styled radio', () => {
+        const wrapper = mount(<Choice id="choice" label="This is a label" type="radio" />);
+
+        expect(wrapper.find('.cmds-choice-styled--radio').length).toEqual(1);
+    });
+
+    it('should render the styled checkbox', () => {
+        const wrapper = mount(<Choice id="choice" label="This is a label" type="checkbox" />);
+
+        expect(wrapper.find('.cmds-choice-styled--checkbox').length).toEqual(1);
+    });
+
     it('should accept the disabled attribute', () => {
         const wrapper = mount(
             <form>
@@ -212,5 +224,20 @@ describe('ChoiceGroup', () => {
         );
 
         expect(wrapper.find('.cmds-choice-group-list').length).toEqual(1);
+    });
+
+    it('should render indeterminate checkbox', () => {
+        const wrapper = mount(
+            <ChoiceGroup
+                id="parent"
+                label="food selection"
+            >
+                <Choice type="checkbox" id="child1" label="food" />
+                <Choice type="checkbox" id="child2" label="drinks" />
+                <Choice type="checkbox" id="child3" label="dessert" defaultChecked={true} />
+            </ChoiceGroup>
+        );
+
+        expect(wrapper.find('.is-indeterminate').length).toEqual(1);
     });
 });
