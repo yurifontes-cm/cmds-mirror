@@ -143,12 +143,7 @@ class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElemen
                                 [`cmds-choice-styled--${type}`]: true,
                             })}
                         >
-                            <div
-                                className={classNames({
-                                    'cmds-choice-styled__inner': true,
-                                    [`cmds-choice-styled-${type}__inner`]: true,
-                                })}
-                            />
+                            <div className="cmds-choice-styled__inner" />
                         </div>
                         <label
                             className={classNames({
