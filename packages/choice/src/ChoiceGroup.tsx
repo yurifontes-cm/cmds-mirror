@@ -165,21 +165,31 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
             <ul className="cmds-choice-group-list">
                 <li>
                     <div className="cmds-choice cmds-choice--none">
-                        <input
-                            className="cmds-choice-input"
-                            ref={(input) => {this.parentInput = input}}
-                            checked={checkedItems.parent}
-                            id={id}
-                            key={id}
-                            type="checkbox"
-                            onChange={this.onChange(parentName)}
-                        />
-                        <label
-                            className="cmds-choice-label cmds-g-break-word"
-                            htmlFor={id}
-                        >
-                            {label}
-                        </label>
+                        <div className="cmds-choice__inner">
+                            <input
+                                className="cmds-choice-input"
+                                ref={(input) => {this.parentInput = input}}
+                                checked={checkedItems.parent}
+                                id={id}
+                                key={id}
+                                type="checkbox"
+                                onChange={this.onChange(parentName)}
+                            />
+                            <div
+                                className={classNames({
+                                    'is-indeterminate': isIndeterminate(checkedItems, this.childrenCount),
+                                }, 'cmds-choice-styled cmds-choice-styled--checkbox')}
+                                ref={(input) => {this.parentInput = input}}
+                            >
+                                <div className="cmds-choice-styled__inner cmds-choice-styled-checkbox__inner" />
+                            </div>
+                            <label
+                                className="cmds-choice-label cmds-g-break-word"
+                                htmlFor={id}
+                            >
+                                {label}
+                            </label>
+                        </div>
                     </div>
                     <ul className="cmds-choice-group-child-list">
                         {React.Children.toArray(children).map((child: any, index: number) => {

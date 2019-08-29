@@ -102,6 +102,11 @@
         width: rem($cmds-g-space-small);
     }
 
+    .cmds-choice-styled__inner {
+        opacity: 0;
+        transition: opacity 200ms ease 0s;
+    }
+
     .cmds-choice-input:checked {
         & + .cmds-choice-styled {
             background: $cmds-g-color-blue-400;
@@ -138,8 +143,6 @@
         background-color: $cmds-g-color-white;
         border-radius: 50%;
         height: rem(6);
-        opacity: 0;
-        transition: opacity 200ms ease 0s;
         width: rem(6);
     }
 }
@@ -172,6 +175,13 @@
         top: rem(3);
         transform: rotate(-50deg);
         width: rem(10);
+    }
+
+    .is-indeterminate .cmds-choice-styled__inner {
+        border-bottom: 2px solid $cmds-g-color-white;
+        border-left: none;
+        top: rem(2);
+        transform: rotate(0deg);
     }
 }
 
