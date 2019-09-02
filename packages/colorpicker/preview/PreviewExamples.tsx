@@ -6,24 +6,31 @@ class ColorSelectorApp extends Component {
         super(props);
 
         this.state = {
-            defaultColor: '#cc0000',
+            color: '#cc0000',
         };
     }
 
     handleColorChange = (color) => {
         console.log(color);
 
-        this.setState({defaultColor: color});
+        this.setState({color: color});
     };
 
     render() {
-        const {defaultColor} = this.state;
+        const {color} = this.state;
 
-        return <ColorPicker color={defaultColor} onChange={this.handleColorChange} />;
+        return (
+            <div>
+                <h1 style={{fontSize: '30px', marginBottom: '30px', color: this.state.color}}>Color Picker</h1>
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} />
+            </div>
+        );
     }
 }
 
-const MyWorkingComponent = () => <ColorSelectorApp />;
+const MyWorkingComponent = () => {
+    return <ColorSelectorApp />;
+};
 
 const examples = [
     {
