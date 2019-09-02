@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 -   Activate colorpicker when clicking on the color box
 -   Add unit tests
+-   Add keyboard accessibility
 
 ### Change
 
