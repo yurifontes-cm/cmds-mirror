@@ -3,192 +3,229 @@
 /**
  *  Colorpicker
  */
+
+.colorpicker-wrapper {
+    display: inline-block;
+    position: relative;
+}
+
+.colorpicker-inner {
+    background: #fff;
+    border: 1px solid #d2d7dd;
+    border-radius: 3px;
+    display: flex;
+    padding: 7px 8px;
+}
+
 .colorpicker {
-  position: relative;
-  width: 14em;
-  height: 13em;
-  background-color: #fff;
-  border: 1px solid rgba(0,0,0,0.2);
-  border-radius: 0.25em;
-  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    position: absolute;
+    width: 304px;
+    height: 338px;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.25em;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    top: 47px;
+    margin-top: 8px;
+    left: 0;
 }
 
 .map {
-  position: absolute;
-  top: 1em;
-  bottom: 1em;
-  right: 2em;
-  left: 1em;
-  overflow: hidden;
-  user-select: none;
-  border-radius: 0.25em;
-
-  &.active {
-    cursor: none;
-  }
-
-  &.dark .pointer {
-    border-color: #fff;
-  }
-
-  &.light .pointer {
-    border-color: #000;
-  }
-
-  .pointer {
     position: absolute;
-    width: 10px;
-    height: 10px;
-    margin-left: -5px;
-    margin-bottom: -5px;
-    border-radius: 100%;
-    border: 1px solid #000;
-    will-change: left, bottom;
-  }
+    overflow: hidden;
+    user-select: none;
+    border: 1px solid #d2d7df;
+    border-radius: 0.25em;
+    width: calc(100% - 40px);
+    height: calc(100% - 70px);
 
-  .background {
-    top: 0;
-    left: 0;
-    position: absolute;
-    height: 100%;
-    width: 100%;
-  }
+    &.active {
+        cursor: none;
+    }
 
-  .background:before,
-  .background:after {
-    display: block;
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-  }
+    &.dark .pointer {
+        border-color: #fff;
+    }
 
-  .background:after {
-    background: linear-gradient(to bottom, rgba(0,0,0,0) 0%,rgba(0,0,0,1) 100%);
-  }
+    &.light .pointer {
+        border-color: #000;
+    }
 
-  .background:before {
-    background: linear-gradient(to right, rgba(255,255,255,1) 0%,rgba(255,255,255,0) 100%);
-  }
+    .pointer {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        margin-left: -5px;
+        margin-bottom: -5px;
+        border-radius: 100%;
+        border: 2px solid #000;
+        will-change: left, bottom;
+        background: rgba(255, 255, 255, 0.4);
+    }
 
+    .background {
+        top: 0;
+        left: 0;
+        position: absolute;
+        height: 100%;
+        width: 100%;
+    }
+
+    .background::before,
+    .background::after {
+        display: block;
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+    }
+
+    .background::after {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%);
+    }
+
+    .background::before {
+        background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+    }
 }
 
 .slider {
-  position: absolute;
-  user-select: none;
-
-  &.vertical {
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 10px;
-    cursor: ns-resize;
-
-    .track {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 8px;
-      margin-left: -4px;
-    }
-  }
-
-  &.horizontal {
-    left: 0;
-    right: 0;
-    top: 50%;
-    height: 10px;
-    cursor: ew-resize;
-
-    .track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 8px;
-      margin-top: -4px;
-    }
-  }
-
-  .track {
-    border-radius: 3px;
-    background: #888;
-  }
-
-  .pointer {
     position: absolute;
-    bottom: 50%;
-    left: 50%;
-    width: 16px;
-    height: 16px;
-    margin-left: -8px;
-    margin-bottom: -8px;
-    border-radius: 16px;
-    background: #fff;
-    box-shadow: inset 0 0 0 1px #ccc,0 1px 2px #ccc;
-    will-change: left, bottom;
-  }
+    user-select: none;
 
+    &.vertical {
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 10px;
+        cursor: ns-resize;
+
+        .track {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 8px;
+            margin-left: -4px;
+        }
+    }
+
+    &.horizontal {
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 10px;
+        cursor: ew-resize;
+
+        .track {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 8px;
+        }
+    }
+
+    .track {
+        border-radius: 3px;
+        background: #888;
+    }
+
+    .pointer {
+        position: absolute;
+        bottom: calc(50% + 1px);
+        left: 50%;
+        width: 16px;
+        height: 16px;
+        margin-left: -8px;
+        margin-bottom: -8px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.5);
+        box-shadow: rgba(0, 0, 0, 0.5) 0 0 5px 0;
+        will-change: left, bottom;
+        border: 2px solid #fff;
+    }
 }
 
 .hue-slider {
-  position: absolute;
-  top: 1em;
-  bottom: 1em;
-  right: 1.3em;
+    position: absolute;
 
-  .track {
-    background: linear-gradient(to bottom,
-      #FF0000 0%,
-      #FF0099 10%,
-      #CD00FF 20%,
-      #3200FF 30%,
-      #0066FF 40%,
-      #00FFFD 50%,
-      #00FF66 60%,
-      #35FF00 70%,
-      #CDFF00 80%,
-      #FF9900 90%,
-      #FF0000 100%
-    );
-  }
+    .is-horizontal & {
+        width: calc(100% - 40px);
+        bottom: 30px;
+    }
 
+    .track {
+        background: linear-gradient(
+            to left,
+            #f00 0%,
+            #f09 10%,
+            #cd00ff 20%,
+            #3200ff 30%,
+            #06f 40%,
+            #00fffd 50%,
+            #0f6 60%,
+            #35ff00 70%,
+            #cdff00 80%,
+            #f90 90%,
+            #f00 100%
+        );
+    }
 }
 
 .opacity-slider {
-  position: absolute;
-  bottom: 1.3em;
-  left: 1em;
-  right: 2em;
+    position: absolute;
+    bottom: 1.3em;
+    left: 1em;
+    right: 2em;
 
-  .slider {
-    background: #fff url('data:image/gif;base64,R0lGODdhEAAQAPEAAMvLy8zMzP///wAAACwAAAAAEAAQAEACHYxvosstCAEMrq6Jj812Y59NIDQipdY5XLWqH4sVADs=') repeat;
-    background-size: 8px 8px;
-    height: 8px;
+    .slider {
+        background: #fff
+            url('data:image/gif;base64,R0lGODdhEAAQAPEAAMvLy8zMzP///wAAACwAAAAAEAAQAEACHYxvosstCAEMrq6Jj812Y59NIDQipdY5XLWqH4sVADs=')
+            repeat;
+        background-size: 8px 8px;
+        height: 8px;
 
-    .track {
-      height: 8px;
-      margin-top: -4px;
-      background: linear-gradient(to right,
-        rgba(255,255,255,0) 0%,
-        #FFF 100%
-      );
+        .track {
+            height: 8px;
+            margin-top: -4px;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #fff 100%);
+        }
     }
-  }
-
 }
 
 .with-opacity-slider {
-  height: 14em;
+    height: 14em;
 
-  .map {
-    bottom: 2em;
-  }
+    .map {
+        bottom: 2em;
+    }
 
-  .hue-slider {
-    bottom: 2em;
-  }
+    .hue-slider {
+        bottom: 2em;
+    }
+}
+
+.colorpicker__preview-text {
+    border: 0;
+    color: #434d5d;
+    padding: 4px 0;
+    width: 84px;
+    outline: 0;
+}
+
+.output {
+    border-radius: 3px;
+    margin-right: 1rem;
+    width: 32px;
+    height: 32px;
+    position: relative;
+}
+
+.output-icon {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
 }

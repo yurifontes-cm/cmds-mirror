@@ -1,42 +1,26 @@
 import React, {Component} from 'react';
 import {ColorPicker} from '../src';
 
-
 class ColorSelectorApp extends Component {
-  constructor(props) {
-    super(props);
+    constructor(props) {
+        super(props);
 
-    this.state = {
-        colors: ["#000000"], 
-        selected: 0,
+        this.state = {
+            defaultColor: '#cc0000',
+        };
+    }
+
+    handleColorChange = (color) => {
+        console.log(color);
+
+        this.setState({defaultColor: color});
     };
-  }
 
-  handleColorSelect = (selected) => {
-    this.setState({selected});
-  };
+    render() {
+        const {defaultColor} = this.state;
 
-  handleColorChange = (color) => {
-    const {colors} = this.state;
-    const newColors = [...colors];
-
-    newColors[this.state.selected] = color;
-
-    this.setState({ colors: newColors });
-  };
-
-  render() {
-
-    const {colors, selected} = this.state;
-    const selectedColor = colors[selected];
-
-    return (<div style={{ display: "flex" }}>
-        <div style={{ marginRight: "1rem", width: "500px", height: "500px", background: selectedColor }} className="output" />
-        <div className="picker picker-right">
-          <ColorPicker color={selectedColor} onChange={this.handleColorChange} />
-        </div>
-    </div>);
-  }
+        return <ColorPicker color={defaultColor} onChange={this.handleColorChange} />;
+    }
 }
 
 const MyWorkingComponent = () => <ColorSelectorApp />;
@@ -44,8 +28,8 @@ const MyWorkingComponent = () => <ColorSelectorApp />;
 const examples = [
     {
         name: 'Colorpicker',
-        component: MyWorkingComponent
-    }
+        component: MyWorkingComponent,
+    },
 ];
 
 export {examples};
