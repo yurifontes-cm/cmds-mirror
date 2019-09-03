@@ -13,7 +13,7 @@ import {ColorKeys} from './Keys';
 import './Colorpicker.scss';
 
 // rgba or hex to HSV array
-export const parseToHsv = (color: string) => {
+export const parseToHsv = (color) => {
     const newColor = colorStringToRgb(color);
     const hsv = rgbToHsv(newColor);
 
@@ -24,7 +24,7 @@ export const parseToHsv = (color: string) => {
     return hsv;
 };
 
-export const toRgbString = (hsv: number[]) => {
+export const toRgbString = (hsv) => {
     const rgb = hsvToRgb(hsv);
 
     if (hsv.length === 4) {
@@ -34,38 +34,39 @@ export const toRgbString = (hsv: number[]) => {
     return rgbToString(rgb);
 };
 
-export const hsvToHex = (hsv: number[]) => {
+export const hsvToHex = (hsv) => {
     const rgb = hsvToRgb(hsv);
 
     return rgbToHex(rgb);
 };
 
-export const hsvEquals = (hsv1: number[], hsv2: number[]) => toRgbString(hsv1) === toRgbString(hsv2);
+export const hsvEquals = (hsv1, hsv2) => toRgbString(hsv1) === toRgbString(hsv2);
 
-export const isDark = (hsv: number[]) => {
+export const isDark = (hsv) => {
     const [red, green, blue] = hsvToRgb(hsv);
 
     return isColorDark({red, green, blue});
 };
 
-export const getBackgroundHue = (color: number[]) => {
+export const getBackgroundHue = (color) => {
     return toRgbString([color[0], 100, 100]);
 };
 
-interface ColorPickerProps {
-    defaultColor: string;
-    onChange: (color: string) => void;
-}
+// interface ColorPickerProps {
+//     defaultColor: string;
+//     onChange: (color: string) => void;
+// }
 
-interface ColorPickerState {
-    isActive: boolean;
-    inputValue: string;
-    color: number[];
-    isSliderVertical: boolean;
-}
+// interface ColorPickerState {
+//     isActive: boolean;
+//     inputValue: string;
+//     color: number[];
+//     isSliderVertical: boolean;
+// }
 
-class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
-    constructor(props: ColorPickerProps) {
+// class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
+class ColorPicker extends PureComponent {
+    constructor(props) {
         super(props);
 
         const {defaultColor = 'rgba(0,0,0,1)'} = this.props;
@@ -82,7 +83,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
         };
     }
 
-    componentDidUpdate(nextProps: ColorPickerProps) {
+    componentDidUpdate(nextProps) {
         const nextState = this.getStateFrom(nextProps);
 
         // if (!hsvEquals(this.state.color, nextState.color)) {
@@ -96,13 +97,13 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
         // }
     }
 
-    getStateFrom = (props: ColorPickerProps) => {
+    getStateFrom = (props) => {
         return {
             color: parseToHsv(props.defaultColor),
         };
     };
 
-    updateInputValue = (color: number[]) => {
+    updateInputValue = (color) => {
         this.setState(() => {
             return {
                 inputValue: hsvToHex(color),
@@ -142,11 +143,11 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
         this.setState(() => ({isActive: true}));
     };
 
-    onBlur = (e: React.FormEvent) => {
+    onBlur = (e) => {
         this.setState(() => ({isActive: false}));
     };
 
-    onKeyChange = (e: React.FormEvent) => {
+    onKeyChange = (e) => {
         const {color} = this.state;
         const {key} = e;
 
@@ -164,7 +165,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
         onChange(toRgbString(color));
     };
 
-    onInputChange = (event: React.FormEvent<HTMLInputElement>) => {
+    onInputChange = (event) => {
         const {currentTarget} = event;
         const {value} = currentTarget;
 

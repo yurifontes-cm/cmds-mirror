@@ -16,7 +16,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 -   Clean up code with Typescript
 
-## [1.0.0] - 2018-09-02
+## [1.0.1] - 2019-09-03
+
+### Fixed
+
+-   Fix prepublish issue
+-   Change TS(X) to JS(X) to pass the test for now. Will change back to TS(X) in the near future version.
+
+## [1.0.0] - 2019-09-02
 
 ### Added
 
