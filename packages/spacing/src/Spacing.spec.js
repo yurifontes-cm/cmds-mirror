@@ -22,7 +22,8 @@ describe('Spacing', () => {
             </Spacing>
         );
 
-        expect(wrapper.find('.cmds-spacing--inside-none').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-horizontal-none').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-vertical-none').length).toEqual(1);
     });
 
     it('should render inside horizontal size correctly', () => {
@@ -33,7 +34,8 @@ describe('Spacing', () => {
             </Spacing>
         );
 
-        expect(wrapper.find('.cmds-spacing--inside-none-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-horizontal-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-vertical-none').length).toEqual(1);
     });
 
     it('should render inside vertical size correctly', () => {
@@ -44,7 +46,8 @@ describe('Spacing', () => {
             </Spacing>
         );
 
-        expect(wrapper.find('.cmds-spacing--inside-small-none').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-vertical-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-horizontal-none').length).toEqual(1);
     });
 
     it('should render outside size correctly', () => {
@@ -77,7 +80,8 @@ describe('Spacing', () => {
             </Spacing>
         );
 
-        expect(wrapper.find('.cmds-spacing--inside-small-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-vertical-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-horizontal-large').length).toEqual(1);
     });
 
     it('should render inside size correctly if both values are the same', () => {
@@ -88,7 +92,8 @@ describe('Spacing', () => {
             </Spacing>
         );
 
-        expect(wrapper.find('.cmds-spacing--inside-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-horizontal-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-vertical-small').length).toEqual(1);
     });
 
     it('should render children when passed in', () => {
