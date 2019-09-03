@@ -20,7 +20,7 @@
     "cmds:status": "stable",
     "component": "colorpicker",
     "cmds:menuname": "Colorpicker",
-    "webpack:entry": "src/index.ts",
+    "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",
         "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
