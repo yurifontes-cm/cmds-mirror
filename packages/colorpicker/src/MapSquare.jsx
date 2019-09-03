@@ -49,6 +49,7 @@ class MapSquare extends PureComponent {
         this.setState({active: false});
     };
 
+    // eslint-disable
     getPosition = (e) => {
         if (e.touches) {
             // eslint-disable-next-line prefer-destructuring
@@ -60,6 +61,7 @@ class MapSquare extends PureComponent {
             y: e.clientY,
         };
     };
+    // eslint-enable
 
     getPercentageValue = (value) => {
         const {max = 1} = this.props;
