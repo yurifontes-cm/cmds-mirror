@@ -2,46 +2,7 @@
 
 exports[`Spacing should render correctly 1`] = `
 <div
-  className="cmds-spacing--inside-base"
->
-  <div>
-    hello
-  </div>
-  <div>
-    goodbye
-  </div>
-</div>
-`;
-
-exports[`Spacing should render size and type correctly 1`] = `
-<div
-  className="cmds-spacing--inside-vertical-small"
->
-  <div>
-    hello
-  </div>
-  <div>
-    goodbye
-  </div>
-</div>
-`;
-
-exports[`Spacing should render size correctly 1`] = `
-<div
-  className="cmds-spacing--inside-small"
->
-  <div>
-    hello
-  </div>
-  <div>
-    goodbye
-  </div>
-</div>
-`;
-
-exports[`Spacing should render type correctly 1`] = `
-<div
-  className="cmds-spacing--outside-base"
+  className="cmds-spacing--inside-none"
 >
   <div>
     hello

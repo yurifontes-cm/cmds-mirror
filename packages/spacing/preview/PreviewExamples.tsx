@@ -10,7 +10,7 @@ const toggleNoneSpacing = () => {
 
     return (
         <BorderElement>
-            <Spacing size={isActive ? 'large' : 'none'} type="outside">
+            <Spacing outsideSize={isActive ? 'large' : 'none'}>
                 What is this large spacing?{' '}
                 <button
                     onClick={() => {
@@ -30,15 +30,9 @@ const defaultSpacing = () => (
     </BorderElement>
 );
 
-const defaultSpacingNone = () => (
-    <BorderElement>
-        <Spacing size="none">Good morning!</Spacing>
-    </BorderElement>
-);
-
 const insideSpacingTiny = () => (
     <BorderElement>
-        <Spacing size="tiny" type="inside">
+        <Spacing insideVerticalSize="tiny" insideHorizontalSize="tiny">
             inside tiny spacing
         </Spacing>
     </BorderElement>
@@ -46,7 +40,7 @@ const insideSpacingTiny = () => (
 
 const insideSpacingSmall = () => (
     <BorderElement>
-        <Spacing size="small" type="inside">
+        <Spacing insideVerticalSize="small" insideHorizontalSize="small">
             inside small spacing
         </Spacing>
     </BorderElement>
@@ -54,15 +48,23 @@ const insideSpacingSmall = () => (
 
 const insideSpacingBase = () => (
     <BorderElement>
-        <Spacing size="base" type="inside">
+        <Spacing insideVerticalSize="base" insideHorizontalSize="base">
             inside base spacing
+        </Spacing>
+    </BorderElement>
+);
+
+const insideSpacingMedium = () => (
+    <BorderElement>
+        <Spacing insideVerticalSize="medium" insideHorizontalSize="medium">
+            inside medium spacing
         </Spacing>
     </BorderElement>
 );
 
 const insideSpacingLarge = () => (
     <BorderElement>
-        <Spacing size="large" type="inside">
+        <Spacing insideVerticalSize="large" insideHorizontalSize="large">
             inside large spacing
         </Spacing>
     </BorderElement>
@@ -70,15 +72,23 @@ const insideSpacingLarge = () => (
 
 const insideSpacingXLarge = () => (
     <BorderElement>
-        <Spacing size="x-large" type="inside">
+        <Spacing insideVerticalSize="x-large" insideHorizontalSize="x-large">
             inside x-large spacing
+        </Spacing>
+    </BorderElement>
+);
+
+const insideSpacingXXLarge = () => (
+    <BorderElement>
+        <Spacing insideVerticalSize="xx-large" insideHorizontalSize="xx-large">
+            inside xx-large spacing
         </Spacing>
     </BorderElement>
 );
 
 const insideSpacingNone = () => (
     <BorderElement>
-        <Spacing size="none" type="inside">
+        <Spacing insideVerticalSize="none" insideHorizontalSize="none">
             inside none spacing
         </Spacing>
     </BorderElement>
@@ -86,8 +96,8 @@ const insideSpacingNone = () => (
 
 const insideHorizontalSpacingTiny = () => (
     <BorderElement>
-        <Spacing size="tiny" type="inside-horizontal">
-            inside horizontal tiny spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+        <Spacing insideHorizontalSize="tiny">
+            <strong>inside horizontal tiny spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
         </Spacing>
@@ -96,8 +106,8 @@ const insideHorizontalSpacingTiny = () => (
 
 const insideHorizontalSpacingSmall = () => (
     <BorderElement>
-        <Spacing size="small" type="inside-horizontal">
-            inside horizontal small spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+        <Spacing insideHorizontalSize="small">
+            <strong>inside horizontal small spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
         </Spacing>
@@ -106,8 +116,18 @@ const insideHorizontalSpacingSmall = () => (
 
 const insideHorizontalSpacingBase = () => (
     <BorderElement>
-        <Spacing size="base" type="inside-horizontal">
-            inside horizontal base spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+        <Spacing insideHorizontalSize="base">
+            <strong>inside horizontal base spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+            round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
+            pastrami leberkas buffalo ground round sirloin short loin ham hock.
+        </Spacing>
+    </BorderElement>
+);
+
+const insideHorizontalSpacingMedium = () => (
+    <BorderElement>
+        <Spacing insideHorizontalSize="medium">
+            <strong>inside horizontal medium spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
         </Spacing>
@@ -116,8 +136,8 @@ const insideHorizontalSpacingBase = () => (
 
 const insideHorizontalSpacingLarge = () => (
     <BorderElement>
-        <Spacing size="large" type="inside-horizontal">
-            inside horizontal large spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+        <Spacing insideHorizontalSize="large">
+            <strong>inside horizontal large spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
         </Spacing>
@@ -126,8 +146,28 @@ const insideHorizontalSpacingLarge = () => (
 
 const insideHorizontalSpacingXLarge = () => (
     <BorderElement>
-        <Spacing size="x-large" type="inside-horizontal">
-            inside horizontal x-large spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+        <Spacing insideHorizontalSize="x-large">
+            <strong>inside horizontal x-large</strong> spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+            round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
+            pastrami leberkas buffalo ground round sirloin short loin ham hock.
+        </Spacing>
+    </BorderElement>
+);
+
+const insideHorizontalSpacingXXLarge = () => (
+    <BorderElement>
+        <Spacing insideHorizontalSize="xx-large">
+            <strong>inside horizontal xx-large</strong> spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+            round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
+            pastrami leberkas buffalo ground round sirloin short loin ham hock.
+        </Spacing>
+    </BorderElement>
+);
+
+const insideHorizontalSpacingNone = () => (
+    <BorderElement>
+        <Spacing insideHorizontalSize="none">
+            <strong>inside horizontal none spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
         </Spacing>
@@ -136,8 +176,8 @@ const insideHorizontalSpacingXLarge = () => (
 
 const insideVerticalSpacingTiny = () => (
     <BorderElement>
-        <Spacing size="tiny" type="inside-vertical">
-            inside horizontal tiny spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+        <Spacing insideVerticalSize="tiny">
+            <strong>inside vertical tiny spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
         </Spacing>
@@ -146,8 +186,8 @@ const insideVerticalSpacingTiny = () => (
 
 const insideVerticalSpacingSmall = () => (
     <BorderElement>
-        <Spacing size="small" type="inside-vertical">
-            inside horizontal small spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+        <Spacing insideVerticalSize="small">
+            <strong>inside vertical small spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
         </Spacing>
@@ -156,8 +196,18 @@ const insideVerticalSpacingSmall = () => (
 
 const insideVerticalSpacingBase = () => (
     <BorderElement>
-        <Spacing size="base" type="inside-vertical">
-            inside horizontal base spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+        <Spacing insideVerticalSize="base">
+            <strong>inside vertical base spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+            round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
+            pastrami leberkas buffalo ground round sirloin short loin ham hock.
+        </Spacing>
+    </BorderElement>
+);
+
+const insideVerticalSpacingMedium = () => (
+    <BorderElement>
+        <Spacing insideVerticalSize="medium">
+            <strong>inside vertical large spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
         </Spacing>
@@ -166,8 +216,8 @@ const insideVerticalSpacingBase = () => (
 
 const insideVerticalSpacingLarge = () => (
     <BorderElement>
-        <Spacing size="large" type="inside-vertical">
-            inside horizontal large spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+        <Spacing insideVerticalSize="large">
+            <strong>inside vertical large spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
         </Spacing>
@@ -176,8 +226,48 @@ const insideVerticalSpacingLarge = () => (
 
 const insideVerticalSpacingXLarge = () => (
     <BorderElement>
-        <Spacing size="x-large" type="inside-vertical">
-            inside horizontal x-large spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+        <Spacing insideVerticalSize="x-large">
+            <strong>inside vertical x-large spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+            round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
+            pastrami leberkas buffalo ground round sirloin short loin ham hock.
+        </Spacing>
+    </BorderElement>
+);
+
+const insideVerticalSpacingXXLarge = () => (
+    <BorderElement>
+        <Spacing insideVerticalSize="xx-large">
+            <strong>inside vertical xx-large spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+            round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
+            pastrami leberkas buffalo ground round sirloin short loin ham hock.
+        </Spacing>
+    </BorderElement>
+);
+
+const insideVerticalSpacingNone = () => (
+    <BorderElement>
+        <Spacing insideVerticalSize="none">
+            <strong>inside vertical none spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+            round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
+            pastrami leberkas buffalo ground round sirloin short loin ham hock.
+        </Spacing>
+    </BorderElement>
+);
+
+const insideSpacingLargeSmall = () => (
+    <BorderElement>
+        <Spacing insideVerticalSize="large" insideHorizontalSize="small">
+            <strong>inside large (vertical) and small (horizontal)</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
+            round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
+            pastrami leberkas buffalo ground round sirloin short loin ham hock.
+        </Spacing>
+    </BorderElement>
+);
+
+const insideSpacingBaseMedium = () => (
+    <BorderElement>
+        <Spacing insideVerticalSize="base" insideHorizontalSize="medium">
+            <strong>inside base (vertical) and medium (horizontal)</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
         </Spacing>
@@ -186,10 +276,10 @@ const insideVerticalSpacingXLarge = () => (
 
 const outsideSpacingTiny = () => (
     <div>
-        <Spacing size="tiny" type="outside">
+        <Spacing outsideSize="tiny">
             <BorderElement>outside tiny spacing</BorderElement>
         </Spacing>
-        <Spacing size="tiny" type="outside">
+        <Spacing outsideSize="tiny">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
@@ -197,10 +287,10 @@ const outsideSpacingTiny = () => (
 
 const outsideSpacingSmall = () => (
     <div>
-        <Spacing size="small" type="outside">
+        <Spacing outsideSize="small">
             <BorderElement>outside small spacing</BorderElement>
         </Spacing>
-        <Spacing size="small" type="outside">
+        <Spacing outsideSize="small">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
@@ -208,10 +298,21 @@ const outsideSpacingSmall = () => (
 
 const outsideSpacingBase = () => (
     <div>
-        <Spacing size="base" type="outside">
+        <Spacing outsideSize="base">
             <BorderElement>outside base spacing</BorderElement>
         </Spacing>
-        <Spacing size="base" type="outside">
+        <Spacing outsideSize="base">
+            <BorderElement>next element</BorderElement>
+        </Spacing>
+    </div>
+);
+
+const outsideSpacingMedium = () => (
+    <div>
+        <Spacing outsideSize="medium">
+            <BorderElement>outside medium spacing</BorderElement>
+        </Spacing>
+        <Spacing outsideSize="medium">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
@@ -219,10 +320,10 @@ const outsideSpacingBase = () => (
 
 const outsideSpacingLarge = () => (
     <div>
-        <Spacing size="large" type="outside">
+        <Spacing outsideSize="large">
             <BorderElement>outside large spacing</BorderElement>
         </Spacing>
-        <Spacing size="large" type="outside">
+        <Spacing outsideSize="large">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
@@ -230,10 +331,21 @@ const outsideSpacingLarge = () => (
 
 const outsideSpacingXLarge = () => (
     <div>
-        <Spacing size="x-large" type="outside">
+        <Spacing outsideSize="x-large">
             <BorderElement>outside x-large spacing</BorderElement>
         </Spacing>
-        <Spacing size="x-large" type="outside">
+        <Spacing outsideSize="x-large">
+            <BorderElement>next element</BorderElement>
+        </Spacing>
+    </div>
+);
+
+const outsideSpacingXXLarge = () => (
+    <div>
+        <Spacing outsideSize="xx-large">
+            <BorderElement>outside xx-large spacing</BorderElement>
+        </Spacing>
+        <Spacing outsideSize="xx-large">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
@@ -241,17 +353,17 @@ const outsideSpacingXLarge = () => (
 
 const outsideSpacingNone = () => (
     <div>
-        <Spacing size="none" type="outside">
+        <Spacing outsideSize="none">
             <BorderElement>outside none spacing</BorderElement>
         </Spacing>
-        <Spacing size="none" type="outside">
+        <Spacing outsideSize="none">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
 );
 
 const childrenSpacingTiny = () => (
-    <Spacing size="tiny" type="children">
+    <Spacing childrenSize="tiny">
         <BorderElement>children tiny spacing</BorderElement>
         <BorderElement>children tiny spacing</BorderElement>
         <BorderElement>children tiny spacing</BorderElement>
@@ -262,7 +374,7 @@ const childrenSpacingTiny = () => (
 );
 
 const childrenSpacingSmall = () => (
-    <Spacing size="small" type="children">
+    <Spacing childrenSize="small">
         <BorderElement>children small spacing</BorderElement>
         <BorderElement>children small spacing</BorderElement>
         <BorderElement>children small spacing</BorderElement>
@@ -273,7 +385,7 @@ const childrenSpacingSmall = () => (
 );
 
 const childrenSpacingBase = () => (
-    <Spacing size="base" type="children">
+    <Spacing childrenSize="base">
         <BorderElement>children base spacing</BorderElement>
         <BorderElement>children base spacing</BorderElement>
         <BorderElement>children base spacing</BorderElement>
@@ -283,8 +395,19 @@ const childrenSpacingBase = () => (
     </Spacing>
 );
 
+const childrenSpacingMedium = () => (
+    <Spacing childrenSize="medium">
+        <BorderElement>children medium spacing</BorderElement>
+        <BorderElement>children medium spacing</BorderElement>
+        <BorderElement>children medium spacing</BorderElement>
+        <BorderElement>children medium spacing</BorderElement>
+        <BorderElement>children medium spacing</BorderElement>
+        <BorderElement>children medium spacing</BorderElement>
+    </Spacing>
+);
+
 const childrenSpacingLarge = () => (
-    <Spacing size="large" type="children">
+    <Spacing childrenSize="large">
         <BorderElement>children large spacing</BorderElement>
         <BorderElement>children large spacing</BorderElement>
         <BorderElement>children large spacing</BorderElement>
@@ -295,7 +418,7 @@ const childrenSpacingLarge = () => (
 );
 
 const childrenSpacingXLarge = () => (
-    <Spacing size="x-large" type="children">
+    <Spacing childrenSize="x-large">
         <BorderElement>children x-large spacing</BorderElement>
         <BorderElement>children x-large spacing</BorderElement>
         <BorderElement>children x-large spacing</BorderElement>
@@ -306,16 +429,16 @@ const childrenSpacingXLarge = () => (
 );
 
 const nestedChildrenSpacingSmallInnerSpacingLarge = () => (
-    <Spacing size="small" type="children">
+    <Spacing childrenSize="small">
         <BorderElement>
-            <Spacing size="large">
+            <Spacing insideVerticalSize="large" insideHorizontalSize="large">
                 Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
                 hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
                 buffalo ground round sirloin short loin ham hock.
             </Spacing>
         </BorderElement>
         <BorderElement>
-            <Spacing size="large">
+            <Spacing insideVerticalSize="large" insideHorizontalSize="large">
                 Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
                 hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
                 buffalo ground round sirloin short loin ham hock.
@@ -326,18 +449,18 @@ const nestedChildrenSpacingSmallInnerSpacingLarge = () => (
 
 const nestedOutsideSpacingLargeInnerSpacingBase = () => (
     <div>
-        <Spacing size="large" type="outside">
+        <Spacing outsideSize="large">
             <BorderElement>
-                <Spacing size="base">
+                <Spacing insideVerticalSize="base" insideHorizontalSize="base">
                     Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
                     hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
                     buffalo ground round sirloin short loin ham hock.
                 </Spacing>
             </BorderElement>
         </Spacing>
-        <Spacing size="large" type="outside">
+        <Spacing outsideSize="large">
             <BorderElement>
-                <Spacing size="base">
+                <Spacing insideVerticalSize="base" insideHorizontalSize="base">
                     Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
                     hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
                     buffalo ground round sirloin short loin ham hock.
@@ -352,11 +475,6 @@ const examples = [
         category: 'Default',
         name: 'Default',
         component: defaultSpacing,
-    },
-    {
-        category: 'Default',
-        name: 'Default size: none',
-        component: defaultSpacingNone,
     },
     {
         category: 'Inside',
@@ -375,6 +493,11 @@ const examples = [
     },
     {
         category: 'Inside',
+        name: 'Inside spacing: medium',
+        component: insideSpacingMedium,
+    },
+    {
+        category: 'Inside',
         name: 'Inside spacing: large',
         component: insideSpacingLarge,
     },
@@ -382,6 +505,11 @@ const examples = [
         category: 'Inside',
         name: 'Inside spacing: x-large',
         component: insideSpacingXLarge,
+    },
+    {
+        category: 'Inside',
+        name: 'Inside spacing: xx-large',
+        component: insideSpacingXXLarge,
     },
     {
         category: 'Inside',
@@ -405,6 +533,11 @@ const examples = [
     },
     {
         category: 'Inside horizontal',
+        name: 'Inside horizontal spacing: medium',
+        component: insideHorizontalSpacingMedium,
+    },
+    {
+        category: 'Inside horizontal',
         name: 'Inside horizontal spacing: large',
         component: insideHorizontalSpacingLarge,
     },
@@ -412,6 +545,16 @@ const examples = [
         category: 'Inside horizontal',
         name: 'Inside horizontal spacing: x-large',
         component: insideHorizontalSpacingXLarge,
+    },
+    {
+        category: 'Inside horizontal',
+        name: 'Inside horizontal spacing: xx-large',
+        component: insideHorizontalSpacingXXLarge,
+    },
+    {
+        category: 'Inside horizontal',
+        name: 'Inside horizontal spacing: none',
+        component: insideHorizontalSpacingNone,
     },
     {
         category: 'Inside vertical',
@@ -430,6 +573,11 @@ const examples = [
     },
     {
         category: 'Inside vertical',
+        name: 'Inside vertical spacing: medium',
+        component: insideVerticalSpacingMedium,
+    },
+    {
+        category: 'Inside vertical',
         name: 'Inside vertical spacing: large',
         component: insideVerticalSpacingLarge,
     },
@@ -437,6 +585,26 @@ const examples = [
         category: 'Inside vertical',
         name: 'Inside vertical spacing: x-large',
         component: insideVerticalSpacingXLarge,
+    },
+    {
+        category: 'Inside vertical',
+        name: 'Inside vertical spacing: xx-large',
+        component: insideVerticalSpacingXXLarge,
+    },
+    {
+        category: 'Inside vertical',
+        name: 'Inside vertical spacing: none',
+        component: insideVerticalSpacingNone,
+    },
+    {
+        category: 'Inside mixed',
+        name: 'Inside spacing: large horizontal and small vertical',
+        component: insideSpacingLargeSmall,
+    },
+    {
+        category: 'Inside mixed',
+        name: 'Inside spacing: base horizontal and medium vertical',
+        component: insideSpacingBaseMedium,
     },
     {
         category: 'Outside',
@@ -455,6 +623,11 @@ const examples = [
     },
     {
         category: 'Outside',
+        name: 'Outside spacing: medium',
+        component: outsideSpacingMedium,
+    },
+    {
+        category: 'Outside',
         name: 'Outside spacing: large',
         component: outsideSpacingLarge,
     },
@@ -462,6 +635,11 @@ const examples = [
         category: 'Outside',
         name: 'Outside spacing: x-large',
         component: outsideSpacingXLarge,
+    },
+    {
+        category: 'Outside',
+        name: 'Outside spacing: xx-large',
+        component: outsideSpacingXXLarge,
     },
     {
         category: 'Outside',
@@ -482,6 +660,11 @@ const examples = [
         category: 'Children',
         name: 'Children spacing: base',
         component: childrenSpacingBase,
+    },
+    {
+        category: 'Children',
+        name: 'Children spacing: medium',
+        component: childrenSpacingMedium,
     },
     {
         category: 'Children',

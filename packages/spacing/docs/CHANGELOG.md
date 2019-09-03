@@ -1,3 +1,6 @@
+#### 2.0.0 (4 Sep 2019)
+* Change: Replace properties with with `outsideSize`, `insideVerticalSize`, `insideHorizontalSize`, and `childrenSize` properties.
+
 #### 1.3.0 (21 Aug 2019)
 * Add: the ability to conditionally apply spacing with size 'none'
 
