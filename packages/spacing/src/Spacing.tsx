@@ -89,14 +89,15 @@ class Spacing extends PureComponent<Props> {
 
         const singleDirectionSize = insideVerticalSize || insideHorizontalSize;
 
-        // const defaultSize = !insideSize && !singleDirectionSize;
-
         const formatInsideSize = (vertical: string, horizontal: string) => {
+
+            // requires checking for `none` to differentiate between vertical and horizontal applications of `none`
             if (vertical === 'none') {
                 return 'vertical-none';
             } else if (horizontal === 'none') {
                 return 'horizontal-none';
             } else if (vertical === horizontal) {
+                // return the first value if they are the same, so the class is not named something like `*-small-small`.
                 return vertical;
             } else {
                 return vertical + '-' + horizontal;
