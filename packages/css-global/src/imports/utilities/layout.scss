@@ -14,12 +14,21 @@
 }
 
 /**
- * Aligned vertical center
- */
+ * Aligned vertical center (flex row)
+ */ 
 
 .cmds-g-layout-vertical-center {
     display: flex;
     align-items: center;
+}
+
+/**
+ * Aligned horizontal center (flex row)
+ */
+
+.cmds-g-layout-horizontal-center {
+    display: flex;
+    justify-content: center;
 }
 
 /**
