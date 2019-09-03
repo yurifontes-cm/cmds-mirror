@@ -3,50 +3,63 @@ import {Typeahead} from '../src/Typeahead';
 import {Button} from '@cmds/button';
 
 const typeahead = () => (
-    <div>
-        <Typeahead
-            hideLabel={true}
-            id="First"
-            label="First"
-            items={['jimmy', 'bob', 'john']}
-            onChange={() => {}}
-            onSelect={selected => {
-                console.log('selected: ' + selected);
-            }}
-        />
-        <br />
-    </div>
+    <Typeahead
+        data={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]
+        }
+        placeholder="Select your lists"
+    />
 );
 
-const typeaheadPlaceholder = () => (
-    <div>
-        <Typeahead id="second" label="second" hideLabel={true} items={['jimmy', 'bob', 'john']} placeholder="Enter some text please..." />
-    </div>
-);
-
-const typeaheadError = () => (
-    <div>
-        <Typeahead id="third" label="third" errorMessage="I am invalid" hideLabel={true} isInvalid={true} items={['jimmy', 'bob', 'john']} />
-    </div>
-);
-
-const typeaheadButton = () => (
-    <div>
-        <div className="cmds-grid cmds-grid--fluid">
-            <Typeahead
-                id="fourth"
-                label="fourth"
-                hideLabel={true}
-                items={['jimmy', 'bob', 'john']}
-                onChange={() => {}}
-                onSelect={selected => {
-                    console.log('selected: ' + selected);
-                }}
-            />
-            <Button>Search</Button>
-        </div>
-        <br />
-    </div>
+const longTypeahead = () => (
+    <Typeahead
+        data={[
+            {value: '1', label: 'Across The Universe'},
+            {value: '2', label: 'The Continuing Story of Bungalow Bill'},
+            {value: '3', label: 'Sexy Sadie'},
+            {value: '4', label: 'Please Please Me'},
+            {value: '5', label: 'I Saw Her Standing There'},
+            {value: '6', label: 'Yesterday'},
+            {value: '7', label: 'You’ve Got To Hide Your Love Away'},
+            {value: '8', label: 'Eleanor Rigby'},
+            {value: '9', label: 'While My Guitar Gently Weeps'},
+            {value: '10', label: 'I Am The Walrus'},
+            {value: '11', label: 'Glass Onion'},
+            {value: '12', label: 'Yellow Submarine'},
+            {value: '13', label: 'Dig A Pony'},
+            {value: '14', label: 'Drive My Car'},
+            {value: '15', label: 'Something'},
+            {value: '16', label: 'When I’m Sixty-Four'},
+            {value: '17', label: 'Lucy In The Sky With Diamonds'},
+            {value: '18', label: 'Her Majesty'},
+            {value: '19', label: 'Maxwell’s Silver Hammer'},
+            {value: '20', label: 'Revolution'},
+            {value: '21', label: 'Michelle'},
+            {value: '22', label: 'In My Life'},
+            {value: '23', label: 'Octopus’ Garden'},
+            {value: '24', label: 'Norwegian Wood'},
+            {value: '25', label: 'Ob-La-Di, Ob-La-Da'},
+            {value: '26', label: 'Penny Lane'},
+            {value: '27', label: 'Strawberry Fields Forever'},
+            {value: '28', label: 'Let It Be'},
+            {value: '29', label: 'The Long And Winding Road'},
+            {value: '30', label: 'The Fool On The Hill'},
+            {value: '31', label: 'Baby, You’re A Rich Man'},
+            {value: '32', label: 'Ticket To Ride'},
+            {value: '33', label: 'Fixing A Hole'},
+            {value: '34', label: 'Help!'},
+            {value: '35', label: 'Paperback Writer'},
+            {value: '36', label: 'A Hard Day’s Night'},
+            {value: '37', label: 'Twist and Shout'},
+            {value: '38', label: 'Do You Want To Know A Secret'},
+            {value: '39', label: 'Baby It’s You'},
+        ]
+        }
+        placeholder="Select your favourite Beatles song"
+    />
 );
 
 const examples = [
@@ -55,17 +68,9 @@ const examples = [
         component: typeahead
     },
     {
-        name: 'Typeahead with placeholder',
-        component: typeaheadPlaceholder
+        name: 'Typeahead with many options',
+        component: longTypeahead
     },
-    {
-        name: 'Typeahead with error',
-        component: typeaheadError
-    },
-    {
-        name: 'Typeahead with button',
-        component: typeaheadButton
-    }
 ];
 
 export {examples};
