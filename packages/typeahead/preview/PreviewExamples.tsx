@@ -8,9 +8,8 @@ const typeahead = () => (
             {value: 'ryan', label: 'Ryan'},
             {value: 'chris', label: 'Chris'},
             {value: 'georgie', label: 'Georgie'},
-        ]
-        }
-        placeholder="Select your lists"
+        ]}
+        placeholder="Select your name"
     />
 );
 
@@ -56,8 +55,7 @@ const longTypeahead = () => (
             {value: '37', label: 'Twist and Shout'},
             {value: '38', label: 'Do You Want To Know A Secret'},
             {value: '39', label: 'Baby It’s You'},
-        ]
-        }
+        ]}
         placeholder="Select your favourite Beatles song"
     />
 );

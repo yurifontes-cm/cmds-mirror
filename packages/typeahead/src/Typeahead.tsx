@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 
+import {flavourOptions} from '../data';
 import Select from 'react-select';
 import makeAnimated from 'react-select/animated';
 
@@ -27,16 +28,15 @@ class Typeahead extends PureComponent<Props> {
         const {data, placeholder} = this.props;
 
         return (
-            <div>
-                <Select
-                    classNamePrefix="c-tag-selector"
-                    closeMenuOnSelect={false}
-                    components={animatedComponents}
-                    isMulti={true}
-                    options={data}
-                    placeholder={placeholder}
-                />
-            </div>
+            <Select
+                className="cmds-typeahead"
+                classNamePrefix="cmds-typeahead"
+                closeMenuOnSelect={false}
+                components={animatedComponents}
+                isMulti={true}
+                options={data}
+                placeholder={placeholder}
+            />
         );
     }
 }
