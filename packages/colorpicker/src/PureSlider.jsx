@@ -3,31 +3,33 @@ import classNames from 'classnames';
 import ReactDOM from 'react-dom';
 import {clamp} from '@cm-utils/clamp';
 
-const getDocument = (element: HTMLElement) => element.ownerDocument;
+// const getDocument = (element: HTMLElement) => element.ownerDocument;
+const getDocument = (element) => element.ownerDocument;
 
-interface PureSliderProps {
-    max?: number;
-    vertical: any;
-    background: any;
-    value: any;
-    onChange: any;
-}
+// interface PureSliderProps {
+//     max?: number;
+//     vertical: any;
+//     background: any;
+//     value: any;
+//     onChange: any;
+// }
 
-interface ClientRect {
-    width: number;
-    height: number;
-    left: number;
-    bottom: number;
-}
+// interface ClientRect {
+//     width: number;
+//     height: number;
+//     left: number;
+//     bottom: number;
+// }
 
-interface PureSliderState {
-    active: boolean;
-}
+// interface PureSliderState {
+//     active: boolean;
+// }
 
-class PureSlider extends PureComponent<PureSliderProps, PureSliderState> {
-    public rect: any;
+// class PureSlider extends PureComponent<PureSliderProps, PureSliderState> {
+class PureSlider extends PureComponent {
+    // public rect: any;
 
-    constructor(props: PureSliderProps) {
+    constructor(props) {
         super(props);
 
         this.state = {
@@ -40,7 +42,7 @@ class PureSlider extends PureComponent<PureSliderProps, PureSliderState> {
         this.rect = this.getBoundingRect();
     }
 
-    startUpdates = (e: React.SyntheticEvent) => {
+    startUpdates = (e) => {
         document.addEventListener('mousemove', this.handleUpdate);
         document.addEventListener('touchmove', this.handleUpdate);
         document.addEventListener('mouseup', this.stopUpdates);
@@ -54,7 +56,7 @@ class PureSlider extends PureComponent<PureSliderProps, PureSliderState> {
         this.updatePosition(this.rect, x, y);
     };
 
-    handleUpdate = (event: React.TouchEvent | React.MouseEvent) => {
+    handleUpdate = (event) => {
         event.preventDefault();
         const {x, y} = this.getPosition(event);
 
@@ -70,7 +72,7 @@ class PureSlider extends PureComponent<PureSliderProps, PureSliderState> {
         this.setState({active: false});
     };
 
-    getPosition = (event: React.TouchEvent | React.MouseEvent) => {
+    getPosition = (event) => {
         // pretty sure this just exists to determine if its touch or mouse
         const eventTouch = event.touches ? event.touches[0] : event;
 
@@ -80,13 +82,13 @@ class PureSlider extends PureComponent<PureSliderProps, PureSliderState> {
         };
     };
 
-    getPercentageValue = (value: number) => {
+    getPercentageValue = (value) => {
         const {max = 1} = this.props;
 
         return (value / max) * 100 + '%';
     };
 
-    getScaledValue = (value: number) => {
+    getScaledValue = (value) => {
         const {max = 1} = this.props;
 
         return clamp(value, 0, 1) * max;
@@ -94,12 +96,13 @@ class PureSlider extends PureComponent<PureSliderProps, PureSliderState> {
 
     // don't know why this type error
     getBoundingRect = () => {
-        const domNode = ReactDOM.findDOMNode(this) as HTMLElement;
+        // const domNode = ReactDOM.findDOMNode(this) as HTMLElement;
+        const domNode = ReactDOM.findDOMNode(this);
 
         return domNode.getBoundingClientRect();
     };
 
-    updatePosition = (rect: ClientRect, clientX: number, clientY: number) => {
+    updatePosition = (rect, clientX, clientY) => {
         const {vertical, onChange} = this.props;
 
         const value = vertical ? (rect.bottom - clientY) / rect.height : (clientX - rect.left) / rect.width;

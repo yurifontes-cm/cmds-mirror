@@ -3,7 +3,8 @@ import ReactDOM from 'react-dom';
 import classNames from 'classnames';
 import {clamp} from '@cm-utils/clamp';
 
-const getDocument = (element: HTMLElement) => element.ownerDocument;
+// const getDocument = (element: HTMLElement) => element.ownerDocument;
+const getDocument = (element) => element.ownerDocument;
 
 class MapSquare extends PureComponent {
     constructor(props) {
@@ -48,8 +49,10 @@ class MapSquare extends PureComponent {
         this.setState({active: false});
     };
 
+    // eslint-disable
     getPosition = (e) => {
         if (e.touches) {
+            // eslint-disable-next-line prefer-destructuring
             e = e.touches[0];
         }
 
@@ -58,6 +61,7 @@ class MapSquare extends PureComponent {
             y: e.clientY,
         };
     };
+    // eslint-enable
 
     getPercentageValue = (value) => {
         const {max = 1} = this.props;

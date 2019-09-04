@@ -2,6 +2,10 @@
 
 const utilityRoutes = [
     {
+        name: 'Layout',
+        folderName: '/layout',
+    },
+    {
         name: 'Visibility',
         folderName: '/visibility',
     },
@@ -16,7 +20,7 @@ const utilityRoutes = [
     {
         name: 'Opacity',
         folderName: '/opacity',
-    }
+    },
 ];
 
 export {utilityRoutes};

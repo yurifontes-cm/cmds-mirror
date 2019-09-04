@@ -1,6 +1,6 @@
 {
     "name": "@cmds/colorpicker",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -10,7 +10,7 @@
         "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
         "typescript:watch": "tsc --watch --noEmit",
         "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublishe": "cd ../.. && npm run prepub @cmds/colorpicker",
+        "prepublish": "cd ../.. && npm run prepub @cmds/colorpicker",
         "preview": "cd ../.. && npm run preview @cmds/colorpicker react",
         "start": "npm run preview"
     },
@@ -20,7 +20,7 @@
     "cmds:status": "stable",
     "component": "colorpicker",
     "cmds:menuname": "Colorpicker",
-    "webpack:entry": "src/index.ts",
+    "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",
         "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
@@ -28,6 +28,12 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
+        "@cm-utils/clamp": "^3.2.0",
+        "@cm-utils/color-string-to-rgb": "^3.2.0",
+        "@cm-utils/hsv-to-rgb": "^3.2.0",
+        "@cm-utils/rgb-to-hex": "^3.2.0",
+        "@cm-utils/rgb-to-hsv": "^3.2.0",
+        "@cm-utils/rgb-to-string": "^3.2.0",
         "@cmds/css-internal": "*"
     },
     "devDependencies": {

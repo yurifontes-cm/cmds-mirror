@@ -1,3 +1,21 @@
+#### 10.4.0 (3 Sep 2019)
+* Add: Layout utilities
+* `.cmds-g-layout-vertical-center` - aligns vertically center (flex row)
+* `.cmds-g-layout-horizontal-center` - aligns horizontal center (flex row)
+* `.cmds-g-layout-pinned` - pins layout to either side
+* `.cmds-g-layout-grouping` - applies a grouping for related elements. We currently have 3 sizes - base, small, and tiny (`.cmds-g-layout-grouping--small`, `.cmds-g-layout-grouping--tiny`)
+* Container widths:
+* `.cmds-g-layout-contain-192`
+* `.cmds-g-layout-contain-232`
+* `.cmds-g-layout-contain-304`
+* `.cmds-g-layout-contain-480`
+* `.cmds-g-layout-contain-664`
+* `.cmds-g-layout-contain-768`
+* `.cmds-g-layout-contain-800`
+* `.cmds-g-layout-contain-896`
+* `.cmds-g-layout-contain-960`
+* `.cmds-g-layout-contain-1200`
+
 #### 10.3.1 (8 Aug 2019)
 * Fix rem function missing from title font sizes.
 
