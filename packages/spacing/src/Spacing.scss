@@ -1,44 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 
 /**
- * Spacing
- * Inner spacing, applies padding
- */
-
-.cmds-spacing--inside-none {
-    padding: initial;
-}
-
-.cmds-spacing--inside-tiny {
-    padding: rem($cmds-g-space-tiny);
-}
-
-.cmds-spacing--inside-small {
-    padding: rem($cmds-g-space-small);
-}
-
-.cmds-spacing--inside-base,
-.cmds-spacing--inside-regular {
-    padding: rem($cmds-g-space-regular);
-}
-
-.cmds-spacing--inside-medium {
-    padding: rem($cmds-g-space-medium);
-}
-
-.cmds-spacing--inside-large {
-    padding: rem($cmds-g-space-large);
-}
-
-.cmds-spacing--inside-x-large {
-    padding: rem($cmds-g-space-x-large);
-}
-
-.cmds-spacing--inside-xx-large {
-    padding: rem($cmds-g-space-xx-large);
-}
-
-/**
  * Inner spacing, horizontal only
  */
 
