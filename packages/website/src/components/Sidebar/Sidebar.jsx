@@ -2,6 +2,7 @@ import React from 'react';
 import {NavLink} from 'react-router-dom';
 import {withRouter} from 'react-router';
 import {CategoryHeading} from './CategoryHeading';
+import {overviewRoutes} from './overviewRoutes';
 import {foundationRoutes} from './foundationRoutes';
 import {utilityRoutes} from './utilityRoutes';
 
@@ -111,6 +112,29 @@ class SidebarApp extends React.Component {
 
                     <div className="c-sidebar__menus cmds-spacing--auto-large">
                         <h3 className="c-sidebar__heading-components">Cmds</h3>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys.overview}
+                                ariaControls="list-overview"
+                                onClick={this.toggleActiveKey('overview')}>
+                                Overview
+                            </CategoryHeading>
+                            {activeKeys.overview && (
+                                <ul id="list-overview" className="c-sidebar__category-list">
+                                    {overviewRoutes.map(({name, folderName}) => (
+                                        <li key={folderName}>
+                                            <NavLink
+                                                activeClassName="is-active"
+                                                className="c-sidebar__link"
+                                                exact={true}
+                                                to={folderName}>
+                                                {name}
+                                            </NavLink>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
                         <div>
                             <CategoryHeading
                                 activeKey={activeKeys.foundation}
