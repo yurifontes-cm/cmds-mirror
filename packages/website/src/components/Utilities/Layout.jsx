@@ -13,8 +13,8 @@ class Layout extends PureComponent {
         return (
             <div className="c-content">
                 <div className="doc-description">
-                    <Spacing type="outside" size="xx-large">
-                        <Spacing type="children">
+                    <Spacing outsideSize="xx-large">
+                        <Spacing childrenSize="base">
                             <h1 className="doc-h1">Layout</h1>
                             <p className="doc-shortdesc">Layout helpers to help maintain consistency and save time.</p>
                         </Spacing>
@@ -58,8 +58,8 @@ class Layout extends PureComponent {
                     <h3 className="doc-h3">Examples</h3>
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <h3 className="doc-h3">Vertical alignment</h3>
-                        <Spacing size="tiny" type="inside-horizontal">
-                            <Spacing type="outside">
+                        <Spacing insideHorizontalSize="tiny">
+                            <Spacing outsideSize="base">
                                 <div className="doc-c-bg-white cmds-g-layout-vertical-center" style={{height: '200px'}}>
                                     <Button>Calculate</Button>
                                 </div>
@@ -72,8 +72,8 @@ class Layout extends PureComponent {
 
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <h3 className="doc-h3">Pinned layout 2 items</h3>
-                        <Spacing size="tiny" type="inside-horizontal">
-                            <Spacing type="outside">
+                        <Spacing insideHorizontalSize="tiny">
+                            <Spacing outsideSize="base">
                                 <div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
                                     <h2>Some text</h2>
                                     <Button>A button</Button>
@@ -88,8 +88,8 @@ class Layout extends PureComponent {
                         </Spacing>
 
                         <h3 className="doc-h3">Pinned layout 3 items</h3>
-                        <Spacing size="tiny" type="inside-horizontal">
-                            <Spacing type="outside">
+                        <Spacing insideHorizontalSize="tiny">
+                            <Spacing outsideSize="base">
                                 <div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
                                     <h2>Some text</h2>
                                     <Button>A middle button</Button>
@@ -108,8 +108,8 @@ class Layout extends PureComponent {
 
                     <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                         <h3 className="doc-h3">Grouping default size</h3>
-                        <Spacing size="tiny" type="inside-horizontal">
-                            <Spacing type="outside">
+                        <Spacing insideHorizontalSize="tiny">
+                            <Spacing outsideSize="base">
                                 <div className="doc-c-bg-white cmds-g-layout-grouping" style={{height: '100px'}}>
                                     <Button>Proceed</Button>{' '}
                                     <div>
@@ -128,8 +128,8 @@ class Layout extends PureComponent {
                         </Spacing>
 
                         <h3 className="doc-h3">Grouping small size</h3>
-                        <Spacing size="tiny" type="inside-horizontal">
-                            <Spacing type="outside">
+                        <Spacing insideHorizontalSize="tiny">
+                            <Spacing outsideSize="base">
                                 <div
                                     className="doc-c-bg-white cmds-g-layout-grouping cmds-g-layout-grouping--small"
                                     style={{height: '100px'}}>
@@ -150,8 +150,8 @@ class Layout extends PureComponent {
                         </Spacing>
 
                         <h3 className="doc-h3">Grouping tiny size</h3>
-                        <Spacing size="tiny" type="inside-horizontal">
-                            <Spacing type="outside">
+                        <Spacing insideHorizontalSize="tiny">
+                            <Spacing outsideSize="base">
                             <div
                                 className="doc-c-bg-white cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
                                 style={{height: '100px'}}>

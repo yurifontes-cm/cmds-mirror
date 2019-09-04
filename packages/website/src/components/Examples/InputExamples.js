@@ -8,11 +8,11 @@ import {CodeBlock} from '~components/CodeBlock';
 
 const InputExamples = () => (
     <React.Fragment>
-        <Spacing type="inside-vertical" size="small">
-            <Spacing type="children">
+        <Spacing insideVerticalSize="small">
+            <Spacing childrenSize="base">
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Input
                                 id="input-default"
                                 label="First name"
@@ -24,7 +24,7 @@ const InputExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Input
                                 id="input-focus"
                                 isFocused={true}
@@ -37,7 +37,7 @@ const InputExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Input
                                 id="input-placeholder"
                                 label="Last name"
@@ -49,7 +49,7 @@ const InputExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Input
                                 hideLabel={true}
                                 id="input-icon"
@@ -63,7 +63,7 @@ const InputExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Input
                                 id="input-required"
                                 label="Your alias"
@@ -76,7 +76,7 @@ const InputExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Input
                                 errorMessage="Uh oh! Spaghettio"
                                 id="input-error"
@@ -89,7 +89,7 @@ const InputExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Input
                                 id="input-select-connectright"
                                 label="Your full name"
@@ -120,7 +120,7 @@ const InputExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Input id="input-connectright" label="Amount"
                                 connectRight={<Button>Calculate</Button>}
                             />
@@ -130,7 +130,7 @@ const InputExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Input
                                 errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
                                 id="input-error-connectright"
@@ -144,7 +144,7 @@ const InputExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Input
                                 description="This is description text to help clarify"
                                 id="input-default"

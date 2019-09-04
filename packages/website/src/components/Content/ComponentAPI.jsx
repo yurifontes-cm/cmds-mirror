@@ -6,7 +6,7 @@ import ReactMarkdown from 'react-markdown';
 const ComponentAPI = (props) => {
     return (
         <React.Fragment>
-            <Spacing type="children">
+            <Spacing childrenSize="base">
                 <h1 className="cmds-heading-headline--large"
                     id="props">Component API</h1>
                 <Table className="c-props-table">

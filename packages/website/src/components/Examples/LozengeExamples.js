@@ -5,8 +5,8 @@ import {CodeBlock} from '~components/CodeBlock';
 
 const LozengeExamples = () => (
     <React.Fragment>
-        <Spacing type="inside-vertical" size="small">
-            <Spacing type="children">
+        <Spacing insideVerticalSize="small">
+            <Spacing childrenSize="base">
                 <Lozenge>Developer</Lozenge>
                 <CodeBlock>
 {`<Lozenge>Developer</Lozenge>`}

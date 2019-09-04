@@ -11,8 +11,8 @@ class Variables extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <Spacing type="outside" size="xx-large">
-                    <Spacing type="children">
+                <Spacing outsideSize="xx-large">
+                    <Spacing childrenSize="base">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
                                 <h1 className="doc-h1">Variables</h1>
@@ -25,7 +25,7 @@ class Variables extends PureComponent {
                     </Spacing>
                 </Spacing>
                 <div className="c-section">
-                    <Spacing type="inside-vertical" size="large">
+                    <Spacing insideVerticalSize="large">
                         <Table className="c-props-table">
                             <thead>
                                 <Th width="70%" textAlign="left">Variable</Th>

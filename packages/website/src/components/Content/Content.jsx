@@ -26,8 +26,8 @@ export const Content = ({data}) => {
     return (
         <div className="c-content">
             <div className="doc-description">
-                <Spacing type="outside" size="xx-large">
-                    <Spacing type="children">
+                <Spacing outsideSize="xx-large">
+                    <Spacing childrenSize="base">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
                                 <h1 className="doc-h1">
@@ -59,18 +59,18 @@ export const Content = ({data}) => {
                     </Spacing>
                 </Spacing>
                 {description && (
-                    <Spacing type="outside" size="large">
+                    <Spacing outsideSize="large">
                         <DescriptionPanel source={`${description}`} />
                     </Spacing>
                 )}
             </div>
             <div className="doc-props">
-                <Spacing type="outside" size="x-large">
+                <Spacing outsideSize="x-large">
                     <div>{props && ComponentAPI(props)}</div>
                 </Spacing>
             </div>
             <div className="dox-examples">
-                <Spacing type="outside">
+                <Spacing outsideSize="base">
                     <h1 className="cmds-heading-headline--large"
                         id="examples">
                         Examples
@@ -81,7 +81,7 @@ export const Content = ({data}) => {
                 </div>
             </div>
             <div className="doc-install">
-                <Spacing type="outside">
+                <Spacing outsideSize="base">
                     <h2 className="cmds-heading-headline--large">Installation</h2>
                 </Spacing>
                 <p>Install the component dependency:</p>
@@ -102,7 +102,7 @@ export const Content = ({data}) => {
                     id="changelog">
                     Changelog
                 </h2>
-                <Spacing type="inside-vertical">
+                <Spacing insideVerticalSize="base">
                     {Boolean(changelog) && <ChangelogPanel source={changelogData} />}
                 </Spacing>
             </div>

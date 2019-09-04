@@ -19,7 +19,7 @@ class SpinnerExamples extends PureComponent {
     render() {
         return (
             <React.Fragment>
-                <Spacing type="children" size="large">
+                <Spacing childrenSize="large">
                     <p>The Spinner is small by default. It can be aligned to the center, which is currently the only alignment configuration available.</p>
                     <div className="cmds-grid">
                         <div className="cmds-grid-3">

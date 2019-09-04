@@ -70,7 +70,7 @@ class ProgressExamples extends PureComponent {
 
         return (
             <React.Fragment>
-                <Spacing type="children" size="large">
+                <Spacing childrenSize="large">
                 <p>Press the buttons to see the Progress component in action.</p>
                     <ProgressInner>
                         <Progress percent={percent}>

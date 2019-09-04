@@ -6,11 +6,11 @@ import {Button} from '@cmds/button';
 
 const SelectExamples = () => (
     <React.Fragment>
-        <Spacing type="inside-vertical" size="small">
-            <Spacing type="children">
+        <Spacing insideVerticalSize="small">
+            <Spacing childrenSize="base">
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Select
                                 id="select-fave-fruit"
                                 label="What is your preferred fruit?"
@@ -26,7 +26,7 @@ const SelectExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Select
                                 id="select-fruit"
                                 label="What is your preferred fruit?"
@@ -43,7 +43,7 @@ const SelectExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Select
                                 id="select-fave-food"
                                 label="What is your preferred food?"
@@ -62,7 +62,7 @@ const SelectExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Select
                                 errorMessage="Please select an option"
                                 id="select-vegetable"
@@ -81,7 +81,7 @@ const SelectExamples = () => (
 
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Select
                                 id="select-version"
                                 label="What is your preferred version?"
@@ -108,7 +108,7 @@ const SelectExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Select
                                 id="select-beverage"
                                 label="What is your preferred beverage?"

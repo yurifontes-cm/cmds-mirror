@@ -5,11 +5,11 @@ import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
 /* eslint-disable max-len */
 const TextareaExamples = () => (
     <React.Fragment>
-        <Spacing type="inside-vertical" size="small">
-            <Spacing type="children" size="large">
+        <Spacing insideVerticalSize="small">
+            <Spacing childrenSize="large">
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Textarea
                                 id="textarea-default"
                                 label="Describe your ideal component"
@@ -20,7 +20,7 @@ const TextareaExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Textarea
                                 isFocused={true}
                                 id="textarea-autofocus"
@@ -32,7 +32,7 @@ const TextareaExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Textarea
                                 id="textarea-placeholder"
                                 label="What would you like for breakfast?"
@@ -44,7 +44,7 @@ const TextareaExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Textarea
                                 id="textarea-pre-filled"
                                 label="What would you like for breakfast?"
@@ -57,7 +57,7 @@ const TextareaExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Textarea
                                 id="textarea-placeholder-pre-filled"
                                 label="What would you like for breakfast?"
@@ -75,7 +75,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Textarea
                                 description="Describe your ideal component in CMDS. Include details about functionality"
                                 id="textarea-description"
@@ -87,7 +87,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Textarea
                                 id="textarea-required"
                                 label="Tell us in 50 words or less why CMDS is important"
@@ -100,7 +100,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Textarea
                                 hideLabel={true}
                                 id="textarea-hidden-label"
@@ -112,7 +112,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Textarea
                                 errorMessage="Sorry, you need a better description"
                                 id="textarea-error-message"

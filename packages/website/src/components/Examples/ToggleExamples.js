@@ -40,11 +40,11 @@ class StateContainer extends Component {
 
 const ToggleExamples = () => (
     <React.Fragment>
-        <Spacing type="children" size="large">
+        <Spacing childrenSize="large">
             <p>The Toggle’s label is required. In the examples below, the label is hidden.</p>
             <div className="cmds-grid" style={{textAlign: 'center'}}>
                 <div className="cmds-grid-3">
-                    <Spacing type="children" size="small">
+                    <Spacing childrenSize="small">
                         <form style={{display: 'flex', justifyContent: 'center'}}>
                             <Toggle
                                 checked={false}
@@ -57,7 +57,7 @@ const ToggleExamples = () => (
                     </Spacing>
                 </div>
                 <div className="cmds-grid-3">
-                    <Spacing type="children" size="small">
+                    <Spacing childrenSize="small">
                         <form style={{display: 'flex', justifyContent: 'center'}}>
                             <Toggle
                                 checked={true}
@@ -70,7 +70,7 @@ const ToggleExamples = () => (
                     </Spacing>
                 </div>
                 <div className="cmds-grid-3">
-                    <Spacing type="children" size="small">
+                    <Spacing childrenSize="small">
                         <form style={{display: 'flex', justifyContent: 'center'}}>
                             <Toggle
                                 hideLabel={true}

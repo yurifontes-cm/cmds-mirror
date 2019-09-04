@@ -12,8 +12,8 @@ class Layering extends PureComponent {
         return (
             <div className="c-content">
                 <div className="doc-description">
-                    <Spacing type="outside" size="xx-large">
-                        <Spacing type="children">
+                    <Spacing outsideSize="xx-large">
+                        <Spacing childrenSize="base">
                             <h1 className="doc-h1">Layering</h1>
                             <p className="doc-shortdesc">The layering values are used to update stacking order if elements need to be visible on top of other elements.</p>
                         </Spacing>

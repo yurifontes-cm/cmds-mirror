@@ -18,11 +18,11 @@ class BannerExamples extends PureComponent {
     render() {
         return (
             <React.Fragment>
-                <Spacing type="inside-vertical" size="small">
-                    <Spacing type="children" size="small">
+                <Spacing insideVerticalSize="small">
+                    <Spacing childrenSize="small">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                             <div className="cmds-grid-12 cmds-grid__item">
-                                <Spacing type="children">
+                                <Spacing childrenSize="base">
                                     <Banner
                                         appearance="info"
                                         heading="Your card has been saved"
@@ -35,7 +35,7 @@ class BannerExamples extends PureComponent {
                         </div>
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                             <div className="cmds-grid-12 cmds-grid__item">
-                                <Spacing type="children">
+                                <Spacing childrenSize="base">
                                     <Banner appearance="success"
                                         heading="Your card has been saved"
                                     />
@@ -45,7 +45,7 @@ class BannerExamples extends PureComponent {
                         </div>
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                             <div className="cmds-grid-12 cmds-grid__item">
-                                <Spacing type="children">
+                                <Spacing childrenSize="base">
                                     <Banner appearance="error">
                                         <p>Oh no, something has gone wrong.</p>
                                     </Banner>
@@ -55,7 +55,7 @@ class BannerExamples extends PureComponent {
                         </div>
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                             <div className="cmds-grid-12 cmds-grid__item">
-                                <Spacing type="children">
+                                <Spacing childrenSize="base">
                                     <Banner appearance="caution"
                                         heading="Error"
                                         onClose={this.onClose}

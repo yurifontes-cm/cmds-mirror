@@ -39,14 +39,14 @@ class TooltipContainer extends Component<Props, State> {
 
 /* eslint-disable max-len */
 const TooltipExamples = () => (
-    <Spacing type="outside" size="large">
-        <Spacing type="children" size="large">
+    <Spacing outsideSize="large">
+        <Spacing childrenSize="large">
             <p>See props table for all available configurations.</p>
             <div className="cmds-grid" style={{textAlign: 'center'}}>
                 <div className="cmds-grid-3">
                     <TooltipContainer>
                         {({isActive, onClick}) => (
-                            <Spacing type="children" size="small">
+                            <Spacing childrenSize="small">
                                 <Tooltip cssControlled={false} id="toggle-bottom-center" isActive={isActive} isInline={false}>
                                     <Button onClick={onClick}>Click me</Button>
                                     <span>Tooltip content should only be about one line in length. It should only contain text.</span>
@@ -59,7 +59,7 @@ const TooltipExamples = () => (
                 <div className="cmds-grid-3">
                     <TooltipContainer>
                         {({isActive, onClick}) => (
-                            <Spacing type="children" size="small">
+                            <Spacing childrenSize="small">
                                 <Tooltip cssControlled={false} id="toggle-top-left" isActive={isActive} isInline={false} position="top-left">
                                     <Button onClick={onClick}>Click me</Button>
                                     <span>Tooltip content should only be about one line in length. It should only contain text.</span>
@@ -72,7 +72,7 @@ const TooltipExamples = () => (
                 <div className="cmds-grid-3">
                     <TooltipContainer>
                         {({isActive, onClick}) => (
-                            <Spacing type="children" size="small">
+                            <Spacing childrenSize="small">
                                 <Tooltip cssControlled={false} id="toggle-left-middle" isActive={isActive} isInline={false} position="left-middle">
                                     <Button onClick={onClick}>Click me</Button>
                                     <span>Tooltip content should only be about one line in length. It should only contain text.</span>
@@ -85,7 +85,7 @@ const TooltipExamples = () => (
                 <div className="cmds-grid-3">
                     <TooltipContainer>
                         {({isActive, onClick}) => (
-                            <Spacing type="children" size="small">
+                            <Spacing childrenSize="small">
                                 <Tooltip cssControlled={false} id="toggle-right-middle" isActive={isActive} isInline={false} position="right-middle">
                                     <Button onClick={onClick}>Click me</Button>
                                     <span>Tooltip content should only be about one line in length. It should only contain text.</span>
@@ -122,9 +122,9 @@ const TooltipExamples = () => (
 );
 
 const TooltipInline = () => (
-    <Spacing type="outside" size="large">
+    <Spacing outsideSize="large">
         <h3 class="doc-h3">Inline (default)</h3>
-        <Spacing type="children">
+        <Spacing childrenSize="base">
             <div className="cmds-grid">
                 <p>Hello, why not <Tooltip id="inline-tip">
                     <strong>hover over this text</strong>
@@ -144,7 +144,7 @@ const TooltipInline = () => (
 const TooltipVisible = () => (
     <React.Fragment>
         <h3 class="doc-h3">Always visible</h3>
-        <Spacing type="children">
+        <Spacing childrenSize="base">
             <div className="cmds-grid">
                 <Tooltip id="default-tip"
                     cssControlled={false}

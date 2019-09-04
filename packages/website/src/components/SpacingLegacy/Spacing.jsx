@@ -23,8 +23,8 @@ class SpacingLegacy extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <Spacing type="outside" size="xx-large">
-                    <Spacing type="children">
+                <Spacing outsideSize="xx-large">
+                    <Spacing childrenSize="base">
                         <h1 className="doc-h1">Spacing</h1>
                         <Banner
                             appearance="info"
