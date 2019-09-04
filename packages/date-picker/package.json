@@ -18,10 +18,10 @@
     "dist"
   ],
   "category": "forms",
-  "cmds:status": "under-review",
-  "cmds:component": "date-picker",
-  "cmds:menuname": "DatePicker",
-  "cmds:shortdesc": "A Datepicker allows a user to select a single date and time, or range of dates and times.",
+  "status": "under-review",
+  "component": "date-picker",
+  "menuname": "DatePicker",
+  "shortdesc": "A Datepicker allows a user to select a single date and time, or range of dates and times.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
