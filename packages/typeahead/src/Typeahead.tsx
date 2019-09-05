@@ -1,7 +1,6 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 
-import {flavourOptions} from '../data';
 import Select from 'react-select';
 import makeAnimated from 'react-select/animated';
 
