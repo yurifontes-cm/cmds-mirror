@@ -213,6 +213,21 @@ class ColorPicker extends PureComponent {
             'is-horizontal': !this.state.isSliderVertical,
         });
 
+        if (this.props.defaultColor !== this.state.inputValue) {
+            this.setState((prev) => {
+                const {defaultColor} = this.props;
+
+                const hsvColor = parseToHsv(defaultColor);
+
+                const hex = hsvToHex(hsvColor);
+
+                return {
+                    ...prev,
+                    inputValue: hex,
+                };
+            });
+        }
+
         return (
             <div className="colorpicker-wrapper">
                 <div className="colorpicker-inner">
