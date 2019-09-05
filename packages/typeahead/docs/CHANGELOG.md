@@ -1,4 +1,4 @@
-#### 5.0.0 (5 Sep 2019)
+#### 5.0.0 (6 Sep 2019)
 * Change: Update dependencies for improved functionality.
 
 #### 4.1.1 (5 Jun 2019)
