@@ -41,29 +41,9 @@ $cmds-typeahead-menu-shadow: inset 0 2px 0 0 $cmds-g-color-white,
                     0 0 0 2px rgba($cmds-g-color-blue-500, 0.25);
     }
 
-    .cmds-typeahead__input,
-    .cmds-typeahead__placeholder {
-        padding-left: rem($cmds-g-space-tiny);
-    }
-
-    .cmds-typeahead__value-container--has-value {
-        padding: rem($cmds-g-space-tiny);
-
-        .cmds-typeahead__input {
-            padding-left: initial;
-        }
-    }
-
-    .cmds-typeahead__multi-value {
-        background-color: $cmds-g-color-light-grey;
-    }
-
-    .cmds-typeahead__multi-value__label {
-        font-size: rem($cmds-g-font-size-small);
-        padding-bottom: rem(2);
-        padding-left: rem(9);
-        padding-right: rem(5);
-        padding-top: rem(2);
+    .cmds-typeahead__value-container {
+        padding-left: rem($cmds-g-space-small);
+        padding-right: rem($cmds-g-space-small);
     }
 
     .cmds-typeahead__menu {

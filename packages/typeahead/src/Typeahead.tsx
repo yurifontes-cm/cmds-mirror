@@ -30,9 +30,8 @@ class Typeahead extends PureComponent<Props> {
             <Select
                 className="cmds-typeahead"
                 classNamePrefix="cmds-typeahead"
-                closeMenuOnSelect={false}
+                closeMenuOnSelect={true}
                 components={animatedComponents}
-                isMulti={true}
                 options={data}
                 placeholder={placeholder}
             />
