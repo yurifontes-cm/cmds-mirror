@@ -16,6 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 -   Clean up code with Typescript
 
+## [1.0.3] - 2019-09-05
+
+### Fixed
+
+-   Return `rgb` instead of `rgba` which doesn't work on IE browsers.
+
 ## [1.0.2] - 2019-09-03
 
 ### Fixed

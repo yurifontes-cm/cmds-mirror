@@ -34,6 +34,12 @@ export const toRgbString = (hsv) => {
     return rgbToString(rgb);
 };
 
+export const toRgbStringOnly = (hsv) => {
+    const rgb = hsvToRgb(hsv);
+
+    return rgbToString(rgb);
+};
+
 export const hsvToHex = (hsv) => {
     const rgb = hsvToRgb(hsv);
 
@@ -162,7 +168,7 @@ class ColorPicker extends PureComponent {
             color,
         });
 
-        onChange(toRgbString(color));
+        onChange(toRgbStringOnly(color));
     };
 
     onInputChange = (event) => {
