@@ -30,7 +30,6 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/form-hint": "^3.0.1",
-    "downshift": "^1.31.14",
     "prop-types": "^15.6.1",
     "react-select": "^3.0.4"
   },
