@@ -5,6 +5,7 @@ import {ContentErrorBoundary} from '~components/ContentErrorBoundary';
 import {Color} from '~components/Color';
 import {ColorLegacy} from '~components/ColorLegacy';
 import {Variables} from '~components/Variables';
+import {ComponentStatus} from '~components/ComponentStatus';
 import {List} from '~components/List';
 import {SpacingLegacy} from '~components/SpacingLegacy';
 import {SpacingExamples} from '~components/Examples/SpacingExamples';
@@ -37,7 +38,7 @@ import {GettingStarted} from '~components/GettingStarted'
 import './App.scss';
 
 const componentsByCategory = docs.reduce((acc, curr) => {
-    
+
     const {category, folderName} = curr;
 
     return {
@@ -56,6 +57,7 @@ const App = () => (
             <Route exact={true} path="/color" render={() => <Color />} />
             <Route exact={true} path="/color-legacy" render={() => <ColorLegacy />} />
             <Route exact={true} path="/variables" render={() => <Variables />} />
+            <Route exact={true} path="/status" render={() => <ComponentStatus />} />
             <Route exact={true} path="/visibility" render={() => <Visibility />} />
             <Route exact={true} path="/break-word" render={() => <BreakWord />} />
             <Route exact={true} path="/layering" render={() => <Layering />} />

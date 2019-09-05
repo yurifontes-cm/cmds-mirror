@@ -219,6 +219,473 @@ class Variables extends PureComponent {
                             </tbody>
                             <tbody>
                                 <tr>
+                                    <Th scope="rowgroup" className="c-props-table__group-heading" colspan="2" textAlign="left">Legacy colors</Th>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-grey-50</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#fafafb'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#fafafb</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-grey-100</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#f5f6f8'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#f5f6f8</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-grey-200</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#e9ebef'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#e9ebef</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-grey-300</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#d2d7df'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#d2d7df</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-grey-400</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#c7cdd6'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#c7cdd6</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-grey-500</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#bcc3ce'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#bcc3ce</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-grey-600</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#a5afbe'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#a5afbe</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-grey-700</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#8e9aad'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#8e9aad</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-grey-800</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#717a8a'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#717a8a</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-grey-900</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#434d5d'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#434d5d</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-green-50</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#f3fbf7'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#f3fbf7</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-green-100</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#bae8cf'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#bae8cf</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-green-200</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#98ddb8'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#98ddb8</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-green-300</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#76d1a1'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#76d1a1</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-green-400</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#23c576'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#23c576</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-green-500</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#1bb362'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#1bb362</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-green-600</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#14a553'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#14a553</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-green-700</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#0e9843'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#0e9843</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-green-800</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#088a35'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#088a35</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-green-900</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#016a19'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#016a19</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-blue-50</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#eef5ff'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#eef5ff</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-blue-100</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#cae1fc'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#cae1fc</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-blue-200</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#b0d2fb'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#b0d2fb</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-blue-300</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#96c4fa'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#96c4fa</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-blue-400</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#63b1f9'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#63b1f9</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-blue-500</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#509cf6'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#509cf6</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-blue-600</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#428cf4'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#428cf4</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-blue-700</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#347df1'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#347df1</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-blue-800</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#266ef0'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#266ef0</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-blue-900</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#104ce8'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#104ce8</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-sky-blue-500</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#19a9e5'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#19a9e5</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-red-50</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#fef7f6'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#fef7f6</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-red-100</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#f9cbc7'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#f9cbc7</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-red-200</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#f5b1ab'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#f5b1ab</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-red-300</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#f2988f'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#f2988f</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-red-400</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#f26d5c'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#f26d5c</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-red-500</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#e85244'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#e85244</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-red-600</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#e24437'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#e24437</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-red-700</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#dd362a'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#dd362a</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-red-800</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#d8281e'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#d8281e</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-red-900</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#ad0201'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#ad0201</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-orange-500</code></th>
+                                    <Td>
+                                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                                            <div className="cmds-grid__item">
+                                                <div className="c-props-table__swatch" style={{backgroundColor: '#fb911b'}} />
+                                            </div>
+                                            <div className="cmds-grid__item">#fb911b</div>
+                                        </div>
+                                    </Td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr>
                                     <Th scope="rowgroup" className="c-props-table__group-heading" colspan="2" textAlign="left">Spacing (use with <code>rem($value)</code>)</Th>
                                 </tr>
                                 <tr>
