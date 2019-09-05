@@ -1,42 +1,37 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [1.0.4] - 2019-09-05
 
-## [Unreleased]
+### 🐛 Bug Fix
 
-### Add
+-   Update the defaultColor state when re-rendered.
+-   Fix the click handler which allows to click on the color box too.
 
--   Activate colorpicker when clicking on the color box
--   Add unit tests
--   Add keyboard accessibility
+### 💅 Enhancement
 
-### Change
-
--   Clean up code with Typescript
+-   Update Changelog format.
 
 ## [1.0.3] - 2019-09-05
 
-### Fixed
+### 🐛 Bug Fix
 
 -   Return `rgb` instead of `rgba` which doesn't work on IE browsers.
 
 ## [1.0.2] - 2019-09-03
 
-### Fixed
+### 🐛 Bug Fix
 
 -   Update the z-index of `.colorpicker`
 
 ## [1.0.1] - 2019-09-03
 
-### Fixed
+### 🐛 Bug Fix
 
 -   Fix prepublish issue
 -   Change TS(X) to JS(X) to pass the test for now. Will change back to TS(X) in the near future version.
 
 ## [1.0.0] - 2019-09-02
 
-### Added
+### 🚀 Initial Launch
 
 -   Complete Colorpicker component
