@@ -76,7 +76,7 @@ class ColorPicker extends PureComponent {
         const hex = hsvToHex(hsvColor);
 
         this.state = {
-            isActive: false,
+            isActive: true,
             color: hsvColor,
             inputValue: hex,
             isSliderVertical: false,
