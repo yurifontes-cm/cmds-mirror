@@ -4,12 +4,10 @@ import classNames from 'classnames';
 import './Spacing.scss';
 
 interface Props {
-    size?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
     insideHorizontalSize?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
     insideVerticalSize?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
     outsideSize?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
     childrenSize?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
-    type?: 'inside' | 'inside-horizontal' | 'inside-vertical' | 'outside' | 'children';
     children: React.ReactNode | React.ReactNode[];
 }
 
