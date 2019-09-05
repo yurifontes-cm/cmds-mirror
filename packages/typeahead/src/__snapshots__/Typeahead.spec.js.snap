@@ -8,11 +8,11 @@ exports[`Typeahead should render correctly 1`] = `
     class="cmds-typeahead__control css-yk16xz-control"
   >
     <div
-      class="cmds-typeahead__value-container cmds-typeahead__value-container--is-multi css-1hwfws3"
+      class="cmds-typeahead__value-container css-1hwfws3"
     >
       <div
         class="cmds-typeahead__placeholder css-1wa3eu0-placeholder"
-        style="opacity:1;transition:opacity 260ms"
+        style="opacity:1;transition:opacity 1ms"
       >
         Select your name
       </div>
