@@ -3,8 +3,9 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './TickIcon.scss';
 import {Icon, IconSize} from '../Icon';
+import {IconProps} from '../Icon';
 
-interface Props {
+interface Props extends IconProps {
     className?: string;
     isActive: boolean;
     size: IconSize;

@@ -4,8 +4,8 @@ import classNames from 'classnames';
 import './Icon.scss';
 
 export type IconSize = '8' | '16' | '24' | '28' | '32' | '64';
-interface Props {
-    color: string;
+export interface IconProps {
+    color?: string;
     children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
     className?: string;
     label?: string;
@@ -13,7 +13,7 @@ interface Props {
     size: IconSize;
 }
 
-class Icon extends PureComponent<Props> {
+class Icon extends PureComponent<IconProps> {
     static propTypes = {
         /** Allows extension of classnames */
         className: PropTypes.string,
