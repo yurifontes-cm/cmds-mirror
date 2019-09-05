@@ -4,13 +4,16 @@ import classNames from 'classnames';
 import './Icon.scss';
 
 export type IconSize = '8' | '16' | '24' | '28' | '32' | '64';
-export interface IconProps {
+export interface BaseIconProps {
     color?: string;
-    children: React.ReactElement<HTMLElement>[] | React.ReactElement<HTMLElement> | JSX.Element | JSX.Element[];
     className?: string;
     label?: string;
+}
+
+interface IconProps extends BaseIconProps {
     viewBox: string;
     size: IconSize;
+    children: React.ReactNode;
 }
 
 class Icon extends PureComponent<IconProps> {

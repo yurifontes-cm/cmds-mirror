@@ -1,9 +1,9 @@
 import React, {PureComponent} from 'react';
 import {Icon, IconSize} from '../Icon';
 import PropTypes from 'prop-types';
-import {IconProps} from '../Icon';
+import {BaseIconProps} from '../Icon';
 
-interface Props extends IconProps {
+interface Props extends BaseIconProps {
     color: string;
     size: IconSize;
 }
