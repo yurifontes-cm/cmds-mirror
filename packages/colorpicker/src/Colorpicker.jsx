@@ -91,8 +91,8 @@ class ColorPicker extends PureComponent {
         };
     }
 
-    componentDidUpdate(nextProps) {
-        const nextState = this.getStateFrom(nextProps);
+    componentDidUpdate(prevProps) {
+        const nextState = this.getStateFrom(prevProps);
 
         // if (!hsvEquals(this.state.color, nextState.color)) {
         //     // eslint-disable-next-line
@@ -150,7 +150,15 @@ class ColorPicker extends PureComponent {
     onFocus = () => {
         this.inputRef.current.focus();
 
-        this.setState(() => ({isActive: true}));
+        const {defaultColor} = this.props;
+        const hsvColor = parseToHsv(defaultColor);
+        const hex = hsvToHex(hsvColor);
+
+        this.setState(() => ({
+            isActive: true,
+            color: hsvColor,
+            inputValue: hex,
+        }));
     };
 
     onBlur = (e) => {
@@ -172,7 +180,7 @@ class ColorPicker extends PureComponent {
             color,
         });
 
-        onChange(toRgbStringOnly(color));
+        onChange(hsvToHex(color));
     };
 
     onInputChange = (event) => {
@@ -217,21 +225,6 @@ class ColorPicker extends PureComponent {
             'is-horizontal': !this.state.isSliderVertical,
         });
 
-        if (this.props.defaultColor !== this.state.inputValue) {
-            this.setState((prev) => {
-                const {defaultColor} = this.props;
-
-                const hsvColor = parseToHsv(defaultColor);
-
-                const hex = hsvToHex(hsvColor);
-
-                return {
-                    ...prev,
-                    inputValue: hex,
-                };
-            });
-        }
-
         return (
             <div className="colorpicker-wrapper">
                 <div className="colorpicker-inner">
@@ -260,7 +253,7 @@ class ColorPicker extends PureComponent {
                                     type="text"
                                     maxLength={7}
                                     onChange={this.onInputChange}
-                                    value={inputValue}
+                                    value={this.props.defaultColor}
                                     ref={this.inputRef}
                                 />
                             </div>

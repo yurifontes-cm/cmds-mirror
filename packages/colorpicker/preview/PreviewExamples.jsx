@@ -13,7 +13,7 @@ class ColorSelectorApp extends Component {
     }
 
     componentDidMount() {
-        this.setState({color: '#ffae00'});
+        this.setState({color: '#28c941'});
     }
 
     handleColorChange = (color) => {
