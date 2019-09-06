@@ -6,6 +6,7 @@
 
 -   Update the defaultColor state when re-rendered.
 -   Fix the click handler which allows to click on the color box too.
+-   Fix the initial color selected in the color picker.
 
 ### 💅 Enhancement
 
