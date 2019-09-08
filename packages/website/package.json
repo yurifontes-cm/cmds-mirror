@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "audit": "package-audit",
-    "start": "npm run audit && node docgen.js && webpack-dev-server --hot --inline --config webpack.config.js",
+    "start": "node docgen.js && webpack-dev-server --hot --inline --config webpack.config.js",
     "build": "npm run audit && node docgen.js && webpack -p --config webpack.config.js",
     "docgen": "node docgen.js",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -67,7 +67,7 @@
     "prismjs": "^1.14.0",
     "prop-types": "^15.6.1",
     "react": "^16.9.0",
-    "react-docgen": "^2.20.0",
+    "react-docgen": "^5.0.0-beta.1",
     "react-dom": "^16.9.0",
     "react-markdown": "^3.3.2",
     "react-router-dom": "^4.2.2",

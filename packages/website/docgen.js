@@ -6,6 +6,27 @@ const traverse = require('@babel/traverse').default;
 
 const babelParser = require('@babel/parser');
 
+const stripTypescript = (code) => {
+    const transformed = babelParser.parse(code,{
+        sourceType: 'module',
+        plugins: ['typescript','jsx','classProperties']
+    });
+
+    traverse(transformed,{
+        TSInterfaceDeclaration(pathname) {
+            pathname.remove();
+        },
+        TSTypeAliasDeclaration(pathname) {
+            pathname.remove();
+        },
+        TSTypeAnnotation(pathname) {
+            pathname.remove();
+        }
+    });
+
+    return generate(transformed).code;
+}
+
 const packages = fs.readdirSync('..').map(key => {
     console.log('Generating doc for:', key);
     // If not dir or if dir has no package.json, leave
@@ -28,7 +49,7 @@ const packages = fs.readdirSync('..').map(key => {
     const status = packageFile['cmds:status'] || status;
     const menuName = packageFile['cmds:menuname'] || name;
     const shortdesc = packageFile['cmds:shortdesc'];
-    const category = packageFile['category'];
+    const category = packageFile.category;
     const imports = packageFile['cmds:imports'] ? (packageFile['cmds:imports'] || imports) : null;
     const {version} = packageFile;
     // if any @cmds peer dependencies are declared, we'll include these in documentation
@@ -41,33 +62,20 @@ const packages = fs.readdirSync('..').map(key => {
     const changelogFile = path.join(docPath, 'CHANGELOG.md');
     const changelog = fs.existsSync(changelogFile) && fs.statSync(changelogFile).isFile();
 
+    // sources come as an array, we'll map over what we have
     const docs = require(sources).map(src => {
         const {file} = src;
 
+        // read in the code as a string
         const code = fs.readFileSync(file).toString();
-
-        const transformed = babelParser.parse(code, {
-            sourceType: 'module',
-            plugins: ['typescript', 'jsx', 'classProperties']
-        });
-
-        traverse(transformed, {
-            TSInterfaceDeclaration(pathname) {
-                pathname.remove();
-            },
-            TSTypeAliasDeclaration(pathname) {
-                pathname.remove();
-            },
-            TSTypeAnnotation(pathname) {
-                pathname.remove();
-            }
-        });
-
-        const nointerface = generate(transformed).code;
 
         const changelogData = changelog ? fs.readFileSync(changelogFile).toString() : '';
 
-        const gen = docGen.parse(nointerface);
+        // const gen = docGen.parse(stripTypescript(code));
+
+        const gen = docGen.parse(code);
+
+        console.log('what is gen: ', gen);
 
         return Object.assign(gen, {
             name: menuName,

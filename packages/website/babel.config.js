@@ -65,7 +65,6 @@ const config = {
     ],
 
     plugins: [moduleResolverPlugin, '@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'],
-    ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))']
 };
 
 module.exports = config;

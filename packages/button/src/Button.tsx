@@ -18,6 +18,7 @@ export interface Props {
     isLoading: boolean;
     size?: 'small' | 'large' | 'full';
     target?: string;
+    /** HTML button type */
     type?: string;
 }
 
