@@ -14,9 +14,13 @@ interface Data {
 }
 
 interface Props {
+    /** an array of objects with label and value */
     data: Data[];
+    /** An optinoal placeholder */
     placeholder?: string;
+    /** On change  event to tell you what you selected */
     onChange: (selectedOption: any) => void;
+    /** Allows the typeahead to have multiple options selected with tags */
     isMulti?: boolean;
 }
 
