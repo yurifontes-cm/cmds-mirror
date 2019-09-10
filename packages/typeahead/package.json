@@ -17,10 +17,10 @@
   "files": [
     "dist"
   ],
-  "category": "forms",
+  "cmds:category": "forms",
   "cmds:status": "stable",
-  "component": "typeahead",
-  "menuname": "Typeahead",
+  "cmds:component": "typeahead",
+  "cmds:menuname": "Typeahead",
   "webpack:entry": "./src/index.ts",
   "publishConfig": {
     "access": "public",
