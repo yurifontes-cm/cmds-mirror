@@ -42,6 +42,7 @@ class Typeahead extends PureComponent<Props> {
                     components={animatedComponents}
                     onChange={onChange}
                     options={data}
+                    instanceId={id}
                     isMulti={isMulti}
                     placeholder={placeholder}
                 />
