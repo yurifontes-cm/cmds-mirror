@@ -17,7 +17,8 @@
   "files": [
     "dist"
   ],
-  "cmds:category": "forms",
+  "cmds:shortdesc": "A typeahead allows us to hint to users about the input options they have while still giving them control",
+  "category": "forms",
   "cmds:status": "stable",
   "cmds:component": "typeahead",
   "cmds:menuname": "Typeahead",
