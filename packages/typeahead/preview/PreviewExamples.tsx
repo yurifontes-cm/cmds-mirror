@@ -4,17 +4,31 @@ import {Button} from '@cmds/button';
 
 const typeahead = () => (
     <Typeahead
-        data={[
-            {value: 'ryan', label: 'Ryan'},
-            {value: 'chris', label: 'Chris'},
-            {value: 'georgie', label: 'Georgie'},
-        ]}
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
         placeholder="Select your name"
     />
 );
 
+const multiTypeahead = () => (
+    <Typeahead
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        isMulti={true}
+        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        placeholder="Select your name"
+    />
+);
+
+
 const longTypeahead = () => (
     <Typeahead
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
         data={[
             {value: '1', label: 'Across The Universe'},
             {value: '2', label: 'The Continuing Story of Bungalow Bill'},
@@ -63,11 +77,15 @@ const longTypeahead = () => (
 const examples = [
     {
         name: 'Default typeahead',
-        component: typeahead
+        component: typeahead,
     },
     {
         name: 'Typeahead with many options',
-        component: longTypeahead
+        component: longTypeahead,
+    },
+    {
+        name: 'Multi typeahead',
+        component: multiTypeahead,
     },
 ];
 

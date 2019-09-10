@@ -16,6 +16,8 @@ interface Data {
 interface Props {
     data: Data[];
     placeholder?: string;
+    onChange: (selectedOption: any) => void;
+    isMulti?: boolean;
 }
 
 /**
@@ -24,7 +26,7 @@ interface Props {
 class Typeahead extends PureComponent<Props> {
 
     render() {
-        const {data, placeholder} = this.props;
+        const {data, placeholder, onChange, isMulti = false} = this.props;
 
         return (
             <Select
@@ -32,7 +34,9 @@ class Typeahead extends PureComponent<Props> {
                 classNamePrefix="cmds-typeahead"
                 closeMenuOnSelect={true}
                 components={animatedComponents}
+                onChange={onChange}
                 options={data}
+                isMulti={isMulti}
                 placeholder={placeholder}
             />
         );
