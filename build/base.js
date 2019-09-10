@@ -109,6 +109,7 @@ module.exports = function(env = 'dev') {
             react: 'react',
             'react-dom': 'react-dom',
             moment: 'moment',
+            'react-select': 'react-select',
             idb: 'idb',
             md5: 'md5',
             // add internally required dependencies

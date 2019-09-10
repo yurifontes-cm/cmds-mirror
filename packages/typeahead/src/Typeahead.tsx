@@ -17,6 +17,7 @@ interface Props {
     /** an array of objects with label and value */
     data: Data[];
     /** An optinoal placeholder */
+    id: string;
     placeholder?: string;
     /** On change  event to tell you what you selected */
     onChange: (selectedOption: any) => void;
@@ -30,19 +31,21 @@ interface Props {
 class Typeahead extends PureComponent<Props> {
 
     render() {
-        const {data, placeholder, onChange, isMulti = false} = this.props;
+        const {data, id, placeholder, onChange, isMulti = false} = this.props;
 
         return (
-            <Select
-                className="cmds-typeahead"
-                classNamePrefix="cmds-typeahead"
-                closeMenuOnSelect={true}
-                components={animatedComponents}
-                onChange={onChange}
-                options={data}
-                isMulti={isMulti}
-                placeholder={placeholder}
-            />
+            <div className={`qa-typeahead-${id}`}>
+                <Select
+                    className="cmds-typeahead"
+                    classNamePrefix="cmds-typeahead"
+                    closeMenuOnSelect={true}
+                    components={animatedComponents}
+                    onChange={onChange}
+                    options={data}
+                    isMulti={isMulti}
+                    placeholder={placeholder}
+                />
+            </div>
         );
     }
 }
