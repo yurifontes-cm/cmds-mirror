@@ -16,10 +16,13 @@ interface Data {
 interface Props {
     /** an array of objects with label and value */
     data: Data[];
-    /** An optinoal placeholder */
+    /** Id, adds a qa hook and attaches the label to the input */
     id: string;
+    /** Allows the UI to hide the label */
     hideLabel?: boolean;
+    /** Label for the input  */
     label: string;
+    /** An optional placeholder */
     placeholder?: string;
     /** On change  event to tell you what you selected */
     onChange: (selectedOption: any) => void;
