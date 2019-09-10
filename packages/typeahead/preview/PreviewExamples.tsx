@@ -4,6 +4,7 @@ import {Button} from '@cmds/button';
 
 const typeahead = () => (
     <Typeahead
+        label="Default"
         id="default"
         onChange={(selected) => {
             console.log('you selected', selected);
@@ -15,6 +16,7 @@ const typeahead = () => (
 
 const multiTypeahead = () => (
     <Typeahead
+        label="Multiple"
         id="multi"
         onChange={(selected) => {
             console.log('you selected', selected);
@@ -28,6 +30,7 @@ const multiTypeahead = () => (
 
 const longTypeahead = () => (
     <Typeahead
+        label="Long"
         id="long"
         onChange={(selected) => {
             console.log('you selected', selected);

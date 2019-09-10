@@ -1,6 +1,6 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
-
+import classNames from 'classnames';
 import Select from 'react-select';
 import makeAnimated from 'react-select/animated';
 
@@ -18,6 +18,8 @@ interface Props {
     data: Data[];
     /** An optinoal placeholder */
     id: string;
+    hideLabel?: boolean;
+    label: string;
     placeholder?: string;
     /** On change  event to tell you what you selected */
     onChange: (selectedOption: any) => void;
@@ -31,10 +33,18 @@ interface Props {
 class Typeahead extends PureComponent<Props> {
 
     render() {
-        const {data, id, placeholder, onChange, isMulti = false} = this.props;
+        const {data, id, hideLabel, label, placeholder, onChange, isMulti = false} = this.props;
 
         return (
             <div className={`qa-typeahead-${id}`}>
+                <label
+                    className={classNames({
+                        'cmds-g-visuallyhidden': hideLabel,
+                        'cmds-label': true,
+                    })}
+                    htmlFor={id}>
+                    {label}
+                </label>
                 <Select
                     className="cmds-typeahead"
                     classNamePrefix="cmds-typeahead"
