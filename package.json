@@ -49,7 +49,7 @@
     "@cmds/cm-header": "^5.0.3",
     "@cmds/colorpicker": "^1.0.1",
     "@cmds/confetti": "^2.0.1",
-    "@cmds/css-global": "^10.3.2",
+    "@cmds/css-global": "^10.4.2",
     "@cmds/css-internal": "^3.3.2",
     "@cmds/date-picker": "^2.0.2",
     "@cmds/divider": "^2.0.1",
@@ -69,7 +69,7 @@
     "@cmds/search": "^4.0.1",
     "@cmds/select": "^6.0.4",
     "@cmds/skeleton-loader": "^3.0.0",
-    "@cmds/spacing": "^1.0.5",
+    "@cmds/spacing": "^2.0.10",
     "@cmds/statistic": "^3.0.1",
     "@cmds/status-badge": "^4.0.1",
     "@cmds/table": "^3.0.4",
@@ -78,6 +78,7 @@
     "@cmds/toast": "^3.0.2",
     "@cmds/toggle": "^4.0.1",
     "@cmds/typeahead": "^4.0.1",
+    "@types/react-select": "^3.0.4",
     "classnames": "^2.2.6",
     "postcss-hexrgba": "^1.0.1",
     "prismjs": "^1.14.0",
@@ -86,6 +87,7 @@
     "react-dom": "^16.9.0",
     "react-hot-loader": "^4.6.5",
     "react-router-dom": "^4.4.0",
+    "react-select": "^3.0.4",
     "rollup": "^1.1.2",
     "rollup-plugin-babel": "^4.3.2",
     "rollup-plugin-bundle-size": "^1.0.3",
@@ -170,7 +172,7 @@
     ],
     "coverageThreshold": {
       "global": {
-        "functions": 50
+        "functions": 0
       }
     },
     "coveragePathIgnorePatterns": [

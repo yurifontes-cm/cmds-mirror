@@ -35,8 +35,8 @@ class TickIconDoc extends PureComponent {
     render() {
         return (
             <React.Fragment>
-                <Spacing type="inside-vertical">
-                    <Spacing type="children">
+                <Spacing insideVerticalSize="base">
+                    <Spacing childrenSize="base">
                         <h3 className="doc-h3">Animated tick icon</h3>
                         <p>Click the “Toggle” button to toggle the animated tick icon next to the Button.</p>
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h cmds-grid--v-center">
@@ -74,89 +74,89 @@ import {TickIcon} from '@cmds/icon';
 
 const IconVarieties = () => (
     <React.Fragment>
-        <Spacing type="inside-vertical">
-            <Spacing type="children" size="large">
+        <Spacing insideVerticalSize="base">
+            <Spacing childrenSize="large">
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-v-x-large cmds-grid--gutter-h-large">
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <AddIcon size="32" />
                             <p className="doc-small-text">AddIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <ArrowDownIcon size="32" />
                             <p className="doc-small-text">ArrowDownIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <ArrowRightIcon size="32" />
                             <p className="doc-small-text">ArrowRightIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <CautionIcon size="32" />
                             <p className="doc-small-text">CautionIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <CaretIcon size="32" />
                             <p className="doc-small-text">CaretIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <CheckIcon size="32" />
                             <p className="doc-small-text">CheckIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <CloseCircleIcon size="32" />
                             <p className="doc-small-text">CloseCircleIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <CloseIcon size="32" />
                             <p className="doc-small-text">CloseIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <DownloadIcon size="32" />
                             <p className="doc-small-text">DownloadIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <InfoIcon size="32" />
                             <p className="doc-small-text">InfoIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <RemoveIcon size="32" />
                             <p className="doc-small-text">RemoveIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <ResetIcon size="32" />
                             <p className="doc-small-text">ResetIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <SearchIcon size="32" />
                             <p className="doc-small-text">SearchIcon</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <TickIcon isActive={true} size="32" />
                             <p className="doc-small-text">TickIcon</p>
                         </Spacing>

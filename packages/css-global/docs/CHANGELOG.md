@@ -1,6 +1,7 @@
 #### 10.4.0 (3 Sep 2019)
 * Add: Layout utilities
-* `.cmds-g-layout-vertical-center` - aligns vertically center
+* `.cmds-g-layout-vertical-center` - aligns vertically center (flex row)
+* `.cmds-g-layout-horizontal-center` - aligns horizontal center (flex row)
 * `.cmds-g-layout-pinned` - pins layout to either side
 * `.cmds-g-layout-grouping` - applies a grouping for related elements. We currently have 3 sizes - base, small, and tiny (`.cmds-g-layout-grouping--small`, `.cmds-g-layout-grouping--tiny`)
 * Container widths:

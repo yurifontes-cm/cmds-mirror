@@ -1,5 +1,8 @@
+#### 5.0.0 (6 Sep 2019)
+* Change: Update dependencies for improved functionality.
+
 #### 4.1.1 (5 Jun 2019)
-Add: External dependency for `form-hint`.
+* Add: External dependency for `form-hint`.
 
 #### 4.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
@@ -22,5 +25,4 @@ Add: External dependency for `form-hint`.
 * Update typeahead to use CMDS input
 
 #### 1.0.0
-
 * 🎉 Initial Release

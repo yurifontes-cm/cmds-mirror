@@ -5,11 +5,11 @@ import {CodeBlock} from '~components/CodeBlock';
 
 const ToastExamples = () => (
     <React.Fragment>
-        <Spacing type="inside-vertical">
-            <Spacing type="children" size="large">
+        <Spacing insideVerticalSize="base">
+            <Spacing childrenSize="large">
                 <div className="cmds-grid">
                     <div className="cmds-grid-6">
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <Toast>
                                 <h3 className="cmds-toast__heading">Journey off</h3>
                                 <p>No new subscribers will enter the journey.</p>
@@ -19,7 +19,7 @@ const ToastExamples = () => (
                         </Spacing>
                     </div>
                     <div className="cmds-grid-6">
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <Toast appearance="suggestion">
                                 <h3 className="cmds-toast__heading">Sign up forms</h3>
                                 <p>Make it easy for <a href="#">people to join your list</a> from your site, Facebook, or your iPad.</p>

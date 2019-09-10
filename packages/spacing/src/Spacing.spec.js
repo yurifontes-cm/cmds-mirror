@@ -14,37 +14,86 @@ describe('Spacing', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
-    it('should render size correctly', () => {
+    it('should render inside default size correctly when no props are used', () => {
         const wrapper = shallow(
-            <Spacing size="small">
+            <Spacing>
                 <div>hello</div>
                 <div>goodbye</div>
             </Spacing>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.cmds-spacing--inside-horizontal-none').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-vertical-none').length).toEqual(1);
     });
 
-    it('should render type correctly', () => {
+    it('should render inside horizontal size correctly', () => {
         const wrapper = shallow(
-            <Spacing type="outside">
+            <Spacing insideHorizontalSize="small">
                 <div>hello</div>
                 <div>goodbye</div>
             </Spacing>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.cmds-spacing--inside-horizontal-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-vertical-none').length).toEqual(1);
     });
 
-    it('should render size and type correctly', () => {
+    it('should render inside vertical size correctly', () => {
         const wrapper = shallow(
-            <Spacing size="small" type="inside-vertical">
+            <Spacing insideVerticalSize="small">
                 <div>hello</div>
                 <div>goodbye</div>
             </Spacing>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.cmds-spacing--inside-vertical-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-horizontal-none').length).toEqual(1);
+    });
+
+    it('should render outside size correctly', () => {
+        const wrapper = shallow(
+            <Spacing outsideSize="x-large">
+                <div>hello</div>
+                <div>goodbye</div>
+            </Spacing>
+        );
+
+        expect(wrapper.find('.cmds-spacing--outside-x-large').length).toEqual(1);
+    });
+
+    it('should render children class correctly', () => {
+        const wrapper = shallow(
+            <Spacing childrenSize="medium">
+                <div>hello</div>
+                <div>goodbye</div>
+            </Spacing>
+        );
+
+        expect(wrapper.find('.cmds-spacing--children-medium').length).toEqual(1);
+    });
+
+    it('should render inside size correctly with two inside values', () => {
+        const wrapper = shallow(
+            <Spacing insideVerticalSize="small" insideHorizontalSize="large">
+                <div>hello</div>
+                <div>goodbye</div>
+            </Spacing>
+        );
+
+        expect(wrapper.find('.cmds-spacing--inside-vertical-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-horizontal-large').length).toEqual(1);
+    });
+
+    it('should render inside size correctly if both values are the same', () => {
+        const wrapper = shallow(
+            <Spacing insideHorizontalSize="small" insideVerticalSize="small">
+                <div>hello</div>
+                <div>goodbye</div>
+            </Spacing>
+        );
+
+        expect(wrapper.find('.cmds-spacing--inside-horizontal-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-vertical-small').length).toEqual(1);
     });
 
     it('should render children when passed in', () => {
@@ -77,4 +126,16 @@ describe('Spacing', () => {
 
         expect(wrapper.find('.cmds-spacing--inside-everywhere').length).toEqual(0);
     });
+
+    it('should not render inside size with repeated name', () => {
+        const wrapper = shallow(
+            <Spacing insideVerticalSize="large" insideHorizontalSize="large">
+                <div>hello</div>
+                <div>goodbye</div>
+            </Spacing>
+        );
+
+        expect(wrapper.find('.cmds-spacing--inside-large-large').length).toEqual(0);
+    });
+
 });

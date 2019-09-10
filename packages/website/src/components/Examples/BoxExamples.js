@@ -6,11 +6,11 @@ import {CodeBlock} from '~components/CodeBlock';
 
 const BoxExamples = () => (
     <React.Fragment>
-        <Spacing type="inside-vertical" size="small">
-            <Spacing type="children" size="small">
+        <Spacing insideVerticalSize="small">
+            <Spacing childrenSize="small">
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <Box
                                 className="cmds-spacing--inner-x-large cmds-spacing--outer-large cmds-spacing--auto"
                             >
@@ -23,7 +23,7 @@ const BoxExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <Box
                                 appearance="dark"
                                 className="cmds-spacing--inner-x-large cmds-spacing--outer-large cmds-spacing--auto"

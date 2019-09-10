@@ -303,7 +303,7 @@ a {
 }
 
 .doc-longdesc--closed::before {
-    background-image: linear-gradient(transparent 50%, rgb(250, 250, 250));
+    background-image: linear-gradient(rgba(255, 255, 255, 0) 50%, rgb(250, 250, 250));
     content: '';
     height: 150px;
     left: 0;

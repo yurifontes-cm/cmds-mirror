@@ -57,11 +57,11 @@ class ModalExamples extends PureComponent {
 
         return (
             <React.Fragment>
-                <Spacing type="children" size="large">
+                <Spacing childrenSize="large">
                     <p>Click the buttons to view the Modal component. The actions inside the Modal can be adjusted as necessary.</p>
                     <div className="cmds-grid">
                         <div className="cmds-grid-3">
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <div>
                                 <Button onClick={this.openModal('standardModal')}>Open modal dialog</Button>
                                 {standardModal && (
@@ -77,7 +77,7 @@ class ModalExamples extends PureComponent {
                         </Spacing>
                         </div>
                         <div className="cmds-grid-3">
-                            <Spacing type="children" size="small">
+                            <Spacing childrenSize="small">
                                 <div>
                                     <Button onClick={this.openModal('extendedModal')}>Open modal dialog</Button>
                                     {extendedModal && (

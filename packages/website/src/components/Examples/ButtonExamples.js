@@ -35,17 +35,17 @@ class StateContainer extends Component {
 
 const ButtonExamples = () => (
     <React.Fragment>
-        <Spacing type="inside-vertical" size="small">
-            <Spacing type="children" size="large">
+        <Spacing insideVerticalSize="small">
+            <Spacing childrenSize="large">
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Button id="send-campaign">Send campaign</Button>
                             <p className="doc-small-text">Primary (default) button</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Button
                                 appearance="secondary"
                                 id="send-test-campaign"
@@ -56,7 +56,7 @@ const ButtonExamples = () => (
                         </Spacing>
                     </div>
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Button
                                 appearance="danger"
                                 id="delete-campaign"
@@ -67,7 +67,7 @@ const ButtonExamples = () => (
                         </Spacing>
                     </div>
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Button
                                 appearance="primary"
                                 id="define-recipients"
@@ -79,7 +79,7 @@ const ButtonExamples = () => (
                         </Spacing>
                     </div>
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <Button
                                 id="dismiss"
                                 isIconOnly={true}
@@ -125,7 +125,7 @@ const ButtonExamples = () => (
                 <h3 className="doc-h3">Sizes</h3>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Button
                                 id="send-campaign"
                                 size="small"
@@ -134,7 +134,7 @@ const ButtonExamples = () => (
                         </Spacing>
                     </div>
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Button
                                 appearance="secondary"
                                 id="send-test-campaign"
@@ -146,7 +146,7 @@ const ButtonExamples = () => (
                         </Spacing>
                     </div>
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Button
                                 appearance="danger"
                                 id="delete-campaign"
@@ -160,7 +160,7 @@ const ButtonExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Button
                                 id="send-campaign-full"
                                 size="full"
@@ -203,7 +203,7 @@ const ButtonExamples = () => (
                 <h3 className="doc-h3">Disabled</h3>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <Button
                                 href="http://campaignmonitor.com"
                                 id="duplicate-campaign"
@@ -215,7 +215,7 @@ const ButtonExamples = () => (
                         </Spacing>
                     </div>
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <Button
                                 id="saving-card"
                                 isDisabled={true}
@@ -227,7 +227,7 @@ const ButtonExamples = () => (
                         </Spacing>
                     </div>
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <StateContainer>
                                 {({isLoading, onClick}) => (
                                     <Button
@@ -277,7 +277,7 @@ const ButtonExamples = () => (
                 <h3 className="doc-h3">As link</h3>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <Button
                                 appearance="link"
                                 id="watch-video"
@@ -288,7 +288,7 @@ const ButtonExamples = () => (
                         </Spacing>
                     </div>
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <Button
                                 appearance="link-secondary"
                                 id="skip-step"

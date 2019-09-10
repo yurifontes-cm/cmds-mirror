@@ -12,8 +12,8 @@ class Grid extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <Spacing type="outside" size="xx-large">
-                    <Spacing type="children">
+                <Spacing outsideSize="xx-large">
+                    <Spacing childrenSize="base">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
                                 <h1 className="doc-h1">Grid</h1>
@@ -760,7 +760,7 @@ class Grid extends PureComponent {
                     </div>
                 </div>
                 <div className="c-section">
-                    <Spacing type="children">
+                    <Spacing childrenSize="base">
                         <h3 className="doc-h3">Debug</h3>
                         <p>To display the grid guideline, locate to @cmds/css-global/src/imports/grid.scss and change to:</p>
                         <CodeBlock>$cmds-grid: ( debug: true, );</CodeBlock>

@@ -95,8 +95,8 @@ class Color extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <Spacing type="outside" size="xx-large">
-                    <Spacing type="children">
+                <Spacing outsideSize="xx-large">
+                    <Spacing childrenSize="base">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
                                 <h1 className="doc-h1">Color</h1>

@@ -8,11 +8,11 @@ const names = ['jimmy', 'bob', 'john'];
 const TypeaheadExamples = () => (
     <React.Fragment>
 
-        <Spacing type="inside-vertical" size="small">
-            <Spacing type="children">
+        <Spacing insideVerticalSize="small">
+            <Spacing childrenSize="base">
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Typeahead
                                 hideLabel={true}
                                 id="items"
@@ -26,7 +26,7 @@ const TypeaheadExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Typeahead
                                 id="choose-mate"
                                 items={names}
@@ -40,7 +40,7 @@ const TypeaheadExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Typeahead
                                 hideLabel={true}
                                 id="enter-text"
@@ -53,7 +53,7 @@ const TypeaheadExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Typeahead
                                 errorMessage="I am invalid"
                                 hideLabel={true}
@@ -68,7 +68,7 @@ const TypeaheadExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <Typeahead
                                 hideLabel={true}
                                 id="names"
@@ -82,7 +82,7 @@ const TypeaheadExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing type="children">
+                        <Spacing childrenSize="base">
                             <div className="cmds-grid cmds-grid--fluid">
                                 <Typeahead
                                     hideLabel={true}

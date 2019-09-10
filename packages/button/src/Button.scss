@@ -282,6 +282,7 @@ $cmds-button-transition: 0.1s;
         transform: translateY(0);
     }
 
+    &:focus,
     &:hover {
         text-decoration: none;
     }

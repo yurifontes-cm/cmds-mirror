@@ -8,13 +8,14 @@
  */
 
 .cmds-g-layout-pinned {
+    align-items: center;
     display: flex;
     justify-content: space-between;
 }
 
 /**
- * Aligned vertical center
- */
+ * Aligned vertical center (flex row)
+ */ 
 
 .cmds-g-layout-vertical-center {
     display: flex;
@@ -22,10 +23,20 @@
 }
 
 /**
+ * Aligned horizontal center (flex row)
+ */
+
+.cmds-g-layout-horizontal-center {
+    display: flex;
+    justify-content: center;
+}
+
+/**
  * Grouping
  */
 
 .cmds-g-layout-grouping {
+    align-items: center;
     display: flex;
 }
 
@@ -57,8 +68,20 @@
     max-width: rem(304);
 }
 
+.cmds-g-layout-contain-320 {
+    max-width: rem(320);
+}
+
+.cmds-g-layout-contain-400 {
+    max-width: rem(480);
+}
+
 .cmds-g-layout-contain-480 {
     max-width: rem(480);
+}
+
+.cmds-g-layout-contain-560 {
+    max-width: rem(560);
 }
 
 .cmds-g-layout-contain-664 {
@@ -83,4 +106,13 @@
 
 .cmds-g-layout-contain-1200 {
     max-width: rem(1200);
+}
+
+.cmds-g-layout-contain-1600 {
+    max-width: rem(1600);
+}
+
+.cmds-g-layout-contain-center {
+    margin-left: auto;
+    margin-right: auto;
 }

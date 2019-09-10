@@ -42,7 +42,7 @@ class StateContainer extends Component {
 
 const ChoiceExamples = () => (
     <React.Fragment>
-        <Spacing type="children">
+        <Spacing childrenSize="base">
             <h3 className="doc-h3">Radio group</h3>
             <StateContainer>
                 {({toggleCheck, checked}) => (
@@ -324,7 +324,7 @@ const ChoiceExamples = () => (
             <StateContainer>
                 {({toggleCheck, checked}) => {
                     return (
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <Choice
                                 appearance="compact-panel"
                                 checked={checked === 'compact-one'}
@@ -367,7 +367,7 @@ const ChoiceExamples = () => (
 {`<StateContainer>
     {({toggleCheck, checked}) => {
         return (
-            <Spacing type="children" size="small">
+            <Spacing childrenSize="small">
                 <Choice
                     appearance="compact-panel"
                     checked={checked === 'compact-one'}
@@ -411,7 +411,7 @@ const ChoiceExamples = () => (
             <StateContainer>
                 {({handleCheckboxChange, checkbox}) => {
                     return (
-                        <Spacing type="children" size="small">
+                        <Spacing childrenSize="small">
                             <Choice
                                 appearance="compact-panel"
                                 type="checkbox"
@@ -452,7 +452,7 @@ const ChoiceExamples = () => (
 {`<StateContainer>
     {({handleCheckboxChange, checkbox}) => {
         return (
-            <Spacing type="children" size="small">
+            <Spacing childrenSize="small">
                 <Choice
                     appearance="compact-panel"
                     type="checkbox"

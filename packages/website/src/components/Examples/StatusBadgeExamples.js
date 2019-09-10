@@ -5,7 +5,7 @@ import {CodeBlock} from '~components/CodeBlock';
 
 const StatusBadgeExamples = () => (
     <React.Fragment>
-        <Spacing type="children" size="large">
+        <Spacing childrenSize="large">
         <p>See props table for details on all available configurations.</p>
             <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h">
                 <div className="cmds-grid__item">

@@ -34,6 +34,12 @@ export const toRgbString = (hsv) => {
     return rgbToString(rgb);
 };
 
+export const toRgbStringOnly = (hsv) => {
+    const rgb = hsvToRgb(hsv);
+
+    return rgbToString(rgb);
+};
+
 export const hsvToHex = (hsv) => {
     const rgb = hsvToRgb(hsv);
 
@@ -69,6 +75,8 @@ class ColorPicker extends PureComponent {
     constructor(props) {
         super(props);
 
+        this.inputRef = React.createRef();
+
         const {defaultColor = 'rgba(0,0,0,1)'} = this.props;
 
         const hsvColor = parseToHsv(defaultColor);
@@ -83,8 +91,8 @@ class ColorPicker extends PureComponent {
         };
     }
 
-    componentDidUpdate(nextProps) {
-        const nextState = this.getStateFrom(nextProps);
+    componentDidUpdate(prevProps) {
+        const nextState = this.getStateFrom(prevProps);
 
         // if (!hsvEquals(this.state.color, nextState.color)) {
         //     // eslint-disable-next-line
@@ -140,7 +148,17 @@ class ColorPicker extends PureComponent {
     };
 
     onFocus = () => {
-        this.setState(() => ({isActive: true}));
+        this.inputRef.current.focus();
+
+        const {defaultColor} = this.props;
+        const hsvColor = parseToHsv(defaultColor);
+        const hex = hsvToHex(hsvColor);
+
+        this.setState(() => ({
+            isActive: true,
+            color: hsvColor,
+            inputValue: hex,
+        }));
     };
 
     onBlur = (e) => {
@@ -162,7 +180,7 @@ class ColorPicker extends PureComponent {
             color,
         });
 
-        onChange(toRgbString(color));
+        onChange(hsvToHex(color));
     };
 
     onInputChange = (event) => {
@@ -210,7 +228,7 @@ class ColorPicker extends PureComponent {
         return (
             <div className="colorpicker-wrapper">
                 <div className="colorpicker-inner">
-                    <div style={{background: this.props.defaultColor}} className="output">
+                    <div style={{background: this.props.defaultColor}} className="output" onClick={this.onFocus}>
                         <svg className="output-icon" width="9" height="9" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="M6.88 1.12C8.05-.05 9 .35 9 2v4c0 1.657-1.349 3-3 3H2C.343 9-.05 8.05 1.12 6.88l5.76-5.76z"
@@ -235,7 +253,8 @@ class ColorPicker extends PureComponent {
                                     type="text"
                                     maxLength={7}
                                     onChange={this.onInputChange}
-                                    value={inputValue}
+                                    value={this.props.defaultColor}
+                                    ref={this.inputRef}
                                 />
                             </div>
                             {isActive && (

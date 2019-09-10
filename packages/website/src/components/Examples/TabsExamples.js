@@ -5,8 +5,8 @@ import {CodeBlock} from '~components/CodeBlock';
 
 const TabsExamples = () => (
     <React.Fragment>
-        <Spacing type="inside-vertical">
-            <Spacing type="children" size="large">
+        <Spacing insideVerticalSize="base">
+            <Spacing childrenSize="large">
                 <Tabs label="UI Services">
                     <Tab
                         id="ryan"

@@ -1,3 +1,23 @@
+# Changelog
+
+## [1.0.4] - 2019-09-06
+
+### 🐛 Bug Fix
+
+-   Update the defaultColor state when re-rendered.
+-   Fix the click handler which allows to click on the color box too.
+-   Fix the initial color selected in the color picker.
+
+### 💅 Enhancement
+
+-   Update Changelog format.
+
+## [1.0.3] - 2019-09-05
+
+### 🐛 Bug Fix
+
+-   Return `rgb` instead of `rgba` which doesn't work on IE browsers.
+
 ## [1.0.2] - 2019-09-03
 
 ### 🐛 Bug Fix
@@ -13,6 +33,6 @@
 
 ## [1.0.0] - 2019-09-02
 
-### 🚀 Launched
+### 🚀 Initial Launch
 
 -   Complete Colorpicker component

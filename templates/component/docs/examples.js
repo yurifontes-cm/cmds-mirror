@@ -5,7 +5,7 @@ import {CodeBlock} from '~components/CodeBlock';
 
 const {{Name}}Examples = () => (
     <React.Fragment>
-        <Spacing type="children">
+        <Spacing childrenSize="base">
             <{{Name}} />
             <p className="doc-small-text">Default example</p>
         </Spacing>
