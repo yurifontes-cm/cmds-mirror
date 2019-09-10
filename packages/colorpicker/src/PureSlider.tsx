@@ -3,30 +3,29 @@ import classNames from 'classnames';
 import ReactDOM from 'react-dom';
 import {clamp} from '@cm-utils/clamp';
 
-interface PureSliderProps {
+type PureSliderProps = {
     max: number;
     vertical: boolean;
     value: number;
     onChange: (event: number) => void;
-}
+};
 
-interface PureSliderState {
+type PureSliderState = {
     active: boolean;
-}
+};
 
 class PureSlider extends PureComponent<PureSliderProps, PureSliderState> {
-    rect!: number;
+    rect!: ClientRect;
+    slider: any;
 
     constructor(props: PureSliderProps) {
         super(props);
 
+        this.slider = React.createRef<HTMLDivElement>();
+
         this.state = {
             active: false,
         };
-    }
-
-    componentDidMount() {
-        this.rect = this.getBoundingRect();
     }
 
     startUpdates = (event: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>): void => {
@@ -37,16 +36,17 @@ class PureSlider extends PureComponent<PureSliderProps, PureSliderState> {
 
         event.preventDefault();
 
-        const {x, y} = this.getPosition(event);
+        const {x, y} = this.getPosition(event as any);
 
         this.rect = this.getBoundingRect();
         this.setState({active: true});
         this.updatePosition(this.rect, x, y);
     };
 
-    handleUpdate = (event) => {
+    handleUpdate = (event: MouseEvent | TouchEvent): void => {
         event.preventDefault();
-        const {x, y} = this.getPosition(event);
+
+        const {x, y} = this.getPosition(event as any);
 
         this.updatePosition(this.rect, x, y);
     };
@@ -60,37 +60,33 @@ class PureSlider extends PureComponent<PureSliderProps, PureSliderState> {
         this.setState({active: false});
     };
 
-    getPosition = (event: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>): {x: number; y: number} => {
+    getPosition = (event: React.MouseEvent | TouchEvent): {x: number; y: number} => {
         // pretty sure this just exists to determine if its touch or mouse
-        const eventTouch = event.touches ? event.touches[0] : event;
+        const eventTouch = (event as TouchEvent).touches ? (event as TouchEvent).touches[0] : event;
 
         return {
-            x: eventTouch.clientX,
-            y: eventTouch.clientY,
+            x: (eventTouch as React.MouseEvent).clientX,
+            y: (eventTouch as React.MouseEvent).clientY,
         };
     };
 
-    getPercentageValue = (value) => {
+    getPercentageValue = (value: number) => {
         const {max = 1} = this.props;
 
         return (value / max) * 100 + '%';
     };
 
-    getScaledValue = (value) => {
+    getScaledValue = (value: number) => {
         const {max = 1} = this.props;
 
         return clamp(value, 0, 1) * max;
     };
 
-    // don't know why this type error
     getBoundingRect = () => {
-        // const domNode = ReactDOM.findDOMNode(this) as HTMLElement;
-        const domNode = ReactDOM.findDOMNode(this);
-
-        return domNode.getBoundingClientRect();
+        return this.slider.current.getBoundingClientRect();
     };
 
-    updatePosition = (rect, clientX, clientY) => {
+    updatePosition = (rect: ClientRect, clientX: number, clientY: number) => {
         const {vertical, onChange} = this.props;
 
         const value = vertical ? (rect.bottom - clientY) / rect.height : (clientX - rect.left) / rect.width;
@@ -104,8 +100,6 @@ class PureSlider extends PureComponent<PureSliderProps, PureSliderState> {
         const {vertical, value} = this.props;
         const attr = vertical ? 'bottom' : 'left';
 
-        // console.log('pointer', value);
-
         return {
             [attr]: this.getPercentageValue(value),
         };
@@ -116,7 +110,7 @@ class PureSlider extends PureComponent<PureSliderProps, PureSliderState> {
         const classes = classNames('slider', vertical ? 'vertical' : 'horizontal');
 
         return (
-            <div className={classes} onMouseDown={this.startUpdates} onTouchStart={this.startUpdates}>
+            <div ref={this.slider} className={classes} onMouseDown={this.startUpdates} onTouchStart={this.startUpdates}>
                 <div className="track" />
                 <div className="pointer" style={this.getCss()} />
             </div>
