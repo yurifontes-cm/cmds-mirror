@@ -3,12 +3,23 @@ import ReactDOM from 'react-dom';
 import classNames from 'classnames';
 import {clamp} from '@cm-utils/clamp';
 
-// const getDocument = (element: HTMLElement) => element.ownerDocument;
-const getDocument = (element) => element.ownerDocument;
+type MapSquareProps = {
+    backgroundColor: string;
+    className: string;
+    x: number;
+    y: number;
+};
 
-class MapSquare extends PureComponent {
-    constructor(props) {
+type MapSquareState = {
+    active: boolean;
+};
+
+const getDocument = (element: HTMLElement) => element.ownerDocument;
+
+class MapSquare extends PureComponent<MapSquareProps, MapSquareState> {
+    constructor(props: MapSquareProps) {
         super(props);
+
         this.state = {
             active: false,
         };
