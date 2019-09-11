@@ -101,7 +101,7 @@ class ColorpickerHelper extends PureComponent<PureSliderProps> {
         const attr = vertical ? 'bottom' : 'left';
 
         return {
-            [attr]: this.getPercentageValue(value),
+            [attr]: this.getPercentageValue(value!),
         };
     };
 
