@@ -7,6 +7,17 @@ import {UtilitySummary} from './UtilitySummary';
 
 const containSizes = ['192', '232', '304', '400', '480', '560', '664', '768', '800', '896', '960', '1200', '1600'];
 
+const  positionDirections = [
+    'top-left',
+    'top-right',
+    'bottom-right',
+    'bottom-left',
+    'bottom-center',
+    'top-center',
+    'center-right',
+    'center-left',
+];
+
 class Layout extends PureComponent {
     constructor(props) {
         super(props);
@@ -44,12 +55,23 @@ class Layout extends PureComponent {
                     />
 
                     <UtilitySummary
+                        title="Positioning"
+                        description="Positions a child element in one of the combinations of top, right, bottom, left"
+                    />
+
+                    {positionDirections.map((direction) => (
+                        <React.Fragment>
+                            <h3 className="doc-h3">{direction}</h3>
+                            <CodeBlock>{`.cmds-g-layout-position-${direction}`}</CodeBlock>
+                        </React.Fragment>
+                    ))}
+
+                    <UtilitySummary
                         title="Contained widths"
                         description={
                             <span>
                                 A list of set sizes which will apply max-width containers consistently, for situations
-                                where these contained widths need to be centered we use `.cmds-g-layout-contain-center`,
-                                this will apply a `margin-left: auto` and a `margin-right: auto`
+                                where these contained widths need to be centered we use `.cmds-g-layout-contain-center`
                             </span>
                         }
                     />
@@ -59,7 +81,6 @@ class Layout extends PureComponent {
                             <CodeBlock>{`.cmds-g-layout-contain-${containSize}`}</CodeBlock>
                         </React.Fragment>
                     ))}
-                    
                 </div>
                 <div className="doc-c-example">
                     <h3 className="doc-h3">Examples</h3>
