@@ -36,7 +36,11 @@ class Layout extends PureComponent {
                     <CodeBlock>{'.cmds-g-layout-pinned'}</CodeBlock>
 
                     <h2 className="doc-h2">Contained widths</h2>
-                    <p>A list of set sizes which will apply max-width containers consistently, for situations where these contained widths need to be centered we use `.cmds-g-layout-contain-center`, this will apply a `margin-left: auto` and a `margin-right: auto`</p>
+                    <p>
+                        A list of set sizes which will apply max-width containers consistently, for situations where
+                        these contained widths need to be centered we use `.cmds-g-layout-contain-center`, this will
+                        apply a `margin-left: auto` and a `margin-right: auto`
+                    </p>
                     <h3 className="doc-h3">192</h3>
                     <CodeBlock>.cmds-g-layout-contain-192</CodeBlock>
                     <h3 className="doc-h3">232</h3>
@@ -76,6 +80,20 @@ class Layout extends PureComponent {
                             </Spacing>
                             <CodeBlock>
                                 {`<div className="cmds-g-layout-vertical-center" style={{height: '200px'}}><Button>Calculate</Button></div>`}
+                            </CodeBlock>
+                        </Spacing>
+                    </div>
+
+                    <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                        <h3 className="doc-h3">Horizontal alignment</h3>
+                        <Spacing insideHorizontalSize="tiny">
+                            <Spacing outsideSize="base">
+                                <div className="doc-c-bg-white cmds-g-horizontal-vertical-center" style={{height: '200px'}}>
+                                    <Button>Calculate</Button>
+                                </div>
+                            </Spacing>
+                            <CodeBlock>
+                                {`<div className="cmds-g-horizontal-vertical-center" style={{height: '200px'}}><Button>Calculate</Button></div>`}
                             </CodeBlock>
                         </Spacing>
                     </div>
