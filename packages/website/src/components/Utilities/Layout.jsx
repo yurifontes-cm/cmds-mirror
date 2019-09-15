@@ -105,11 +105,11 @@ class Layout extends PureComponent {
                                 <div
                                     className="doc-c-bg-white cmds-g-layout-horizontal-center"
                                     style={{height: '200px'}}>
-                                    <Button>Calculate</Button>
+                                    <div><Button>Calculate</Button></div>
                                 </div>
                             </Spacing>
                             <CodeBlock>
-                                {`<div className="cmds-g-layout-horizontal-center" style={{height: '200px'}}><Button>Calculate</Button></div>`}
+                                {`<div className="cmds-g-layout-horizontal-center" style={{height: '200px'}}><div><Button>Calculate</Button></div></div>`}
                             </CodeBlock>
                         </Spacing>
                     </div>
