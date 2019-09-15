@@ -3,6 +3,10 @@ import {CodeBlock} from '../CodeBlock';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
 
+import {UtilitySummary} from './UtilitySummary';
+
+const containSizes = ['192', '232', '304', '400', '480', '560', '664', '768', '800', '896', '960', '1200', '1600'];
+
 class Layout extends PureComponent {
     constructor(props) {
         super(props);
@@ -20,53 +24,42 @@ class Layout extends PureComponent {
                         </Spacing>
                     </Spacing>
 
-                    <h2 className="doc-h2">Vertical align center</h2>
-                    <p>Vertically align the children of an element</p>
-                    <CodeBlock>{'.cmds-g-layout-vertical-center'}</CodeBlock>
+                    <UtilitySummary
+                        title="Vertical align center"
+                        description="Vertically align the children of an element"
+                        selector=".cmds-g-layout-vertical-center"
+                    />
 
-                    <h2 className="doc-h2">Horizontal align center</h2>
-                    <p>Horizontal align the children of an element</p>
-                    <CodeBlock>{'.cmds-g-layout-horizontal-center'}</CodeBlock>
+                    <UtilitySummary
+                        title="Horizontal align center"
+                        description="Horizontal align the children of an element"
+                        selector=".cmds-g-layout-horizontal-center"
+                    />
 
-                    <h2 className="doc-h2">Pinned</h2>
-                    <p>
-                        Pins children of an element to the edges of the element. If there are more than 2 children it
-                        will evenly space the child elements horizontally
-                    </p>
-                    <CodeBlock>{'.cmds-g-layout-pinned'}</CodeBlock>
+                    <UtilitySummary
+                        title="Pinned"
+                        description="Pins children of an element to the edges of the element. If there are more than 2 children it
+                        will evenly space the child elements horizontally"
+                        selector=".cmds-g-layout-pinned"
+                    />
 
-                    <h2 className="doc-h2">Contained widths</h2>
-                    <p>
-                        A list of set sizes which will apply max-width containers consistently, for situations where
-                        these contained widths need to be centered we use `.cmds-g-layout-contain-center`, this will
-                        apply a `margin-left: auto` and a `margin-right: auto`
-                    </p>
-                    <h3 className="doc-h3">192</h3>
-                    <CodeBlock>.cmds-g-layout-contain-192</CodeBlock>
-                    <h3 className="doc-h3">232</h3>
-                    <CodeBlock>.cmds-g-layout-contain-232</CodeBlock>
-                    <h3 className="doc-h3">304</h3>
-                    <CodeBlock>.cmds-g-layout-contain-304</CodeBlock>
-                    <h3 className="doc-h3">400</h3>
-                    <CodeBlock>.cmds-g-layout-contain-400</CodeBlock>
-                    <h3 className="doc-h3">480</h3>
-                    <CodeBlock>.cmds-g-layout-contain-480</CodeBlock>
-                    <h3 className="doc-h3">560</h3>
-                    <CodeBlock>.cmds-g-layout-contain-560</CodeBlock>
-                    <h3 className="doc-h3">664</h3>
-                    <CodeBlock>.cmds-g-layout-contain-664</CodeBlock>
-                    <h3 className="doc-h3">768</h3>
-                    <CodeBlock>.cmds-g-layout-contain-768</CodeBlock>
-                    <h3 className="doc-h3">800</h3>
-                    <CodeBlock>.cmds-g-layout-contain-800</CodeBlock>
-                    <h3 className="doc-h3">896</h3>
-                    <CodeBlock>.cmds-g-layout-contain-896</CodeBlock>
-                    <h3 className="doc-h3">960</h3>
-                    <CodeBlock>.cmds-g-layout-contain-960</CodeBlock>
-                    <h3 className="doc-h3">1200</h3>
-                    <CodeBlock>.cmds-g-layout-contain-1200</CodeBlock>
-                    <h3 className="doc-h3">1600</h3>
-                    <CodeBlock>.cmds-g-layout-contain-1600</CodeBlock>
+                    <UtilitySummary
+                        title="Contained widths"
+                        description={
+                            <span>
+                                A list of set sizes which will apply max-width containers consistently, for situations
+                                where these contained widths need to be centered we use `.cmds-g-layout-contain-center`,
+                                this will apply a `margin-left: auto` and a `margin-right: auto`
+                            </span>
+                        }
+                    />
+                    {containSizes.map((containSize) => (
+                        <React.Fragment>
+                            <h3 className="doc-h3">{containSize}</h3>
+                            <CodeBlock>{`.cmds-g-layout-contain-${containSize}`}</CodeBlock>
+                        </React.Fragment>
+                    ))}
+                    
                 </div>
                 <div className="doc-c-example">
                     <h3 className="doc-h3">Examples</h3>
@@ -88,7 +81,9 @@ class Layout extends PureComponent {
                         <h3 className="doc-h3">Horizontal alignment</h3>
                         <Spacing insideHorizontalSize="tiny">
                             <Spacing outsideSize="base">
-                                <div className="doc-c-bg-white cmds-g-horizontal-vertical-center" style={{height: '200px'}}>
+                                <div
+                                    className="doc-c-bg-white cmds-g-horizontal-vertical-center"
+                                    style={{height: '200px'}}>
                                     <Button>Calculate</Button>
                                 </div>
                             </Spacing>
