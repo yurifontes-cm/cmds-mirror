@@ -1,4 +1,4 @@
-#### 5.1.0 (16 Sep 2019)
+#### 5.2.0 (16 Sep 2019)
 * Add: Error state.
 * Add: Disabled state.
 
