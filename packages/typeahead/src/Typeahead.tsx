@@ -6,6 +6,7 @@ import makeAnimated from 'react-select/animated';
 
 const animatedComponents = makeAnimated();
 
+import {FormHint} from '@cmds/form-hint';
 import './Typeahead.scss';
 
 interface Data {
@@ -14,18 +15,24 @@ interface Data {
 }
 
 interface Props {
-    /** an array of objects with label and value */
+    /** An array of objects with label and value */
     data: Data[];
     /** Id, adds a qa hook and attaches the label to the input */
     id: string;
-    /** Allows the UI to hide the label */
+    /** Sets the error message, dependant on isInvalid */
+    errorMessage: string,
+    /** Visually hides the label. */
     hideLabel?: boolean;
-    /** Label for the input  */
+    /** Provides a label for the component. Hide with `hideLabel`. */
     label: string;
     /** An optional placeholder */
     placeholder?: string;
-    /** On change  event to tell you what you selected */
+    /** On change event to tell you what you selected */
     onChange: (selectedOption: any) => void;
+    /** Signals if the component is disabled. */
+    isDisabled?: boolean;
+    /** Signals that the component is in an invalid state */
+    isInvalid?: boolean,
     /** Allows the typeahead to have multiple options selected with tags */
     isMulti?: boolean;
 }
@@ -36,7 +43,26 @@ interface Props {
 class Typeahead extends PureComponent<Props> {
 
     render() {
-        const {data, id, hideLabel, label, placeholder, onChange, isMulti = false} = this.props;
+        const {
+            data,
+            errorMessage,
+            id,
+            hideLabel,
+            label,
+            placeholder,
+            onChange,
+            isDisabled,
+            isInvalid,
+            isMulti = false,
+        } = this.props;
+
+        const formHint = (
+            <FormHint
+                errorMessage={errorMessage}
+                id={`${id}-hint`}
+                isInvalid={isInvalid}
+            />
+        );
 
         return (
             <div className={`qa-typeahead-${id}`}>
@@ -49,16 +75,21 @@ class Typeahead extends PureComponent<Props> {
                     {label}
                 </label>
                 <Select
-                    className="cmds-typeahead"
+                    className={classNames({
+                        'cmds-typeahead': true,
+                        'is-invalid': isInvalid,
+                    })}
                     classNamePrefix="cmds-typeahead"
                     closeMenuOnSelect={true}
                     components={animatedComponents}
                     onChange={onChange}
                     options={data}
+                    isDisabled={isDisabled}
                     instanceId={id}
                     isMulti={isMulti}
                     placeholder={placeholder}
                 />
+                {Boolean(isInvalid) && formHint}
             </div>
         );
     }
