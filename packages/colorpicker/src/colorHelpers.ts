@@ -6,18 +6,18 @@ import {rgbToHex} from '@cm-utils/rgb-to-hex';
 import {isColorDark} from '@cm-utils/is-color-dark';
 
 // rgba or hex to HSV array
-export const parseToHsv = (color) => {
+export const parseToHsv = (color: string) => {
     const newColor = colorStringToRgb(color);
     const hsv = rgbToHsv(newColor);
 
     const alpha = newColor.length === 4 ? color[3] : 1;
 
-    hsv.push(alpha);
+    hsv.push(alpha as any);
 
     return hsv;
 };
 
-export const toRgbString = (hsv) => {
+export const toRgbString = (hsv: string[]) => {
     const rgb = hsvToRgb(hsv);
 
     if (hsv.length === 4) {
@@ -27,26 +27,26 @@ export const toRgbString = (hsv) => {
     return rgbToString(rgb);
 };
 
-export const toRgbStringOnly = (hsv) => {
+export const toRgbStringOnly = (hsv: string[]) => {
     const rgb = hsvToRgb(hsv);
 
     return rgbToString(rgb);
 };
 
-export const hsvToHex = (hsv) => {
+export const hsvToHex = (hsv: string[]) => {
     const rgb = hsvToRgb(hsv);
 
     return rgbToHex(rgb);
 };
 
-export const hsvEquals = (hsv1, hsv2) => toRgbString(hsv1) === toRgbString(hsv2);
+export const hsvEquals = (hsv1: string[], hsv2: string[]) => toRgbString(hsv1) === toRgbString(hsv2);
 
-export const isDark = (hsv) => {
+export const isDark = (hsv: string[]) => {
     const [red, green, blue] = hsvToRgb(hsv);
 
     return isColorDark({red, green, blue});
 };
 
-export const getBackgroundHue = (color) => {
-    return toRgbString([color[0], 100, 100]);
+export const getBackgroundHue = (color: string) => {
+    return toRgbString([color[0], 100 as any, 100]);
 };
