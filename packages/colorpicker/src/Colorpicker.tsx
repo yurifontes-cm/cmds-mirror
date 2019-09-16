@@ -2,85 +2,33 @@ import React, {PureComponent} from 'react';
 import classNames from 'classnames';
 import {MapSquare} from './MapSquare';
 import {PureSlider} from './PureSlider';
-import {rgbToString} from '@cm-utils/rgb-to-string';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {hsvToRgb} from '@cm-utils/hsv-to-rgb';
-import {rgbToHsv} from '@cm-utils/rgb-to-hsv';
-import {rgbToHex} from '@cm-utils/rgb-to-hex';
-import {colorStringToRgb} from '@cm-utils/color-string-to-rgb';
-import {isColorDark} from '@cm-utils/is-color-dark';
 import {ColorKeys} from './Keys';
+import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './colorHelpers';
 import './Colorpicker.scss';
 
-// rgba or hex to HSV array
-export const parseToHsv = (color) => {
-    const newColor = colorStringToRgb(color);
-    const hsv = rgbToHsv(newColor);
-
-    const alpha = newColor.length === 4 ? color[3] : 1;
-
-    hsv.push(alpha);
-
-    return hsv;
+type ColorPickerProps = {
+    defaultColor: string;
+    onChange: (color: string) => void;
 };
 
-export const toRgbString = (hsv) => {
-    const rgb = hsvToRgb(hsv);
-
-    if (hsv.length === 4) {
-        rgb.push(hsv[3]);
-    }
-
-    return rgbToString(rgb);
+type ColorPickerState = {
+    isActive: boolean;
+    inputValue: string;
+    color: number[];
+    isSliderVertical: boolean;
 };
 
-export const toRgbStringOnly = (hsv) => {
-    const rgb = hsvToRgb(hsv);
+class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
+    inputRef!: React.RefObject<HTMLInputElement>;
 
-    return rgbToString(rgb);
-};
-
-export const hsvToHex = (hsv) => {
-    const rgb = hsvToRgb(hsv);
-
-    return rgbToHex(rgb);
-};
-
-export const hsvEquals = (hsv1, hsv2) => toRgbString(hsv1) === toRgbString(hsv2);
-
-export const isDark = (hsv) => {
-    const [red, green, blue] = hsvToRgb(hsv);
-
-    return isColorDark({red, green, blue});
-};
-
-export const getBackgroundHue = (color) => {
-    return toRgbString([color[0], 100, 100]);
-};
-
-// interface ColorPickerProps {
-//     defaultColor: string;
-//     onChange: (color: string) => void;
-// }
-
-// interface ColorPickerState {
-//     isActive: boolean;
-//     inputValue: string;
-//     color: number[];
-//     isSliderVertical: boolean;
-// }
-
-// class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
-class ColorPicker extends PureComponent {
-    constructor(props) {
+    constructor(props: ColorPickerProps) {
         super(props);
 
         this.inputRef = React.createRef();
 
         const {defaultColor = 'rgba(0,0,0,1)'} = this.props;
-
         const hsvColor = parseToHsv(defaultColor);
-
         const hex = hsvToHex(hsvColor);
 
         this.state = {
@@ -91,27 +39,17 @@ class ColorPicker extends PureComponent {
         };
     }
 
-    componentDidUpdate(prevProps) {
+    componentDidUpdate(prevProps: ColorPickerProps) {
         const nextState = this.getStateFrom(prevProps);
-
-        // if (!hsvEquals(this.state.color, nextState.color)) {
-        //     // eslint-disable-next-line
-        //     this.setState((currentState) => {
-        //         return {
-        //             ...currentState,
-        //             ...nextState,
-        //         };
-        //     });
-        // }
     }
 
-    getStateFrom = (props) => {
+    getStateFrom = (props: ColorPickerProps) => {
         return {
             color: parseToHsv(props.defaultColor),
         };
     };
 
-    updateInputValue = (color) => {
+    updateInputValue = (color: number[]) => {
         this.setState(() => {
             return {
                 inputValue: hsvToHex(color),
@@ -119,24 +57,20 @@ class ColorPicker extends PureComponent {
         });
     };
 
-    handleHueChange = (hue) => {
+    handleHueChange = (hue: number) => {
         const {color} = this.state;
         const [, s, v, a] = color;
-
-        // console.log('hue', hue);
 
         this.updateInputValue(color);
         this.update([hue, s, v, a]);
     };
 
-    handleSaturationValueChange = (saturation, value) => {
+    handleSaturationValueChange = (saturation: number, value?: number) => {
         const {color} = this.state;
         const [h, , , a] = color;
 
-        // console.log(color);
-
         this.updateInputValue(color);
-        this.update([h, saturation, value, a]);
+        this.update([h, saturation, value as any, a]);
     };
 
     onToggleActive = () => {
@@ -148,7 +82,7 @@ class ColorPicker extends PureComponent {
     };
 
     onFocus = () => {
-        this.inputRef.current.focus();
+        (this.inputRef as any).current.focus();
 
         const {defaultColor} = this.props;
         const hsvColor = parseToHsv(defaultColor);
@@ -161,18 +95,11 @@ class ColorPicker extends PureComponent {
         }));
     };
 
-    onBlur = (e) => {
+    onBlur = () => {
         this.setState(() => ({isActive: false}));
     };
 
-    onKeyChange = (e) => {
-        const {color} = this.state;
-        const {key} = e;
-
-        // what?
-    };
-
-    update = (color) => {
+    update = (color: number[]) => {
         const {onChange} = this.props;
 
         // when we get the hsv, lets save input value
@@ -183,7 +110,7 @@ class ColorPicker extends PureComponent {
         onChange(hsvToHex(color));
     };
 
-    onInputChange = (event) => {
+    onInputChange = (event: React.FormEvent<HTMLInputElement>): void => {
         const {currentTarget} = event;
         const {value} = currentTarget;
 
@@ -191,7 +118,6 @@ class ColorPicker extends PureComponent {
         const hashValue = value.startsWith('#') ? value : `#${value}`;
 
         // the input won't work because if the colour is invalid, it doesn't update
-
         const newColor = value ? parseToHsv(hashValue) : [];
 
         const newColorValid = newColor.filter((colorValue) => colorValue >= 0);
@@ -210,10 +136,6 @@ class ColorPicker extends PureComponent {
                 }
             }
         );
-    };
-
-    onColorPickerKey = (e) => {
-        console.log('e', e);
     };
 
     render() {
@@ -246,7 +168,6 @@ class ColorPicker extends PureComponent {
                                     onClick={this.onToggleActive}
                                 />
                                 <input
-                                    onKeyDown={this.onKeyChange}
                                     onBlur={this.onBlur}
                                     onFocus={this.onFocus}
                                     className="colorpicker__preview-text"
