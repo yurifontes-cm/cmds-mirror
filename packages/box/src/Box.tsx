@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Box.scss';
 
+import {CloseIcon} from '@cmds/icon';
+
 // eslint-disable-next-line max-len
 const closeSVGPath =
     // eslint-disable-next-line max-len
@@ -72,9 +74,7 @@ class Box extends PureComponent<Props, {}> {
                 {children}
                 {onClose && (
                     <button aria-label="Close the banner" className="cmds-box__close" onClick={onClose}>
-                        <svg focusable="false" height="16" role="presentation" viewBox="0 0 24 24" width="16">
-                            <path d={closeSVGPath} fill="#8e9aad" />
-                        </svg>
+                        <CloseIcon size="16" />
                     </button>
                 )}
             </div>

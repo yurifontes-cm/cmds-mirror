@@ -18,7 +18,9 @@
 }
 
 .cmds-box__close {
+    color: $cmds-g-color-grey-700;
     position: absolute;
-    right: rem(20);
-    top: rem(16);
+    padding: rem(16) rem(20);
+    right: 0;
+    top: 0;
 }
