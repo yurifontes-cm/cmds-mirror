@@ -42,29 +42,45 @@ const examples = [
         component: () => <Input id="hidelabel" hideLabel={true} label="Hide me!" />
     },
     {
-        name: 'With icon',
+        name: 'Required prop and required star',
         category: 'Default',
+        component: () => <Input id="required" label="Hide me!" required={true} showRequiredStar={true} />
+    },
+    {
+        name: 'With icon',
+        category: 'With icon',
         component: () => <Input id="searchicon" placeholder="wAOHOH!!" label="Search" icon={<SearchIcon size="32" />} />
     },
     {
+        name: 'With clickable icon',
+        category: 'With icon',
+        component: () => (
+            <Input
+                id="clickable-icon"
+                placeholder="oh hooii!!"
+                label="Search"
+                icon={
+                    <Button id="search-button" iconTitle="Search" isIconOnly={true}>
+                        <SearchIcon size="32" />
+                    </Button>
+                }
+            />
+        )
+    },
+    {
         name: 'With icon and hidden label',
-        category: 'Default',
+        category: 'With icon',
         component: () => <Input hideLabel={true} id="searchicon-hidden-label" placeholder="Search the site" label="Search" icon={<SearchIcon size="32" />} />
     },
     {
         name: 'With icon and description',
-        category: 'Default',
+        category: 'With icon',
         component: () => <Input description="It’s fun to stay at the YMCA" placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="32" />} />
     },
     {
         name: 'With icon and error',
-        category: 'Default',
+        category: 'With icon',
         component: () => <Input errorMessage="It’s not fun to stay at the YMCA" isInvalid={true} placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="32" />} />
-    },
-    {
-        name: 'Required prop and required star',
-        category: 'Default',
-        component: () => <Input id="required" label="Hide me!" required={true} showRequiredStar={true} />
     },
     {
         name: 'Button added with connectRight',
