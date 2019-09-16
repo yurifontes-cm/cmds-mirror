@@ -61,7 +61,7 @@ $cmds-typeahead-menu-shadow: inset 0 2px 0 0 $cmds-g-color-white,
     }
 }
 
-.cmds-typeahead.is-invalid {
+.cmds-typeahead.is-invalid:not(.cmds-typeahead--is-disabled) {
     .cmds-typeahead__control,
     .cmds-typeahead__control:hover {
         box-shadow: 0 0 0 1px $cmds-g-color-status-error,
