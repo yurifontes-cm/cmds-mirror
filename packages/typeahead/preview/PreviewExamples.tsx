@@ -40,6 +40,20 @@ const disabledTypeahead = () => (
     />
 );
 
+const errorTypeahead = () => (
+    <Typeahead
+        label="Typeahead with error"
+        id="error"
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        errorMessage="Oh no no this is an error message"
+        isInvalid={true}
+        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        placeholder="Select your name"
+    />
+);
+
 const longTypeahead = () => (
     <Typeahead
         label="Long"
@@ -108,6 +122,10 @@ const examples = [
     {
         name: 'Multi typeahead',
         component: multiTypeahead,
+    },
+    {
+        name: 'Typeahead with error message',
+        component: errorTypeahead,
     },
 ];
 
