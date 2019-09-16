@@ -14,11 +14,13 @@ $cmds-typeahead-transition: box-shadow $cmds-g-transition-instant ease;
 $cmds-typeahead-menu-shadow: inset 0 2px 0 0 $cmds-g-color-white,
     0 0 0 1px $cmds-g-color-grey-300,
     0 3px 0 0 rgba($cmds-g-color-grey-700, 0.1);
+    $cmds-opacity-disabled: 0.6;
 
 .cmds-typeahead {
     color: $cmds-g-color-text;
 
     .cmds-typeahead__control {
+        background-color: $cmds-g-color-white;
         border: 0;
         box-shadow: $cmds-typeahead-box-shadow;
         font-size: rem($cmds-g-font-size-small);
@@ -41,6 +43,10 @@ $cmds-typeahead-menu-shadow: inset 0 2px 0 0 $cmds-g-color-white,
                     0 0 0 2px rgba($cmds-g-color-blue-500, 0.25);
     }
 
+    .cmds-typeahead__indicator-separator {
+        background-color: $cmds-g-color-grey-300;
+    }
+
     .cmds-typeahead__value-container {
         padding-left: rem($cmds-g-space-small);
         padding-right: rem($cmds-g-space-small);
@@ -53,4 +59,8 @@ $cmds-typeahead-menu-shadow: inset 0 2px 0 0 $cmds-g-color-white,
         font-size: rem($cmds-g-font-size-small);
         padding: rem($cmds-g-space-tiny);
     }
+}
+
+.cmds-typeahead.cmds-typeahead--is-disabled {
+    opacity: $cmds-g-opacity-disabled;
 }

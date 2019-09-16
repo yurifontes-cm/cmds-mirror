@@ -27,6 +27,18 @@ const multiTypeahead = () => (
     />
 );
 
+const disabledTypeahead = () => (
+    <Typeahead
+        label="Disabled Typeahead"
+        id="disabled"
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        isDisabled={true}
+        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        placeholder="Select your name"
+    />
+);
 
 const longTypeahead = () => (
     <Typeahead
@@ -84,6 +96,10 @@ const examples = [
     {
         name: 'Default typeahead',
         component: typeahead,
+    },
+    {
+        name: 'Disabled typeahead',
+        component: disabledTypeahead,
     },
     {
         name: 'Typeahead with many options',

@@ -26,6 +26,8 @@ interface Props {
     placeholder?: string;
     /** On change  event to tell you what you selected */
     onChange: (selectedOption: any) => void;
+    /** Signals if the component is disabled. */
+    isDisabled?: boolean;
     /** Allows the typeahead to have multiple options selected with tags */
     isMulti?: boolean;
 }
@@ -36,7 +38,16 @@ interface Props {
 class Typeahead extends PureComponent<Props> {
 
     render() {
-        const {data, id, hideLabel, label, placeholder, onChange, isMulti = false} = this.props;
+        const {
+            data,
+            id,
+            hideLabel,
+            label,
+            placeholder,
+            onChange,
+            isDisabled,
+            isMulti = false,
+        } = this.props;
 
         return (
             <div className={`qa-typeahead-${id}`}>
@@ -55,6 +66,7 @@ class Typeahead extends PureComponent<Props> {
                     components={animatedComponents}
                     onChange={onChange}
                     options={data}
+                    isDisabled={isDisabled}
                     instanceId={id}
                     isMulti={isMulti}
                     placeholder={placeholder}
