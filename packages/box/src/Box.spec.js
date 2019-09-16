@@ -69,4 +69,14 @@ describe('Box', () => {
 
         expect(wrapper.find('.cmds-box--clown').length).toEqual(0);
     });
+
+    it('should render a close button when `onClose` is defined', () => {
+        const wrapper = mount(
+            <Box onClose={() => {}}>
+                <p>Campaign Monitor</p>
+            </Box>
+        );
+
+        expect(wrapper.find('.cmds-box__close').length).toEqual(1);
+    });
 });
