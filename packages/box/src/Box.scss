@@ -9,9 +9,16 @@
     border: 1px solid $cmds-g-color-grey-300;
     border-radius: 3px;
     box-shadow: 0 2px 0 0 rgba(142, 154, 173, 0.1);
+    position: relative;
 }
 
 .cmds-box.cmds-box--dark {
     background-color: $cmds-g-color-grey-100;
     box-shadow: none;
+}
+
+.cmds-box__close {
+    position: absolute;
+    right: rem(20);
+    top: rem(16);
 }
