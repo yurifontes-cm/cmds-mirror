@@ -17,7 +17,7 @@ export const parseToHsv = (color: string) => {
     return hsv;
 };
 
-export const toRgbString = (hsv: string[]) => {
+export const toRgbString = (hsv: number[]) => {
     const rgb = hsvToRgb(hsv);
 
     if (hsv.length === 4) {
@@ -33,20 +33,20 @@ export const toRgbStringOnly = (hsv: string[]) => {
     return rgbToString(rgb);
 };
 
-export const hsvToHex = (hsv: string[]) => {
+export const hsvToHex = (hsv: number[]) => {
     const rgb = hsvToRgb(hsv);
 
     return rgbToHex(rgb);
 };
 
-export const hsvEquals = (hsv1: string[], hsv2: string[]) => toRgbString(hsv1) === toRgbString(hsv2);
+export const hsvEquals = (hsv1: number[], hsv2: number[]) => toRgbString(hsv1) === toRgbString(hsv2);
 
-export const isDark = (hsv: string[]) => {
+export const isDark = (hsv: number[]) => {
     const [red, green, blue] = hsvToRgb(hsv);
 
     return isColorDark({red, green, blue});
 };
 
-export const getBackgroundHue = (color: string) => {
+export const getBackgroundHue = (color: number[]) => {
     return toRgbString([color[0], 100 as any, 100]);
 };
