@@ -17,6 +17,7 @@ type ColorPickerState = {
     inputValue: string;
     color: number[];
     isSliderVertical: boolean;
+    initLoading: boolean;
 };
 
 class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
@@ -36,6 +37,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
             color: hsvColor,
             inputValue: hex,
             isSliderVertical: false,
+            initLoading: true,
         };
     }
 
@@ -82,6 +84,8 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
     };
 
     onFocus = () => {
+        if (this.state.initLoading) this.setState({initLoading: false});
+
         (this.inputRef as any).current.focus();
 
         const {defaultColor} = this.props;
@@ -139,13 +143,15 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
     };
 
     render() {
-        const {color, isActive, inputValue} = this.state;
+        const {color, isActive, inputValue, initLoading} = this.state;
         const [hue, saturation, value] = color;
 
         const colorClassnames = classNames({
             'colorpicker-container': true,
             'is-horizontal': !this.state.isSliderVertical,
         });
+
+        const displayColor = initLoading ? this.props.defaultColor : inputValue;
 
         return (
             <div className="colorpicker-wrapper">
@@ -174,7 +180,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                     type="text"
                                     maxLength={7}
                                     onChange={this.onInputChange}
-                                    value={this.props.defaultColor}
+                                    value={displayColor}
                                     ref={this.inputRef}
                                 />
                             </div>
