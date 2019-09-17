@@ -4,7 +4,6 @@ import {Table, Th, Td} from '@cmds/table';
 import ReactMarkdown from 'react-markdown';
 
 const ComponentAPI = (props) => {
-    console.log('props', props);
     return (
         <React.Fragment>
             <Spacing childrenSize="base">

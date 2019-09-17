@@ -7,20 +7,12 @@ import {Feedback} from '~components/Feedback';
 import {Spacing} from '@cmds/spacing';
 import {exampleRegister} from '~components/Examples';
 import {ComponentAPI} from './ComponentAPI';
-
-const createCSSCodeBlock = (folderName, dependencies) => {
-
-    const dependencyString = dependencies ? dependencies.map(dependency => `
-@import '~${dependency}/dist/component.css';`) : '';
-    const importString = `@import '@cmds/${folderName}/dist/component.css';`;
-
-    return `${importString}
-${dependencyString}`;
-};
+import {UsageGuidelines} from './UsageGuidelines';
+import {InstallationInstructions} from './InstallationInstructions';
 
 export const Content = ({data}) => {
 
-    const {folderName, version, status, name, shortdesc, imports, props, cssDependencies, description, changelog, changelogData} = data;
+    const {folderName, version, status, name, shortdesc, props, description, changelog, changelogData} = data;
     const ExampleMarkup = exampleRegister[name];
 
     return (
@@ -69,7 +61,7 @@ export const Content = ({data}) => {
                     <div>{props && ComponentAPI(props)}</div>
                 </Spacing>
             </div>
-            <div className="dox-examples">
+            <div className="doc-examples">
                 <Spacing outsideSize="base">
                     <h1 className="cmds-heading-headline--large"
                         id="examples">
@@ -80,23 +72,8 @@ export const Content = ({data}) => {
                     <ExampleMarkup />
                 </div>
             </div>
-            <div className="doc-install">
-                <Spacing outsideSize="base">
-                    <h2 className="cmds-heading-headline--large">Installation</h2>
-                </Spacing>
-                <p>Install the component dependency:</p>
-                <CodeBlock>
-                    {`yarn add @cmds/${folderName}`}
-                </CodeBlock>
-                <p>Include this component in your application</p>
-                <CodeBlock>
-                    {`import {${imports ? imports : name}} from '@cmds/${folderName}';`}
-                </CodeBlock>
-                <p>Import CSS for the component:</p>
-                <CodeBlock>
-                    {createCSSCodeBlock(folderName, cssDependencies)}
-                </CodeBlock>
-            </div>
+            <UsageGuidelines name={name} />
+            <InstallationInstructions />
             <div className="doc-changelog">
                 <h2 className="cmds-heading-headline--large"
                     id="changelog">
