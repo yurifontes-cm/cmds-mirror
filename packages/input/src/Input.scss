@@ -99,10 +99,11 @@ $cmds-opacity-disabled: 0.6;
 .cmds-input__icon {
     color: $cmds-g-color-grey-700;
     left: rem(12);
-    width: rem(24);
+    line-height: 1;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
+    width: rem(24);
     z-index: $cmds-g-layer-2; // [1]
 }
 
