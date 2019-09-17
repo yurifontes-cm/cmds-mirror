@@ -73,7 +73,7 @@ export const Content = ({data}) => {
                 </div>
             </div>
             <UsageGuidelines name={name} />
-            <InstallationInstructions />
+            <InstallationInstructions folderName={folderName} />
             <div className="doc-changelog">
                 <h2 className="cmds-heading-headline--large"
                     id="changelog">
