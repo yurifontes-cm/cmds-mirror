@@ -125,8 +125,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                         </Spacing>
                     </div>
                 </div>
-            </Spacing>
-            <CodeBlock>
+                <CodeBlock>
 {`<Textarea
     id="textarea-default"
     label="Describe your ideal component"
@@ -190,7 +189,8 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
     required={true}
     showRequiredStar={true}
 />`}
-            </CodeBlock>
+                </CodeBlock>
+            </Spacing>
         </Spacing>
     </React.Fragment>
 );
