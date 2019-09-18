@@ -12,7 +12,7 @@ import {InstallationInstructions} from './InstallationInstructions';
 
 export const Content = ({data}) => {
 
-    const {folderName, version, status, name, shortdesc, props, description, changelog, changelogData} = data;
+    const {folderName, imports, version, status, name, shortdesc, props, description, changelog, changelogData} = data;
     const ExampleMarkup = exampleRegister[name];
 
     return (
@@ -73,7 +73,11 @@ export const Content = ({data}) => {
                 </div>
             </div>
             <UsageGuidelines name={name} />
-            <InstallationInstructions folderName={folderName} />
+            <InstallationInstructions
+                folderName={folderName}
+                imports={imports}
+                name={name}
+            />
             <div className="doc-changelog">
                 <h2 className="cmds-heading-headline--large"
                     id="changelog">

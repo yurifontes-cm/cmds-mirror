@@ -13,7 +13,7 @@ ${dependencyString}`;
 };
 
 const InstallationInstructions = (data) => {
-    const {cssDependencies, folderName, imports} = data;
+    const {cssDependencies, folderName, imports, name} = data;
     return (
         <div className="doc-install">
             <Spacing outsideSize="base">
