@@ -1,3 +1,6 @@
+#### 2.1.1 (18 Sep 2019)
+* Fix: Add hover state to close button.
+
 #### 2.1.0 (16 Sep 2019)
 * Add: `onClose` functionality to component.
 

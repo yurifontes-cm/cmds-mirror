@@ -23,4 +23,8 @@
     padding: rem(16) rem(20);
     right: 0;
     top: 0;
+
+    &:hover {
+        color: $cmds-g-color-grey-500;
+    }
 }
