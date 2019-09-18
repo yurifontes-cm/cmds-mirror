@@ -1,10 +1,10 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Modal opens modal without button 1`] = `"cmds-modal"`;
+exports[`Modal opens modal without button 1`] = `"cmds-modal qa-modal-modal"`;
 
 exports[`Modal renders correctly 1`] = `
 <div
-  className="cmds-modal"
+  className="cmds-modal qa-modal-modal"
 >
   <div
     aria-modal="true"
