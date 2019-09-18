@@ -1,4 +1,4 @@
-#### 7.0.7 (18 Sep 2019)
+#### 7.0.17 (18 Sep 2019)
 * Fix: Use CMDS icon for close button.
 
 #### 7.0.6 (20 Jun 2019)
