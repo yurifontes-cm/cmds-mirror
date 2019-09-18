@@ -68,7 +68,7 @@ const defaultComponent = () => (
             <div>
                 <Button id="a" onClick={onClose}>Open modal dialog</Button>
                 {isActive && (
-                    <Modal actions={actions} heading="Are you sure you want to skip?" onClose={onClose} width={665}>
+                    <Modal id="default" actions={actions} heading="Are you sure you want to skip?" onClose={onClose} width={665}>
                         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
                     </Modal>
                 )}
@@ -83,7 +83,7 @@ const focusInput = () => (
             <div>
                 <Button onClick={onClose}>Open modal dialog</Button>
                 {isActive && (
-                    <Modal actions={actions} heading="Are you sure you want to skip?" onClose={onClose} width={665}>
+                    <Modal id="focus" actions={actions} heading="Are you sure you want to skip?" onClose={onClose} width={665}>
                         <Input id="input-focus" isFocused={true} label="Nickname" required={true} />
                         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
                     </Modal>
@@ -99,7 +99,7 @@ const extendedButtons = () => (
             <div>
                 <Button onClick={onClose}>Open modal dialog</Button>
                 {isActive && (
-                    <Modal actions={extendedActions} heading="Are you sure you want to skip?" onClose={onClose} width={665}>
+                    <Modal id="extended" actions={extendedActions} heading="Are you sure you want to skip?" onClose={onClose} width={665}>
                         <p>
                             Completing these extended actions will help you to get a good start, and get the most out of Campaign Monitor.
                         </p>
@@ -117,6 +117,7 @@ const footerText = () => (
                 <Button onClick={onClose}>Open modal dialog</Button>
                 {isActive && (
                     <Modal
+                        id="footer"
                         actions={actions}
                         footerText="Note: this is footer text."
                         heading="Are you sure you want to skip?"
@@ -138,6 +139,7 @@ const noClose = () => (
                 <Button onClick={onClose}>Open modal dialog</Button>
                 {isActive && (
                     <Modal
+                        id="no-close"
                         actions={actions}
                         closeButton={false}
                         footerText="Note: this is footer text."
@@ -177,6 +179,7 @@ const scrollable = () => (
                 <Button onClick={onClose}>Open modal dialog</Button>
                 {isActive && (
                     <Modal
+                        id="scrollable"
                         actions={actions}
                         footerText="Note: this is footer text."
                         heading="Are you sure you want to skip?"
@@ -677,6 +680,7 @@ const scrollableContent = () => (
                 <Button onClick={onClose}>Open modal dialog</Button>
                 {isActive && (
                     <Modal
+                        id="scrollable-content"
                         closeButton={false}
                         footerText="Note: this is footer text."
                         heading="Are you sure you want to skip?"
