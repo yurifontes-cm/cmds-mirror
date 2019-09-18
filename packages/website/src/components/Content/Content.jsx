@@ -2,7 +2,7 @@ import React from 'react';
 import ReactMarkdown from 'react-markdown';
 
 import {Spacing} from '@cmds/spacing';
-import {Tabs, Tab} from '@cmds/Tabs';
+import {Tabs, Tab} from '@cmds/tabs';
 
 import {Header} from './Header';
 import {guidelinesRegister} from '~components/Guidelines';
