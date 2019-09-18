@@ -1,5 +1,5 @@
-#### 11.0.0 (18 Sep 2019)
-* Add: `id` prop, and make required.
+#### 10.1.0 (18 Sep 2019)
+* Add: `id` prop.
 
 #### 10.0.0 (23 Aug 2019)
 * Change: Conditionally display header element based on `heading`.
