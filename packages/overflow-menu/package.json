@@ -30,6 +30,7 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
+        "@cm-utils/react-preview-app": "^3.3.8",
         "@cmds/css-internal": "*"
     },
     "devDependencies": {
