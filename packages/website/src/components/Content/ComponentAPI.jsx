@@ -8,7 +8,8 @@ const ComponentAPI = (props) => {
         <React.Fragment>
             <Spacing childrenSize="base">
                 <h1 className="cmds-heading-headline--large"
-                    id="props">Component API</h1>
+                    id="props">
+                    <span role="img" aria-label="Cog icon" aria-hidden="false">⚙️</span> Component API</h1>
                 <Table className="c-props-table">
                     <thead>
                         <tr>

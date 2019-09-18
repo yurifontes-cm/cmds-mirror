@@ -1,92 +1,82 @@
 import React from 'react';
+import ReactMarkdown from 'react-markdown';
 
-import {CodeBlock} from '~components/CodeBlock';
-import {DescriptionPanel} from '~components/DescriptionPanel';
-import {ChangelogPanel} from '~components/ChangelogPanel';
-import {Feedback} from '~components/Feedback';
 import {Spacing} from '@cmds/spacing';
+import {Tabs, Tab} from '@cmds/Tabs';
+
+import {Header} from './Header';
+import {guidelinesRegister} from '~components/Guidelines';
 import {exampleRegister} from '~components/Examples';
 import {ComponentAPI} from './ComponentAPI';
-import {UsageGuidelines} from './UsageGuidelines';
 import {InstallationInstructions} from './InstallationInstructions';
 
 export const Content = ({data}) => {
 
     const {folderName, imports, version, status, name, shortdesc, props, description, changelog, changelogData} = data;
     const ExampleMarkup = exampleRegister[name];
+    const ComponentGuidelines = guidelinesRegister[name];
 
     return (
         <div className="c-content">
-            <div className="doc-description">
-                <Spacing outsideSize="xx-large">
-                    <Spacing childrenSize="base">
-                        <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
-                            <div className="cmds-grid__item">
-                                <h1 className="doc-h1">
-                                    {name}
-                                </h1>
-                            </div>
-                            <div className="cmds-grid__item cmds-grid--split">
-                                <div className="cmds-grid cmds-grid--gutter-h-small">
-                                    <div className="cmds-grid__item">
-                                        <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${folderName}`}>Source code</a>
-                                    </div>
-                                    <div className="cmds-grid__item">
-                                        <Feedback componentName={folderName} />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
-                            <div className="cmds-grid__item">
-                                <span className="c-component-version">v{version}</span>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <span className={`${'c-component-status c-component-status'}--${status}`}>{status === 'under-review' ? 'Under review' : status}</span>
-                            </div>
-                        </div>
-                        <div className="doc-shortdesc">
-                            {shortdesc}
-                        </div>
-                    </Spacing>
-                </Spacing>
-                {description && (
-                    <Spacing outsideSize="large">
-                        <DescriptionPanel source={`${description}`} />
-                    </Spacing>
+            <Header {...data} />
+            <Tabs label="Component information">
+                {guidelinesRegister[name] && (
+                    <Tab id="usage" title="Usage">
+                        <Spacing insideVerticalSize="medium">
+                            <Spacing childrenSize="base">
+                                <h2 className="cmds-heading-headline--large">
+                                    <span role="img" aria-label="Information icon" aria-hidden="false">ℹ️</span> Usage guidelines
+                                </h2>
+                                <ComponentGuidelines />
+                            </Spacing>
+                        </Spacing>
+                    </Tab>
                 )}
-            </div>
-            <div className="doc-props">
-                <Spacing outsideSize="x-large">
-                    <div>{props && ComponentAPI(props)}</div>
-                </Spacing>
-            </div>
-            <div className="doc-examples">
-                <Spacing outsideSize="base">
-                    <h1 className="cmds-heading-headline--large"
-                        id="examples">
-                        Examples
-                    </h1>
-                </Spacing>
-                <div className="c-example">
-                    <ExampleMarkup />
-                </div>
-            </div>
-            <UsageGuidelines name={name} />
-            <InstallationInstructions
-                folderName={folderName}
-                imports={imports}
-                name={name}
-            />
-            <div className="doc-changelog">
-                <h2 className="cmds-heading-headline--large"
-                    id="changelog">
-                    Changelog
-                </h2>
-                <Spacing insideVerticalSize="base">
-                    {Boolean(changelog) && <ChangelogPanel source={changelogData} />}
-                </Spacing>
-            </div>
+                <Tab id="examples" title="Examples">
+                    <Spacing insideVerticalSize="medium">
+                        <Spacing childrenSize="base">
+                            <h1 className="cmds-heading-headline--large"
+                                id="examples">
+                                <span role="img" aria-label="Palette icon" aria-hidden="false">🌳</span> Examples
+                            </h1>
+                            <ExampleMarkup />
+                        </Spacing>
+                    </Spacing>
+                </Tab>
+                {props && (
+                    <Tab id="props" title="Component API">
+                        <Spacing insideVerticalSize="medium">
+                            <div className="doc-props">
+                                {ComponentAPI(props)}
+                            </div>
+                        </Spacing>
+                    </Tab>
+                )}
+                <Tab id="install" title="Installation">
+                    <Spacing insideVerticalSize="medium">
+                        <InstallationInstructions
+                            folderName={folderName}
+                            imports={imports}
+                            name={name}
+                        />
+                    </Spacing>
+                </Tab>
+                {Boolean(changelog) && (
+                    <Tab id="changelog" title="Changelog">
+                        <Spacing insideVerticalSize="medium">
+                            <div className="doc-changelog">
+                                <h2 className="cmds-heading-headline--large"
+                                    id="changelog">
+                                    <span role="img" aria-label="Bookmark tabs icon" aria-hidden="false">📑</span> Changelog
+                                </h2>
+                                <Spacing insideVerticalSize="base">
+                                    <ReactMarkdown source={changelogData} />
+                                </Spacing>
+                            </div>
+                        </Spacing>
+                    </Tab>
+                )}
+            </Tabs>
         </div>
     );
 };

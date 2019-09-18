@@ -297,6 +297,11 @@ a {
     font-size: rem(14);
 }
 
+.c-accordion-link {
+    color: $cmds-g-color-blue;
+    cursor: pointer;
+}
+
 /**
  * Documentation styling
  */
@@ -324,13 +329,6 @@ a {
     position: absolute;
     top: 0;
     width: 100%;
-}
-
-.doc-usage {
-    background-color: $cmds-g-color-light-grey;
-    border-radius: 0.25rem;
-    margin-bottom: rem($cmds-g-space-large);
-    padding: rem($cmds-g-space-medium) rem($cmds-g-space-large);
 }
 
 .doc-c-zebra {
@@ -521,20 +519,18 @@ a {
  * Changelog box.
  */
 
-.c-changelog h4 {
-    font-weight: 500;
-    margin-top: 1rem;
+.doc-changelog h4 {
+    color: rgb(0, 108, 209);
+    font-size: rem($cmds-g-font-size-large);
+    font-weight: 700;
 }
 
-.c-changelog h4:first-child,
-.c-changelog ul {
-    margin-top: 0;
+.doc-changelog h4 + ul {
+    margin-top: rem($cmds-g-space-tiny);
 }
 
-.c-changelog__content {
-    background-color: $cmds-g-color-light-grey;
-    border-radius: 0.25rem;
-    padding: 1.5rem;
+.doc-changelog ul + h4 {
+    margin-top: rem($cmds-g-space-medium);
 }
 
 /**

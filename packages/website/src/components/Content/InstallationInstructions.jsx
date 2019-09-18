@@ -17,7 +17,9 @@ const InstallationInstructions = (data) => {
     return (
         <div className="doc-install">
             <Spacing outsideSize="base">
-                <h2 className="cmds-heading-headline--large">Installation</h2>
+                <h2 className="cmds-heading-headline--large">
+                    <span role="img" aria-label="Hammer and spanner icon" aria-hidden="false">🛠</span> Installation
+                </h2>
             </Spacing>
             <p>Install the component dependency:</p>
             <CodeBlock>
