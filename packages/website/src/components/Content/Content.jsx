@@ -23,12 +23,14 @@ export const Content = ({data}) => {
                 {guidelinesRegister[name] && (
                     <Tab id="usage" title="Usage">
                         <Spacing insideVerticalSize="medium">
-                            <Spacing childrenSize="base">
-                                <h2 className="cmds-heading-headline--large">
-                                    <span role="img" aria-label="Information icon" aria-hidden="false">ℹ️</span> Usage guidelines
-                                </h2>
-                                <ComponentGuidelines />
-                            </Spacing>
+                            <div className="doc-usage">
+                                <Spacing childrenSize="base">
+                                    <h2 className="cmds-heading-headline--large">
+                                        <span role="img" aria-label="Information icon" aria-hidden="false">ℹ️</span> Usage guidelines
+                                    </h2>
+                                    <ComponentGuidelines />
+                                </Spacing>
+                            </div>
                         </Spacing>
                     </Tab>
                 )}

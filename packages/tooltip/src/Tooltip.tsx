@@ -62,12 +62,6 @@ interface Props {
     width?: number;
 }
 
-/**
- * ### Usage
- *
- * Tooltip content should only be about one line in length. Avoid using a new line to insert the component, as this will remove the
- * surrounding whitespace.
- */
 class Tooltip extends PureComponent<Props> {
     static propTypes = {
         /**
