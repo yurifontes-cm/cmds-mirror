@@ -56,7 +56,7 @@
     "@cmds/statistic": "^4.0.0",
     "@cmds/status-badge": "^4.0.1",
     "@cmds/table": "^3.0.1",
-    "@cmds/tabs": "^3.0.1",
+    "@cmds/tabs": "^3.0.2",
     "@cmds/textarea": "^4.0.3",
     "@cmds/toast": "^3.0.1",
     "@cmds/toggle": "^5.0.0-0",
