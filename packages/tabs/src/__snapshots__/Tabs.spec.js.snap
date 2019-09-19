@@ -134,7 +134,6 @@ exports[`Tabs should render correctly 1`] = `
         className="cmds-tabs__panel"
         id="tab-active"
         role="tabpanel"
-        tabIndex={0}
       >
         Active subscribers
       </div>
