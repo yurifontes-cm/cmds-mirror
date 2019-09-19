@@ -8,7 +8,10 @@ import {InputGuidelines} from './InputGuidelines';
 import {LozengeGuidelines} from './LozengeGuidelines';
 import {ModalGuidelines} from './ModalGuidelines';
 import {OverflowMenuGuidelines} from './OverflowMenuGuidelines';
+import {ProgressGuidelines} from './ProgressGuidelines';
 import {SelectGuidelines} from './SelectGuidelines';
+import {SkeletonLoaderGuidelines} from './SkeletonLoaderGuidelines';
+import {SpinnerGuidelines} from './SpinnerGuidelines';
 import {TableGuidelines} from './TableGuidelines';
 import {TabsGuidelines} from './TabsGuidelines';
 import {TextareaGuidelines} from './TextareaGuidelines';
@@ -27,7 +30,10 @@ export const guidelinesRegister = {
     Lozenge: LozengeGuidelines,
     Modal: ModalGuidelines,
     OverflowMenu: OverflowMenuGuidelines,
+    Progress: ProgressGuidelines,
     Select: SelectGuidelines,
+    SkeletonLoader: SkeletonLoaderGuidelines,
+    Spinner: SpinnerGuidelines,
     Table: TableGuidelines,
     Tabs: TabsGuidelines,
     Textarea: TextareaGuidelines,
