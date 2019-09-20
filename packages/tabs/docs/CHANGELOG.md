@@ -1,3 +1,6 @@
+#### 3.1.0 (19 Sep 2019)
+* Add: `activeTab` prop.
+
 #### 3.0.2 (19 Sep 2019)
 * Fix: Remove `tabIndex={0}` from tab content to remove focus state.
 

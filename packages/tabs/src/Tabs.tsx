@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import './Tabs.scss';
 
 interface Props {
+    activeTab: number;
     children: React.ReactNode | React.ReactNode[];
     label: string;
     onSelect?: (index: number) => void;
@@ -16,6 +17,10 @@ type State = {
 
 class Tabs extends PureComponent<Props, State> {
     static propTypes = {
+        /**
+         * The index of the active Tab, if required.
+         */
+        activeTab: PropTypes.number,
         /**
          * Allows for different themes.
          */
@@ -53,8 +58,10 @@ class Tabs extends PureComponent<Props, State> {
     };
 
     render() {
-        const {children, label, appearance = ''} = this.props;
+        const {activeTab, children, label, appearance = ''} = this.props;
         const {currentIndex} = this.state;
+
+        const currentTab = activeTab === undefined ? currentIndex : activeTab;
 
         return (
             <div
@@ -67,10 +74,12 @@ class Tabs extends PureComponent<Props, State> {
                 <ul aria-label={label} className="cmds-tabs__tab-list" role="tablist">
                     {React.Children.toArray(children).map((tab: any, index: number) => {
                         const {id, supplementaryText, title} = tab.props;
-                        const ariaSelected = index === currentIndex ? 'true' : 'false';
-                        const tabStyles =
-                            index === currentIndex ? 'cmds-tabs__tab is-active' : 'cmds-tabs__tab';
-                        const tabindex = index === currentIndex ? undefined : -1;
+
+                        const isCurrentTab = index === currentTab;
+
+                        const ariaSelected = isCurrentTab ? 'true' : 'false';
+                        const tabStyles = isCurrentTab ? 'cmds-tabs__tab is-active' : 'cmds-tabs__tab';
+                        const tabindex = isCurrentTab ? undefined : -1;
 
                         return (
                             <li
@@ -99,7 +108,7 @@ class Tabs extends PureComponent<Props, State> {
                         );
                     })}
                 </ul>
-                {React.Children.toArray(children)[currentIndex]}
+                {React.Children.toArray(children)[currentTab]}
             </div>
         );
     }

@@ -67,6 +67,22 @@ const examples = [
             </Tabs>
         ),
     },
+    {
+        name: 'Active tab',
+        component: () => (
+            <Tabs label="UI Services" activeTab={1}>
+                <Tab id="ryan" title="Ryan Yu">
+                    Ryan likes basketball
+                </Tab>
+                <Tab id="chris" title="Chris Wright">
+                    Chris likes avocado
+                </Tab>
+                <Tab id="georgie" title="Georgie Cooke">
+                    Georgie likes orange
+                </Tab>
+            </Tabs>
+        ),
+    },
 ];
 
 export {examples};
