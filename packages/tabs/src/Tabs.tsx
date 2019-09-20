@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import './Tabs.scss';
 
 interface Props {
-    activeTab: number;
+    activeTab?: number;
     children: React.ReactNode | React.ReactNode[];
     label: string;
     onSelect?: (index: number) => void;

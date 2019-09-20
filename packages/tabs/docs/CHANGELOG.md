@@ -1,3 +1,6 @@
+#### 3.1.1 (20 Sep 2019)
+* Fix: Make `activeTab` prop optional.
+
 #### 3.1.0 (19 Sep 2019)
 * Add: `activeTab` prop.
 
