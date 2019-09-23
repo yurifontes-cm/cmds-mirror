@@ -23,6 +23,10 @@
   "cmds:menuname": "Table",
   "cmds:shortdesc": "A component that is used for displaying tabular data. Used in conjunction with the Th and Td components.",
   "cmds:imports": "Table, Th, Td",
+  "cmds:childcomponents": [
+    "th",
+    "td"
+  ],
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"

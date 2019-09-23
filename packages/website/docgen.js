@@ -51,6 +51,7 @@ const packages = fs.readdirSync('..').map(key => {
     const shortdesc = packageFile['cmds:shortdesc'];
     const category = packageFile.category;
     const imports = packageFile['cmds:imports'] ? (packageFile['cmds:imports'] || imports) : null;
+    const childComponents = packageFile['cmds:childcomponents'] || null;
     const {version} = packageFile;
     // if any @cmds peer dependencies are declared, we'll include these in documentation
     const cssDependencies = packageFile.peerDependencies
@@ -75,11 +76,16 @@ const packages = fs.readdirSync('..').map(key => {
 
         const gen = docGen.parse(code);
 
+        const isChildComponent = src.child ? true : false;
+
         console.log('what is gen: ', gen);
 
+
         return Object.assign(gen, {
-            name: menuName,
+            name: isChildComponent ? src.id : menuName,
             category,
+            isChildComponent,
+            childComponents,
             shortdesc,
             cssDependencies,
             folderName,

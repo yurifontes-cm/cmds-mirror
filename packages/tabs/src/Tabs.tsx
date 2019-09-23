@@ -26,7 +26,7 @@ class Tabs extends PureComponent<Props, State> {
          */
         appearance: PropTypes.oneOf(['bright', 'dark']),
         /**
-         * Child elements.
+         * Child elements. Must be `<Tab>` component.
          */
         children: PropTypes.node.isRequired,
         /**

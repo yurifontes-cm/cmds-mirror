@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import React, {PureComponent} from 'react';
 
 interface Props {
-    className?: string;
     children: React.ReactNode | React.ReactNode[];
     id: string;
     supplementaryText?: string;
@@ -23,17 +22,17 @@ class Tab extends PureComponent<Props> {
          */
         id: PropTypes.string.isRequired,
         /**
-         * Supplementary text for the Tab. Will display under the Title. Optional.
+         * Optional supplementary text for the Tab, which will display under the title.
          */
         supplementaryText: PropTypes.string,
         /**
-         * Title for the Tab.
+         * Title for the component.
          */
         title: PropTypes.string
     };
 
     render() {
-        const {children, className, id, supplementaryText, title, ...props} = this.props;
+        const {children, id, supplementaryText, title, ...props} = this.props;
 
         return (
             <div aria-labelledby={`tab-name-${id}`} className="cmds-tabs__panel" id={`tab-${id}`} role="tabpanel" {...props}>

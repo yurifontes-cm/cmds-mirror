@@ -23,6 +23,9 @@
   "cmds:menuname": "Tabs",
   "cmds:shortdesc": "Tabs are used to quickly navigate between views within the same context.",
   "cmds:imports": "Tabs, Tab",
+  "cmds:childcomponents": [
+    "tab"
+  ],
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

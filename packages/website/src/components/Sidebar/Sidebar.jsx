@@ -88,10 +88,10 @@ class SidebarApp extends React.Component {
         const {docs} = this.props;
         const {activeKeys} = this.state;
 
-        console.log('active keys', activeKeys);
-
         const components = [...docs];
         const sortedComponents = sortComponents(components);
+
+        const componentsWithoutChildren = sortedComponents.filter(({isChildComponent}) => isChildComponent === false);
 
         return (
             <React.Fragment>
@@ -189,7 +189,7 @@ class SidebarApp extends React.Component {
                             </CategoryHeading>
                             {activeKeys.structure && (
                                 <ul id="list-structure" className="c-sidebar__category-list">
-                                    {sortedComponents
+                                    {componentsWithoutChildren
                                         .filter(({category}) => category === 'structure')
                                         .map((x) => {
                                             return (
@@ -215,7 +215,7 @@ class SidebarApp extends React.Component {
                             </CategoryHeading>
                             {activeKeys.forms && (
                                 <ul id="formsKey" className="c-sidebar__category-list">
-                                    {sortedComponents
+                                    {componentsWithoutChildren
                                         .filter(({category}) => category === 'forms')
                                         .map((x) => {
                                             return (
@@ -241,7 +241,7 @@ class SidebarApp extends React.Component {
                             </CategoryHeading>
                             {activeKeys['feedback-indicators'] && (
                                 <ul id="list-feedback" className="c-sidebar__category-list">
-                                    {sortedComponents
+                                    {componentsWithoutChildren
                                         .filter(({category}) => category === 'feedback-indicators')
                                         .map((x) => {
                                             return (
@@ -268,7 +268,7 @@ class SidebarApp extends React.Component {
 
                             {activeKeys['icons-labels'] && (
                                 <ul id="list-icons-labels" className="c-sidebar__category-list">
-                                    {sortedComponents
+                                    {componentsWithoutChildren
                                         .filter(({category}) => category === 'icons-labels')
                                         .map((x) => {
                                             return (
@@ -295,7 +295,7 @@ class SidebarApp extends React.Component {
 
                             {activeKeys.overlays && (
                                 <ul id="list-overlays" className="c-sidebar__category-list">
-                                    {sortedComponents
+                                    {componentsWithoutChildren
                                         .filter(({category}) => category === 'overlays')
                                         .map((x) => {
                                             return (
@@ -322,7 +322,7 @@ class SidebarApp extends React.Component {
 
                             {activeKeys['data-visualization'] && (
                                 <ul id="list-data-visualization" className="c-sidebar__category-list">
-                                    {sortedComponents
+                                    {componentsWithoutChildren
                                         .filter(({category}) => category === 'data-visualization')
                                         .map((x) => {
                                             return (
