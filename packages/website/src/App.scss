@@ -382,8 +382,12 @@ a {
 }
 
 .doc-c-bg-grey-box {
-    background-color: hsla(220, 20%, 97%, 1);
+    background-color: hsla(175.7, 58.3%, 90.6%, 0.8);
     border: 1px solid hsla(0, 0%, 87%, 1);
+
+    p {
+        margin: 0;
+    }
 }
 
 .doc-c-bg-grey-box--no-border {

@@ -28,14 +28,12 @@ class SpacingLegacy extends PureComponent {
                         <h1 className="doc-h1">Spacing</h1>
                         <Banner
                             appearance="info"
-                            heading="This page reflects the legacy Spacing documentation"
+                            heading="This documentation is for legacy class-based spacing"
                         >
-                            <p>
-                                <Button
-                                    appearance="link"
-                                    href="/#/spacing"
-                                >Visit new Spacing documentation</Button>
-                            </p>
+                            <Button
+                                appearance="link"
+                                href="/#/spacing"
+                            >New Spacing component documentation</Button>
                         </Banner>
                         <p>
                             Spacing can be applied within the boundaries of an element (“inner spacing” or padding), or between elements
@@ -378,9 +376,6 @@ class SpacingLegacy extends PureComponent {
                             </div>
                         </div>
                     </div>
-                </div>
-                <div className="cmds-spacing--outer-4x-large">
-                    <Feedback componentName="SpacingLegacy" />
                 </div>
             </div>
         );
