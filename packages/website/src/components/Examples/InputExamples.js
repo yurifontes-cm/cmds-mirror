@@ -155,8 +155,7 @@ const InputExamples = () => (
                         </Spacing>
                     </div>
                 </div>
-            </Spacing>
-            <CodeBlock>
+                <CodeBlock>
 {`<Input
     id="input-default"
     label="First name"
@@ -222,7 +221,8 @@ const InputExamples = () => (
     label="First name"
     required
 />`}
-            </CodeBlock>
+                </CodeBlock>
+            </Spacing>
         </Spacing>
     </React.Fragment>
 );

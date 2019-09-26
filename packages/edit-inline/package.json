@@ -38,7 +38,7 @@
     "react": ">=16.0.0"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.2",
+    "@cm-utils/react-preview-app": "^3.3.8",
     "@cmds/button": "^5.1.0",
     "cross-env": "^5.2.0"
   },

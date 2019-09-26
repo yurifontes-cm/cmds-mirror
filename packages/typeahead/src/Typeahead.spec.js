@@ -33,4 +33,22 @@ describe('Typeahead', () => {
 
         expect(wrapper).toMatchSnapshot();
     });
+
+    it('should only show the error message if it is invalid', () => {
+        const wrapper = mount(
+            <Typeahead
+                id="error"
+                data={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                placeholder="Select your name"
+                errorMessage="yep its an error"
+                isInvalid={true}
+            />
+        );
+
+        expect(wrapper.find('.cmds-form-hint').length).toEqual(1);
+    });
 });

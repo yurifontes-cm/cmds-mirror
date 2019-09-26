@@ -1,6 +1,11 @@
+#### 2.1.1 (18 Sep 2019)
+* Fix: Add hover state to close button.
+
+#### 2.1.0 (16 Sep 2019)
+* Add: `onClose` functionality to component.
+
 #### 2.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
 #### 1.0.0
-
 * 🎉 Initial Release

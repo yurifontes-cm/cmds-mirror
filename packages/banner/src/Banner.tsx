@@ -1,7 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {CautionIcon, CloseCircleIcon, InfoIcon, TickIcon} from '@cmds/icon';
+import {CautionIcon, CloseCircleIcon, CloseIcon, InfoIcon, TickIcon} from '@cmds/icon';
 import './Banner.scss';
 
 // eslint-disable-next-line max-len
@@ -93,9 +93,7 @@ class Banner extends PureComponent<Props, {}> {
                 </div>
                 {callBackFn && (
                     <button aria-label="Close the banner" className="cmds-banner__close" onClick={callBackFn}>
-                        <svg focusable="false" height="16" role="presentation" viewBox="0 0 24 24" width="16">
-                            <path d={closeSVGPath} fill="#8e9aad" />
-                        </svg>
+                        <CloseIcon size="16" />
                     </button>
                 )}
             </div>

@@ -1,3 +1,7 @@
+#### 5.2.0 (16 Sep 2019)
+* Add: Error state.
+* Add: Disabled state.
+
 #### 5.0.0 (6 Sep 2019)
 * Change: Update dependencies for improved functionality.
 

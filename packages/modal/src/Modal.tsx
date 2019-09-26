@@ -23,6 +23,7 @@ interface Props {
     footerText?: string;
     heading?: string;
     height?: number;
+    id?: string;
     onClose: () => void;
     onOpen: () => void;
     scrollableContent?: boolean;
@@ -45,6 +46,8 @@ class Modal extends PureComponent<Props> {
         footerText: PropTypes.string,
         /** Adds a modal heading. If not provided, no heading will appear. */
         heading: PropTypes.string,
+        /** A unique identifier for the component. */
+        id: PropTypes.string,
         /** A hook to fire when the close button is clicked. To be set in the parent component. */
         onClose: PropTypes.func.isRequired,
         /** Triggers when the modal is open */
@@ -115,6 +118,7 @@ class Modal extends PureComponent<Props> {
             closeButton,
             footerText,
             heading,
+            id,
             onClose,
             onOpen,
             scrollableContent,
@@ -127,7 +131,10 @@ class Modal extends PureComponent<Props> {
             'is-active': true
         });
 
-        const modalClassList = classNames('cmds-modal', className);
+        const modalClassList = classNames({
+            'cmds-modal': true,
+            [`qa-modal-${id}`]: id,
+        }, className);
 
         const modalStyle = {
             width: width ? width + 'px' : 'auto',

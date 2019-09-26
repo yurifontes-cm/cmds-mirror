@@ -65,7 +65,9 @@ class ModalExamples extends PureComponent {
                             <div>
                                 <Button onClick={this.openModal('standardModal')}>Open modal dialog</Button>
                                 {standardModal && (
-                                    <Modal actions={actions}
+                                    <Modal
+                                        id="standard"
+                                        actions={actions}
                                         heading="Are you sure you want to skip?"
                                         onClose={this.onClose}
                                         width="665">
@@ -81,7 +83,9 @@ class ModalExamples extends PureComponent {
                                 <div>
                                     <Button onClick={this.openModal('extendedModal')}>Open modal dialog</Button>
                                     {extendedModal && (
-                                        <Modal actions={extendedActions}
+                                        <Modal
+                                            id="extended"
+                                            actions={extendedActions}
                                             heading="Are you sure you want to skip?"
                                             onClose={this.onClose}
                                             width="665">
@@ -96,7 +100,9 @@ class ModalExamples extends PureComponent {
                     <CodeBlock>
 {`<Button onClick={this.onClose}>Open modal dialog</Button>
 {this.state.isActive && (
-    <Modal actions={[
+    <Modal
+        id="standard"
+        actions={[
             {appearance: 'primary', text: 'Take me back', onClick: this.onClose},
         ]}
         heading="Are you sure you want to skip?"
@@ -109,7 +115,9 @@ class ModalExamples extends PureComponent {
 
 <Button onClick={this.onClose}>Open modal dialog</Button>
 {this.state.isActive && (
-    <Modal actions={[
+    <Modal
+        id="extended"
+        actions={[
             {appearance: 'primary', text: 'Take me back', onClick: this.onClose, isDisabled: true},
             {appearance: 'link', text: 'skip', onClick: this.secondaryAction},
         ]}

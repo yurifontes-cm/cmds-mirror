@@ -1,6 +1,6 @@
 {
   "name": "@cmds/box",
-  "version": "2.0.5",
+  "version": "2.1.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -21,7 +21,7 @@
   "cmds:status": "stable",
   "cmds:component": "box",
   "cmds:menuname": "Box",
-  "cmds:shortdesc": "The Box is a flexible outlined component. It serves as an entry point to more detailed information. Boxes grow in height but will remain the width of their parent.",
+  "cmds:shortdesc": "The Box is a flexible container for a collection of actionable items.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
@@ -39,6 +39,6 @@
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.2"
+    "@cm-utils/react-preview-app": "^3.3.8"
   }
 }

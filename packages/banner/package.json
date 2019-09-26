@@ -1,6 +1,6 @@
 {
   "name": "@cmds/banner",
-  "version": "7.0.16",
+  "version": "7.0.17",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -22,7 +22,7 @@
   "cmds:status": "stable",
   "cmds:component": "banner",
   "cmds:menuname": "Banner",
-  "cmds:shortdesc": "The Banner is a box displaying information that is colour coded based on its purpose. The Banner can also be dismissed with an onClose event.",
+  "cmds:shortdesc": "The Banner is a small notification box displaying different types of messages. The Banner can also be dismissed with an onClose event.",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
@@ -40,7 +40,7 @@
     "react": ">=16.0.0"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.2",
+    "@cm-utils/react-preview-app": "^3.3.8",
     "cross-env": "^5.2.0",
     "np": "2.17.0"
   },

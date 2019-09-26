@@ -1,6 +1,6 @@
 {
   "name": "@cmds/input",
-  "version": "7.0.0",
+  "version": "7.0.2",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -37,7 +37,7 @@
     "react": ">=16.0.0"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.2",
+    "@cm-utils/react-preview-app": "^3.3.8",
     "@cmds/css-internal": "^3.0.0",
     "@cmds/form-hint": "^3.0.1",
     "@cmds/select": "^8.0.0",

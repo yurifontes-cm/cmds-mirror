@@ -1,6 +1,6 @@
 {
   "name": "@cmds/tabs",
-  "version": "3.0.1",
+  "version": "3.1.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -23,6 +23,9 @@
   "cmds:menuname": "Tabs",
   "cmds:shortdesc": "Tabs are used to quickly navigate between views within the same context.",
   "cmds:imports": "Tabs, Tab",
+  "cmds:childcomponents": [
+    "tab"
+  ],
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
@@ -39,7 +42,7 @@
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.2",
+    "@cm-utils/react-preview-app": "^3.3.8",
     "cross-env": "^5.2.0"
   }
 }

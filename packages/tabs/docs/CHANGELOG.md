@@ -1,3 +1,12 @@
+#### 3.1.1 (20 Sep 2019)
+* Fix: Make `activeTab` prop optional.
+
+#### 3.1.0 (19 Sep 2019)
+* Add: `activeTab` prop.
+
+#### 3.0.2 (19 Sep 2019)
+* Fix: Remove `tabIndex={0}` from tab content to remove focus state.
+
 #### 3.0.1 (23 Aug 2019)
 * Fix: Remove highlight color from inactive tab titles.
 

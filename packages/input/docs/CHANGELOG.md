@@ -1,3 +1,9 @@
+#### 7.0.2 (17 Sep 2019)
+* Fix: Adjust line height for icon.
+
+#### 7.0.1 (16 Sep 2019)
+* Fix: Allow an icon button to be used in `icon`.
+
 #### 7.0.0 (23 Aug 2019)
 * Fix: Incorrect line height.
 * Fix: Remove border from Select added with `connectRight`.

@@ -87,16 +87,34 @@ const App = () => (
             <Route exact={true} path="/validation" render={() => <Validation />} />
             <Route exact={true} path="/words" render={() => <WordList />} />
             <Route exact={true} path="/words-phrases" render={() => <WordsPhrases />} />
-            {docs.map((x, index) => {
+            {docs.filter(component => {
+                return !component.isChildComponent;
+            }).map((x, index) => {
                 return (
                     <Route
                         key={`route-${index}`}
                         path={`/${x.folderName}`}
-                        render={(routeProps) => (
-                            <ContentErrorBoundary>
-                                <Content data={{...routeProps, ...x}} />
-                            </ContentErrorBoundary>
-                        )}
+                        render={(routeProps) => {
+                            const {childComponents} = x;
+
+                            const getChildComponents = (childComponentsArray) => {
+                                return childComponentsArray.map(childComponentName => {
+                                    return docs.find(componentDoc => {
+                                        return componentDoc.name === childComponentName;
+                                    });
+                                });
+                            }
+
+                            const hasChildComponents = Boolean(childComponents) && childComponents.length > 0;
+
+                            const childComponentsArr = hasChildComponents ? getChildComponents(childComponents) : [];
+
+                            return (
+                                <ContentErrorBoundary>
+                                    <Content data={{...routeProps, ...x, childComponents: childComponentsArr}} />
+                                </ContentErrorBoundary>
+                            )
+                        }}
                     />
                 );
             })}

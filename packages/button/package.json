@@ -39,7 +39,7 @@
     "react": ">=16.0.0"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.2",
+    "@cm-utils/react-preview-app": "^3.3.8",
     "@cmds/icon": "^3.5.1",
     "@cmds/spinner": "^3.0.1",
     "cross-env": "^5.2.0"

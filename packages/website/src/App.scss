@@ -83,8 +83,7 @@ a {
 }
 
 .l-docs-app {
-    display: grid;
-    grid-template-columns: 300px 1fr;
+    display: flex;
 }
 
 .c-docs-app.is-full-screen {
@@ -98,7 +97,6 @@ a {
 .c-content {
     background-color: rgb(250, 250, 250);
     font-size: rem($cmds-g-font-size);
-    grid-column-start: 2;
     height: 100vh;
     line-height: 1.7;
     max-width: 100%;
@@ -106,6 +104,18 @@ a {
     overflow-x: hidden;
     padding: 7rem;
     transition: transform 0.5s ease-in, width 0.5s ease-in;
+    width: 100%;
+}
+
+@supports (display: grid) {
+    .l-docs-app {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+    }
+
+    .c-content {
+        grid-column-start: 2;
+    }
 }
 
 /**
@@ -114,19 +124,17 @@ a {
 
 .c-sidebar {
     background-color: #fff;
-    overflow-x: hidden;
-    overflow-y: auto;
-    padding: 2rem;
-    padding-left: 64px;
-    padding-top: 64px;
-    width: 300px;
-    padding-bottom: 0;
-    flex-direction: column;
-    justify-content: space-between;
+    flex-shrink: 0;
     min-height: 100vh;
     max-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-bottom: 0;
+    padding-left: 64px;
+    padding-right: 2rem;
+    padding-top: 64px;
     transition: transform 0.5s ease-in;
-    position: fixed;
+    width: 300px;
     z-index: 2;
 }
 
@@ -174,6 +182,12 @@ a {
 
 .c-sidebar__category-list {
     margin-top: 0.5rem;
+}
+
+@supports (display: grid) {
+    .c-sidebar {
+        position: fixed;
+    }
 }
 
 /**
@@ -283,13 +297,19 @@ a {
     font-size: rem(14);
 }
 
+.c-accordion-link {
+    color: $cmds-g-color-blue;
+    cursor: pointer;
+}
+
 /**
  * Documentation styling
  */
 
 .doc-description ul,
 .doc-longdesc ul,
-.doc-changelog ul {
+.doc-changelog ul,
+.doc-usage ul {
     list-style-type: disc;
     margin-left: 1.5rem;
 }
@@ -362,8 +382,12 @@ a {
 }
 
 .doc-c-bg-grey-box {
-    background-color: hsla(220, 20%, 97%, 1);
+    background-color: hsla(175.7, 58.3%, 90.6%, 0.8);
     border: 1px solid hsla(0, 0%, 87%, 1);
+
+    p {
+        margin: 0;
+    }
 }
 
 .doc-c-bg-grey-box--no-border {
@@ -500,20 +524,18 @@ a {
  * Changelog box.
  */
 
-.c-changelog h4 {
-    font-weight: 500;
-    margin-top: 1rem;
+.doc-changelog h4 {
+    color: rgb(0, 108, 209);
+    font-size: rem($cmds-g-font-size-large);
+    font-weight: 700;
 }
 
-.c-changelog h4:first-child,
-.c-changelog ul {
-    margin-top: 0;
+.doc-changelog h4 + ul {
+    margin-top: rem($cmds-g-space-tiny);
 }
 
-.c-changelog__content {
-    background-color: $cmds-g-color-light-grey;
-    border-radius: 0.25rem;
-    padding: 1.5rem;
+.doc-changelog ul + h4 {
+    margin-top: rem($cmds-g-space-medium);
 }
 
 /**

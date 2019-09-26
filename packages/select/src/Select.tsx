@@ -25,10 +25,6 @@ interface Props {
     children: React.ReactNode | React.ReactNode[];
 }
 
-/**
- * ## Placeholders
- * When using `placeholderText`, you also need to apply an empty value attribute: `value=""`. See the corresponding example below.
- */
 class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
     static propTypes = {
         /**

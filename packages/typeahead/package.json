@@ -1,6 +1,6 @@
 {
   "name": "@cmds/typeahead",
-  "version": "5.1.6",
+  "version": "5.2.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -42,7 +42,7 @@
     "react-select": "^3.0.4"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.2",
+    "@cm-utils/react-preview-app": "^3.3.8",
     "@cmds/button": "^5.1.0",
     "@cmds/css-internal": "^3.0.0",
     "@cmds/form-hint": "^3.0.1",

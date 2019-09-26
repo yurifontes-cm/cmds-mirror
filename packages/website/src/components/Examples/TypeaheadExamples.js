@@ -33,12 +33,38 @@ const TypeaheadExamples = () => (
                         <Spacing childrenSize="base">
                             <Typeahead
                                 id="Multi"
-                                label="Multi typeahead"
+                                label="Color of wallpaper"
                                 hideLabel={false}
                                 onChange={(selected) => {
                                     console.log('you selected', selected);
                                 }}
                                 isMulti={true}
+                                data={[
+                                    {value: 'red', label: 'Red'},
+                                    {value: 'orange', label: 'Orange'},
+                                    {value: 'yellow', label: 'Yellow'},
+                                    {value: 'green', label: 'Green'},
+                                    {value: 'blue', label: 'Blue'},
+                                    {value: 'indigo', label: 'Indigo'},
+                                    {value: 'violet', label: 'Violet'},
+                                ]}
+                                placeholder="One of the seven colors of the rainbow"
+                            />
+                            <p className="doc-small-text">Multi typeahead</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing childrenSize="base">
+                            <Typeahead
+                                id="Disabled"
+                                label="Name"
+                                hideLabel={false}
+                                isDisabled={true}
+                                onChange={(selected) => {
+                                    console.log('you selected', selected);
+                                }}
                                 data={[
                                     {value: 'ryan', label: 'Ryan'},
                                     {value: 'chris', label: 'Chris'},
@@ -46,7 +72,7 @@ const TypeaheadExamples = () => (
                                 ]}
                                 placeholder="Select your name"
                             />
-                            <p className="doc-small-text">Multi typeahead</p>
+                            <p className="doc-small-text">Disabled typeahead</p>
                         </Spacing>
                     </div>
                 </div>
@@ -107,6 +133,30 @@ const TypeaheadExamples = () => (
                         </Spacing>
                     </div>
                 </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing childrenSize="base">
+                            <Typeahead
+                                id="Error"
+                                label="Main meal"
+                                hideLabel={false}
+                                isInvalid={true}
+                                errorMessage="Please make sure you select an option"
+                                onChange={(selected) => {
+                                    console.log('you selected', selected);
+                                }}
+                                data={[
+                                    {value: 'potatoes', label: 'Potatoes'},
+                                    {value: 'meatpie', label: 'Meat pie'},
+                                    {value: 'sausageroll', label: 'Sausage roll'},
+                                    {value: 'quiche', label: 'Quiche lorraine'},
+                                ]}
+                                placeholder="Choose a meal"
+                            />
+                            <p className="doc-small-text">Typeahead with error</p>
+                        </Spacing>
+                    </div>
+                </div>
 
                 <CodeBlock>
                     {`<Typeahead
@@ -123,15 +173,35 @@ const TypeaheadExamples = () => (
     ]}
     placeholder="Select your name"
 />
-    
+
 <Typeahead
     id="Multi"
-    label="Multi typeahead"
+    label="Color of wallpaper"
     hideLabel={false}
     onChange={(selected) => {
         console.log('you selected', selected);
     }}
     isMulti={true}
+    data={[
+        {value: 'red', label: 'Red'},
+        {value: 'orange', label: 'Orange'},
+        {value: 'yellow', label: 'Yellow'},
+        {value: 'green', label: 'Green'},
+        {value: 'blue', label: 'Blue'},
+        {value: 'indigo', label: 'Indigo'},
+        {value: 'violet', label: 'Violet'},
+    ]}
+    placeholder="One of the seven colors of the rainbow"
+/>
+
+<Typeahead
+    id="Disabled"
+    label="Name"
+    hideLabel={false}
+    isDisabled={true}
+    onChange={(selected) => {
+        console.log('you selected', selected);
+    }}
     data={[
         {value: 'ryan', label: 'Ryan'},
         {value: 'chris', label: 'Chris'},
@@ -139,7 +209,7 @@ const TypeaheadExamples = () => (
     ]}
     placeholder="Select your name"
 />
-    
+
 <Typeahead
     id="Long"
     label="Long typeahead"
@@ -189,6 +259,24 @@ const TypeaheadExamples = () => (
         {value: '39', label: 'Baby It’s You'},
     ]}
     placeholder="Select your favourite Beatles song"
+/>
+
+<Typeahead
+    id="Error"
+    label="Main meal"
+    hideLabel={false}
+    isInvalid={true}
+    errorMessage="Please make sure you select an option"
+    onChange={(selected) => {
+        console.log('you selected', selected);
+    }}
+    data={[
+        {value: 'potatoes', label: 'Potatoes'},
+        {value: 'meatpie', label: 'Meat pie'},
+        {value: 'sausageroll', label: 'Sausage roll'},
+        {value: 'quiche', label: 'Quiche lorraine'},
+    ]}
+    placeholder="Choose a meal"
 />`}
                 </CodeBlock>
             </Spacing>

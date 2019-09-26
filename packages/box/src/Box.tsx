@@ -3,12 +3,21 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Box.scss';
 
+import {CloseIcon} from '@cmds/icon';
+
+// eslint-disable-next-line max-len
+const closeSVGPath =
+    // eslint-disable-next-line max-len
+    'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
+
 type Appearance = 'dark' | 'light';
 
 interface Props {
     appearance: Appearance;
     children: React.ReactNode | React.ReactNode[];
     className?: string;
+    onClose?: () => void;
+    toggleActive?: () => void;
 }
 
 class Box extends PureComponent<Props, {}> {
@@ -24,7 +33,12 @@ class Box extends PureComponent<Props, {}> {
         /**
          * Extensible class.
          */
-        className: PropTypes.string
+        className: PropTypes.string,
+        /**
+         * A hook to fire when the close button is clicked. To be set in the parent component.
+         * The close button will only appear if this is specified.
+         */
+        onClose: PropTypes.func
     };
 
     static defaultProps = {
@@ -32,7 +46,13 @@ class Box extends PureComponent<Props, {}> {
     };
 
     render() {
-        const {appearance, children, className} = this.props;
+        const {
+            appearance,
+            children,
+            className,
+            onClose,
+            toggleActive,
+        } = this.props;
 
         const appearanceTypes = {
             light: 'light',
@@ -49,7 +69,16 @@ class Box extends PureComponent<Props, {}> {
             className
         );
 
-        return <div className={classList}>{children}</div>;
+        return (
+            <div className={classList}>
+                {children}
+                {onClose && (
+                    <button aria-label="Close the banner" className="cmds-box__close" onClick={onClose}>
+                        <CloseIcon size="16" />
+                    </button>
+                )}
+            </div>
+        );
     }
 }
 

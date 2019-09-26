@@ -1,6 +1,6 @@
 {
   "name": "@cmds/modal",
-  "version": "10.0.0",
+  "version": "10.1.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -34,7 +34,7 @@
     "react-focus-trap": "^2.5.0"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.2",
+    "@cm-utils/react-preview-app": "^3.3.8",
     "@cmds/button": "^7.0.1",
     "@cmds/choice": "^0.5.2",
     "@cmds/css-internal": "^3.0.0",
