@@ -39,7 +39,7 @@ class Typeahead extends PureComponent<Props> {
         const {data, id, hideLabel, label, placeholder, onChange, isMulti = false} = this.props;
 
         return (
-            <div className={`qa-typeahead-${id}`}>
+            <div className={`cmds-typeahead qa-typeahead-${id}`}>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
@@ -49,7 +49,7 @@ class Typeahead extends PureComponent<Props> {
                     {label}
                 </label>
                 <Select
-                    className="cmds-typeahead"
+                    className="cmds-typeahead__select"
                     classNamePrefix="cmds-typeahead"
                     closeMenuOnSelect={true}
                     components={animatedComponents}
