@@ -2,13 +2,13 @@
 
 exports[`Typeahead should render correctly 1`] = `
 <div
-  class="qa-typeahead-undefined"
+  class="cmds-typeahead qa-typeahead-undefined"
 >
   <label
     class="cmds-label"
   />
   <div
-    class="cmds-typeahead css-2b097c-container"
+    class="cmds-typeahead__select css-2b097c-container"
   >
     <div
       class="cmds-typeahead__control css-yk16xz-control"
