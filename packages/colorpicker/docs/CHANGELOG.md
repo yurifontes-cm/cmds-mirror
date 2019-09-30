@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.1] - 2019-09-30
+
+### 💅 Enhancement
+
+-   Add the border around the colorpicker box so it's visible when the white color is selected.
+
+## [2.0.0] - 2019-09-17
+
+### 🐛 Bug Fix
+
+-   Fix updating the color by typing the color value inside the input field.
+
 ## [1.0.4] - 2019-09-06
 
 ### 🐛 Bug Fix
