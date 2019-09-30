@@ -298,7 +298,8 @@ $cmds-button-transition: 0.1s;
 }
 
 // Disabled.
-.cmds-button--link:disabled {
+.cmds-button--link:disabled,
+.cmds-button--link-secondary:disabled {
     background-color: transparent;
     border: 0;
     box-shadow: none;
