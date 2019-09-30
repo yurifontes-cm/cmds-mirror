@@ -133,7 +133,8 @@ class Tooltip extends PureComponent<Props> {
         const classList = classNames(
             {
                 'cmds-tooltip': true,
-                [`cmds-tooltip--${position}`]: position
+                [`cmds-tooltip--${position}`]: position,
+                'cmds-tooltip--block': !isInline,
             },
             className
         );
