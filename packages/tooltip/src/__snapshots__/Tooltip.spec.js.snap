@@ -640,7 +640,7 @@ exports[`Tooltip should use \`div\` instead of \`span\` when \`isInline\` proper
   position="bottom-center"
 >
   <dfn
-    className="cmds-tooltip cmds-tooltip--bottom-center"
+    className="cmds-tooltip cmds-tooltip--bottom-center cmds-tooltip--block"
   >
     <div
       aria-describedby="test-6-tip"
