@@ -4,15 +4,15 @@ import classNames from 'classnames';
 import {CheckIcon} from '@cmds/icon';
 import './Choice.scss';
 
-interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
+interface ChoiceProps {
     appearance: 'none' | 'list' | 'panel' | 'compact-panel';
     checked?: boolean;
     disabled?: boolean;
     heading?: string;
     hideLabel?: boolean;
     id: string;
-    label: string;
-    onChange: (event: React.FormEvent) => void;
+    label: React.ReactNode;
+    onChange: (event: React.FormEvent<HTMLInputElement>) => void;
     name: string;
     type: 'radio' | 'checkbox';
 }
