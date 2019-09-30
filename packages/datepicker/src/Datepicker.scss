@@ -1,0 +1,37 @@
+@import '@cmds/css-internal/index.scss';
+
+/**
+ *  Datepicker
+ */
+
+.c-datepicker__calendars {
+    display: flex;
+}
+
+.c-datepicker__calendar {
+    margin: 0 10px;
+}
+
+.c-datepicker__nav-prev {
+    transform: rotate(180deg);
+}
+
+.c-datepicker__monthtitle {
+    text-align: center;
+}
+
+.c-datepicker__weekday {
+    color: $cmds-g-color-grey;
+    font-weight: 400;
+    padding: rem(10);
+    text-align: center;
+}
+
+.c-datepicker__day {
+    text-align: center;
+}
+
+.c-datepicker__day--btn {
+    height: rem(40);
+    width: rem(40);
+}
