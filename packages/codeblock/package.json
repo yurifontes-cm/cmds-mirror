@@ -1,6 +1,6 @@
 {
     "name": "@cmds/codeblock",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -17,7 +17,7 @@
     "files": [
         "dist"
     ],
-  "category": "structure",
+    "category": "structure",
     "cmds:status": "stable",
     "cmds:component": "codeblock",
     "cmds:menuname": "Codeblock",
