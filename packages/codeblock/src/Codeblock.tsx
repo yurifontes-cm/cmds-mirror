@@ -1,7 +1,7 @@
 import React, {PureComponent} from 'react';
 import classNames from 'classnames';
 import './Codeblock.scss';
-import './prismjs-vs.css';
+import './prismjs-vs.scss';
 
 import Prism from 'prismjs';
 import 'prismjs/components/prism-jsx';
