@@ -1,0 +1,35 @@
+@import '@cmds/css-internal/index.scss';
+
+/**
+ *  Codeblock
+ *  Most of these styles override the prismjs-vs.css file.
+ */
+
+.cmds-codeblock {
+    position: relative;
+
+    pre[class*="language-"] {
+        background-color: $cmds-g-color-white;
+        border: 1px solid $cmds-g-color-grey-300;
+        border-radius: rem(5);
+        padding: rem($cmds-g-space-base);
+    }
+
+    code[class*="language-"],
+    pre[class*="language-"] {
+        white-space: pre-wrap;
+    }
+
+    code[class*="language-css"],
+    .token.attr-value {
+        color: $cmds-g-color-periwinkle;
+    }
+
+    .token.property {
+        color: $cmds-g-color-tangerine;
+    }
+
+    .token.attr-name {
+        color: $cmds-g-color-grey;
+    }
+}
