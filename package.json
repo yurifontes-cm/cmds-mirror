@@ -19,7 +19,8 @@
     "syncpack": "syncpack",
     "audit": "package-audit",
     "typecheck": "tsc --skipLibCheck",
-    "format": "prettier-eslint \"packages/**/*.tsx\" --write"
+    "format": "prettier-eslint \"packages/**/*.tsx\" --write",
+    "tagreset": "node ./build/tagreset.js --tagversion"
   },
   "lint-staged": {
     "*.{js, jsx}": [
