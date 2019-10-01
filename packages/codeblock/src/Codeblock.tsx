@@ -1,11 +1,12 @@
 import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Codeblock.scss';
 import './prismjs-vs.css';
 
 import Prism from 'prismjs';
 import 'prismjs/components/prism-jsx';
+
+/* eslint react/no-danger: 0 */
 
 interface CodeblockProps {
     /**
@@ -15,19 +16,16 @@ interface CodeblockProps {
     /**
      * The language in which the code is written.
      */
-    language: 'html' | 'css' | 'js';
+    language?: 'html' | 'css' | 'js';
 }
 
 class Codeblock extends PureComponent<CodeblockProps> {
-    static defaultProps = {
-        language: 'js',
-    };
 
     render() {
-        const {children, language} = this.props;
+        const {children, language = 'js'} = this.props;
 
         const prismHTML = {
-            __html: Prism.highlight(children, Prism.languages.jsx),
+            __html: Prism.highlight(children as string, Prism.languages.jsx, language),
         };
 
         return (
