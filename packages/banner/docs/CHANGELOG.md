@@ -1,3 +1,6 @@
+#### 7.1.0 (2 Oct 2019)
+* Add: Optional `id` prop.
+
 #### 7.0.17 (18 Sep 2019)
 * Fix: Use CMDS icon for close button.
 
