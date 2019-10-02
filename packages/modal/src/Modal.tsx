@@ -68,7 +68,7 @@ class Modal extends PureComponent<Props> {
         closeButton: true,
         onClose: () => {},
         onOpen: () => {},
-        scrollableContent: true,
+        scrollableContent: false,
     };
 
     componentDidMount() {
@@ -149,7 +149,6 @@ class Modal extends PureComponent<Props> {
                     className={modalInnerClassList}
                     role="dialog"
                     style={modalStyle}
-                    tabIndex={0}
                 >
                     {closeButton && (
                         <button className="cmds-modal__close" onClick={onClose}>
@@ -174,26 +173,28 @@ class Modal extends PureComponent<Props> {
                         {children}
                     </div>
 
-                    <footer className="cmds-modal__footer">
-                        {actions.map((action, index) => {
-                            const {appearance, text, onClick, ...actionProps} = action;
+                    {(actions === []) && (
+                        <footer className="cmds-modal__footer">
+                            {actions.map((action, index) => {
+                                const {appearance, text, onClick, ...actionProps} = action;
 
-                            return (
-                                <span className="cmds-modal__action" key={index}>
-                                    <Button
-                                        {...actionProps}
-                                        appearance={appearance}
-                                        className="cmds-modal__btn"
-                                        id="modal-button"
-                                        key={index}
-                                        onClick={onClick}
-                                    >
-                                        {text}
-                                    </Button>
-                                </span>
-                            );
-                        })}
-                    </footer>
+                                return (
+                                    <span className="cmds-modal__action" key={index}>
+                                        <Button
+                                            {...actionProps}
+                                            appearance={appearance}
+                                            className="cmds-modal__btn"
+                                            id="modal-button"
+                                            key={index}
+                                            onClick={onClick}
+                                        >
+                                            {text}
+                                        </Button>
+                                    </span>
+                                );
+                            })}
+                        </footer>
+                    )}
 
                     {footerText && <p className="cmds-modal__footer-text">{footerText}</p>}
                 </div>

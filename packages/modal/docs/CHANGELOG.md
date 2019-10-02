@@ -1,3 +1,8 @@
+#### 11.0.0 (2 Oct 2019)
+* Change: Make `scrollableContent` value `{false}` by default.
+* Fix: Show footer only if `actions` are present.
+* Fix: Remove `tabIndex={0}` from Modal content to remove focus state.
+
 #### 10.1.0 (18 Sep 2019)
 * Add: `id` prop.
 

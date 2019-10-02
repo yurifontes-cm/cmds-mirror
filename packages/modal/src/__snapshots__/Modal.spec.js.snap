@@ -15,7 +15,6 @@ exports[`Modal renders correctly 1`] = `
         "width": "auto",
       }
     }
-    tabIndex={0}
   >
     <button
       className="cmds-modal__close"
@@ -38,15 +37,12 @@ exports[`Modal renders correctly 1`] = `
       className="cmds-modal__content"
       style={
         Object {
-          "overflowY": "auto",
+          "overflowY": "initial",
         }
       }
     >
       Button
     </div>
-    <footer
-      className="cmds-modal__footer"
-    />
   </div>
 </div>
 `;
