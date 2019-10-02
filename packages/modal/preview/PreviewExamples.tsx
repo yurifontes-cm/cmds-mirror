@@ -2,6 +2,7 @@ import React, {Component} from 'react';
 import {Button} from '@cmds/button';
 import {Modal} from '../src';
 import {Input} from '@cmds/input';
+import {Tooltip} from '@cmds/tooltip';
 
 type State = {
     isActive: boolean;
@@ -103,6 +104,21 @@ const extendedButtons = () => (
                         <p>
                             Completing these extended actions will help you to get a good start, and get the most out of Campaign Monitor.
                         </p>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+);
+
+const noActions = () => (
+    <ModalContainer>
+        {({isActive, onClose}) => (
+            <div>
+                <Button onClick={onClose}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal id="focus" heading="Options unavailable" onClose={onClose} width={665}>
+                        <p>The options you were looking for are unavailable.</p>
                     </Modal>
                 )}
             </div>
@@ -685,11 +701,40 @@ const scrollableContent = () => (
                         footerText="Note: this is footer text."
                         heading="Are you sure you want to skip?"
                         onClose={onClose}
-                        scrollableContent={false}
                         width={665}
                     >
                         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
                         <Button>A button that shouldn’t create a scrollbar when it’s active!</Button>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+);
+
+const overflowingContent = () => (
+    <ModalContainer>
+        {({actions, isActive, onClose}) => (
+            <div>
+                <Button onClick={onClose}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal
+                        id="scrollable-content"
+                        closeButton={false}
+                        heading="Are you sure you want to skip?"
+                        onClose={onClose}
+                        width={665}
+                    >
+                        <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                        <Tooltip
+                            id="finish"
+                            isActive={true}
+                            cssControlled={false}
+                            position="bottom-center"
+                        >
+                            <Button>Finish setup</Button>
+                            <div>Click this button to finish setup!</div>
+                        </Tooltip>
                     </Modal>
                 )}
             </div>
@@ -715,6 +760,10 @@ const examples = [
         component: footerText
     },
     {
+        name: 'No actions',
+        component: noActions
+    },
+    {
         name: 'No close button',
         component: noClose
     },
@@ -725,6 +774,10 @@ const examples = [
     {
         name: 'Scrollable content',
         component: scrollableContent
+    },
+    {
+        name: 'Overflowing content',
+        component: overflowingContent
     }
 ];
 
