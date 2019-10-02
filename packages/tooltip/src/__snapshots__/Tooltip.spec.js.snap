@@ -39,6 +39,7 @@ exports[`Tooltip should have width of 100 pixels when \`width\` property is set 
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -87,6 +88,7 @@ exports[`Tooltip should not show when \`cssControlled\` property and \`isActive\
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -134,6 +136,7 @@ exports[`Tooltip should not show when \`cssControlled\` property is set to \`fal
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -178,6 +181,7 @@ exports[`Tooltip should render 1`] = `
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -222,6 +226,7 @@ exports[`Tooltip should show at bottom-center position when \`position\` propert
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -266,6 +271,7 @@ exports[`Tooltip should show at bottom-left position when \`position\` property 
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -310,6 +316,7 @@ exports[`Tooltip should show at bottom-right position when \`position\` property
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -354,6 +361,7 @@ exports[`Tooltip should show at left-middle position when \`position\` property 
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -398,6 +406,7 @@ exports[`Tooltip should show at right-middle position when \`position\` property
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -442,6 +451,7 @@ exports[`Tooltip should show at top-center position when \`position\` property i
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -486,6 +496,7 @@ exports[`Tooltip should show at top-left position when \`position\` property is 
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -530,6 +541,7 @@ exports[`Tooltip should show at top-right position when \`position\` property is
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -574,6 +586,7 @@ exports[`Tooltip should show id 1`] = `
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -622,6 +635,7 @@ exports[`Tooltip should show when \`cssControlled\` property is set to \`false\`
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋
@@ -666,6 +680,7 @@ exports[`Tooltip should use \`div\` instead of \`span\` when \`isInline\` proper
         <span
           aria-hidden={true}
           className="cmds-tooltip__arrow"
+          style={Object {}}
         />
         <div>
           Hey I’m just a little tooltip! 👋

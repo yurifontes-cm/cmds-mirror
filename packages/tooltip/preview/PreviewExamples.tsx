@@ -419,8 +419,7 @@ const tooltipTriggerBottomLeft = () => (
             width: '350px'
         }}
     >
-        <h2 style={{color: 'white'}}>Hover over the text below</h2>
-        <Tooltip width={150} id="frown-tip" isInline={false} offset={-9} position="bottom-left">
+        <Tooltip isActive={true} cssControlled={false} width={150} id="frown-tip" isInline={true} offset={-9} position="bottom-left">
             <p>
                 <strong>☹️</strong>
             </p>
@@ -439,8 +438,7 @@ const tooltipTriggerBottomRight = () => (
             width: '350px'
         }}
     >
-        <h2 style={{color: 'white'}}>Hover over the text below</h2>
-        <Tooltip width={150} id="star-tip" isInline={false} offset={-12} position="bottom-right">
+        <Tooltip isActive={true} cssControlled={false} width={150} id="star-tip" isInline={true} offset={-12} position="bottom-right">
             <p style={{fontSize: '10px'}}>
                 <strong>🤩</strong>
             </p>
@@ -449,7 +447,26 @@ const tooltipTriggerBottomRight = () => (
     </div>
 );
 
-const tooltipTriggerTopRight = () => (
+const tooltipTriggerTopLeft = () => (
+    <div
+        style={{
+            backgroundColor: 'teal',
+            color: 'white',
+            margin: '5rem 18rem',
+            padding: '1rem',
+            width: '350px'
+        }}
+    >
+        <Tooltip isActive={true} cssControlled={false} width={150} id="star-tip" isInline={false} offset={-12} position="top-left">
+            <p style={{fontSize: '10px'}}>
+                <strong>🤩</strong>
+            </p>
+            that is some tiny tooltip trigger text
+        </Tooltip>
+    </div>
+);
+
+const tooltipTriggerLeftMiddle = () => (
     <div
         style={{
             backgroundColor: 'teal',
@@ -460,14 +477,64 @@ const tooltipTriggerTopRight = () => (
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the text below</h2>
-        <Tooltip width={150} id="star-tip" isInline={false} offset={-12} position="top-right">
-            <p style={{fontSize: '10px'}}>
+        <Tooltip isActive={true} cssControlled={false} width={150} id="hi-tip" offset={20} position="right-middle">
+            <p style={{fontSize: '120px'}}>
                 <strong>🤩</strong>
             </p>
-            that is some tiny tooltip trigger text
+            ohai DERRRR
         </Tooltip>
     </div>
 );
+
+const tooltipOffsetArrow = () => (
+    <div
+        style={{
+            backgroundColor: 'teal',
+            color: 'white',
+            margin: '5rem 18rem',
+            padding: '1rem',
+            width: '350px'
+        }}
+    >
+        <Tooltip
+            isActive={true}
+            cssControlled={false}
+            id="sun-tip"
+            isInline={false}
+            offsetArrow={25}
+            position="bottom-left"
+        >
+            <strong>✨ good morning ☀️</strong>
+            betelgeuse, sun sun sun
+        </Tooltip>
+    </div>
+);
+
+const tooltipOffsetArrowLeftMiddle = () => (
+    <div
+        style={{
+            backgroundColor: 'peachpuff',
+            color: 'white',
+            margin: '5rem 18rem',
+            padding: '1rem',
+            width: '50px'
+        }}
+    >
+        <Tooltip
+            isActive={true}
+            cssControlled={false}
+            id="sun-tip"
+            isInline={false}
+            offsetArrow={-10}
+            position="right-middle"
+            width={120}
+        >
+            <strong style={{fontSize: '1.5rem'}}>💁🏽‍♂️</strong>
+            betelgeuse, sun sun sun
+        </Tooltip>
+    </div>
+);
+
 
 const examples = [
     {
@@ -480,10 +547,12 @@ const examples = [
     },
     {
         name: 'Tooltip always visible',
+        category: 'Always visible',
         component: tooltipAlwaysVisible
     },
     {
-        name: 'Tooltip always visible with toggle',
+        name: 'With toggle',
+        category: 'Always visible',
         component: tooltipAlwaysVisibleToggle
     },
     {
@@ -491,39 +560,48 @@ const examples = [
         component: tooltipAlwaysHidden
     },
     {
-        name: 'Tooltip position: Bottom center',
+        name: 'Bottom center',
+        category: 'Position',
         component: tooltipPosBottomCenter
     },
     {
-        name: 'Tooltip position: Bottom left',
+        name: 'Bottom left',
+        category: 'Position',
         component: tooltipPosBottomLeft
     },
     {
-        name: 'Tooltip position: Bottom right',
+        name: 'Bottom right',
+        category: 'Position',
         component: tooltipPosBottomRight
     },
     {
-        name: 'Tooltip position: Left middle',
+        name: 'Left middle',
+        category: 'Position',
         component: tooltipPosLeftMiddle
     },
     {
-        name: 'Tooltip position: Right middle',
+        name: 'Right middle',
+        category: 'Position',
         component: tooltipPosRightMiddle
     },
     {
-        name: 'Tooltip position: Top center',
+        name: 'Top center',
+        category: 'Position',
         component: tooltipPosTopCenter
     },
     {
-        name: 'Tooltip position: Top left',
+        name: 'Top left',
+        category: 'Position',
         component: tooltipPosTopLeft
     },
     {
-        name: 'Tooltip position: Top right',
+        name: 'Top right',
+        category: 'Position',
         component: tooltipPosTopRight
     },
     {
         name: 'Tooltip text: One string',
+        category: 'Custom tooltip width',
         component: tooltipTextOneString
     },
     {
@@ -532,27 +610,48 @@ const examples = [
     },
     {
         name: 'Tooltip width: 50px',
+        category: 'Custom tooltip width',
         component: tooltipWidth50
     },
     {
         name: 'Tooltip width: 400px',
+        category: 'Custom tooltip width',
         component: tooltipWidth400
     },
     {
         name: 'Tooltip width: PRO TIP 🤣',
+        category: 'Custom tooltip width',
         component: tooltipProtip
     },
     {
-        name: 'Small tooltip trigger: Bottom left',
+        name: 'Bottom left',
+        category: 'Offset',
         component: tooltipTriggerBottomLeft
     },
     {
-        name: 'Small tooltip trigger: Bottom right',
+        name: 'Bottom right',
+        category: 'Offset',
         component: tooltipTriggerBottomRight
     },
     {
-        name: 'Small tooltip trigger: Top right',
-        component: tooltipTriggerTopRight
+        name: 'Top left',
+        category: 'Offset',
+        component: tooltipTriggerTopLeft
+    },
+    {
+        name: 'Left middle',
+        category: 'Offset',
+        component: tooltipTriggerLeftMiddle
+    },
+    {
+        name: 'Top right',
+        category: 'Offset arrow',
+        component: tooltipOffsetArrow
+    },
+    {
+        name: 'Left middle',
+        category: 'Offset arrow',
+        component: tooltipOffsetArrowLeftMiddle
     }
 ];
 

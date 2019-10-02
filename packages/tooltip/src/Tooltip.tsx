@@ -9,6 +9,12 @@ interface ToolTipVisibilityStyle {
     cssControlled: boolean;
     isActive?: boolean;
     offset?: number;
+    offsetArrow?: number;
+    position: Position;
+}
+
+interface TooltipArrowOffset {
+    offsetArrow?: number;
     position: Position;
 }
 
@@ -26,7 +32,9 @@ const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, positi
             'top-left': {left: [`${offset}px`]},
             'bottom-left': {left: [`${offset}px`]},
             'bottom-right': {right: [`${offset}px`]},
-            'top-right': {right: [`${offset}px`]}
+            'top-right': {right: [`${offset}px`]},
+            'left-middle': {top: [`calc(50% + ${offset}px)`]},
+            'right-middle': {top: [`calc(50% + ${offset}px)`]},
         };
 
         return directions[position] || {};
@@ -50,71 +58,70 @@ const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, positi
     return Object.keys(tooltipStyles).length > 0 ? tooltipStyles : {};
 };
 
+const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
+    if (!offsetArrow) {
+        return {};
+    }
+
+    const directions: DirectionDictionary = {
+        'top-left': {left: [`${offsetArrow}px`]},
+        'bottom-left': {left: [`${offsetArrow}px`]},
+        'bottom-right': {right: [`${offsetArrow}px`]},
+        'top-right': {right: [`${offsetArrow}px`]},
+        'left-middle': {bottom: [`calc(50% - ${offsetArrow}px)`]},
+        'right-middle': {bottom: [`calc(50% - ${offsetArrow}px)`]},
+    };
+
+    return directions[position] || {};
+}
+
+
 interface Props {
+    /**
+     * Child elements.
+     */
     children: React.ReactNode | React.ReactNode[];
+    /**
+     * Allows you to extend the classes of the component.
+     */
     className?: string;
+    /**
+     * Determines if the tooltip is controlled by CSS on hover. Set to `{false}` and use the `isActive` prop to make the tooltip either
+     * always visible, or always hidden.
+     */
     cssControlled: boolean;
+    /**
+     * A unique identifier for the component. It is recommended to suffix the `id` with `-tip`.
+     */
     id: string;
+    /**
+     * Signals if the tooltip is active and always visible.
+     */
     isActive?: boolean;
+    /**
+     * Signals if the tooltip is inline, i.e. within a paragraph of text.
+     */
     isInline: boolean;
+    /**
+     * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Will apply based on the original position of the component in the direction the `position` suggests.
+     */
     offset?: number;
+    /**
+     * Applies a pixel value offset for the tooltip arrow.
+     */
+    offsetArrow?: number;
+    /**
+     * Specifies the position of the tooltip relative to the target element.
+     */
     position: Position;
+    /**
+     * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default size is 268
+     * pixels.
+     */
     width?: number;
 }
 
 class Tooltip extends PureComponent<Props> {
-    static propTypes = {
-        /**
-         * Child elements.
-         */
-        children: PropTypes.node.isRequired,
-        /**
-         * Allows you to extend the classes of the component.
-         */
-        className: PropTypes.string,
-        /**
-         * Determines if the tooltip is controlled by CSS on hover. Set to `{false}` and use the `isActive` prop to make the tooltip either
-         * always visible, or always hidden.
-         */
-        cssControlled: PropTypes.bool,
-        /**
-         * A unique identifier for the component. It is recommended to suffix the `id` with `-tip`.
-         */
-        id: PropTypes.string.isRequired,
-        /**
-         * Signals if the tooltip is active and always visible.
-         */
-        isActive: PropTypes.bool,
-        /**
-         * Signals if the tooltip is inline, i.e. within a paragraph of text.
-         */
-        isInline: PropTypes.bool,
-        /**
-         * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Only applicable if `position` is set to
-         * `bottom-left`, `bottom-right`, `top-left` or `top-right` and will apply on the horizontal axis from the direction the `position`
-         * suggests, i.e. `top-right` means that `offset={3}` will apply the offset from the right to the left.
-         */
-        offset: PropTypes.number,
-        /**
-         * Specifies the position of the tooltip relative to the target element.
-         */
-        position: PropTypes.oneOf([
-            'bottom-center',
-            'bottom-left',
-            'bottom-right',
-            'left-middle',
-            'right-middle',
-            'top-center',
-            'top-left',
-            'top-right'
-        ]),
-        /**
-         * Sets the width of the tooltip. Provide a pixel value and it will be converted to `rem` automatically. The default size is 268
-         * pixels.
-         */
-        width: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
-    };
-
     static defaultProps = {
         cssControlled: true,
         isInline: true,
@@ -126,7 +133,7 @@ class Tooltip extends PureComponent<Props> {
     };
 
     render() {
-        const {children, className, cssControlled, id, isActive, isInline, offset, position, width} = this.props;
+        const {children, className, cssControlled, id, isActive, isInline, offset, offsetArrow, position, width} = this.props;
 
         const childrenArray = React.Children.toArray(this.props.children);
 
@@ -149,8 +156,11 @@ class Tooltip extends PureComponent<Props> {
             cssControlled,
             isActive,
             offset,
+            offsetArrow,
             position
         });
+
+        const tooltipArrowOffset = getTooltipArrowOffset({offsetArrow, position});
 
         return (
             <dfn className={classList}>
@@ -169,7 +179,7 @@ class Tooltip extends PureComponent<Props> {
                         return (
                             <Tag className="cmds-tooltip__inner" style={toolTipStyle}>
                                 <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipStyle}>
-                                    <span aria-hidden={true} className="cmds-tooltip__arrow" />
+                                    <span aria-hidden={true} className="cmds-tooltip__arrow" style={tooltipArrowOffset} />
                                     {child}
                                 </Tag>
                             </Tag>
