@@ -469,6 +469,56 @@ const tooltipTriggerTopRight = () => (
     </div>
 );
 
+const tooltipOffsetArrow = () => (
+    <div
+        style={{
+            backgroundColor: 'teal',
+            color: 'white',
+            margin: '5rem 18rem',
+            padding: '1rem',
+            width: '350px'
+        }}
+    >
+        <Tooltip
+            isActive={true}
+            cssControlled={false}
+            id="sun-tip"
+            isInline={false}
+            offsetArrow={25}
+            position="bottom-left"
+        >
+            <strong>✨ good morning ☀️</strong>
+            betelgeuse, sun sun sun
+        </Tooltip>
+    </div>
+);
+
+const tooltipOffsetArrowLeftMiddle = () => (
+    <div
+        style={{
+            backgroundColor: 'peachpuff',
+            color: 'white',
+            margin: '5rem 18rem',
+            padding: '1rem',
+            width: '50px'
+        }}
+    >
+        <Tooltip
+            isActive={true}
+            cssControlled={false}
+            id="sun-tip"
+            isInline={false}
+            offsetArrow={-10}
+            position="right-middle"
+            width={120}
+        >
+            <strong style={{fontSize: '1.5rem'}}>💁🏽‍♂️</strong>
+            betelgeuse, sun sun sun
+        </Tooltip>
+    </div>
+);
+
+
 const examples = [
     {
         name: 'Tooltip, CSS controlled',
@@ -480,10 +530,12 @@ const examples = [
     },
     {
         name: 'Tooltip always visible',
+        category: 'Always visible',
         component: tooltipAlwaysVisible
     },
     {
-        name: 'Tooltip always visible with toggle',
+        name: 'With toggle',
+        category: 'Always visible',
         component: tooltipAlwaysVisibleToggle
     },
     {
@@ -491,39 +543,48 @@ const examples = [
         component: tooltipAlwaysHidden
     },
     {
-        name: 'Tooltip position: Bottom center',
+        name: 'Bottom center',
+        category: 'Position',
         component: tooltipPosBottomCenter
     },
     {
-        name: 'Tooltip position: Bottom left',
+        name: 'Bottom left',
+        category: 'Position',
         component: tooltipPosBottomLeft
     },
     {
-        name: 'Tooltip position: Bottom right',
+        name: 'Bottom right',
+        category: 'Position',
         component: tooltipPosBottomRight
     },
     {
-        name: 'Tooltip position: Left middle',
+        name: 'Left middle',
+        category: 'Position',
         component: tooltipPosLeftMiddle
     },
     {
-        name: 'Tooltip position: Right middle',
+        name: 'Right middle',
+        category: 'Position',
         component: tooltipPosRightMiddle
     },
     {
-        name: 'Tooltip position: Top center',
+        name: 'Top center',
+        category: 'Position',
         component: tooltipPosTopCenter
     },
     {
-        name: 'Tooltip position: Top left',
+        name: 'Top left',
+        category: 'Position',
         component: tooltipPosTopLeft
     },
     {
-        name: 'Tooltip position: Top right',
+        name: 'Top right',
+        category: 'Position',
         component: tooltipPosTopRight
     },
     {
         name: 'Tooltip text: One string',
+        category: 'Custom tooltip width',
         component: tooltipTextOneString
     },
     {
@@ -532,27 +593,43 @@ const examples = [
     },
     {
         name: 'Tooltip width: 50px',
+        category: 'Custom tooltip width',
         component: tooltipWidth50
     },
     {
         name: 'Tooltip width: 400px',
+        category: 'Custom tooltip width',
         component: tooltipWidth400
     },
     {
         name: 'Tooltip width: PRO TIP 🤣',
+        category: 'Custom tooltip width',
         component: tooltipProtip
     },
     {
-        name: 'Small tooltip trigger: Bottom left',
+        name: 'Bottom left',
+        category: 'Small tooltip trigger',
         component: tooltipTriggerBottomLeft
     },
     {
-        name: 'Small tooltip trigger: Bottom right',
+        name: 'Bottom right',
+        category: 'Small tooltip trigger',
         component: tooltipTriggerBottomRight
     },
     {
-        name: 'Small tooltip trigger: Top right',
+        name: 'Top right',
+        category: 'Small tooltip trigger',
         component: tooltipTriggerTopRight
+    },
+    {
+        name: 'Top right',
+        category: 'Offset arrow',
+        component: tooltipOffsetArrow
+    },
+    {
+        name: 'Left middle',
+        category: 'Offset arrow',
+        component: tooltipOffsetArrowLeftMiddle
     }
 ];
 

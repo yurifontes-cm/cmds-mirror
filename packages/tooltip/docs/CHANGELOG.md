@@ -1,3 +1,6 @@
+#### 3.1.0 (2 Oct 2019)
+* Add: `offsetArrow` property to offset arrow when needed.
+
 #### 3.0.5 (21 Jun 2019)
 * Fix: rem function in CSS.
 
