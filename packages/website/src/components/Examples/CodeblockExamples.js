@@ -117,7 +117,7 @@ export {Previews};`}
         </Spacing>
         <Spacing childrenSize="base">
             <h3 className="doc-h3">HTML example</h3>
-            <Codeblock>{`<Spacing outsideSize="xx-large">
+            <Codeblock language="html">{`<Spacing outsideSize="xx-large">
     <Spacing childrenSize="base">
         <h1 className="doc-h1">Layering</h1>
         <p className="doc-shortdesc">
@@ -129,7 +129,7 @@ export {Previews};`}
         </Spacing>
         <Spacing childrenSize="base">
             <h3 className="doc-h3">CSS example</h3>
-            <Codeblock>{`code[class*="language-"],
+            <Codeblock language="css">{`code[class*="language-"],
 pre[class*="language-"] {
     white-space: pre-wrap;
 }
