@@ -1,5 +1,5 @@
 import React from 'react';
-// import { Codeblock } from '@cmds/codeblock';
+import { Codeblock } from '@cmds/codeblock';
 import {Spacing} from '@cmds/spacing';
 import {CodeBlock} from '~components/CodeBlock';
 
@@ -75,6 +75,7 @@ const exampleCode = '<Codeblock>' + '\n' + '{`' + jsExampleCode + '`}' + '\n' + 
 const CodeblockExamples = () => (
     <React.Fragment>
         <Spacing childrenSize="base">
+            <h3 className="doc-h3">Default example (JavaScript)</h3>
             <Codeblock>{`import {Button} from '../Button';
 
 // we export these, so we can use them in our Button.spec.js file
@@ -113,9 +114,9 @@ class Previews extends Component {
 
 export {Previews};`}
             </Codeblock>
-            <p className="doc-small-text">Default example (JavaScript)</p>
         </Spacing>
         <Spacing childrenSize="base">
+            <h3 className="doc-h3">HTML example</h3>
             <Codeblock>{`<Spacing outsideSize="xx-large">
     <Spacing childrenSize="base">
         <h1 className="doc-h1">Layering</h1>
@@ -125,9 +126,9 @@ export {Previews};`}
     </Spacing>
 </Spacing>`}
             </Codeblock>
-            <p className="doc-small-text">HTML example</p>
         </Spacing>
         <Spacing childrenSize="base">
+            <h3 className="doc-h3">CSS example</h3>
             <Codeblock>{`code[class*="language-"],
 pre[class*="language-"] {
     white-space: pre-wrap;
@@ -146,7 +147,6 @@ code[class*="language-css"],
     color: $cmds-g-color-grey;
 }`}
             </Codeblock>
-            <p className="doc-small-text">CSS example</p>
         </Spacing>
         <CodeBlock>
             {exampleCode}
