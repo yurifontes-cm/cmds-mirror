@@ -110,6 +110,10 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
             ...props
         } = this.props;
 
+        if (label === '') {
+            console.error('You must provide a label. Use hideLabel={true} to remove it visually');
+        }
+
         return (
             <div
                 className={classNames(
