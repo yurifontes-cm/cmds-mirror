@@ -32,7 +32,9 @@ const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, positi
             'top-left': {left: [`${offset}px`]},
             'bottom-left': {left: [`${offset}px`]},
             'bottom-right': {right: [`${offset}px`]},
-            'top-right': {right: [`${offset}px`]}
+            'top-right': {right: [`${offset}px`]},
+            'left-middle': {top: [`calc(50% + ${offset}px)`]},
+            'right-middle': {top: [`calc(50% + ${offset}px)`]},
         };
 
         return directions[position] || {};
@@ -57,7 +59,6 @@ const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, positi
 };
 
 const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
-    console.log(offsetArrow)
     if (!offsetArrow) {
         return {};
     }
@@ -102,9 +103,7 @@ interface Props {
      */
     isInline: boolean;
     /**
-     * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Only applicable if `position` is set to
-     * `bottom-left`, `bottom-right`, `top-left` or `top-right` and will apply on the horizontal axis from the direction the `position`
-     * suggests, i.e. `top-right` means that `offset={3}` will apply the offset from the right to the left.
+     * Applies a pixel value offset for the tooltip. Can be a negative or positive integer. Will apply based on the original position of the component in the direction the `position` suggests.
      */
     offset?: number;
     /**

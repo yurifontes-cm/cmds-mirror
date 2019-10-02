@@ -419,8 +419,7 @@ const tooltipTriggerBottomLeft = () => (
             width: '350px'
         }}
     >
-        <h2 style={{color: 'white'}}>Hover over the text below</h2>
-        <Tooltip width={150} id="frown-tip" isInline={false} offset={-9} position="bottom-left">
+        <Tooltip isActive={true} cssControlled={false} width={150} id="frown-tip" isInline={true} offset={-9} position="bottom-left">
             <p>
                 <strong>☹️</strong>
             </p>
@@ -439,8 +438,7 @@ const tooltipTriggerBottomRight = () => (
             width: '350px'
         }}
     >
-        <h2 style={{color: 'white'}}>Hover over the text below</h2>
-        <Tooltip width={150} id="star-tip" isInline={false} offset={-12} position="bottom-right">
+        <Tooltip isActive={true} cssControlled={false} width={150} id="star-tip" isInline={true} offset={-12} position="bottom-right">
             <p style={{fontSize: '10px'}}>
                 <strong>🤩</strong>
             </p>
@@ -449,7 +447,26 @@ const tooltipTriggerBottomRight = () => (
     </div>
 );
 
-const tooltipTriggerTopRight = () => (
+const tooltipTriggerTopLeft = () => (
+    <div
+        style={{
+            backgroundColor: 'teal',
+            color: 'white',
+            margin: '5rem 18rem',
+            padding: '1rem',
+            width: '350px'
+        }}
+    >
+        <Tooltip isActive={true} cssControlled={false} width={150} id="star-tip" isInline={false} offset={-12} position="top-left">
+            <p style={{fontSize: '10px'}}>
+                <strong>🤩</strong>
+            </p>
+            that is some tiny tooltip trigger text
+        </Tooltip>
+    </div>
+);
+
+const tooltipTriggerLeftMiddle = () => (
     <div
         style={{
             backgroundColor: 'teal',
@@ -460,11 +477,11 @@ const tooltipTriggerTopRight = () => (
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the text below</h2>
-        <Tooltip width={150} id="star-tip" isInline={false} offset={-12} position="top-right">
-            <p style={{fontSize: '10px'}}>
+        <Tooltip isActive={true} cssControlled={false} width={150} id="hi-tip" offset={20} position="right-middle">
+            <p style={{fontSize: '120px'}}>
                 <strong>🤩</strong>
             </p>
-            that is some tiny tooltip trigger text
+            ohai DERRRR
         </Tooltip>
     </div>
 );
@@ -608,18 +625,23 @@ const examples = [
     },
     {
         name: 'Bottom left',
-        category: 'Small tooltip trigger',
+        category: 'Offset',
         component: tooltipTriggerBottomLeft
     },
     {
         name: 'Bottom right',
-        category: 'Small tooltip trigger',
+        category: 'Offset',
         component: tooltipTriggerBottomRight
     },
     {
-        name: 'Top right',
-        category: 'Small tooltip trigger',
-        component: tooltipTriggerTopRight
+        name: 'Top left',
+        category: 'Offset',
+        component: tooltipTriggerTopLeft
+    },
+    {
+        name: 'Left middle',
+        category: 'Offset',
+        component: tooltipTriggerLeftMiddle
     },
     {
         name: 'Top right',
