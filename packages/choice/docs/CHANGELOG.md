@@ -1,3 +1,6 @@
+#### 2.0.0 (2 Oct 2019)
+-   Update: Add margin to sibling Choices.
+
 #### 1.0.0 (30 Aug 2019)
 -   Update: Add custom styling to component inputs.
 
