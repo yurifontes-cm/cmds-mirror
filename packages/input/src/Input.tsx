@@ -137,6 +137,10 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
             />
         );
 
+        if (label === '') {
+            console.error('You must provide a label. Use hideLabel={true} to remove it visually');
+        }
+
         return (
             <div
                 className={classNames({
