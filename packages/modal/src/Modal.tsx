@@ -149,7 +149,6 @@ class Modal extends PureComponent<Props> {
                     className={modalInnerClassList}
                     role="dialog"
                     style={modalStyle}
-                    tabIndex={0}
                 >
                     {closeButton && (
                         <button className="cmds-modal__close" onClick={onClose}>

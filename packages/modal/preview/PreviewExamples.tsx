@@ -732,7 +732,7 @@ const overflowingContent = () => (
                             cssControlled={false}
                             position="bottom-center"
                         >
-                            <Button>Finish setup</Button>
+                            <Button onClick={onClose}>Finish setup</Button>
                             <div>Click this button to finish setup!</div>
                         </Tooltip>
                     </Modal>
