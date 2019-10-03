@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.2] - 2019-10-03
+
+### 💅 Enhancement
+
+-   Add the focus outline when focused in the input field.
+
 ## [2.0.1] - 2019-09-30
 
 ### 💅 Enhancement
