@@ -4,12 +4,29 @@
  *  Datepicker
  */
 
+.c-datepicker {
+    margin-left: 500px;
+}
+
+.c-datepicker__calendars-view {
+    background-color: rgba(#c00, 0.2);
+    height: 276px;
+    // overflow: hidden;
+    position: relative;
+    width: 296px;
+}
+
 .c-datepicker__calendars {
     display: flex;
+
+    position: absolute;
+    left: -50%;
+    transform: translateX(-178px); // 135, -494
+    transition: transform 0.3s ease;
 }
 
 .c-datepicker__calendar {
-    margin: 0 10px;
+    padding: 0 10px;
 }
 
 .c-datepicker__nav-prev {

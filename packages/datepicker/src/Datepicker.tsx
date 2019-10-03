@@ -67,25 +67,57 @@ const Datepicker: React.SFC<DatepickerProps> = ({date, label, id}) => {
 
         const newSelectedYear = newSelectedMonth === 11 ? selectedYear - 1 : selectedYear;
 
+        const prevCalendarMonth = monthMinMax(newSelectedMonth - 1);
         const nextCalendarMonth = monthMinMax(newSelectedMonth + 1);
 
+        const prevCalendarYear = nextCalendarMonth === 1 ? newSelectedYear - 1 : newSelectedYear;
         const nextCalendarYear = nextCalendarMonth === 0 ? newSelectedYear + 1 : newSelectedYear;
 
-        setState({
-            ...state,
-            selectedMonth: newSelectedMonth,
-            selectedYear: newSelectedYear,
-            nextSelectedMonth: nextCalendarMonth,
-            nextSelectedYear: nextCalendarYear,
-            nextCalendar: initialCalendar({
-                year: nextCalendarYear,
-                month: nextCalendarMonth,
-            }),
-            calendar: initialCalendar({
-                year: selectedYear,
-                month: nextMonth,
-            }),
+        const cal = document.querySelector('.c-datepicker__calendars');
+
+        cal.setAttribute('style', 'transition: transform 0.3s ease; transform: translateX(135px)');
+        cal.addEventListener('transitionend', () => {
+            cal.setAttribute('style', 'transition: none; transform: translateX(-178px)');
+            setState({
+                ...state,
+                selectedMonth: newSelectedMonth,
+                selectedYear: newSelectedYear,
+                nextSelectedMonth: nextCalendarMonth,
+                nextSelectedYear: nextCalendarYear,
+                prevCalendar: initialCalendar({
+                    year: prevCalendarYear,
+                    month: prevCalendarMonth,
+                }),
+                nextCalendar: initialCalendar({
+                    year: nextCalendarYear,
+                    month: nextCalendarMonth,
+                }),
+                calendar: initialCalendar({
+                    year: selectedYear,
+                    month: nextMonth,
+                }),
+            });
         });
+
+        // setState({
+        //     ...state,
+        //     selectedMonth: newSelectedMonth,
+        //     selectedYear: newSelectedYear,
+        //     nextSelectedMonth: nextCalendarMonth,
+        //     nextSelectedYear: nextCalendarYear,
+        //     prevCalendar: initialCalendar({
+        //         year: prevCalendarYear,
+        //         month: prevCalendarMonth,
+        //     }),
+        //     nextCalendar: initialCalendar({
+        //         year: nextCalendarYear,
+        //         month: nextCalendarMonth,
+        //     }),
+        //     calendar: initialCalendar({
+        //         year: selectedYear,
+        //         month: nextMonth,
+        //     }),
+        // });
     };
 
     const onNext = () => {
@@ -97,25 +129,57 @@ const Datepicker: React.SFC<DatepickerProps> = ({date, label, id}) => {
 
         const newSelectedYear = newSelectedMonth === 0 ? selectedYear + 1 : selectedYear;
 
+        const prevCalendarMonth = monthMinMax(newSelectedMonth - 1);
         const nextCalendarMonth = monthMinMax(newSelectedMonth + 1);
 
+        // console.log(nextCalendarMonth, newSelectedYear);
+
+        const prevCalendarYear = nextCalendarMonth === 1 ? newSelectedYear - 1 : newSelectedYear;
         const nextCalendarYear = nextCalendarMonth === 0 ? newSelectedYear + 1 : newSelectedYear;
 
-        setState({
-            ...state,
-            selectedMonth: newSelectedMonth,
-            selectedYear: newSelectedYear,
-            nextSelectedMonth: nextCalendarMonth,
-            nextSelectedYear: nextCalendarYear,
-            nextCalendar: initialCalendar({
-                year: nextCalendarYear,
-                month: nextCalendarMonth,
-            }),
-            calendar: initialCalendar({
-                year: selectedYear,
-                month: nextMonth,
-            }),
+        console.log(prevCalendarYear);
+
+        const cal = document.querySelector('.c-datepicker__calendars');
+
+        cal.setAttribute('style', 'transition: transform 0.3s ease; transform: translateX(-494px)');
+        cal.addEventListener('transitionend', () => {
+            cal.setAttribute('style', 'transition: none; transform: translateX(-178px)');
+            setState({
+                ...state,
+                selectedMonth: newSelectedMonth,
+                selectedYear: newSelectedYear,
+                nextSelectedMonth: nextCalendarMonth,
+                nextSelectedYear: nextCalendarYear,
+                prevCalendar: initialCalendar({
+                    year: prevCalendarYear,
+                    month: prevCalendarMonth,
+                }),
+                nextCalendar: initialCalendar({
+                    year: nextCalendarYear,
+                    month: nextCalendarMonth,
+                }),
+                calendar: initialCalendar({
+                    year: selectedYear,
+                    month: nextMonth,
+                }),
+            });
         });
+
+        // setState({
+        //     ...state,
+        //     selectedMonth: newSelectedMonth,
+        //     selectedYear: newSelectedYear,
+        //     nextSelectedMonth: nextCalendarMonth,
+        //     nextSelectedYear: nextCalendarYear,
+        //     nextCalendar: initialCalendar({
+        //         year: nextCalendarYear,
+        //         month: nextCalendarMonth,
+        //     }),
+        //     calendar: initialCalendar({
+        //         year: selectedYear,
+        //         month: nextMonth,
+        //     }),
+        // });
     };
 
     const onSelectDate = (selectedDate) => (event) => {
@@ -129,15 +193,15 @@ const Datepicker: React.SFC<DatepickerProps> = ({date, label, id}) => {
     const rowArray = generateCalendarTableArray(calendar);
     const selectedDisplayMonth = months[selectedMonth] || months[months.length - 1];
 
-    const prevCalendarTable = generateCalendarTableArray(prevCalendar);
-    const prevSelectedMonth = monthMinMax(selectedMonth - 1);
-    const prevSelectedDisplayMonth = months[prevSelectedMonth] || months[months.length - 1];
-    const prevSelectedYear = prevSelectedMonth === 0 ? selectedYear + 1 : selectedYear;
-
     const nextCalendarTable = generateCalendarTableArray(nextCalendar);
     const nextSelectedMonth = monthMinMax(selectedMonth + 1);
     const nextSelectedDisplayMonth = months[nextSelectedMonth] || months[months.length - 1];
     const nextSelectedYear = nextSelectedMonth === 0 ? selectedYear + 1 : selectedYear;
+
+    const prevCalendarTable = generateCalendarTableArray(prevCalendar);
+    const prevSelectedMonth = monthMinMax(selectedMonth - 1);
+    const prevSelectedDisplayMonth = months[prevSelectedMonth] || months[months.length - 1];
+    const prevSelectedYear = nextSelectedMonth === 1 ? selectedYear - 1 : selectedYear;
 
     return (
         <div className="c-datepicker">
@@ -162,33 +226,35 @@ const Datepicker: React.SFC<DatepickerProps> = ({date, label, id}) => {
             {showCal && (
                 <Fragment>
                     <CalendarNav onPrevious={onPrevious} onNext={onNext} />
-                    <div className="c-datepicker__calendars">
-                        <div className="c-datepicker__calendar">
-                            <CalendarHeader currentMonthTitle={`${prevSelectedDisplayMonth} ${prevSelectedYear}`} />
-                            <CalendarTable
-                                selectedMonth={prevSelectedMonth}
-                                selectedYear={prevSelectedYear}
-                                onSelectDate={onSelectDate}
-                                rowArray={prevCalendarTable}
-                            />
-                        </div>
-                        <div className="c-datepicker__calendar">
-                            <CalendarHeader currentMonthTitle={`${selectedDisplayMonth} ${selectedYear}`} />
-                            <CalendarTable
-                                selectedMonth={selectedMonth}
-                                selectedYear={selectedYear}
-                                onSelectDate={onSelectDate}
-                                rowArray={rowArray}
-                            />
-                        </div>
-                        <div className="c-datepicker__calendar">
-                            <CalendarHeader currentMonthTitle={`${nextSelectedDisplayMonth} ${nextSelectedYear}`} />
-                            <CalendarTable
-                                selectedMonth={nextSelectedMonth}
-                                selectedYear={nextSelectedYear}
-                                onSelectDate={onSelectDate}
-                                rowArray={nextCalendarTable}
-                            />
+                    <div className="c-datepicker__calendars-view">
+                        <div className="c-datepicker__calendars">
+                            <div className="c-datepicker__calendar">
+                                <CalendarHeader currentMonthTitle={`${prevSelectedDisplayMonth} ${prevSelectedYear}`} />
+                                <CalendarTable
+                                    selectedMonth={prevSelectedMonth}
+                                    selectedYear={prevSelectedYear}
+                                    onSelectDate={onSelectDate}
+                                    rowArray={prevCalendarTable}
+                                />
+                            </div>
+                            <div className="c-datepicker__calendar">
+                                <CalendarHeader currentMonthTitle={`${selectedDisplayMonth} ${selectedYear}`} />
+                                <CalendarTable
+                                    selectedMonth={selectedMonth}
+                                    selectedYear={selectedYear}
+                                    onSelectDate={onSelectDate}
+                                    rowArray={rowArray}
+                                />
+                            </div>
+                            <div className="c-datepicker__calendar">
+                                <CalendarHeader currentMonthTitle={`${nextSelectedDisplayMonth} ${nextSelectedYear}`} />
+                                <CalendarTable
+                                    selectedMonth={nextSelectedMonth}
+                                    selectedYear={nextSelectedYear}
+                                    onSelectDate={onSelectDate}
+                                    rowArray={nextCalendarTable}
+                                />
+                            </div>
                         </div>
                     </div>
                 </Fragment>
