@@ -12,12 +12,13 @@ interface ChoiceProps {
     hideLabel?: boolean;
     id: string;
     label: React.ReactNode;
+    required?: boolean;
     onChange: (event: React.FormEvent<HTMLInputElement>) => void;
     name: string;
     type: 'radio' | 'checkbox';
 }
 
-class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElement>, {}> {
+class Choice extends PureComponent<ChoiceProps, {}> {
     static propTypes = {
         /**
          * Sets the appearance of the component.
@@ -105,7 +106,7 @@ class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElemen
                     <React.Fragment>
                         <input
                             {...inputProps}
-                            aria-label={heading ? heading : label}
+                            aria-label={heading ? heading : (label as string)}
                             className={classNames({
                                 'is-disabled': disabled,
                                 [`qa-input-${id}`]: true,
@@ -125,7 +126,6 @@ class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElemen
                     <div className="cmds-choice__inner">
                         <input
                             {...inputProps}
-                            aria-label={heading ? heading : label}
                             className={classNames({
                                 'cmds-choice-input': true,
                                 [`cmds-choice-input--${type}`]: true,
