@@ -13,10 +13,10 @@ import {Divider} from './Divider';
  */
 describe('Divider', () => {
 
-    it('should render 2x spacing by default', () => {
+    it('should render no spacing by default', () => {
         const wrapper = shallow(<Divider />);
 
-        expect(wrapper.find('.cmds-divider--spacing-2x-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-divider').length).toEqual(1);
     });
 
     it('should render with small spacing', () => {
@@ -43,10 +43,10 @@ describe('Divider', () => {
         expect(wrapper.find('.cmds-divider--spacing-x-large').length).toEqual(1);
     });
 
-    it('should render with 2x large spacing', () => {
-        const wrapper = shallow(<Divider spacing="2x-large" />);
+    it('should render with xx large spacing', () => {
+        const wrapper = shallow(<Divider spacing="xx-large" />);
 
-        expect(wrapper.find('.cmds-divider--spacing-2x-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-divider--spacing-xx-large').length).toEqual(1);
     });
 
     it('should not render an option we do not control', () => {

@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import './Divider.scss';
 
 interface Props {
-    spacing: 'small' | 'base' | 'large' | 'x-large' | '2x-large';
+    spacing: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large';
 }
 
 interface SpacingDictionary {
@@ -18,27 +18,27 @@ class Divider extends PureComponent<Props> {
          * Specifies amount of spacing above and below the divider.
          */
         spacing: PropTypes.oneOf([
+            'tiny',
             'small',
             'base',
+            'medium',
             'large',
             'x-large',
-            '2x-large',
+            'xx-large',
         ]),
     };
-
-    static defaultProps = {
-        spacing: '2x-large',
-    }
 
     render() {
         const {spacing} = this.props;
 
         const spacingTypes: SpacingDictionary = {
+            tiny: 'tiny',
             small: 'small',
             base: 'base',
+            medium: 'medium',
             large: 'large',
             'x-large': 'x-large',
-            '2x-large': '2x-large',
+            'xx-large': 'xx-large',
         };
 
         const spacingType = spacingTypes[spacing];

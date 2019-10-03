@@ -6,8 +6,8 @@ import {CodeBlock} from '~components/CodeBlock';
 const DividerExamples = () => (
     <React.Fragment>
         <Spacing insideVerticalSize="base">
-            Below this is a divider. The default size for a Divider is <code>2x-large</code>.
-            <Divider />
+            Below this is a divider with base spacing. If spacing is not specified, there will be no spacing.
+            <Divider spacing="base" />
             Above this is a divider.
         </Spacing>
         <CodeBlock>
