@@ -18,7 +18,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
         className="cmds-choice__inner"
       >
         <input
-          aria-label="Island in the Sun 🌴"
           className="cmds-choice-input cmds-choice-input--radio qa-input-songs_1"
           disabled={false}
           id="songs_1"
@@ -57,7 +56,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
         className="cmds-choice__inner"
       >
         <input
-          aria-label="Video Killed the Radio Star 📼"
           className="cmds-choice-input cmds-choice-input--radio qa-input-songs_2"
           disabled={false}
           id="songs_2"
@@ -96,7 +94,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
         className="cmds-choice__inner"
       >
         <input
-          aria-label="Lightning Crashes 🌩"
           className="cmds-choice-input cmds-choice-input--radio qa-input-songs_3"
           disabled={false}
           id="songs_3"
@@ -135,7 +132,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
         className="cmds-choice__inner"
       >
         <input
-          aria-label="The Ballad of John and Yoko 🎶"
           className="cmds-choice-input cmds-choice-input--radio qa-input-songs_4"
           disabled={false}
           id="songs_4"
@@ -220,7 +216,6 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  aria-label="food"
                   checked={true}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child1"
                   disabled={false}
@@ -267,7 +262,6 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  aria-label="drinks"
                   checked={true}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child2"
                   disabled={false}
@@ -314,7 +308,6 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  aria-label="dessert"
                   checked={false}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child3"
                   disabled={false}
@@ -361,7 +354,6 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  aria-label="food"
                   checked={true}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child4"
                   disabled={false}
@@ -408,7 +400,6 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  aria-label="drinks"
                   checked={true}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child5"
                   disabled={false}
@@ -455,7 +446,6 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  aria-label="dessert"
                   checked={false}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child6"
                   disabled={false}
