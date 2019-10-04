@@ -17,9 +17,12 @@
     "files": [
         "dist"
     ],
+    "category": "forms",
     "cmds:status": "stable",
-    "component": "colorpicker",
+    "cmds:component": "colorpicker",
     "cmds:menuname": "Colorpicker",
+    "cmds:shortdesc": "A Colorpicker is used to allow users to select a color visually.",
+    "cmds:imports": "ColorPicker",
     "webpack:entry": "src/index.js",
     "publishConfig": {
         "access": "public",

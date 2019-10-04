@@ -1,34 +1,68 @@
-import React from 'react';
-import { Colorpicker } from '@cmds/colorpicker';
+import React, {Component} from 'react';
+import {ColorPicker} from '@cmds/colorpicker';
+import {Spacing} from '@cmds/spacing';
 import {CodeBlock} from '~components/CodeBlock';
+
+class ColorSelectorApp extends Component {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            color: '#7856ff',
+        };
+    }
+
+    handleColorChange = (color) => {
+        this.setState({color: color});
+    };
+
+    render() {
+        const {color} = this.state;
+
+        return (
+            <div>
+                <div style={{backgroundColor: this.state.color, borderRadius: '50%', height: '5rem', marginBottom: '2rem', width: '5rem'}} />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} />
+            </div>
+        );
+    }
+}
 
 const ColorpickerExamples = () => (
     <React.Fragment>
-        <div className="c-example">
-            <div className="c-example-content cmds-spacing--auto-large">
-                <div>
-                    <div className="doc-o-container">
-                        <input type="checkbox" className="c-codeblock-action" id="default" />
-                        <div className="cmds-grid cmds-grid--v-center">
-                            <h3 className="doc-h3">Default</h3>
-                            <div className="cmds-grid--split">
-                                <label className="c-codeblock-trigger" htmlFor="default">
-                                    ＜<span>⁄</span>＞
-                                </label>
-                            </div>
-                        </div>
-                        <div className="c-codeblock-target">
-                            <CodeBlock>
-                                {`<Colorpicker />`}
-                            </CodeBlock>
-                        </div>
-                    </div>
-                    <div className="cmds-grid--doc doc--no-style">
-                        <Colorpicker />
-                    </div>
-                </div>
+        <Spacing childrenSize="base">
+            <p>Select a color from the Colorpicker to modify the color of the circle.</p>
+            <div>
+                <ColorSelectorApp />
             </div>
-        </div>
+            <p>Pass a <code>defaultColor</code> and use your own <code>onChange</code> function to set the color. For example:</p>
+            <CodeBlock>
+                {`class ColorSelectorApp extends Component {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            color: '#7856ff',
+        };
+    }
+
+    handleColorChange = (color) => {
+        this.setState({color: color});
+    };
+
+    render() {
+        const {color} = this.state;
+
+        return (
+            <div>
+                <div style={{backgroundColor: this.state.color, borderRadius: '50%', height: '5rem', marginBottom: '2rem', width: '5rem'}} />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} />
+            </div>
+        );
+    }
+}`}
+            </CodeBlock>
+        </Spacing>
     </React.Fragment>
 );
 

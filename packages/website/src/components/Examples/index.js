@@ -37,6 +37,7 @@ import {FormHintExamples} from './FormHintExamples';
 import {DropMenuExamples} from './DropMenuExamples';
 import {OverflowMenuExamples} from './OverflowMenuExamples';
 import {CodeblockExamples} from './CodeblockExamples';
+import {ColorpickerExamples} from './ColorpickerExamples';
 
 export const exampleRegister = {
     ActivityGauge: ActivityGaugeExamples,
@@ -49,6 +50,7 @@ export const exampleRegister = {
     Checkbox: CheckboxExamples,
     Choice: ChoiceExamples,
     Codeblock: CodeblockExamples,
+    Colorpicker: ColorpickerExamples,
     DatePicker: RangePickerExamples,
     Divider: DividerExamples,
     DropMenu: DropMenuExamples,

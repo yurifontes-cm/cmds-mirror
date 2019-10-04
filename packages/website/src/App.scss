@@ -38,6 +38,7 @@
 @import '@cmds/overflow-menu/dist/component.css';
 @import '@cmds/choice/dist/component.css';
 @import '@cmds/codeblock/dist/component.css';
+@import '@cmds/colorpicker/dist/component.css';
 
 $primary: $cmds-g-color-grey-900;
 $primary-light: $cmds-g-color-grey-800;
@@ -520,16 +521,21 @@ a {
  * Changelog box.
  */
 
+.doc-changelog h2:not(.cmds-heading-headline--large),
 .doc-changelog h4 {
     color: rgb(0, 108, 209);
     font-size: rem($cmds-g-font-size-large);
     font-weight: 700;
 }
 
+.doc-changelog h2 + h3,
+.doc-changelog h2 + ul,
+.doc-changelog h3 + ul,
 .doc-changelog h4 + ul {
     margin-top: rem($cmds-g-space-tiny);
 }
 
+.doc-changelog ul + h2,
 .doc-changelog ul + h4 {
     margin-top: rem($cmds-g-space-medium);
 }
