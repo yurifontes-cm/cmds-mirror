@@ -1,9 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Input should render correctly 1`] = `
-<div
-  class="cmds-input__inner"
->
+<div>
   <label
     class="cmds-label"
     for="yep"

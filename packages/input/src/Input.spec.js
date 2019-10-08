@@ -38,9 +38,10 @@ describe('Input', () => {
     });
 
     it('should have extensible classNames', () => {
-        const wrapper = shallow(<Input className="clown" id="yep" label="Standard input" />);
+        const wrapper = shallow(<Input className="clown dog" id="yep" label="Standard input" />);
 
         expect(wrapper.find('.clown').length).toEqual(1);
+        expect(wrapper.find('.dog').length).toEqual(1);
     });
 
     it('should only accept pre-defined input types', () => {

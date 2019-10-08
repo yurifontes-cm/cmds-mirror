@@ -1,3 +1,6 @@
+#### 7.0.4 (8 Oct 2019)
+* Fix: Clean up CSS classes.
+
 #### 7.0.2 (17 Sep 2019)
 * Fix: Adjust line height for icon.
 

@@ -143,9 +143,7 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
 
         return (
             <div
-                className={classNames({
-                    'cmds-input__inner': !connectRight,
-                }, className)}
+                className={className}
             >
                 <label
                     className={classNames({
@@ -156,7 +154,7 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                     {label} {required && showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
                 </label>
                 <div className={classNames({'cmds-input__connect-right': connectRight})}>
-                    <div className={classNames({'cmds-input__inner': connectRight})}>
+                    <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
                         <div className={classNames({'cmds-input-icon-wrapper': icon})}>
                             {icon && (
                                 <div className="cmds-input__icon">

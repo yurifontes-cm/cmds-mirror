@@ -116,12 +116,12 @@ $cmds-opacity-disabled: 0.6;
  * 1. This is to support the old method of aligning inputs & buttons next to each other.
  */
 
-.cmds-input__inner {
-    flex-grow: 1;
-}
-
 .cmds-input__connect-right {
     display: flex;
+}
+
+.cmds-select__connect-right-inner {
+    flex-grow: 1;
 }
 
 /*
