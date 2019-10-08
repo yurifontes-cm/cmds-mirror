@@ -18,7 +18,7 @@
     "dist"
   ],
   "category": "feedback-indicators",
-  "cmds:status": "deprecated",
+  "cmds:status": "under-review",
   "cmds:component": "skeleton-loader",
   "cmds:menuname": "SkeletonLoader",
   "cmds:shortdesc": "A placeholder for UI that is waiting for its data to load. A placeholder can be used for an entire page’s UI or for only parts of it.",
