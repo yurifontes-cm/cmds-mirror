@@ -319,14 +319,14 @@ a {
     background-color: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-medium-grey;
     border-radius: rem(5);
-    padding: rem($cmds-g-space-large);
+    padding: 3.5rem rem($cmds-g-space-large);
     position: relative;
 }
 
 .doc-component-preview__label {
     position: absolute;
-    top: rem($cmds-g-space-small);
-    right: rem($cmds-g-space-small);
+    top: rem($cmds-g-space-tiny);
+    right: rem($cmds-g-space-tiny);
 }
 
 .doc-longdesc--closed {
