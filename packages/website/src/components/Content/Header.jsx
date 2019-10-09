@@ -1,9 +1,14 @@
 import React from 'react';
 import {Spacing} from '@cmds/spacing';
+import {Lozenge} from '@cmds/lozenge';
 import {Feedback} from '~components/Feedback';
 import {DescriptionPanel} from '~components/DescriptionPanel';
+import {componentPreviewRegister} from '~components/ComponentPreview';
 
 const Header = (data) => {
+
+    const ComponentPreview = componentPreviewRegister[data.name];
+
     return (
         <div className="doc-description">
             <Spacing outsideSize="xx-large">
@@ -36,6 +41,14 @@ const Header = (data) => {
                     <div className="doc-shortdesc">
                         {data.shortdesc}
                     </div>
+                    {componentPreviewRegister[`${data.name}`] && (
+                        <div className="doc-component-preview">
+                            <div className="doc-component-preview__label">
+                                <Lozenge>Preview</Lozenge>
+                            </div>
+                            <ComponentPreview />
+                        </div>
+                    )}
                 </Spacing>
             </Spacing>
             {data.description && (

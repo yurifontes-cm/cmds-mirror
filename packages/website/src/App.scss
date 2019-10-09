@@ -315,6 +315,20 @@ a {
     margin-top: 1.5rem;
 }
 
+.doc-component-preview {
+    background-color: $cmds-g-color-white;
+    border: 1px solid $cmds-g-color-medium-grey;
+    border-radius: rem(5);
+    padding: rem($cmds-g-space-large);
+    position: relative;
+}
+
+.doc-component-preview__label {
+    position: absolute;
+    top: rem($cmds-g-space-small);
+    right: rem($cmds-g-space-small);
+}
+
 .doc-longdesc--closed {
     position: relative;
 }

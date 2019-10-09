@@ -5,6 +5,7 @@ import {Spacing} from '@cmds/spacing';
 import {Tabs, Tab} from '@cmds/tabs';
 
 import {Header} from './Header';
+import {componentPreviewRegister} from '~components/ComponentPreview';
 import {guidelinesRegister} from '~components/Guidelines';
 import {exampleRegister} from '~components/Examples';
 import {ComponentAPI} from './ComponentAPI';
@@ -13,6 +14,7 @@ import {InstallationInstructions} from './InstallationInstructions';
 export const Content = ({data}) => {
 
     const {folderName, imports, childComponents, version, status, name, shortdesc, props, description, changelog, changelogData} = data;
+    const ComponentPreview = componentPreviewRegister[name];
     const ExampleMarkup = exampleRegister[name];
     const ComponentGuidelines = guidelinesRegister[name];
 
