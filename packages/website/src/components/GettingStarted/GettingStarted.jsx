@@ -32,6 +32,7 @@ const GettingStarted = () => {
                     <li>To spin up a preview app with multiple components with their own routes, use <a href="https://git.campmon.com/CMDS/cm-utils/tree/master/packages/react-preview-app">React-Preview-App</a>.</li>
                     <li>To create a new component or React page in the monolith, run <code>yarn run create</code> in your command line and follow the prompts (<a href="https://git.campmon.com/Freshview/createsend.com/blob/master/app/README.md">read more</a>).</li>
                 </ul>
+                <p>Not sure which one to use? Ask UI Services and we’ll be happy to help! <span role="img" aria-label="Smiling face">🙂</span></p>
                 <h3 className="doc-h3">Installing components</h3>
                 <p>If you are working in the monolith, some components may already be used on some pages, so there is no need to install them again.</p>
                 <Banner appearance="info" heading="Upgrading packages in the monolith">
