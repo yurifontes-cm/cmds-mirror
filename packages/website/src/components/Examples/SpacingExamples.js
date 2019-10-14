@@ -29,12 +29,12 @@ const SpacingExamples = () => (
                 </div>
                 <Banner
                     appearance="info"
-                    heading="This documentation is for version 2.0.0 and newer"
+                    heading="This documentation is for the Spacing component"
                 >
-                    <Button
+                    View legacy <Button
                         appearance="link"
                         href="/#/spacing-legacy"
-                    >Legacy class-based spacing documentation</Button>
+                    >class-based spacing</Button> documentation
                 </Banner>
                 <p className="doc-shortdesc">
                     Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside
