@@ -44,11 +44,39 @@ class Layout extends PureComponent {
                             description="Vertically align the children of an element"
                             selector=".cmds-g-layout-vertical-center"
                         />
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <h3 className="doc-h3">Example</h3>
+                            <Spacing insideHorizontalSize="tiny">
+                                <Spacing outsideSize="base">
+                                    <div className="doc-c-bg-white cmds-g-layout-vertical-center" style={{height: '200px'}}>
+                                        <Button>Calculate</Button>
+                                    </div>
+                                </Spacing>
+                                <CodeBlock>
+                                    {`<div className="cmds-g-layout-vertical-center" style={{height: '200px'}}><Button>Calculate</Button></div>`}
+                                </CodeBlock>
+                            </Spacing>
+                        </div>
                         <UtilitySummary
                             title="Horizontal align center"
                             description="Horizontal align the children of an element"
                             selector=".cmds-g-layout-horizontal-center"
                         />
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <h3 className="doc-h3">Example</h3>
+                            <Spacing insideHorizontalSize="tiny">
+                                <Spacing outsideSize="base">
+                                    <div
+                                        className="doc-c-bg-white cmds-g-layout-horizontal-center"
+                                        style={{height: '200px'}}>
+                                        <div><Button>Calculate</Button></div>
+                                    </div>
+                                </Spacing>
+                                <CodeBlock>
+                                    {`<div className="cmds-g-layout-horizontal-center" style={{height: '200px'}}><div><Button>Calculate</Button></div></div>`}
+                                </CodeBlock>
+                            </Spacing>
+                        </div>
                     </Tab>
                     <Tab id="pinned" title="Pinned layout">
                         <UtilitySummary
@@ -57,6 +85,44 @@ class Layout extends PureComponent {
                             will evenly space the child elements horizontally"
                             selector=".cmds-g-layout-pinned"
                         />
+                        <Spacing childrenSize="base">
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <h3 className="doc-h3">Example: Pinned layout with 2 items</h3>
+                            <Spacing insideHorizontalSize="tiny">
+                                <Spacing outsideSize="base">
+                                    <div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
+                                        <h2>Some text</h2>
+                                        <Button>A button</Button>
+                                    </div>
+                                </Spacing>
+                                <CodeBlock>
+                                    {`<div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
+    <h2>Some text</h2>
+    <Button>A button</Button>
+</div>`}
+                                </CodeBlock>
+                            </Spacing>
+                        </div>
+                        <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
+                            <h3 className="doc-h3">Example: Pinned layout with 3 items</h3>
+                            <Spacing insideHorizontalSize="tiny">
+                                <Spacing outsideSize="base">
+                                    <div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
+                                        <h2>Some text</h2>
+                                        <Button>A middle button</Button>
+                                        <Button>A button</Button>
+                                    </div>
+                                </Spacing>
+                                <CodeBlock>
+                                    {`<div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
+    <h2>Some text</h2>
+    <Button>A middle button</Button>
+    <Button>A button</Button>
+</div>`}
+                                </CodeBlock>
+                            </Spacing>
+                        </div>
+                        </Spacing>
                     </Tab>
                     <Tab id="positioning" title="Positioning">
                         <UtilitySummary
@@ -88,75 +154,11 @@ class Layout extends PureComponent {
                             </React.Fragment>
                         ))}
                     </Tab>
-                    <Tab id="examples" title="Examples">
-                        <div>
-                            <h3 className="doc-h3">Examples</h3>
-                            <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
-                                <h3 className="doc-h3">Vertical alignment</h3>
-                                <Spacing insideHorizontalSize="tiny">
-                                    <Spacing outsideSize="base">
-                                        <div className="doc-c-bg-white cmds-g-layout-vertical-center" style={{height: '200px'}}>
-                                            <Button>Calculate</Button>
-                                        </div>
-                                    </Spacing>
-                                    <CodeBlock>
-                                        {`<div className="cmds-g-layout-vertical-center" style={{height: '200px'}}><Button>Calculate</Button></div>`}
-                                    </CodeBlock>
-                                </Spacing>
-                            </div>
-
-                            <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
-                                <h3 className="doc-h3">Horizontal alignment</h3>
-                                <Spacing insideHorizontalSize="tiny">
-                                    <Spacing outsideSize="base">
-                                        <div
-                                            className="doc-c-bg-white cmds-g-layout-horizontal-center"
-                                            style={{height: '200px'}}>
-                                            <div><Button>Calculate</Button></div>
-                                        </div>
-                                    </Spacing>
-                                    <CodeBlock>
-                                        {`<div className="cmds-g-layout-horizontal-center" style={{height: '200px'}}><div><Button>Calculate</Button></div></div>`}
-                                    </CodeBlock>
-                                </Spacing>
-                            </div>
-
-                            <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
-                                <h3 className="doc-h3">Pinned layout 2 items</h3>
-                                <Spacing insideHorizontalSize="tiny">
-                                    <Spacing outsideSize="base">
-                                        <div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
-                                            <h2>Some text</h2>
-                                            <Button>A button</Button>
-                                        </div>
-                                    </Spacing>
-                                    <CodeBlock>
-                            {`<div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
-    <h2>Some text</h2>
-    <Button>A button</Button>
-</div>`}
-                                    </CodeBlock>
-                                </Spacing>
-
-                                <h3 className="doc-h3">Pinned layout 3 items</h3>
-                                <Spacing insideHorizontalSize="tiny">
-                                    <Spacing outsideSize="base">
-                                        <div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
-                                            <h2>Some text</h2>
-                                            <Button>A middle button</Button>
-                                            <Button>A button</Button>
-                                        </div>
-                                    </Spacing>
-                                    <CodeBlock>
-                                {`<div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
-    <h2>Some text</h2>
-    <Button>A middle button</Button>
-    <Button>A button</Button>
-</div>`}
-                                    </CodeBlock>
-                                </Spacing>
-                            </div>
-
+                    <Tab id="grouping" title="Grouping">
+                        <Spacing childrenSize="base">
+                            <h2 className="doc-h2">Grouping examples</h2>
+                            <p>Use the grouping helper to group several elements together that require horizontal spacing between them.</p>
+                            <Spacing childrenSize="base">
                             <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                                 <h3 className="doc-h3">Grouping default size</h3>
                                 <Spacing insideHorizontalSize="tiny">
@@ -177,7 +179,8 @@ class Layout extends PureComponent {
 </div>`}
                                     </CodeBlock>
                                 </Spacing>
-
+                            </div>
+                            <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                                 <h3 className="doc-h3">Grouping small size</h3>
                                 <Spacing insideHorizontalSize="tiny">
                                     <Spacing outsideSize="base">
@@ -199,7 +202,8 @@ class Layout extends PureComponent {
 </div>`}
                                     </CodeBlock>
                                 </Spacing>
-
+                            </div>
+                            <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                                 <h3 className="doc-h3">Grouping tiny size</h3>
                                 <Spacing insideHorizontalSize="tiny">
                                     <Spacing outsideSize="base">
@@ -222,7 +226,8 @@ class Layout extends PureComponent {
                                     </CodeBlock>
                                 </Spacing>
                             </div>
-                        </div>
+                            </Spacing>
+                        </Spacing>
                     </Tab>
                 </Tabs>
             </div>

@@ -393,8 +393,8 @@ a {
 }
 
 .doc-c-bg-grey-box {
-    background-color: hsla(175.7, 58.3%, 90.6%, 0.8);
-    border: 1px solid hsla(0, 0%, 87%, 1);
+    background-color: $cmds-g-color-blue-50;
+    border: 1px solid $cmds-g-color-blue-300;
 
     p {
         margin: 0;
