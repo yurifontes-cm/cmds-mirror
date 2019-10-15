@@ -75,6 +75,16 @@ a {
     color: $cmds-g-color-blue;
 }
 
+blockquote {
+    background-color: rgba($cmds-g-color-teal, 0.1);
+    border: 1px solid $cmds-g-color-teal;
+    border-left: 15px solid $cmds-g-color-teal;
+    border-radius: rem(3);
+    font-size: rem($cmds-g-font-size--large);
+    margin: rem($cmds-g-space-large) 10%;
+    padding: rem($cmds-g-space-medium) rem($cmds-g-space-large);
+}
+
 .c-docs-app {
     transition: margin 0.5s ease-in;
 }

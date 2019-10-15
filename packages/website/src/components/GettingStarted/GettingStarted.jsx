@@ -23,12 +23,12 @@ const GettingStarted = () => {
             </Spacing>
             <div className="doc-description">
                 <h2 className="doc-h2">What is CMDS?</h2>
-                <p><strong>CMDS</strong> stands for Campaign Monitor Design System. CMDS serves to facilitate product teams in building UI, by providing installable packages for individual components, guidelines for copy, and standards for color, typography, and other aspects of design.</p>
-                <p>CMDS is maintained by the UI Services team but has been contributed to by other engineers, so we welcome your suggestions and input. Our aim is to help teams become more self-sufficient with the help of CMDS. Read <a href="https://campmon.com/wiki/display/US/UI+services+product+team+process+playbook">our playbook on the wiki</a> for more on our process of working with other teams.</p>
+                <blockquote><strong>CMDS</strong> stands for Campaign Monitor Design System. CMDS serves to facilitate product teams in building UI, by providing installable packages for individual components, guidelines for copy, and standards for color, typography, and other aspects of design. Every component is built to HTML/CSS and JavaScript crew standards.</blockquote>
+                <p>CMDS is maintained by the UI Services team but has been contributed to by other engineers, so we welcome your suggestions and input. <span role="img" aria-label="Speech bubble">💬</span> Get in touch with us in the <strong>#ui-cm</strong> Slack channel. Our aim is to help teams become more self-sufficient with the help of CMDS. Read <a href="https://campmon.com/wiki/display/US/UI+services+product+team+process+playbook">our playbook on the wiki</a> for more on our process of working with other teams.</p>
                 <h2 className="doc-h2">How do I start using it?</h2>
                 <p>To get started, you have a few options:</p>
                 <ul>
-                    <li>To create a new component or React app in the monolith, run <code>yarn run create</code> in your command line and follow the prompts (<a href="https://git.campmon.com/Freshview/createsend.com/blob/master/app/README.md">read more</a>).</li>
+                    <li>To create a new component or React app in the monolith, use your command line to <code>cd</code> to the <strong>createsend.com/app</strong> folder, run <code>yarn run create</code>, and follow the prompts (<a href="https://git.campmon.com/Freshview/createsend.com/blob/master/app/README.md">read more</a>).</li>
                     <li>To set up a React application and play with components locally, use the <a href="https://git.campmon.com/CMDS/cm-tools/tree/master/packages/blueprint-react-app">blueprint-react-app</a>.</li>
                     <li>To spin up a preview app with multiple components with their own routes, use <a href="https://git.campmon.com/CMDS/cm-utils/tree/master/packages/react-preview-app">React-Preview-App</a>.</li>
                 </ul>
