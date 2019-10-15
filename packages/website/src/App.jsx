@@ -35,6 +35,7 @@ import {Content} from '~components/Content';
 import {HomeContent} from '~components/HomeContent';
 import {Sidebar} from '~components/Sidebar';
 import {GettingStarted} from '~components/GettingStarted'
+import {BrowseComponents} from '~components/BrowseComponents';
 import './App.scss';
 
 const componentsByCategory = docs.reduce((acc, curr) => {
@@ -52,6 +53,7 @@ const App = () => (
         <div className="l-docs-app c-docs-app">
             <Sidebar docs={docs} componentCategories={componentsByCategory} />
 
+            <Route exact={true} path="/browse-components" render={() => <BrowseComponents docs={docs} />} />
             <Route exact={true} path="/" render={() => <HomeContent />} />
             <Route exact={true} path="/getting-started" render={() => <GettingStarted />} />
             <Route exact={true} path="/color" render={() => <Color />} />

@@ -33,10 +33,13 @@ const foundationKeys = createHashMapFromRoutes(foundationRoutes, 'foundation');
 
 const utilityKeys = createHashMapFromRoutes(utilityRoutes, 'utilities');
 
+const overviewKeys = createHashMapFromRoutes(overviewRoutes, 'overview');
+
 const routesGroupedByPathName = {
     ...copyKeys,
     ...foundationKeys,
     ...utilityKeys,
+    ...overviewKeys,
 };
 
 const sortComponents = (componentList) => componentList.concat().sort((a, b) => (a.name < b.name ? -1 : 1));
@@ -49,8 +52,18 @@ class SidebarApp extends React.Component {
             activeKeys: {},
         };
     }
+
     componentDidMount() {
+        this.setSidebarActive();
+    }
+
+    componentDidUpdate(prevProps) {
+        this.setSidebarActive(prevProps);
+    }
+
+    setSidebarActive = (prevProps = {}) => {
         const {location, componentCategories} = this.props;
+        const {location: prevLocation} = prevProps;
         const {pathname} = location;
 
         const categorized = {
@@ -60,14 +73,17 @@ class SidebarApp extends React.Component {
 
         const activeCategory = categorized[pathname];
 
-        // eslint-disable-next-line
-        this.setState(() => {
-            return {
-                activeKeys: {
-                    [activeCategory]: true,
-                },
-            };
-        });
+        const hasLocationChanged = prevLocation !== location;
+
+        if (hasLocationChanged) {
+            this.setState(() => {
+                return {
+                    activeKeys: {
+                        [activeCategory]: true,
+                    },
+                };
+            });
+        }
     }
 
     toggleActiveKey = (key) => () => {
