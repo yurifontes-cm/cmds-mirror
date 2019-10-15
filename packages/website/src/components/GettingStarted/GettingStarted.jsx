@@ -28,9 +28,9 @@ const GettingStarted = () => {
                 <h2 className="doc-h2">How do I start using it?</h2>
                 <p>To get started, you have a few options:</p>
                 <ul>
+                    <li>To create a new component or React app in the monolith, run <code>yarn run create</code> in your command line and follow the prompts (<a href="https://git.campmon.com/Freshview/createsend.com/blob/master/app/README.md">read more</a>).</li>
                     <li>To set up a React application and play with components locally, use the <a href="https://git.campmon.com/CMDS/cm-tools/tree/master/packages/blueprint-react-app">blueprint-react-app</a>.</li>
                     <li>To spin up a preview app with multiple components with their own routes, use <a href="https://git.campmon.com/CMDS/cm-utils/tree/master/packages/react-preview-app">React-Preview-App</a>.</li>
-                    <li>To create a new component or React page in the monolith, run <code>yarn run create</code> in your command line and follow the prompts (<a href="https://git.campmon.com/Freshview/createsend.com/blob/master/app/README.md">read more</a>).</li>
                 </ul>
                 <p>Not sure which one to use? Ask UI Services and we’ll be happy to help! <span role="img" aria-label="Smiling face">🙂</span></p>
                 <h3 className="doc-h3">Installing components</h3>
@@ -40,19 +40,22 @@ const GettingStarted = () => {
                 </Banner>
                 <p>To install a component anywhere, visit the <strong>Installation</strong> tab of any component you want to install. Run the yarn command in your command line to install the component:</p>
                 <Codeblock>{`yarn add @cmds/banner`}</Codeblock>
-                <h3 className="doc-h3">Adding components to your page</h3>
-                <p>Import the component into the top of your React page.</p>
+                <h3 className="doc-h3">Adding components to your app</h3>
+                <p>Import the component into the top of your React app.</p>
                 <Codeblock langauge="js">{`import {Banner} from '@cmds/banner';`}</Codeblock>
-                <p>Include the internal CSS and the global CSS before your import. This will ensure you have access to all variables and utilities in CMDS.</p>
+                <p>Include the internal CSS and the global CSS before your import. This will ensure you have access to all variables and utilities in CMDS. It is important that you import the CSS for the component as well, so that your component looks exactly how it appears in the CMDS examples.</p>
                 <Codeblock langauge="css">{`@import '@cmds/css-internal/index.scss';
 @import '@cmds/css-global/dist/cmds.css';
 
 @import '@cmds/banner/dist/component.css';`}</Codeblock>
                 <p>Every component has a number of examples. Copy the code for the examples and paste it into your page, making any necessary edits.</p>
                 <p>Check the Component API for any props that are required or that you might need. Many components have required props such as labels or titles; check that you have included all these. Tip: If something is required but you don’t want to show it on the component, there may be a prop to visually hide it.</p>
+                <p>Note that you may need to run <code>yarn run build:css</code> in the monolith to build all the CSS.</p>
                 <h2 className="doc-h2">How do I start building UI?</h2>
                 <h3 className="doc-h3">Using Invision’s Inspect feature</h3>
                 <p>If you are building from a design, ask the designer for access to the Invision link. There is an Inpsect feature (look for the code icon that looks like <code>&lt;/&gt;</code>) that can be very useful to see exact pixel values of spacing, font sizes and colors, and can help you choose the right CMDS features to use.</p>
+                <h3 className="doc-h3">Writing CSS</h3>
+                <p>You may need to write CSS for additional styles that are not covered by individual CMDS components. HTML/CSS requires that you use <a href="http://getbem.com/introduction/">BEM methodology</a> to name your CSS classes. CSS-Tricks has a <a href="https://css-tricks.com/bem-101/">BEM 101</a> article with some examples.</p>
                 <h3 className="doc-h3">Page layout with CMDS Grid</h3>
                 <p>We have a CSS class-based <a href="/#/grid">Grid</a> for laying out the foundation of a page and for internal parts of a page. Some examples of Grid usage are:</p>
                 <ul>
