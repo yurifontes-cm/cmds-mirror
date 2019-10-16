@@ -1,5 +1,6 @@
 import React, {Component, useState} from 'react';
 import {Spacing} from '../src';
+import {Divider} from '@cmds/divider';
 
 
 const BorderElement = ({children}) => <div style={{border: `1px solid forestgreen`, backgroundColor: 'peachpuff'}}>{children}</div>;
@@ -470,6 +471,352 @@ const nestedOutsideSpacingLargeInnerSpacingBase = () => (
     </div>
 );
 
+const oldInsideSpacing = () => (
+    <div>
+        <BorderElement>
+            <Spacing type="inside" size="tiny">
+                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside" size="small">
+                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside" size="base">
+                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside" size="medium">
+                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside" size="large">
+                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside" size="x-large">
+                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside" size="xx-large">
+                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+    </div>
+);
+
+const oldInsideVerticalSpacing = () => (
+    <div>
+        <BorderElement>
+            <Spacing type="inside-vertical" size="tiny">
+                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside-vertical" size="small">
+                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside-vertical" size="base">
+                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside-vertical" size="medium">
+                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside-vertical" size="large">
+                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside-vertical" size="x-large">
+                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside-vertical" size="xx-large">
+                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+    </div>
+);
+
+const oldInsideHorizontalSpacing = () => (
+    <div>
+        <BorderElement>
+            <Spacing type="inside-horizontal" size="tiny">
+                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside-horizontal" size="small">
+                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside-horizontal" size="base">
+                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside-horizontal" size="medium">
+                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside-horizontal" size="large">
+                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside-horizontal" size="x-large">
+                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+        <BorderElement>
+            <Spacing type="inside-horizontal" size="xx-large">
+                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </Spacing>
+        </BorderElement>
+    </div>
+);
+
+const oldOutsideSpacing = () => (
+    <div>
+        <Spacing type="outside" size="tiny">
+            <BorderElement>
+                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+        <Spacing type="outside" size="small">
+            <BorderElement>
+                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+        <Spacing type="outside" size="base">
+            <BorderElement>
+                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+        <Spacing type="outside" size="medium">
+            <BorderElement>
+                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+        <Spacing type="outside" size="large">
+            <BorderElement>
+                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+        <Spacing type="outside" size="x-large">
+            <BorderElement>
+                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+        <Spacing type="outside" size="xx-large">
+            <BorderElement>
+                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+    </div>
+);
+
+const oldChildrenSpacing = () => (
+    <div>
+        <Spacing type="children" size="tiny">
+            <BorderElement>
+                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+        <Divider spacing="medium" />
+        <Spacing type="children" size="small">
+            <BorderElement>
+                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+        <Divider spacing="medium" />
+        <Spacing type="children" size="base">
+            <BorderElement>
+                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+        <Divider spacing="medium" />
+        <Spacing type="children" size="medium">
+            <BorderElement>
+                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+        <Divider spacing="medium" />
+        <Spacing type="children" size="large">
+            <BorderElement>
+                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+        <Divider spacing="medium" />
+        <Spacing type="children" size="x-large">
+            <BorderElement>
+                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+        <Divider spacing="medium" />
+        <Spacing type="children" size="xx-large">
+            <BorderElement>
+                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+            <BorderElement>
+                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
+                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
+                buffalo ground round sirloin short loin ham hock.
+            </BorderElement>
+        </Spacing>
+    </div>
+);
+
 const examples = [
     {
         category: 'Default',
@@ -690,6 +1037,31 @@ const examples = [
         category: 'Conditional',
         name: 'Outside toggle',
         component: toggleNoneSpacing,
+    },
+    {
+        category: '🕰 legacy shit',
+        name: 'Inside spacing',
+        component: oldInsideSpacing,
+    },
+    {
+        category: '🕰 legacy shit',
+        name: 'Inside vertical spacing',
+        component: oldInsideVerticalSpacing,
+    },
+    {
+        category: '🕰 legacy shit',
+        name: 'Inside horizontal spacing',
+        component: oldInsideHorizontalSpacing,
+    },
+    {
+        category: '🕰 legacy shit',
+        name: 'Outside spacing',
+        component: oldOutsideSpacing,
+    },
+    {
+        category: '🕰 legacy shit',
+        name: 'Children spacing',
+        component: oldChildrenSpacing,
     },
 ];
 

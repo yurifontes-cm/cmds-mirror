@@ -1,3 +1,6 @@
+#### 2.1.0 (16 Oct 2019)
+* Change: Restore interface for v1.0.0 as bridging solution to phase it out.
+
 #### 2.0.0 (4 Sep 2019)
 * Change: Replace properties with with `outsideSize`, `insideVerticalSize`, `insideHorizontalSize`, and `childrenSize` properties.
 
