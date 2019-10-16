@@ -2,6 +2,7 @@ import React, {PureComponent} from 'react';
 import {CodeBlock} from '~components/CodeBlock';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
+import {Table, Th, Td} from '@cmds/table';
 import {
     AddIcon,
     ArrowRightIcon,
@@ -74,95 +75,87 @@ import {TickIcon} from '@cmds/icon';
 
 const IconVarieties = () => (
     <React.Fragment>
-        <Spacing insideVerticalSize="base">
-            <Spacing childrenSize="large">
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-v-x-large cmds-grid--gutter-h-large">
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <AddIcon size="32" />
-                            <p className="doc-small-text">AddIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <ArrowDownIcon size="32" />
-                            <p className="doc-small-text">ArrowDownIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <ArrowRightIcon size="32" />
-                            <p className="doc-small-text">ArrowRightIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <CautionIcon size="32" />
-                            <p className="doc-small-text">CautionIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <CaretIcon size="32" />
-                            <p className="doc-small-text">CaretIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <CheckIcon size="32" />
-                            <p className="doc-small-text">CheckIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <CloseCircleIcon size="32" />
-                            <p className="doc-small-text">CloseCircleIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <CloseIcon size="32" />
-                            <p className="doc-small-text">CloseIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <DownloadIcon size="32" />
-                            <p className="doc-small-text">DownloadIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <InfoIcon size="32" />
-                            <p className="doc-small-text">InfoIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <RemoveIcon size="32" />
-                            <p className="doc-small-text">RemoveIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <ResetIcon size="32" />
-                            <p className="doc-small-text">ResetIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <SearchIcon size="32" />
-                            <p className="doc-small-text">SearchIcon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid__item cmds-grid-3" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <TickIcon isActive={true} size="32" />
-                            <p className="doc-small-text">TickIcon</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <CodeBlock>
+        <Spacing childrenSize="medium">
+            <Table className="c-props-table">
+                <thead>
+                    <Th textAlign="left" width="15%">Icon</Th>
+                    <Th textAlign="left">Name</Th>
+                    <Th textAlign="left" width="55%">Purpose</Th>
+                </thead>
+                <tbody>
+                    <tr>
+                        <Td verticalAlign="middle"><AddIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;AddIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"></Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><ArrowDownIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;ArrowDownIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle">An indicator that more content can be seen but is currently hidden.</Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><ArrowRightIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;ArrowRightIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"></Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><CautionIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;CautionIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"></Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><CaretIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;CaretIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"></Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><CheckIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;CheckIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"></Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><CloseCircleIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;CloseCircleIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"></Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><CloseIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;CloseIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle">Used on a button to close Modals or dismiss feedback indicators such as Banner and Toast.</Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><DownloadIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;DownloadIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle">Used on a button for an action to download a file or document.</Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><InfoIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;InfoIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"></Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><RemoveIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;RemoveIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"></Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><ResetIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;ResetIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"></Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><SearchIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;SearchIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"></Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><TickIcon isActive={true} size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">&lt;TickIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"></Td>
+                    </tr>
+                </tbody>
+            </Table>
+            <CodeBlock>
 {`import React from 'react';
 import {
     AddIcon,
@@ -195,8 +188,7 @@ import {
 <ResetIcon size="32" />
 <SearchIcon size="32" />
 <TickIcon isActive={true} size="32" />`}
-                </CodeBlock>
-            </Spacing>
+            </CodeBlock>
         </Spacing>
     </React.Fragment>
 );
