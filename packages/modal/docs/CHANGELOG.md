@@ -1,3 +1,6 @@
+#### 11.1.0 (16 Oct 2019)
+* Add: takeover appearance, this is a version of the modal where there is no transparent overlay.
+
 #### 11.0.0 (2 Oct 2019)
 * Change: Make `scrollableContent` value `{false}` by default.
 * Fix: Show footer only if `actions` are present.
