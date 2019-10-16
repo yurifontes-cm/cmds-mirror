@@ -63,6 +63,21 @@ class ModalContainer extends React.PureComponent<Props, State> {
     }
 }
 
+const appearanceTakeover = () => (
+    <ModalContainer>
+        {({actions, isActive, onClose}) => (
+            <div>
+                <Button id="a" onClick={onClose}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal appearance="takeover" id="takeover" actions={actions} heading="Are you sure you want to skip?" onClose={onClose} width={666}>
+                        <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+);
+
 const defaultComponent = () => (
     <ModalContainer>
         {({actions, isActive, onClose}) => (
@@ -745,40 +760,44 @@ const overflowingContent = () => (
 const examples = [
     {
         name: 'Default',
-        component: defaultComponent
+        component: defaultComponent,
     },
     {
         name: 'Input focus',
-        component: focusInput
+        component: focusInput,
     },
     {
         name: 'Extended buttons',
-        component: extendedButtons
+        component: extendedButtons,
     },
     {
         name: 'Footer text',
-        component: footerText
+        component: footerText,
     },
     {
         name: 'No actions',
-        component: noActions
+        component: noActions,
     },
     {
         name: 'No close button',
-        component: noClose
+        component: noClose,
     },
     {
         name: 'Scrollable',
-        component: scrollable
+        component: scrollable,
     },
     {
         name: 'Scrollable content',
-        component: scrollableContent
+        component: scrollableContent,
     },
     {
         name: 'Overflowing content',
-        component: overflowingContent
-    }
+        component: overflowingContent,
+    },
+    {
+        name: 'Takeover',
+        component: appearanceTakeover,
+    },
 ];
 
 export {examples};

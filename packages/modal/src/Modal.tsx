@@ -16,6 +16,7 @@ interface ActionObject {
 
 interface Props {
     actions: ActionObject[];
+    appearance?: 'modal' | 'takeover';
     ariaLabel?: string;
     children: React.ReactNode | React.ReactNode[];
     className?: string;
@@ -36,6 +37,8 @@ class Modal extends PureComponent<Props> {
         actions: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
         /** Adds the aria-label. By default, the title will be added if not provided. */
         ariaLabel: PropTypes.string,
+        /** Show as modal or takeover */
+        appearance: PropTypes.string,
         /** Child elements. */
         children: PropTypes.node.isRequired,
         /** Allows you to extend the classes. */
@@ -65,6 +68,7 @@ class Modal extends PureComponent<Props> {
 
     static defaultProps = {
         actions: [],
+        appearance: 'modal',
         closeButton: true,
         onClose: () => {},
         onOpen: () => {},
@@ -113,6 +117,7 @@ class Modal extends PureComponent<Props> {
         const {
             actions,
             ariaLabel,
+            appearance,
             children,
             className,
             closeButton,
@@ -133,6 +138,7 @@ class Modal extends PureComponent<Props> {
 
         const modalClassList = classNames({
             'cmds-modal': true,
+            [`cmds-modal--appearance-${appearance}`]: true,
             [`qa-modal-${id}`]: id,
         }, className);
 
@@ -176,18 +182,17 @@ class Modal extends PureComponent<Props> {
                     {(actions === []) && (
                         <footer className="cmds-modal__footer">
                             {actions.map((action, index) => {
-                                const {appearance, text, onClick, ...actionProps} = action;
+                                const {appearance: buttonAppearance, text, onClick, ...actionProps} = action;
 
                                 return (
                                     <span className="cmds-modal__action" key={index}>
                                         <Button
                                             {...actionProps}
-                                            appearance={appearance}
+                                            appearance={buttonAppearance}
                                             className="cmds-modal__btn"
                                             id="modal-button"
                                             key={index}
-                                            onClick={onClick}
-                                        >
+                                            onClick={onClick}>
                                             {text}
                                         </Button>
                                     </span>
