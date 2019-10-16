@@ -1,6 +1,6 @@
 {
   "name": "@cmds/cm-header",
-  "version": "7.0.7",
+  "version": "7.1.0",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -20,8 +20,11 @@
   "files": [
     "dist"
   ],
-  "component": "cm-header",
+  "category": "navigation",
+  "cmds:component": "cm-header",
+  "cmds:menuname": "CmHeader",
   "cmds:status": "stable",
+  "cmds:shortdesc": "Our main application navigation",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

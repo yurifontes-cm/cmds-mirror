@@ -29,7 +29,7 @@ const ComponentAPI = (childComponents, folderName, props) => {
                                     <span>{declaredType && declaredType.name}</span>
                                 </Td>
                                 <Td style={{width: '40%'}}>
-                                    <ReactMarkdown source={description || tsType.raw} />
+                                    <ReactMarkdown source={description || (tsType && tsType.raw) || ''} />
                                     {defaultValue && (
                                         <div>
                                             <h3 className="doc-props-heading">Default value:</h3>

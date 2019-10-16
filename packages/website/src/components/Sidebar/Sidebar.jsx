@@ -5,6 +5,7 @@ import {CategoryHeading} from './CategoryHeading';
 import {overviewRoutes} from './overviewRoutes';
 import {foundationRoutes} from './foundationRoutes';
 import {utilityRoutes} from './utilityRoutes';
+import {navigationRoutes} from './navigationRoutes';
 
 import {copyRoutes} from './copyRoutes';
 import {Logo} from './Logo';
@@ -35,11 +36,14 @@ const utilityKeys = createHashMapFromRoutes(utilityRoutes, 'utilities');
 
 const overviewKeys = createHashMapFromRoutes(overviewRoutes, 'overview');
 
+const navigationKeys = createHashMapFromRoutes(navigationRoutes, 'navigation');
+
 const routesGroupedByPathName = {
     ...copyKeys,
     ...foundationKeys,
     ...utilityKeys,
     ...overviewKeys,
+    ...navigationKeys,
 };
 
 const sortComponents = (componentList) => componentList.concat().sort((a, b) => (a.name < b.name ? -1 : 1));
@@ -340,6 +344,33 @@ class SidebarApp extends React.Component {
                                 <ul id="list-data-visualization" className="c-sidebar__category-list">
                                     {componentsWithoutChildren
                                         .filter(({category}) => category === 'data-visualization')
+                                        .map((x) => {
+                                            return (
+                                                <li key={x.folderName}>
+                                                    <NavLink
+                                                        className="c-sidebar__link"
+                                                        activeClassName="is-active"
+                                                        to={`/${x.folderName}`}>
+                                                        {x.name}
+                                                    </NavLink>
+                                                </li>
+                                            );
+                                        })}
+                                </ul>
+                            )}
+                        </div>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys['navigation']}
+                                ariaControls="list-navigation"
+                                onClick={this.toggleActiveKey('navigation')}>
+                                Navigation
+                            </CategoryHeading>
+
+                            {activeKeys['navigation'] && (
+                                <ul id="list-navigation" className="c-sidebar__category-list">
+                                    {componentsWithoutChildren
+                                        .filter(({category}) => category === 'navigation')
                                         .map((x) => {
                                             return (
                                                 <li key={x.folderName}>
