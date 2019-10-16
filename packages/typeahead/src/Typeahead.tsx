@@ -13,6 +13,15 @@ interface Data {
     value: string;
 }
 
+type Candidate = {
+    data: {
+        label: string;
+        value: string;
+    };
+    label: string;
+    value: string;
+}
+
 interface Props {
     /** An array of objects with label and value */
     data: Data[];
@@ -20,6 +29,8 @@ interface Props {
     id: string;
     /** Sets the error message, dependant on isInvalid */
     errorMessage: string,
+    /** Custom filter - predicate on what options to show  */
+    customFilter?: (candidate: Candidate, input: string) => boolean;
     /** Visually hides the label. */
     hideLabel?: boolean;
     /** Provides a label for the component. Hide with `hideLabel`. */
@@ -52,8 +63,13 @@ class Typeahead extends PureComponent<Props> {
             onChange,
             isDisabled,
             isInvalid,
+            customFilter,
             isMulti = false,
         } = this.props;
+
+        const filterOptions = customFilter ? {
+            filterOption: customFilter
+        } : {}
 
         const formHint = (
             <FormHint
@@ -87,6 +103,7 @@ class Typeahead extends PureComponent<Props> {
                     instanceId={id}
                     isMulti={isMulti}
                     placeholder={placeholder}
+                    {...filterOptions}
                 />
                 {Boolean(isInvalid) && formHint}
             </div>
