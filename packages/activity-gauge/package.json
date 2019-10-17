@@ -12,6 +12,7 @@
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/activity-gauge",
     "preview": "cd ../.. && npm run preview @cmds/activity-gauge react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
   "files": [

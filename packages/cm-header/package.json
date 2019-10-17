@@ -15,7 +15,8 @@
     "start": "npm run preview",
     "proxy": "proxyrep",
     "proxyagency": "proxyrep --id agency",
-    "proxydirect": "proxyrep --id direct"
+    "proxydirect": "proxyrep --id direct",
+    "tagreset": "node ../../build/tagreset.js --tagversion"
   },
   "files": [
     "dist"

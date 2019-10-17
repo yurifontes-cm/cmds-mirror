@@ -12,6 +12,7 @@
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js --testURL=\"http://localhost\"",
     "prepublish": "cd ../.. && npm run prepub @cmds/radio",
     "preview": "cd ../.. && npm run preview @cmds/radio react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
   "files": [
