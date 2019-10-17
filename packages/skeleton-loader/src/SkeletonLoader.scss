@@ -1,5 +1,55 @@
 @import '@cmds/css-internal/index.scss';
 
+/**
+ * New Skeleton loader classes.
+ */
+
+.cmds-skeleton-loader__row {
+    display: flex;
+}
+
+.cmds-skeleton-loader__row > * + * {
+    margin-left: rem($cmds-g-space-small);
+}
+
+.cmds-skeleton-loader__row-item::after {
+    animation: shimmer 1s forwards infinite linear;
+    background-color: $cmds-g-color-grey-200;
+    background-image: linear-gradient(
+        to right,
+        $cmds-g-color-grey-100 0%,
+        $cmds-g-color-grey-200 20%,
+        $cmds-g-color-grey-100 40%,
+        $cmds-g-color-grey-100 100%
+    );
+    background-size: 300% 100%;
+    content: '';
+    display: flex;
+    height: rem($cmds-g-spacing-small); // 12px – needs to be phased out
+    margin-bottom: rem($cmds-g-space-tiny);
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 100% 0;
+    }
+
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+/**
+ * ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️
+ *
+ * END New Skeleton loader classes
+ *
+ * Anything below here is related to the old Skeleton loader,
+ * and can all be safely deleted once the old version is phased out.
+ *
+ * ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️
+ */
+
 .cmds-skeleton-loader__section:not(:last-child) {
     border-bottom: 1px solid $cmds-g-color-grey-200;
     margin-bottom: rem($cmds-g-spacing-5x-large); // 72px – needs to be phased out
@@ -36,20 +86,6 @@
 
     &:last-child {
         margin-bottom: 0;
-    }
-}
-
-.cmds-skeleton-loader__item-box {
-    border: 1px solid $cmds-g-color-grey-200;
-}
-
-@keyframes shimmer {
-    0% {
-        background-position: 100% 0;
-    }
-
-    100% {
-        background-position: -100% 0;
     }
 }
 

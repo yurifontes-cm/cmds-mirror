@@ -1,9 +1,56 @@
 import React, {Component} from 'react';
-import {SkeletonLoader} from '../src';
+import {SkeletonLoader, SkeletonLoaderRow, SkeletonLoaderItem} from '../src';
+import './Preview.css';
 
 const examples = [
     {
+        name: 'Simple example',
+        category: 'v3.1.0 and up ✨',
+        component: () => (
+            <SkeletonLoader>
+                <SkeletonLoaderItem width="50%" />
+                <SkeletonLoaderItem width="20%" />
+                <SkeletonLoaderRow>
+                    <SkeletonLoaderItem width="25%" />
+                    <SkeletonLoaderItem width="25%" />
+                    <SkeletonLoaderItem width="25%" />
+                    <SkeletonLoaderItem width="25%" />
+                </SkeletonLoaderRow>
+                <SkeletonLoaderRow>
+                    <SkeletonLoaderItem width="30%" />
+                    <SkeletonLoaderItem width="30%" />
+                    <SkeletonLoaderItem width="20%" />
+                    <SkeletonLoaderItem width="20%" />
+                </SkeletonLoaderRow>
+            </SkeletonLoader>
+        )
+    },
+    {
+        name: 'One item',
+        category: 'v3.1.0 and up ✨',
+        component: () => (
+            <SkeletonLoader>
+                <SkeletonLoaderItem width="50%" />
+            </SkeletonLoader>
+        )
+    },
+    {
+        name: 'Items in a Row',
+        category: 'v3.1.0 and up ✨',
+        component: () => (
+            <SkeletonLoader>
+                <SkeletonLoaderRow>
+                    <SkeletonLoaderItem width="25%" />
+                    <SkeletonLoaderItem width="25%" />
+                    <SkeletonLoaderItem width="25%" />
+                    <SkeletonLoaderItem width="25%" />
+                </SkeletonLoaderRow>
+            </SkeletonLoader>
+        )
+    },
+    {
         name: 'Default',
+        category: '🕰 Old shit',
         component: () => (
             <SkeletonLoader>
                 <div className="cmds-skeleton-loader__section">
@@ -16,6 +63,7 @@ const examples = [
     },
     {
         name: 'Two rows',
+        category: '🕰 Old shit',
         component: () => (
             <SkeletonLoader>
                 <div className="cmds-skeleton-loader__section">
@@ -29,6 +77,7 @@ const examples = [
     },
     {
         name: 'Multiple rows with spacing',
+        category: '🕰 Old shit',
         component: () => (
             <SkeletonLoader>
                 <div className="cmds-skeleton-loader__section">
@@ -48,6 +97,7 @@ const examples = [
     },
     {
         name: 'Row with 20 percent width',
+        category: '🕰 Old shit',
         component: () => (
             <SkeletonLoader>
                 <div className="cmds-skeleton-loader__section">
@@ -63,6 +113,7 @@ const examples = [
     },
     {
         name: 'Row with 50 percent width',
+        category: '🕰 Old shit',
         component: () => (
             <SkeletonLoader>
                 <div className="cmds-skeleton-loader__section">
@@ -78,6 +129,7 @@ const examples = [
     },
     {
         name: 'Multiple rows varying width',
+        category: '🕰 Old shit',
         component: () => (
             <SkeletonLoader>
                 <div className="cmds-skeleton-loader__section">
@@ -113,6 +165,7 @@ const examples = [
     },
     {
         name: 'Multi-section',
+        category: '🕰 Old shit',
         component: () => (
             <SkeletonLoader>
                 <div className="cmds-skeleton-loader__section">
@@ -162,6 +215,7 @@ const examples = [
     },
     {
         name: 'No divider',
+        category: '🕰 Old shit',
         component: () => (
             <SkeletonLoader>
                 <div className="cmds-skeleton-loader__section cmds-skeleton-loader__section--no-divider">
@@ -193,6 +247,7 @@ const examples = [
     },
     {
         name: 'Multiple masks',
+        category: '🕰 Old shit',
         component: () => (
             <SkeletonLoader>
                 <div className="cmds-skeleton-loader__section cmds-skeleton-loader__section--no-divider">
@@ -210,7 +265,7 @@ const examples = [
                 </div>
             </SkeletonLoader>
         )
-    }
+    },
 ];
 
 export {examples};

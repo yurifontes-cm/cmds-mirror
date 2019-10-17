@@ -18,10 +18,15 @@
     "dist"
   ],
   "category": "feedback-indicators",
-  "cmds:status": "under-review",
+  "cmds:status": "stable",
   "cmds:component": "skeleton-loader",
   "cmds:menuname": "SkeletonLoader",
-  "cmds:shortdesc": "A placeholder for UI that is waiting for its data to load. A placeholder can be used for an entire page’s UI or for only parts of it.",
+  "cmds:shortdesc": "A placeholder for text-based UI that is waiting for its data to load.",
+  "cmds:imports": "SkeletonLoader, SkeletonLoaderRow, SkeletonLoaderItem",
+  "cmds:childcomponents": [
+    "skeleton-loader-row",
+    "skeleton-loader-item"
+  ],
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",
