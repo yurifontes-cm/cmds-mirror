@@ -1,3 +1,6 @@
+#### 11.2.0 (17 Oct 2019)
+*  Add: backdrop filter blur to modal.
+
 #### 11.1.0 (16 Oct 2019)
 * Add: takeover appearance, this is a version of the modal where there is no transparent overlay.
 
