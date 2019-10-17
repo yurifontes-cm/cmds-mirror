@@ -1,3 +1,6 @@
+#### 5.4.0 (17 Oct 2019)
+* Add: Custom filtering options
+
 #### 5.3.0 (8 Oct 2019)
 * Change: Update background color of menu to be white.
 

@@ -3,6 +3,20 @@ import {Typeahead} from '@cmds/typeahead';
 import {Spacing} from '@cmds/spacing';
 import {CodeBlock} from '~components/CodeBlock';
 
+const associatedWords = {
+    air: 'hawk',
+    water: 'whale',
+    land: 'wolf',
+};
+
+const customFilterLocation = (candidate, input) => {
+    if (input) {
+        return candidate.value.includes(input) || associatedWords[input] === candidate.value;
+    }
+
+    return true;
+};
+
 const TypeaheadExamples = () => (
     <React.Fragment>
         <Spacing insideVerticalSize="small">
@@ -158,6 +172,37 @@ const TypeaheadExamples = () => (
                     </div>
                 </div>
 
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing childrenSize="base">
+                            <Typeahead
+                                label="Custom filter"
+                                id="customfilter"
+                                onChange={(selected) => {
+                                    console.log('you selected', selected);
+                                }}
+                                customFilter={customFilterLocation}
+                                data={[
+                                    {
+                                        value: 'wolf',
+                                        label: 'Wolf',
+                                    },
+                                    {
+                                        value: 'hawk',
+                                        label: 'Hawk',
+                                    },
+                                    {
+                                        value: 'whale',
+                                        label: 'Whale',
+                                    },
+                                ]}
+                                placeholder="Select your name"
+                            />
+                            <p className="doc-small-text">Typeahead with custom Filter</p>
+                        </Spacing>
+                    </div>
+                </div>
+
                 <CodeBlock>
                     {`<Typeahead
     id="Default"
@@ -277,6 +322,43 @@ const TypeaheadExamples = () => (
         {value: 'quiche', label: 'Quiche lorraine'},
     ]}
     placeholder="Choose a meal"
+/>
+
+<Typeahead
+    label="Custom filter"
+    id="Custom filter"
+    onChange={(selected) => {
+        console.log('you selected', selected);
+    }}
+    customFilter={(candidate, input) => {
+
+    const associatedWords = {
+        air: 'hawk',
+        water: 'whale',
+        land: 'wolf',
+    };
+
+    if (input) {
+        return candidate.value.includes(input) || associatedWords[input] === candidate.value;
+    }
+
+    return true;
+}}
+    data={[
+        {
+            value: 'wolf',
+            label: 'Wolf',
+        },
+        {
+            value: 'hawk',
+            label: 'Hawk',
+        },
+        {
+            value: 'whale',
+            label: 'Whale',
+        },
+    ]}
+    placeholder="Select an animal or land/water/air"
 />`}
                 </CodeBlock>
             </Spacing>

@@ -11,7 +11,7 @@ type PureSliderProps = {
     onChange: (x: number) => void;
 };
 
-const PureSlider: React.SFC<PureSliderProps> = ({max, vertical, value, onChange}) => {
+const PureSlider = ({max, vertical, value, onChange}: PureSliderProps) => {
     const classes = classNames('slider', vertical ? 'vertical' : 'horizontal');
 
     return (

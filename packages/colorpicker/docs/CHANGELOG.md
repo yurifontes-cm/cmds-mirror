@@ -1,3 +1,7 @@
+## [2.0.3] - 2019-10-17
+- Fix: spellcheck is set to false now so hex codes don't look like a spelling mistake
+- Fix: Types are now up to date and don't use SFC
+
 ## [2.0.2] - 2019-10-03
 
 ### 💅 Enhancement

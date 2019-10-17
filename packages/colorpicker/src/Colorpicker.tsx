@@ -178,6 +178,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                     onFocus={this.onFocus}
                                     className="colorpicker__preview-text"
                                     type="text"
+                                    spellCheck={false}
                                     maxLength={7}
                                     onChange={this.onInputChange}
                                     value={displayColor}
