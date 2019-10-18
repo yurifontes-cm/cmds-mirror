@@ -4,30 +4,34 @@
  *  NotificationInbox
  */
 .cmds-notification-inbox {
-    margin-right: 6px;
+    margin-right: rem(6);
     position: relative;
-    top: 7px;
+    top: rem(7);
 }
 
 .cmds-notification-inbox__svg {
-    fill: hsla(0, 0%, 100%, 0.8);
+    fill: hsla(0, 0%, 100%, 0.4);
     height: rem(24);
+    transition: fill 0.3s ease-in-out;
     width: rem(24);
 
+    &.is-active,
+    .cmds-notification-inbox__btn:hover & {
+        fill: hsla(0, 0%, 100%, 1);
+    }
+
+    // For light header
     .t-light-header & {
         fill: rgba(67, 77, 93, 0.5);
     }
 
-    .cmds-notification-inbox__btn:hover & {
-        fill: $cmds-g-color-white;
-    }
-
+    .t-light-header &.is-active,
     .t-light-header .cmds-notification-inbox__btn:hover & {
-        fill: #434d5d;
+        fill: rgba(67, 77, 93, 1);
     }
 }
 
-.cmds-notification-inbox:not(.is-no-notification) .cmds-notification-inbox__svg {
+.cmds-notification-inbox.has-notification .cmds-notification-inbox__svg {
     animation: ring 1.5s ease;
     transform-origin: top center;
 }
@@ -47,18 +51,10 @@
     width: 12px;
 }
 
-.is-no-notification .cmds-notification-inbox__count {
-    display: none;
-}
-
 .cmds-notification-inbox__btn {
     background-color: transparent !important;
     border: 0 !important;
     padding-left: 0;
-}
-
-.is-no-notification .cmds-notification-inbox__svg {
-    opacity: 0.4;
 }
 
 .cmds-notification-inbox__message-box {
@@ -174,10 +170,6 @@ body .c-site-header .cmds-notification-inbox__message-box ul li.cmds-notificatio
     fill: #bebec2;
     margin-bottom: rem(24);
     width: 44px;
-}
-
-.is-no-notification .cmds-notification-inbox__init {
-    display: block;
 }
 
 .cmds-notification-inbox-arrow {
