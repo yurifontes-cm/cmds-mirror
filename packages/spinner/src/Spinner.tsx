@@ -32,7 +32,7 @@ class Spinner extends PureComponent<Props> {
         /**
          * The size of the spinner.
          */
-        size: PropTypes.oneOf(['small', 'large']),
+        size: PropTypes.oneOf(['small', 'large', 'full']),
     };
 
     static defaultProps = {
