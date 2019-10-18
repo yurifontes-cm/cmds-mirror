@@ -11,9 +11,9 @@
 
 .cmds-notification-inbox__svg {
     fill: hsla(0, 0%, 100%, 0.4);
-    height: rem(24);
+    height: rem(18);
     transition: fill 0.3s ease-in-out;
-    width: rem(24);
+    width: rem(18);
 
     &.is-active,
     .cmds-notification-inbox__btn:hover & {
@@ -42,50 +42,37 @@
     border-radius: 50%;
     color: #fff;
     display: flex;
-    font-size: 10px;
-    height: 12px;
+    font-size: rem(10);
+    height: rem(12);
     justify-content: center;
     position: absolute;
-    right: -4px;
-    top: -4px;
-    width: 12px;
+    right: rem(-4);
+    top: rem(-4);
+    width: rem(12);
+    z-index: $cmds-g-layer-1;
 }
 
 .cmds-notification-inbox__btn {
-    background-color: transparent !important;
-    border: 0 !important;
-    padding-left: 0;
+    border: 0;
 }
 
 .cmds-notification-inbox__message-box {
     background-color: $cmds-g-color-white;
     border-radius: rem(3);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.19), 0 2px 4px 2px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 0 0 rem(1) rgba(0, 0, 0, 0.19), 0 rem(2) rem(4) rem(2) rgba(0, 0, 0, 0.08);
     font-size: rem(14);
     letter-spacing: rem(0.439);
-    left: auto !important;
-    margin-top: 16px !important;
-    position: absolute !important;
-    right: rem(-26) !important;
-    top: 100% !important;
-    width: 480px !important;
+    left: auto;
+    margin-top: rem(16);
+    position: absolute;
+    right: rem(-26);
+    top: 100%;
+    width: rem(480);
 }
 
 .cmds-button.cmds-notification-inbox__markall {
     color: $cmds-g-color-dark-grey;
     text-decoration: none;
-}
-
-body .c-site-header .cmds-notification-inbox__message-box ul li.c-drop-down-menu__list-divider {
-    align-items: center;
-    color: #8a8b93;
-    display: flex;
-    justify-content: space-between;
-}
-
-body .c-site-header .cmds-notification-inbox__message-box ul li.cmds-notification-inbox__item {
-    background-color: transparent !important;
-    padding: 22px 32px !important;
 }
 
 .cmds-notification-inbox__heading {
@@ -100,14 +87,8 @@ body .c-site-header .cmds-notification-inbox__message-box ul li.cmds-notificatio
     font-size: rem(16);
 }
 
-.cmds-notification-inbox__mark {
-    color: #8a8b93 !important;
-    font-size: 14px;
-}
-
 .cmds-notification-inbox__message {
-    background-color: transparent !important;
-    display: flex !important;
+    display: flex;
     justify-content: space-around;
     padding: rem(33) rem(32);
     text-decoration: none;
@@ -131,72 +112,64 @@ body .c-site-header .cmds-notification-inbox__message-box ul li.cmds-notificatio
 }
 
 .cmds-notification-inbox__message:hover {
-    background-color: $cmds-g-color-light-grey !important;
+    background-color: $cmds-g-color-light-grey;
 }
 
 .cmds-notification-inbox h2 {
-    color: #2a2941 !important;
-    font-size: 16px;
+    color: #2a2941;
+    font-size: rem(16);
     font-weight: 700;
     margin-bottom: rem(16);
     margin-top: 0;
 }
 
 .cmds-notification-inbox p {
-    color: #2a2941 !important;
-    font-size: 14px;
-    margin-bottom: 14px;
-}
-
-.cmds-notification-inbox__message:hover p {
-    color: #2a2941 !important;
+    color: #2a2941;
+    font-size: rem(14);
+    margin-bottom: rem(14);
 }
 
 .cmds-notification-inbox__message-dot {
     background-color: #d63838;
     border-radius: 50%;
     display: block;
-    height: 8px;
-    margin-top: 7px;
-    min-width: 8px;
-    width: 8px;
-}
-
-.cmds-notification-inbox__message-dot.is-gray {
-    background-color: #ececed;
+    height: rem(8);
+    margin-top: rem(7);
+    min-width: rem(8);
+    width: rem(8);
 }
 
 .cmds-notification-inbox__message-svg {
     fill: #bebec2;
     margin-bottom: rem(24);
-    width: 44px;
+    width: rem(44);
 }
 
 .cmds-notification-inbox-arrow {
-    height: 7px;
+    height: rem(7);
     left: auto;
-    right: 31px;
+    right: rem(31);
     position: absolute;
-    top: -5px;
-    width: 13px;
+    top: rem(-5);
+    width: rem(13);
 }
 
 .cmds-notification-inbox-arrow__svg {
     fill: $cmds-g-color-white;
-    height: 7px;
+    height: rem(7);
     left: 0;
     position: absolute;
     stroke: rgba(0, 0, 0, 0.19);
-    width: 13px;
+    width: rem(13);
 }
 
 .cmds-notification-inbox-arrow__svg-overlap {
-    position: absolute !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
     background-color: #fff;
-    height: 2px;
+    height: rem(2);
 }
 
 @keyframes ring {

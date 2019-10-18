@@ -50,6 +50,10 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
     }
 
     onNotificationButtonClick = () => {
+        if (!this.state.hasOpened) {
+            this.props.seeNotifications();
+        }
+
         this.setState({
             isInboxVisible: !this.state.isInboxVisible,
             hasOpened: true,
@@ -63,7 +67,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
     };
 
     render() {
-        const {newNotificationCount, notifications} = this.props;
+        const {newNotificationCount, notifications, markAllAsRead} = this.props;
         const {isInboxVisible, hasOpened} = this.state;
         const unseenNotifications = newNotificationCount > 0 && !hasOpened;
 
@@ -83,7 +87,9 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                             className="cmds-notification-inbox__markall"
                                             appearance="link-secondary"
                                             ariaLabel="Mark all as read"
-                                            id="mark-all">
+                                            id="mark-all"
+                                            onClick={markAllAsRead}
+                                            isDisabled={notifications.every((x) => x.read)}>
                                             Mark all as read
                                         </Button>
                                     )}

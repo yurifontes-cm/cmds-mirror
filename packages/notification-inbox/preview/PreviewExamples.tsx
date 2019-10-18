@@ -44,6 +44,8 @@ const NoNotifications = (className?: string) => {
 };
 
 const NewUnreadNotifications = (className?: string) => {
+    notifications[0].read = false;
+
     return (
         <Header className={className}>
             <NotificationInbox newNotificationCount={1} notifications={notifications} />
