@@ -29,9 +29,16 @@ type Notification = {
  * Write your component purpose here.
  */
 class NotificationInbox extends PureComponent<NotificationInboxProps, NotificationInboxState> {
-    // static propTypes = {
-    //     children: PropTypes.node,
-    // };
+    static propTypes = {
+        /** Number of unseen notifications  */
+        newNotificationCount: PropTypes.number,
+        /** Notification data  */
+        notifications: PropTypes.array,
+        /** Callback for when the notification bell is first opened */
+        seeNotifications: PropTypes.func,
+        /** Callback for when 'mark all as read' is clicked */
+        markAllAsRead: PropTypes.func,
+    };
 
     static defaultProps = {
         newNotificationCount: 0,
