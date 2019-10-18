@@ -1,6 +1,8 @@
 import React, {Component} from 'react';
 import {NotificationInbox} from '../src/';
 
+const lightTheme = 't-light-header';
+
 let notifications = [
     {
         title: 'Protect your subscribers’ data',
@@ -33,53 +35,27 @@ const Header = ({className, children}: HeaderProps) => (
     </div>
 );
 
-const LightHeaderNoNotifications = () => {
+const NoNotifications = (className?: string) => {
     return (
-        <Header className="t-light-header">
+        <Header className={className}>
             <NotificationInbox />
         </Header>
     );
 };
 
-const LightHeaderNewUnreadNotifications = () => {
+const NewUnreadNotifications = (className?: string) => {
     return (
-        <Header className="t-light-header">
+        <Header className={className}>
             <NotificationInbox newNotificationCount={1} notifications={notifications} />
         </Header>
     );
 };
 
-const LightHeaderReadNotifications = () => {
+const ReadNotifications = (className?: string) => {
     notifications[0].read = true;
 
     return (
-        <Header className="t-light-header">
-            <NotificationInbox newNotificationCount={0} notifications={notifications} />
-        </Header>
-    );
-};
-
-const DarkHeaderNoNotifications = () => {
-    return (
-        <Header>
-            <NotificationInbox />
-        </Header>
-    );
-};
-
-const DarkHeaderNewUnreadNotifications = () => {
-    return (
-        <Header>
-            <NotificationInbox newNotificationCount={1} notifications={notifications} />
-        </Header>
-    );
-};
-
-const DarkHeaderReadNotifications = () => {
-    notifications[0].read = true;
-
-    return (
-        <Header>
+        <Header className={className}>
             <NotificationInbox newNotificationCount={0} notifications={notifications} />
         </Header>
     );
@@ -89,32 +65,32 @@ const examples = [
     {
         name: 'No notifications',
         category: 'Light Header',
-        component: LightHeaderNoNotifications,
+        component: () => NoNotifications(lightTheme),
     },
     {
         name: 'New unread notifications',
         category: 'Light Header',
-        component: LightHeaderNewUnreadNotifications,
+        component: () => NewUnreadNotifications(lightTheme),
     },
     {
         name: 'Read notifications',
         category: 'Light Header',
-        component: LightHeaderReadNotifications,
+        component: () => ReadNotifications(lightTheme),
     },
     {
         name: 'No notifications',
         category: 'Dark Header',
-        component: DarkHeaderNoNotifications,
+        component: () => NoNotifications(),
     },
     {
         name: 'New unread notifications',
         category: 'Dark Header',
-        component: DarkHeaderNewUnreadNotifications,
+        component: () => NewUnreadNotifications(),
     },
     {
         name: 'Read notifications',
         category: 'Dark Header',
-        component: DarkHeaderReadNotifications,
+        component: () => ReadNotifications(),
     },
 ];
 
