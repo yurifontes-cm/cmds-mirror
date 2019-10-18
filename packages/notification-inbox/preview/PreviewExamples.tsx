@@ -1,77 +1,87 @@
 import React, {Component} from 'react';
 import {NotificationInbox} from '../src/';
 
-const MyWorkingComponent = () => <div>This definitely works</div>;
+let notifications = [
+    {
+        title: 'Protect your subscribers’ data',
+        message: 'Enable two-step verification to add a second layer of protection to your account.',
+        linkText: 'Set up now',
+        link: '',
+        read: false,
+        timestamp: '2 hours ago',
+    },
+];
+
+interface HeaderProps {
+    className?: string;
+    children: React.ReactNode | React.ReactNode[];
+}
+
+const Header = ({className, children}: HeaderProps) => (
+    <div
+        className={className}
+        style={{
+            display: 'flex',
+            justifyContent: 'flex-end',
+            padding: '50px',
+            backgroundColor: !className && 'rgb(67, 77, 93)',
+            color: !className && 'white',
+        }}>
+        <div>menu 1</div>
+        {children}
+        <div>menu 2</div>
+    </div>
+);
+
 const LightHeaderNoNotifications = () => {
     return (
-        <div className="t-light-header" style={{display: 'flex', justifyContent: 'flex-end'}}>
-            <div>menu 1</div>
+        <Header className="t-light-header">
             <NotificationInbox />
-            <div>menu 2</div>
-        </div>
+        </Header>
     );
 };
 
 const LightHeaderNewUnreadNotifications = () => {
-    const notifications = [
-        {
-            title: 'Protect your subscribers’ data',
-            message: 'Enable two-step verification to add a second layer of protection to your account.',
-            linkText: 'Set up now',
-            link: '',
-            read: false,
-            timestamp: '2 hours ago',
-        },
-    ];
-
     return (
-        <div className="t-light-header" style={{display: 'flex', justifyContent: 'flex-end'}}>
-            <div>menu 1</div>
+        <Header className="t-light-header">
             <NotificationInbox newNotificationCount={1} notifications={notifications} />
-            <div>menu 2</div>
-        </div>
+        </Header>
     );
 };
 
 const LightHeaderReadNotifications = () => {
-    const notifications = [
-        {
-            title: 'Protect your subscribers’ data',
-            message: 'Enable two-step verification to add a second layer of protection to your account.',
-            linkText: 'Set up now',
-            link: '',
-            read: true,
-            timestamp: '2 hours ago',
-        },
-    ];
+    notifications[0].read = true;
 
     return (
-        <div className="t-light-header" style={{display: 'flex', justifyContent: 'flex-end', padding: '50px'}}>
-            <div>menu 1</div>
+        <Header className="t-light-header">
             <NotificationInbox newNotificationCount={0} notifications={notifications} />
-            <div>menu 2</div>
-        </div>
+        </Header>
+    );
+};
+
+const DarkHeaderNoNotifications = () => {
+    return (
+        <Header>
+            <NotificationInbox />
+        </Header>
+    );
+};
+
+const DarkHeaderNewUnreadNotifications = () => {
+    return (
+        <Header>
+            <NotificationInbox newNotificationCount={1} notifications={notifications} />
+        </Header>
     );
 };
 
 const DarkHeaderReadNotifications = () => {
-    const notifications = [
-        {
-            title: 'Protect your subscribers’ data',
-            message: 'Enable two-step verification to add a second layer of protection to your account.',
-            linkText: 'Set up now',
-            link: '',
-            read: true,
-            timestamp: '2 hours ago',
-        },
-    ];
+    notifications[0].read = true;
 
     return (
-        <div style={{display: 'flex', justifyContent: 'flex-end', backgroundColor: 'rgb(67, 77, 93)', padding: '50px'}}>
-            <div>menu 1</div>
+        <Header>
             <NotificationInbox newNotificationCount={0} notifications={notifications} />
-            <div>menu 2</div>
-        </div>
+        </Header>
     );
 };
 
@@ -90,6 +100,16 @@ const examples = [
         name: 'Read notifications',
         category: 'Light Header',
         component: LightHeaderReadNotifications,
+    },
+    {
+        name: 'No notifications',
+        category: 'Dark Header',
+        component: DarkHeaderNoNotifications,
+    },
+    {
+        name: 'New unread notifications',
+        category: 'Dark Header',
+        component: DarkHeaderNewUnreadNotifications,
     },
     {
         name: 'Read notifications',
