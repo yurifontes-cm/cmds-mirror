@@ -14,7 +14,7 @@ interface Props {
     /**
      * The size of the spinner.
      */
-    size?: 'small' | 'large';
+    size?: 'small' | 'large' | 'full';
 }
 /**
  * ## Accessibility

@@ -1,3 +1,6 @@
+#### 3.1.1 (21 Oct 2019)
+* Update type declarations.
+
 #### 3.1.0 (18 Oct 2019)
 * Add: `full` size for component to fill a certain area.
 
