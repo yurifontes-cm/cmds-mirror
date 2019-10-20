@@ -1,3 +1,6 @@
+#### 4.0.0 (21 Oct 2019)
+* Remove `align` prop, and make component centered by default.
+
 #### 3.1.1 (21 Oct 2019)
 * Update type declarations.
 

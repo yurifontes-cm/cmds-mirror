@@ -1,19 +1,10 @@
 import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Spinner.scss';
 
 interface Props {
-    /**
-     * Specifies the alignment of the spinner. Currently only `center` is available.
-     */
-    align?: string;
-    /**
-     * Allows you to extend the classes of the spinner.
-     */
     className?: string;
-    /**
-     * The size of the spinner.
-     */
     size?: 'small' | 'large' | 'full';
 }
 /**
@@ -28,12 +19,23 @@ interface Props {
  * make a focus on an element which contains `aria-label` with the new information.
  */
 class Spinner extends PureComponent<Props> {
+    static propTypes = {
+        /**
+         * Allows you to extend the classes of the spinner.
+         */
+        className: PropTypes.string,
+        /**
+         * The size of the spinner.
+         */
+        size: PropTypes.oneOf(['small', 'large', 'full']),
+    };
+
     static defaultProps = {
         size: 'small',
     };
 
     render() {
-        const {className, size, align} = this.props;
+        const {className, size} = this.props;
 
         return (
             <div
@@ -41,7 +43,6 @@ class Spinner extends PureComponent<Props> {
                     {
                         'cmds-spinner': true,
                         [`cmds-spinner--${size}`]: size,
-                        [`cmds-spinner--${align}`]: align,
                     },
                     className
                 )}
