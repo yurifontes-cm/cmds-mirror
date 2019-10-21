@@ -84,74 +84,92 @@ const IconVarieties = () => (
                 </thead>
                 <tbody>
                     <tr>
-                        <Td verticalAlign="middle"><AddIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;AddIcon /&gt;</code></Td>
-                        <Td verticalAlign="middle"></Td>
-                    </tr>
-                    <tr>
-                        <Td verticalAlign="middle"><ArrowDownIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;ArrowDownIcon /&gt;</code></Td>
-                        <Td verticalAlign="middle">An indicator that more content can be seen but is currently hidden.</Td>
-                    </tr>
-                    <tr>
-                        <Td verticalAlign="middle"><ArrowRightIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;ArrowRightIcon /&gt;</code></Td>
-                        <Td verticalAlign="middle"></Td>
-                    </tr>
-                    <tr>
-                        <Td verticalAlign="middle"><CautionIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;CautionIcon /&gt;</code></Td>
-                        <Td verticalAlign="middle"></Td>
+                        <Th scope="rowgroup" className="c-props-table__group-heading" colspan="3" textAlign="left">For use in Button and Input</Th>
                     </tr>
                     <tr>
                         <Td verticalAlign="middle"><CaretIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;CaretIcon /&gt;</code></Td>
-                        <Td verticalAlign="middle"></Td>
-                    </tr>
-                    <tr>
-                        <Td verticalAlign="middle"><CheckIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;CheckIcon /&gt;</code></Td>
-                        <Td verticalAlign="middle"></Td>
-                    </tr>
-                    <tr>
-                        <Td verticalAlign="middle"><CloseCircleIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;CloseCircleIcon /&gt;</code></Td>
-                        <Td verticalAlign="middle"></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">CaretIcon</code></Td>
+                        <Td verticalAlign="middle">Interactive indicator that more content can be seen. Used in <a href="/#/button/">Button</a>.</Td>
                     </tr>
                     <tr>
                         <Td verticalAlign="middle"><CloseIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;CloseIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">CloseIcon</code></Td>
                         <Td verticalAlign="middle">Used on a button to close Modals or dismiss feedback indicators such as Banner and Toast.</Td>
                     </tr>
                     <tr>
                         <Td verticalAlign="middle"><DownloadIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;DownloadIcon /&gt;</code></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">DownloadIcon</code></Td>
                         <Td verticalAlign="middle">Used on a button for an action to download a file or document.</Td>
                     </tr>
                     <tr>
-                        <Td verticalAlign="middle"><InfoIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;InfoIcon /&gt;</code></Td>
-                        <Td verticalAlign="middle"></Td>
-                    </tr>
-                    <tr>
-                        <Td verticalAlign="middle"><RemoveIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;RemoveIcon /&gt;</code></Td>
-                        <Td verticalAlign="middle"></Td>
-                    </tr>
-                    <tr>
-                        <Td verticalAlign="middle"><ResetIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;ResetIcon /&gt;</code></Td>
-                        <Td verticalAlign="middle"></Td>
-                    </tr>
-                    <tr>
                         <Td verticalAlign="middle"><SearchIcon size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;SearchIcon /&gt;</code></Td>
-                        <Td verticalAlign="middle"></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">SearchIcon</code></Td>
+                        <Td verticalAlign="middle">Used in <a href="/#/input/">Input</a> to indicate that it is for the purpose of search. Can also be used in a <a href="/#/button/">Button</a>.</Td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr>
+                        <Th scope="rowgroup" className="c-props-table__group-heading" colspan="3" textAlign="left">Feedback and visual indicators</Th>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><ArrowDownIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">ArrowDownIcon</code></Td>
+                        <Td verticalAlign="middle">Visual indicator that more content can be seen but is currently hidden.</Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><ArrowRightIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">ArrowRightIcon</code></Td>
+                        <Td verticalAlign="middle">Indicates moving forwards, or backwards if visually reversed.</Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><CheckIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">CheckIcon</code></Td>
+                        <Td verticalAlign="middle">Visual indicator that a process or action has been successful.</Td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr>
+                        <Th scope="rowgroup" className="c-props-table__group-heading" colspan="3" textAlign="left">Banner icons</Th>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><CautionIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">CautionIcon</code></Td>
+                        <Td verticalAlign="middle">Indicates that something needs attention or action.</Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><CloseCircleIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">CloseCircleIcon</code></Td>
+                        <Td verticalAlign="middle">Indicates that something has gone wrong and needs attention or action.</Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><InfoIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">InfoIcon</code></Td>
+                        <Td verticalAlign="middle">Indicates general information.</Td>
                     </tr>
                     <tr>
                         <Td verticalAlign="middle"><TickIcon isActive={true} size="32" className="cmds-g-block" /></Td>
-                        <Td verticalAlign="middle"><code className="c-props__name">&lt;TickIcon /&gt;</code></Td>
-                        <Td verticalAlign="middle"></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">TickIcon</code></Td>
+                        <Td verticalAlign="middle">Indicates that something is complete.</Td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr>
+                        <Th scope="rowgroup" className="c-props-table__group-heading" colspan="3" textAlign="left">Map controls</Th>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><AddIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">AddIcon</code></Td>
+                        <Td verticalAlign="middle">Control to zoom in.</Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><ResetIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">ResetIcon</code></Td>
+                        <Td verticalAlign="middle">Control to reset zoom setting.</Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><RemoveIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">RemoveIcon</code></Td>
+                        <Td verticalAlign="middle">Control to zoom out.</Td>
                     </tr>
                 </tbody>
             </Table>
@@ -169,7 +187,6 @@ import {
     DownloadIcon,
     InfoIcon,
     RemoveIcon,
-    ResetIcon,
     SearchIcon,
     TickIcon
 } from '@cmds/icon';
@@ -185,7 +202,6 @@ import {
 <DownloadIcon size="32" />
 <InfoIcon size="32" />
 <RemoveIcon size="32" />
-<ResetIcon size="32" />
 <SearchIcon size="32" />
 <TickIcon isActive={true} size="32" />`}
             </CodeBlock>
