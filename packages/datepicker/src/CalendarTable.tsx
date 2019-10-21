@@ -64,6 +64,11 @@ const CalendarTable = ({
                                                     month: selectedMonth,
                                                     year: selectedYear,
                                                 }),
+                                                'is-selected2': isSelectedDate({
+                                                    day,
+                                                    month: selectedMonth,
+                                                    year: selectedYear,
+                                                }),
                                             },
                                             'c-datepicker__day--btn'
                                         )}

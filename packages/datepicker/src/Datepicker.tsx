@@ -52,6 +52,8 @@ const generateCalendarTableArray = (calendar) => {
 const Datepicker: React.FC<DatepickerProps> = ({date, label, id}) => {
     const initialCalendar = createCalendarBase({weekNumbers: true});
 
+    console.log(dateObjectToState(initialCalendar, date));
+
     const [showCal, setShowCal] = useState(true);
     const [state, setState] = useState(dateObjectToState(initialCalendar, date));
     const [dateValue, setDateValue] = useState('');
@@ -64,6 +66,34 @@ const Datepicker: React.FC<DatepickerProps> = ({date, label, id}) => {
 
     const handleFocus = () => {
         setShowCal(true);
+    };
+
+    const getLastDayIndex = (dayArray, what) => {
+        //const foundLastDayIndex = dayArray.findIndex((item, index) => (item.day === 1 ? index - 1 : false));
+        const foundLastDayIndex = dayArray.findIndex((item, index) => item.day === 1);
+
+        // console.log(what, dayArray);
+        // console.log(what, foundLastDayIndex);
+
+        const lastDayIndex = foundLastDayIndex === -1 ? dayArray.length - 1 : foundLastDayIndex - 1;
+
+        // console.log('====last day - ' + what, dayArray[lastDayIndex].day);
+
+        return dayArray[lastDayIndex].day;
+    };
+
+    const isSelectedDate = ({day, month, year}, type = '') => {
+        const {selectedDate} = state;
+
+        // console.log(prevCalendar[prevCalendar.length - 1].day);
+        // console.log('isSelectedDate');
+
+        if (type === 'changeCal') {
+            console.log(day);
+            return getLastDayIndex(prevCalendar) === day && selectedDate.month === month && selectedDate.year === year;
+        }
+
+        return selectedDate.day === day && selectedDate.month === month && selectedDate.year === year;
     };
 
     const onPrevious = (triggerMethod) => {
@@ -140,8 +170,16 @@ const Datepicker: React.FC<DatepickerProps> = ({date, label, id}) => {
                 ...document.querySelectorAll('.c-datepicker__calendar:nth-child(2) .c-datepicker__day--btn'),
             ];
             const lastDateBtn = dateBtns[dateBtns.length - 1];
-            // console.log(lastDateBtn);
-            lastDateBtn.classList.add('is-selected');
+            // console.log(selectedMonth);
+            // lastDateBtn.classList.add('is-selected');
+            isSelectedDate(
+                {
+                    day: 31,
+                    month: selectedMonth,
+                    year: selectedYear,
+                },
+                'changeCal'
+            );
         }
     };
 
@@ -317,7 +355,7 @@ const Datepicker: React.FC<DatepickerProps> = ({date, label, id}) => {
         //     },
         // );
 
-        console.log('lastDayPrevCal', lastDayPrevCal);
+        // console.log('lastDayPrevCal', lastDayPrevCal);
 
         if (state.selectedDate.day === arrowModifier) {
             if (state.selectedDate.day === 1) {
@@ -347,14 +385,6 @@ const Datepicker: React.FC<DatepickerProps> = ({date, label, id}) => {
         if (focusableElement === null) return;
         focusableElement.focus();
     });
-
-    const isSelectedDate = ({day, month, year}) => {
-        const {selectedDate} = state;
-
-        console.log(day, selectedDate.day);
-
-        return selectedDate.day === day && selectedDate.month === month && selectedDate.year === year;
-    };
 
     return (
         <ReactKeyControls
