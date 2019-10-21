@@ -9,6 +9,7 @@ export {CloseIcon} from './CloseIcon';
 export {DownloadIcon} from './DownloadIcon';
 export {Icon} from './Icon';
 export {InfoIcon} from './InfoIcon';
+export {OverflowIcon} from './OverflowIcon';
 export {RemoveIcon} from './RemoveIcon';
 export {ResetIcon} from './ResetIcon';
 export {SearchIcon} from './SearchIcon';

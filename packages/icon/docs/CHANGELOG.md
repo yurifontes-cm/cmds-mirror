@@ -1,3 +1,6 @@
+#### 5.1.0 (21 Oct 2019)
+* Add: `OverflowIcon`.
+
 #### 5.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 
@@ -5,17 +8,14 @@
 * Fix: SVG intercepts tab focus.
 
 #### 4.0.0
-
 * Added CautionIcon
 * Added InfoIcon
 * Updated CloseCircleIcon
 
 #### 3.1.0
-
 * Added download icon
 
 #### 1.2.0
-
 * Icon now have base Icon component which is available to use
 
 #### 1.0.3

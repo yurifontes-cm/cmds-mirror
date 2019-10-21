@@ -11,6 +11,7 @@ import {
     CloseIcon,
     DownloadIcon,
     InfoIcon,
+    OverflowIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
@@ -521,6 +522,43 @@ const examples = [
                     <div style={sizeStyle}>64</div>
                     <div>
                         <CaretIcon size="64" />
+                    </div>
+                </div>
+            </div>
+        )
+    },
+    {
+        name: 'Overflow icon',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <OverflowIcon size="8" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <OverflowIcon size="16" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <OverflowIcon size="24" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <OverflowIcon size="32" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <OverflowIcon size="64" />
                     </div>
                 </div>
             </div>
