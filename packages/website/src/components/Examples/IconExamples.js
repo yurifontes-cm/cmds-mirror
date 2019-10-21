@@ -14,6 +14,7 @@ import {
     CloseIcon,
     DownloadIcon,
     InfoIcon,
+    OverflowIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
@@ -84,17 +85,17 @@ const IconVarieties = () => (
                 </thead>
                 <tbody>
                     <tr>
-                        <Th scope="rowgroup" className="c-props-table__group-heading" colspan="3" textAlign="left">For use in Button and Input</Th>
+                        <Th scope="rowgroup" className="c-props-table__group-heading" colspan="3" textAlign="left">For use in <a href="/#/button/">Button</a> or <a href="/#/input/">Input</a></Th>
                     </tr>
                     <tr>
                         <Td verticalAlign="middle"><CaretIcon size="32" className="cmds-g-block" /></Td>
                         <Td verticalAlign="middle"><code className="c-props__name">CaretIcon</code></Td>
-                        <Td verticalAlign="middle">Interactive indicator that more content can be seen. Used in <a href="/#/button/">Button</a>.</Td>
+                        <Td verticalAlign="middle">Used on a button to indicate that more content can be seen.</Td>
                     </tr>
                     <tr>
                         <Td verticalAlign="middle"><CloseIcon size="32" className="cmds-g-block" /></Td>
                         <Td verticalAlign="middle"><code className="c-props__name">CloseIcon</code></Td>
-                        <Td verticalAlign="middle">Used on a button to close Modals or dismiss feedback indicators such as Banner and Toast.</Td>
+                        <Td verticalAlign="middle">Used on a button to close <a href="/#/modal/">Modals</a> or dismiss feedback indicators such as <a href="/#/banner/">Banner</a> and <a href="/#/toast/">Toast</a>.</Td>
                     </tr>
                     <tr>
                         <Td verticalAlign="middle"><DownloadIcon size="32" className="cmds-g-block" /></Td>
@@ -102,9 +103,14 @@ const IconVarieties = () => (
                         <Td verticalAlign="middle">Used on a button for an action to download a file or document.</Td>
                     </tr>
                     <tr>
+                        <Td verticalAlign="middle"><OverflowIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">OverflowIcon</code></Td>
+                        <Td verticalAlign="middle">Used on a button to indicate overflowing content such as in <a href="/#/overflow-menu/">Overflow menu</a>.</Td>
+                    </tr>
+                    <tr>
                         <Td verticalAlign="middle"><SearchIcon size="32" className="cmds-g-block" /></Td>
                         <Td verticalAlign="middle"><code className="c-props__name">SearchIcon</code></Td>
-                        <Td verticalAlign="middle">Used in <a href="/#/input/">Input</a> to indicate that it is for the purpose of search. Can also be used in a <a href="/#/button/">Button</a>.</Td>
+                        <Td verticalAlign="middle">Used in Input to indicate that it is for the purpose of search. Can also be used in a Button.</Td>
                     </tr>
                 </tbody>
                 <tbody>
@@ -129,7 +135,7 @@ const IconVarieties = () => (
                 </tbody>
                 <tbody>
                     <tr>
-                        <Th scope="rowgroup" className="c-props-table__group-heading" colspan="3" textAlign="left">Banner icons</Th>
+                        <Th scope="rowgroup" className="c-props-table__group-heading" colspan="3" textAlign="left"><a href="/#/banner/">Banner</a> icons</Th>
                     </tr>
                     <tr>
                         <Td verticalAlign="middle"><CautionIcon size="32" className="cmds-g-block" /></Td>
