@@ -32,7 +32,8 @@
     width: em(24);
 }
 
-.cmds-spinner--large .cmds-spinner__indicator {
+.cmds-spinner--large .cmds-spinner__indicator,
+.cmds-spinner--full .cmds-spinner__indicator {
     font-size: em($cmds-g-font-size-4x-large);
 }
 
