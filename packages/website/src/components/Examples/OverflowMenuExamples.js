@@ -1,12 +1,12 @@
 import React from 'react';
 import {OverflowMenu, Item} from '@cmds/overflow-menu';
 import {Button} from '@cmds/button';
-import {CaretIcon} from '@cmds/icon';
+import {OverflowIcon} from '@cmds/icon';
 import {CodeBlock} from '~components/CodeBlock';
 
 const OverflowMenuExamples = () => (
     <React.Fragment>
-        <p>Click on the carets to show the OverflowMenu.</p>
+        <p>Click on the overflow icons to show the OverflowMenu.</p>
         <div className="cmds-grid">
             <div className="cmds-grid-3">
                 <OverflowMenu
@@ -15,7 +15,7 @@ const OverflowMenuExamples = () => (
                         document.querySelector('#result-1').innerHTML = selected;
                     }}
                     position="bottom-left"
-                    trigger={<Button appearance="none" isIconOnly={true}><CaretIcon size="32" /></Button>}
+                    trigger={<Button appearance="none" isIconOnly={true}><OverflowIcon size="16" /></Button>}
                 >
                     <Item>Duplicate</Item>
                     <Item>Delete</Item>
@@ -29,7 +29,7 @@ const OverflowMenuExamples = () => (
                         document.querySelector('#result-2').innerHTML = selected;
                     }}
                     position="bottom-right"
-                    trigger={<Button appearance="none" isIconOnly={true}><CaretIcon size="32" /></Button>}
+                    trigger={<Button appearance="none" isIconOnly={true}><OverflowIcon size="16" /></Button>}
                 >
                     <Item>Coffee</Item>
                     <Item>Donuts</Item>
@@ -48,7 +48,7 @@ const OverflowMenuExamples = () => (
         document.querySelector('#result-1').innerHTML = selected;
     }}
     position="bottom-left"
-    trigger={<Button appearance="none" isIconOnly={true}><CaretIcon size="32" /></Button>}
+    trigger={<Button appearance="none" isIconOnly={true}><OverflowIcon size="16" /></Button>}
 >
     <Item>Duplicate</Item>
     <Item>Delete</Item>
@@ -60,7 +60,7 @@ const OverflowMenuExamples = () => (
         document.querySelector('#result-2').innerHTML = selected;
     }}
     position="bottom-right"
-    trigger={<Button appearance="none" isIconOnly={true}><CaretIcon size="32" /></Button>}
+    trigger={<Button appearance="none" isIconOnly={true}><OverflowIcon size="16" /></Button>}
 >
     <Item>Coffee</Item>
     <Item>Donuts</Item>

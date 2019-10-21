@@ -192,6 +192,7 @@ import {
     CloseIcon,
     DownloadIcon,
     InfoIcon,
+    OverflowIcon,
     RemoveIcon,
     SearchIcon,
     TickIcon
@@ -207,6 +208,7 @@ import {
 <CloseIcon size="32" />
 <DownloadIcon size="32" />
 <InfoIcon size="32" />
+<OverflowIcon size="32" />
 <RemoveIcon size="32" />
 <SearchIcon size="32" />
 <TickIcon isActive={true} size="32" />`}

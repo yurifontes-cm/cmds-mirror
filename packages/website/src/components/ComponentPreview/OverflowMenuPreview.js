@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {OverflowMenu, Item} from '@cmds/overflow-menu';
 import {Button} from '@cmds/button';
-import {CaretIcon} from '@cmds/icon';
+import {OverflowIcon} from '@cmds/icon';
 
 const OverflowMenuPreview = () => (
     <React.Fragment>
@@ -13,7 +13,7 @@ const OverflowMenuPreview = () => (
                     document.querySelector('#result-2').innerHTML = selected;
                 }}
                 position="bottom-left"
-                trigger={<Button appearance="none" isIconOnly={true}><CaretIcon size="32" /></Button>}
+                trigger={<Button appearance="none" isIconOnly={true}><OverflowIcon size="16" /></Button>}
             >
                 <Item>Coffee</Item>
                 <Item>Donuts</Item>
