@@ -1,6 +1,6 @@
 import React, {PureComponent} from 'react';
-import {CodeBlock} from '../CodeBlock';
 import {Spacing} from '@cmds/spacing';
+import {Table, Th, Td} from '@cmds/table';
 
 class Layering extends PureComponent {
     constructor(props) {
@@ -60,24 +60,52 @@ class Layering extends PureComponent {
                         </a>{' '}
                         for more detail).
                     </p>
-                    <p>
-                        This property should only be specified if an element needs a higher stacking order to be visible
-                        on top of other elements, and the variable corresponding to the smallest possible value should
-                        be chosen.
-                    </p>
-                    <CodeBlock language="css">{`$cmds-g-layer-underneath: -1;
-$cmds-g-layer-0: 0;
-$cmds-g-layer-1: 1;
-$cmds-g-layer-2: 2;
-$cmds-g-layer-3: 3;
-$cmds-g-layer-4: 4;
-$cmds-g-layer-5: 5;
-$cmds-g-layer-6: 6;
-$cmds-g-layer-7: 7;
-$cmds-g-layer-8: 8;
-$cmds-g-layer-9: 9;
-$cmds-g-layer-10: 10;`}
-                    </CodeBlock>
+                    <Spacing outsideSize="base">
+                        <p>
+                            This property should only be specified if an element needs a higher stacking order to be visible
+                            on top of other elements, and the variable corresponding to type of element should be chosen.
+                        </p>
+                    </Spacing>
+                    <Table className="c-props-table">
+                        <thead>
+                            <Th width="50%" textAlign="left">Variable</Th>
+                            <Th textAlign="left">Examples of usage</Th>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-underneath</code></th>
+                                <Td>element needs to appear below the base level of the page</Td>
+                            </tr>
+                            <tr>
+                                <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-loader</code></th>
+                                <Td>spinner, component-level progress, skeleton loader</Td>
+                            </tr>
+                            <tr>
+                                <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-sticky</code></th>
+                                <Td>sticky header</Td>
+                            </tr>
+                            <tr>
+                                <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-popover</code></th>
+                                <Td>tooltip</Td>
+                            </tr>
+                            <tr>
+                                <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-context-menu</code></th>
+                                <Td>overflow menu, datepicker, colorpicker, typeahead’s option list</Td>
+                            </tr>
+                            <tr>
+                                <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-page-progress</code></th>
+                                <Td>page-level progress</Td>
+                            </tr>
+                            <tr>
+                                <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-overlay</code></th>
+                                <Td>modal</Td>
+                            </tr>
+                            <tr>
+                                <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-notification</code></th>
+                                <Td>intrusive notifications, e.g. toast</Td>
+                            </tr>
+                        </tbody>
+                    </Table>
                 </div>
             </div>
         );
