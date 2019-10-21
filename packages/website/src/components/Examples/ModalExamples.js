@@ -12,6 +12,7 @@ class ModalExamples extends PureComponent {
             active: {
                 standardModal: false,
                 extendedModal: false,
+                takeoverModal: false,
             },
         };
     }
@@ -36,6 +37,7 @@ class ModalExamples extends PureComponent {
                 active: {
                     standardModal: false,
                     extendedModal: false,
+                    takeOverModal: false,
                 },
             };
         });
@@ -44,7 +46,7 @@ class ModalExamples extends PureComponent {
     render() {
         const {active} = this.state;
 
-        const {standardModal, extendedModal} = active;
+        const {standardModal, extendedModal, takeoverModal} = active;
 
         const actions = [
             {appearance: 'primary', text: 'Take me back', onClick: this.onClose},
@@ -55,30 +57,38 @@ class ModalExamples extends PureComponent {
             {appearance: 'link', text: 'skip', onClick: this.secondaryAction},
         ];
 
+        const takeoverActions = [{appearance: 'primary', text: 'Take me back', onClick: this.onClose}];
+
         return (
             <React.Fragment>
                 <Spacing childrenSize="large">
-                    <p>Click the buttons to view the Modal component. The actions inside the Modal can be adjusted as necessary.</p>
+                    <p>
+                        Click the buttons to view the Modal component. The actions inside the Modal can be adjusted as
+                        necessary.
+                    </p>
                     <div className="cmds-grid">
-                        <div className="cmds-grid-3">
-                        <Spacing childrenSize="small">
-                            <div>
-                                <Button onClick={this.openModal('standardModal')}>Open modal dialog</Button>
-                                {standardModal && (
-                                    <Modal
-                                        id="standard"
-                                        actions={actions}
-                                        heading="Are you sure you want to skip?"
-                                        onClose={this.onClose}
-                                        width="665">
-                                        <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
-                                    </Modal>
-                                )}
-                            </div>
-                            <p className="doc-small-text">Default</p>
-                        </Spacing>
+                        <div className="cmds-grid-2">
+                            <Spacing childrenSize="small">
+                                <div>
+                                    <Button onClick={this.openModal('standardModal')}>Open modal dialog</Button>
+                                    {standardModal && (
+                                        <Modal
+                                            id="standard"
+                                            actions={actions}
+                                            heading="Are you sure you want to skip?"
+                                            onClose={this.onClose}
+                                            width="666">
+                                            <p>
+                                                Completing these actions will help you to get a good start, and get the
+                                                most out of Campaign Monitor.
+                                            </p>
+                                        </Modal>
+                                    )}
+                                </div>
+                                <p className="doc-small-text">Default</p>
+                            </Spacing>
                         </div>
-                        <div className="cmds-grid-3">
+                        <div className="cmds-grid-2">
                             <Spacing childrenSize="small">
                                 <div>
                                     <Button onClick={this.openModal('extendedModal')}>Open modal dialog</Button>
@@ -88,17 +98,42 @@ class ModalExamples extends PureComponent {
                                             actions={extendedActions}
                                             heading="Are you sure you want to skip?"
                                             onClose={this.onClose}
-                                            width="665">
-                                            <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                                            width="666">
+                                            <p>
+                                                Completing these actions will help you to get a good start, and get the
+                                                most out of Campaign Monitor.
+                                            </p>
                                         </Modal>
                                     )}
                                 </div>
                                 <p className="doc-small-text">Extended actions</p>
                             </Spacing>
                         </div>
+                        <div className="cmds-grid-2">
+                            <Spacing childrenSize="small">
+                                <div>
+                                    <Button onClick={this.openModal('takeoverModal')}>Open modal dialog</Button>
+                                    {takeoverModal && (
+                                        <Modal
+                                            appearance="takeover"
+                                            id="takeover"
+                                            actions={extendedActions}
+                                            heading="Are you sure you want to skip?"
+                                            onClose={this.onClose}
+                                            width="666">
+                                            <p>
+                                                Completing these actions will help you to get a good start, and get the
+                                                most out of Campaign Monitor.
+                                            </p>
+                                        </Modal>
+                                    )}
+                                </div>
+                                <p className="doc-small-text">Takeover</p>
+                            </Spacing>
+                        </div>
                     </div>
                     <CodeBlock>
-{`<Button onClick={this.onClose}>Open modal dialog</Button>
+                        {`<Button onClick={this.onClose}>Open modal dialog</Button>
 {this.state.isActive && (
     <Modal
         id="standard"
