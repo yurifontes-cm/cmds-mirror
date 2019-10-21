@@ -20,7 +20,6 @@ class SpinnerExamples extends PureComponent {
         return (
             <React.Fragment>
                 <Spacing childrenSize="large">
-                    <p>The Spinner is small by default. It can be aligned to the center, which is currently the only alignment configuration available.</p>
                     <div className="cmds-grid">
                         <div className="cmds-grid-3">
                             <div style={{minHeight: '5rem'}}>
@@ -30,21 +29,28 @@ class SpinnerExamples extends PureComponent {
                         </div>
                         <div className="cmds-grid-3">
                             <div style={{minHeight: '5rem'}}>
-                                <Spinner
-                                    align="center"
-                                    size="large"
-                                />
+                                <Spinner size="large" />
                             </div>
-                            <p className="doc-small-text">Large size, centered</p>
+                            <p className="doc-small-text">Large size</p>
                         </div>
+                    </div>
+                    <div>
+                        <Spacing outsideSize="small">
+                            <div style={{backgroundColor: '#cae1fc', height: '20rem', width: '100%', position: 'relative'}}>
+                                <Spinner size="full" />
+                            </div>
+                        </Spacing>
+                        <p className="doc-small-text">Full size (apply height, width and positioning to parent)</p>
                     </div>
                     <CodeBlock>
 {`<Spinner />
 
-<Spinner
-    align="center"
-    size="large"
-/>`}
+<Spinner size="large" />
+
+/** Use a CSS class; inline style only for this example */
+<div style={{backgroundColor: '#cae1fc', height: '20rem', width: '100%', position: 'relative'}}>
+    <Spinner size="full">
+</div>`}
                     </CodeBlock>
                 </Spacing>
             </React.Fragment>
