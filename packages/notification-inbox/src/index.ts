@@ -1,1 +1,0 @@
-export { NotificationInbox } from './NotificationInbox';

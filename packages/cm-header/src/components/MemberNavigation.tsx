@@ -4,7 +4,7 @@ import {ReactToggleActive} from '@cm-utils/react-toggle-active';
 import {ReactKeyControls} from '@cm-utils/react-key-controls';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {AvatarMenu} from './AvatarMenu';
-
+import {NotificationInbox} from './NotificationInbox';
 import {MemberMenu} from './MemberMenu';
 import {I18N, ACCOUNT_TYPES} from '../CmHeader.constants';
 import {Pill} from './Pill';
@@ -28,7 +28,6 @@ interface Props {
 }
 
 class MemberNavigation extends PureComponent<Props> {
-
     render() {
         const {active, accountType, billingPlanSelected, billingPlanSource, email, name, permissions} = this.props;
 
@@ -50,6 +49,9 @@ class MemberNavigation extends PureComponent<Props> {
                         target="_blank">
                         {I18N.HELP}
                     </a>
+                </li>
+                <li>
+                    <NotificationInbox />
                 </li>
                 <li>
                     <ReactToggleActive>
@@ -75,7 +77,11 @@ class MemberNavigation extends PureComponent<Props> {
                                                     escape: toggleActive(),
                                                 }}>
                                                 <div>
-                                                    <MemberMenu accountType={accountType} active={active} permissions={permissions} />
+                                                    <MemberMenu
+                                                        accountType={accountType}
+                                                        active={active}
+                                                        permissions={permissions}
+                                                    />
                                                 </div>
                                             </ReactKeyControls>
                                         </ReactClickOutside>
