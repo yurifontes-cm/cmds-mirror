@@ -6,7 +6,7 @@
 .cmds-notification-inbox {
     margin-left: 0;
     margin-right: rem(12);
-    padding-left: 0;
+    padding-left: rem(4);
     padding-right: rem(12);
     top: 0;
     position: relative;
@@ -43,13 +43,13 @@
     align-items: center;
     background-color: #d63838;
     border-radius: 50%;
-    color: #fff;
+    color: $cmds-g-color-white;
     display: flex;
     font-size: rem(10);
     height: rem(12);
     justify-content: center;
     position: absolute;
-    right: rem(-4);
+    right: rem(7);
     top: rem(-4);
     width: rem(12);
     z-index: $cmds-g-layer-1;
@@ -57,6 +57,7 @@
 
 .cmds-notification-inbox__btn {
     border: 0;
+    outline: none;
 }
 
 .cmds-notification-inbox__message-box {
@@ -68,9 +69,9 @@
     left: auto;
     margin-top: rem(16);
     position: absolute;
-    right: rem(-29);
+    right: rem(-17);
     text-shadow: none;
-    top: 100%;
+    top: rem(16);
     width: rem(480);
     z-index: $cmds-g-layer-2;
 }
@@ -173,7 +174,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #fff;
+    background-color: $cmds-g-color-white;
     height: rem(2);
 }
 

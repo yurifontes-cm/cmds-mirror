@@ -5,7 +5,7 @@ import {SiteNavigation} from './SiteNavigation';
 import {MemberNavigation} from './MemberNavigation';
 import {SiteNavigationPanel} from './SiteNavigationPanel';
 
-import {ActivePage, Permissions} from '../CmHeader.types';
+import {ActivePage, Permissions, Notification} from '../CmHeader.types';
 
 interface DirectHeaderProps {
     active: ActivePage;
@@ -16,6 +16,7 @@ interface DirectHeaderProps {
     billingPlanSource: string;
     email: string;
     name: string;
+    notifications: Notification[];
 }
 
 const DirectHeader = ({
@@ -26,6 +27,7 @@ const DirectHeader = ({
     billingPlanSource,
     email,
     name,
+    notifications,
     hasErrors,
 }: DirectHeaderProps) => (
     <header
@@ -53,6 +55,7 @@ const DirectHeader = ({
                     billingPlanSource={billingPlanSource}
                     email={email}
                     name={name}
+                    notifications={notifications}
                     permissions={permissions}
                 />
             </nav>

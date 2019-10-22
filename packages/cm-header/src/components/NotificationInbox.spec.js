@@ -16,7 +16,15 @@ describe('NotificationInbox', () => {
     });
 
     describe('new notifications', () => {
-        const wrapper = mount(<NotificationInbox newNotificationCount={2} />);
+        const wrapper = mount(
+            <NotificationInbox
+                notifications={[
+                    {title: '', message: '', timestamp: '', read: false, seen: false},
+                    {title: '', message: '', timestamp: '', read: false, seen: false},
+                    {title: '', message: '', timestamp: '', read: false, seen: true},
+                ]}
+            />
+        );
 
         it('shows count from new notifications', () => {
             expect(wrapper.find('.cmds-notification-inbox__count').text()).toEqual('2');
@@ -29,9 +37,13 @@ describe('NotificationInbox', () => {
 
     describe('notification box has opened', () => {
         it('should hide notification count', () => {
-            const wrapper = mount(<NotificationInbox newNotificationCount={2} />);
+            const wrapper = mount(
+                <NotificationInbox
+                    notifications={[{title: '', message: '', timestamp: '', read: false, seen: false}]}
+                />
+            );
 
-            expect(wrapper.find('.cmds-notification-inbox__count').text()).toEqual('2');
+            expect(wrapper.find('.cmds-notification-inbox__count').text()).toEqual('1');
 
             wrapper.setState({
                 isInboxVisible: true,

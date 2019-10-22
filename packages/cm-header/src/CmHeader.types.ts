@@ -11,11 +11,22 @@ export type Client = {
     name: string;
 };
 
+export type Notification = {
+    title: string;
+    message: string;
+    timestamp: string;
+    read: boolean;
+    seen: boolean;
+    link: string;
+    linkText: string;
+};
+
 export type Permissions = {
     automation: boolean;
     campaigns: boolean;
     insights: boolean;
     integrations: boolean;
+    notificationCenter: boolean;
     overview: boolean;
     subscribers: boolean;
     setupguide: boolean;
@@ -39,6 +50,7 @@ export interface CmHeaderProps {
     clients: Client[];
     logoUrl: string;
     name: string;
+    notifications: Notification[];
     permissions: Permissions;
     siteName: string;
     theme: 'purple' | 'blue';

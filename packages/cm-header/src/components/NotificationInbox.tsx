@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import {Notification} from '../CmHeader.types';
 import './NotificationInbox.scss';
 
 interface NotificationInboxProps {
@@ -15,16 +16,6 @@ interface NotificationInboxState {
     isInboxVisible: boolean;
     hasOpened: boolean;
 }
-
-type Notification = {
-    title: string;
-    message: string;
-    timestamp: string;
-    read: boolean;
-    seen: boolean;
-    link: string;
-    linkText: string;
-};
 
 class NotificationInbox extends PureComponent<NotificationInboxProps, NotificationInboxState> {
     static propTypes = {
@@ -75,12 +66,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
 
         return (
             <ReactClickOutside id="notification-inbox" callback={this.onClickOutside}>
-                <div
-                    className={classNames(
-                        'cmds-notification-inbox',
-                        'cmds-header__member-link',
-                        unseenNotifications && 'has-notification'
-                    )}>
+                <div className={classNames('cmds-notification-inbox', unseenNotifications && 'has-notification')}>
                     {unseenNotifications && (
                         <div className="cmds-notification-inbox__count">
                             {notifications.filter((x) => !x.seen).length}

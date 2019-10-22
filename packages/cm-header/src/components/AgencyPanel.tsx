@@ -4,7 +4,7 @@ import {ACCOUNT_TYPES, AGENCY_ADMIN_PAGES} from '../CmHeader.constants';
 import {AgencyAdminNavigation} from './AgencyAdminNavigation';
 import {AgencyClientNavigation} from './AgencyClientNavigation';
 import {MemberNavigation} from './MemberNavigation';
-import {ActivePage, Client, AccountType, Permissions} from '../CmHeader.types';
+import {ActivePage, Client, AccountType, Permissions, Notification} from '../CmHeader.types';
 import './agency-panel.scss';
 
 const appendHashToHex = (color: string): string => (color.startsWith('#') ? color : `#${color}`);
@@ -23,6 +23,7 @@ interface AgencyPanelProps {
     clientName: string;
     clientId: string;
     permissions: Permissions;
+    notifications: Notification[];
 }
 
 const AgencyPanel = ({
@@ -34,6 +35,7 @@ const AgencyPanel = ({
     isAgencyAdmin,
     name,
     clientId,
+    notifications,
     ...props
 }: AgencyPanelProps) => {
     const hexBackground = appendHashToHex(backgroundColor);
@@ -73,6 +75,7 @@ const AgencyPanel = ({
                             active={active}
                             email={email}
                             name={name}
+                            notifications={notifications}
                         />
                     </nav>
                 </div>
