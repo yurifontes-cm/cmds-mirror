@@ -97,14 +97,18 @@
     display: flex;
     justify-content: space-around;
     padding: rem(33) rem(32);
+    cursor: pointer;
     text-decoration: none;
     transition: background-color 0.3s ease-in-out;
 }
 
 .cmds-notification-inbox__message-link {
+    color: #19a9e5;
     display: block;
     font-size: rem(14);
     margin: rem(24) 0;
+    outline: 0;
+    text-decoration: underline;
 }
 
 .cmds-notification-inbox__message-time {

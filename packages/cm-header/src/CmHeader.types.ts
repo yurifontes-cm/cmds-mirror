@@ -14,10 +14,10 @@ export type Client = {
 export type Notification = {
     title: string;
     message: string;
+    notificationType: number;
     timestamp: string;
     read: boolean;
     seen: boolean;
-    link: string;
     linkText: string;
 };
 

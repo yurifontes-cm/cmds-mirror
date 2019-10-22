@@ -8,8 +8,9 @@ import './NotificationInbox.scss';
 
 interface NotificationInboxProps {
     notifications: Notification[];
-    seeNotifications: () => void;
+    seeNotifications: (unseenNotifications: Notification[]) => void;
     markAllAsRead: () => void;
+    actionOnNotification: (notificationType: number) => void;
 }
 
 interface NotificationInboxState {
@@ -25,12 +26,15 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
         seeNotifications: PropTypes.func,
         /** Callback for when 'mark all as read' is clicked */
         markAllAsRead: PropTypes.func,
+        /** Callback for when an individual notification is clicked */
+        actionOnNotification: PropTypes.func,
     };
 
     static defaultProps = {
         notifications: [],
-        seeNotifications: () => {},
+        seeNotifications: (unseenNotifications: Notification[]) => {},
         markAllAsRead: () => {},
+        actionOnNotification: (notificationType: number) => {},
     };
 
     constructor(props: NotificationInboxProps) {
@@ -43,8 +47,10 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
     }
 
     onNotificationButtonClick = () => {
+        const {notifications, seeNotifications} = this.props;
+
         if (!this.state.hasOpened) {
-            this.props.seeNotifications();
+            seeNotifications(notifications.filter((x) => !x.seen));
         }
 
         this.setState({
@@ -60,7 +66,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
     };
 
     render() {
-        const {notifications, markAllAsRead} = this.props;
+        const {notifications, markAllAsRead, actionOnNotification} = this.props;
         const {isInboxVisible, hasOpened} = this.state;
         const unseenNotifications = !notifications.every((x) => x.seen) && !hasOpened;
 
@@ -104,11 +110,11 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                         </div>
                                     ) : (
                                         notifications.map(
-                                            ({link, linkText, title, message, timestamp, read}, index) => (
-                                                <a
+                                            ({linkText, title, message, timestamp, read, notificationType}, index) => (
+                                                <div
                                                     className="cmds-notification-inbox__message cmds-drop-down-menu__link  qa-notification-inbox-link"
-                                                    href={link}
-                                                    key={`notification-center-notifications-${index}`}>
+                                                    key={`notification-center-notifications-${index}`}
+                                                    onClick={() => actionOnNotification(notificationType)}>
                                                     <div>
                                                         <h2>{title}</h2>
                                                         <p>{message}</p>
@@ -127,7 +133,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                                     {!read && (
                                                         <span className="cmds-notification-inbox__message-dot"></span>
                                                     )}
-                                                </a>
+                                                </div>
                                             )
                                         )
                                     )}

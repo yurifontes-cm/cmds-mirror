@@ -33,9 +33,9 @@ export type Notification = {
     title: string;
     message: string;
     timestamp: string;
+    notificationType: number;
     read: boolean;
     seen: boolean;
-    link: string;
     linkText: string;
 };
 
