@@ -13,4 +13,5 @@ export {OverflowIcon} from './OverflowIcon';
 export {RemoveIcon} from './RemoveIcon';
 export {ResetIcon} from './ResetIcon';
 export {SearchIcon} from './SearchIcon';
+export {StarIcon} from './StarIcon';
 export {TickIcon} from './TickIcon';

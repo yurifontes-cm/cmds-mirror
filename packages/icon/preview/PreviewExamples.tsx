@@ -15,6 +15,7 @@ import {
     RemoveIcon,
     ResetIcon,
     SearchIcon,
+    StarIcon,
     TickIcon
 } from '../src';
 
@@ -559,6 +560,43 @@ const examples = [
                     <div style={sizeStyle}>64</div>
                     <div>
                         <OverflowIcon size="64" />
+                    </div>
+                </div>
+            </div>
+        )
+    },
+    {
+        name: 'Star icon',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <StarIcon size="8" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <StarIcon size="16" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <StarIcon size="24" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <StarIcon size="32" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <StarIcon size="64" />
                     </div>
                 </div>
             </div>

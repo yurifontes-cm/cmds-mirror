@@ -1,3 +1,6 @@
+#### 5.2.0 (23 Oct 2019)
+* Add: `StarIcon`.
+
 #### 5.1.0 (21 Oct 2019)
 * Add: `OverflowIcon`.
 
