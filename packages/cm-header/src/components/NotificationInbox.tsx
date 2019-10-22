@@ -103,30 +103,33 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                             <p>Notifications for your account will appear here.</p>
                                         </div>
                                     ) : (
-                                        notifications.map(({link, linkText, title, message, timestamp, read}) => (
-                                            <a
-                                                className="cmds-notification-inbox__message cmds-drop-down-menu__link  qa-notification-inbox-link"
-                                                href={link}>
-                                                <div>
-                                                    <h2>{title}</h2>
-                                                    <p>{message}</p>
-                                                    {linkText && (
-                                                        <Button
-                                                            id={linkText.replace(' ', '-').toLowerCase()}
-                                                            className="cmds-notification-inbox__message-link"
-                                                            appearance="link">
-                                                            {linkText}
-                                                        </Button>
+                                        notifications.map(
+                                            ({link, linkText, title, message, timestamp, read}, index) => (
+                                                <a
+                                                    className="cmds-notification-inbox__message cmds-drop-down-menu__link  qa-notification-inbox-link"
+                                                    href={link}
+                                                    key={`notification-center-notifications-${index}`}>
+                                                    <div>
+                                                        <h2>{title}</h2>
+                                                        <p>{message}</p>
+                                                        {linkText && (
+                                                            <Button
+                                                                id={linkText.replace(' ', '-').toLowerCase()}
+                                                                className="cmds-notification-inbox__message-link"
+                                                                appearance="link">
+                                                                {linkText}
+                                                            </Button>
+                                                        )}
+                                                        <span className="cmds-notification-inbox__message-time">
+                                                            {timestamp}
+                                                        </span>
+                                                    </div>
+                                                    {!read && (
+                                                        <span className="cmds-notification-inbox__message-dot"></span>
                                                     )}
-                                                    <span className="cmds-notification-inbox__message-time">
-                                                        {timestamp}
-                                                    </span>
-                                                </div>
-                                                {!read && (
-                                                    <span className="cmds-notification-inbox__message-dot"></span>
-                                                )}
-                                            </a>
-                                        ))
+                                                </a>
+                                            )
+                                        )
                                     )}
                                 </li>
                             </ul>
