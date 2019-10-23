@@ -1,3 +1,6 @@
+#### 4.0.0 (23 Oct 2019)
+* Change: Update visual appearance of component.
+
 #### 3.0.4 (18 Jan 2019)
 * Change: th font-size to 14px to align with sketch design
 
