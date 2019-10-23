@@ -1,4 +1,4 @@
-#### 7.2.1 (23 Oct 2019)
+#### 7.2.2 (23 Oct 2019)
 * Fix: Add defensive styling for monolith (rem to px)
 
 #### 7.2.0 (23 Oct 2019)
