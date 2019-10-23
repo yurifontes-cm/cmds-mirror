@@ -142,7 +142,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                                         </span>
                                                     </div>
                                                     {!read && (
-                                                        <span className="cmds-notification-inbox__message-dot"></span>
+                                                        <span className="cmds-notification-inbox__message-dot" />
                                                     )}
                                                 </div>
                                             )
@@ -154,7 +154,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                 <svg className="cmds-notification-inbox-arrow__svg">
                                     <polygon points="6 0 12 6 0 6" />
                                 </svg>
-                                <span className="cmds-notification-inbox-arrow__svg-overlap"></span>
+                                <span className="cmds-notification-inbox-arrow__svg-overlap" />
                             </span>
                         </div>
                     )}
