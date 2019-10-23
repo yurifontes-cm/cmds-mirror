@@ -245,6 +245,7 @@ const CmHeaderExamples = () => {
             overview: true,
             subscribers: true,
             transactional: true,
+            // needs to be feature flagged at the moment
             notificationCenter: true,
         },
         siteName: 'Campaign Monitor',
@@ -266,25 +267,26 @@ const CmHeaderExamples = () => {
                             logoUrl: '',
                             name: 'Chris',
                             notifications: [
-                                    {
-                                        title: 'Protect your subscribers’ data',
-                                        message: 'Enable two-step verification to add a second layer of protection to your account.',
-                                        linkText: 'Set up now',
-                                        link: '',
-                                        read: false,
-                                        seen: false,
-                                        timestamp: '2 hours ago',
-                                    },
-                                    {
-                                        title: 'Authenticate your domain now!',
-                                        message:
-                                            'Idk some text telling you why you should authenticate your domain now for better sending or something',
-                                        link: '',
-                                        read: false,
-                                        seen: false,
-                                        timestamp: '56 hours ago',
-                                    },
-                                ],
+                                {
+                                    title: 'Protect your subscribers’ data',
+                                    message:
+                                        'Enable two-step verification to add a second layer of protection to your account.',
+                                    linkText: 'Set up now',
+                                    link: '',
+                                    read: false,
+                                    seen: false,
+                                    timestamp: '2 hours ago',
+                                },
+                                {
+                                    title: 'Authenticate your domain now!',
+                                    message:
+                                        'Idk some text telling you why you should authenticate your domain now for better sending or something',
+                                    link: '',
+                                    read: false,
+                                    seen: false,
+                                    timestamp: '56 hours ago',
+                                },
+                            ],
                             permissions: {
                                 admin: true,
                                 setupguide: true,
@@ -321,8 +323,29 @@ const CmHeaderExamples = () => {
             overview: true,
             subscribers: true,
             transactional: true,
+            // needs to be feature flagged at the moment
             notificationCenter: true,
         },
+        notifications: [
+            {
+                title: 'Protect your subscribers’ data',
+                message: 'Enable two-step verification to add a second layer of protection to your account.',
+                linkText: 'Set up now',
+                link: '',
+                read: false,
+                seen: false,
+                timestamp: '2 hours ago',
+            },
+            {
+                title: 'Authenticate your domain now!',
+                message:
+                    'Idk some text telling you why you should authenticate your domain now for better sending or something',
+                link: '',
+                read: false,
+                seen: false,
+                timestamp: '56 hours ago',
+            },
+        ],
         siteName: 'Campaign Monitor',
     }}
 />`}
@@ -382,6 +405,7 @@ const CmHeaderExamples = () => {
             overview: true,
             subscribers: true,
             transactional: true,
+            // needs to be feature flagged at the moment
             notificationCenter: true,
         },
         siteName: 'Chris Wright design',
