@@ -1,3 +1,6 @@
+#### 2.0.1 (23 Oct 2019)
+-   Fix: Reduce spacing from siblig margin to 1rem
+
 #### 2.0.0 (2 Oct 2019)
 -   Update: Add margin to sibling Choices.
 
