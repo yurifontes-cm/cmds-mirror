@@ -16,6 +16,7 @@ export type Notification = {
     message: string;
     notificationType: number;
     timestamp: string;
+    timestampUtc: string;
     read: boolean;
     seen: boolean;
     linkText: string;

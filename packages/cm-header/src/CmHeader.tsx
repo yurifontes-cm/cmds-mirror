@@ -33,6 +33,7 @@ export type Notification = {
     title: string;
     message: string;
     timestamp: string;
+    timestampUtc: string;
     notificationType: number;
     read: boolean;
     seen: boolean;

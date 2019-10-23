@@ -110,7 +110,18 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                         </div>
                                     ) : (
                                         notifications.map(
-                                            ({linkText, title, message, timestamp, read, notificationType}, index) => (
+                                            (
+                                                {
+                                                    linkText,
+                                                    title,
+                                                    message,
+                                                    timestamp,
+                                                    timestampUtc,
+                                                    read,
+                                                    notificationType,
+                                                },
+                                                index
+                                            ) => (
                                                 <div
                                                     className="cmds-notification-inbox__message cmds-drop-down-menu__link  qa-notification-inbox-link"
                                                     key={`notification-center-notifications-${index}`}
@@ -127,7 +138,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                                             </Button>
                                                         )}
                                                         <span className="cmds-notification-inbox__message-time">
-                                                            {timestamp}
+                                                            <time dateTime={timestampUtc}>{timestamp}</time>
                                                         </span>
                                                     </div>
                                                     {!read && (
