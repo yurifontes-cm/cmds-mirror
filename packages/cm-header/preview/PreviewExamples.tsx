@@ -2,6 +2,7 @@ import React, {Component} from 'react';
 import './Preview.css';
 import '@cm-utils/react-preview-app/dist/component.css';
 import '@cmds/css-global/dist/cmds.css';
+import '@cmds/button/dist/component.css';
 import {CmHeader} from '../src';
 import '../src/CmHeader.scss';
 import {HeaderDataProvider} from '../src';
