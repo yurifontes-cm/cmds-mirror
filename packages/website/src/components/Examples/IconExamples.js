@@ -18,6 +18,7 @@ import {
     RemoveIcon,
     ResetIcon,
     SearchIcon,
+    StarIcon,
     TickIcon
 } from '@cmds/icon';
 
@@ -112,6 +113,11 @@ const IconVarieties = () => (
                         <Td verticalAlign="middle"><code className="c-props__name">SearchIcon</code></Td>
                         <Td verticalAlign="middle">Used in Input to indicate that it is for the purpose of search. Can also be used in a Button.</Td>
                     </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><StarIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">StarIcon</code></Td>
+                        <Td verticalAlign="middle">Used in a Button for purpose of starring/favouriting an item.</Td>
+                    </tr>
                 </tbody>
                 <tbody>
                     <tr>
@@ -195,6 +201,7 @@ import {
     OverflowIcon,
     RemoveIcon,
     SearchIcon,
+    StarIcon,
     TickIcon
 } from '@cmds/icon';
 
@@ -211,6 +218,7 @@ import {
 <OverflowIcon size="32" />
 <RemoveIcon size="32" />
 <SearchIcon size="32" />
+<StarIcon size="32" />
 <TickIcon isActive={true} size="32" />`}
             </CodeBlock>
         </Spacing>
