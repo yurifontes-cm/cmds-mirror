@@ -1,3 +1,6 @@
+#### 7.1.0 (23 Oct 2019)
+* Add: NotificationInbox as a component for new account notifications
+
 #### 7.0.7 (8 Oct 2019)
 * Fix: Add `z-index` to header.
 
