@@ -1,3 +1,6 @@
+#### 11.0.0 (23 Oct 2019)
+* Update: Color of `a` element.
+
 #### 10.4.0 (3 Sep 2019)
 * Add: Layout utilities
 * `.cmds-g-layout-vertical-center` - aligns vertically center (flex row)
