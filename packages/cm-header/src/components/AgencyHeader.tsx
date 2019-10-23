@@ -6,7 +6,7 @@ import {ACCOUNT_TYPES, AGENCY_ADMIN_PAGES} from '../CmHeader.constants';
 import {SiteNavigation} from './SiteNavigation';
 import {SiteNavigationPanel} from './SiteNavigationPanel';
 import {createAgencySiteNavigationSecondaryLinks} from '../CmHeader.paths';
-import {AccountType, ActivePage, Client, Permissions} from '../CmHeader.types';
+import {AccountType, ActivePage, Client, Permissions, Notification} from '../CmHeader.types';
 import './agency-header.scss';
 
 const isLightHeader = (backgroundColor: string) => {
@@ -32,6 +32,7 @@ interface AgencyHeaderProps {
     siteName: string;
     permissions: Permissions;
     name: string;
+    notifications: Notification[];
 }
 
 const AgencyHeader = ({
@@ -47,6 +48,7 @@ const AgencyHeader = ({
     siteName,
     permissions,
     name,
+    notifications,
 }: AgencyHeaderProps) => {
     const {chromeOptions, templates} = permissions;
 
@@ -76,6 +78,7 @@ const AgencyHeader = ({
                     permissions={permissions}
                     logoUrl={logoUrl}
                     name={name}
+                    notifications={notifications}
                     siteName={siteName}
                 />
             )}
@@ -88,36 +91,37 @@ const AgencyHeader = ({
                         permissions={permissions}
                     />
                     <nav aria-label="Sub navigation" className="qa-agency-secondary-links" role="navigation">
-                            <ul className="cmds-header__site-navigation-secondary">
-                                {createAgencySiteNavigationSecondaryLinks(clientId)
-                                    .filter((item) => {
+                        <ul className="cmds-header__site-navigation-secondary">
+                            {createAgencySiteNavigationSecondaryLinks(clientId)
+                                .filter((item) => {
+                                    const hasNoPermissionRequirement = item.permissions.length === 0;
 
-                                        const hasNoPermissionRequirement = item.permissions.length === 0;
-    
-                                        if (hasNoPermissionRequirement) {
-                                            return true;
-                                        }
+                                    if (hasNoPermissionRequirement) {
+                                        return true;
+                                    }
 
-                                        return permissions.admin || item.permissions.every(permission => permissions[permission] as boolean);
-
-                                    })
-                                    .map(({name: linkName, link, qaHook}, index) => {
-                                        return (
-                                            <li key={`agencySiteNavigation-${index}`}>
-                                                <a
-                                                    className={classNames({
-                                                        'cmds-header__site-navigation-secondary-link': true,
-                                                        'cmds-header__site-navigation-link--agency': true,
-                                                        [`qa-drop-down-menu-list-link-${qaHook || name}`]: true,
-                                                    })}
-                                                    href={link}>
-                                                    <span>{linkName}</span>
-                                                </a>
-                                            </li>
-                                        );
-                                    })}
-                            </ul>
-                        </nav>
+                                    return (
+                                        permissions.admin ||
+                                        item.permissions.every((permission) => permissions[permission] as boolean)
+                                    );
+                                })
+                                .map(({name: linkName, link, qaHook}, index) => {
+                                    return (
+                                        <li key={`agencySiteNavigation-${index}`}>
+                                            <a
+                                                className={classNames({
+                                                    'cmds-header__site-navigation-secondary-link': true,
+                                                    'cmds-header__site-navigation-link--agency': true,
+                                                    [`qa-drop-down-menu-list-link-${qaHook || name}`]: true,
+                                                })}
+                                                href={link}>
+                                                <span>{linkName}</span>
+                                            </a>
+                                        </li>
+                                    );
+                                })}
+                        </ul>
+                    </nav>
                 </SiteNavigationPanel>
             )}
         </header>

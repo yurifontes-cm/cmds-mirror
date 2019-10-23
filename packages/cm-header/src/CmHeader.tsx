@@ -29,11 +29,23 @@ export type Client = {
     name: string;
 };
 
+export type Notification = {
+    title: string;
+    message: string;
+    timestamp: string;
+    timestampUtc: string;
+    notificationType: number;
+    read: boolean;
+    seen: boolean;
+    linkText: string;
+};
+
 export type Permissions = {
     automation: boolean;
     campaigns: boolean;
     insights: boolean;
     integrations: boolean;
+    notificationCenter: boolean;
     overview: boolean;
     subscribers: boolean;
     setupguide: boolean;
@@ -57,12 +69,12 @@ export interface CmHeaderProps {
     clients: Client[];
     logoUrl: string;
     name: string;
+    notifications: Notification[];
     permissions: Permissions;
     siteName: string;
     theme: 'purple' | 'blue';
     hasErrors?: boolean;
 }
-
 
 const lowerCasePermissions = (permissions: Permissions) => {
     return Object.keys(permissions).reduce((acc, permissionKey: string) => {
@@ -86,6 +98,7 @@ const CmHeader = ({
     name = '',
     clientName,
     logoUrl,
+    notifications = [],
     permissions = {
         admin: false,
         automation: true,
@@ -98,6 +111,7 @@ const CmHeader = ({
         transactional: true,
         setupguide: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
+        notificationCenter: false,
     },
     siteName = 'Site',
     theme = 'purple',
@@ -122,6 +136,7 @@ const CmHeader = ({
         clients,
         email,
         name,
+        notifications,
         permissions: {
             ...normalizedPermissions,
             chromeOptions: lowerCaseChromeOptions,

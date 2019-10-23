@@ -4,12 +4,12 @@ import {ReactToggleActive} from '@cm-utils/react-toggle-active';
 import {ReactKeyControls} from '@cm-utils/react-key-controls';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {AvatarMenu} from './AvatarMenu';
-
+import {NotificationInbox} from './NotificationInbox';
 import {MemberMenu} from './MemberMenu';
 import {I18N, ACCOUNT_TYPES} from '../CmHeader.constants';
 import {Pill} from './Pill';
 import {GENERAL_LINKS} from '../CmHeader.paths';
-import {ActivePage, AccountType, Permissions} from '../CmHeader.types';
+import {ActivePage, AccountType, Permissions, Notification} from '../CmHeader.types';
 import './member-navigation.scss';
 
 const MEMBER_MENU_ID = {
@@ -24,13 +24,22 @@ interface Props {
     billingPlanSource?: string;
     email: string;
     name: string;
+    notifications: Notification[];
     permissions: Permissions;
 }
 
 class MemberNavigation extends PureComponent<Props> {
-
     render() {
-        const {active, accountType, billingPlanSelected, billingPlanSource, email, name, permissions} = this.props;
+        const {
+            active,
+            accountType,
+            billingPlanSelected,
+            billingPlanSource,
+            email,
+            name,
+            notifications,
+            permissions,
+        } = this.props;
 
         return (
             <ul className="cmds-header__member-navigation">
@@ -51,6 +60,11 @@ class MemberNavigation extends PureComponent<Props> {
                         {I18N.HELP}
                     </a>
                 </li>
+                {permissions.notificationcenter && (
+                    <li>
+                        <NotificationInbox notifications={notifications} />
+                    </li>
+                )}
                 <li>
                     <ReactToggleActive>
                         {({activeKey, toggleActive}) => {
@@ -75,7 +89,11 @@ class MemberNavigation extends PureComponent<Props> {
                                                     escape: toggleActive(),
                                                 }}>
                                                 <div>
-                                                    <MemberMenu accountType={accountType} active={active} permissions={permissions} />
+                                                    <MemberMenu
+                                                        accountType={accountType}
+                                                        active={active}
+                                                        permissions={permissions}
+                                                    />
                                                 </div>
                                             </ReactKeyControls>
                                         </ReactClickOutside>
