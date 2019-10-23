@@ -252,6 +252,82 @@ const CmHeaderExamples = () => {
 />`}
                     </CodeBlock>
 
+                    <h3 className="doc-h3">Direct w/Notification items</h3>
+                    <CmHeader
+                        {...{
+                            active: 'automation',
+                            accountType: 'Direct',
+                            backgroundColor: 'ffffff',
+                            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                            billingPlanSelected: true,
+                            clientName: 'chrisw',
+                            clientId: '7A9C2FC7378FE3A5',
+                            email: 'chrisw@campaignmonitor.com',
+                            logoUrl: '',
+                            name: 'Chris',
+                            notifications: [
+                                    {
+                                        title: 'Protect your subscribers’ data',
+                                        message: 'Enable two-step verification to add a second layer of protection to your account.',
+                                        linkText: 'Set up now',
+                                        link: '',
+                                        read: false,
+                                        seen: false,
+                                        timestamp: '2 hours ago',
+                                    },
+                                    {
+                                        title: 'Authenticate your domain now!',
+                                        message:
+                                            'Idk some text telling you why you should authenticate your domain now for better sending or something',
+                                        link: '',
+                                        read: false,
+                                        seen: false,
+                                        timestamp: '56 hours ago',
+                                    },
+                                ],
+                            permissions: {
+                                admin: true,
+                                setupguide: true,
+                                automation: true,
+                                campaigns: true,
+                                insights: true,
+                                integrations: true,
+                                overview: true,
+                                subscribers: true,
+                                transactional: true,
+                                notificationCenter: true,
+                            },
+                            siteName: 'Campaign Monitor',
+                        }}
+                    />
+                    <CodeBlock>
+                        {`<CmHeader
+    {...{
+        active: 'automation',
+        accountType: 'Direct',
+        backgroundColor: 'ffffff',
+        billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+        billingPlanSelected: true,
+        clientName: 'chrisw',
+        clientId: '7A9C2FC7378FE3A5',
+        email: 'chrisw@campaignmonitor.com',
+        logoUrl: '',
+        name: 'Chris',
+        permissions: {
+            automation: true,
+            campaigns: true,
+            insights: true,
+            integrations: true,
+            overview: true,
+            subscribers: true,
+            transactional: true,
+            notificationCenter: true,
+        },
+        siteName: 'Campaign Monitor',
+    }}
+/>`}
+                    </CodeBlock>
+
                     <h3 className="doc-h3">Agency w/notification</h3>
                     <CmHeader
                         {...{

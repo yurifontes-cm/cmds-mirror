@@ -56,7 +56,7 @@
     z-index: $cmds-g-layer-1;
 }
 
-.cmds-notification-inbox__btn {
+.cmds-button.cmds-notification-inbox__btn {
     border: 0;
     outline: none;
 }
@@ -103,7 +103,7 @@
     transition: background-color 0.3s ease-in-out;
 }
 
-.cmds-notification-inbox__message-link {
+.cmds-button.cmds-notification-inbox__message-link {
     color: #19a9e5;
     display: block;
     font-size: 14px;
