@@ -13,6 +13,7 @@ interface Props {
     errorMessage?: string;
     hideLabel: boolean;
     icon?: React.ReactNode | React.ReactNode[];
+    iconPosition?: 'left' | 'right';
     id: string;
     isFocused?: boolean;
     isInvalid?: boolean;
@@ -61,6 +62,10 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
          */
         icon: PropTypes.node,
         /**
+         * Specifies the position of the icon. By default, it appears on the left.
+         */
+        iconPosition: PropTypes.oneOf(['left', 'right']),
+        /**
          * A unique identifier for the component.
          */
         id: PropTypes.string.isRequired,
@@ -100,6 +105,7 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
 
     static defaultProps = {
         errorBlock: true,
+        iconPosition: 'left',
         maxLength: '255',
         showRequiredStar: false,
         type: 'text',
@@ -117,6 +123,7 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
             required,
             hideLabel,
             icon,
+            iconPosition,
             id,
             isInvalid,
             isFocused,
@@ -155,9 +162,12 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                 </label>
                 <div className={classNames({'cmds-input__connect-right': connectRight})}>
                     <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
-                        <div className={classNames({'cmds-input-icon-wrapper': icon})}>
-                            {icon && (
-                                <div className="cmds-input__icon">
+                        <div className={classNames({
+                            'cmds-input-icon-wrapper': icon,
+                            [`cmds-input-icon-wrapper--position-${iconPosition}`]: icon && iconPosition,
+                        })}>
+                            {(icon && iconPosition === 'left') && (
+                                <div className="cmds-input__icon cmds-input__icon--position-left">
                                     {icon}
                                 </div>
                             )}
@@ -176,6 +186,11 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                                 required={required}
                                 type={type}
                             />
+                            {(icon && iconPosition === 'right') && (
+                                <div className="cmds-input__icon cmds-input-icon--position-right">
+                                    {icon}
+                                </div>
+                            )}
                         </div>
                         {Boolean(description || isInvalid) && formHint}
                     </div>

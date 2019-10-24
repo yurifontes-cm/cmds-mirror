@@ -1,3 +1,6 @@
+#### 7.1.0 (25 Oct 2019)
+* Add: `iconPosition` prop to set position of `icon`.
+
 #### 7.0.4 (8 Oct 2019)
 * Fix: Clean up CSS classes.
 

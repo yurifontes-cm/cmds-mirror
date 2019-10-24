@@ -1,6 +1,8 @@
 import {mount, shallow, render} from 'enzyme';
 import React from 'react';
 import {Input} from './Input';
+import {Button} from '@cmds/button';
+import {SearchIcon} from '@cmds/icon';
 
 describe('Input', () => {
     it('should render correctly', () => {
@@ -29,6 +31,86 @@ describe('Input', () => {
         const wrapper = shallow(<Input disabled={true} id="yep" label="Standard input" />);
 
         expect(wrapper.find('input[disabled]').length).toEqual(1);
+    });
+
+    it('should render an icon', () => {
+        const wrapper = mount(
+            <Input
+                id="icon-right"
+                placeholder="Search"
+                label="Search campaign drafts"
+                icon={
+                    <SearchIcon size="32" />
+                }
+                iconPosition="right"
+            />
+        );
+
+        expect(wrapper.find('.cmds-icon').length).toEqual(1);
+    });
+
+    it('should render an icon in a button', () => {
+        const wrapper = mount(
+            <Input
+                id="clickable-icon-right"
+                placeholder="Search"
+                label="Search campaign drafts"
+                icon={
+                    <Button id="search-button" iconTitle="Search" isIconOnly={true}>
+                        <SearchIcon size="32" />
+                    </Button>
+                }
+                iconPosition="right"
+            />
+        );
+
+        expect(wrapper.find('.cmds-button').length).toEqual(1);
+    });
+
+    it('should render correct icon and wrapper position', () => {
+        const wrapper = mount(
+            <Input
+                id="clickable-icon-right"
+                placeholder="Search"
+                label="Search campaign drafts"
+                icon={
+                    <Button id="search-button" iconTitle="Search" isIconOnly={true}>
+                        <SearchIcon size="32" />
+                    </Button>
+                }
+                iconPosition="right"
+            />
+        );
+
+        expect(wrapper.find('.cmds-input-icon-wrapper--position-right').length).toEqual(1);
+        expect(wrapper.find('.cmds-input-icon--position-right').length).toEqual(1);
+    });
+
+    it('should NOT render position classes if icon and iconPosition is not present', () => {
+        const wrapper = mount(
+            <Input
+                id="clickable-icon-right"
+                placeholder="Search"
+                label="Search campaign drafts"
+            />
+        );
+
+        expect(wrapper.find('.cmds-input-icon-wrapper--position-left').length).toEqual(0);
+        expect(wrapper.find('.cmds-input-icon--position-left').length).toEqual(0);
+    });
+
+    it('should NOT render position classes if icon is not present but iconPosition is', () => {
+        const wrapper = mount(
+            <Input
+                id="clickable-icon-right"
+                placeholder="Search"
+                label="Search campaign drafts"
+                iconPosition="right"
+            />
+        );
+
+        expect(wrapper.find('.cmds-input-icon-wrapper--position-right').length).toEqual(0);
+        expect(wrapper.find('.cmds-input-icon--position-right').length).toEqual(0);
     });
 
     it('should set the max length', () => {
