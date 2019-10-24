@@ -9,27 +9,30 @@
     position: relative;
 }
 
+.cmds-overflow-menu__trigger {
+    padding: rem($cmds-g-space-tiny);
+
+    &:hover,
+    &.is-active {
+        color: rgba($cmds-g-color-almost-black, 0.8);
+    }
+}
+
 .cmds-overflow-menu__inner {
     position: absolute;
-    z-index: $cmds-g-layer-3;
+    z-index: $cmds-g-layer-context-menu;
 }
 
 .cmds-overflow-menu__box {
     animation: $cmds-g-animation-slight-fade;
     background-color: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-grey-300;
-    border-radius: rem(4);
+    border-radius: rem(6);
     box-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
     color: $cmds-g-color-grey-900;
-    display: flex;
-    flex-direction: column;
-    font-size: rem($cmds-g-font-size-small);
-    font-weight: normal;
-    padding: rem($cmds-g-spacing-2x-small) 0;
-    position: relative;
-    text-align: left;
-    text-transform: none;
-    width: rem(250);
+    font-size: rem($cmds-g-font-size);
+    min-width: rem(250);
+    padding: rem($cmds-g-space-tiny) 0;
 }
 
 /**
@@ -46,24 +49,16 @@
     transform: translateX(-50%);
 }
 
-.cmds-overflow-menu--bottom-right .cmds-overflow-menu__inner {
-    left: auto;
-    right: 0;
-}
-
+.cmds-overflow-menu--bottom-right .cmds-overflow-menu__inner,
 .cmds-overflow-menu--top-right .cmds-overflow-menu__inner {
+    left: 0;
+    right: auto;
+}
+
+.cmds-overflow-menu--top-left .cmds-overflow-menu__inner,
+.cmds-overflow-menu--bottom-left .cmds-overflow-menu__inner {
     left: auto;
     right: 0;
-}
-
-.cmds-overflow-menu--top-left .cmds-overflow-menu__inner {
-    left: 0;
-    right: auto;
-}
-
-.cmds-overflow-menu--bottom-left .cmds-overflow-menu__inner {
-    left: 0;
-    right: auto;
 }
 
 .cmds-overflow-menu--right-middle .cmds-overflow-menu__inner {
@@ -86,12 +81,4 @@
 
 .cmds-overflow-menu[class*='top-'] .cmds-overflow-menu__inner {
     bottom: 100%;
-}
-
-/**
- * Show the Overflow menu on hover.
- */
-
-.cmds-overflow-menu *:first-child:hover + .cmds-overflow-menu__inner {
-    display: block;
 }
