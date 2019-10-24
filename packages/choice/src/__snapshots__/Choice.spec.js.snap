@@ -32,7 +32,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
           />
         </div>
         <label
-          className="cmds-choice-label cmds-g-break-word"
+          className="qa-choice-label-songs_1 cmds-choice-label cmds-g-break-word"
           htmlFor="songs_1"
         >
           Island in the Sun 🌴
@@ -70,7 +70,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
           />
         </div>
         <label
-          className="cmds-choice-label cmds-g-break-word"
+          className="qa-choice-label-songs_2 cmds-choice-label cmds-g-break-word"
           htmlFor="songs_2"
         >
           Video Killed the Radio Star 📼
@@ -108,7 +108,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
           />
         </div>
         <label
-          className="cmds-choice-label cmds-g-break-word"
+          className="qa-choice-label-songs_3 cmds-choice-label cmds-g-break-word"
           htmlFor="songs_3"
         >
           Lightning Crashes 🌩
@@ -146,7 +146,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
           />
         </div>
         <label
-          className="cmds-choice-label cmds-g-break-word"
+          className="qa-choice-label-songs_4 cmds-choice-label cmds-g-break-word"
           htmlFor="songs_4"
         >
           The Ballad of John and Yoko 🎶
@@ -232,7 +232,7 @@ exports[`ChoiceGroup should render 1`] = `
                   />
                 </div>
                 <label
-                  className="cmds-choice-label cmds-g-break-word"
+                  className="qa-choice-label-child1 cmds-choice-label cmds-g-break-word"
                   htmlFor="child1"
                 >
                   food
@@ -278,7 +278,7 @@ exports[`ChoiceGroup should render 1`] = `
                   />
                 </div>
                 <label
-                  className="cmds-choice-label cmds-g-break-word"
+                  className="qa-choice-label-child2 cmds-choice-label cmds-g-break-word"
                   htmlFor="child2"
                 >
                   drinks
@@ -324,7 +324,7 @@ exports[`ChoiceGroup should render 1`] = `
                   />
                 </div>
                 <label
-                  className="cmds-choice-label cmds-g-break-word"
+                  className="qa-choice-label-child3 cmds-choice-label cmds-g-break-word"
                   htmlFor="child3"
                 >
                   dessert
@@ -370,7 +370,7 @@ exports[`ChoiceGroup should render 1`] = `
                   />
                 </div>
                 <label
-                  className="cmds-choice-label cmds-g-break-word"
+                  className="qa-choice-label-child4 cmds-choice-label cmds-g-break-word"
                   htmlFor="child4"
                 >
                   food
@@ -416,7 +416,7 @@ exports[`ChoiceGroup should render 1`] = `
                   />
                 </div>
                 <label
-                  className="cmds-choice-label cmds-g-break-word"
+                  className="qa-choice-label-child5 cmds-choice-label cmds-g-break-word"
                   htmlFor="child5"
                 >
                   drinks
@@ -462,7 +462,7 @@ exports[`ChoiceGroup should render 1`] = `
                   />
                 </div>
                 <label
-                  className="cmds-choice-label cmds-g-break-word"
+                  className="qa-choice-label-child6 cmds-choice-label cmds-g-break-word"
                   htmlFor="child6"
                 >
                   dessert
