@@ -151,7 +151,6 @@ class OverflowMenu extends PureComponent<Props, State> {
                     className={classNames({
                         'cmds-overflow-menu__trigger': true,
                         'is-active': isActive,
-                        [`qa-hook-${triggerId}`]: triggerId,
                     })}
                     onClick={this.toggleMenu}
                 >
