@@ -4,10 +4,6 @@
  *  Table
  */
 
-/**
- * 1. Reset UA styles.
- */
-
 .cmds-table {
     border-collapse: collapse;
     table-layout: fixed;
@@ -20,9 +16,8 @@
 
 .cmds-th {
     color: $cmds-g-color-grey-700;
-    font-size: rem($cmds-g-font-size-small);
+    font-size: rem($cmds-g-font-size--small);
     font-weight: normal;
-    padding-bottom: rem($cmds-g-spacing-large);
     vertical-align: top;
 }
 
@@ -71,11 +66,12 @@
 .cmds-td {
     border-bottom: 1px solid $cmds-g-color-grey-200;
     color: $cmds-g-color-grey-900;
-    font-size: rem($cmds-g-font-size-small);
+    font-size: rem($cmds-g-font-size);
     hyphens: auto; // [1]
+    line-height: 1.5;
     overflow-wrap: break-word; // [1]
-    padding-bottom: rem($cmds-g-spacing-small);
-    padding-top: rem($cmds-g-spacing-small);
+    padding-bottom: rem($cmds-g-space-base);
+    padding-top: rem($cmds-g-space-base);
     vertical-align: top;
     word-wrap: break-word; // [1]
 }
