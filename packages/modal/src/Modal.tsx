@@ -179,7 +179,7 @@ class Modal extends PureComponent<Props> {
                         {children}
                     </div>
 
-                    {(actions === []) && (
+                    {(actions !== undefined) && (
                         <footer className="cmds-modal__footer">
                             {actions.map((action, index) => {
                                 const {appearance: buttonAppearance, text, onClick, ...actionProps} = action;
