@@ -33,6 +33,25 @@ const examples = [
         )
     },
     {
+        name: 'Destructive action',
+        component: () => (
+            <div style={{padding: '0 15rem'}}>
+                <OverflowMenu id="campaigns">
+                    <OverflowMenuItem href="https://cmds.campmon.com/">
+                        Duplicate
+                    </OverflowMenuItem>
+                    <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                    <OverflowMenuItem
+                        isDestructiveAction={true}
+                        onClick={() => console.log('Delete!')}
+                    >
+                        Delete
+                    </OverflowMenuItem>
+                </OverflowMenu>
+            </div>
+        )
+    },
+    {
         name: 'With offsets',
         component: () => (
             <div style={{display: 'flex', padding: '5rem 10rem'}}>

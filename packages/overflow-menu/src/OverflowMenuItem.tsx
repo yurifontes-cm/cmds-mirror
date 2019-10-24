@@ -7,10 +7,11 @@ import './OverflowMenuItem.scss';
 interface Props {
     children: string;
     className?: string;
+    href?: string;
     isActive?: boolean;
+    isDestructiveAction?: boolean;
     onClick?: (event: React.MouseEvent<HTMLElement>) => void;
     onClose: () => void;
-    href?: string;
 }
 
 class OverflowMenuItem extends PureComponent<Props> {
@@ -27,14 +28,22 @@ class OverflowMenuItem extends PureComponent<Props> {
             children,
             className,
             href,
+            isDestructiveAction,
             onClick,
         } = this.props;
 
         const Tag = onClick ? 'button' : 'a';
 
+        const classList = classNames(
+            {
+                'cmds-overflow-menu__item': true,
+                'is-destructive': isDestructiveAction,
+            }
+        );
+
         return (
             <li
-                className="cmds-overflow-menu__item"
+                className={classList}
                 role="none"
             >
                 <Tag

@@ -11,6 +11,7 @@
 * Change: Remove `isActive` prop as component will always be controlled.
 * Change: Temporarily remove keyboard accessible solution.
 * Change: Overall refactor of component and styles.
+* Add: `isDestructiveAction` to highlight menu item.
 
 #### 1.0.0 (16 Aug 2019)
 * 🎉 Initial Release
