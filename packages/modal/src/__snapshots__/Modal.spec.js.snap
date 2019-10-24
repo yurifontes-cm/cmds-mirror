@@ -43,6 +43,9 @@ exports[`Modal renders correctly 1`] = `
     >
       Button
     </div>
+    <footer
+      className="cmds-modal__footer"
+    />
   </div>
 </div>
 `;
