@@ -14,7 +14,7 @@
 ----------------------------------------------------------------------------- */
 .cmds-modal {
     background-color: rgba($cmds-g-color-white, 0.6);
-    backdrop-filter: blur(2px);
+    // backdrop-filter: blur(2px);
     bottom: 0;
     box-sizing: border-box;
     left: 0;
@@ -40,7 +40,7 @@
 
 // excludes IE11 which has a bug which causes the takeover to obscure the border on a modal
 @supports (display: grid) {
-   .cmds-modal--appearance-takeover {
+    .cmds-modal--appearance-takeover {
         left: 0;
         top: 0;
         right: 0;
