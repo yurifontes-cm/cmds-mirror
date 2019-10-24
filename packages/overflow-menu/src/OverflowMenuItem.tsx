@@ -1,16 +1,31 @@
 import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
-
 import './OverflowMenuItem.scss';
 
 interface Props {
+    /**
+     * Child elements.
+     */
     children: string;
+    /**
+     * Provides class names to the component.
+     */
     className?: string;
+    /**
+     * Child elements.
+     */
     href?: string;
-    isActive?: boolean;
+    /**
+     * Signals if the action is a destructive action and should be highlighted.
+     */
     isDestructiveAction?: boolean;
+    /**
+     * A function that calls when the component is clicked.
+     */
     onClick?: (event: React.MouseEvent<HTMLElement>) => void;
+    /**
+     * A function that closes the menu.
+     */
     onClose: () => void;
 }
 
