@@ -26,13 +26,13 @@ interface Props {
     /**
      * A function that closes the menu.
      */
-    onClose: () => void;
+    onClose?: () => void;
 }
 
 class OverflowMenuItem extends PureComponent<Props> {
 
     handleClick = (event: React.MouseEvent<HTMLElement>) => {
-        const {onClose, href, onClick = () => {}} = this.props;
+        const {onClose = () => {}, href, onClick = () => {}} = this.props;
 
         onClick(event);
         onClose();

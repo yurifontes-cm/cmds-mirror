@@ -1,3 +1,6 @@
+#### 2.1.2 (25 Oct 2019)
+* Fix: Make `onClose` function optional.
+
 #### 2.1.1 (25 Oct 2019)
 * Fix: Adjust hit area of trigger.
 
