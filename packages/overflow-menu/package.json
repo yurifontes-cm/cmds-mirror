@@ -23,9 +23,9 @@
     "cmds:component": "overflow-menu",
     "cmds:menuname": "OverflowMenu",
     "cmds:shortdesc": "An Overflow menu is a transient menu that appears above other content, and provides the user with available actions. It can be dismissed by interacting outside of the menu.",
-    "cmds:imports": "OverflowMenu, Item",
+    "cmds:imports": "OverflowMenu, OverflowMenuItem",
     "cmds:childcomponents": [
-        "item"
+        "overflow-menu-item"
     ],
     "webpack:entry": "src/index.ts",
     "publishConfig": {
@@ -36,12 +36,14 @@
     "license": "ISC",
     "dependencies": {
         "@cm-utils/react-preview-app": "^3.3.8",
-        "@cmds/css-internal": "*"
+        "@cmds/css-internal": "*",
+        "@cmds/icon": "^5.2.0"
     },
     "devDependencies": {
         "cross-env": "^5.2.0"
     },
     "peerDependencies": {
+        "@cmds/icon": ">=5.2.0",
         "react": ">=16.0.0"
     }
 }

@@ -1,59 +1,128 @@
 import React, {Component} from 'react';
-import {OverflowMenu, Item} from '../src';
-
-
+import {OverflowMenu, OverflowMenuItem} from '../src';
 
 const examples = [
     {
         name: 'Default',
         component: () => (
-            <OverflowMenu id="yup" isActive={true} onChange={selected => console.log(selected)}>
-                <Item>Duplicate</Item>
-                <Item>Move</Item>
-                <Item>Click me</Item>
-                <Item>Delete</Item>
-            </OverflowMenu>
+            <div style={{padding: '0 15rem'}}>
+                <OverflowMenu id="yup">
+                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem>Move</OverflowMenuItem>
+                    <OverflowMenuItem>Click me</OverflowMenuItem>
+                    <OverflowMenuItem>Delete</OverflowMenuItem>
+                </OverflowMenu>
+            </div>
         )
     },
     {
-        name: 'With trigger',
+        name: 'Applying links and buttons',
         component: () => (
-            <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                <OverflowMenu
-                    id="menu-1"
-                    onChange={selected => console.log(selected)}
-                    position="bottom-left"
-                    trigger={<button>... Bottom Left</button>}
-                >
-                    <Item>Duplicate</Item>
-                    <Item>Delete</Item>
+            <div style={{padding: '0 15rem'}}>
+                <OverflowMenu id="stuff">
+                    <OverflowMenuItem href="https://campaignmonitor.com/">
+                        help! I am a link to CM
+                    </OverflowMenuItem>
+                    <OverflowMenuItem href="https://cmds.campmon.com/">
+                        CMDS docs
+                    </OverflowMenuItem>
+                    <OverflowMenuItem onClick={() => console.log('Ooooo HELLLo')}>button will console log ⚡️</OverflowMenuItem>
+                    <OverflowMenuItem href="https://cmds.campmon.com/" onClick={() => console.log('Ooooo HELLLo')}>should be button if I add link and onClick</OverflowMenuItem>
                 </OverflowMenu>
-                <OverflowMenu
-                    id="menu-2"
-                    onChange={selected => console.log(selected)}
-                    position="bottom-right"
-                    trigger={<button>... Bottom Right</button>}
-                >
-                    <Item>Duplicate</Item>
-                    <Item>Delete</Item>
+            </div>
+        )
+    },
+    {
+        name: 'Destructive action',
+        component: () => (
+            <div style={{padding: '0 15rem'}}>
+                <OverflowMenu id="campaigns">
+                    <OverflowMenuItem href="https://cmds.campmon.com/">
+                        Duplicate
+                    </OverflowMenuItem>
+                    <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                    <OverflowMenuItem
+                        isDestructiveAction={true}
+                        onClick={() => console.log('Delete!')}
+                    >
+                        Delete
+                    </OverflowMenuItem>
                 </OverflowMenu>
-                <OverflowMenu
-                    id="menu-3"
-                    onChange={selected => console.log(selected)}
-                    position="top-right"
-                    trigger={<button>... Top Right</button>}
-                >
-                    <Item>Duplicate</Item>
-                    <Item>Delete</Item>
-                </OverflowMenu>
-                <OverflowMenu
-                    id="menu-4"
-                    onChange={selected => console.log(selected)}
-                    position="top-right"
-                    trigger={<button>... Top Right 2</button>}
-                >
-                    <Item>Delete</Item>
-                </OverflowMenu>
+            </div>
+        )
+    },
+    {
+        name: 'With offsets',
+        component: () => (
+            <div style={{display: 'flex', padding: '5rem 10rem'}}>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="menu-1"
+                        position="bottom-left"
+                        offsetHorizontal={10}
+                        offsetVertical={10}
+                    >
+                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(bottom left)</div>
+                </div>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="menu-2"
+                        position="bottom-right"
+                        offsetHorizontal={10}
+                        offsetVertical={10}
+                    >
+                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(bottom right)</div>
+                </div>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="menu-3"
+                        position="top-left"
+                        offsetHorizontal={10}
+                        offsetVertical={10}
+                    >
+                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(top left)</div>
+                </div>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="menu-4"
+                        position="top-right"
+                        offsetHorizontal={10}
+                        offsetVertical={10}
+                    >
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(top right)</div>
+                </div>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="menu-5"
+                        position="top-center"
+                        offsetVertical={20}
+                    >
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(top center)</div>
+                </div>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="menu-6"
+                        position="bottom-center"
+                        offsetHorizontal={20}
+                        offsetVertical={-5}
+                    >
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(bottom center)</div>
+                </div>
             </div>
         )
     }
