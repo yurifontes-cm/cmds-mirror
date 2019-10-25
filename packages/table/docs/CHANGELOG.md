@@ -1,3 +1,6 @@
+#### 4.0.1 (25 Oct 2019)
+* Change: Update border color.
+
 #### 4.0.0 (23 Oct 2019)
 * Change: Update visual appearance of component.
 
