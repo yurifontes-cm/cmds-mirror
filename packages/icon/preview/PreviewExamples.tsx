@@ -11,12 +11,14 @@ import {
     CloseIcon,
     DownloadIcon,
     InfoIcon,
+    ListIcon,
     OverflowIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
     StarIcon,
-    TickIcon
+    TickIcon,
+    ThumbnailIcon
 } from '../src';
 
 import {Button} from '@cmds/button';
@@ -597,6 +599,80 @@ const examples = [
                     <div style={sizeStyle}>64</div>
                     <div>
                         <StarIcon size="64" />
+                    </div>
+                </div>
+            </div>
+        )
+    },
+    {
+        name: 'List icon',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <ListIcon size="8" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <ListIcon size="16" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <ListIcon size="24" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <ListIcon size="32" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <ListIcon size="64" />
+                    </div>
+                </div>
+            </div>
+        )
+    },
+    {
+        name: 'Thumbnail icon',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <ThumbnailIcon size="8" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <ThumbnailIcon size="16" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <ThumbnailIcon size="24" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <ThumbnailIcon size="32" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <ThumbnailIcon size="64" />
                     </div>
                 </div>
             </div>
