@@ -22,7 +22,7 @@ const ComponentAPI = (childComponents, folderName, props) => {
                         return (
                             <tr key={`tr-${index}`}>
                                 <Td style={{width: '25%'}}>
-                                    <code className="c-props__name">{`${key} `}</code>
+                                    <code className="c-props__name">{`${key}`}</code>
                                     {required && <span className="c-props--required">required</span>}
                                 </Td>
                                 <Td>

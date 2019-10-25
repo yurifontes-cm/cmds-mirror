@@ -67,12 +67,15 @@ hr {
     margin-top: 2rem;
 }
 
-code {
-    color: $cmds-g-color-periwinkle;
+.doc-description code,
+.doc-props code {
+    background-color: $cmds-g-color-light-grey;
+    color: $cmds-g-color-almost-black;
+    padding: 0.2em 0.4em;
 }
 
 a {
-    color: $cmds-g-color-blue;
+    color: $cmds-g-color-blue-600;
 }
 
 blockquote {
