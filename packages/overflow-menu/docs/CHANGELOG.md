@@ -1,3 +1,6 @@
+#### 2.1.0 (25 Oct 2019)
+* Fix: Add `isActive` prop.
+
 #### 2.0.0 (24 Oct 2019)
 * Change: Update CSS for improved visual appearance.
 * Change: Rename child component to `OverflowMenuItem`.

@@ -48,6 +48,7 @@ const generateOffsetStyles = ({offsetHorizontal, offsetVertical, position}: Offs
 interface Props {
     children: React.ReactElement<OverflowMenuItem>[] | JSX.Element[];
     id: string;
+    isActive?: boolean;
     offsetHorizontal?: number;
     offsetVertical?: number;
     position: Position;
@@ -67,6 +68,10 @@ class OverflowMenu extends PureComponent<Props, State> {
          * A unique identifier for the component.
          */
         id: PropTypes.string.isRequired,
+        /**
+         * Signals if the menu is active.
+         */
+        isActive: PropTypes.bool,
         /**
          * Applies a horizontal offset (in pixels) for the open menu. Will apply relative to the menu trigger.
          */
@@ -114,7 +119,9 @@ class OverflowMenu extends PureComponent<Props, State> {
     };
 
     toggleMenu = (): void => {
-        if (this.state.isActive) {
+        const isActive = this.props.isActive || this.state.isActive;
+
+        if (isActive) {
             this.closeMenu();
         } else {
             this.openMenu();
@@ -126,8 +133,8 @@ class OverflowMenu extends PureComponent<Props, State> {
     }
 
     render() {
-        const {children, id, offsetHorizontal, offsetVertical, position} = this.props;
-        const isActive = this.state.isActive;
+        const {children, id, isActive: propActive, offsetHorizontal, offsetVertical, position} = this.props;
+        const isActive = propActive || this.state.isActive;
         const triggerId = `overflow-menu-trigger-${id}`;
 
         const classList = classNames(

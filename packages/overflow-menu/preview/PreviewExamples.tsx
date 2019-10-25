@@ -1,6 +1,38 @@
 import React, {Component} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '../src';
 
+type State = {
+    isActive: boolean;
+}
+
+interface Props {
+    children: RenderCallback;
+}
+
+type RenderProps = {
+    isActive: boolean;
+};
+
+type RenderCallback = (args: RenderProps) => JSX.Element;
+
+class StateContainer extends React.PureComponent<Props, State> {
+    constructor(props: Props) {
+        super(props);
+        this.state = {
+            isActive: true
+        };
+    }
+
+    render() {
+        const {children: render} = this.props;
+        const {isActive} = this.state;
+
+        return render({
+            isActive,
+        });
+    }
+}
+
 const examples = [
     {
         name: 'Default',
@@ -12,6 +44,44 @@ const examples = [
                     <OverflowMenuItem>Click me</OverflowMenuItem>
                     <OverflowMenuItem>Delete</OverflowMenuItem>
                 </OverflowMenu>
+            </div>
+        )
+    },
+    {
+        name: 'Passing `isActive` prop',
+        component: () => (
+            <div style={{padding: '0 15rem'}}>
+                <OverflowMenu isActive={true} id="stuff">
+                    <OverflowMenuItem href="https://campaignmonitor.com/">
+                        help! I am a link to CM
+                    </OverflowMenuItem>
+                    <OverflowMenuItem href="https://cmds.campmon.com/">
+                        CMDS docs
+                    </OverflowMenuItem>
+                    <OverflowMenuItem onClick={() => console.log('Ooooo HELLLo')}>button will console log ⚡️</OverflowMenuItem>
+                    <OverflowMenuItem href="https://cmds.campmon.com/" onClick={() => console.log('Ooooo HELLLo')}>should be button if I add link and onClick</OverflowMenuItem>
+                </OverflowMenu>
+            </div>
+        )
+    },
+    {
+        name: '`isActive` with state container',
+        component: () => (
+            <div style={{padding: '0 15rem'}}>
+                <StateContainer>
+                    {(isActive) => (
+                        <OverflowMenu id="stuff" isActive={isActive}>
+                            <OverflowMenuItem href="https://campaignmonitor.com/">
+                                help! I am a link to CM
+                            </OverflowMenuItem>
+                            <OverflowMenuItem href="https://cmds.campmon.com/">
+                                CMDS docs
+                            </OverflowMenuItem>
+                            <OverflowMenuItem onClick={() => console.log('Ooooo HELLLo')}>button will console log ⚡️</OverflowMenuItem>
+                            <OverflowMenuItem href="https://cmds.campmon.com/" onClick={() => console.log('Ooooo HELLLo')}>should be button if I add link and onClick</OverflowMenuItem>
+                        </OverflowMenu>
+                    )}
+                </StateContainer>
             </div>
         )
     },

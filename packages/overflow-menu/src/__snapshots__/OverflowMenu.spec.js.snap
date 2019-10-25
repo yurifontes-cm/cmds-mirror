@@ -10,9 +10,9 @@ exports[`OverflowMenu should match snapshot style 1`] = `
   >
     <p
       appearance="primary"
-      aria-expanded={false}
+      aria-expanded={true}
       aria-haspopup={true}
-      className="cmds-overflow-menu__trigger"
+      className="cmds-overflow-menu__trigger is-active"
       id="overflow-menu-trigger-undefined"
       isDisabled={false}
       isIconOnly={true}
@@ -20,10 +20,10 @@ exports[`OverflowMenu should match snapshot style 1`] = `
       onClick={[Function]}
     >
       <button
-        aria-expanded={false}
+        aria-expanded={true}
         aria-haspopup={true}
         aria-live="polite"
-        className="cmds-button cmds-button--none cmds-button--icon-only qa-button-overflow-menu-trigger-undefined cmds-overflow-menu__trigger"
+        className="cmds-button cmds-button--none cmds-button--icon-only qa-button-overflow-menu-trigger-undefined cmds-overflow-menu__trigger is-active"
         disabled={false}
         id="overflow-menu-trigger-undefined"
         onClick={[Function]}
@@ -68,7 +68,85 @@ exports[`OverflowMenu should match snapshot style 1`] = `
     <div
       className="cmds-overflow-menu__inner"
       style={Object {}}
-    />
+    >
+      <ul
+        className="cmds-overflow-menu__box"
+        role="menu"
+      >
+        <OverflowMenuItem
+          key=".0"
+          onClose={[Function]}
+        >
+          <li
+            className="cmds-overflow-menu__item"
+            role="none"
+          >
+            <a
+              className="cmds-overflow-menu__item-inner"
+              onClick={[Function]}
+              role="menuitem"
+              tabIndex={-1}
+            >
+              Duplicate
+            </a>
+          </li>
+        </OverflowMenuItem>
+        <OverflowMenuItem
+          key=".1"
+          onClose={[Function]}
+        >
+          <li
+            className="cmds-overflow-menu__item"
+            role="none"
+          >
+            <a
+              className="cmds-overflow-menu__item-inner"
+              onClick={[Function]}
+              role="menuitem"
+              tabIndex={-1}
+            >
+              Move
+            </a>
+          </li>
+        </OverflowMenuItem>
+        <OverflowMenuItem
+          key=".2"
+          onClose={[Function]}
+        >
+          <li
+            className="cmds-overflow-menu__item"
+            role="none"
+          >
+            <a
+              className="cmds-overflow-menu__item-inner"
+              onClick={[Function]}
+              role="menuitem"
+              tabIndex={-1}
+            >
+              Hide me
+            </a>
+          </li>
+        </OverflowMenuItem>
+        <OverflowMenuItem
+          key=".3"
+          onClose={[Function]}
+        >
+          <li
+            className="cmds-overflow-menu__item"
+            role="none"
+          >
+            <a
+              className="cmds-overflow-menu__item-inner"
+              onClick={[Function]}
+              role="menuitem"
+              tabIndex={-1}
+            >
+              Delete
+            </a>
+          </li>
+        </OverflowMenuItem>
+      </ul>
+    </div>
   </div>
 </OverflowMenu>
 `;
