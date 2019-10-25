@@ -23,6 +23,7 @@
   "cmds:component": "icon",
   "cmds:menuname": "Icon",
   "cmds:shortdesc": "The Icon component contains premade icons that can be imported individually as needed.",
+  "cmds:imports": "AddIcon, ArrowRightIcon, ArrowDownIcon, CaretIcon, CautionIcon, CheckIcon, CloseCircleIcon, CloseIcon, DownloadIcon, InfoIcon, ListIcon, OverflowIcon, RemoveIcon, SearchIcon, StarIcon, TickIcon, ThumbnailIcon",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

@@ -1,3 +1,7 @@
+#### 5.3.0 (25 Oct 2019)
+* Add: `ListIcon`.
+* Add: `ThumbnailIcon`.
+
 #### 5.2.0 (23 Oct 2019)
 * Add: `StarIcon`.
 
