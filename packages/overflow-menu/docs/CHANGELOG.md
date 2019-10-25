@@ -1,3 +1,6 @@
+#### 2.1.1 (25 Oct 2019)
+* Fix: Adjust hit area of trigger.
+
 #### 2.1.0 (25 Oct 2019)
 * Fix: Add `isActive` prop.
 
