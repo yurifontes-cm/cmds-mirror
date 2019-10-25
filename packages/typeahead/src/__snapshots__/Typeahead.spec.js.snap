@@ -23,7 +23,7 @@ exports[`Typeahead should render correctly 1`] = `
           Select your name
         </div>
         <div
-          class="css-w8afj7-Input"
+          class="css-b8ldur-Input"
         >
           <div
             class="cmds-typeahead__input"
@@ -48,7 +48,7 @@ exports[`Typeahead should render correctly 1`] = `
         </div>
       </div>
       <div
-        class="cmds-typeahead__indicators css-1g48xl4-IndicatorsContainer"
+        class="cmds-typeahead__indicators css-1hb7zxy-IndicatorsContainer"
       >
         <span
           class="cmds-typeahead__indicator-separator css-1okebmr-indicatorSeparator"
@@ -59,7 +59,7 @@ exports[`Typeahead should render correctly 1`] = `
         >
           <svg
             aria-hidden="true"
-            class="css-tj5bde-Svg"
+            class="css-6q0nyr-Svg"
             focusable="false"
             height="20"
             viewBox="0 0 20 20"
