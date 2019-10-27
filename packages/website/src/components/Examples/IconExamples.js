@@ -14,12 +14,14 @@ import {
     CloseIcon,
     DownloadIcon,
     InfoIcon,
+    ListIcon,
     OverflowIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
     StarIcon,
-    TickIcon
+    TickIcon,
+    ThumbnailIcon
 } from '@cmds/icon';
 
 
@@ -166,6 +168,21 @@ const IconVarieties = () => (
                 </tbody>
                 <tbody>
                     <tr>
+                        <Th scope="rowgroup" className="c-props-table__group-heading" colspan="3" textAlign="left">Campaign organization</Th>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><ListIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">ListIcon</code></Td>
+                        <Td verticalAlign="middle">Visual indicator for displaying data in list view.</Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle"><ThumbnailIcon size="32" className="cmds-g-block" /></Td>
+                        <Td verticalAlign="middle"><code className="c-props__name">ThumbnailIcon</code></Td>
+                        <Td verticalAlign="middle">Visual indicator for displaying data in thumbnail view.</Td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr>
                         <Th scope="rowgroup" className="c-props-table__group-heading" colspan="3" textAlign="left">Map controls</Th>
                     </tr>
                     <tr>
@@ -198,11 +215,13 @@ import {
     CloseIcon,
     DownloadIcon,
     InfoIcon,
+    ListIcon,
     OverflowIcon,
     RemoveIcon,
     SearchIcon,
     StarIcon,
-    TickIcon
+    TickIcon,
+    ThumbnailIcon
 } from '@cmds/icon';
 
 <AddIcon size="32" />
@@ -215,11 +234,13 @@ import {
 <CloseIcon size="32" />
 <DownloadIcon size="32" />
 <InfoIcon size="32" />
+<ListIcon size="32" />
 <OverflowIcon size="32" />
 <RemoveIcon size="32" />
 <SearchIcon size="32" />
 <StarIcon size="32" />
-<TickIcon isActive={true} size="32" />`}
+<TickIcon isActive={true} size="32" />
+<ThumbnailIcon size="32" />`}
             </CodeBlock>
         </Spacing>
     </React.Fragment>
