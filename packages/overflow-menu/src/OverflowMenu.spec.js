@@ -1,10 +1,10 @@
-import {mount} from 'enzyme';
+import {mount, render} from 'enzyme';
 import React from 'react';
 import {OverflowMenu, OverflowMenuItem} from './';
 
 describe('OverflowMenu', () => {
     it('should match snapshot style', () => {
-        const wrapper = mount(
+        const wrapper = render(
             <OverflowMenu isActive={true}>
                 <OverflowMenuItem>Duplicate</OverflowMenuItem>
                 <OverflowMenuItem>Move</OverflowMenuItem>

@@ -1,152 +1,96 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`OverflowMenu should match snapshot style 1`] = `
-<OverflowMenu
-  isActive={true}
-  position="bottom-left"
+<div
+  class="cmds-overflow-menu cmds-overflow-menu--bottom-left qa-overflow-menu-undefined"
 >
-  <div
-    className="cmds-overflow-menu cmds-overflow-menu--bottom-left qa-overflow-menu-undefined"
+  <button
+    aria-expanded="true"
+    aria-haspopup="true"
+    aria-live="polite"
+    class="cmds-button cmds-button--none cmds-button--icon-only qa-button-overflow-menu-trigger-undefined cmds-overflow-menu__trigger is-active"
+    id="overflow-menu-trigger-undefined"
   >
-    <p
-      appearance="primary"
-      aria-expanded={true}
-      aria-haspopup={true}
-      className="cmds-overflow-menu__trigger is-active"
-      id="overflow-menu-trigger-undefined"
-      isDisabled={false}
-      isIconOnly={true}
-      isLoading={false}
-      onClick={[Function]}
+    <span
+      class="cmds-button__inner"
     >
-      <button
-        aria-expanded={true}
-        aria-haspopup={true}
-        aria-live="polite"
-        className="cmds-button cmds-button--none cmds-button--icon-only qa-button-overflow-menu-trigger-undefined cmds-overflow-menu__trigger is-active"
-        disabled={false}
-        id="overflow-menu-trigger-undefined"
-        onClick={[Function]}
-        role={null}
+      <span
+        class="cmds-button__svg-title"
+      />
+      <span
+        class="cmds-button__text-wrapper"
       >
-        <span
-          className="cmds-button__inner"
+        <svg
+          aria-hidden="true"
+          class="cmds-icon cmds-icon--size-16"
+          fill="currentColor"
+          focusable="false"
+          viewBox="-6 0 16 16"
         >
-          <span
-            className="cmds-button__svg-title"
+          <path
+            d="M2 12.113a1.512 1.512 0 1 1 0 3.024 1.512 1.512 0 0 1 0-3.024zm0-5.625a1.512 1.512 0 1 1 0 3.024 1.512 1.512 0 0 1 0-3.024zm.018-5.59a1.494 1.494 0 1 1 0 2.989 1.494 1.494 0 0 1 0-2.989z"
+            fill-rule="evenodd"
           />
-          <span
-            className="cmds-button__text-wrapper"
-          >
-            <I
-              key=".0"
-              size="16"
-            >
-              <u
-                color="currentColor"
-                size="16"
-                viewBox="-6 0 16 16"
-              >
-                <svg
-                  aria-hidden="true"
-                  className="cmds-icon cmds-icon--size-16"
-                  fill="currentColor"
-                  focusable="false"
-                  viewBox="-6 0 16 16"
-                >
-                  <path
-                    d="M2 12.113a1.512 1.512 0 1 1 0 3.024 1.512 1.512 0 0 1 0-3.024zm0-5.625a1.512 1.512 0 1 1 0 3.024 1.512 1.512 0 0 1 0-3.024zm.018-5.59a1.494 1.494 0 1 1 0 2.989 1.494 1.494 0 0 1 0-2.989z"
-                    fillRule="evenodd"
-                  />
-                </svg>
-              </u>
-            </I>
-          </span>
-        </span>
-      </button>
-    </p>
-    <div
-      className="cmds-overflow-menu__inner"
-      style={Object {}}
+        </svg>
+      </span>
+    </span>
+  </button>
+  <div
+    class="cmds-overflow-menu__inner"
+  >
+    <ul
+      class="cmds-overflow-menu__box"
+      role="menu"
     >
-      <ul
-        className="cmds-overflow-menu__box"
-        role="menu"
+      <li
+        class="cmds-overflow-menu__item"
+        role="none"
       >
-        <OverflowMenuItem
-          key=".0"
-          onClose={[Function]}
+        <a
+          class="cmds-overflow-menu__item-inner"
+          role="menuitem"
+          tabindex="-1"
         >
-          <li
-            className="cmds-overflow-menu__item"
-            role="none"
-          >
-            <a
-              className="cmds-overflow-menu__item-inner"
-              onClick={[Function]}
-              role="menuitem"
-              tabIndex={-1}
-            >
-              Duplicate
-            </a>
-          </li>
-        </OverflowMenuItem>
-        <OverflowMenuItem
-          key=".1"
-          onClose={[Function]}
+          Duplicate
+        </a>
+      </li>
+      <li
+        class="cmds-overflow-menu__item"
+        role="none"
+      >
+        <a
+          class="cmds-overflow-menu__item-inner"
+          role="menuitem"
+          tabindex="-1"
         >
-          <li
-            className="cmds-overflow-menu__item"
-            role="none"
-          >
-            <a
-              className="cmds-overflow-menu__item-inner"
-              onClick={[Function]}
-              role="menuitem"
-              tabIndex={-1}
-            >
-              Move
-            </a>
-          </li>
-        </OverflowMenuItem>
-        <OverflowMenuItem
-          key=".2"
-          onClose={[Function]}
+          Move
+        </a>
+      </li>
+      <li
+        class="cmds-overflow-menu__item"
+        role="none"
+      >
+        <a
+          class="cmds-overflow-menu__item-inner"
+          role="menuitem"
+          tabindex="-1"
         >
-          <li
-            className="cmds-overflow-menu__item"
-            role="none"
-          >
-            <a
-              className="cmds-overflow-menu__item-inner"
-              onClick={[Function]}
-              role="menuitem"
-              tabIndex={-1}
-            >
-              Hide me
-            </a>
-          </li>
-        </OverflowMenuItem>
-        <OverflowMenuItem
-          key=".3"
-          onClose={[Function]}
+          Hide me
+        </a>
+      </li>
+      <li
+        class="cmds-overflow-menu__item"
+        role="none"
+      >
+        <a
+          class="cmds-overflow-menu__item-inner"
+          role="menuitem"
+          tabindex="-1"
         >
-          <li
-            className="cmds-overflow-menu__item"
-            role="none"
-          >
-            <a
-              className="cmds-overflow-menu__item-inner"
-              onClick={[Function]}
-              role="menuitem"
-              tabIndex={-1}
-            >
-              Delete
-            </a>
-          </li>
-        </OverflowMenuItem>
-      </ul>
-    </div>
+          Delete
+        </a>
+      </li>
+    </ul>
   </div>
-</OverflowMenu>
+</div>
 `;
