@@ -1,3 +1,6 @@
+#### 8.0.0 (29 Oct 2019)
+* Change: remove className prop
+
 #### 7.1.0 (25 Oct 2019)
 * Add: `iconPosition` prop to set position of `icon`.
 
