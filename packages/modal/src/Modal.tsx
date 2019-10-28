@@ -41,8 +41,6 @@ class Modal extends PureComponent<Props> {
         appearance: PropTypes.string,
         /** Child elements. */
         children: PropTypes.node.isRequired,
-        /** Allows you to extend the classes. */
-        className: PropTypes.string,
         /** Turns on/off close button */
         closeButton: PropTypes.bool,
         /** Adds footer text. */

@@ -9,7 +9,6 @@ const closeSVGPath =
 
 interface Props {
     appearance: 'notification' | 'suggestion';
-    className?: string;
     onClose: () => void;
     children: React.ReactNode | React.ReactNode[];
 }
@@ -39,14 +38,13 @@ class Toast extends PureComponent<Props> {
     };
 
     render() {
-        const {appearance, children, className, onClose} = this.props;
+        const {appearance, children, onClose} = this.props;
 
         const classList = classNames(
             {
                 'cmds-toast': true,
                 [`cmds-toast--${appearance}`]: true
-            },
-            className
+            }
         );
 
         return (

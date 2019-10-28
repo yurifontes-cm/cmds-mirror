@@ -1,8 +1,15 @@
+#### 4.0.0 (28 Oct 2019)
+
+* Change: Remove className property
+
 #### 3.0.0 (18 Jan 2019)
+
 * Change: Rewrite component in Typescript with Type definitions.
 
 #### 2.0.0 (27 Nov 2018)
+
 * Change: Rename `toggleActive` to `onClose`.
 
 #### 1.0.0 (14 May 2018)
+
 * 🎉 Initial Release

@@ -15,7 +15,6 @@ type Appearance = 'dark' | 'light';
 interface Props {
     appearance: Appearance;
     children: React.ReactNode | React.ReactNode[];
-    className?: string;
     onClose?: () => void;
     toggleActive?: () => void;
 }
@@ -31,10 +30,6 @@ class Box extends PureComponent<Props, {}> {
          */
         children: PropTypes.node.isRequired,
         /**
-         * Extensible class.
-         */
-        className: PropTypes.string,
-        /**
          * A hook to fire when the close button is clicked. To be set in the parent component.
          * The close button will only appear if this is specified.
          */
@@ -49,9 +44,7 @@ class Box extends PureComponent<Props, {}> {
         const {
             appearance,
             children,
-            className,
             onClose,
-            toggleActive,
         } = this.props;
 
         const appearanceTypes = {
@@ -66,7 +59,6 @@ class Box extends PureComponent<Props, {}> {
                 'cmds-box': true,
                 [`cmds-box--${appearanceType}`]: appearanceType
             },
-            className
         );
 
         return (

@@ -4,7 +4,6 @@ import classNames from 'classnames';
 import './Spinner.scss';
 
 interface Props {
-    className?: string;
     size?: 'small' | 'large' | 'full';
 }
 /**
@@ -21,10 +20,6 @@ interface Props {
 class Spinner extends PureComponent<Props> {
     static propTypes = {
         /**
-         * Allows you to extend the classes of the spinner.
-         */
-        className: PropTypes.string,
-        /**
          * The size of the spinner.
          */
         size: PropTypes.oneOf(['small', 'large', 'full']),
@@ -35,7 +30,7 @@ class Spinner extends PureComponent<Props> {
     };
 
     render() {
-        const {className, size} = this.props;
+        const {size} = this.props;
 
         return (
             <div
@@ -43,8 +38,7 @@ class Spinner extends PureComponent<Props> {
                     {
                         'cmds-spinner': true,
                         [`cmds-spinner--${size}`]: size,
-                    },
-                    className
+                    }
                 )}
             >
                 <div aria-live="polite"

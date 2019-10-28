@@ -82,10 +82,6 @@ interface Props {
      */
     children: React.ReactNode | React.ReactNode[];
     /**
-     * Allows you to extend the classes of the component.
-     */
-    className?: string;
-    /**
      * Determines if the tooltip is controlled by CSS on hover. Set to `{false}` and use the `isActive` prop to make the tooltip either
      * always visible, or always hidden.
      */

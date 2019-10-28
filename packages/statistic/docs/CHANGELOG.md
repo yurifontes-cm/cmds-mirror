@@ -1,22 +1,33 @@
+#### 5.0.0 (28 Oct 2019)
+
+* Change: Remove className property
+
 #### 4.0.0 (1 Jul 2019)
+
 * Add: `connectRight` prop to add a Status badge that appears to the right of `value`.
 
 #### 3.0.0 (18 Jan 2019)
+
 * Change: Rewrite component in Typescript with Type definitions.
 
 #### 2.1.0 (30 Nov 2018)
+
 * Add `isEmpty` property for empty state.
 * Add `id` property.
 
 #### 2.0.0
+
 * Change: remove CMDS dependencies and include as peer dependency only
 
 #### 1.2.0 (8 Aug 2018)
+
 * Add new `neutral` value for `statusBadgeResult` property.
 * Add new `empty` value for `statusBadgeStatus` property.
 
 #### 1.1.0 (7 Aug 2018)
+
 * Update component to be compatible with latest version of dependencies.
 
 #### 1.0.0 (12 Jun 2018)
+
 * 🎉 Initial Release

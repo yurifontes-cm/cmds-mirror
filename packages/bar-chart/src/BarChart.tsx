@@ -12,7 +12,6 @@ interface BarData {
 }
 
 interface Props {
-    className?: string;
     data: BarData[];
 }
 
@@ -40,13 +39,12 @@ class BarChart extends PureComponent<Props, {}> {
     };
 
     render() {
-        const {className, data} = this.props;
+        const {data} = this.props;
 
         const classList = classNames(
             {
                 'cmds-bar-chart': true
-            },
-            className
+            }
         );
 
         return (

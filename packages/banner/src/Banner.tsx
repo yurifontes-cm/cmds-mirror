@@ -40,10 +40,6 @@ class Banner extends PureComponent<Props, {}> {
          */
         children: PropTypes.node.isRequired,
         /**
-         * Allows you to extend the classes of the icon
-         */
-        className: PropTypes.string,
-        /**
          * Heading.
          */
         heading: PropTypes.string,

@@ -34,10 +34,6 @@ interface Props {
 class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
     static propTypes = {
         /**
-         * Allows the user to extend the classes of the input
-         */
-        className: PropTypes.string,
-        /**
          * Allows you to add a component or element that appears to the right of the Input.
          */
         connectRight: PropTypes.node,
