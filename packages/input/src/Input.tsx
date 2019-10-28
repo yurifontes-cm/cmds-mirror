@@ -7,7 +7,6 @@ import './Input.scss';
 interface Props {
     autocomplete?: string;
     connectRight?: React.ReactNode | React.ReactNode[];
-    className?: string;
     description?: string;
     errorBlock: boolean;
     errorMessage?: string;
@@ -112,7 +111,6 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
     render() {
         const {
             connectRight,
-            className,
             description,
             errorBlock,
             errorMessage,
@@ -145,9 +143,7 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
         }
 
         return (
-            <div
-                className={className}
-            >
+            <div>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
