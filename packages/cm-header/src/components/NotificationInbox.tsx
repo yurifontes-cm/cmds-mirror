@@ -67,10 +67,11 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
         const {markAllAsRead, actionOnNotification} = this.props.actions;
         const {isInboxVisible, hasOpened} = this.state;
         const unseenNotifications = !notifications.every((x) => x.seen) && !hasOpened;
+        const activeNotifications = unseenNotifications || notifications.length > 0;
 
         return (
             <ReactClickOutside id="notification-inbox" callback={this.onClickOutside}>
-                <div className={classNames('cmds-notification-inbox', unseenNotifications && 'has-notification')}>
+                <div className={classNames('cmds-notification-inbox', activeNotifications && 'has-notification')}>
                     {unseenNotifications && (
                         <div className="cmds-notification-inbox__count">
                             {notifications.filter((x) => !x.seen).length}
