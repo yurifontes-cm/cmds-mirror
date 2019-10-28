@@ -1,7 +1,6 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {Box} from '@cmds/box';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {OverflowIcon} from '@cmds/icon';
 import {Spinner} from '@cmds/spinner';
@@ -23,7 +22,7 @@ interface CardProps {
     isLoading?: boolean;
     subtitle?: string;
     thumbnailUrl?: string;
-    title: string;
+    title: React.ReactNode | React.ReactNode[];
 }
 /**
  * A Card is a flexible container for a collection of actionable items.
@@ -74,7 +73,7 @@ class Card extends PureComponent<CardProps> {
         /**
          * A subtitle that appears under the title.
          */
-        subtitle: PropTypes.string,
+        subtitle: PropTypes.node,
         /**
          * A thumbnail image URL for the component.
          */
@@ -101,7 +100,7 @@ class Card extends PureComponent<CardProps> {
         const hasActionsOrIcons = actions || iconSlot;
 
         return (
-            <Box className="cmds-card">
+            <div className="cmds-card">
                 {thumbnailUrl !== undefined && (
                     <div className={classNames({
                         'cmds-card__thumbnail': true,
@@ -161,7 +160,7 @@ class Card extends PureComponent<CardProps> {
                         )}
                     </div>
                 )}
-            </Box>
+            </div>
         )
     }
 };

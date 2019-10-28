@@ -28,7 +28,6 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "@cmds/box": "^2.1.1",
         "@cmds/css-internal": "*",
         "@cmds/overflow-menu": "^2.1.2",
         "@cmds/spinner": "^4.0.1"
