@@ -1,0 +1,168 @@
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
+import {OverflowIcon} from '@cmds/icon';
+import {Spinner} from '@cmds/spinner';
+import './Card.scss';
+
+interface CardActionsData {
+    id: string;
+    name: string;
+    onClick: () => void;
+    isDestructiveAction?: boolean;
+}
+
+interface CardProps {
+    actions?: CardActionsData[];
+    children?: React.ReactNode | React.ReactNode[];
+    href: string;
+    iconSlot?: React.ReactNode | React.ReactNode[];
+    id: string;
+    isLoading?: boolean;
+    subtitle?: string;
+    thumbnailUrl?: string;
+    title: React.ReactNode | React.ReactNode[];
+}
+/**
+ * A Card is a flexible container for a collection of actionable items.
+ */
+class Card extends PureComponent<CardProps> {
+    static propTypes = {
+        /**
+         * Supplementary actions, which will automatically display in an Overflow menu on the card.
+         */
+        actions: PropTypes.shape({
+            /**
+             * A unique identifier for the action.
+             */
+            id: PropTypes.string.isRequired,
+            /**
+             * The name of the action.
+             */
+            name: PropTypes.string.isRequired,
+            /**
+             * A function that calls when clicked.
+             */
+            onClick: PropTypes.func.isRequired,
+            /**
+             * Signals if the action is a destructive action and should be highlighted.
+             */
+            isDestructiveAction: PropTypes.bool,
+        }),
+        /**
+         * Child elements, which serve as supporting text for the component.
+         */
+        children: PropTypes.node,
+        /**
+         * A `href` value for the location the component links to.
+         */
+        href: PropTypes.string.isRequired,
+        /**
+         * Allows you to add an icon to the bottom left of the component.
+         */
+        iconSlot: PropTypes.node,
+        /**
+         * A unique identifier for the component.
+         */
+        id: PropTypes.string,
+        /**
+         * Signals if the component is in a loading state.
+         */
+        isLoading: PropTypes.bool,
+        /**
+         * A subtitle that appears under the title.
+         */
+        subtitle: PropTypes.node,
+        /**
+         * A thumbnail image URL for the component.
+         */
+        thumbnailUrl: PropTypes.string,
+        /**
+         * A title for the component.
+         */
+        title: PropTypes.string,
+    };
+
+    render() {
+        const {
+            actions,
+            children,
+            href,
+            iconSlot,
+            id,
+            isLoading,
+            subtitle,
+            thumbnailUrl,
+            title,
+        } = this.props;
+
+        const hasActionsOrIcons = actions || iconSlot;
+
+        return (
+            <div className="cmds-card">
+                {thumbnailUrl !== undefined && (
+                    <div className={classNames({
+                        'cmds-card__thumbnail': true,
+                        'is-loading': isLoading,
+                    })}>
+                        {isLoading ? (
+                            <Spinner />
+                        ) : (
+                            <a
+                                className="cmds-card__thumbnail-link"
+                                href={href}
+                            >
+                                <img
+                                    alt={`Thumbnail preview for ${title}`}
+                                    src={thumbnailUrl}
+                                />
+                            </a>
+                        )}
+                    </div>
+                )}
+                <div className="cmds-card__content">
+                    <h2 className="cmds-title cmds-g-break-word">
+                        <a className="cmds-card__title-link" href={href}>{title}</a>
+                    </h2>
+                    {subtitle && (
+                        <div className="cmds-card__subtitle">{subtitle}</div>
+                    )}
+                    {children && (
+                        <div className="cmds-card__supporting-text">
+                            {children}
+                        </div>
+                    )}
+                </div>
+                {hasActionsOrIcons && (
+                    <div className="cmds-card__overflow-actions">
+                        {iconSlot && (
+                            <div className="cmds-card__overflow-actions-trigger">
+                                {iconSlot}
+                            </div>
+                        )}
+                        {(actions && actions.length >= 2) && (
+                            <div className="cmds-card__overflow-actions-menu">
+                                <OverflowMenu
+                                    id={id}
+                                    position="bottom-left"
+                                >
+                                    {actions.map((actionItem, index) => (
+                                        <OverflowMenuItem
+                                            key={`${id}-menu-item-${index}`}
+                                            isDestructiveAction={actionItem.isDestructiveAction}
+                                        >
+                                            {actionItem.name}
+                                        </OverflowMenuItem>
+                                    ))}
+                                </OverflowMenu>
+                            </div>
+                        )}
+                    </div>
+                )}
+            </div>
+        )
+    }
+};
+
+export { Card };
