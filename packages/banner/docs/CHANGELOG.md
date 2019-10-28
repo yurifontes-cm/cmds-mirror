@@ -1,3 +1,6 @@
+#### 8.0.0 (29 Oct 2019)
+* Change: remove className Prop
+
 #### 7.1.0 (2 Oct 2019)
 * Add: Optional `id` prop.
 
