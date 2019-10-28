@@ -5,6 +5,7 @@ import './CmHeader.scss';
 import {I18N, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES, NAVIGATION_PAGE} from './CmHeader.constants';
 import {LINKS_SKIP} from './CmHeader.paths';
 import {Permissions} from './CmHeader.types';
+import {NotificationInboxActions} from './components/NotificationInboxProvider';
 
 export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
 
@@ -59,6 +60,7 @@ export type Permissions = {
 export interface CmHeaderProps {
     accountType: AccountType;
     accountId: string;
+    actions: NotificationInboxActions;
     active: ActivePage;
     backgroundColor: string;
     billingPlanSelected: boolean;
@@ -88,6 +90,7 @@ const lowerCasePermissions = (permissions: Permissions) => {
 const CmHeader = ({
     accountType = ACCOUNT_TYPES.direct,
     accountId,
+    actions,
     active = 'overview',
     clientId,
     billingPlanSource,
@@ -130,6 +133,7 @@ const CmHeader = ({
     const headerProps = {
         accountId,
         accountType,
+        actions,
         active,
         backgroundColor: backgroundHexColor,
         billingPlanSelected,

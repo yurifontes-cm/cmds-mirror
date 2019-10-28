@@ -4,13 +4,12 @@ import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {Notification} from '../CmHeader.types';
+import {NotificationInboxActions} from './NotificationInboxProvider';
 import './NotificationInbox.scss';
 
 interface NotificationInboxProps {
+    actions: NotificationInboxActions;
     notifications: Notification[];
-    seeNotifications: (unseenNotifications: Notification[]) => void;
-    markAllAsRead: () => void;
-    actionOnNotification: (notificationType: number) => void;
 }
 
 interface NotificationInboxState {
@@ -22,19 +21,17 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
     static propTypes = {
         /** Notification data  */
         notifications: PropTypes.array,
-        /** Callback for when the notification bell is first opened */
-        seeNotifications: PropTypes.func,
-        /** Callback for when 'mark all as read' is clicked */
-        markAllAsRead: PropTypes.func,
-        /** Callback for when an individual notification is clicked */
-        actionOnNotification: PropTypes.func,
+        /** Callbacks for when a notifications is seen, read or actioned on */
+        actions: PropTypes.objectOf(PropTypes.func),
     };
 
     static defaultProps = {
+        actions: {
+            actionOnNotification: (notificationType: number) => {},
+            markAllAsRead: () => {},
+            seeNotifications: () => {},
+        },
         notifications: [],
-        seeNotifications: (unseenNotifications: Notification[]) => {},
-        markAllAsRead: () => {},
-        actionOnNotification: (notificationType: number) => {},
     };
 
     constructor(props: NotificationInboxProps) {
@@ -47,10 +44,10 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
     }
 
     onNotificationButtonClick = () => {
-        const {notifications, seeNotifications} = this.props;
+        const {seeNotifications} = this.props.actions;
 
         if (!this.state.hasOpened) {
-            seeNotifications(notifications.filter((x) => !x.seen));
+            seeNotifications();
         }
 
         this.setState({
@@ -66,7 +63,8 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
     };
 
     render() {
-        const {notifications, markAllAsRead, actionOnNotification} = this.props;
+        const {notifications} = this.props;
+        const {markAllAsRead, actionOnNotification} = this.props.actions;
         const {isInboxVisible, hasOpened} = this.state;
         const unseenNotifications = !notifications.every((x) => x.seen) && !hasOpened;
 
@@ -141,9 +139,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                                             <time dateTime={timestampUtc}>{timestamp}</time>
                                                         </span>
                                                     </div>
-                                                    {!read && (
-                                                        <span className="cmds-notification-inbox__message-dot" />
-                                                    )}
+                                                    {!read && <span className="cmds-notification-inbox__message-dot" />}
                                                 </div>
                                             )
                                         )
