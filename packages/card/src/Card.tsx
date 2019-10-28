@@ -107,8 +107,14 @@ class Card extends PureComponent<CardProps> {
                         {isLoading ? (
                             <Spinner />
                         ) : (
-                            <a href={href}>
-                                <img alt={`Thumbnail preview for ${title}`} src={thumbnailUrl} />
+                            <a
+                                className="cmds-card__thumbnail-link"
+                                href={href}
+                            >
+                                <img
+                                    alt={`Thumbnail preview for ${title}`}
+                                    src={thumbnailUrl}
+                                />
                             </a>
                         )}
                     </div>

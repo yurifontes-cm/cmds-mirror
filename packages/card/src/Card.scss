@@ -4,6 +4,7 @@
  * Card
  *
  * 1. Covers the case where only a title is present in the content.
+ * 2. Prevents the text from jumping when keyboard focused.
  *
  */
 
@@ -14,8 +15,8 @@
 }
 
 .cmds-card .cmds-title {
+    height: calc(1.42 * 2em); // 1.42 is the line-height of .cmds-title
     margin-top: 0;
-    max-height: calc(1.42 * 2em); // 1.42 is the line-height of .cmds-title
     overflow: hidden;
     position: relative;
 }
@@ -36,6 +37,11 @@
     overflow: hidden;
 }
 
+.cmds-card__thumbnail-link:focus {
+    opacity: 0.85;
+    outline: 0;
+}
+
 .cmds-card__thumbnail.is-loading {
     align-items: center;
     width: 100%;
@@ -50,10 +56,17 @@
 
 .cmds-card__title-link {
     color: inherit;
+    display: inline-block; // [2]
     text-decoration: none;
 
     &:hover {
         color: rgba($cmds-g-color-almost-black, 0.8);
+    }
+
+    &:focus {
+        color: rgba($cmds-g-color-almost-black, 0.8);
+        outline: 0;
+        text-decoration: underline;
     }
 }
 
