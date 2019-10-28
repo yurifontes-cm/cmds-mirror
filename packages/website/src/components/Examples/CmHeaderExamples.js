@@ -1,7 +1,7 @@
 import React from 'react';
-import {CmHeader} from '@cmds/cm-header';
-import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '../CodeBlock';
+import { CmHeader } from '@cmds/cm-header';
+import { Spacing } from '@cmds/spacing';
+import { CodeBlock } from '../CodeBlock';
 import './cm-header-examples.scss';
 
 const CmHeaderExamples = () => {
@@ -86,11 +86,11 @@ const CmHeaderExamples = () => {
                             },
                             siteName: 'Chris Wright design',
                             clients: [
-                                {id: '6BAAC868B1BB6F1C', name: 'aa'},
-                                {id: 'BA82556ED49ADE7D', name: 'awa'},
-                                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
-                                {id: 'D200B4C147B835E7', name: 'wat'},
-                                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+                                { id: '6BAAC868B1BB6F1C', name: 'aa' },
+                                { id: 'BA82556ED49ADE7D', name: 'awa' },
+                                { id: 'EC641DD2562EC5BF', name: 'testymctest' },
+                                { id: 'D200B4C147B835E7', name: 'wat' },
+                                { id: '900647BE60FD78D9', name: 'Why not zoidberg' },
                             ],
                         }}
                     />
@@ -153,11 +153,11 @@ const CmHeaderExamples = () => {
                             },
                             siteName: 'Chris Wright design',
                             clients: [
-                                {id: '6BAAC868B1BB6F1C', name: 'aa'},
-                                {id: 'BA82556ED49ADE7D', name: 'awa'},
-                                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
-                                {id: 'D200B4C147B835E7', name: 'wat'},
-                                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+                                { id: '6BAAC868B1BB6F1C', name: 'aa' },
+                                { id: 'BA82556ED49ADE7D', name: 'awa' },
+                                { id: 'EC641DD2562EC5BF', name: 'testymctest' },
+                                { id: 'D200B4C147B835E7', name: 'wat' },
+                                { id: '900647BE60FD78D9', name: 'Why not zoidberg' },
                             ],
                         }}
                     />
@@ -376,11 +376,11 @@ const CmHeaderExamples = () => {
                             },
                             siteName: 'Chris Wright design',
                             clients: [
-                                {id: '6BAAC868B1BB6F1C', name: 'aa'},
-                                {id: 'BA82556ED49ADE7D', name: 'awa'},
-                                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
-                                {id: 'D200B4C147B835E7', name: 'wat'},
-                                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+                                { id: '6BAAC868B1BB6F1C', name: 'aa' },
+                                { id: 'BA82556ED49ADE7D', name: 'awa' },
+                                { id: 'EC641DD2562EC5BF', name: 'testymctest' },
+                                { id: 'D200B4C147B835E7', name: 'wat' },
+                                { id: '900647BE60FD78D9', name: 'Why not zoidberg' },
                             ],
                         }}
                     />
@@ -420,9 +420,9 @@ const CmHeaderExamples = () => {
 />`}
                     </CodeBlock>
 
-                    <h3 className="doc-h3">Using the data provider</h3>
+                    <h3 className="doc-h3">Using the data providers</h3>
                     <p>
-                        We provide a helper class that requests the header data for you, it requires that you pass it a
+                        We provide two helper classes that requests the header and notification data for you. The header helper class requires that you pass it a
                         clientId.{' '}
                     </p>
                     <CmHeader
@@ -452,26 +452,32 @@ const CmHeaderExamples = () => {
                         }}
                     />
                     <CodeBlock>
-                        {`import {HeaderDataProvider, CmHeader} from '@cmds/cm-header';
+                        {`import {HeaderDataProvider, NotificationInboxProvider, CmHeader} from '@cmds/cm-header';
 
 const App = () => (
     <HeaderDataProvider OnHeaderDataError={() => window.location.assign('/error.aspx')} clientId={1234}>
         {({headerData, clientData, isLoadingNavigation, hasErrors}) => (
-            <React.Fragment>
-                {!isLoadingNavigation && (
+            <NotificationInboxProvider hasNotificationCenterAccess={headerData.permissions.notificationcenter}>
+                {({actions, notifications}) => (
                     <React.Fragment>
-                        <CmHeader
-                            {...headerData}
-                            active="insights"
-                            clientData={clientData}
-                            hasErrors={hasErrors} />
-                        <div>
-                            <h1>The rest of my app</h1>
-                            <p>Weeeeee</p>
-                        </div>
+                        {!isLoadingNavigation && (
+                            <React.Fragment>
+                                <CmHeader
+                                    {...headerData}
+                                    actions={actions}
+                                    active="insights"
+                                    clientData={clientData}
+                                    hasErrors={hasErrors}
+                                    notifications={notifications} />
+                                <div>
+                                    <h1>The rest of my app</h1>
+                                    <p>Weeeeee</p>
+                                </div>
+                            </React.Fragment>
+                        )}
                     </React.Fragment>
                 )}
-            </React.Fragment>
+            </NotificationInboxProvider>
         )}
     </HeaderDataProvider>
 );`}
@@ -482,4 +488,4 @@ const App = () => (
     );
 };
 
-export {CmHeaderExamples};
+export { CmHeaderExamples };

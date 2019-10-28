@@ -1,5 +1,5 @@
-import {Component} from 'react';
-import {Notification} from '../CmHeader.types';
+import { Component } from 'react';
+import { Notification } from '../CmHeader.types';
 import PropTypes from 'prop-types';
 
 const NO_NOTIFICATIONS_KEY = 'cm-has-no-account-notifications';
@@ -19,7 +19,7 @@ interface NotificationInboxState {
 export interface NotificationInboxActions {
     actionOnNotification: (notificationType: number) => void;
     markAllAsRead: () => void;
-    seeNotifications: () => void;
+    viewedNotifications: () => void;
 }
 
 type RenderProps = {
@@ -132,7 +132,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
     };
 
     actionOnNotification = (notificationType: number) => {
-        const {notifications} = this.state;
+        const { notifications } = this.state;
         const actionedNotification = notifications.find((x) => x.notificationType === notificationType);
 
         if (!actionedNotification) {
@@ -164,7 +164,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
     };
 
     markAllAsRead = () => {
-        const {notifications} = this.state;
+        const { notifications } = this.state;
 
         if (notifications.every((notification) => notification.read)) {
             return;
@@ -187,7 +187,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
         });
     };
 
-    seeNotifications = () => {
+    viewedNotifications = () => {
         if (this.state.notifications.every((notification) => notification.seen)) {
             return;
         }
@@ -199,19 +199,19 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
     };
 
     render() {
-        const {notifications} = this.state;
+        const { notifications } = this.state;
 
-        const {children: render} = this.props;
+        const { children: render } = this.props;
 
         return render({
             actions: {
                 actionOnNotification: this.actionOnNotification,
                 markAllAsRead: this.markAllAsRead,
-                seeNotifications: this.seeNotifications,
+                viewedNotifications: this.viewedNotifications,
             },
             notifications,
         });
     }
 }
 
-export {NotificationInboxProvider};
+export { NotificationInboxProvider };

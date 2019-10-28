@@ -1,10 +1,10 @@
-import React, {PureComponent} from 'react';
+import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {Button} from '@cmds/button';
-import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {Notification} from '../CmHeader.types';
-import {NotificationInboxActions} from './NotificationInboxProvider';
+import { Button } from '@cmds/button';
+import { ReactClickOutside } from '@cm-utils/react-click-outside';
+import { Notification } from '../CmHeader.types';
+import { NotificationInboxActions } from './NotificationInboxProvider';
 import './NotificationInbox.scss';
 
 interface NotificationInboxProps {
@@ -27,9 +27,9 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
 
     static defaultProps = {
         actions: {
-            actionOnNotification: (notificationType: number) => {},
-            markAllAsRead: () => {},
-            seeNotifications: () => {},
+            actionOnNotification: (notificationType: number) => { },
+            markAllAsRead: () => { },
+            viewedNotifications: () => { },
         },
         notifications: [],
     };
@@ -44,10 +44,10 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
     }
 
     onNotificationButtonClick = () => {
-        const {seeNotifications} = this.props.actions;
+        const { viewedNotifications } = this.props.actions;
 
         if (!this.state.hasOpened) {
-            seeNotifications();
+            viewedNotifications();
         }
 
         this.setState({
@@ -63,9 +63,9 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
     };
 
     render() {
-        const {notifications} = this.props;
-        const {markAllAsRead, actionOnNotification} = this.props.actions;
-        const {isInboxVisible, hasOpened} = this.state;
+        const { notifications } = this.props;
+        const { markAllAsRead, actionOnNotification } = this.props.actions;
+        const { isInboxVisible, hasOpened } = this.state;
         const unseenNotifications = !notifications.every((x) => x.seen) && !hasOpened;
         const hasNotifications = unseenNotifications || notifications.length > 0;
 
@@ -108,48 +108,48 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                             <p>Notifications for your account will appear here.</p>
                                         </div>
                                     ) : (
-                                        notifications.map(
-                                            (
-                                                {
-                                                    linkText,
-                                                    title,
-                                                    message,
-                                                    timestamp,
-                                                    timestampUtc,
-                                                    read,
-                                                    notificationType,
-                                                },
-                                                index
-                                            ) => (
-                                                <div
-                                                    className="cmds-notification-inbox__message cmds-drop-down-menu__link  qa-notification-inbox-link"
-                                                    key={`notification-center-notifications-${index}`}
-                                                    onClick={() => actionOnNotification(notificationType)}>
-                                                    <div>
-                                                        <h2>{title}</h2>
-                                                        <p>{message}</p>
-                                                        {linkText && (
-                                                            <Button
-                                                                id={linkText.replace(' ', '-').toLowerCase()}
-                                                                className="cmds-notification-inbox__message-link"
-                                                                appearance="link">
-                                                                {linkText}
-                                                            </Button>
-                                                        )}
-                                                        <span className="cmds-notification-inbox__message-time">
-                                                            <time dateTime={timestampUtc}>{timestamp}</time>
-                                                        </span>
-                                                    </div>
-                                                    <span
-                                                        className={classNames(
-                                                            'cmds-notification-inbox__message-dot',
-                                                            read && 'has-read'
-                                                        )}
-                                                    />
-                                                </div>
+                                            notifications.map(
+                                                (
+                                                    {
+                                                        linkText,
+                                                        title,
+                                                        message,
+                                                        timestamp,
+                                                        timestampUtc,
+                                                        read,
+                                                        notificationType,
+                                                    },
+                                                    index
+                                                ) => (
+                                                        <div
+                                                            className="cmds-notification-inbox__message cmds-drop-down-menu__link  qa-notification-inbox-link"
+                                                            key={`notification-center-notifications-${index}`}
+                                                            onClick={() => actionOnNotification(notificationType)}>
+                                                            <div>
+                                                                <h2>{title}</h2>
+                                                                <p>{message}</p>
+                                                                {linkText && (
+                                                                    <Button
+                                                                        id={linkText.replace(' ', '-').toLowerCase()}
+                                                                        className="cmds-notification-inbox__message-link"
+                                                                        appearance="link">
+                                                                        {linkText}
+                                                                    </Button>
+                                                                )}
+                                                                <span className="cmds-notification-inbox__message-time">
+                                                                    <time dateTime={timestampUtc}>{timestamp}</time>
+                                                                </span>
+                                                            </div>
+                                                            <span
+                                                                className={classNames(
+                                                                    'cmds-notification-inbox__message-dot',
+                                                                    read && 'has-read'
+                                                                )}
+                                                            />
+                                                        </div>
+                                                    )
                                             )
-                                        )
-                                    )}
+                                        )}
                                 </li>
                             </ul>
                             <span className="cmds-notification-inbox-arrow" aria-hidden="true">
@@ -181,4 +181,4 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
     }
 }
 
-export {NotificationInbox};
+export { NotificationInbox };
