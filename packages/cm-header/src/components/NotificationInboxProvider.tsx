@@ -27,41 +27,9 @@ type RenderProps = {
     notifications: Notification[];
 };
 
-const clearNotificationLocalStorage = (): void => {
-    localStorage.removeItem(NOTIFICATIONS_EXPIRY_KEY);
-    localStorage.removeItem(NO_NOTIFICATIONS_KEY);
-};
-
-const hasNoNotifications = (): boolean => {
-    const now = Date.now();
-
-    const expiresInItem = localStorage.getItem(NOTIFICATIONS_EXPIRY_KEY);
-
-    if (!expiresInItem) {
-        return false;
-    }
-
-    const expiresIn = JSON.parse(expiresInItem);
-
-    if (expiresIn < now) {
-        clearNotificationLocalStorage();
-        return false;
-    }
-
-    return localStorage.getItem(NO_NOTIFICATIONS_KEY) ? true : false;
-};
-
-const setHasNoNotificationsCache = (expiresIn: number) => {
-    const now = Date.now();
-
-    const expiryDate = now + expiresIn;
-
-    localStorage.setItem(NO_NOTIFICATIONS_KEY, 'true');
-    localStorage.setItem(NOTIFICATIONS_EXPIRY_KEY, `${expiryDate}`);
-};
-
 class NotificationInboxProvider extends Component<NotificationInboxProps, NotificationInboxState> {
     notificationAPIUrl: string;
+    isPrivateMode: boolean;
 
     static propTypes = {
         /** Feature flag whether to get account notifications */
@@ -80,7 +48,56 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
         };
 
         this.notificationAPIUrl = '/cm-api/accountNotification';
+        this.isPrivateMode = false;
     }
+
+    clearNotificationLocalStorage = (): void => {
+        if (this.isPrivateMode) {
+            return;
+        }
+
+        localStorage.removeItem(NOTIFICATIONS_EXPIRY_KEY);
+        localStorage.removeItem(NO_NOTIFICATIONS_KEY);
+    };
+
+    hasNoNotifications = (): boolean => {
+        const now = Date.now();
+
+        let expiresInItem;
+
+        try {
+            expiresInItem = localStorage.getItem(NOTIFICATIONS_EXPIRY_KEY);
+        } catch {
+            this.isPrivateMode = true;
+            return false;
+        }
+
+        if (!expiresInItem) {
+            return false;
+        }
+
+        const expiresIn = JSON.parse(expiresInItem);
+
+        if (expiresIn < now) {
+            this.clearNotificationLocalStorage();
+            return false;
+        }
+
+        return localStorage.getItem(NO_NOTIFICATIONS_KEY) ? true : false;
+    };
+
+    setHasNoNotificationsCache = (expiresIn: number) => {
+        if (this.isPrivateMode) {
+            return;
+        }
+
+        const now = Date.now();
+
+        const expiryDate = now + expiresIn;
+
+        localStorage.setItem(NO_NOTIFICATIONS_KEY, 'true');
+        localStorage.setItem(NOTIFICATIONS_EXPIRY_KEY, `${expiryDate}`);
+    };
 
     componentDidMount() {
         if (this.props.hasNotificationCenterAccess) {
@@ -89,7 +106,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
     }
 
     fetchNotifications = () => {
-        if (hasNoNotifications()) {
+        if (this.hasNoNotifications()) {
             return;
         }
 
@@ -109,12 +126,25 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
                 });
 
                 if (notifications.length === 0) {
-                    setHasNoNotificationsCache(DEFAULT_EXPIRY);
+                    this.setHasNoNotificationsCache(DEFAULT_EXPIRY);
                 }
             });
     };
 
     actionOnNotification = (notificationType: number) => {
+        const {notifications} = this.state;
+        const actionedNotification = notifications.find((x) => x.notificationType === notificationType);
+
+        if (!actionedNotification) {
+            return;
+        }
+
+        actionedNotification.read = true;
+
+        this.setState({
+            notifications: [...notifications, actionedNotification],
+        });
+
         fetch(`${this.notificationAPIUrl}/takenaction?inAppNotificationType=${notificationType}`, {
             method: 'POST',
             credentials: 'include',

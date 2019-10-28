@@ -35,7 +35,7 @@
     }
 }
 
-.cmds-notification-inbox.has-notification .cmds-notification-inbox__svg {
+.cmds-notification-inbox.has-new-notification .cmds-notification-inbox__svg {
     animation: ring 1.5s ease;
     transform-origin: top center;
 }
@@ -148,6 +148,11 @@
     margin-top: 7px;
     min-width: 8px;
     width: 8px;
+    transition: background-color 0.3s ease-in-out;
+
+    &.has-read {
+        display: none;
+    }
 }
 
 .cmds-notification-inbox__message-svg {
