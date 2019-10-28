@@ -15,8 +15,8 @@
 }
 
 .cmds-card .cmds-title {
-    height: calc(1.42 * 2em); // 1.42 is the line-height of .cmds-title
     margin-top: 0;
+    max-height: calc(1.42 * 2em); // 1.42 is the line-height of .cmds-title
     overflow: hidden;
     position: relative;
 }

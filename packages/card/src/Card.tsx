@@ -2,7 +2,6 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {Box} from '@cmds/box';
-import {Button} from '@cmds/button';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {OverflowIcon} from '@cmds/icon';
 import {Spinner} from '@cmds/spinner';
@@ -47,6 +46,10 @@ class Card extends PureComponent<CardProps> {
              * A function that calls when clicked.
              */
             onClick: PropTypes.func.isRequired,
+            /**
+             * Signals if the action is a destructive action and should be highlighted.
+             */
+            isDestructiveAction: PropTypes.bool,
         }),
         /**
          * Child elements, which serve as supporting text for the component.
