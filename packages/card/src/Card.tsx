@@ -31,6 +31,9 @@ interface CardProps {
  */
 class Card extends PureComponent<CardProps> {
     static propTypes = {
+        /**
+         * Supplementary actions, which will automatically display in an Overflow menu on the card.
+         */
         actions: PropTypes.shape({
             /**
              * A unique identifier for the action.
@@ -45,14 +48,38 @@ class Card extends PureComponent<CardProps> {
              */
             onClick: PropTypes.func.isRequired,
         }),
+        /**
+         * Child elements, which serve as supporting text for the component.
+         */
         children: PropTypes.node,
+        /**
+         * A `href` value for the location the component links to.
+         */
         href: PropTypes.string.isRequired,
+        /**
+         * Allows you to add an icon to the bottom left of the component.
+         */
         iconSlot: PropTypes.node,
+        /**
+         * A unique identifier for the component.
+         */
         id: PropTypes.string,
+        /**
+         * Signals if the component is in a loading state.
+         */
         isLoading: PropTypes.bool,
+        /**
+         * A subtitle that appears under the title.
+         */
         subtitle: PropTypes.string,
-        title: PropTypes.string,
+        /**
+         * A thumbnail image URL for the component.
+         */
         thumbnailUrl: PropTypes.string,
+        /**
+         * A title for the component.
+         */
+        title: PropTypes.string,
     };
 
     render() {
@@ -69,20 +96,6 @@ class Card extends PureComponent<CardProps> {
         } = this.props;
 
         const hasActionsOrIcons = actions || iconSlot;
-
-        const truncateTitle = (title: string) => {
-            if (title.length >= 44) {
-                return title.slice(0, 44);
-            } else {
-                return title;
-            }
-        }
-
-        const requiresTruncation = (title: string) => {
-            if (title.length >= 43) {
-                return true;
-            }
-        }
 
         return (
             <Box className="cmds-card">
@@ -101,10 +114,8 @@ class Card extends PureComponent<CardProps> {
                     </div>
                 )}
                 <div className="cmds-card__content">
-                    <h2 className={classNames({
-                        'is-truncated': requiresTruncation(title),
-                    }, 'cmds-title cmds-g-break-word')}>
-                        <a className="cmds-card__title-link" href={href}>{truncateTitle(title)}</a>
+                    <h2 className="cmds-title cmds-g-break-word">
+                        <a className="cmds-card__title-link" href={href}>{title}</a>
                     </h2>
                     {subtitle && (
                         <div className="cmds-card__subtitle">{subtitle}</div>

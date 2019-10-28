@@ -30,7 +30,8 @@ const CardCSSGrid = () => (
                         name: "Delete",
                         onClick: () => {
                             console.log("you clicked delete");
-                        }
+                        },
+                        isDestructiveAction: true,
                     }
                 ]}
                 thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
@@ -64,7 +65,8 @@ const CardCSSGrid = () => (
                         name: "Delete",
                         onClick: () => {
                             console.log("you clicked delete");
-                        }
+                        },
+                        isDestructiveAction: true,
                     }
                 ]}
                 thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fsmallworlddoggie.com%2Fwp-content%2Fuploads%2F2014%2F04%2Fdogs1.jpg&f=1&nofb=1"
@@ -96,7 +98,8 @@ const CardCSSGrid = () => (
                         name: "Delete",
                         onClick: () => {
                             console.log("you clicked delete");
-                        }
+                        },
+                        isDestructiveAction: true,
                     }
                 ]}
                 thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.wagwalkingweb.com%2Fmedia%2Farticles%2Fdog%2Fvaginal-prolapse%2Fvaginal-prolapse.jpg&f=1&nofb=1"
@@ -129,7 +132,8 @@ const CardCSSGrid = () => (
                         name: "Delete",
                         onClick: () => {
                             console.log("you clicked delete");
-                        }
+                        },
+                        isDestructiveAction: true,
                     }
                 ]}
                 thumbnailUrl=""
@@ -161,7 +165,8 @@ const CardCSSGrid = () => (
                         name: "Delete",
                         onClick: () => {
                             console.log("you clicked delete");
-                        }
+                        },
+                        isDestructiveAction: true,
                     }
                 ]}
                 href="https://cmds.campmon.com/"
@@ -192,7 +197,8 @@ const CardCSSGrid = () => (
                         name: "Delete",
                         onClick: () => {
                             console.log("you clicked delete");
-                        }
+                        },
+                        isDestructiveAction: true,
                     }
                 ]}
                 thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%3Fid%3DOIP.AcmoJQ90otQQWdABrpJsBwHaE7%26pid%3DApi&f=1"
@@ -226,7 +232,8 @@ const CardCSSGrid = () => (
                         name: "Delete",
                         onClick: () => {
                             console.log("you clicked delete");
-                        }
+                        },
+                        isDestructiveAction: true,
                     }
                 ]}
                 thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
@@ -260,7 +267,8 @@ const CardCSSGrid = () => (
                         name: "Delete",
                         onClick: () => {
                             console.log("you clicked delete");
-                        }
+                        },
+                        isDestructiveAction: true,
                     }
                 ]}
                 thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fbuzzsharer.com%2Fwp-content%2Fuploads%2F2015%2F07%2Fbeautiful-french-bulldog-photo.jpg&f=1&nofb=1"
@@ -373,7 +381,8 @@ const CardNoSuppText = () => (
                 name: "Delete",
                 onClick: () => {
                     console.log("you clicked delete");
-                }
+                },
+                isDestructiveAction: true,
             }
         ]}
         thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fsmallworlddoggie.com%2Fwp-content%2Fuploads%2F2014%2F04%2Fdogs1.jpg&f=1&nofb=1"
@@ -407,7 +416,8 @@ const CardLoadingState = () => (
                 name: "Delete",
                 onClick: () => {
                     console.log("you clicked delete");
-                }
+                },
+                isDestructiveAction: true,
             }
         ]}
         thumbnailUrl=""
@@ -440,7 +450,8 @@ const CardNoThumbnail = () => (
                 name: "Delete",
                 onClick: () => {
                     console.log("you clicked delete");
-                }
+                },
+                isDestructiveAction: true,
             }
         ]}
         href="https://cmds.campmon.com/"
@@ -517,85 +528,199 @@ const CardTruncatedTitle = () => (
     <div className="c-grid">
         <div className="c-grid__item">
             <Card
-                id="1"
-                title="Paint your palette blue and gray. Look out on a summer’s day. With eyes that know the darkness in my soul"
+                id="spook-1"
+                title="Spooky pumpkin patterns to try this Halloween season"
                 subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
-                iconSlot={
-                    <div>
-                        <StarIcon />
-                    </div>
-                }
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.Bd0AWNGvO1rD8RiRI62hvwHaE9%26pid%3DApi&f=1"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
                 href="https://cmds.campmon.com/"
             />
         </div>
         <div className="c-grid__item">
             <Card
-                id="2"
-                title="listen, doo da doooo~ do you want to know a secret ~ I promise not to tell"
+                id="spook-2"
+                title="Are you afraid of the dark? Do you like pumpkins? Take this quiz and find out!"
                 subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
-                iconSlot={
-                    <div>
-                        <StarIcon />
-                    </div>
-                }
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fmedia.beam.usnews.com%2Fe1%2Feb%2F990c715d4ab6a0aa4b42efa45704%2F161004-halloweenpumpkins-stock.jpg&f=1&nofb=1"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
                 href="https://cmds.campmon.com/"
             />
         </div>
         <div className="c-grid__item">
             <Card
-                id="3"
-                title="I bless the rains down in Africa wooe and then I sang"
+                id="spook-3"
+                title="How to get the best treats this trick-or-treat season, guaranteed"
                 subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
-                iconSlot={
-                    <div>
-                        <StarIcon />
-                    </div>
-                }
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.A71xI-jINUfZ6ybzifFcjgHaEo%26pid%3DApi&f=1"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
                 href="https://cmds.campmon.com/"
             />
         </div>
         <div className="c-grid__item">
             <Card
-                id="4"
-                title="Mammia mia. Here I go again my my"
+                id="spook-4"
+                title="Don’t miss Disneyland Halloween celebrations"
                 subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
-                iconSlot={
-                    <div>
-                        <StarIcon />
-                    </div>
-                }
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.mjCaCIPeEPjc7UnZklK4MAHaEE%26pid%3DApi&f=1"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
                 href="https://cmds.campmon.com/"
             />
         </div>
         <div className="c-grid__item">
             <Card
-                id="5"
-                title="Mary had a little lamb, its fleece was white as snow"
+                id="spook-5"
+                title="Spooky sights, create your own spooky pumpkins and cakepops, and more!"
                 subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
-                iconSlot={
-                    <div>
-                        <StarIcon />
-                    </div>
-                }
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.CSYI9NiA9Caj2h1aKtvXswHaER%26pid%3DApi&f=1"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
                 href="https://cmds.campmon.com/"
             />
         </div>
         <div className="c-grid__item">
             <Card
-                id="6"
-                title="MmmaamamaMAmaMAMAMMm AMAMaaMMMMM"
+                id="spook-6"
+                title="Our top 10 Halloween movies to watch this year"
                 subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
-                iconSlot={
-                    <div>
-                        <StarIcon />
-                    </div>
-                }
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.ObSWJrpQqIvn_xkFz7toOAHaNK%26pid%3DApi&f=1"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
                 href="https://cmds.campmon.com/"
             />
         </div>
