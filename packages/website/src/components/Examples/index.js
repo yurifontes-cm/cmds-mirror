@@ -38,6 +38,7 @@ import {DropMenuExamples} from './DropMenuExamples';
 import {OverflowMenuExamples} from './OverflowMenuExamples';
 import {CodeblockExamples} from './CodeblockExamples';
 import {ColorpickerExamples} from './ColorpickerExamples';
+import {CardExamples} from './CardExamples';
 import {CmHeaderExamples} from './CmHeaderExamples';
 
 export const exampleRegister = {
@@ -47,6 +48,7 @@ export const exampleRegister = {
     Box: BoxExamples,
     Breadcrumbs: BreadcrumbsExamples,
     Button: ButtonExamples,
+    Card: CardExamples,
     ChartLegend: ChartLegendExamples,
     Checkbox: CheckboxExamples,
     Choice: ChoiceExamples,

@@ -1,6 +1,7 @@
 import {BannerPreview} from './BannerPreview';
 import {BoxPreview} from './BoxPreview';
 import {ButtonPreview} from './ButtonPreview';
+import {CardPreview} from './CardPreview';
 import {ChoicePreview} from './ChoicePreview';
 import {DividerPreview} from './DividerPreview';
 import {OverflowMenuPreview} from './OverflowMenuPreview';
@@ -19,6 +20,7 @@ export const componentPreviewRegister = {
     Banner: BannerPreview,
     Box: BoxPreview,
     Button: ButtonPreview,
+    Card: CardPreview,
     Choice: ChoicePreview,
     Divider: DividerPreview,
     Input: InputPreview,
