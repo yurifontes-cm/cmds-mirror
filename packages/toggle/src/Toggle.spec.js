@@ -57,11 +57,4 @@ describe('Toggle', () => {
         expect(wrapper.find('.hi').length).toEqual(1);
     });
 
-    it('should render a qa-hook', () => {
-        const wrapper = shallow(<Toggle className="hi"
-            id="yep"
-            name="bob" />);
-
-        expect(wrapper.find('.qa-input-yep').length).toEqual(1);
-    });
 });
