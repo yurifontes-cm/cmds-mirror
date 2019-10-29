@@ -1,7 +1,7 @@
 import React from 'react';
-import { CmHeader } from '@cmds/cm-header';
-import { Spacing } from '@cmds/spacing';
-import { CodeBlock } from '../CodeBlock';
+import {CmHeader} from '@cmds/cm-header';
+import {Spacing} from '@cmds/spacing';
+import {CodeBlock} from '../CodeBlock';
 import './cm-header-examples.scss';
 
 const CmHeaderExamples = () => {
@@ -86,11 +86,11 @@ const CmHeaderExamples = () => {
                             },
                             siteName: 'Chris Wright design',
                             clients: [
-                                { id: '6BAAC868B1BB6F1C', name: 'aa' },
-                                { id: 'BA82556ED49ADE7D', name: 'awa' },
-                                { id: 'EC641DD2562EC5BF', name: 'testymctest' },
-                                { id: 'D200B4C147B835E7', name: 'wat' },
-                                { id: '900647BE60FD78D9', name: 'Why not zoidberg' },
+                                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                                {id: 'BA82556ED49ADE7D', name: 'awa'},
+                                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                                {id: 'D200B4C147B835E7', name: 'wat'},
+                                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
                             ],
                         }}
                     />
@@ -153,11 +153,11 @@ const CmHeaderExamples = () => {
                             },
                             siteName: 'Chris Wright design',
                             clients: [
-                                { id: '6BAAC868B1BB6F1C', name: 'aa' },
-                                { id: 'BA82556ED49ADE7D', name: 'awa' },
-                                { id: 'EC641DD2562EC5BF', name: 'testymctest' },
-                                { id: 'D200B4C147B835E7', name: 'wat' },
-                                { id: '900647BE60FD78D9', name: 'Why not zoidberg' },
+                                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                                {id: 'BA82556ED49ADE7D', name: 'awa'},
+                                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                                {id: 'D200B4C147B835E7', name: 'wat'},
+                                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
                             ],
                         }}
                     />
@@ -376,11 +376,11 @@ const CmHeaderExamples = () => {
                             },
                             siteName: 'Chris Wright design',
                             clients: [
-                                { id: '6BAAC868B1BB6F1C', name: 'aa' },
-                                { id: 'BA82556ED49ADE7D', name: 'awa' },
-                                { id: 'EC641DD2562EC5BF', name: 'testymctest' },
-                                { id: 'D200B4C147B835E7', name: 'wat' },
-                                { id: '900647BE60FD78D9', name: 'Why not zoidberg' },
+                                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                                {id: 'BA82556ED49ADE7D', name: 'awa'},
+                                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                                {id: 'D200B4C147B835E7', name: 'wat'},
+                                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
                             ],
                         }}
                     />
@@ -422,8 +422,8 @@ const CmHeaderExamples = () => {
 
                     <h3 className="doc-h3">Using the data providers</h3>
                     <p>
-                        We provide two helper classes that requests the header and notification data for you. The header helper class requires that you pass it a
-                        clientId.{' '}
+                        We provide two helper classes that requests the header and notification data for you. The header
+                        helper class requires that you pass it a clientId.{' '}
                     </p>
                     <CmHeader
                         {...{
@@ -488,4 +488,4 @@ const App = () => (
     );
 };
 
-export { CmHeaderExamples };
+export {CmHeaderExamples};
