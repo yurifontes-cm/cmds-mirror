@@ -1,6 +1,7 @@
 import {BannerGuidelines} from './BannerGuidelines';
 import {BoxGuidelines} from './BoxGuidelines';
 import {ButtonGuidelines} from './ButtonGuidelines';
+import {CardGuidelines} from './CardGuidelines';
 import {ChoiceGuidelines} from './ChoiceGuidelines';
 import {DividerGuidelines} from './DividerGuidelines';
 import {EditInlineGuidelines} from './EditInlineGuidelines';
@@ -23,6 +24,7 @@ export const guidelinesRegister = {
     Banner: BannerGuidelines,
     Box: BoxGuidelines,
     Button: ButtonGuidelines,
+    Card: CardGuidelines,
     Choice: ChoiceGuidelines,
     Divider: DividerGuidelines,
     EditInline: EditInlineGuidelines,
