@@ -1,3 +1,6 @@
+#### 0.2.2 (30 Oct 2019)
+* Fix: Add `display: flex` to icon slot.
+
 #### 0.2.1 (29 Oct 2019)
 * Fix: Add `title` for anchor element.
 
