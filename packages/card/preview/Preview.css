@@ -4,6 +4,7 @@
 @import '@cmds/box/dist/component.css';
 @import '@cmds/overflow-menu/dist/component.css';
 @import '@cmds/spinner/dist/component.css';
+@import '@cmds/button/dist/component.css';
 
 .c-grid {
     display: flex;
