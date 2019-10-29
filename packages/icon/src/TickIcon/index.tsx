@@ -31,12 +31,12 @@ class TickIcon extends PureComponent<Props> {
         );
 
         return (
-            <div className={classList}>
+            <span className={classList}>
                 <Icon {...props} viewBox="0 0 54 54">
                     <circle className="cmds-icon-tick__path cmds-icon-tick__circle" cx="27" cy="27" fill="none" r="25" />
                     <path className="cmds-icon-tick__path cmds-icon-tick__check" d="M14.1 27.2l7.1 7.2 16.7-16.8" fill="none" />
                 </Icon>
-            </div>
+            </span>
         );
     }
 }

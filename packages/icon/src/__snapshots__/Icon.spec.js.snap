@@ -565,32 +565,35 @@ exports[`Icon should render TickIcon 1`] = `
   isActive={false}
   size="16"
 >
-  <Icon
+  <span
     className=""
-    color="red"
-    size="16"
-    viewBox="0 0 54 54"
   >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
+    <Icon
+      color="red"
+      size="16"
       viewBox="0 0 54 54"
     >
-      <circle
-        className="cmds-icon-tick__path cmds-icon-tick__circle"
-        cx="27"
-        cy="27"
-        fill="none"
-        r="25"
-      />
-      <path
-        className="cmds-icon-tick__path cmds-icon-tick__check"
-        d="M14.1 27.2l7.1 7.2 16.7-16.8"
-        fill="none"
-      />
-    </svg>
-  </Icon>
+      <svg
+        aria-hidden="true"
+        className="cmds-icon cmds-icon--size-16"
+        fill="red"
+        focusable="false"
+        viewBox="0 0 54 54"
+      >
+        <circle
+          className="cmds-icon-tick__path cmds-icon-tick__circle"
+          cx="27"
+          cy="27"
+          fill="none"
+          r="25"
+        />
+        <path
+          className="cmds-icon-tick__path cmds-icon-tick__check"
+          d="M14.1 27.2l7.1 7.2 16.7-16.8"
+          fill="none"
+        />
+      </svg>
+    </Icon>
+  </span>
 </TickIcon>
 `;
