@@ -24,9 +24,7 @@ interface CardProps {
     thumbnailUrl?: string;
     title: React.ReactNode | React.ReactNode[];
 }
-/**
- * A Card is a flexible container for a collection of actionable items.
- */
+
 class Card extends PureComponent<CardProps> {
     static propTypes = {
         /**
@@ -73,7 +71,7 @@ class Card extends PureComponent<CardProps> {
         /**
          * A subtitle that appears under the title.
          */
-        subtitle: PropTypes.node,
+        subtitle: PropTypes.string,
         /**
          * A thumbnail image URL for the component.
          */
@@ -81,7 +79,7 @@ class Card extends PureComponent<CardProps> {
         /**
          * A title for the component.
          */
-        title: PropTypes.string,
+        title: PropTypes.node,
     };
 
     render() {
@@ -123,7 +121,13 @@ class Card extends PureComponent<CardProps> {
                 )}
                 <div className="cmds-card__content">
                     <h2 className="cmds-title cmds-g-break-word">
-                        <a className="cmds-card__title-link" href={href}>{title}</a>
+                        <a
+                            className="cmds-card__title-link"
+                            href={href}
+                            title={`${title}`}
+                        >
+                            {title}
+                        </a>
                     </h2>
                     {subtitle && (
                         <div className="cmds-card__subtitle">{subtitle}</div>
