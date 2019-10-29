@@ -1,3 +1,6 @@
+#### 0.2.3 (30 Oct 2019)
+* Fix: Add defensive line height to overflow actions trigger.
+
 #### 0.2.2 (30 Oct 2019)
 * Fix: Add `display: flex` to icon slot.
 
