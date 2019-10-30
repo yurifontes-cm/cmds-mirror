@@ -155,6 +155,7 @@ class Card extends PureComponent<CardProps> {
                                         <OverflowMenuItem
                                             key={`${id}-menu-item-${index}`}
                                             isDestructiveAction={actionItem.isDestructiveAction}
+                                            onClick={actionItem.onClick}
                                         >
                                             {actionItem.name}
                                         </OverflowMenuItem>

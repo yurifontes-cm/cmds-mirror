@@ -1,3 +1,6 @@
+#### 0.2.4 (30 Oct 2019)
+* Fix: Pass `onClick` to Overflow menu item.
+
 #### 0.2.3 (30 Oct 2019)
 * Fix: Add defensive line height to overflow actions trigger.
 
