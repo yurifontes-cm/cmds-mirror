@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {Notification} from '../CmHeader.types';
-import {NotificationInboxActions} from './NotificationInboxProvider';
+import {NotificationInboxActions, NotificationInboxAction} from './NotificationInboxProvider';
 import './NotificationInbox.scss';
 
 interface NotificationInboxProps {
@@ -27,9 +27,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
 
     static defaultProps = {
         actions: {
-            actionOnNotification: (notificationType: number) => {},
-            markAllAsRead: () => {},
-            viewedNotifications: () => {},
+            actionOnNotification: (action: NotificationInboxAction, notificationType?: number) => {},
         },
         notifications: [],
     };
@@ -44,10 +42,10 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
     }
 
     onNotificationButtonClick = () => {
-        const {viewedNotifications} = this.props.actions;
+        const {actionOnNotification} = this.props.actions;
 
         if (!this.state.hasOpened) {
-            viewedNotifications();
+            actionOnNotification(NotificationInboxAction.SEEN);
         }
 
         this.setState({
@@ -64,7 +62,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
 
     render() {
         const {notifications} = this.props;
-        const {markAllAsRead, actionOnNotification} = this.props.actions;
+        const {actionOnNotification} = this.props.actions;
         const {isInboxVisible, hasOpened} = this.state;
         const unseenNotifications = !notifications.every((x) => x.seen) && !hasOpened;
         const hasNotifications = unseenNotifications || notifications.length > 0;
@@ -88,7 +86,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                             appearance="link-secondary"
                                             ariaLabel="Mark all as read"
                                             id="mark-all"
-                                            onClick={markAllAsRead}
+                                            onClick={() => actionOnNotification(NotificationInboxAction.READ)}
                                             isDisabled={notifications.every((x) => x.read)}>
                                             Mark all as read
                                         </Button>
@@ -124,7 +122,12 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                                 <div
                                                     className="cmds-notification-inbox__message cmds-drop-down-menu__link  qa-notification-inbox-link"
                                                     key={`notification-center-notifications-${index}`}
-                                                    onClick={() => actionOnNotification(notificationType)}>
+                                                    onClick={() =>
+                                                        actionOnNotification(
+                                                            NotificationInboxAction.ACTION,
+                                                            notificationType
+                                                        )
+                                                    }>
                                                     <div>
                                                         <h2>{title}</h2>
                                                         <p>{message}</p>

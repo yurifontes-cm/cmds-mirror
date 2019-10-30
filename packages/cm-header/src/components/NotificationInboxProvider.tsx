@@ -6,6 +6,7 @@ const NO_NOTIFICATIONS_KEY = 'cm-has-no-account-notifications';
 const NOTIFICATIONS_EXPIRY_KEY = 'cm-account-notifications__expires-in';
 // one day
 const DEFAULT_EXPIRY = 24 * 60 * 60;
+const CURRENT_API_VERSION_HEADER = 'application/vnd.cm-api.v2+json';
 
 interface NotificationInboxProps {
     children: (args: RenderProps) => JSX.Element | JSX.Element[];
@@ -17,14 +18,57 @@ interface NotificationInboxState {
 }
 
 export interface NotificationInboxActions {
-    actionOnNotification: (notificationType: number) => void;
-    markAllAsRead: () => void;
-    viewedNotifications: () => void;
+    actionOnNotification: (action: NotificationInboxAction, notificationType?: number) => void;
+}
+
+export enum NotificationInboxAction {
+    ACTION = 'Action',
+    READ = 'Read',
+    SEEN = 'Seen',
 }
 
 type RenderProps = {
     actions: NotificationInboxActions;
     notifications: Notification[];
+};
+
+interface MessageBody {
+    [action: string]: boolean | number | undefined;
+    inAppNotificationType?: number;
+}
+
+// copying from app/js/src/utils/getVerificationToken.ts in the monolith :'(
+const getCmApiTokenFromCookie = (): string => {
+    const [name, xsrf] = document.cookie
+        .split(';')
+        .find((item) => item.trim().startsWith('API-CSRF-TOKEN='))!
+        .split('=');
+    return xsrf;
+};
+
+const sendApiRequest = (url: string, data: any): Promise<Response> => {
+    const tokens = fetch(`/cm-api/getcsrftokens`);
+    // map object into FormUrlEncoded format i.e. Action=true&inAppNotificationType=1
+    const patchParams = Object.keys(data)
+        .map((key) => {
+            return encodeURIComponent(key) + '=' + encodeURIComponent(data[key]);
+        })
+        .join('&');
+
+    return tokens.then(() => {
+        const xsrf = getCmApiTokenFromCookie();
+
+        return fetch(encodeURI(url), {
+            headers: {
+                'Content-type': 'application/x-www-form-urlencoded',
+                Accept: CURRENT_API_VERSION_HEADER,
+                'API-XSRF-TOKEN': xsrf,
+            },
+            method: 'PATCH',
+            body: patchParams,
+            credentials: 'include',
+        });
+    });
 };
 
 class NotificationInboxProvider extends Component<NotificationInboxProps, NotificationInboxState> {
@@ -47,7 +91,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
             notifications: [],
         };
 
-        this.notificationAPIUrl = '/cm-api/accountNotification';
+        this.notificationAPIUrl = '/cm-api/accounts/notifications';
         this.isPrivateMode = false;
     }
 
@@ -68,6 +112,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
         try {
             expiresInItem = localStorage.getItem(NOTIFICATIONS_EXPIRY_KEY);
         } catch {
+            // if we detect an error here we'll stop using local storage
             this.isPrivateMode = true;
             return false;
         }
@@ -110,7 +155,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
             return;
         }
 
-        fetch(`${this.notificationAPIUrl}/current`, {
+        fetch(this.notificationAPIUrl, {
             method: 'GET',
         })
             .then((res) => {
@@ -131,83 +176,95 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
             });
     };
 
-    actionOnNotification = (notificationType: number) => {
+    updateNotificationsState = (action: NotificationInboxAction): boolean => {
         const {notifications} = this.state;
-        const actionedNotification = notifications.find((x) => x.notificationType === notificationType);
-
-        if (!actionedNotification) {
-            return;
+        const toNotificationState = action.toLowerCase();
+        if (notifications.every((notification) => notification[toNotificationState] as boolean)) {
+            return false;
         }
 
-        actionedNotification.read = true;
-
-        this.setState({
-            notifications: [...notifications, actionedNotification],
-        });
-
-        fetch(`${this.notificationAPIUrl}/takenaction?inAppNotificationType=${notificationType}`, {
-            method: 'POST',
-            credentials: 'include',
-        })
-            .then((res) => {
-                if (res.ok) {
-                    return res.json();
-                }
-            })
-            .then((response) => {
-                const actionLink = response.data;
-
-                if (actionLink) {
-                    window.location.assign(actionLink);
-                }
-            });
-    };
-
-    markAllAsRead = () => {
-        const {notifications} = this.state;
-
-        if (notifications.every((notification) => notification.read)) {
-            return;
-        }
-
-        const readNotifications = notifications.map((notification) => {
+        const updatedNotifications = notifications.map((notification) => {
             return {
                 ...notification,
-                read: true,
+                [toNotificationState]: true,
             };
         });
 
         this.setState({
-            notifications: readNotifications,
+            notifications: updatedNotifications,
         });
 
-        fetch(`${this.notificationAPIUrl}/markallasread`, {
-            method: 'POST',
-            credentials: 'include',
-        });
+        return true;
     };
 
-    viewedNotifications = () => {
-        if (this.state.notifications.every((notification) => notification.seen)) {
-            return;
+    actionOnNotification = (action: NotificationInboxAction, notificationType: number | undefined) => {
+        const {notifications} = this.state;
+        let messageBody: MessageBody = {
+            [action]: true,
+        };
+
+        switch (action) {
+            case NotificationInboxAction.ACTION: {
+                if (!notificationType) {
+                    return;
+                }
+
+                const actionedNotification = notifications.find((x) => x.notificationType === notificationType);
+                if (!actionedNotification) {
+                    return;
+                }
+
+                // set actioned notification to "read" status
+                actionedNotification.read = true;
+                this.setState({
+                    notifications: [...notifications, actionedNotification],
+                });
+
+                messageBody.inAppNotificationType = notificationType;
+                break;
+            }
+            case NotificationInboxAction.READ: {
+                if (!this.updateNotificationsState(action)) {
+                    return;
+                }
+                break;
+            }
+            case NotificationInboxAction.SEEN: {
+                if (!this.updateNotificationsState(action)) {
+                    return;
+                }
+                break;
+            }
+            default: {
+                return;
+            }
         }
 
-        fetch(`${this.notificationAPIUrl}/seennotifications`, {
-            method: 'POST',
-            credentials: 'include',
-        });
+        sendApiRequest(this.notificationAPIUrl, messageBody)
+            .then((res) => {
+                if (res.ok && action === NotificationInboxAction.ACTION) {
+                    return res.json();
+                }
+            })
+            .then((response) => {
+                if (action !== NotificationInboxAction.ACTION) {
+                    return;
+                }
+
+                const link = response.data._links.action.href;
+                if (link) {
+                    window.location.assign(link);
+                }
+            });
     };
 
     render() {
         const {notifications} = this.state;
-
         const {children: render} = this.props;
 
         return render({
             actions: {
                 actionOnNotification: this.actionOnNotification,
-                markAllAsRead: this.markAllAsRead,
-                viewedNotifications: this.viewedNotifications,
             },
             notifications,
         });

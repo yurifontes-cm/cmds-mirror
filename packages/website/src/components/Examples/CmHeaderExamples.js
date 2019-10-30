@@ -457,7 +457,7 @@ const CmHeaderExamples = () => {
 const App = () => (
     <HeaderDataProvider OnHeaderDataError={() => window.location.assign('/error.aspx')} clientId={1234}>
         {({headerData, clientData, isLoadingNavigation, hasErrors}) => (
-            <NotificationInboxProvider hasNotificationCenterAccess={headerData.permissions.notificationcenter}>
+            <NotificationInboxProvider hasNotificationCenterAccess={headerData ? headerData.permissions.notificationCenter : false}>
                 {({actions, notifications}) => (
                     <React.Fragment>
                         {!isLoadingNavigation && (
