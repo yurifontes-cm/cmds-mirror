@@ -157,6 +157,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
 
         fetch(this.notificationAPIUrl, {
             method: 'GET',
+            credentials: 'include',
         })
             .then((res) => {
                 if (res.ok) {
