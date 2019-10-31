@@ -20,6 +20,7 @@ export type Notification = {
     read: boolean;
     seen: boolean;
     linkText: string;
+    [key: string]: string | number | boolean;
 };
 
 export type Permissions = {

@@ -8,6 +8,7 @@ import {SiteNavigationPanel} from './SiteNavigationPanel';
 import {createAgencySiteNavigationSecondaryLinks} from '../CmHeader.paths';
 import {AccountType, ActivePage, Client, Permissions, Notification} from '../CmHeader.types';
 import './agency-header.scss';
+import {NotificationInboxActions} from './NotificationInboxProvider';
 
 const isLightHeader = (backgroundColor: string) => {
     const {red, green, blue} = hexToRgb(backgroundColor);
@@ -22,6 +23,7 @@ const isLightHeader = (backgroundColor: string) => {
 interface AgencyHeaderProps {
     accountId: string;
     accountType: AccountType;
+    actions: NotificationInboxActions;
     active: ActivePage;
     email: string;
     clientId: string;
@@ -38,6 +40,7 @@ interface AgencyHeaderProps {
 const AgencyHeader = ({
     accountId,
     accountType,
+    actions,
     active,
     email,
     clientId,
@@ -68,6 +71,7 @@ const AgencyHeader = ({
                 <AgencyPanel
                     accountId={accountId}
                     accountType={accountType}
+                    actions={actions}
                     active={active}
                     backgroundColor={backgroundColor}
                     clientId={clientId}

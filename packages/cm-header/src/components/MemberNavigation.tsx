@@ -11,6 +11,7 @@ import {Pill} from './Pill';
 import {GENERAL_LINKS} from '../CmHeader.paths';
 import {ActivePage, AccountType, Permissions, Notification} from '../CmHeader.types';
 import './member-navigation.scss';
+import {NotificationInboxActions} from './NotificationInboxProvider';
 
 const MEMBER_MENU_ID = {
     [ACCOUNT_TYPES.direct]: 'menu-button',
@@ -20,6 +21,7 @@ const MEMBER_MENU_ID = {
 interface Props {
     active: ActivePage;
     accountType: AccountType;
+    actions: NotificationInboxActions;
     billingPlanSelected?: boolean;
     billingPlanSource?: string;
     email: string;
@@ -33,6 +35,7 @@ class MemberNavigation extends PureComponent<Props> {
         const {
             active,
             accountType,
+            actions,
             billingPlanSelected,
             billingPlanSource,
             email,
@@ -62,7 +65,7 @@ class MemberNavigation extends PureComponent<Props> {
                 </li>
                 {permissions.notificationcenter && (
                     <li>
-                        <NotificationInbox notifications={notifications} />
+                        <NotificationInbox actions={actions} notifications={notifications} />
                     </li>
                 )}
                 <li>

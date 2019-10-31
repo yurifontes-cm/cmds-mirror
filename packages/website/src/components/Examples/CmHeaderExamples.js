@@ -277,15 +277,6 @@ const CmHeaderExamples = () => {
                                     seen: false,
                                     timestamp: '2 hours ago',
                                 },
-                                {
-                                    title: 'Authenticate your domain now!',
-                                    message:
-                                        'Idk some text telling you why you should authenticate your domain now for better sending or something',
-                                    link: '',
-                                    read: false,
-                                    seen: false,
-                                    timestamp: '56 hours ago',
-                                },
                             ],
                             permissions: {
                                 admin: true,
@@ -335,15 +326,6 @@ const CmHeaderExamples = () => {
                 read: false,
                 seen: false,
                 timestamp: '2 hours ago',
-            },
-            {
-                title: 'Authenticate your domain now!',
-                message:
-                    'Idk some text telling you why you should authenticate your domain now for better sending or something',
-                link: '',
-                read: false,
-                seen: false,
-                timestamp: '56 hours ago',
             },
         ],
         siteName: 'Campaign Monitor',
@@ -420,10 +402,10 @@ const CmHeaderExamples = () => {
 />`}
                     </CodeBlock>
 
-                    <h3 className="doc-h3">Using the data provider</h3>
+                    <h3 className="doc-h3">Using the data providers</h3>
                     <p>
-                        We provide a helper class that requests the header data for you, it requires that you pass it a
-                        clientId.{' '}
+                        We provide two helper classes that requests the header and notification data for you. The header
+                        helper class requires that you pass it a clientId.{' '}
                     </p>
                     <CmHeader
                         {...{
@@ -452,26 +434,32 @@ const CmHeaderExamples = () => {
                         }}
                     />
                     <CodeBlock>
-                        {`import {HeaderDataProvider, CmHeader} from '@cmds/cm-header';
+                        {`import {HeaderDataProvider, NotificationInboxProvider, CmHeader} from '@cmds/cm-header';
 
 const App = () => (
     <HeaderDataProvider OnHeaderDataError={() => window.location.assign('/error.aspx')} clientId={1234}>
         {({headerData, clientData, isLoadingNavigation, hasErrors}) => (
-            <React.Fragment>
-                {!isLoadingNavigation && (
+            <NotificationInboxProvider hasNotificationCenterAccess={headerData ? headerData.permissions.notificationCenter : false}>
+                {({actions, notifications}) => (
                     <React.Fragment>
-                        <CmHeader
-                            {...headerData}
-                            active="insights"
-                            clientData={clientData}
-                            hasErrors={hasErrors} />
-                        <div>
-                            <h1>The rest of my app</h1>
-                            <p>Weeeeee</p>
-                        </div>
+                        {!isLoadingNavigation && (
+                            <React.Fragment>
+                                <CmHeader
+                                    {...headerData}
+                                    actions={actions}
+                                    active="insights"
+                                    clientData={clientData}
+                                    hasErrors={hasErrors}
+                                    notifications={notifications} />
+                                <div>
+                                    <h1>The rest of my app</h1>
+                                    <p>Weeeeee</p>
+                                </div>
+                            </React.Fragment>
+                        )}
                     </React.Fragment>
                 )}
-            </React.Fragment>
+            </NotificationInboxProvider>
         )}
     </HeaderDataProvider>
 );`}

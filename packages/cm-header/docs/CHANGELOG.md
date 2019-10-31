@@ -1,3 +1,6 @@
+#### 7.3.0 (29 Oct 2019)
+* Add: NotificationInboxProvider to call the account notification endpoint
+
 #### 7.2.2 (23 Oct 2019)
 * Fix: Add defensive styling for monolith (rem to px)
 

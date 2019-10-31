@@ -6,9 +6,11 @@ import {MemberNavigation} from './MemberNavigation';
 import {SiteNavigationPanel} from './SiteNavigationPanel';
 
 import {ActivePage, Permissions, Notification} from '../CmHeader.types';
+import {NotificationInboxActions} from './NotificationInboxProvider';
 
 interface DirectHeaderProps {
     active: ActivePage;
+    actions: NotificationInboxActions;
     clientId: string;
     hasErrors?: boolean;
     permissions: Permissions;
@@ -21,6 +23,7 @@ interface DirectHeaderProps {
 
 const DirectHeader = ({
     active,
+    actions,
     clientId,
     permissions,
     billingPlanSelected,
@@ -50,6 +53,7 @@ const DirectHeader = ({
             <nav aria-label="Sub navigation" role="navigation">
                 <MemberNavigation
                     accountType={ACCOUNT_TYPES.direct}
+                    actions={actions}
                     active={active}
                     billingPlanSelected={billingPlanSelected}
                     billingPlanSource={billingPlanSource}
