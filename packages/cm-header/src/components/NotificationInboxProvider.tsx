@@ -210,18 +210,25 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
                     return;
                 }
 
-                const actionedNotification = notifications.find((x) => x.notificationType === notificationType);
-                if (!actionedNotification) {
+                messageBody.inAppNotificationType = notificationType;
+
+                const actionedNotificationIndex = notifications.findIndex(
+                    (x) => x.notificationType === notificationType
+                );
+                if (!actionedNotificationIndex) {
                     return;
                 }
 
+                if (notifications[actionedNotificationIndex].read) {
+                    break;
+                }
+
                 // set actioned notification to "read" status
-                actionedNotification.read = true;
+                notifications[actionedNotificationIndex].read = true;
                 this.setState({
-                    notifications: [...notifications, actionedNotification],
+                    notifications,
                 });
 
-                messageBody.inAppNotificationType = notificationType;
                 break;
             }
             case NotificationInboxAction.READ: {
