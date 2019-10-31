@@ -277,15 +277,6 @@ const CmHeaderExamples = () => {
                                     seen: false,
                                     timestamp: '2 hours ago',
                                 },
-                                {
-                                    title: 'Authenticate your domain now!',
-                                    message:
-                                        'Idk some text telling you why you should authenticate your domain now for better sending or something',
-                                    link: '',
-                                    read: false,
-                                    seen: false,
-                                    timestamp: '56 hours ago',
-                                },
                             ],
                             permissions: {
                                 admin: true,
@@ -335,15 +326,6 @@ const CmHeaderExamples = () => {
                 read: false,
                 seen: false,
                 timestamp: '2 hours ago',
-            },
-            {
-                title: 'Authenticate your domain now!',
-                message:
-                    'Idk some text telling you why you should authenticate your domain now for better sending or something',
-                link: '',
-                read: false,
-                seen: false,
-                timestamp: '56 hours ago',
             },
         ],
         siteName: 'Campaign Monitor',
