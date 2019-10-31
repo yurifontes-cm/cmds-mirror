@@ -1,3 +1,6 @@
+#### 7.3.1 (31 Oct 2019)
+* Fix: Update actioned notification state
+
 #### 7.3.0 (29 Oct 2019)
 * Add: NotificationInboxProvider to call the account notification endpoint
 
