@@ -8,7 +8,7 @@ const DatepickerApp = () => {
 
     return (
         <Datepicker
-            date={{year: '2019', month: '08', day: '05'}}
+            date={{year: '2018', month: '12', day: '5'}}
             label="Select Date"
             id="date"
             onDateChange={onDateChange}

@@ -84,8 +84,34 @@ export const isDateSelected = (date: DateObject): boolean => {
     return false;
 };
 
+export const generateCalendarTableArray = (calendar) => {
+    // console.log('calendar', calendar);
+    const rowArray = Array.from({length: calendar.length / 7}).map((row, rowIndex) => {
+        const start = rowIndex * 7;
+        const end = start + 7;
+
+        return calendar.slice(start, end);
+    });
+
+    return rowArray;
+};
+
+export const getLastDayIndex = (dayArray) => {
+    //const foundLastDayIndex = dayArray.findIndex((item, index) => (item.day === 1 ? index - 1 : false));
+    const foundLastDayIndex = dayArray.findIndex((item, index) => item.day === 1);
+
+    // console.log(what, dayArray);
+    // console.log(what, foundLastDayIndex);
+
+    const lastDayIndex = foundLastDayIndex === -1 ? dayArray.length - 1 : foundLastDayIndex - 1;
+
+    // console.log('====last day - ' + what, dayArray[lastDayIndex].day);
+
+    return dayArray[lastDayIndex].day;
+};
+
 interface Calendar {}
-const createCalendarBase = ({startDate, weekNumbers, weekStart = 0}) => ({year, month}) => {
+const createCalendarBase = ({startDate = 0, weekNumbers, weekStart = 0}) => ({year, month}) => {
     var date = new Date(Date.UTC(year, month, 1, 0, 0, 0, 0));
 
     year = date.getUTCFullYear();
