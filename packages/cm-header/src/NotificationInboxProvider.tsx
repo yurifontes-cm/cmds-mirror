@@ -102,7 +102,9 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
                     (x) => x.notificationType === notificationType
                 );
 
-                if (actionedNotificationIndex !== -1) {
+                const isNotificationExisting = actionedNotificationIndex === -1;
+
+                if (isNotificationExisting) {
                     return;
                 }
 
