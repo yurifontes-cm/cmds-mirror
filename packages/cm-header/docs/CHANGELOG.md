@@ -1,3 +1,6 @@
+### 7.3.2 (1 Nov 2019)
+* Fix: Update actioned notification state pt. 2
+
 #### 7.3.1 (31 Oct 2019)
 * Fix: Update actioned notification state
 

@@ -215,7 +215,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
                 const actionedNotificationIndex = notifications.findIndex(
                     (x) => x.notificationType === notificationType
                 );
-                if (!actionedNotificationIndex) {
+                if (actionedNotificationIndex !== -1) {
                     return;
                 }
 
