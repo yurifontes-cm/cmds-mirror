@@ -1,13 +1,7 @@
 import {Component} from 'react';
 import {Notification} from './CmHeader.types';
 import PropTypes from 'prop-types';
-import {handleErrors, getCmApiTokenFromCookie, sendApiRequest} from './CmHeaderUtils';
-
-const NO_NOTIFICATIONS_KEY = 'cm-has-no-account-notifications';
-const NOTIFICATIONS_EXPIRY_KEY = 'cm-account-notifications__expires-in';
-// one day
-const DEFAULT_EXPIRY = 24 * 60 * 60;
-const CURRENT_API_VERSION_HEADER = 'application/vnd.cm-api.v2+json';
+import {handleErrors, getCmApiTokenFromCookie, sendApiRequest, hasNoNotifications, fetchNotificationData, NOTIFICATION_API_URL} from './CmHeaderUtils';
 
 interface NotificationInboxProps {
     children: (args: RenderProps) => JSX.Element | JSX.Element[];
@@ -39,9 +33,6 @@ interface MessageBody {
 }
 
 class NotificationInboxProvider extends Component<NotificationInboxProps, NotificationInboxState> {
-    notificationAPIUrl: string;
-    isPrivateMode: boolean;
-
     static propTypes = {
         /** Feature flag whether to get account notifications */
         hasNotificationCenterAccess: PropTypes.bool,
@@ -57,50 +48,30 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
         this.state = {
             notifications: [],
         };
-
-        this.notificationAPIUrl = '/cm-api/accounts/notifications';
-        this.isPrivateMode = false;
     }
 
-    // this.clearnotification somewhere
-
-
     componentDidMount() {
-        if (this.props.hasNotificationCenterAccess) {
+        const {hasNotificationCenterAccess} = this.props;
+
+        if (hasNotificationCenterAccess) {
             this.fetchNotifications();
         }
     }
 
     fetchNotifications = () => {
-        if (this.hasNoNotifications()) {
+        if (hasNoNotifications()) {
             return;
         }
 
-        fetch(this.notificationAPIUrl, {
-            method: 'GET',
-            credentials: 'include',
+        fetchNotificationData().then((notifications) => {
+            this.setState({notifications});
         })
-            .then((res) => {
-                if (res.ok) {
-                    return res.json();
-                }
-            })
-            .then((response) => {
-                const notifications = response.data;
-
-                this.setState({
-                    notifications,
-                });
-
-                if (notifications.length === 0) {
-                    this.setHasNoNotificationsCache(DEFAULT_EXPIRY);
-                }
-            });
     };
 
     updateNotificationsState = (action: NotificationInboxAction): boolean => {
         const {notifications} = this.state;
         const toNotificationState = action.toLowerCase();
+
         if (notifications.every((notification) => notification[toNotificationState] as boolean)) {
             return false;
         }
@@ -119,9 +90,11 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
         return true;
     };
 
+    // eslint-disable-next-line max-statements
     actionOnNotification = (action: NotificationInboxAction, notificationType: number | undefined) => {
         const {notifications} = this.state;
-        let messageBody: MessageBody = {
+
+        const messageBody: MessageBody = {
             [action]: true,
         };
 
@@ -136,6 +109,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
                 const actionedNotificationIndex = notifications.findIndex(
                     (x) => x.notificationType === notificationType
                 );
+
                 if (actionedNotificationIndex !== -1) {
                     return;
                 }
@@ -169,18 +143,23 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
             }
         }
 
-        sendApiRequest(this.notificationAPIUrl, messageBody)
+        sendApiRequest(NOTIFICATION_API_URL, messageBody)
+            .then(handleErrors)
             .then((res) => {
-                if (res.ok && action === NotificationInboxAction.ACTION) {
+                if (action === NotificationInboxAction.ACTION) {
                     return res.json();
                 }
+                return null;
+
             })
             .then((response) => {
                 if (action !== NotificationInboxAction.ACTION) {
                     return;
                 }
 
-                const link = response.data._links.action.href;
+                // eslint-disable-next-line dot-notation
+                const link = response.data['_links'].action.href;
+        
                 if (link) {
                     window.location.assign(link);
                 }

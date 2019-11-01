@@ -1,10 +1,10 @@
-const NO_NOTIFICATIONS_KEY = 'cm-has-no-account-notifications';
-const NOTIFICATIONS_EXPIRY_KEY = 'cm-account-notifications__expires-in';
+export const NO_NOTIFICATIONS_KEY = 'cm-has-no-account-notifications';
+export const NOTIFICATIONS_EXPIRY_KEY = 'cm-account-notifications__expires-in';
 // one day
-const DEFAULT_EXPIRY = 24 * 60 * 60;
-const CURRENT_API_VERSION_HEADER = 'application/vnd.cm-api.v2+json';
+export const DEFAULT_EXPIRY = 24 * 60 * 60;
+export const CURRENT_API_VERSION_HEADER = 'application/vnd.cm-api.v2+json';
 
-const NOTIFICATION_API_URL = '/cm-api/accounts/notifications';
+export const NOTIFICATION_API_URL = '/cm-api/accounts/notifications';
 
 export const handleErrors = (response: Response): Response => {
     if (!response.ok) {
@@ -41,16 +41,14 @@ export const hasNoNotifications = (): boolean => {
 };
 
 export const setHasNoNotificationsCache = (expiresIn: number) => {
-    // if (this.isPrivateMode) {
-    //     return;
-    // }
-
     const now = Date.now();
 
     const expiryDate = now + expiresIn;
 
-    localStorage.setItem(NO_NOTIFICATIONS_KEY, 'true');
-    localStorage.setItem(NOTIFICATIONS_EXPIRY_KEY, `${expiryDate}`);
+    try {
+        localStorage.setItem(NO_NOTIFICATIONS_KEY, 'true');
+        localStorage.setItem(NOTIFICATIONS_EXPIRY_KEY, `${expiryDate}`);
+    } catch (e) {}
 };
 
 // copying from app/js/src/utils/getVerificationToken.ts in the monolith :'(
@@ -95,15 +93,14 @@ export const fetchNotificationData = () =>
     })
         .then(handleErrors)
         .then((res) => res.json())
+        .catch(() => {
+            return [];
+        })
         .then((response) => {
             const notifications = response.data;
 
-            // this.setState({
-            //     notifications,
-            // });
-
             if (notifications.length === 0) {
-                // this.setHasNoNotificationsCache(DEFAULT_EXPIRY);
+                setHasNoNotificationsCache(DEFAULT_EXPIRY);
             }
 
             return notifications;
