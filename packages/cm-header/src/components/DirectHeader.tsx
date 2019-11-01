@@ -5,8 +5,7 @@ import {SiteNavigation} from './SiteNavigation';
 import {MemberNavigation} from './MemberNavigation';
 import {SiteNavigationPanel} from './SiteNavigationPanel';
 
-import {ActivePage, Permissions, Notification} from '../CmHeader.types';
-import {NotificationInboxActions} from './NotificationInboxProvider';
+import {ActivePage, Permissions, Notification, NotificationInboxActions} from '../CmHeader.types';
 
 interface DirectHeaderProps {
     active: ActivePage;

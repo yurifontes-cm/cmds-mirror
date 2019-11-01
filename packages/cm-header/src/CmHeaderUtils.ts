@@ -6,7 +6,7 @@ export const CURRENT_API_VERSION_HEADER = 'application/vnd.cm-api.v2+json';
 
 export const NOTIFICATION_API_URL = '/cm-api/accounts/notifications';
 
-export const handleErrors = (response: Response): Response => {
+const handleErrors = (response: Response): Response => {
     if (!response.ok) {
         throw Error(response.statusText);
     }
@@ -105,3 +105,5 @@ export const fetchNotificationData = () =>
 
             return notifications;
         });
+
+export {handleErrors};

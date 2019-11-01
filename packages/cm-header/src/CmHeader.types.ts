@@ -1,6 +1,16 @@
 export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
 
-export type ActivePage = 'getstarted' | 'account' | 'team' | 'billing' | 'overview' | 'campaigns' | 'automation' | 'transactional' | 'insights' | 'integrations';
+export type ActivePage =
+    | 'getstarted'
+    | 'account'
+    | 'team'
+    | 'billing'
+    | 'overview'
+    | 'campaigns'
+    | 'automation'
+    | 'transactional'
+    | 'insights'
+    | 'integrations';
 
 export type Theme = 'purple' | 'blue';
 
@@ -57,4 +67,14 @@ export interface CmHeaderProps {
     siteName: string;
     theme: 'purple' | 'blue';
     hasErrors?: boolean;
+}
+
+export interface NotificationInboxActions {
+    actionOnNotification: (action: NotificationInboxAction, notificationType?: number) => void;
+}
+
+export enum NotificationInboxAction {
+    ACTION = 'Action',
+    READ = 'Read',
+    SEEN = 'Seen',
 }

@@ -3,8 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {Notification} from '../CmHeader.types';
-import {NotificationInboxActions, NotificationInboxAction} from './NotificationInboxProvider';
+import {Notification, NotificationInboxActions, NotificationInboxAction} from '../CmHeader.types';
 import './NotificationInbox.scss';
 
 interface NotificationInboxProps {

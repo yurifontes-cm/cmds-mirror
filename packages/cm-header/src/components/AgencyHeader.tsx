@@ -6,9 +6,8 @@ import {ACCOUNT_TYPES, AGENCY_ADMIN_PAGES} from '../CmHeader.constants';
 import {SiteNavigation} from './SiteNavigation';
 import {SiteNavigationPanel} from './SiteNavigationPanel';
 import {createAgencySiteNavigationSecondaryLinks} from '../CmHeader.paths';
-import {AccountType, ActivePage, Client, Permissions, Notification} from '../CmHeader.types';
+import {AccountType, ActivePage, Client, Permissions, Notification,  NotificationInboxActions} from '../CmHeader.types';
 import './agency-header.scss';
-import {NotificationInboxActions} from './NotificationInboxProvider';
 
 const isLightHeader = (backgroundColor: string) => {
     const {red, green, blue} = hexToRgb(backgroundColor);

@@ -2,6 +2,7 @@ import {Component} from 'react';
 import {Notification} from './CmHeader.types';
 import PropTypes from 'prop-types';
 import {handleErrors, getCmApiTokenFromCookie, sendApiRequest, hasNoNotifications, fetchNotificationData, NOTIFICATION_API_URL} from './CmHeaderUtils';
+import {NotificationInboxActions, NotificationInboxAction} from './CmHeader.types';
 
 interface NotificationInboxProps {
     children: (args: RenderProps) => JSX.Element | JSX.Element[];
@@ -12,15 +13,6 @@ interface NotificationInboxState {
     notifications: Notification[];
 }
 
-export interface NotificationInboxActions {
-    actionOnNotification: (action: NotificationInboxAction, notificationType?: number) => void;
-}
-
-export enum NotificationInboxAction {
-    ACTION = 'Action',
-    READ = 'Read',
-    SEEN = 'Seen',
-}
 
 type RenderProps = {
     actions: NotificationInboxActions;
