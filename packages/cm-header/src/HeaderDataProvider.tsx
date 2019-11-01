@@ -2,6 +2,7 @@ import {Component} from 'react';
 import idb from 'idb';
 import PropTypes from 'prop-types';
 import {CmHeaderProps} from './CmHeader.types';
+import {handleErrors} from './CmHeaderUtils';
 
 type Client = {
     id: string;
@@ -22,6 +23,7 @@ type RenderProps = {
     clientData?: Client[];
     hasErrors?: boolean;
 };
+
 
 interface HeaderDataProps {
     baseUrl: string;
@@ -48,13 +50,6 @@ const STORAGE: Storage = Object.freeze({
     KEY_PATH: 'clientId',
     VERSION: 1,
 });
-
-const handleErrors = (response: Response): Response => {
-    if (!response.ok) {
-        throw Error(response.statusText);
-    }
-    return response;
-};
 
 class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
     dbPromise: any;

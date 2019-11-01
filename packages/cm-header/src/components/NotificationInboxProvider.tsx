@@ -1,6 +1,7 @@
 import {Component} from 'react';
 import {Notification} from '../CmHeader.types';
 import PropTypes from 'prop-types';
+import {handlErrors} from '../CmHeaderUtils';
 
 const NO_NOTIFICATIONS_KEY = 'cm-has-no-account-notifications';
 const NOTIFICATIONS_EXPIRY_KEY = 'cm-account-notifications__expires-in';
@@ -16,6 +17,25 @@ interface NotificationInboxProps {
 interface NotificationInboxState {
     notifications: Notification[];
 }
+
+const fetchNotificationData = () => fetch('', {
+    method: 'GET',
+    credentials: 'include',
+}).then(handleErrors)
+.then((res) => res.json())
+    .then((response) => {
+        const notifications = response.data;
+
+        // this.setState({
+        //     notifications,
+        // });
+
+        if (notifications.length === 0) {
+            // this.setHasNoNotificationsCache(DEFAULT_EXPIRY);
+        }
+
+        return notifications;
+    });
 
 export interface NotificationInboxActions {
     actionOnNotification: (action: NotificationInboxAction, notificationType?: number) => void;
