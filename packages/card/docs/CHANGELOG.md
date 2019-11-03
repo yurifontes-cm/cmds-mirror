@@ -1,3 +1,6 @@
+#### 0.2.5 (4 Nov 2019)
+* Fix: Add local line clamp utility to truncate card title.
+
 #### 0.2.4 (30 Oct 2019)
 * Fix: Pass `onClick` to Overflow menu item.
 
