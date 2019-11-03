@@ -78,3 +78,8 @@ export enum NotificationInboxAction {
     READ = 'Read',
     SEEN = 'Seen',
 }
+
+export interface NotificationMessageBody {
+    [action: string]: boolean | number | undefined;
+    inAppNotificationType?: number;
+}

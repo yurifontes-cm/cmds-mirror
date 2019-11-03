@@ -1,3 +1,6 @@
+### 7.3.3 (4 Nov 2019)
+* Fix: Refactor NotificationInboxProvider into HeaderDataProvider
+
 ### 7.3.2 (1 Nov 2019)
 * Fix: Update actioned notification state pt. 2
 

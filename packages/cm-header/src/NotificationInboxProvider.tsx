@@ -1,7 +1,12 @@
 import {Component} from 'react';
-import {Notification} from './CmHeader.types';
+import {Notification, NotificationMessageBody} from './CmHeader.types';
 import PropTypes from 'prop-types';
-import {handleErrors, getCmApiTokenFromCookie, sendApiRequest, hasNoNotifications, fetchNotificationData, NOTIFICATION_API_URL} from './CmHeaderUtils';
+import {
+    sendNotificationApiRequest,
+    hasNoNotifications,
+    fetchNotificationData,
+    NOTIFICATION_API_URL,
+} from './CmHeaderUtils';
 import {NotificationInboxActions, NotificationInboxAction} from './CmHeader.types';
 
 interface NotificationInboxProps {
@@ -13,16 +18,10 @@ interface NotificationInboxState {
     notifications: Notification[];
 }
 
-
 type RenderProps = {
     actions: NotificationInboxActions;
     notifications: Notification[];
 };
-
-interface MessageBody {
-    [action: string]: boolean | number | undefined;
-    inAppNotificationType?: number;
-}
 
 class NotificationInboxProvider extends Component<NotificationInboxProps, NotificationInboxState> {
     static propTypes = {
@@ -57,7 +56,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
 
         fetchNotificationData().then((notifications) => {
             this.setState({notifications});
-        })
+        });
     };
 
     updateNotificationsState = (action: NotificationInboxAction): boolean => {
@@ -86,7 +85,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
     actionOnNotification = (action: NotificationInboxAction, notificationType: number | undefined) => {
         const {notifications} = this.state;
 
-        const messageBody: MessageBody = {
+        const messageBody: NotificationMessageBody = {
             [action]: true,
         };
 
@@ -137,27 +136,7 @@ class NotificationInboxProvider extends Component<NotificationInboxProps, Notifi
             }
         }
 
-        sendApiRequest(NOTIFICATION_API_URL, messageBody)
-            .then(handleErrors)
-            .then((res) => {
-                if (action === NotificationInboxAction.ACTION) {
-                    return res.json();
-                }
-                return null;
-
-            })
-            .then((response) => {
-                if (action !== NotificationInboxAction.ACTION) {
-                    return;
-                }
-
-                // eslint-disable-next-line dot-notation
-                const link = response.data['_links'].action.href;
-        
-                if (link) {
-                    window.location.assign(link);
-                }
-            });
+        sendNotificationApiRequest(NOTIFICATION_API_URL, messageBody, action);
     };
 
     render() {

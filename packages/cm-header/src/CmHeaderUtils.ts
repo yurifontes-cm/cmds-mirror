@@ -1,3 +1,5 @@
+import {NotificationInboxAction} from './CmHeader.types';
+
 export const NO_NOTIFICATIONS_KEY = 'cm-has-no-account-notifications';
 export const NOTIFICATIONS_EXPIRY_KEY = 'cm-account-notifications__expires-in';
 // one day
@@ -61,7 +63,7 @@ export const getCmApiTokenFromCookie = (): string => {
     return xsrf;
 };
 
-export const sendApiRequest = (url: string, data: any): Promise<Response> => {
+export const sendNotificationApiRequest = (url: string, data: any, action: NotificationInboxAction) => {
     const tokens = fetch(`/cm-api/getcsrftokens`);
     // map object into FormUrlEncoded format i.e. Action=true&inAppNotificationType=1
     const patchParams = Object.keys(data)
@@ -70,20 +72,40 @@ export const sendApiRequest = (url: string, data: any): Promise<Response> => {
         })
         .join('&');
 
-    return tokens.then(() => {
-        const xsrf = getCmApiTokenFromCookie();
+    tokens
+        .then(() => {
+            const xsrf = getCmApiTokenFromCookie();
 
-        return fetch(encodeURI(url), {
-            headers: {
-                'Content-type': 'application/x-www-form-urlencoded',
-                Accept: CURRENT_API_VERSION_HEADER,
-                'API-XSRF-TOKEN': xsrf,
-            },
-            method: 'PATCH',
-            body: patchParams,
-            credentials: 'include',
+            return fetch(encodeURI(url), {
+                headers: {
+                    'Content-type': 'application/x-www-form-urlencoded',
+                    Accept: CURRENT_API_VERSION_HEADER,
+                    'API-XSRF-TOKEN': xsrf,
+                },
+                method: 'PATCH',
+                body: patchParams,
+                credentials: 'include',
+            });
+        })
+        .then(handleErrors)
+        .then((res) => {
+            if (action === NotificationInboxAction.ACTION) {
+                return res.json();
+            }
+            return null;
+        })
+        .then((response) => {
+            if (action !== NotificationInboxAction.ACTION) {
+                return;
+            }
+
+            // eslint-disable-next-line dot-notation
+            const link = response.data['_links'].action.href;
+
+            if (link) {
+                window.location.assign(link);
+            }
         });
-    });
 };
 
 export const fetchNotificationData = () =>
