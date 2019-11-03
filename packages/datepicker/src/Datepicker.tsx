@@ -1,5 +1,6 @@
 import React, {FC, useState, useEffect, useRef, Fragment} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import {domClickOutside} from '@cm-utils/dom-click-outside';
 import {createCalendarBase, generateCalendarTableArray, getLastDayIndex} from './utils/calendarUtils';
 import {dateObjectToState} from './utils/dateObjectToState';
 import {monthMinMax} from './utils/monthMinMax';
@@ -56,6 +57,7 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
     const initialCalendar = createCalendarBase({weekNumbers: true});
 
     // store in state
+    const [focusFalg, setFocusFlat] = useState(true);
     const [showCal, setShowCal] = useState(false);
     const [curCalSize, setCurCalSize] = useState({});
     const [cal, setCal] = useState(dateObjectToState(initialCalendar, date));
@@ -109,7 +111,6 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
 
         updateCalHeight(prevCal.current.querySelector('.c-datepicker__calendar-table'));
 
-        //calendars.current.addEventListener('transitionend', (e) => {
         calendars.current.setAttribute('style', 'transition: none; transform: translateX(-178px)');
         setCal({
             ...cal,
@@ -131,7 +132,6 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
         });
 
         return;
-        //});
     };
 
     const onNext = (updatedDay, updatedMonth, updatedYear) => {
@@ -142,7 +142,6 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
 
         updateCalHeight(nextCal.current.querySelector('.c-datepicker__calendar-table'));
 
-        //calendars.current.addEventListener('transitionend', () => {
         calendars.current.setAttribute('style', 'transition: none; transform: translateX(-178px);');
 
         setCal({
@@ -163,7 +162,6 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
             selectedMonth: updatedMonth,
             selectedYear: updatedYear,
         });
-        //});
     };
 
     const onSelectDate = ({day, month, year}) => () => {
@@ -183,6 +181,9 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
     };
 
     const onChangeDate = ({day, month, year}) => {
+        // update the focusFlag first
+        setFocusFlat(true);
+
         console.log(day, month, year);
 
         const prevCalMonth = monthMinMax(month - 1);
@@ -205,17 +206,11 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
         setDateValue(`${displayDate(day)} ${displayMonth(month + 1)} ${year}`);
 
         onDateChange({day, month, year});
-
-        console.log(currentCal.current.querySelector('.c-datepicker__calendar-table').clientHeight + 80);
-        updateCalHeight(currentCal.current.querySelector('.c-datepicker__calendar-table'));
     };
 
     // set .is-selected in the button
     const isSelectedDate = ({day, month, year}) => {
         const {selectedDate, selectedMonth, selectedYear} = cal;
-
-        // console.log(selectedDate);
-        // console.log(day, month, year);
 
         return selectedDate === day && selectedMonth === month && selectedYear === year;
     };
@@ -224,14 +219,14 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
     const isCurrentDate = ({day, month, year}) => {
         const {currentDate, currentMonth, currentYear} = cal;
 
-        // console.log(day, month);
-        // console.log(currentDate, currentMonth, currentYear);
-
         return currentDate === day && currentMonth === month && currentYear === year;
     };
 
     // when pressed keyboard key on each date
     const onButtonKeys = ({day, month, year}) => (event: React.KeyboardEvent<HTMLDivElement>) => {
+        // update the focusFlag first
+        setFocusFlat(false);
+
         const {key} = event;
 
         const arrowControls = {
@@ -239,10 +234,8 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
             ArrowDown: day + 7,
             ArrowLeft: day - 1,
             ArrowRight: day + 1,
-            // default: day,
         };
 
-        // if (!arrowControls[key]) {
         if (!arrowControls.hasOwnProperty(key)) {
             return;
         }
@@ -277,10 +270,6 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
                 selectedYear: updatedYear,
             });
         }
-
-        // console.log(updatedDay);
-        // console.log(updatedMonth);
-        // console.log(updatedYear);
     };
 
     const handlePrevious = () => {
@@ -297,6 +286,8 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
 
     // requies this when press keys and updated the state, it will do the focus.
     useEffect(() => {
+        if (focusFalg) return;
+
         const focusableElement = document.querySelector('.is-selected.c-datepicker__day--btn');
 
         if (focusableElement == null || !focusableElement.classList.contains('is-selected')) return;
@@ -321,57 +312,65 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
         });
     }, [showCal]);
 
+    useEffect(() => {
+        if (!currentCal.current) return;
+
+        updateCalHeight(currentCal.current.querySelector('.c-datepicker__calendar-table'));
+    }, [cal]);
+
     return (
-        <div className="c-datepicker">
-            <div className="c-datepicker__input-wrapper">
-                <DateInput
-                    onChangeDate={onChangeDate}
-                    onFocus={handleInputFocus}
-                    id={id}
-                    label={label}
-                    dateValue={dateValue}
-                />
-            </div>
-            {showCal && (
-                <Fragment>
-                    <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
-                    <div style={curCalSize} className="c-datepicker__calendars-view">
-                        <div ref={calendars} className="c-datepicker__calendars">
-                            <div ref={prevCal} className="c-datepicker__calendar">
-                                <CalendarHeader monthTitle={`${prevSelectedDisplayMonth} ${prevSelectedYear}`} />
-                                <CalendarTable
-                                    selectedMonth={prevSelectedMonth}
-                                    selectedYear={prevSelectedYear}
-                                    calendar={prevCalenderTable}
-                                    // focusable={false}
-                                />
-                            </div>
-                            <div ref={currentCal} className="c-datepicker__calendar">
-                                <CalendarHeader monthTitle={`${selectedDisplayMonth} ${selectedYear}`} />
-                                <CalendarTable
-                                    calendar={curCalArray}
-                                    selectedMonth={selectedMonth}
-                                    selectedYear={selectedYear}
-                                    isCurrentDate={isCurrentDate}
-                                    isSelectedDate={isSelectedDate}
-                                    onSelectDate={onSelectDate}
-                                    onButtonKeys={onButtonKeys}
-                                />
-                            </div>
-                            <div ref={nextCal} className="c-datepicker__calendar">
-                                <CalendarHeader monthTitle={`${nextSelectedDisplayMonth} ${nextSelectedYear}`} />
-                                <CalendarTable
-                                    selectedMonth={nextSelectedMonth}
-                                    selectedYear={nextSelectedYear}
-                                    calendar={nextCalenderTable}
-                                    // focusable={false}
-                                />
+        <ReactClickOutside id="datepicker" callback={handleClickOutside}>
+            <div className="c-datepicker">
+                <div className="c-datepicker__input-wrapper">
+                    <DateInput
+                        onChangeDate={onChangeDate}
+                        onFocus={handleInputFocus}
+                        id={id}
+                        label={label}
+                        dateValue={dateValue}
+                    />
+                </div>
+                {showCal && (
+                    <Fragment>
+                        <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
+                        <div style={curCalSize} className="c-datepicker__calendars-view">
+                            <div ref={calendars} className="c-datepicker__calendars">
+                                <div ref={prevCal} className="c-datepicker__calendar">
+                                    <CalendarHeader monthTitle={`${prevSelectedDisplayMonth} ${prevSelectedYear}`} />
+                                    <CalendarTable
+                                        selectedMonth={prevSelectedMonth}
+                                        selectedYear={prevSelectedYear}
+                                        calendar={prevCalenderTable}
+                                        // focusable={false}
+                                    />
+                                </div>
+                                <div ref={currentCal} className="c-datepicker__calendar">
+                                    <CalendarHeader monthTitle={`${selectedDisplayMonth} ${selectedYear}`} />
+                                    <CalendarTable
+                                        calendar={curCalArray}
+                                        selectedMonth={selectedMonth}
+                                        selectedYear={selectedYear}
+                                        isCurrentDate={isCurrentDate}
+                                        isSelectedDate={isSelectedDate}
+                                        onSelectDate={onSelectDate}
+                                        onButtonKeys={onButtonKeys}
+                                    />
+                                </div>
+                                <div ref={nextCal} className="c-datepicker__calendar">
+                                    <CalendarHeader monthTitle={`${nextSelectedDisplayMonth} ${nextSelectedYear}`} />
+                                    <CalendarTable
+                                        selectedMonth={nextSelectedMonth}
+                                        selectedYear={nextSelectedYear}
+                                        calendar={nextCalenderTable}
+                                        // focusable={false}
+                                    />
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </Fragment>
-            )}
-        </div>
+                    </Fragment>
+                )}
+            </div>
+        </ReactClickOutside>
     );
 };
 

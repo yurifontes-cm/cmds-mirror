@@ -3,7 +3,7 @@
 $datepicker-width: rem(328);
 
 .c-datepicker {
-    margin-left: 500px;
+    width: $datepicker-width;
 }
 
 .c-datepicker__nav-wrapper {
@@ -75,14 +75,22 @@ $datepicker-width: rem(328);
     width: rem(40);
 
     &.is-current {
-        background: rgba($cmds-g-color-purple, 0.6);
+        background: rgba($cmds-g-color-blue, 0.6);
         border-radius: rem(4);
         color: $cmds-g-color-white;
+
+        .envelop-theme & {
+            background: rgba($cmds-g-color-purple, 0.6);
+        }
     }
 
     &.is-selected {
-        background: $cmds-g-color-purple;
+        background: $cmds-g-color-blue;
         border-radius: rem(4);
         color: $cmds-g-color-white;
+
+        .envelop-theme & {
+            background: rgba($cmds-g-color-purple, 0.6);
+        }
     }
 }
