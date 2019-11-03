@@ -29,7 +29,7 @@ type Storage = {
 };
 
 type RenderProps = {
-    actions?: NotificationInboxActions;
+    actions: NotificationInboxActions;
     isLoadingNavigation: boolean;
     isLoadingClients: boolean;
     headerData?: CmHeaderProps;
