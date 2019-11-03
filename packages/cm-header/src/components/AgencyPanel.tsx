@@ -4,9 +4,8 @@ import {ACCOUNT_TYPES, AGENCY_ADMIN_PAGES} from '../CmHeader.constants';
 import {AgencyAdminNavigation} from './AgencyAdminNavigation';
 import {AgencyClientNavigation} from './AgencyClientNavigation';
 import {MemberNavigation} from './MemberNavigation';
-import {ActivePage, Client, AccountType, Permissions, Notification} from '../CmHeader.types';
+import {ActivePage, Client, AccountType, Permissions, Notification, NotificationInboxActions} from '../CmHeader.types';
 import './agency-panel.scss';
-import {NotificationInboxActions} from './NotificationInboxProvider';
 
 const appendHashToHex = (color: string): string => (color.startsWith('#') ? color : `#${color}`);
 

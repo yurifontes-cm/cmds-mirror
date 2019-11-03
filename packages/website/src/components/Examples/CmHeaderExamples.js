@@ -438,28 +438,25 @@ const CmHeaderExamples = () => {
 
 const App = () => (
     <HeaderDataProvider OnHeaderDataError={() => window.location.assign('/error.aspx')} clientId={1234}>
-        {({headerData, clientData, isLoadingNavigation, hasErrors}) => (
-            <NotificationInboxProvider hasNotificationCenterAccess={headerData ? headerData.permissions.notificationCenter : false}>
-                {({actions, notifications}) => (
-                    <React.Fragment>
-                        {!isLoadingNavigation && (
-                            <React.Fragment>
-                                <CmHeader
-                                    {...headerData}
-                                    actions={actions}
-                                    active="insights"
-                                    clientData={clientData}
-                                    hasErrors={hasErrors}
-                                    notifications={notifications} />
-                                <div>
-                                    <h1>The rest of my app</h1>
-                                    <p>Weeeeee</p>
-                                </div>
-                            </React.Fragment>
-                        )}
-                    </React.Fragment>
-                )}
-            </NotificationInboxProvider>
+        {({actions, headerData, clientData, isLoadingNavigation, hasErrors, notifications}) => (
+                <React.Fragment>
+                    {!isLoadingNavigation && (
+                        <React.Fragment>
+                            <CmHeader
+                                {...headerData}
+                                actions={actions}
+                                active="insights"
+                                clientData={clientData}
+                                hasErrors={hasErrors}
+                                notifications={notifications} />
+                            <div>
+                                <h1>The rest of my app</h1>
+                                <p>Weeeeee</p>
+                            </div>
+                        </React.Fragment>
+                    )}
+                </React.Fragment>
+            )}
         )}
     </HeaderDataProvider>
 );`}

@@ -9,9 +9,8 @@ import {MemberMenu} from './MemberMenu';
 import {I18N, ACCOUNT_TYPES} from '../CmHeader.constants';
 import {Pill} from './Pill';
 import {GENERAL_LINKS} from '../CmHeader.paths';
-import {ActivePage, AccountType, Permissions, Notification} from '../CmHeader.types';
+import {ActivePage, AccountType, Permissions, Notification, NotificationInboxActions} from '../CmHeader.types';
 import './member-navigation.scss';
-import {NotificationInboxActions} from './NotificationInboxProvider';
 
 const MEMBER_MENU_ID = {
     [ACCOUNT_TYPES.direct]: 'menu-button',

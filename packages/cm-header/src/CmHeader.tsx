@@ -4,8 +4,7 @@ import {DirectHeader} from './components/DirectHeader';
 import './CmHeader.scss';
 import {I18N, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES, NAVIGATION_PAGE} from './CmHeader.constants';
 import {LINKS_SKIP} from './CmHeader.paths';
-import {Permissions} from './CmHeader.types';
-import {NotificationInboxActions} from './components/NotificationInboxProvider';
+import {Permissions, NotificationInboxActions} from './CmHeader.types';
 
 export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
 
