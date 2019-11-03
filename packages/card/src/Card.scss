@@ -1,6 +1,23 @@
 @import '@cmds/css-internal/index.scss';
 
 /**
+ * Line clamp utility
+ *
+ * Method to truncate two lines of text, borrowed from YouTube.
+ * Can be pulled into css-global when required.
+ */
+
+.cmds-g-line-clamp {
+    -webkit-line-clamp: 2;
+    /* autoprefixer: ignore next */
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+}
+
+/**
  * Card
  *
  * 1. Covers the case where only a title is present in the content.
@@ -21,7 +38,6 @@
 .cmds-card .cmds-title {
     margin-top: 0;
     max-height: calc(1.42 * 2em); // 1.42 is the line-height of .cmds-title
-    overflow: hidden;
     position: relative;
 }
 
@@ -60,7 +76,6 @@
 
 .cmds-card__title-link {
     color: inherit;
-    display: inline-block; // [2]
     text-decoration: none;
 
     &:hover {
