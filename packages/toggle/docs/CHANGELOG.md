@@ -1,31 +1,43 @@
+#### 6.0.0 (28 Oct 2019)
+
+* Change: remove className property
+
 #### 5.0.0 (28 May 2019)
+
 * Change: Remap `name` to `id`.
 * Change: Update background colour of “off” state to increase colour contrast.
 * Add: Focus state to component.
 * Fix: Namespacing of component in CSS.
 
 #### 4.0.0 (18 Jan 2019)
+
 * Change: Rewrite component in Typescript with Type definitions.
 
 #### 3.1.0 (12 Dec 2018)
+
 * Update: `id` property to be required.
 
 #### 3.0.0
+
 * Remove: local state to manage aria label, instead tie it to checked attribute
 * Add: onClick handler to allow for a 'pending' state, when the toggle has clicked and needs to make a request.
 * Change: onChange no longer handles the checkbox internally, meaning its parent component will own the event which sets checked, removing the need for two sources of truth.
 
 #### 2.1.0
+
 * Add: onChange handler
 * Add: extensible className
 * Add: qa hook by default
 * Add: classNames to the component
 
 #### 2.0.1 (3 Aug 2018)
+
 * Add component description.
 
 #### 2.0.0 (2 Aug 2018)
+
 * Rename `defaultChecked` prop to `checked`.
 
 #### 1.0.0
+
 * 🎉 Initial Release

@@ -1,416 +1,89 @@
 import React from 'react';
-import {SkeletonLoader} from '@cmds/skeleton-loader';
+import {SkeletonLoader, SkeletonLoaderRow, SkeletonLoaderItem} from '@cmds/skeleton-loader';
 import {Spacing} from '@cmds/spacing';
 import {CodeBlock} from '~components/CodeBlock';
 
 const SkeletonLoaderExamples = () => (
     <React.Fragment>
+        <p>Use <code>SkeletonLoaderItem</code> for one item in the component. The default width is 100%, and will take up the full width of the container. A <code>width</code> can be specified as a string.</p>
+        <p>To include many items in a row, wrap them in <code>SkeletonLoaderRow</code>. Spacing between items will be automatically applied. Items will adjust to fill the available space of the entire row even if width values do not add up to 100% or are not specified.</p>
+        <p>Use as many row and item components as needed.</p>
         <Spacing childrenSize="base">
-            <h3 className="doc-h3">Default</h3>
-            <Spacing outsideSize="base">This has just one Block with one Item in it.</Spacing>
-            <SkeletonLoader>
-                <div className="cmds-skeleton-loader__section">
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item" />
-                    </div>
-                </div>
-            </SkeletonLoader>
+            <div>
+                <h3 className="doc-h3">Single item</h3>
+                <SkeletonLoader>
+                    <SkeletonLoaderItem />
+                </SkeletonLoader>
+            </div>
+            <div>
+                <h3 className="doc-h3">Single item 50%</h3>
+                <SkeletonLoader>
+                    <SkeletonLoaderItem width="50%" />
+                </SkeletonLoader>
+            </div>
+            <div>
+                <h3 className="doc-h3">Multiple items in a row</h3>
+                <SkeletonLoader>
+                    <SkeletonLoaderRow>
+                        <SkeletonLoaderItem width="25%" />
+                        <SkeletonLoaderItem width="25%" />
+                        <SkeletonLoaderItem width="25%" />
+                        <SkeletonLoaderItem width="25%" />
+                    </SkeletonLoaderRow>
+                </SkeletonLoader>
+            </div>
+            <div>
+                <h3 className="doc-h3">Full composition</h3>
+                <SkeletonLoader>
+                    <SkeletonLoaderItem width="50%" />
+                    <SkeletonLoaderItem width="20%" />
+                    <SkeletonLoaderRow>
+                        <SkeletonLoaderItem width="25%" />
+                        <SkeletonLoaderItem width="25%" />
+                        <SkeletonLoaderItem width="25%" />
+                        <SkeletonLoaderItem width="25%" />
+                    </SkeletonLoaderRow>
+                    <SkeletonLoaderRow>
+                        <SkeletonLoaderItem width="30%" />
+                        <SkeletonLoaderItem width="30%" />
+                        <SkeletonLoaderItem width="20%" />
+                        <SkeletonLoaderItem width="20%" />
+                    </SkeletonLoaderRow>
+                </SkeletonLoader>
+            </div>
             <CodeBlock>
 {`<SkeletonLoader>
-    <div className="cmds-skeleton-loader__section">
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item" />
-        </div>
-    </div>
-</SkeletonLoader>`}
-            </CodeBlock>
-            <h3 className="doc-h3">Two rows</h3>
-            <Spacing outsideSize="base">This has one Block with two Items in it.</Spacing>
-            <SkeletonLoader>
-                <div className="cmds-skeleton-loader__section">
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item" />
-                        <div className="cmds-skeleton-loader__item" />
-                    </div>
-                </div>
-            </SkeletonLoader>
-            <CodeBlock>
-{`<SkeletonLoader>
-    <div className="cmds-skeleton-loader__section">
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item" />
-            <div className="cmds-skeleton-loader__item" />
-        </div>
-    </div>
-</SkeletonLoader>`}
-            </CodeBlock>
-            <h3 className="doc-h3">Multiple rows with spacing</h3>
-            <Spacing outsideSize="base">
-                This has one block, with many items, some of which are wrapped in <code>div</code>s with spacing.
-            </Spacing>
-            <SkeletonLoader>
-                <div className="cmds-skeleton-loader__section">
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item" />
-                        <div className="cmds-skeleton-loader__item" />
-                    </div>
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item" />
-                        <div className="cmds-skeleton-loader__item" />
-                        <div className="cmds-skeleton-loader__item" />
-                    </div>
-                    <div className="cmds-skeleton-loader__item" />
-                </div>
-            </SkeletonLoader>
-            <CodeBlock>
-{`<SkeletonLoader>
-    <div className="cmds-skeleton-loader__section">
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item" />
-            <div className="cmds-skeleton-loader__item" />
-        </div>
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item" />
-            <div className="cmds-skeleton-loader__item" />
-            <div className="cmds-skeleton-loader__item" />
-        </div>
-        <div className="cmds-skeleton-loader__item" />
-    </div>
-</SkeletonLoader>`}
-            </CodeBlock>
-            <h3 className="doc-h3">Row with 20% width</h3>
-            <Spacing outsideSize="base">
-                This has one Item with a <code>div</code> of 20% width, followed by a mask.
-            </Spacing>
-            <SkeletonLoader>
-                <div className="cmds-skeleton-loader__section">
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '20%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                    </div>
-                </div>
-            </SkeletonLoader>
-            <CodeBlock>
-{`<SkeletonLoader>
-    <div className="cmds-skeleton-loader__section">
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '20%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-        </div>
-    </div>
-</SkeletonLoader>`}
-            </CodeBlock>
-            <h3 className="doc-h3">Row with 50% width</h3>
-            <Spacing outsideSize="base">
-                This has one Item with a <code>div</code> of 50% width, followed by a mask.
-            </Spacing>
-            <SkeletonLoader>
-                <div className="cmds-skeleton-loader__section">
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '50%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                    </div>
-                </div>
-            </SkeletonLoader>
-            <CodeBlock>
-{`<SkeletonLoader>
-    <div className="cmds-skeleton-loader__section">
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '50%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-        </div>
-    </div>
-</SkeletonLoader>`}
-            </CodeBlock>
-            <h3 className="doc-h3">Multiple rows with varying widths</h3>
-            <Spacing outsideSize="base">
-                This has many Items with widths specified.
-            </Spacing>
-            <SkeletonLoader>
-                <div className="cmds-skeleton-loader__section">
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '20%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '40%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '60%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '20%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '40%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '60%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                    </div>
-                </div>
-            </SkeletonLoader>
-            <CodeBlock>
-{`<SkeletonLoader>
-    <div className="cmds-skeleton-loader__section">
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '20%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '40%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '60%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '20%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '40%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '60%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-        </div>
-    </div>
-</SkeletonLoader>`}
-            </CodeBlock>
-            <h3 className="doc-h3">Multi-section</h3>
-            <Spacing outsideSize="base">
-                This has multiple Sections that are separated by a divider by default.
-            </Spacing>
-            <SkeletonLoader>
-                <div className="cmds-skeleton-loader__section">
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '20%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                    </div>
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '40%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                    </div>
-                </div>
-                <div className="cmds-skeleton-loader__section">
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '20%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                    </div>
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '40%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                    </div>
-                </div>
-                <div className="cmds-skeleton-loader__section">
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '20%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                    </div>
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '40%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                    </div>
-                </div>
-            </SkeletonLoader>
-            <CodeBlock>
-{`<SkeletonLoader>
-    <div className="cmds-skeleton-loader__section">
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '20%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-        </div>
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '40%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-        </div>
-    </div>
-    <div className="cmds-skeleton-loader__section">
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '20%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-        </div>
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '40%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-        </div>
-    </div>
-    <div className="cmds-skeleton-loader__section">
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '20%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-        </div>
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '40%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-        </div>
-    </div>
-</SkeletonLoader>`}
-            </CodeBlock>
-            <h3 className="doc-h3">No divider between two sections</h3>
-            <Spacing outsideSize="base">
-                This has multiple Sections and the divider between them is removed using{' '}
-                <code>cmds-skeleton-loader__section--no-divider</code>.
-            </Spacing>
-            <SkeletonLoader>
-                <div className="cmds-skeleton-loader__section cmds-skeleton-loader__section--no-divider">
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '20%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                    </div>
-                    <div className="cmds-skeleton-loader__item">
-                        <div style={{width: '40%'}} />
-                        <div className="cmds-skeleton-loader__item-mask" />
-                    </div>
-                </div>
-                <div className="cmds-skeleton-loader__section">
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item">
-                            <div style={{width: '20%'}} />
-                            <div className="cmds-skeleton-loader__item-mask" />
-                        </div>
-                    </div>
-                    <div className="cmds-skeleton-loader__item">
-                        <div style={{width: '40%'}} />
-                        <div className="cmds-skeleton-loader__item-mask" />
-                    </div>
-                </div>
-            </SkeletonLoader>
-            <CodeBlock>
-{`<SkeletonLoader>
-    <div className="cmds-skeleton-loader__section cmds-skeleton-loader__section--no-divider">
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '20%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-        </div>
-        <div className="cmds-skeleton-loader__item">
-            <div style={{width: '40%'}} />
-            <div className="cmds-skeleton-loader__item-mask" />
-        </div>
-    </div>
-    <div className="cmds-skeleton-loader__section">
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item">
-                <div style={{width: '20%'}} />
-                <div className="cmds-skeleton-loader__item-mask" />
-            </div>
-        </div>
-        <div className="cmds-skeleton-loader__item">
-            <div style={{width: '40%'}} />
-            <div className="cmds-skeleton-loader__item-mask" />
-        </div>
-    </div>
-</SkeletonLoader>`}
-            </CodeBlock>
-            <h3 className="doc-h3">Multiple masks</h3>
-            <Spacing outsideSize="base">
-                This has one Block with one Item that uses the <code>cmds-skeleton-loader__item--multi-masks</code> class.
-                    Following a{' '}
-                    <code>div</code> with width specified, several Masks are used.
-            </Spacing>
-            <SkeletonLoader>
-                <div className="cmds-skeleton-loader__section cmds-skeleton-loader__section--no-divider">
-                    <div className="cmds-skeleton-loader__block">
-                        <div className="cmds-skeleton-loader__item--multi-masks">
-                            <div className="cmds-skeleton-loader__item">
-                                <div style={{width: '32%'}} />
-                                <div className="cmds-skeleton-loader__item-mask"
-                                    style={{marginRight: '8%'}} />
-                                <div className="cmds-skeleton-loader__item-mask"
-                                    style={{marginRight: '8%'}} />
-                                <div className="cmds-skeleton-loader__item-mask"
-                                    style={{marginRight: '8%'}} />
-                                <div className="cmds-skeleton-loader__item-mask"
-                                    style={{marginRight: '8%'}} />
-                                <div className="cmds-skeleton-loader__item-mask"
-                                    style={{marginRight: '8%'}} />
-                                <div className="cmds-skeleton-loader__item-mask"
-                                    style={{marginRight: '8%'}} />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </SkeletonLoader>
-            <CodeBlock>
-{`<SkeletonLoader>
-    <div className="cmds-skeleton-loader__section cmds-skeleton-loader__section--no-divider">
-        <div className="cmds-skeleton-loader__block">
-            <div className="cmds-skeleton-loader__item cmds-skeleton-loader__item--multi-masks">
-                <div style={{width: '32%'}} />
-                <div
-                    className="cmds-skeleton-loader__item-mask"
-                    style={{marginRight: '8%'}}
-                />
-                <div
-                    className="cmds-skeleton-loader__item-mask"
-                    style={{marginRight: '8%'}}
-                />
-                <div
-                    className="cmds-skeleton-loader__item-mask"
-                    style={{marginRight: '8%'}}
-                />
-                <div
-                    className="cmds-skeleton-loader__item-mask"
-                    style={{marginRight: '8%'}}
-                />
-                <div
-                    className="cmds-skeleton-loader__item-mask"
-                    style={{marginRight: '8%'}}
-                />
-                <div
-                    className="cmds-skeleton-loader__item-mask"
-                    style={{marginRight: '8%'}}
-                />
-            </div>
-        </div>
-    </div>
+    <SkeletonLoaderItem />
+</SkeletonLoader>
+
+<SkeletonLoader>
+    <SkeletonLoaderItem width="50%" />
+</SkeletonLoader>
+
+<SkeletonLoader>
+    <SkeletonLoaderRow>
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+    </SkeletonLoaderRow>
+</SkeletonLoader>
+
+<SkeletonLoader>
+    <SkeletonLoaderItem width="50%" />
+    <SkeletonLoaderItem width="20%" />
+    <SkeletonLoaderRow>
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+        <SkeletonLoaderItem width="25%" />
+    </SkeletonLoaderRow>
+    <SkeletonLoaderRow>
+        <SkeletonLoaderItem width="30%" />
+        <SkeletonLoaderItem width="30%" />
+        <SkeletonLoaderItem width="20%" />
+        <SkeletonLoaderItem width="20%" />
+    </SkeletonLoaderRow>
 </SkeletonLoader>`}
             </CodeBlock>
         </Spacing>

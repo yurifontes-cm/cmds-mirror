@@ -1,6 +1,6 @@
 {
     "name": "@cmds/overflow-menu",
-    "version": "1.0.0",
+    "version": "2.1.2",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -12,6 +12,7 @@
         "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
         "prepublish": "cd ../.. && npm run prepub @cmds/overflow-menu",
         "preview": "cd ../.. && npm run preview @cmds/overflow-menu react",
+        "tagreset": "node ../../build/tagreset.js --tagversion",
         "start": "npm run preview"
     },
     "files": [
@@ -22,9 +23,9 @@
     "cmds:component": "overflow-menu",
     "cmds:menuname": "OverflowMenu",
     "cmds:shortdesc": "An Overflow menu is a transient menu that appears above other content, and provides the user with available actions. It can be dismissed by interacting outside of the menu.",
-    "cmds:imports": "OverflowMenu, Item",
+    "cmds:imports": "OverflowMenu, OverflowMenuItem",
     "cmds:childcomponents": [
-        "item"
+        "overflow-menu-item"
     ],
     "webpack:entry": "src/index.ts",
     "publishConfig": {
@@ -35,12 +36,14 @@
     "license": "ISC",
     "dependencies": {
         "@cm-utils/react-preview-app": "^3.3.8",
-        "@cmds/css-internal": "*"
+        "@cmds/css-internal": "*",
+        "@cmds/icon": "^5.2.0"
     },
     "devDependencies": {
         "cross-env": "^5.2.0"
     },
     "peerDependencies": {
+        "@cmds/icon": ">=5.2.0",
         "react": ">=16.0.0"
     }
 }

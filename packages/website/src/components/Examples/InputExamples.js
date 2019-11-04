@@ -65,6 +65,20 @@ const InputExamples = () => (
                     <div className="cmds-grid-12 cmds-grid__item">
                         <Spacing childrenSize="base">
                             <Input
+                                id="clickable-icon-right"
+                                placeholder="Search"
+                                label="Search campaign drafts"
+                                icon={<SearchIcon size="32" />}
+                                iconPosition="right"
+                            />
+                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with icon positioned on right</p>
+                        </Spacing>
+                    </div>
+                </div>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
+                    <div className="cmds-grid-12 cmds-grid__item">
+                        <Spacing childrenSize="base">
+                            <Input
                                 id="input-required"
                                 label="Your alias"
                                 required={true}
@@ -181,6 +195,14 @@ const InputExamples = () => (
     label="Search"
     placeholder="Search the site"
     icon={<SearchIcon size="32" />}
+/>
+
+<Input
+    id="clickable-icon-right"
+    placeholder="Search"
+    label="Search campaign drafts"
+    icon={<SearchIcon size="32" />}
+    iconPosition="right"
 />
 
 <Input

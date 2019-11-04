@@ -1,2 +1,26 @@
+#### 2.1.2 (25 Oct 2019)
+* Fix: Make `onClose` function optional.
+
+#### 2.1.1 (25 Oct 2019)
+* Fix: Adjust hit area of trigger.
+
+#### 2.1.0 (25 Oct 2019)
+* Fix: Add `isActive` prop.
+
+#### 2.0.0 (24 Oct 2019)
+* Change: Update CSS for improved visual appearance.
+* Change: Rename child component to `OverflowMenuItem`.
+* Change: Replace custom trigger functionality with OverflowIcon.
+* Change: Correct positioning values.
+* Add: `href` prop to `OverflowMenuItem` for adding a link.
+* Add: `offsetHorizontal` and `offsetVertical` props.
+* Add: Internal classes to component and child components.
+* Change: Move `onClick` function to `OverflowMenuItem`.
+* Change: Remove `width` prop and apply width using CSS.
+* Change: Remove `isActive` prop as component will always be controlled.
+* Change: Temporarily remove keyboard accessible solution.
+* Change: Overall refactor of component and styles.
+* Add: `isDestructiveAction` to highlight menu item.
+
 #### 1.0.0 (16 Aug 2019)
 * 🎉 Initial Release

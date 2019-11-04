@@ -9,6 +9,10 @@
     position: relative;
 }
 
+.cmds-tooltip.cmds-tooltip--block {
+    display: block;
+}
+
 .cmds-tooltip__inner {
     display: none;
     position: absolute;

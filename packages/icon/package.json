@@ -1,6 +1,6 @@
 {
   "name": "@cmds/icon",
-  "version": "5.0.27",
+  "version": "6.0.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -12,6 +12,7 @@
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/icon",
     "preview": "cd ../.. && npm run preview @cmds/icon react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
   "files": [
@@ -22,6 +23,7 @@
   "cmds:component": "icon",
   "cmds:menuname": "Icon",
   "cmds:shortdesc": "The Icon component contains premade icons that can be imported individually as needed.",
+  "cmds:imports": "AddIcon, ArrowRightIcon, ArrowDownIcon, CaretIcon, CautionIcon, CheckIcon, CloseCircleIcon, CloseIcon, DownloadIcon, InfoIcon, ListIcon, OverflowIcon, RemoveIcon, SearchIcon, StarIcon, TickIcon, ThumbnailIcon",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

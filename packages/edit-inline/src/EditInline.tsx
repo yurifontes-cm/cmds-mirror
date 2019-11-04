@@ -20,18 +20,12 @@ type SimulatedChangeEvent = {
 }
 
 interface EditInlineProps {
-    className?: string;
     label: string;
     isInvalid: boolean;
     id: string;
     onChange: (event: React.FormEvent<HTMLInputElement> | SimulatedChangeEvent) => void;
     onEditableChange: (arg: EditableChange) => void;
-    children?:
-        | React.ReactElement<HTMLElement>[]
-        | React.ReactElement<HTMLElement>
-        | JSX.Element
-        | JSX.Element[]
-        | string;
+    children?: React.ReactNode | React.ReactNode[];
     type: 'text' | 'number';
     editButtonText: string;
     required?: boolean;
@@ -45,10 +39,6 @@ type EditInlineState = {
 
 class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
     static propTypes = {
-        /**
-         * Extensible class names
-         */
-        className: PropTypes.string,
         /**
          *  Provides a label for the component.
          */
@@ -174,7 +164,6 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
 
     render() {
         const {
-            className,
             required,
             value,
             label,
@@ -192,12 +181,7 @@ class EditInline extends PureComponent<EditInlineProps, EditInlineState> {
 
         return (
             <div
-                className={classNames(
-                    {
-                        'cmds-edit-inline': true,
-                    },
-                    className
-                )}>
+                className="cmds-edit-inline">
                 {isActive ? (
                     <ReactClickOutside callback={this.onCommitEditable} id={`click-outside-${id}`}>
                         <div className="cmds-edit-inline__inner">

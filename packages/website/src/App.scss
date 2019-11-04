@@ -37,6 +37,11 @@
 @import '@cmds/breadcrumbs/dist/component.css';
 @import '@cmds/overflow-menu/dist/component.css';
 @import '@cmds/choice/dist/component.css';
+@import '@cmds/codeblock/dist/component.css';
+@import '@cmds/colorpicker/dist/component.css';
+/* autoprefixer: off */
+@import '@cmds/card/dist/component.css';
+/* autoprefixer: on */
 
 $primary: $cmds-g-color-grey-900;
 $primary-light: $cmds-g-color-grey-800;
@@ -65,17 +70,25 @@ hr {
     margin-top: 2rem;
 }
 
-pre[class*='language-'] {
-    margin-bottom: 2rem;
-    margin-top: 2rem;
-}
-
-code {
-    color: $cmds-g-color-periwinkle;
+.doc-description code,
+.doc-props code {
+    background-color: $cmds-g-color-light-grey;
+    color: $cmds-g-color-almost-black;
+    padding: 0.2em 0.4em;
 }
 
 a {
-    color: $cmds-g-color-blue;
+    color: $cmds-g-color-blue-600;
+}
+
+blockquote {
+    background-color: rgba($cmds-g-color-teal, 0.1);
+    border: 1px solid $cmds-g-color-teal;
+    border-left: 15px solid $cmds-g-color-teal;
+    border-radius: rem(3);
+    font-size: rem($cmds-g-font-size--large);
+    margin: rem($cmds-g-space-large) 10%;
+    padding: rem($cmds-g-space-medium) rem($cmds-g-space-large);
 }
 
 .c-docs-app {
@@ -98,7 +111,6 @@ a {
     background-color: rgb(250, 250, 250);
     font-size: rem($cmds-g-font-size);
     height: 100vh;
-    line-height: 1.7;
     max-width: 100%;
     min-height: 100vh;
     overflow-x: hidden;
@@ -225,6 +237,16 @@ a {
 }
 
 /**
+ * Preview page
+ */
+
+.c-preview__page-link {
+    text-decoration: none;
+    color: #2a53c9;
+    font-size: 1.5rem;
+}
+
+/**
  * Documentation typography
  */
 
@@ -241,7 +263,7 @@ a {
 
 .doc-h3 {
     font-size: rem(25);
-    margin: rem(20) 0;
+    margin: rem(36) 0 rem(20);
 }
 
 .doc-longdesc {
@@ -306,7 +328,7 @@ a {
  * Documentation styling
  */
 
-.doc-description ul,
+.doc-description > ul,
 .doc-longdesc ul,
 .doc-changelog ul,
 .doc-usage ul {
@@ -316,6 +338,20 @@ a {
 
 .doc-description ul + * {
     margin-top: 1.5rem;
+}
+
+.doc-component-preview {
+    background-color: $cmds-g-color-white;
+    border: 1px solid $cmds-g-color-medium-grey;
+    border-radius: rem(5);
+    padding: 3.5rem rem($cmds-g-space-large);
+    position: relative;
+}
+
+.doc-component-preview__label {
+    position: absolute;
+    top: rem($cmds-g-space-tiny);
+    right: rem($cmds-g-space-tiny);
 }
 
 .doc-longdesc--closed {
@@ -382,8 +418,12 @@ a {
 }
 
 .doc-c-bg-grey-box {
-    background-color: hsla(220, 20%, 97%, 1);
-    border: 1px solid hsla(0, 0%, 87%, 1);
+    background-color: $cmds-g-color-blue-50;
+    border: 1px solid $cmds-g-color-blue-300;
+
+    p {
+        margin: 0;
+    }
 }
 
 .doc-c-bg-grey-box--no-border {
@@ -451,17 +491,17 @@ a {
 //     }
 // }
 
-.c-codeblock {
-    font-size: 14px;
-    padding: 0;
-    transition: all 0.5s ease;
+// .c-codeblock {
+//     font-size: 14px;
+//     padding: 0;
+//     transition: all 0.5s ease;
 
-    code {
-        background: inherit;
-        color: inherit;
-        padding: 0 !important;
-    }
-}
+//     code {
+//         background: inherit;
+//         color: inherit;
+//         padding: 0 !important;
+//     }
+// }
 
 .c-codeblock-action,
 .c-codeblock-trigger {
@@ -520,16 +560,21 @@ a {
  * Changelog box.
  */
 
+.doc-changelog h2:not(.cmds-heading-headline--large),
 .doc-changelog h4 {
     color: rgb(0, 108, 209);
     font-size: rem($cmds-g-font-size-large);
     font-weight: 700;
 }
 
+.doc-changelog h2 + h3,
+.doc-changelog h2 + ul,
+.doc-changelog h3 + ul,
 .doc-changelog h4 + ul {
     margin-top: rem($cmds-g-space-tiny);
 }
 
+.doc-changelog ul + h2,
 .doc-changelog ul + h4 {
     margin-top: rem($cmds-g-space-medium);
 }

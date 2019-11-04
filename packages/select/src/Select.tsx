@@ -28,10 +28,6 @@ interface Props {
 class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
     static propTypes = {
         /**
-         * Extension for classes of the select element itself
-         */
-        className: PropTypes.string,
-        /**
          * Allows you to add a component or element that appears to the right of the Select.
          */
         connectRight: PropTypes.node,
@@ -109,6 +105,10 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
             showRequiredStar,
             ...props
         } = this.props;
+
+        if (label === '') {
+            console.error('You must provide a label. Use hideLabel={true} to remove it visually');
+        }
 
         return (
             <div

@@ -1,11 +1,10 @@
 {
   "name": "@cmds/spacing",
-  "version": "2.0.10",
+  "version": "2.1.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
   "typings": "dist/index.d.ts",
-  "component": "spacing",
   "scripts": {
     "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
@@ -13,11 +12,17 @@
     "test": "../../node_modules/.bin/cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/spacing",
     "preview": "cd ../.. && npm run preview @cmds/spacing react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
   "files": [
     "dist"
   ],
+  "cmds:status": "stable",
+  "cmds:component": "spacing",
+  "cmds:menuname": "Spacing",
+  "cmds:shortdesc": "Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.",
+  "category": "",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

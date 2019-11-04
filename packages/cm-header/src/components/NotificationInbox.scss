@@ -1,0 +1,217 @@
+@import '@cmds/css-internal/index.scss';
+
+/**
+ *  NotificationInbox
+ */
+.cmds-notification-inbox {
+    height: 18px;
+    margin-left: 0;
+    margin-right: 12px;
+    padding-left: 4px;
+    padding-right: 12px;
+    top: 0;
+    position: relative;
+}
+
+.cmds-notification-inbox__svg {
+    fill: hsla(0, 0%, 100%, 0.4);
+    height: 18px;
+    transition: fill 0.3s ease-in-out;
+    width: 18px;
+
+    &.is-active,
+    .cmds-notification-inbox__btn:hover & {
+        fill: hsla(0, 0%, 100%, 1);
+    }
+
+    // For light header
+    .t-light-header & {
+        fill: rgba(67, 77, 93, 0.5);
+    }
+
+    .t-light-header &.is-active,
+    .t-light-header .cmds-notification-inbox__btn:hover & {
+        fill: rgba(67, 77, 93, 1);
+    }
+}
+
+.cmds-notification-inbox.has-new-notification .cmds-notification-inbox__svg {
+    animation: ring 1.5s ease;
+    transform-origin: top center;
+}
+
+.cmds-notification-inbox__count {
+    align-items: center;
+    background-color: #d63838;
+    border-radius: 50%;
+    color: $cmds-g-color-white;
+    display: flex;
+    font-size: 10px;
+    height: 12px;
+    justify-content: center;
+    position: absolute;
+    right: 7px;
+    top: -4px;
+    width: 12px;
+    z-index: $cmds-g-layer-1;
+}
+
+.cmds-button.cmds-notification-inbox__btn {
+    border: 0;
+    outline: none;
+}
+
+.cmds-notification-inbox__message-box {
+    background-color: $cmds-g-color-white;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.19), 0 2px 4px 2px rgba(0, 0, 0, 0.08);
+    font-size: 14px;
+    letter-spacing: 0.439px;
+    left: auto;
+    margin-top: 16px;
+    position: absolute;
+    right: -17px;
+    text-shadow: none;
+    top: 16px;
+    width: 480px;
+    z-index: $cmds-g-layer-2;
+}
+
+.cmds-button.cmds-notification-inbox__markall {
+    color: $cmds-g-color-dark-grey;
+    text-decoration: none;
+}
+
+.cmds-notification-inbox__heading {
+    border-bottom: 1px solid $cmds-g-color-light-grey;
+    display: flex;
+    justify-content: space-between;
+    padding: 32px 32px;
+}
+
+.cmds-notification-inbox__title {
+    color: $cmds-g-color-dark-grey;
+    font-size: 16px;
+}
+
+.cmds-notification-inbox__message {
+    display: flex;
+    justify-content: space-around;
+    padding: 33px 32px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.cmds-button.cmds-notification-inbox__message-link {
+    color: #19a9e5;
+    display: block;
+    font-size: 14px;
+    margin: 24px 0;
+    outline: 0;
+    text-decoration: underline;
+}
+
+.cmds-notification-inbox__message-time {
+    color: $cmds-g-color-grey;
+    font-size: 12px;
+}
+
+.cmds-notification-inbox__init {
+    padding: 33px 32px;
+    text-align: center;
+}
+
+.cmds-notification-inbox__message:hover {
+    background-color: $cmds-g-color-light-grey;
+}
+
+.cmds-notification-inbox h2 {
+    color: #2a2941;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    margin-top: 0;
+}
+
+.cmds-notification-inbox p {
+    color: #2a2941;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.cmds-notification-inbox__message-dot {
+    background-color: #d63838;
+    border-radius: 50%;
+    display: block;
+    height: 8px;
+    margin-top: 7px;
+    min-width: 8px;
+    width: 8px;
+    transition: background-color 0.3s ease-in-out;
+
+    &.has-read {
+        display: none;
+    }
+}
+
+.cmds-notification-inbox__message-svg {
+    fill: #bebec2;
+    height: 50px;
+    margin-bottom: 24px;
+    width: 44px;
+}
+
+.cmds-notification-inbox-arrow {
+    height: 7px;
+    left: auto;
+    right: 31px;
+    position: absolute;
+    top: -5px;
+    width: 13px;
+}
+
+.cmds-notification-inbox-arrow__svg {
+    fill: $cmds-g-color-white;
+    height: 7px;
+    left: 0;
+    position: absolute;
+    stroke: rgba(0, 0, 0, 0.19);
+    width: 13px;
+}
+
+.cmds-notification-inbox-arrow__svg-overlap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: $cmds-g-color-white;
+    height: 2px;
+}
+
+@keyframes ring {
+    0% {
+        transform: rotate(35deg);
+    }
+    12.5% {
+        transform: rotate(-30deg);
+    }
+    25% {
+        transform: rotate(25deg);
+    }
+    37.5% {
+        transform: rotate(-20deg);
+    }
+    50% {
+        transform: rotate(15deg);
+    }
+    62.5% {
+        transform: rotate(-10deg);
+    }
+    75% {
+        transform: rotate(5deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}

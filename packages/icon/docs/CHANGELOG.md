@@ -1,7 +1,26 @@
+#### 6.0.0 (28 Oct 2018)
+
+* Change: Remove className property
+
+#### 5.3.0 (25 Oct 2019)
+
+* Add: `ListIcon`.
+* Add: `ThumbnailIcon`.
+
+#### 5.2.0 (23 Oct 2019)
+
+* Add: `StarIcon`.
+
+#### 5.1.0 (21 Oct 2019)
+
+* Add: `OverflowIcon`.
+
 #### 5.0.0 (18 Jan 2019)
+
 * Change: Rewrite component in Typescript with Type definitions.
 
 #### 4.1.2 (14 Dec 2018)
+
 * Fix: SVG intercepts tab focus.
 
 #### 4.0.0

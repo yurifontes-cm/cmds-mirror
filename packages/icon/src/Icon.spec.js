@@ -11,9 +11,11 @@ import {
     DownloadIcon,
     Icon,
     InfoIcon,
+    OverflowIcon,
     RemoveIcon,
     ResetIcon,
     SearchIcon,
+    StarIcon,
     TickIcon,
 } from './index';
 
@@ -80,6 +82,12 @@ describe('Icon', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
+    it('should render OverflowIcon', () => {
+        const wrapper = mount(<OverflowIcon size="16" />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
     it('should render RemoveIcon', () => {
         const wrapper = mount(<RemoveIcon color="red" size="16" />);
 
@@ -94,6 +102,12 @@ describe('Icon', () => {
 
     it('should render SearchIcon', () => {
         const wrapper = mount(<SearchIcon color="red" size="16" />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
+    it('should render StarIcon', () => {
+        const wrapper = mount(<StarIcon size="16" />);
 
         expect(wrapper).toMatchSnapshot();
     });

@@ -20,7 +20,7 @@ exports[`Spinner render correctly 1`] = `
 
 exports[`Spinner should accept center alignment 1`] = `
 <div
-  className="cmds-spinner cmds-spinner--large cmds-spinner--center"
+  className="cmds-spinner cmds-spinner--large"
 >
   <div
     aria-live="polite"

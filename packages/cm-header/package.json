@@ -1,6 +1,6 @@
 {
   "name": "@cmds/cm-header",
-  "version": "7.0.6",
+  "version": "7.3.2",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -15,13 +15,17 @@
     "start": "npm run preview",
     "proxy": "proxyrep",
     "proxyagency": "proxyrep --id agency",
-    "proxydirect": "proxyrep --id direct"
+    "proxydirect": "proxyrep --id direct",
+    "tagreset": "node ../../build/tagreset.js --tagversion"
   },
   "files": [
     "dist"
   ],
-  "component": "cm-header",
+  "category": "navigation",
+  "cmds:component": "cm-header",
+  "cmds:menuname": "CmHeader",
   "cmds:status": "stable",
+  "cmds:shortdesc": "Our main application navigation",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

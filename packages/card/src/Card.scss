@@ -1,0 +1,143 @@
+@import '@cmds/css-internal/index.scss';
+
+/**
+ * Line clamp utility
+ *
+ * Method to truncate two lines of text, borrowed from YouTube.
+ * Can be pulled into css-global when required.
+ */
+
+.cmds-g-line-clamp {
+    -webkit-line-clamp: 2;
+    /* autoprefixer: ignore next */
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+}
+
+/**
+ * Card
+ *
+ * 1. Covers the case where only a title is present in the content.
+ *
+ */
+
+.cmds-card {
+    background-color: $cmds-g-color-white;
+    border: 1px solid $cmds-g-color-grey-300;
+    border-radius: 3px;
+    box-shadow: 0 2px 0 0 rgba(142, 154, 173, 0.1);
+    display: flex;
+    flex-direction: column;
+    width: rem(300);
+}
+
+.cmds-card .cmds-title {
+    margin-top: 0;
+    max-height: calc(1.42 * 2em); // 1.42 is the line-height of .cmds-title
+    overflow: hidden;
+    position: relative;
+}
+
+.cmds-card .cmds-title:only-child {
+    margin-bottom: 0; // [1]
+}
+
+.cmds-card__thumbnail {
+    align-items: center;
+    background-color: $cmds-g-color-white;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    display: flex;
+    justify-content: center;
+    height: rem(200);
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.cmds-card__thumbnail-link:focus {
+    opacity: 0.85;
+    outline: 0;
+}
+
+.cmds-card__thumbnail.is-loading {
+    align-items: center;
+    width: 100%;
+}
+
+.cmds-card__thumbnail img {
+    height: auto;
+    max-height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+.cmds-card__title-link {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+        color: rgba($cmds-g-color-almost-black, 0.8);
+    }
+
+    &:focus {
+        color: rgba($cmds-g-color-almost-black, 0.8);
+        outline: 0;
+        text-decoration: underline;
+    }
+}
+
+.cmds-card__subtitle {
+    font-size: rem($cmds-g-font-size-small);
+}
+
+.cmds-card__subtitle + .cmds-card__supporting-text {
+    font-size: rem($cmds-g-font-size-small);
+    margin-top: rem($cmds-g-space-base);
+}
+
+.cmds-card__content {
+    padding-left: rem($cmds-g-space-base);
+    padding-right: rem($cmds-g-space-base);
+    padding-top: rem($cmds-g-space-base);
+}
+
+.cmds-card__content:last-child {
+    padding-bottom: rem($cmds-g-space-medium);
+}
+
+.cmds-card__overflow-actions {
+    display: flex;
+    margin-top: auto;
+    padding-top: rem($cmds-g-space-tiny);
+}
+
+.cmds-card__overflow-actions-trigger {
+    display: flex;
+    line-height: 1;
+    padding: rem($cmds-g-space-base);
+}
+
+.cmds-card__overflow-actions-menu {
+    margin-left: auto;
+
+    /**
+     * CMDS Overflow menu trigger needs hit area to be overridden.
+     */
+
+    .cmds-overflow-menu__trigger {
+        padding: rem($cmds-g-space-base);
+    }
+}
+
+/**
+ * Overflow menu.
+ * Hit area was increased, so menu position needs to be adjusted.
+ */
+
+.cmds-card__overflow-actions .cmds-overflow-menu__inner {
+    margin-right: rem($cmds-g-space-base);
+    margin-top: rem(-$cmds-g-space-small);
+}

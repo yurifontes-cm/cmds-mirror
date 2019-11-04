@@ -1,5 +1,4 @@
 import React, {PureComponent} from 'react';
-import PropTypes from 'prop-types';
 import './SkeletonLoader.scss';
 
 const I18N = {
@@ -9,42 +8,13 @@ const I18N = {
 };
 
 interface Props {
+    /**
+     * Child elements.
+     */
     children: React.ReactNode | React.ReactNode[];
 }
 
-/**
- * SkeletonLoaders can be built with several building blocks:
- *
- * - **Section**: `.cmds-skeleton-loader__section`
- * - **Block:** `.cmds-skeleton-loader__block`
- * - **Item:** `.cmds-skeleton-loader__item`
- * - **Mask:** `.cmds-skeleton-loader__item-mask`
- *
- * Each **Section** is separated by a divider. The class `.cmds-skeleton-loader__section--no-divider` can be used to remove the divider
- * underneath a section.
- *
- * Each **Block** in a Section should have at least one Item.
- *
- * A single **Item** will represent one row in a Block. By default, the row will be animated. `div`s are used inside each Item to set up
- * the appearance of the loading animation. The basic setup is to use a `div` with width manually entered, followed by a `div` with the
- * Mask class.
- *
- * The **Mask** is used to conceal areas of the loading animation. Using inline styling, a margin should be added to the right of the
- * element to reveal the next portion of the loading animation.
- *
- * ## Multiple masks
- *
- * If you are using multiple masks, wrap the Item with a `div` with the class
- * `.cmds-skeleton-loader__item--multi-masks`.
- */
 class SkeletonLoader extends PureComponent<Props> {
-    static propTypes = {
-        /**
-         * Child elements.
-         */
-        children: PropTypes.node.isRequired
-    };
-
     render() {
         const {children} = this.props;
 

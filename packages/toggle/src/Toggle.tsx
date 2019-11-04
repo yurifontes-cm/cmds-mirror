@@ -5,7 +5,6 @@ import {isNil} from '@cm-utils/is-nil';
 import classNames from 'classnames';
 
 interface Props {
-    className?: string;
     checked?: boolean;
     id: string;
     name: string;
@@ -24,8 +23,6 @@ class Toggle extends PureComponent<Props> {
     static propTypes = {
         /** Signals that the toggle is on or off. */
         checked: PropTypes.bool,
-        /** Allows the user to extend the classes of the component */
-        className: PropTypes.string,
         /** Visually hides the label */
         hideLabel: PropTypes.bool,
         /** A unique identifier for the component. */
@@ -44,7 +41,7 @@ class Toggle extends PureComponent<Props> {
     };
 
     render() {
-        const {className, onClick, onChange, checked, id, label, hideLabel, ...props} = this.props;
+        const {onClick, onChange, checked, id, label, hideLabel, ...props} = this.props;
 
         const conditionalProps = {
             ...(!isNil(checked) ? {checked} : {}),
@@ -52,12 +49,7 @@ class Toggle extends PureComponent<Props> {
 
         return (
             <div
-                className={classNames(
-                    {
-                        'cmds-toggle': true,
-                    },
-                    className
-                )}>
+                className="cmds-toggle">
                 <fieldset>
                     <div className="cmds-toggle__container">
                         <legend

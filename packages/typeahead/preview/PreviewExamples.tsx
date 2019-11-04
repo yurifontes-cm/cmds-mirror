@@ -2,6 +2,48 @@ import React, {Component} from 'react';
 import {Typeahead} from '../src/Typeahead';
 import {Button} from '@cmds/button';
 
+
+const associatedWords: {[key: string]: string} = {
+    air: 'hawk',
+    water: 'whale',
+    land: 'wolf',
+}
+
+const customFilterLocation = (candidate, input) => {
+
+    if (input) {
+        return candidate.value.includes(input) || associatedWords[input] === candidate.value;
+    }
+
+    return true;
+}
+
+const customFilterTypeahead = () => (
+    <Typeahead
+        label="Custom Filter"
+        id="customfilter"
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        customFilter={customFilterLocation}
+        data={[
+    {
+        value: 'wolf',
+        label: 'Wolf',
+    },
+    {
+        value: 'hawk',
+        label: 'Hawk',
+    },
+    {
+        value: 'whale',
+        label: 'Whale',
+    },
+]}
+        placeholder="Select your name"
+    />
+);
+
 const typeahead = () => (
     <Typeahead
         label="Default"
@@ -126,6 +168,10 @@ const examples = [
     {
         name: 'Typeahead with error message',
         component: errorTypeahead,
+    },
+    {
+        name: 'Typeahead custom filter',
+        component: customFilterTypeahead,
     },
 ];
 

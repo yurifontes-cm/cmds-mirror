@@ -4,7 +4,78 @@ import {DirectHeader} from './components/DirectHeader';
 import './CmHeader.scss';
 import {I18N, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES, NAVIGATION_PAGE} from './CmHeader.constants';
 import {LINKS_SKIP} from './CmHeader.paths';
-import {CmHeaderProps, Permissions} from './CmHeader.types';
+import {Permissions, NotificationInboxActions} from './CmHeader.types';
+
+export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
+
+export type ActivePage =
+    | 'getstarted'
+    | 'account'
+    | 'team'
+    | 'billing'
+    | 'overview'
+    | 'campaigns'
+    | 'automation'
+    | 'transactional'
+    | 'insights'
+    | 'integrations';
+
+export type Theme = 'purple' | 'blue';
+
+export type ChromeOptions = 'none' | 'tabs' | 'all' | string;
+
+export type Client = {
+    id: string;
+    name: string;
+};
+
+export type Notification = {
+    title: string;
+    message: string;
+    timestamp: string;
+    timestampUtc: string;
+    notificationType: number;
+    read: boolean;
+    seen: boolean;
+    linkText: string;
+};
+
+export type Permissions = {
+    automation: boolean;
+    campaigns: boolean;
+    insights: boolean;
+    integrations: boolean;
+    notificationCenter: boolean;
+    overview: boolean;
+    subscribers: boolean;
+    setupguide: boolean;
+    transactional: boolean;
+    chromeOptions: ChromeOptions;
+    templates: boolean;
+    admin: boolean;
+    [key: string]: string | boolean | ChromeOptions;
+};
+
+export interface CmHeaderProps {
+    accountType: AccountType;
+    accountId: string;
+    actions: NotificationInboxActions;
+    active: ActivePage;
+    backgroundColor: string;
+    billingPlanSelected: boolean;
+    billingPlanSource: string;
+    clientId: string;
+    clientName: string;
+    email: string;
+    clients: Client[];
+    logoUrl: string;
+    name: string;
+    notifications: Notification[];
+    permissions: Permissions;
+    siteName: string;
+    theme: 'purple' | 'blue';
+    hasErrors?: boolean;
+}
 
 const lowerCasePermissions = (permissions: Permissions) => {
     return Object.keys(permissions).reduce((acc, permissionKey: string) => {
@@ -18,6 +89,7 @@ const lowerCasePermissions = (permissions: Permissions) => {
 const CmHeader = ({
     accountType = ACCOUNT_TYPES.direct,
     accountId,
+    actions,
     active = 'overview',
     clientId,
     billingPlanSource,
@@ -28,6 +100,7 @@ const CmHeader = ({
     name = '',
     clientName,
     logoUrl,
+    notifications = [],
     permissions = {
         admin: false,
         automation: true,
@@ -40,6 +113,7 @@ const CmHeader = ({
         transactional: true,
         setupguide: false,
         chromeOptions: CHROME_OPTIONS_TYPES.all,
+        notificationCenter: false,
     },
     siteName = 'Site',
     theme = 'purple',
@@ -58,12 +132,14 @@ const CmHeader = ({
     const headerProps = {
         accountId,
         accountType,
+        actions,
         active,
         backgroundColor: backgroundHexColor,
         billingPlanSelected,
         clients,
         email,
         name,
+        notifications,
         permissions: {
             ...normalizedPermissions,
             chromeOptions: lowerCaseChromeOptions,

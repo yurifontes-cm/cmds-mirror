@@ -1,6 +1,6 @@
 {
   "name": "@cmds/banner",
-  "version": "7.0.17",
+  "version": "8.0.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -13,6 +13,7 @@
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/banner",
     "preview": "cd ../.. && npm run preview @cmds/banner react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
   "files": [

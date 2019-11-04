@@ -12,7 +12,6 @@ const I18N = {
 };
 
 interface Props {
-    className?: string;
     connectRight?: React.ReactNode | React.ReactNode[];
     id: string;
     isEmpty: boolean;
@@ -88,7 +87,6 @@ class Statistic extends PureComponent<Props> {
 
     render() {
         const {
-            className,
             connectRight,
             id,
             isEmpty,
@@ -104,8 +102,7 @@ class Statistic extends PureComponent<Props> {
             {
                 'cmds-statistic': true,
                 'cmds-statistic--empty': isEmpty
-            },
-            className
+            }
         );
 
         return (

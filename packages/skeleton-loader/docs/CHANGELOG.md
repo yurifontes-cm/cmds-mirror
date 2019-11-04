@@ -1,3 +1,6 @@
+#### 3.1.0 (17 Oct 2019)
+* Add: New child components for easier construction of Skeleton loaders.
+
 #### 3.0.0 (21 Jan 2019)
 * Change: Restructure examples to phase out old spacing classes.
 

@@ -9,12 +9,6 @@ describe('Progress', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
-    it('should have extensible classes', () => {
-        const wrapper = shallow(<Progress className="bob" />);
-
-        expect(wrapper.find('.bob').length).toEqual(1);
-    });
-
     it('should set the color of the progress bar', () => {
         const wrapper = shallow(<Progress color="green" />);
 
@@ -49,13 +43,6 @@ describe('Progress', () => {
 
         expect(wrapper.find('.cmds-progress--line').length).toEqual(0);
         expect(wrapper.find('.cmds-progress--line-top').length).toEqual(1);
-    });
-
-    it('should have an extensible className', () => {
-        const wrapper = shallow(<Progress appearance="line-top"
-            className="bob" />);
-
-        expect(wrapper.find('.bob').length).toEqual(1);
     });
 
     it('should not render an appearance we have not preset', () => {

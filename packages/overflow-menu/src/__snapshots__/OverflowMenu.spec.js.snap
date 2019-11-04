@@ -1,119 +1,96 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`OverflowMenu should match snapshot style 1`] = `
-<OverflowMenu
-  isActive={true}
+<div
+  class="cmds-overflow-menu cmds-overflow-menu--bottom-left qa-overflow-menu-undefined"
 >
-  <div
-    className="cmds-overflow-menu qa-overflow-menu-undefined"
-    onKeyDown={[Function]}
-    qa-hook="qa-hook-overflow-menu-undefined"
+  <button
+    aria-expanded="true"
+    aria-haspopup="true"
+    aria-live="polite"
+    class="cmds-button cmds-button--none cmds-button--icon-only qa-button-overflow-menu-trigger-undefined cmds-overflow-menu__trigger is-active"
+    id="overflow-menu-trigger-undefined"
   >
-    <div
-      className="cmds-overflow-menu__inner"
+    <span
+      class="cmds-button__inner"
     >
-      <ul
-        aria-labelledby="overflow-menu-trigger-undefined"
-        className="cmds-overflow-menu__box"
-        role="menu"
-        style={
-          Object {
-            "width": undefined,
-          }
-        }
+      <span
+        class="cmds-button__svg-title"
+      />
+      <span
+        class="cmds-button__text-wrapper"
       >
-        <Item
-          isHighlighted={true}
-          key=".0"
-          onClick={[Function]}
-          onMouseEnter={[Function]}
-          tabIndex={-1}
+        <svg
+          aria-hidden="true"
+          class="cmds-icon cmds-icon--size-16"
+          fill="currentColor"
+          focusable="false"
+          viewBox="-6 0 16 16"
         >
-          <li
-            className="cmds-overflow-menu__item cmds-overflow-menu__item--highlighted"
-            onClick={[Function]}
-            onKeyPress={[Function]}
-            onMouseEnter={[Function]}
-            role="none"
-            tabIndex={-1}
-          >
-            <a
-              role="menuitem"
-            >
-              Duplicate
-            </a>
-          </li>
-        </Item>
-        <Item
-          isDisabled={true}
-          isHighlighted={false}
-          key=".1"
-          onClick={[Function]}
-          onMouseEnter={[Function]}
-          tabIndex={-1}
+          <path
+            d="M2 12.113a1.512 1.512 0 1 1 0 3.024 1.512 1.512 0 0 1 0-3.024zm0-5.625a1.512 1.512 0 1 1 0 3.024 1.512 1.512 0 0 1 0-3.024zm.018-5.59a1.494 1.494 0 1 1 0 2.989 1.494 1.494 0 0 1 0-2.989z"
+            fill-rule="evenodd"
+          />
+        </svg>
+      </span>
+    </span>
+  </button>
+  <div
+    class="cmds-overflow-menu__inner"
+  >
+    <ul
+      class="cmds-overflow-menu__box"
+      role="menu"
+    >
+      <li
+        class="cmds-overflow-menu__item"
+        role="none"
+      >
+        <a
+          class="cmds-overflow-menu__item-inner"
+          role="menuitem"
+          tabindex="-1"
         >
-          <li
-            className="cmds-overflow-menu__item"
-            onClick={[Function]}
-            onKeyPress={[Function]}
-            onMouseEnter={[Function]}
-            role="none"
-            tabIndex={-1}
-          >
-            <a
-              role="menuitem"
-            >
-              Move
-            </a>
-          </li>
-        </Item>
-        <Item
-          isHidden={true}
-          isHighlighted={false}
-          key=".2"
-          onClick={[Function]}
-          onMouseEnter={[Function]}
-          tabIndex={-1}
+          Duplicate
+        </a>
+      </li>
+      <li
+        class="cmds-overflow-menu__item"
+        role="none"
+      >
+        <a
+          class="cmds-overflow-menu__item-inner"
+          role="menuitem"
+          tabindex="-1"
         >
-          <li
-            className="cmds-overflow-menu__item"
-            onClick={[Function]}
-            onKeyPress={[Function]}
-            onMouseEnter={[Function]}
-            role="none"
-            tabIndex={-1}
-          >
-            <a
-              role="menuitem"
-            >
-              Hide me
-            </a>
-          </li>
-        </Item>
-        <Item
-          isHighlighted={false}
-          key=".3"
-          onClick={[Function]}
-          onMouseEnter={[Function]}
-          tabIndex={-1}
+          Move
+        </a>
+      </li>
+      <li
+        class="cmds-overflow-menu__item"
+        role="none"
+      >
+        <a
+          class="cmds-overflow-menu__item-inner"
+          role="menuitem"
+          tabindex="-1"
         >
-          <li
-            className="cmds-overflow-menu__item"
-            onClick={[Function]}
-            onKeyPress={[Function]}
-            onMouseEnter={[Function]}
-            role="none"
-            tabIndex={-1}
-          >
-            <a
-              role="menuitem"
-            >
-              Delete
-            </a>
-          </li>
-        </Item>
-      </ul>
-    </div>
+          Hide me
+        </a>
+      </li>
+      <li
+        class="cmds-overflow-menu__item"
+        role="none"
+      >
+        <a
+          class="cmds-overflow-menu__item-inner"
+          role="menuitem"
+          tabindex="-1"
+        >
+          Delete
+        </a>
+      </li>
+    </ul>
   </div>
-</OverflowMenu>
+</div>
 `;

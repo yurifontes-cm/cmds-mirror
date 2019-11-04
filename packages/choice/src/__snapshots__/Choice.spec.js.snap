@@ -18,7 +18,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
         className="cmds-choice__inner"
       >
         <input
-          aria-label="Island in the Sun 🌴"
           className="cmds-choice-input cmds-choice-input--radio qa-input-songs_1"
           disabled={false}
           id="songs_1"
@@ -33,7 +32,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
           />
         </div>
         <label
-          className="cmds-choice-label cmds-g-break-word"
+          className="qa-choice-label-songs_1 cmds-choice-label cmds-g-break-word"
           htmlFor="songs_1"
         >
           Island in the Sun 🌴
@@ -57,7 +56,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
         className="cmds-choice__inner"
       >
         <input
-          aria-label="Video Killed the Radio Star 📼"
           className="cmds-choice-input cmds-choice-input--radio qa-input-songs_2"
           disabled={false}
           id="songs_2"
@@ -72,7 +70,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
           />
         </div>
         <label
-          className="cmds-choice-label cmds-g-break-word"
+          className="qa-choice-label-songs_2 cmds-choice-label cmds-g-break-word"
           htmlFor="songs_2"
         >
           Video Killed the Radio Star 📼
@@ -96,7 +94,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
         className="cmds-choice__inner"
       >
         <input
-          aria-label="Lightning Crashes 🌩"
           className="cmds-choice-input cmds-choice-input--radio qa-input-songs_3"
           disabled={false}
           id="songs_3"
@@ -111,7 +108,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
           />
         </div>
         <label
-          className="cmds-choice-label cmds-g-break-word"
+          className="qa-choice-label-songs_3 cmds-choice-label cmds-g-break-word"
           htmlFor="songs_3"
         >
           Lightning Crashes 🌩
@@ -135,7 +132,6 @@ exports[`Choice should render a group of radio buttons 1`] = `
         className="cmds-choice__inner"
       >
         <input
-          aria-label="The Ballad of John and Yoko 🎶"
           className="cmds-choice-input cmds-choice-input--radio qa-input-songs_4"
           disabled={false}
           id="songs_4"
@@ -150,7 +146,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
           />
         </div>
         <label
-          className="cmds-choice-label cmds-g-break-word"
+          className="qa-choice-label-songs_4 cmds-choice-label cmds-g-break-word"
           htmlFor="songs_4"
         >
           The Ballad of John and Yoko 🎶
@@ -220,7 +216,6 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  aria-label="food"
                   checked={true}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child1"
                   disabled={false}
@@ -237,7 +232,7 @@ exports[`ChoiceGroup should render 1`] = `
                   />
                 </div>
                 <label
-                  className="cmds-choice-label cmds-g-break-word"
+                  className="qa-choice-label-child1 cmds-choice-label cmds-g-break-word"
                   htmlFor="child1"
                 >
                   food
@@ -267,7 +262,6 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  aria-label="drinks"
                   checked={true}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child2"
                   disabled={false}
@@ -284,7 +278,7 @@ exports[`ChoiceGroup should render 1`] = `
                   />
                 </div>
                 <label
-                  className="cmds-choice-label cmds-g-break-word"
+                  className="qa-choice-label-child2 cmds-choice-label cmds-g-break-word"
                   htmlFor="child2"
                 >
                   drinks
@@ -314,7 +308,6 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  aria-label="dessert"
                   checked={false}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child3"
                   disabled={false}
@@ -331,7 +324,7 @@ exports[`ChoiceGroup should render 1`] = `
                   />
                 </div>
                 <label
-                  className="cmds-choice-label cmds-g-break-word"
+                  className="qa-choice-label-child3 cmds-choice-label cmds-g-break-word"
                   htmlFor="child3"
                 >
                   dessert
@@ -361,7 +354,6 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  aria-label="food"
                   checked={true}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child4"
                   disabled={false}
@@ -378,7 +370,7 @@ exports[`ChoiceGroup should render 1`] = `
                   />
                 </div>
                 <label
-                  className="cmds-choice-label cmds-g-break-word"
+                  className="qa-choice-label-child4 cmds-choice-label cmds-g-break-word"
                   htmlFor="child4"
                 >
                   food
@@ -408,7 +400,6 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  aria-label="drinks"
                   checked={true}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child5"
                   disabled={false}
@@ -425,7 +416,7 @@ exports[`ChoiceGroup should render 1`] = `
                   />
                 </div>
                 <label
-                  className="cmds-choice-label cmds-g-break-word"
+                  className="qa-choice-label-child5 cmds-choice-label cmds-g-break-word"
                   htmlFor="child5"
                 >
                   drinks
@@ -455,7 +446,6 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  aria-label="dessert"
                   checked={false}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child6"
                   disabled={false}
@@ -472,7 +462,7 @@ exports[`ChoiceGroup should render 1`] = `
                   />
                 </div>
                 <label
-                  className="cmds-choice-label cmds-g-break-word"
+                  className="qa-choice-label-child6 cmds-choice-label cmds-g-break-word"
                   htmlFor="child6"
                 >
                   dessert

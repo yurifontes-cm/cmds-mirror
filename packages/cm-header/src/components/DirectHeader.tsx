@@ -5,10 +5,11 @@ import {SiteNavigation} from './SiteNavigation';
 import {MemberNavigation} from './MemberNavigation';
 import {SiteNavigationPanel} from './SiteNavigationPanel';
 
-import {ActivePage, Permissions} from '../CmHeader.types';
+import {ActivePage, Permissions, Notification, NotificationInboxActions} from '../CmHeader.types';
 
 interface DirectHeaderProps {
     active: ActivePage;
+    actions: NotificationInboxActions;
     clientId: string;
     hasErrors?: boolean;
     permissions: Permissions;
@@ -16,16 +17,19 @@ interface DirectHeaderProps {
     billingPlanSource: string;
     email: string;
     name: string;
+    notifications: Notification[];
 }
 
 const DirectHeader = ({
     active,
+    actions,
     clientId,
     permissions,
     billingPlanSelected,
     billingPlanSource,
     email,
     name,
+    notifications,
     hasErrors,
 }: DirectHeaderProps) => (
     <header
@@ -48,11 +52,13 @@ const DirectHeader = ({
             <nav aria-label="Sub navigation" role="navigation">
                 <MemberNavigation
                     accountType={ACCOUNT_TYPES.direct}
+                    actions={actions}
                     active={active}
                     billingPlanSelected={billingPlanSelected}
                     billingPlanSource={billingPlanSource}
                     email={email}
                     name={name}
+                    notifications={notifications}
                     permissions={permissions}
                 />
             </nav>

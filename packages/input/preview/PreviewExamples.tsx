@@ -68,6 +68,28 @@ const examples = [
         )
     },
     {
+        name: 'With icon on right',
+        category: 'With icon',
+        component: () => <Input id="searchicon" placeholder="Search" label="Search" icon={<SearchIcon size="32" />} iconPosition="right" />
+    },
+    {
+        name: 'With clickable icon on right',
+        category: 'With icon',
+        component: () => (
+            <Input
+                id="clickable-icon-right"
+                placeholder="Search"
+                label="Search campaign drafts"
+                icon={
+                    <Button id="search-button" iconTitle="Search" isIconOnly={true}>
+                        <SearchIcon size="32" />
+                    </Button>
+                }
+                iconPosition="right"
+            />
+        )
+    },
+    {
         name: 'With icon and hidden label',
         category: 'With icon',
         component: () => <Input hideLabel={true} id="searchicon-hidden-label" placeholder="Search the site" label="Search" icon={<SearchIcon size="32" />} />

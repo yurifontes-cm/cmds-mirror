@@ -41,7 +41,9 @@ class ComponentStatus extends PureComponent {
                                 <Th textAlign="left">Status</Th>
                             </thead>
                             <tbody>
-                                {sortedComponents
+                                {sortedComponents.filter(component => {
+                                    return !component.isChildComponent
+                                })
                                     .map((component) => {
                                         return (
                                             <tr key={component.folderName}>

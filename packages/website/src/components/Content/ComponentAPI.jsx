@@ -22,14 +22,14 @@ const ComponentAPI = (childComponents, folderName, props) => {
                         return (
                             <tr key={`tr-${index}`}>
                                 <Td style={{width: '25%'}}>
-                                    <code className="c-props__name">{`${key} `}</code>
+                                    <code className="c-props__name">{`${key}`}</code>
                                     {required && <span className="c-props--required">required</span>}
                                 </Td>
                                 <Td>
                                     <span>{declaredType && declaredType.name}</span>
                                 </Td>
                                 <Td style={{width: '40%'}}>
-                                    <ReactMarkdown source={description || tsType.raw} />
+                                    <ReactMarkdown source={description || (tsType && tsType.raw) || ''} />
                                     {defaultValue && (
                                         <div>
                                             <h3 className="doc-props-heading">Default value:</h3>

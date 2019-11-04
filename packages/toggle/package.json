@@ -1,6 +1,6 @@
 {
   "name": "@cmds/toggle",
-  "version": "5.0.0",
+  "version": "6.0.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -12,6 +12,7 @@
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/toggle",
     "preview": "cd ../.. && npm run preview @cmds/toggle react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
   "files": [

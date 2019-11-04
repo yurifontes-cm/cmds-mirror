@@ -1,7 +1,20 @@
 import {Component} from 'react';
 import idb from 'idb';
 import PropTypes from 'prop-types';
-import {CmHeaderProps} from './CmHeader.types';
+import {
+    CmHeaderProps,
+    Notification,
+    NotificationInboxAction,
+    NotificationMessageBody,
+    NotificationInboxActions,
+} from './CmHeader.types';
+import {
+    handleErrors,
+    hasNoNotifications,
+    fetchNotificationData,
+    sendNotificationApiRequest,
+    NOTIFICATION_API_URL,
+} from './CmHeaderUtils';
 
 type Client = {
     id: string;
@@ -16,10 +29,12 @@ type Storage = {
 };
 
 type RenderProps = {
+    actions: NotificationInboxActions;
     isLoadingNavigation: boolean;
     isLoadingClients: boolean;
     headerData?: CmHeaderProps;
     clientData?: Client[];
+    notifications: Notification[];
     hasErrors?: boolean;
 };
 
@@ -38,6 +53,7 @@ type HeaderDataState = {
     isLoadingNavigation: boolean;
     headerData?: CmHeaderProps;
     clientData?: Client[];
+    notifications: Notification[];
     hasErrors?: boolean;
     errorCode?: number;
 };
@@ -48,13 +64,6 @@ const STORAGE: Storage = Object.freeze({
     KEY_PATH: 'clientId',
     VERSION: 1,
 });
-
-const handleErrors = (response: Response): Response => {
-    if (!response.ok) {
-        throw Error(response.statusText);
-    }
-    return response;
-};
 
 class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
     dbPromise: any;
@@ -84,6 +93,7 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
         this.state = {
             isLoadingClients: true,
             isLoadingNavigation: true,
+            notifications: [],
         };
 
         this.isPrivateMode = false;
@@ -241,7 +251,11 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
                 return data;
             })
             .then((data: any) => {
-                const {accountType} = data;
+                const {accountType, permissions} = data;
+
+                if (permissions.notificationCenter) {
+                    this.fetchNotifications();
+                }
 
                 if (accountType === 'Direct') {
                     return data;
@@ -262,17 +276,111 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
             });
     };
 
+    fetchNotifications = () => {
+        if (hasNoNotifications()) {
+            return;
+        }
+
+        fetchNotificationData().then((notifications) => {
+            this.setState({notifications});
+        });
+    };
+
+    updateNotificationsState = (action: NotificationInboxAction): boolean => {
+        const {notifications} = this.state;
+        const toNotificationState = action.toLowerCase();
+
+        if (notifications.every((notification) => notification[toNotificationState] as boolean)) {
+            return false;
+        }
+
+        const updatedNotifications = notifications.map((notification) => {
+            return {
+                ...notification,
+                [toNotificationState]: true,
+            };
+        });
+
+        this.setState({
+            notifications: updatedNotifications,
+        });
+
+        return true;
+    };
+
+    // eslint-disable-next-line max-statements
+    actionOnNotification = (action: NotificationInboxAction, notificationType: number | undefined) => {
+        const {notifications} = this.state;
+
+        const messageBody: NotificationMessageBody = {
+            [action]: true,
+        };
+
+        switch (action) {
+            case NotificationInboxAction.ACTION: {
+                if (!notificationType) {
+                    return;
+                }
+
+                messageBody.inAppNotificationType = notificationType;
+
+                const actionedNotificationIndex = notifications.findIndex(
+                    (x) => x.notificationType === notificationType
+                );
+
+                const isNotificationExisting = actionedNotificationIndex === -1;
+
+                if (isNotificationExisting) {
+                    return;
+                }
+
+                if (notifications[actionedNotificationIndex].read) {
+                    break;
+                }
+
+                // set actioned notification to "read" status
+                notifications[actionedNotificationIndex].read = true;
+                this.setState({
+                    notifications,
+                });
+
+                break;
+            }
+            case NotificationInboxAction.READ: {
+                if (!this.updateNotificationsState(action)) {
+                    return;
+                }
+                break;
+            }
+            case NotificationInboxAction.SEEN: {
+                if (!this.updateNotificationsState(action)) {
+                    return;
+                }
+                break;
+            }
+            default: {
+                return;
+            }
+        }
+
+        sendNotificationApiRequest(NOTIFICATION_API_URL, messageBody, action);
+    };
+
     render() {
-        const {isLoadingNavigation, isLoadingClients, headerData, clientData, hasErrors} = this.state;
+        const {isLoadingNavigation, isLoadingClients, headerData, clientData, hasErrors, notifications} = this.state;
 
         const {children: render} = this.props;
 
         return render({
+            actions: {
+                actionOnNotification: this.actionOnNotification,
+            },
             isLoadingNavigation,
             isLoadingClients,
             headerData,
             clientData,
             hasErrors,
+            notifications,
         });
     }
 }

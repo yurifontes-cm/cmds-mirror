@@ -2,6 +2,7 @@ import React, {Component} from 'react';
 import {Button} from '@cmds/button';
 import {Modal} from '../src';
 import {Input} from '@cmds/input';
+import {Tooltip} from '@cmds/tooltip';
 
 type State = {
     isActive: boolean;
@@ -62,6 +63,21 @@ class ModalContainer extends React.PureComponent<Props, State> {
     }
 }
 
+const appearanceTakeover = () => (
+    <ModalContainer>
+        {({actions, isActive, onClose}) => (
+            <div>
+                <Button id="a" onClick={onClose}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal appearance="takeover" id="takeover" actions={actions} heading="Are you sure you want to skip?" onClose={onClose} width={666}>
+                        <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+);
+
 const defaultComponent = () => (
     <ModalContainer>
         {({actions, isActive, onClose}) => (
@@ -103,6 +119,21 @@ const extendedButtons = () => (
                         <p>
                             Completing these extended actions will help you to get a good start, and get the most out of Campaign Monitor.
                         </p>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+);
+
+const noActions = () => (
+    <ModalContainer>
+        {({isActive, onClose}) => (
+            <div>
+                <Button onClick={onClose}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal id="focus" heading="Options unavailable" onClose={onClose} width={665}>
+                        <p>The options you were looking for are unavailable.</p>
                     </Modal>
                 )}
             </div>
@@ -685,7 +716,6 @@ const scrollableContent = () => (
                         footerText="Note: this is footer text."
                         heading="Are you sure you want to skip?"
                         onClose={onClose}
-                        scrollableContent={false}
                         width={665}
                     >
                         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
@@ -697,35 +727,77 @@ const scrollableContent = () => (
     </ModalContainer>
 );
 
+const overflowingContent = () => (
+    <ModalContainer>
+        {({actions, isActive, onClose}) => (
+            <div>
+                <Button onClick={onClose}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal
+                        id="scrollable-content"
+                        closeButton={false}
+                        heading="Are you sure you want to skip?"
+                        onClose={onClose}
+                        width={665}
+                    >
+                        <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                        <Tooltip
+                            id="finish"
+                            isActive={true}
+                            cssControlled={false}
+                            position="bottom-center"
+                        >
+                            <Button onClick={onClose}>Finish setup</Button>
+                            <div>Click this button to finish setup!</div>
+                        </Tooltip>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+);
+
 const examples = [
     {
         name: 'Default',
-        component: defaultComponent
+        component: defaultComponent,
     },
     {
         name: 'Input focus',
-        component: focusInput
+        component: focusInput,
     },
     {
         name: 'Extended buttons',
-        component: extendedButtons
+        component: extendedButtons,
     },
     {
         name: 'Footer text',
-        component: footerText
+        component: footerText,
+    },
+    {
+        name: 'No actions',
+        component: noActions,
     },
     {
         name: 'No close button',
-        component: noClose
+        component: noClose,
     },
     {
         name: 'Scrollable',
-        component: scrollable
+        component: scrollable,
     },
     {
         name: 'Scrollable content',
-        component: scrollableContent
-    }
+        component: scrollableContent,
+    },
+    {
+        name: 'Overflowing content',
+        component: overflowingContent,
+    },
+    {
+        name: 'Takeover',
+        component: appearanceTakeover,
+    },
 ];
 
 export {examples};

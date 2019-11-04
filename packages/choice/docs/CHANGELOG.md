@@ -1,24 +1,30 @@
+#### 2.0.1 (23 Oct 2019)
+* Fix: Reduce spacing from sibling margin to 1rem
+
+#### 2.0.0 (2 Oct 2019)
+* Update: Add margin to sibling Choices.
+
 #### 1.0.0 (30 Aug 2019)
--   Update: Add custom styling to component inputs.
+* Update: Add custom styling to component inputs.
 
 #### 0.5.2 (22 Aug 2019)
--   Fix: Add CSS class to ChoiceGroup.
+* Fix: Add CSS class to ChoiceGroup.
 
 #### 0.5.0 (22 Aug 2019)
--   Add: ChoiceGroup feature for indeterminate checkbox.
--   Add: `hideLabel` prop to hide label.
--   Fix: Remove specific background color.
+* Add: ChoiceGroup feature for indeterminate checkbox.
+* Add: `hideLabel` prop to hide label.
+* Fix: Remove specific background color.
 
 #### 0.4.1 (20 Aug 2019)
--   Fix: Explicitly set label color.
+* Fix: Explicitly set label color.
 
 #### 0.4.0 (19 Aug 2019)
--   Add: New appearance `list`.
--   Add: `height` and `width` on inputs to normalise them across browsers.
--   Fix: Correct ARIA attribute to `aria-label`.
+* Add: New appearance `list`.
+* Add: `height` and `width` on inputs to normalise them across browsers.
+* Fix: Correct ARIA attribute to `aria-label`.
 
 #### 0.3.0 (14 Aug 2019)
--   Add: New type `checkbox`.
+* Add: New type `checkbox`.
 
 #### 0.2.0 (19 Jul 2019)
--   🎉 Initial Release
+* 🎉 Initial Release

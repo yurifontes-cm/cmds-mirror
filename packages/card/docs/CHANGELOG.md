@@ -1,0 +1,17 @@
+#### 0.2.5 (4 Nov 2019)
+* Fix: Add local line clamp utility to truncate card title.
+
+#### 0.2.4 (30 Oct 2019)
+* Fix: Pass `onClick` to Overflow menu item.
+
+#### 0.2.3 (30 Oct 2019)
+* Fix: Add defensive line height to overflow actions trigger.
+
+#### 0.2.2 (30 Oct 2019)
+* Fix: Add `display: flex` to icon slot.
+
+#### 0.2.1 (29 Oct 2019)
+* Fix: Add `title` for anchor element.
+
+#### 0.2.0 (29 Oct 2019)
+* 🎉 Initial Release

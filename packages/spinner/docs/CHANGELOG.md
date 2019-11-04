@@ -1,12 +1,35 @@
+#### 5.0.0 (28 Oct 2019)
+
+* Change: Remove className property
+
+#### 4.0.1 (21 Oct 2019)
+
+* Adjust appearance of spinner in `full` size.
+
+#### 4.0.0 (21 Oct 2019)
+
+* Remove `align` prop, and make component centered by default.
+
+#### 3.1.1 (21 Oct 2019)
+
+* Update type declarations.
+
+#### 3.1.0 (18 Oct 2019)
+
+* Add: `full` size for component to fill a certain area.
+
 #### 3.0.0 (18 Jan 2019)
+
 * Change: Rewrite component in Typescript with Type definitions.
 
 #### 2.1.3 (3 Dec 2018)
+
 * Update styles.
 
 #### 2.1.1
+
 * Update dependencies.
 
 #### 1.0.0
-* Initial release
 
+* Initial release

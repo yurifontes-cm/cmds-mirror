@@ -1,0 +1,45 @@
+{
+    "name": "@cmds/codeblock",
+    "version": "0.2.0",
+    "description": "",
+    "main": "dist",
+    "module": "dist/esm/index.js",
+    "typings": "dist/index.d.ts",
+    "scripts": {
+        "define": "tsc",
+        "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+        "typescript:watch": "tsc --watch --noEmit",
+        "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "prepublish": "cd ../.. && npm run prepub @cmds/codeblock",
+        "preview": "cd ../.. && npm run preview @cmds/codeblock react",
+        "tagreset": "node ../../build/tagreset.js --tagversion",
+        "start": "npm run preview"
+    },
+    "files": [
+        "dist"
+    ],
+    "category": "structure",
+    "cmds:status": "stable",
+    "cmds:component": "codeblock",
+    "cmds:menuname": "Codeblock",
+    "cmds:shortdesc": "A Codeblock renders snippets of code inline and applies syntax highlighting depending on the language.",
+    "webpack:entry": "src/index.ts",
+    "publishConfig": {
+        "access": "public",
+        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+    },
+    "private": false,
+    "license": "ISC",
+    "dependencies": {
+        "@cmds/css-internal": "*",
+        "@types/prismjs": "^1.16.0",
+        "prismjs": "^1.17.1"
+    },
+    "devDependencies": {
+        "cross-env": "^5.2.0",
+        "postcss": "^7.0.18"
+    },
+    "peerDependencies": {
+        "react": ">=16.0.0"
+    }
+}

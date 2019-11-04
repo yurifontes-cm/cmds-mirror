@@ -1,11 +1,12 @@
 {
     "name": "@cmds/css-internal",
-    "version": "3.3.3",
+    "version": "3.4.0",
     "description": "",
     "main": "index.js",
     "scripts": {
         "preview": "cd ../.. && npm run preview @cmds/css-internal react",
         "start": "npm run preview",
+        "tagreset": "node ../../build/tagreset.js --tagversion",
         "release": "cross-env-shell ../../node_modules/.bin/release-it"
     },
     "publishConfig": {

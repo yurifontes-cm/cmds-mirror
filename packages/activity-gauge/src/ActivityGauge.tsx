@@ -45,7 +45,6 @@ type BadgeResult = 'growth' | 'neutral' | 'reduction';
 type BadgeStatus = 'empty' | 'negative' | 'neutral' | 'positive';
 
 export interface Props {
-    className?: string;
     comparisonPercentage: number;
     comparisonValue: number;
     heading?: string;
@@ -105,7 +104,6 @@ class ActivityGauge extends PureComponent<Props, {}> {
 
     render() {
         const {
-            className,
             comparisonPercentage,
             comparisonValue,
             periodOfTime,
@@ -135,16 +133,14 @@ class ActivityGauge extends PureComponent<Props, {}> {
         const tooltipId = classNames(
             {
                 [`${id}-tip`]: true
-            },
-            className
+            }
         );
 
         const ringClassList = classNames(
             {
                 'cmds-activity-gauge__ring': true,
                 'cmds-activity-gauge__ring--compared-to': Boolean(comparisonPercentage)
-            },
-            className
+            }
         );
 
         const shadowRing = <circle className="cmds-activity-gauge__ring-meter" cx="80" cy="80" r="76" strokeWidth="8" />;

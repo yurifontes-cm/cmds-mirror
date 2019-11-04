@@ -1,3 +1,12 @@
+#### 8.0.0 (29 Oct 2019)
+* Change: remove className prop
+
+#### 7.1.0 (25 Oct 2019)
+* Add: `iconPosition` prop to set position of `icon`.
+
+#### 7.0.4 (8 Oct 2019)
+* Fix: Clean up CSS classes.
+
 #### 7.0.2 (17 Sep 2019)
 * Fix: Adjust line height for icon.
 

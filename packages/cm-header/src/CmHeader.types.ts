@@ -1,6 +1,16 @@
 export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
 
-export type ActivePage = 'getstarted' | 'account' | 'team' | 'billing' | 'overview' | 'campaigns' | 'automation' | 'transactional' | 'insights' | 'integrations';
+export type ActivePage =
+    | 'getstarted'
+    | 'account'
+    | 'team'
+    | 'billing'
+    | 'overview'
+    | 'campaigns'
+    | 'automation'
+    | 'transactional'
+    | 'insights'
+    | 'integrations';
 
 export type Theme = 'purple' | 'blue';
 
@@ -11,11 +21,24 @@ export type Client = {
     name: string;
 };
 
+export type Notification = {
+    title: string;
+    message: string;
+    notificationType: number;
+    timestamp: string;
+    timestampUtc: string;
+    read: boolean;
+    seen: boolean;
+    linkText: string;
+    [key: string]: string | number | boolean;
+};
+
 export type Permissions = {
     automation: boolean;
     campaigns: boolean;
     insights: boolean;
     integrations: boolean;
+    notificationCenter: boolean;
     overview: boolean;
     subscribers: boolean;
     setupguide: boolean;
@@ -39,8 +62,24 @@ export interface CmHeaderProps {
     clients: Client[];
     logoUrl: string;
     name: string;
+    notifications: Notification[];
     permissions: Permissions;
     siteName: string;
     theme: 'purple' | 'blue';
     hasErrors?: boolean;
+}
+
+export interface NotificationInboxActions {
+    actionOnNotification: (action: NotificationInboxAction, notificationType?: number) => void;
+}
+
+export enum NotificationInboxAction {
+    ACTION = 'Action',
+    READ = 'Read',
+    SEEN = 'Seen',
+}
+
+export interface NotificationMessageBody {
+    [action: string]: boolean | number | undefined;
+    inAppNotificationType?: number;
 }

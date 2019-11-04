@@ -9,7 +9,6 @@ interface ChartData {
     shade: '100' | '300' | '500' | '700' | '900';
 }
 interface Props {
-    className?: string;
     data: ChartData[];
     isHidden: boolean;
     isStacked: boolean;
@@ -52,14 +51,13 @@ class ChartLegend extends PureComponent<Props, {}> {
     };
 
     render() {
-        const {className, data, isHidden, isStacked} = this.props;
+        const {data, isHidden, isStacked} = this.props;
 
         const classList = classNames(
             {
                 'cmds-chart-legend': true,
                 'cmds-chart-legend--stacked': isStacked
-            },
-            className
+            }
         );
 
         return (

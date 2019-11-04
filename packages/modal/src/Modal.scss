@@ -13,7 +13,8 @@
 /* =Styles
 ----------------------------------------------------------------------------- */
 .cmds-modal {
-    background-color: rgba($cmds-g-color-white, 0.85);
+    background-color: rgba($cmds-g-color-white, 0.6);
+    // backdrop-filter: blur(2px);
     bottom: 0;
     box-sizing: border-box;
     left: 0;
@@ -23,6 +24,41 @@
     right: 0;
     top: 0;
     z-index: $cmds-g-layer-8;
+}
+
+.cmds-modal.cmds-modal--appearance-takeover {
+    background: #fff;
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    right: 1px;
+    bottom: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// excludes IE11 which has a bug which causes the takeover to obscure the border on a modal
+@supports (display: grid) {
+    .cmds-modal--appearance-takeover {
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+    }
+}
+
+.cmds-modal--appearance-takeover .cmds-modal__inner {
+    animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+    border: 0;
+    border-radius: none;
+    left: initial;
+    top: initial;
+    bottom: initial;
+    right: initial;
+    margin-bottom: initial;
+    padding: initial;
+    transform: initial;
 }
 
 .cmds-modal__inner {

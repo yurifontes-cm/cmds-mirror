@@ -5,6 +5,7 @@ import {Spacing} from '@cmds/spacing';
 import {Tabs, Tab} from '@cmds/tabs';
 
 import {Header} from './Header';
+import {componentPreviewRegister} from '~components/ComponentPreview';
 import {guidelinesRegister} from '~components/Guidelines';
 import {exampleRegister} from '~components/Examples';
 import {ComponentAPI} from './ComponentAPI';
@@ -13,6 +14,7 @@ import {InstallationInstructions} from './InstallationInstructions';
 export const Content = ({data}) => {
 
     const {folderName, imports, childComponents, version, status, name, shortdesc, props, description, changelog, changelogData} = data;
+    const ComponentPreview = componentPreviewRegister[name];
     const ExampleMarkup = exampleRegister[name];
     const ComponentGuidelines = guidelinesRegister[name];
 
@@ -40,10 +42,10 @@ export const Content = ({data}) => {
                     <Tab id="examples" title="Examples">
                         <Spacing insideVerticalSize="medium">
                             <Spacing childrenSize="base">
-                                <h1 className="cmds-heading-headline--large"
+                                <h2 className="cmds-heading-headline--large"
                                     id="examples">
                                     <span role="img" aria-label="Palette icon" aria-hidden="false">🌳</span> Examples
-                                </h1>
+                                </h2>
                                 <ExampleMarkup />
                             </Spacing>
                         </Spacing>

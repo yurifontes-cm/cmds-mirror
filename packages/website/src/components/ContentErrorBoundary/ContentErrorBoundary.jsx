@@ -1,4 +1,9 @@
 import React, {Component} from 'react';
+import {Banner} from '@cmds/banner';
+import {Codeblock} from '@cmds/codeblock';
+import {Divider} from '@cmds/divider';
+import {Spacing} from '@cmds/spacing';
+
 class ContentErrorBoundary extends Component {
     constructor(props) {
         super(props);
@@ -21,11 +26,15 @@ class ContentErrorBoundary extends Component {
         if (this.state.hasError) {
             return (
                 <div className="c-content">
-                    <div className="c-details">
-                        <h1>Documentations Not Available</h1>
-                        <p>Please check if examples.js is configured correctly.</p>
-
-                    </div>
+                    <Banner appearance="error" heading="Unable to load component examples">
+                        <p>Check that an examples file for this component has been both imported and exported in <strong>Examples/index.js</strong>.</p>
+                        <Divider spacing="base" />
+                        <Spacing childrenSize="tiny">
+                            <p>Logged errors:</p>
+                            <pre style={{whiteSpace: 'pre-wrap'}}><code className="cmds-g-break-word">{`${this.state.error}`}</code></pre>
+                            <p>Check your browser console for further information.</p>
+                        </Spacing>
+                    </Banner>
                 </div>
             );
         }

@@ -6,7 +6,6 @@ import './Icon.scss';
 export type IconSize = '8' | '16' | '24' | '28' | '32' | '64';
 export interface BaseIconProps {
     color?: string;
-    className?: string;
     label?: string;
 }
 
@@ -18,8 +17,6 @@ interface IconProps extends BaseIconProps {
 
 class Icon extends PureComponent<IconProps> {
     static propTypes = {
-        /** Allows extension of classnames */
-        className: PropTypes.string,
         /** Allows you to override the existing behaviour of currentColor */
         color: PropTypes.string,
         /** String to describe the Icon */
@@ -36,7 +33,7 @@ class Icon extends PureComponent<IconProps> {
     };
 
     render() {
-        const {className, color, label, size, viewBox, children} = this.props;
+        const {color, label, size, viewBox, children} = this.props;
 
         return (
             <svg
@@ -46,8 +43,7 @@ class Icon extends PureComponent<IconProps> {
                     'cmds-icon',
                     {
                         [`cmds-icon--size-${size}`]: true
-                    },
-                    className
+                    }
                 )}
                 focusable="false"
                 fill={color}

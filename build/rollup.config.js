@@ -22,6 +22,7 @@ export default [
         input,
         // externalise cm utils for size benefit
         external: [
+            'prismjs',
             'react-select',
             'react',
             'react-dom',

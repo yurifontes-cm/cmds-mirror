@@ -1,3 +1,6 @@
+#### 3.1.2 (11 Oct 2019)
+* Fix: Adjust vertical alignment for smaller containing widths.
+
 #### 3.1.1 (20 Sep 2019)
 * Fix: Make `activeTab` prop optional.
 

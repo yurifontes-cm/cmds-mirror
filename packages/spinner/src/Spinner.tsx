@@ -4,9 +4,7 @@ import classNames from 'classnames';
 import './Spinner.scss';
 
 interface Props {
-    align?: string;
-    className?: string;
-    size?: 'small' | 'large';
+    size?: 'small' | 'large' | 'full';
 }
 /**
  * ## Accessibility
@@ -22,17 +20,9 @@ interface Props {
 class Spinner extends PureComponent<Props> {
     static propTypes = {
         /**
-         * Specifies the alignment of the spinner. Currently only `center` is available.
-         */
-        align: PropTypes.string,
-        /**
-         * Allows you to extend the classes of the spinner.
-         */
-        className: PropTypes.string,
-        /**
          * The size of the spinner.
          */
-        size: PropTypes.oneOf(['small', 'large']),
+        size: PropTypes.oneOf(['small', 'large', 'full']),
     };
 
     static defaultProps = {
@@ -40,7 +30,7 @@ class Spinner extends PureComponent<Props> {
     };
 
     render() {
-        const {className, size, align} = this.props;
+        const {size} = this.props;
 
         return (
             <div
@@ -48,9 +38,7 @@ class Spinner extends PureComponent<Props> {
                     {
                         'cmds-spinner': true,
                         [`cmds-spinner--${size}`]: size,
-                        [`cmds-spinner--${align}`]: align,
-                    },
-                    className
+                    }
                 )}
             >
                 <div aria-live="polite"

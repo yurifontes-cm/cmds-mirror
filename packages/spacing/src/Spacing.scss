@@ -163,3 +163,37 @@
 .cmds-spacing--children-xx-large > * + * {
     margin-top: rem($cmds-g-space-xx-large);
 }
+
+/**
+ * 🕰 🕰 🕰 🕰 🕰 🕰 🕰
+ * Old inside Spacing
+ * 🕰 🕰 🕰 🕰 🕰 🕰 🕰
+ */
+
+.cmds-spacing--inside-tiny {
+    padding: rem($cmds-g-space-tiny);
+}
+
+.cmds-spacing--inside-small {
+    padding: rem($cmds-g-space-small);
+}
+
+.cmds-spacing--inside-base {
+    padding: rem($cmds-g-space-base);
+}
+
+.cmds-spacing--inside-medium {
+    padding: rem($cmds-g-space-medium);
+}
+
+.cmds-spacing--inside-large {
+    padding: rem($cmds-g-space-large);
+}
+
+.cmds-spacing--inside-x-large {
+    padding: rem($cmds-g-space-x-large);
+}
+
+.cmds-spacing--inside-xx-large {
+    padding: rem($cmds-g-space-xx-large);
+}

@@ -3,7 +3,7 @@ import {Divider} from '../src';
 
 const examples = [
     {
-        name: 'Default',
+        name: 'Default – none',
         component: () => (
             <div>
                 <Divider />
@@ -43,12 +43,32 @@ const examples = [
         )
     },
     {
+        name: 'Spacing medium',
+        component: () => (
+            <div>
+                <Divider spacing="medium" />
+                <Divider spacing="medium" />
+                <Divider spacing="medium" />
+            </div>
+        )
+    },
+    {
         name: 'Spacing x-large',
         component: () => (
             <div>
                 <Divider spacing="x-large" />
                 <Divider spacing="x-large" />
                 <Divider spacing="x-large" />
+            </div>
+        )
+    },
+    {
+        name: 'Spacing xx-large',
+        component: () => (
+            <div>
+                <Divider spacing="xx-large" />
+                <Divider spacing="xx-large" />
+                <Divider spacing="xx-large" />
             </div>
         )
     }

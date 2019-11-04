@@ -73,4 +73,13 @@ describe('Banner', () => {
         expect(bannerInfo.find('.cmds-banner--caution').length).toEqual(1);
     });
 
+    it('should render the qa hook if an id is specified', () => {
+        const bannerInfo = mount(
+            <Banner appearance="caution" id="warning-campaign">
+                <p>Campaign Monitor</p>
+            </Banner>
+        );
+
+        expect(bannerInfo.find('.qa-banner--warning-campaign').length).toEqual(1);
+    });
 });

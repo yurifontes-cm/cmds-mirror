@@ -1,3 +1,24 @@
+### 7.3.3 (4 Nov 2019)
+* Fix: Refactor NotificationInboxProvider into HeaderDataProvider
+
+### 7.3.2 (1 Nov 2019)
+* Fix: Update actioned notification state pt. 2
+
+#### 7.3.1 (31 Oct 2019)
+* Fix: Update actioned notification state
+
+#### 7.3.0 (29 Oct 2019)
+* Add: NotificationInboxProvider to call the account notification endpoint
+
+#### 7.2.2 (23 Oct 2019)
+* Fix: Add defensive styling for monolith (rem to px)
+
+#### 7.2.0 (23 Oct 2019)
+* Add: NotificationInbox as a component for new account notifications
+
+#### 7.0.7 (8 Oct 2019)
+* Fix: Add `z-index` to header.
+
 #### 5.1.0 (27 Mar 2019)
 * Change: the ordering of IDB persist state to ensure that it has access to the header client data.
 * Add: onHeaderDataError which will trigger for any non 404 errors.

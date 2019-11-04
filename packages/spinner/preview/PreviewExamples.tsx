@@ -3,20 +3,23 @@ import {Spinner} from '../src';
 
 const examples = [
     {
-        name: 'Default',
+        name: 'Small',
+        category: 'Spinner',
         component: () => <Spinner />
     },
     {
-        name: 'Small',
-        component: () => <Spinner size="small" />
-    },
-    {
         name: 'Large',
+        category: 'Spinner',
         component: () => <Spinner size="large" />
     },
     {
-        name: 'Aligned center',
-        component: () => <Spinner align="center" size="large" />
+        name: 'Full screen',
+        category: 'Spinner',
+        component: () => (
+            <div style={{border: '1px solid red', height: '500px', position: 'relative', width: '500px'}}>
+                <Spinner size="full" />
+            </div>
+        )
     }
 ];
 

@@ -1,6 +1,6 @@
 {
   "name": "@cmds/box",
-  "version": "2.1.1",
+  "version": "3.0.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -12,6 +12,7 @@
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/box",
     "preview": "cd ../.. && npm run preview @cmds/box react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
   "files": [

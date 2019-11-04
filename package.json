@@ -19,7 +19,8 @@
     "syncpack": "syncpack",
     "audit": "package-audit",
     "typecheck": "tsc --skipLibCheck",
-    "format": "prettier-eslint \"packages/**/*.tsx\" --write"
+    "format": "prettier-eslint \"packages/**/*.tsx\" --write",
+    "tagreset": "node ./build/tagreset.js --tagversion"
   },
   "lint-staged": {
     "*.{js, jsx}": [
@@ -49,7 +50,7 @@
     "@cmds/cm-header": "^5.0.3",
     "@cmds/colorpicker": "^1.0.1",
     "@cmds/confetti": "^2.0.1",
-    "@cmds/css-global": "^10.4.2",
+    "@cmds/css-global": "^11.0.0",
     "@cmds/css-internal": "^3.3.2",
     "@cmds/date-picker": "^2.0.2",
     "@cmds/divider": "^2.0.1",
@@ -112,6 +113,7 @@
     "@types/lodash": "^4.14.123",
     "@types/md5": "^2.1.33",
     "@types/moment": "^2.13.0",
+    "@types/prismjs": "^1.16.0",
     "@types/prop-types": "^15.5.8",
     "@types/react": "^16.8.8",
     "@types/react-dom": "^16.8.2",

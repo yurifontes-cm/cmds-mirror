@@ -107,6 +107,7 @@ module.exports = function(env = 'dev') {
 
         externals: {
             react: 'react',
+            prismjs: 'prismjs',
             'react-dom': 'react-dom',
             moment: 'moment',
             'react-select': 'react-select',

@@ -1,3 +1,6 @@
+#### 8.1.0 (8 Oct 2019)
+* Change: Update background color to be white and remove box shadow.
+
 #### 8.0.1 (23 Aug 2019)
 * Fix: Inherit `border-radius` value when component is in a focused state.
 

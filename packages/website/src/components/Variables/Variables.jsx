@@ -219,7 +219,8 @@ class Variables extends PureComponent {
                             </tbody>
                             <tbody>
                                 <tr>
-                                    <Th scope="rowgroup" className="c-props-table__group-heading" colspan="2" textAlign="left">Legacy colors</Th>
+                                    <Th scope="rowgroup" className="c-props-table__group-heading" colspan="2" textAlign="left">
+                                        <span role="img" aria-label="Caution: use legacy values as a last resort">⚠️</span> Legacy colors</Th>
                                 </tr>
                                 <tr>
                                     <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-color-grey-50</code></th>
@@ -779,55 +780,87 @@ class Variables extends PureComponent {
                             </tbody>
                             <tbody>
                                 <tr>
-                                    <Th scope="rowgroup" className="c-props-table__group-heading" colspan="2" textAlign="left">Layering</Th>
+                                    <Th scope="rowgroup" className="c-props-table__group-heading" colspan="2" textAlign="left">
+                                        <span role="img" aria-label="Caution: use legacy values as a last resort">⚠️</span> Legacy font weight</Th>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-weight-light</code></th>
+                                    <Td>300</Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-weight-bold</code></th>
+                                    <Td>700</Td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr>
+                                    <Th scope="rowgroup" className="c-props-table__group-heading" colspan="2" textAlign="left">
+                                        <span role="img" aria-label="Caution: use legacy values as a last resort">⚠️</span> Legacy font size (use with <code>rem($value)</code>)</Th>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-x-small</code></th>
+                                    <Td>13px</Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-2x-large</code></th>
+                                    <Td>28px</Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-3x-large</code></th>
+                                    <Td>32px</Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-4x-large</code></th>
+                                    <Td>40px</Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-5x-large</code></th>
+                                    <Td>48px</Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-6x-large</code></th>
+                                    <Td>56px</Td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-font-size-7x-large</code></th>
+                                    <Td>72px</Td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr>
+                                    <Th scope="rowgroup" className="c-props-table__group-heading" colspan="2" textAlign="left">Layering (see <a href="/#/layering/">explanations of usage</a>)</Th>
                                 </tr>
                                 <tr>
                                     <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-underneath</code></th>
                                     <Td>-1</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-0</code></th>
-                                    <Td>0</Td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-1</code></th>
-                                    <Td>1</Td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-2</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-loader</code></th>
                                     <Td>2</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-3</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-sticky</code></th>
                                     <Td>3</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-4</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-popover</code></th>
                                     <Td>4</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-5</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-context-menu</code></th>
                                     <Td>5</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-6</code></th>
-                                    <Td>6</Td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-7</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-page-progress</code></th>
                                     <Td>7</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-8</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-overlay</code></th>
                                     <Td>8</Td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-9</code></th>
+                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-notification</code></th>
                                     <Td>9</Td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" className="c-props-table__row-heading"><code>$cmds-g-layer-10</code></th>
-                                    <Td>10</Td>
                                 </tr>
                             </tbody>
                             <tbody>

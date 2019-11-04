@@ -13,6 +13,7 @@ export interface Props {
     children?: React.ReactNode | React.ReactNode[];
     className?: string;
     heading?: string;
+    id?: string;
     onClose?: () => void;
     toggleActive?: () => void;
 }
@@ -39,13 +40,13 @@ class Banner extends PureComponent<Props, {}> {
          */
         children: PropTypes.node.isRequired,
         /**
-         * Allows you to extend the classes of the icon
-         */
-        className: PropTypes.string,
-        /**
          * Heading.
          */
         heading: PropTypes.string,
+        /**
+         * A unique identifier for the component.
+         */
+        id: PropTypes.string,
         /**
          * A hook to fire when the close button is clicked. To be set in the parent component.
          */
@@ -57,14 +58,15 @@ class Banner extends PureComponent<Props, {}> {
     }
 
     render() {
-        const {appearance, children, className, heading, onClose, toggleActive} = this.props;
+        const {appearance, children, className, heading, id, onClose, toggleActive} = this.props;
 
         const callBackFn = onClose || toggleActive;
 
         const classList = classNames(
             {
                 'cmds-banner': true,
-                [`cmds-banner--${appearance}`]: appearance
+                [`cmds-banner--${appearance}`]: appearance,
+                [`qa-banner--${id}`]: id
             },
             className
         );

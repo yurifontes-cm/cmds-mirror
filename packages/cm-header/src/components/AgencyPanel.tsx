@@ -4,13 +4,14 @@ import {ACCOUNT_TYPES, AGENCY_ADMIN_PAGES} from '../CmHeader.constants';
 import {AgencyAdminNavigation} from './AgencyAdminNavigation';
 import {AgencyClientNavigation} from './AgencyClientNavigation';
 import {MemberNavigation} from './MemberNavigation';
-import {ActivePage, Client, AccountType, Permissions} from '../CmHeader.types';
+import {ActivePage, Client, AccountType, Permissions, Notification, NotificationInboxActions} from '../CmHeader.types';
 import './agency-panel.scss';
 
 const appendHashToHex = (color: string): string => (color.startsWith('#') ? color : `#${color}`);
 
 interface AgencyPanelProps {
     active: ActivePage;
+    actions: NotificationInboxActions;
     accountId: string;
     accountType: AccountType;
     backgroundColor: string;
@@ -23,10 +24,12 @@ interface AgencyPanelProps {
     clientName: string;
     clientId: string;
     permissions: Permissions;
+    notifications: Notification[];
 }
 
 const AgencyPanel = ({
     active,
+    actions,
     accountId,
     backgroundColor,
     permissions,
@@ -34,6 +37,7 @@ const AgencyPanel = ({
     isAgencyAdmin,
     name,
     clientId,
+    notifications,
     ...props
 }: AgencyPanelProps) => {
     const hexBackground = appendHashToHex(backgroundColor);
@@ -69,10 +73,12 @@ const AgencyPanel = ({
                     <nav aria-label="My Account navigation">
                         <MemberNavigation
                             accountType={ACCOUNT_TYPES.agency}
+                            actions={actions}
                             permissions={permissions}
                             active={active}
                             email={email}
                             name={name}
+                            notifications={notifications}
                         />
                     </nav>
                 </div>

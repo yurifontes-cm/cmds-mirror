@@ -2,6 +2,7 @@ import React, {Component} from 'react';
 import './Preview.css';
 import '@cm-utils/react-preview-app/dist/component.css';
 import '@cmds/css-global/dist/cmds.css';
+import '@cmds/button/dist/component.css';
 import {CmHeader} from '../src';
 import '../src/CmHeader.scss';
 import {HeaderDataProvider} from '../src';
@@ -950,6 +951,298 @@ const CmHeaderAgencyChromeOptionsAll = () => (
     />
 );
 
+const CmHeaderAgencyNoNotifications = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: null,
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: false,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                notificationCenter: true,
+                chromeOptions: null,
+            },
+            siteName: 'Chris Wright design',
+            clients: [
+                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                {id: 'BA82556ED49ADE7D', name: 'awa'},
+                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                {id: 'D200B4C147B835E7', name: 'wat'},
+                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+            ],
+        }}
+    />
+);
+
+const CmHeaderAgencyUnseenNotifications = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: null,
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                notificationCenter: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [
+                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                {id: 'BA82556ED49ADE7D', name: 'awa'},
+                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                {id: 'D200B4C147B835E7', name: 'wat'},
+                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+            ],
+            notifications: [
+                {
+                    title: 'Protect your subscribers’ data',
+                    message: 'Enable two-step verification to add a second layer of protection to your account.',
+                    linkText: 'Set up now',
+                    link: '',
+                    read: false,
+                    seen: false,
+                    timestamp: '2 hours ago',
+                },
+            ],
+        }}
+    />
+);
+
+const CmHeaderAgencyReadNotifications = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: null,
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                notificationCenter: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [
+                {id: '6BAAC868B1BB6F1C', name: 'aa'},
+                {id: 'BA82556ED49ADE7D', name: 'awa'},
+                {id: 'EC641DD2562EC5BF', name: 'testymctest'},
+                {id: 'D200B4C147B835E7', name: 'wat'},
+                {id: '900647BE60FD78D9', name: 'Why not zoidberg'},
+            ],
+            notifications: [
+                {
+                    title: 'Protect your subscribers’ data',
+                    message: 'Enable two-step verification to add a second layer of protection to your account.',
+                    linkText: 'Set up now',
+                    link: '',
+                    read: true,
+                    seen: true,
+                    timestamp: '2 hours ago',
+                },
+            ],
+        }}
+    />
+);
+
+const CmHeaderDirectNoNotifications = () => (
+    <CmHeader
+        {...{
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                admin: false,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: false,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                notificationCenter: true,
+            },
+            siteName: 'Campaign Monitor',
+        }}
+    />
+);
+
+const CmHeaderDirectUnseenNotifications = () => (
+    <CmHeader
+        {...{
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                admin: false,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: false,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                notificationCenter: true,
+            },
+            siteName: 'Campaign Monitor',
+            notifications: [
+                {
+                    title: 'Protect your subscribers’ data',
+                    message: 'Enable two-step verification to add a second layer of protection to your account.',
+                    linkText: 'Set up now',
+                    link: '',
+                    read: false,
+                    seen: false,
+                    timestamp: '2 hours ago',
+                },
+            ],
+        }}
+    />
+);
+
+const CmHeaderDirectReadNotifications = () => (
+    <CmHeader
+        {...{
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                admin: false,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: false,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                notificationCenter: true,
+            },
+            siteName: 'Campaign Monitor',
+            notifications: [
+                {
+                    title: 'Protect your subscribers’ data',
+                    message: 'Enable two-step verification to add a second layer of protection to your account.',
+                    linkText: 'Set up now',
+                    link: '',
+                    read: true,
+                    seen: true,
+                    timestamp: '2 hours ago',
+                },
+            ],
+        }}
+    />
+);
+
+const CmHeaderAgencyBackgroundColorLightWithNotificationCenter = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: 'fff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                notificationCenter: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+        }}
+    />
+);
+
+const CmHeaderAgencyBackgroundColorDarkWithNotificationCenter = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: '000',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                notificationCenter: true,
+            },
+            siteName: 'Chris Wright design',
+            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+        }}
+    />
+);
+
 const examples = [
     {
         name: 'Agency no admin',
@@ -1100,6 +1393,46 @@ const examples = [
         name: 'Agency Chrome Options All',
         component: CmHeaderAgencyChromeOptionsAll,
         category: 'Chrome options',
+    },
+    {
+        name: 'Agency No Notifications',
+        component: CmHeaderAgencyNoNotifications,
+        category: 'Agency',
+    },
+    {
+        name: 'Agency Unseen Notifications',
+        component: CmHeaderAgencyUnseenNotifications,
+        category: 'Agency',
+    },
+    {
+        name: 'Agency Read Notifications',
+        component: CmHeaderAgencyReadNotifications,
+        category: 'Agency',
+    },
+    {
+        name: 'Direct No Notifications',
+        component: CmHeaderDirectNoNotifications,
+        category: 'Direct',
+    },
+    {
+        name: 'Direct Unseen Notifications',
+        component: CmHeaderDirectUnseenNotifications,
+        category: 'Direct',
+    },
+    {
+        name: 'Direct Read Notifications',
+        component: CmHeaderDirectReadNotifications,
+        category: 'Direct',
+    },
+    {
+        name: 'Agency bg light with notification center',
+        component: CmHeaderAgencyBackgroundColorLightWithNotificationCenter,
+        category: 'Agency Colors',
+    },
+    {
+        name: 'Agency bg dark with notification center',
+        component: CmHeaderAgencyBackgroundColorDarkWithNotificationCenter,
+        category: 'Agency Colors',
     },
 ];
 

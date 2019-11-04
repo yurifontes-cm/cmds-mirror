@@ -14,10 +14,6 @@ class Lozenge extends PureComponent<Props> {
          * Child elements.
          */
         children: PropTypes.node.isRequired,
-        /**
-         * Allows the user to extend the classes of the lozenge.
-         */
-        className: PropTypes.string
     };
 
     render() {

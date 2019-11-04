@@ -12,6 +12,7 @@
     "test": "../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/drop-menu",
     "preview": "cd ../.. && npm run preview @cmds/drop-menu react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
   "files": [

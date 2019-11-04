@@ -1,6 +1,6 @@
 {
   "name": "@cmds/edit-inline",
-  "version": "7.1.1",
+  "version": "8.0.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -12,6 +12,7 @@
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/edit-inline",
     "preview": "cd ../.. && npm run preview @cmds/edit-inline react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
   "files": [

@@ -9,6 +9,8 @@ interface Props {
     outsideSize?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
     childrenSize?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
     children: React.ReactNode | React.ReactNode[];
+    size: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
+    type: 'inside' | 'inside-horizontal' | 'inside-vertical' | 'outside' | 'children';
 }
 
 /**
@@ -83,6 +85,8 @@ class Spacing extends PureComponent<Props> {
             insideVerticalSize,
             outsideSize,
             childrenSize,
+            size,
+            type,
         } = this.props;
 
         const classList = classNames({
@@ -90,6 +94,7 @@ class Spacing extends PureComponent<Props> {
             [`cmds-spacing--inside-horizontal-${insideHorizontalSize}`]: insideHorizontalSize,
             [`cmds-spacing--outside-${outsideSize}`]: outsideSize,
             [`cmds-spacing--children-${childrenSize}`]: childrenSize,
+            [`cmds-spacing--${type}-${size}`]: type && size,
         });
 
         return <div className={classList}>{children}</div>;

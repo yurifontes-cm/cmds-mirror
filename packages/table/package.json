@@ -1,6 +1,6 @@
 {
   "name": "@cmds/table",
-  "version": "3.0.5",
+  "version": "4.0.1",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -12,6 +12,7 @@
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/table",
     "preview": "cd ../.. && npm run preview @cmds/table react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
   "files": [
@@ -34,7 +35,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^3.0.0"
+    "@cmds/css-internal": "^3.4.0"
   },
   "peerDependencies": {
     "react": ">=^16.3.2"
@@ -42,6 +43,8 @@
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.8",
+    "@cmds/icon": "5.2.0",
+    "@cmds/overflow-menu": "^1.0.0",
     "cross-env": "^5.2.0"
   }
 }

@@ -61,6 +61,11 @@ const withEmoji = () => (
 );
 
 const primary = () => <Button id="primary" appearance="primary">Hello Button1</Button>;
+const none = () => (
+    <Button id="primary" appearance="none">
+        Hello Button1 none
+    </Button>
+);
 const secondary = () => <Button id="secondary" appearance="secondary">Hello Button1</Button>;
 const danger = () => <Button id="danger" appearance="danger">Hello Button</Button>;
 const disabled = () => <Button id="disabled" isDisabled={true}>Hello Button</Button>;
@@ -176,7 +181,7 @@ const examples = [
     },
     {
         name: 'None',
-        component: none
+        component: none,
     },
     {
         name: 'Disabled',

@@ -29,10 +29,6 @@ interface Props {
 class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement>> {
     static propTypes = {
         /**
-         * Allows the user to extend the classes of the component.
-         */
-        className: PropTypes.string,
-        /**
          * Allows you to set a descriptive text below the textarea.
          */
         description: PropTypes.string,

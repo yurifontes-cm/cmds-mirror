@@ -11,16 +11,7 @@ type MapSquareProps = {
     onChange: (x: number, y?: number) => void;
 };
 
-const getDocument = (element: HTMLElement) => element.ownerDocument;
-
-const MapSquare: React.SFC<MapSquareProps> = ({
-    y = 0,
-    x = 0,
-    backgroundColor = 'transparent',
-    className = '',
-    max,
-    onChange,
-}) => {
+const MapSquare = ({y = 0, x = 0, backgroundColor = 'transparent', className = '', max, onChange}: MapSquareProps) => {
     const classes = classNames('map', className);
 
     return (

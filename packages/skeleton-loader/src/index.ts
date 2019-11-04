@@ -1,3 +1,9 @@
 import {SkeletonLoader} from './SkeletonLoader';
+import {SkeletonLoaderRow} from './SkeletonLoaderRow';
+import {SkeletonLoaderItem} from './SkeletonLoaderItem';
 
-export {SkeletonLoader};
+export {
+    SkeletonLoader,
+    SkeletonLoaderRow,
+    SkeletonLoaderItem
+};

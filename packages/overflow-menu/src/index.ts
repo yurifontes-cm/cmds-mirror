@@ -1,4 +1,4 @@
 import {OverflowMenu} from './OverflowMenu';
-import {Item} from './Item';
+import {OverflowMenuItem} from './OverflowMenuItem';
 
-export {OverflowMenu, Item};
+export {OverflowMenu, OverflowMenuItem};

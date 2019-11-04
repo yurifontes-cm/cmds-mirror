@@ -10,7 +10,6 @@ const reversePercent = (percent: number): number => {
 interface Props {
     appearance: 'line' | 'line-top';
     children?: React.ReactNode | React.ReactNode[];
-    className?: string;
     color: 'green';
     percent: number;
     stepMax: number;
@@ -30,8 +29,6 @@ class Progress extends PureComponent<Props> {
         appearance: PropTypes.oneOf(['line', 'line-top']),
         /** Progress accepts children. */
         children: PropTypes.node,
-        /** Allows you to extend the classes. */
-        className: PropTypes.string,
         /** Adds a color to the progress bar */
         color: PropTypes.oneOf(['green']),
         /** Update the percentage of the progress bar. It should be based on 100%. */
@@ -50,7 +47,7 @@ class Progress extends PureComponent<Props> {
     };
 
     render() {
-        const {appearance, children, className, color, percent, stepMax, stepNow, ...props} = this.props;
+        const {appearance, children, color, percent, stepMax, stepNow, ...props} = this.props;
 
         const appearanceTypes = {
             line: 'line',
@@ -70,8 +67,7 @@ class Progress extends PureComponent<Props> {
                 'cmds-progress': true,
                 [`cmds-progress--${appearanceType}`]: appearanceType,
                 [`cmds-progress--${color}`]: colorType
-            },
-            className
+            }
         );
 
         const svgPath = {

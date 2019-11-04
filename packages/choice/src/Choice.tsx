@@ -4,20 +4,21 @@ import classNames from 'classnames';
 import {CheckIcon} from '@cmds/icon';
 import './Choice.scss';
 
-interface ChoiceProps extends React.HTMLProps<HTMLInputElement> {
+interface ChoiceProps {
     appearance: 'none' | 'list' | 'panel' | 'compact-panel';
     checked?: boolean;
     disabled?: boolean;
     heading?: string;
     hideLabel?: boolean;
     id: string;
-    label: string;
-    onChange: (event: React.FormEvent) => void;
+    label: React.ReactNode;
+    required?: boolean;
+    onChange: (event: React.FormEvent<HTMLInputElement>) => void;
     name: string;
     type: 'radio' | 'checkbox';
 }
 
-class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElement>, {}> {
+class Choice extends PureComponent<ChoiceProps, {}> {
     static propTypes = {
         /**
          * Sets the appearance of the component.
@@ -105,17 +106,25 @@ class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElemen
                     <React.Fragment>
                         <input
                             {...inputProps}
-                            aria-label={heading ? heading : label}
-                            className={classNames({
-                                'is-disabled': disabled,
-                                [`qa-input-${id}`]: true,
-                            }, 'cmds-choice-input cmds-g-visuallyhidden')}
+                            aria-label={heading ? heading : (label as string)}
+                            className={classNames(
+                                {
+                                    'is-disabled': disabled,
+                                    [`qa-input-${id}`]: true,
+                                },
+                                'cmds-choice-input cmds-g-visuallyhidden'
+                            )}
                             disabled={disabled}
                             id={id}
                             name={name}
                             type={type}
                         />
-                        <label className="cmds-choice-label" htmlFor={id}>
+                        <label
+                            className={classNames({
+                                'cmds-choice-label': true,
+                                [`qa-choice-label-${id}`]: true,
+                            })}
+                            htmlFor={id}>
                             <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>
                             {heading && label && <p className="cmds-choice-description">{label}</p>}
                         </label>
@@ -125,7 +134,6 @@ class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElemen
                     <div className="cmds-choice__inner">
                         <input
                             {...inputProps}
-                            aria-label={heading ? heading : label}
                             className={classNames({
                                 'cmds-choice-input': true,
                                 [`cmds-choice-input--${type}`]: true,
@@ -141,16 +149,18 @@ class Choice extends PureComponent<ChoiceProps & React.HTMLProps<HTMLInputElemen
                             className={classNames({
                                 'cmds-choice-styled': true,
                                 [`cmds-choice-styled--${type}`]: true,
-                            })}
-                        >
+                            })}>
                             <div className="cmds-choice-styled__inner" />
                         </div>
                         <label
-                            className={classNames({
-                                'cmds-g-visuallyhidden': hideLabel,
-                            },'cmds-choice-label cmds-g-break-word')}
-                            htmlFor={id}
-                        >
+                            className={classNames(
+                                {
+                                    'cmds-g-visuallyhidden': hideLabel,
+                                    [`qa-choice-label-${id}`]: true,
+                                },
+                                'cmds-choice-label cmds-g-break-word'
+                            )}
+                            htmlFor={id}>
                             {label}
                         </label>
                     </div>

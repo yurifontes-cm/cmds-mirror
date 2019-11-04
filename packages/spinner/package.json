@@ -1,6 +1,6 @@
 {
   "name": "@cmds/spinner",
-  "version": "3.0.1",
+  "version": "5.0.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -12,6 +12,7 @@
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/spinner",
     "preview": "cd ../.. && npm run preview @cmds/spinner react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
   "files": [
@@ -34,7 +35,7 @@
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.8",
-    "@cmds/css-internal": "^3.0.0"
+    "@cmds/css-internal": "^3.4.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }
