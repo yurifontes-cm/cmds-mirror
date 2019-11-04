@@ -1,6 +1,5 @@
-import React, {FC, useState, useEffect, useRef, Fragment} from 'react';
+import React, {useState, useEffect, useRef, Fragment} from 'react';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-import {domClickOutside} from '@cm-utils/dom-click-outside';
 import {createCalendarBase, generateCalendarTableArray, getLastDayIndex} from './utils/calendarUtils';
 import {dateObjectToState} from './utils/dateObjectToState';
 import {monthMinMax} from './utils/monthMinMax';
@@ -45,18 +44,21 @@ const displayDate = (date) => {
     return date.toString().padStart(2, '0');
 };
 
-// the currentDate, currentMonth, currentYear is the value choosen and displayed in the input field.
-// the selectedDate, selectedMonth, selectedYear is the value selected and updated with the keyboard keys.
-const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
+/**
+ * The currentDate, currentMonth, currentYear is the value choosen and displayed in the input field.
+ * The selectedDate, selectedMonth, selectedYear is the value selected and updated with the keyboard keys.
+ */
+const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
+    // declare of ref
     const calendars = useRef(null);
     const currentCal = useRef(null);
     const prevCal = useRef(null);
     const nextCal = useRef(null);
 
-    // init declaration
+    // init declaration of the calendar
     const initialCalendar = createCalendarBase({weekNumbers: true});
 
-    // store in state
+    // declare in state
     const [focusFalg, setFocusFlat] = useState(true);
     const [showCal, setShowCal] = useState(false);
     const [curCalSize, setCurCalSize] = useState({});
@@ -86,12 +88,9 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
     const nextSelectedMonth = monthMinMax(selectedMonth + 1);
     const nextSelectedDisplayMonth = months[nextSelectedMonth] || months[months.length - 1];
     const nextSelectedYear = nextSelectedMonth === 0 ? selectedYear + 1 : selectedYear;
-    // get the last day of the prev month
+    // get the last day of the next month
     const [nextLastLine] = nextCalenderTable.slice(-1);
     const nextSelectedMonthLastDate = getLastDayIndex(nextLastLine);
-
-    // getting the date in array rows
-    const curCalArray = generateCalendarTableArray(calendar);
 
     const handleInputFocus = () => {
         setShowCal(true);
@@ -101,6 +100,21 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
         setCurCalSize({
             height: ele.clientHeight + 80,
         });
+    };
+
+    const onCalChange = ({
+        updatedDay,
+        updatedMonth,
+        updatedYear,
+        direction,
+    }: {
+        updatedDay: number;
+        updatedMonth: number;
+        updatedYear: number;
+        direction: 'prev' | 'next';
+    }) => {
+        const changedMonth = direction === 'prev' ? prevSelectedMonth - 1 : nextSelectedMonth + 1;
+        const calMonth = monthMinMax(changedMonth);
     };
 
     const onPrevious = (updatedDay, updatedMonth, updatedYear) => {
@@ -347,7 +361,7 @@ const Datepicker: FC<DatepickerProps> = ({date, label, id, onDateChange}) => {
                                 <div ref={currentCal} className="c-datepicker__calendar">
                                     <CalendarHeader monthTitle={`${selectedDisplayMonth} ${selectedYear}`} />
                                     <CalendarTable
-                                        calendar={curCalArray}
+                                        calendar={selectedCalenderTable}
                                         selectedMonth={selectedMonth}
                                         selectedYear={selectedYear}
                                         isCurrentDate={isCurrentDate}
