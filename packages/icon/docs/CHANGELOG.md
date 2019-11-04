@@ -1,4 +1,8 @@
-#### 6.0.0 (28 Oct 2018)
+#### 7.0.0 (4 Nov 2019)
+
+* Change: Update viewbox of `SearchIcon`.
+
+#### 6.0.0 (28 Oct 2019)
 
 * Change: Remove className property
 
