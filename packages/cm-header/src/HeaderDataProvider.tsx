@@ -34,7 +34,7 @@ type RenderProps = {
     isLoadingClients: boolean;
     headerData?: CmHeaderProps;
     clientData?: Client[];
-    notifications?: Notification[];
+    notifications: Notification[];
     hasErrors?: boolean;
 };
 
