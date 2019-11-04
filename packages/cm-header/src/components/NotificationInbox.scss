@@ -56,7 +56,7 @@
     z-index: $cmds-g-layer-1;
 }
 
-.cmds-button.cmds-notification-inbox__btn {
+.cmds-notification-inbox .cmds-notification-inbox__btn {
     border: 0;
     outline: none;
 }
@@ -77,9 +77,14 @@
     z-index: $cmds-g-layer-2;
 }
 
-.cmds-button.cmds-notification-inbox__markall {
+.cmds-notification-inbox .cmds-notification-inbox__markall {
     color: $cmds-g-color-dark-grey;
     text-decoration: none;
+
+    &:disabled,
+    &.is-disabled {
+        color: #d2d7df !important;
+    }
 }
 
 .cmds-notification-inbox__heading {
@@ -103,7 +108,7 @@
     transition: background-color 0.3s ease-in-out;
 }
 
-.cmds-button.cmds-notification-inbox__message-link {
+.cmds-notification-inbox .cmds-notification-inbox__message-link {
     color: #19a9e5;
     display: block;
     font-size: 14px;
