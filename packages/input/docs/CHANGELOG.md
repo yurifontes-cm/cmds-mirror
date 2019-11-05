@@ -1,3 +1,6 @@
+#### 8.0.1 (5 Nov 2019)
+* Fix: Adjust horizontal padding for component.
+
 #### 8.0.0 (29 Oct 2019)
 * Change: remove className prop
 

@@ -55,7 +55,7 @@ const InputExamples = () => (
                                 id="input-icon"
                                 label="Search"
                                 placeholder="Search the site"
-                                icon={<SearchIcon size="32" />}
+                                icon={<SearchIcon size="16" />}
                             />
                             <p className="doc-small-text" style={{textAlign: 'center'}}>Input with icon and hidden label</p>
                         </Spacing>
@@ -68,7 +68,7 @@ const InputExamples = () => (
                                 id="clickable-icon-right"
                                 placeholder="Search"
                                 label="Search campaign drafts"
-                                icon={<SearchIcon size="32" />}
+                                icon={<SearchIcon size="16" />}
                                 iconPosition="right"
                             />
                             <p className="doc-small-text" style={{textAlign: 'center'}}>Input with icon positioned on right</p>
@@ -194,14 +194,14 @@ const InputExamples = () => (
     id="input-icon"
     label="Search"
     placeholder="Search the site"
-    icon={<SearchIcon size="32" />}
+    icon={<SearchIcon size="16" />}
 />
 
 <Input
     id="clickable-icon-right"
     placeholder="Search"
     label="Search campaign drafts"
-    icon={<SearchIcon size="32" />}
+    icon={<SearchIcon size="16" />}
     iconPosition="right"
 />
 
