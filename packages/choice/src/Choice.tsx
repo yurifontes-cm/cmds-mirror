@@ -128,7 +128,9 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>
                             {heading && label && <p className="cmds-choice-description">{label}</p>}
                         </label>
-                        <CheckIcon className="cmds-choice-icon" size="16" />
+                        <span className="cmds-choice-icon">
+                            <CheckIcon size="16" />
+                        </span>
                     </React.Fragment>
                 ) : (
                     <div className="cmds-choice__inner">
