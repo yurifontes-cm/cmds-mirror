@@ -1,3 +1,6 @@
+#### 2.2.0 (6 Nov 2019)
+* Add: Hover and active states.
+
 #### 2.1.2 (25 Oct 2019)
 * Fix: Make `onClose` function optional.
 

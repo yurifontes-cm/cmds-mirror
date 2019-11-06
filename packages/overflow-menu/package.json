@@ -36,6 +36,7 @@
     "license": "ISC",
     "dependencies": {
         "@cm-utils/react-preview-app": "^3.3.8",
+        "@cmds/button": "^7.2.3",
         "@cmds/css-internal": "*",
         "@cmds/icon": "^5.2.0"
     },
@@ -43,6 +44,7 @@
         "cross-env": "^5.2.0"
     },
     "peerDependencies": {
+        "@cmds/button": ">=7.2.3",
         "@cmds/icon": ">=5.2.0",
         "react": ">=16.0.0"
     }

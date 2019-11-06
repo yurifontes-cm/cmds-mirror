@@ -4,22 +4,35 @@
  *  Overflow menu
  */
 
+$overflow-menu-icon-padding: calc(rem($cmds-g-space-tiny) - 1px);
+
 .cmds-overflow-menu {
     display: inline-block;
     position: relative;
 }
 
 .cmds-overflow-menu__trigger {
-    padding: rem(4) rem($cmds-g-space-tiny);
+    border: 1px solid transparent;
+    border-radius: rem(3);
+    color: $cmds-g-color-grey-900;
+    padding: $overflow-menu-icon-padding;
 
-    &:hover,
-    &.is-active {
-        color: rgba($cmds-g-color-almost-black, 0.8);
+    &.is-active,
+    &.is-active:hover,
+    &.is-active:focus {
+        border-color: transparent;
+        background-color: rgba($cmds-g-color-blue-600, 0.25);
     }
 }
 
+.cmds-overflow-menu__trigger:hover,
+.cmds-overflow-menu__trigger:focus {
+    border-color: $cmds-g-color-grey-300;
+    outline: 0;
+}
+
 .cmds-overflow-menu__inner {
-    padding-top: rem(4);
+    padding-top: rem($cmds-g-space-tiny);
     position: absolute;
     z-index: $cmds-g-layer-context-menu;
 }
