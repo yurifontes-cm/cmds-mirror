@@ -1,3 +1,6 @@
+#### 7.1.1 (6 Nov 2019)
+* Fix: Remove whitespace around icon when used in a Button.
+
 #### 7.1.0 (16 Aug 2019)
 * Change: Remove `none` appearance option and apply automatically when `isIconOnly` is set to `true`.
 

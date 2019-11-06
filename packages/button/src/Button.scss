@@ -325,6 +325,8 @@ $cmds-button-transition: 0.1s;
 
 /**
  * Icon.
+ *
+ * 1. Removes vertical whitespace around the icon in an icon button.
  */
 
 .cmds-button__icon {
@@ -345,6 +347,10 @@ $cmds-button-transition: 0.1s;
 
 .cmds-button--icon-only {
     padding: rem($cmds-button-padding-ends);
+}
+
+.cmds-button--icon-only .cmds-icon {
+    display: block; // [1]
 }
 
 .cmds-button__svg-title {
