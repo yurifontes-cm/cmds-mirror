@@ -49,7 +49,7 @@ const examples = [
     {
         name: 'With icon',
         category: 'With icon',
-        component: () => <Input id="searchicon" placeholder="wAOHOH!!" label="Search" icon={<SearchIcon size="32" />} />
+        component: () => <Input id="searchicon" placeholder="wAOHOH!!" label="Search" icon={<SearchIcon size="16" />} />
     },
     {
         name: 'With clickable icon',
@@ -61,7 +61,7 @@ const examples = [
                 label="Search"
                 icon={
                     <Button id="search-button" iconTitle="Search" isIconOnly={true}>
-                        <SearchIcon size="32" />
+                        <SearchIcon size="16" />
                     </Button>
                 }
             />
@@ -70,7 +70,7 @@ const examples = [
     {
         name: 'With icon on right',
         category: 'With icon',
-        component: () => <Input id="searchicon" placeholder="Search" label="Search" icon={<SearchIcon size="32" />} iconPosition="right" />
+        component: () => <Input id="searchicon" placeholder="Search" label="Search" icon={<SearchIcon size="16" />} iconPosition="right" />
     },
     {
         name: 'With clickable icon on right',
@@ -82,7 +82,7 @@ const examples = [
                 label="Search campaign drafts"
                 icon={
                     <Button id="search-button" iconTitle="Search" isIconOnly={true}>
-                        <SearchIcon size="32" />
+                        <SearchIcon size="16" />
                     </Button>
                 }
                 iconPosition="right"
@@ -92,17 +92,17 @@ const examples = [
     {
         name: 'With icon and hidden label',
         category: 'With icon',
-        component: () => <Input hideLabel={true} id="searchicon-hidden-label" placeholder="Search the site" label="Search" icon={<SearchIcon size="32" />} />
+        component: () => <Input hideLabel={true} id="searchicon-hidden-label" placeholder="Search the site" label="Search" icon={<SearchIcon size="16" />} />
     },
     {
         name: 'With icon and description',
         category: 'With icon',
-        component: () => <Input description="It’s fun to stay at the YMCA" placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="32" />} />
+        component: () => <Input description="It’s fun to stay at the YMCA" placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="16" />} />
     },
     {
         name: 'With icon and error',
         category: 'With icon',
-        component: () => <Input errorMessage="It’s not fun to stay at the YMCA" isInvalid={true} placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="32" />} />
+        component: () => <Input errorMessage="It’s not fun to stay at the YMCA" isInvalid={true} placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="16" />} />
     },
     {
         name: 'Button added with connectRight',

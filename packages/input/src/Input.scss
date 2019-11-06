@@ -91,30 +91,29 @@ $cmds-opacity-disabled: 0.6;
     position: relative;
 }
 
-.cmds-input-icon-wrapper .cmds-input {
+.cmds-input-icon-wrapper.cmds-input-icon-wrapper--position-left .cmds-input {
     padding-left: rem(40);
-    padding-right: rem(48);
+    padding-right: rem($cmds-g-spacing);
 }
 
 .cmds-input-icon-wrapper.cmds-input-icon-wrapper--position-right .cmds-input {
     padding-left: rem($cmds-g-spacing);
-    padding-right: rem(40);
+    padding-right: rem($cmds-g-space-large);
 }
 
 .cmds-input__icon {
     color: $cmds-g-color-grey-700;
-    left: rem(12);
+    left: rem($cmds-g-space-small);
     line-height: 1;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: rem(24);
     z-index: $cmds-g-layer-2; // [1]
 }
 
 .cmds-input__icon.cmds-input-icon--position-right {
     left: auto;
-    right: rem(12);
+    right: rem($cmds-g-space-small);
 }
 
 .cmds-input__icon svg {
