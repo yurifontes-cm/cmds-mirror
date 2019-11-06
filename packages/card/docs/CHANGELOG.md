@@ -1,3 +1,6 @@
+#### 0.2.6 (6 Nov 2019)
+* Fix: Adjust margin and padding of overflow actions.
+
 #### 0.2.5 (4 Nov 2019)
 * Fix: Add local line clamp utility to truncate card title.
 

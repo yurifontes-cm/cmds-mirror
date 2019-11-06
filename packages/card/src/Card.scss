@@ -111,33 +111,15 @@
 .cmds-card__overflow-actions {
     display: flex;
     margin-top: auto;
-    padding-top: rem($cmds-g-space-tiny);
+    padding: rem($cmds-g-space-base) rem($cmds-g-space-small) rem($cmds-g-space-small);
 }
 
 .cmds-card__overflow-actions-trigger {
     display: flex;
     line-height: 1;
-    padding: rem($cmds-g-space-base);
+    padding: rem($cmds-g-space-tiny);
 }
 
 .cmds-card__overflow-actions-menu {
     margin-left: auto;
-
-    /**
-     * CMDS Overflow menu trigger needs hit area to be overridden.
-     */
-
-    .cmds-overflow-menu__trigger {
-        padding: rem($cmds-g-space-base);
-    }
-}
-
-/**
- * Overflow menu.
- * Hit area was increased, so menu position needs to be adjusted.
- */
-
-.cmds-card__overflow-actions .cmds-overflow-menu__inner {
-    margin-right: rem($cmds-g-space-base);
-    margin-top: rem(-$cmds-g-space-small);
 }
