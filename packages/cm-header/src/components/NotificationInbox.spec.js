@@ -1,10 +1,10 @@
-import {mount, shallow} from 'enzyme';
+import {mount, shallow, render} from 'enzyme';
 import React from 'react';
 import {NotificationInbox} from './NotificationInbox';
 
 describe('NotificationInbox', () => {
     it('renders correctly', () => {
-        const wrapper = shallow(<NotificationInbox />);
+        const wrapper = render(<NotificationInbox />);
 
         expect(wrapper).toMatchSnapshot();
     });
