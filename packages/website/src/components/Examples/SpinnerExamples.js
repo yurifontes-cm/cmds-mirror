@@ -49,7 +49,7 @@ class SpinnerExamples extends PureComponent {
 
 /** Use a CSS class; inline style only for this example */
 <div style={{backgroundColor: '#cae1fc', height: '20rem', width: '100%', position: 'relative'}}>
-    <Spinner size="full">
+    <Spinner size="full" />
 </div>`}
                     </CodeBlock>
                 </Spacing>
