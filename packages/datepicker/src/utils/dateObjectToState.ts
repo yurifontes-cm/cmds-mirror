@@ -36,6 +36,9 @@ export const dateObjectToState = (calendar, dateObject) => {
         selectedMonth: monthParsed,
         selectedYear: yearParsed,
         dateValue: `${year}-${month}-${day}`,
+        currentDate: 0,
+        currentMonth: 0,
+        currentYear: 0,
     };
 
     return dateObject
@@ -50,5 +53,10 @@ export const dateObjectToState = (calendar, dateObject) => {
               selectedMonth: today.getUTCMonth(),
               selectedYear: today.getUTCFullYear(),
               dateValue: '',
+              prevCalendar: {},
+              nextCalendar: {},
+              currentDate: 0,
+              currentMonth: 0,
+              currentYear: 0,
           };
 };

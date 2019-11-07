@@ -2,11 +2,14 @@ import React, {FC, useState, useEffect} from 'react';
 import {format, parse} from 'date-fns';
 
 interface DateInputProps {
+    onChangeDate: () => void;
     label: string;
     id: string;
+    dateValue: string;
+    onFocus: () => {};
 }
 
-export const DateInput: FC<DateInputProps> = ({onChangeDate, label, dateValue, id, onFocus}) => {
+export const DateInput = ({onChangeDate, label, dateValue, id, onFocus}: DateInputProps) => {
     const [inputVal, setInputVal] = useState(dateValue);
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {

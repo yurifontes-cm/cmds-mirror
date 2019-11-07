@@ -1,4 +1,4 @@
-import React, {FC} from 'react';
+import React, {FC, forwardRef} from 'react';
 import classNames from 'classnames';
 import './Datepicker.scss';
 
@@ -18,8 +18,7 @@ const CalendarTable: FC<CalendarTableProps> = ({
     selectedMonth,
     selectedYear,
     focusable = true,
-    isCurrentDate = () => {},
-    isSelectedDate = () => {},
+    isSetDate = () => {},
     onSelectDate = () => {},
     onButtonKeys = () => {},
 }) => {
@@ -46,18 +45,21 @@ const CalendarTable: FC<CalendarTableProps> = ({
                                         tabIndex={!focusable ? '-1' : 0}
                                         className={classNames(
                                             {
-                                                'is-selected': isSelectedDate({
+                                                'is-selected': isSetDate({
                                                     day,
                                                     month: selectedMonth,
                                                     year: selectedYear,
                                                 }),
                                             },
                                             {
-                                                'is-current': isCurrentDate({
-                                                    day,
-                                                    month: selectedMonth,
-                                                    year: selectedYear,
-                                                }),
+                                                'is-current': isSetDate(
+                                                    {
+                                                        day,
+                                                        month: selectedMonth,
+                                                        year: selectedYear,
+                                                    },
+                                                    true
+                                                ),
                                             },
                                             'c-datepicker__day--btn'
                                         )}
