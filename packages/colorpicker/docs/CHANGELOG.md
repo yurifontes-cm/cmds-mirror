@@ -20,6 +20,20 @@
 
 * Fix updating the color by typing the color value inside the input field.
 
+## [2.0.0] - 2019-09-17
+
+### 💥 Breaking Change
+
+-   Update JSX/JS to TSX/TS
+
+### 🐛 Bug Fix
+
+-   Fix the input field not able to type in.
+
+### 📝 Documentation
+
+-   Add a doc page for Colorpicker.
+
 ## [1.0.4] - 2019-09-06
 
 ### 🐛 Bug Fix

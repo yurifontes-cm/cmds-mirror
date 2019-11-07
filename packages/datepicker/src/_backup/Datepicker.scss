@@ -1,0 +1,55 @@
+@import '@cmds/css-internal/index.scss';
+
+/**
+ *  Datepicker
+ */
+
+.c-datepicker {
+    margin-left: 500px;
+}
+
+.c-datepicker__calendars-view {
+    background-color: rgba(#c00, 0.2);
+    height: 276px;
+    // overflow: hidden;
+    position: relative;
+    transition: height 0.3s linear;
+    width: 296px;
+}
+
+.c-datepicker__calendars {
+    display: flex;
+
+    position: absolute;
+    left: -50%;
+    transform: translateX(-178px); // 135, -494
+    transition: transform 0.3s ease;
+}
+
+.c-datepicker__calendar {
+    padding: 0 10px;
+}
+
+.c-datepicker__nav-prev {
+    transform: rotate(180deg);
+}
+
+.c-datepicker__monthtitle {
+    text-align: center;
+}
+
+.c-datepicker__weekday {
+    color: $cmds-g-color-grey;
+    font-weight: 400;
+    padding: rem(10);
+    text-align: center;
+}
+
+.c-datepicker__day {
+    text-align: center;
+}
+
+.c-datepicker__day--btn {
+    height: rem(40);
+    width: rem(40);
+}

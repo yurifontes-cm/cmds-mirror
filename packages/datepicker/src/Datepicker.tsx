@@ -1,0 +1,376 @@
+import React, {useState, useEffect, useRef, Fragment} from 'react';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
+import {createCalendarBase, generateCalendarTableArray, getLastDayIndex} from './utils/calendarUtils';
+import {dateObjectToState} from './utils/dateObjectToState';
+import {monthMinMax} from './utils/monthMinMax';
+import {CalendarTable} from './CalendarTable';
+import {CalendarHeader} from './CalendarHeader';
+import {DateInput} from './DateInput';
+import {CalendarNav} from './CalendarNav';
+
+interface DatepickerProps {
+    date: DateTypes;
+    label: string;
+    id: string;
+    onDateChange: () => void;
+}
+
+type DateTypes = {
+    year: number;
+    month: number;
+    day: number;
+};
+
+const months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+];
+
+const displayMonth = (month: number) => {
+    return months[month - 1].substr(0, 3);
+};
+
+const displayDate = (date: number) => {
+    return date.toString().padStart(2, '0');
+};
+
+const getCalDetails = (
+    calendar: [],
+    selectedMonth: number,
+    selectedYear: number,
+    direction: 'prev' | 'next' | 'current'
+): (number)[] => {
+    const cTable = generateCalendarTableArray(calendar);
+
+    let cSelectedMonth = 0;
+    switch (direction) {
+        case 'prev':
+            cSelectedMonth = monthMinMax(selectedMonth - 1);
+            break;
+        case 'next':
+            cSelectedMonth = monthMinMax(selectedMonth + 1);
+            break;
+        case 'current':
+            cSelectedMonth = selectedMonth;
+            break;
+        default:
+            break;
+    }
+
+    const cSelectedDisplayMonth = months[cSelectedMonth] || months[months.length - 1];
+
+    let cSelectedYear = 0;
+    if (direction === 'prev') {
+        cSelectedYear = cSelectedMonth === 11 ? selectedYear - 1 : selectedYear;
+    } else {
+        cSelectedYear = cSelectedMonth === 0 ? selectedYear + 1 : selectedYear;
+    }
+
+    // get the last day of the prev month
+    const [cLastLine] = cTable.slice(-1);
+    const cSelectedMonthLastDate = getLastDayIndex(cLastLine);
+
+    return [cTable, cSelectedMonth, cSelectedDisplayMonth, cSelectedYear, cSelectedMonthLastDate];
+};
+
+/**
+ * The currentDate, currentMonth, currentYear is the value choosen and displayed in the input field.
+ * The selectedDate, selectedMonth, selectedYear is the value selected and updated with the keyboard keys.
+ */
+const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
+    // declare of refs
+    const calendars = useRef<HTMLDivElement>(null);
+    const currentCal = useRef<HTMLDivElement>(null);
+    const prevCal = useRef<HTMLDivElement>(null);
+    const nextCal = useRef<HTMLDivElement>(null);
+
+    // init declaration of the calendar
+    const initialCalendar = createCalendarBase({weekNumbers: true});
+
+    // declare states
+    const [focusFalg, setFocusFlat] = useState(true);
+    const [showCal, setShowCal] = useState(false);
+    const [curCalSize, setCurCalSize] = useState({});
+    const [cal, setCal] = useState(dateObjectToState(initialCalendar, date));
+    const [dateValue, setDateValue] = useState(`${displayDate(date.day)} ${displayMonth(date.month)} ${date.year} `);
+
+    const {calendar, selectedMonth, selectedYear, prevCalendar, nextCalendar} = cal;
+
+    // current month
+    const [selectedCalendarTable, , selectedDisplayMonth, , selectedMonthLastDate] = getCalDetails(
+        calendar,
+        selectedMonth,
+        selectedYear,
+        'current'
+    );
+
+    // prev month
+    const [
+        prevCalendarTable,
+        prevSelectedMonth,
+        prevSelectedDisplayMonth,
+        prevSelectedYear,
+        prevSelectedMonthLastDate,
+    ] = getCalDetails(prevCalendar, selectedMonth, selectedYear, 'prev');
+
+    // next month
+    const [nextCalendarTable, nextSelectedMonth, nextSelectedDisplayMonth, nextSelectedYear] = getCalDetails(
+        nextCalendar,
+        selectedMonth,
+        selectedYear,
+        'next'
+    );
+
+    const onCalChange = (updatedDay: number, updatedMonth: number, updatedYear: number, direction: 'prev' | 'next') => {
+        const changedMonth = direction === 'prev' ? prevSelectedMonth - 1 : nextSelectedMonth + 1;
+        const calMonth = monthMinMax(changedMonth);
+        let calYear = 0;
+        if (direction === 'prev') {
+            calYear = calMonth === 11 ? prevSelectedYear - 1 : prevSelectedYear;
+        } else {
+            calYear = calMonth === 0 ? nextSelectedYear + 1 : nextSelectedYear;
+        }
+
+        // update states
+        setCal({
+            ...cal,
+            calendar: initialCalendar({
+                year: updatedYear,
+                month: updatedMonth,
+            }),
+            prevCalendar: initialCalendar({
+                year: direction === 'prev' ? calYear : selectedYear,
+                month: direction === 'prev' ? calMonth : selectedMonth,
+            }),
+            nextCalendar: initialCalendar({
+                year: direction === 'prev' ? selectedYear : calYear,
+                month: direction === 'prev' ? selectedMonth : calMonth,
+            }),
+            selectedDate: updatedDay,
+            selectedMonth: updatedMonth,
+            selectedYear: updatedYear,
+        });
+
+        return;
+    };
+
+    const handleInputFocus = () => {
+        setShowCal(true);
+    };
+
+    const updateCalHeight = (ele: HTMLTableElement) => {
+        setCurCalSize({
+            height: ele.clientHeight + 80,
+        });
+    };
+
+    // Update the focus on the date in the calendar
+    const onSelectDate = ({day, month, year}: {day: number; month: number; year: number}, initCal: boolean) => () => {
+        setCal({
+            ...cal,
+            ...(initCal && {
+                calendar: initialCalendar({
+                    year: year,
+                    month,
+                }),
+            }),
+            selectedDate: day,
+            selectedMonth: month,
+            selectedYear: year,
+            currentDate: day,
+            currentMonth: month,
+            currentYear: year,
+        });
+
+        setDateValue(`${displayDate(day)} ${displayMonth(month + 1)} ${year}`);
+
+        onDateChange({day, month, year});
+    };
+
+    // Change date in the input field
+    const onChangeDate = ({day, month, year}: {day: number; month: number; year: number}): void => {
+        // update the focusFlag first
+        setFocusFlat(true);
+
+        const prevCalMonth = monthMinMax(month - 1);
+        const prevCalYear = prevCalMonth === 11 ? year - 1 : year;
+
+        onSelectDate({day, month, year}, true)();
+    };
+
+    // set either .is-selected or .is-current in the button
+    const isSetDate = ({day, month, year}: {day: number; month: number; year: number}, isCurrent: boolean) => {
+        const {currentDate, currentMonth, currentYear, selectedDate, selectedMonth, selectedYear} = cal;
+
+        return isCurrent
+            ? currentDate === day && currentMonth === month && currentYear === year
+            : selectedDate === day && selectedMonth === month && selectedYear === year;
+    };
+
+    // when pressed keyboard key on each date
+    const onButtonKeys = ({day, month, year}: {day: number; month: number; year: number}) => (
+        event: React.KeyboardEvent<HTMLDivElement>
+    ) => {
+        // update the focusFlag first
+        setFocusFlat(false);
+
+        const {key} = event;
+
+        const arrowControls: {[key: string]: number} = {
+            ArrowUp: day - 7,
+            ArrowDown: day + 7,
+            ArrowLeft: day - 1,
+            ArrowRight: day + 1,
+        };
+
+        if (!arrowControls.hasOwnProperty(key)) {
+            return;
+        }
+
+        // for current month
+        let updatedDay = arrowControls[key];
+        let updatedMonth = month;
+        let updatedYear = year;
+
+        // for prev month
+        if (updatedDay < 1) {
+            updatedDay = prevSelectedMonthLastDate;
+            updatedMonth = prevSelectedMonth;
+            updatedYear = prevSelectedYear;
+
+            onCalChange(updatedDay, updatedMonth, updatedYear, 'prev');
+        } else if (updatedDay > selectedMonthLastDate) {
+            updatedDay = 1;
+            updatedMonth = nextSelectedMonth;
+            updatedYear = nextSelectedYear;
+
+            onCalChange(updatedDay, updatedMonth, updatedYear, 'next');
+        } else {
+            // update cal state
+            setCal({
+                ...cal,
+                selectedDate: updatedDay,
+                selectedMonth: updatedMonth,
+                selectedYear: updatedYear,
+            });
+        }
+    };
+
+    const handlePrevious = () => {
+        onCalChange(prevSelectedMonthLastDate, prevSelectedMonth, prevSelectedYear, 'prev');
+    };
+
+    const handleNext = () => {
+        onCalChange(1, nextSelectedMonth, nextSelectedYear, 'next');
+    };
+
+    const handleClickOutside = () => {
+        setShowCal(false);
+    };
+
+    /**
+     * Use miltiple useEffect for seperating its own logic
+     * https://reactjs.org/docs/hooks-effect.html#tip-use-multiple-effects-to-separate-concerns
+     */
+
+    // requies this when press keys and updated the state, it will do the focus.
+    useEffect(() => {
+        if (focusFalg) return;
+
+        const focusableElement = document.querySelector<HTMLButtonElement>('.is-selected.c-datepicker__day--btn');
+
+        if (!focusableElement || !focusableElement.classList.contains('is-selected')) return;
+
+        focusableElement.focus();
+    });
+
+    // set the initial height of the calendar
+    // mark the current date in the calendar
+    useEffect(() => {
+        if (!currentCal.current) return;
+
+        // update height
+        updateCalHeight(currentCal.current.querySelector('.c-datepicker__calendar-table') as any);
+
+        // mark the current date
+        setCal({
+            ...cal,
+            currentDate: parseInt(date.day as any),
+            currentMonth: parseInt(date.month as any) - 1,
+            currentYear: parseInt(date.year as any),
+        });
+    }, [showCal]);
+
+    // Update the calendar height when moved to prev/next calendar
+    useEffect(() => {
+        if (!currentCal.current) return;
+
+        updateCalHeight(currentCal.current.querySelector<HTMLTableElement>('.c-datepicker__calendar-table') as any);
+    }, [cal]);
+
+    return (
+        <ReactClickOutside id="datepicker" callback={handleClickOutside}>
+            <div className="c-datepicker">
+                <div className="c-datepicker__input-wrapper">
+                    <DateInput
+                        onChangeDate={onChangeDate}
+                        onFocus={handleInputFocus}
+                        id={id}
+                        label={label}
+                        dateValue={dateValue}
+                    />
+                </div>
+                {showCal && (
+                    <Fragment>
+                        <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
+                        <div style={curCalSize} className="c-datepicker__calendars-view">
+                            <div ref={calendars} className="c-datepicker__calendars">
+                                <div ref={prevCal} className="c-datepicker__calendar">
+                                    <CalendarHeader monthTitle={`${prevSelectedDisplayMonth} ${prevSelectedYear}`} />
+                                    <CalendarTable
+                                        selectedMonth={prevSelectedMonth}
+                                        selectedYear={prevSelectedYear}
+                                        calendar={prevCalendarTable}
+                                        // focusable={false}
+                                    />
+                                </div>
+                                <div ref={currentCal} className="c-datepicker__calendar">
+                                    <CalendarHeader monthTitle={`${selectedDisplayMonth} ${selectedYear}`} />
+                                    <CalendarTable
+                                        calendar={selectedCalendarTable}
+                                        selectedMonth={selectedMonth}
+                                        selectedYear={selectedYear}
+                                        isSetDate={isSetDate}
+                                        onSelectDate={onSelectDate}
+                                        onButtonKeys={onButtonKeys}
+                                    />
+                                </div>
+                                <div ref={nextCal} className="c-datepicker__calendar">
+                                    <CalendarHeader monthTitle={`${nextSelectedDisplayMonth} ${nextSelectedYear}`} />
+                                    <CalendarTable
+                                        selectedMonth={nextSelectedMonth}
+                                        selectedYear={nextSelectedYear}
+                                        calendar={nextCalendarTable}
+                                        // focusable={false}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </Fragment>
+                )}
+            </div>
+        </ReactClickOutside>
+    );
+};
+
+export {Datepicker};
