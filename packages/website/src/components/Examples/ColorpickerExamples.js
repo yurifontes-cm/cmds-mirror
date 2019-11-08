@@ -41,7 +41,7 @@ class ColorSelectorLabelApp extends Component {
         super(props);
 
         this.state = {
-            color: '#7856ff',
+            color: '#cc0000',
         };
     }
 
@@ -114,22 +114,22 @@ const ColorpickerExamples = () => (
         </Spacing>
 
         <Spacing childrenSize="base">
-            <h2>With label</h2>
+            <h3 className="doc-h3">With label</h3>
             <p>Select a color from the Colorpicker to modify the color of the circle.</p>
             <div>
-                <ColorSelectorApp />
+                <ColorSelectorLabelApp />
             </div>
             <p>
                 Pass a <code>defaultColor</code> and use your own <code>onChange</code> function to set the color. For
                 example:
             </p>
             <CodeBlock>
-                {`class ColorSelectorApp extends Component {
+                {`class ColorSelectorLabelApp extends Component {
     constructor(props) {
         super(props);
 
         this.state = {
-            color: '#7856ff',
+            color: '#cc0000',
         };
     }
 
@@ -143,7 +143,7 @@ const ColorpickerExamples = () => (
         return (
             <div>
                 <div style={{backgroundColor: this.state.color, borderRadius: '50%', height: '5rem', marginBottom: '2rem', width: '5rem'}} />
-                <ColorPicker defaultColor={color} onChange={this.handleColorChange} />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} labelText="Example" labelId="example" />
             </div>
         );
     }
