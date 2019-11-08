@@ -9,6 +9,8 @@ import './Colorpicker.scss';
 
 type ColorPickerProps = {
     defaultColor: string;
+    labelText?: string;
+    labelId?: string;
     onChange: (color: string) => void;
 };
 
@@ -25,6 +27,12 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
 
     constructor(props: ColorPickerProps) {
         super(props);
+
+        const {labelText, labelId} = this.props;
+
+        if (labelText) {
+            if (!labelId) console.error('Please provide the `labelId` prop.');
+        }
 
         this.inputRef = React.createRef();
 
@@ -143,6 +151,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
     };
 
     render() {
+        const {labelText, labelId} = this.props;
         const {color, isActive, inputValue, initLoading} = this.state;
         const [hue, saturation, value] = color;
 
@@ -155,6 +164,11 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
 
         return (
             <div className="colorpicker-wrapper">
+                {labelId && (
+                    <label className="cmds-label" htmlFor={labelId}>
+                        {labelText}
+                    </label>
+                )}
                 <div className="colorpicker-inner">
                     <div style={{background: this.props.defaultColor}} className="output" onClick={this.onFocus}>
                         <svg className="output-icon" width="9" height="9" xmlns="http://www.w3.org/2000/svg">
