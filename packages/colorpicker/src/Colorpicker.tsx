@@ -163,11 +163,14 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
 
         return (
             <div className="colorpicker-wrapper">
-                {!hideLabel && (
-                    <label className="cmds-label" htmlFor={id}>
-                        {label}
-                    </label>
-                )}
+                <label
+                    className={classNames({
+                        'cmds-g-visuallyhidden': hideLabel,
+                        'cmds-label': true,
+                    })}
+                    htmlFor={id}>
+                    {label}
+                </label>
                 <div className="colorpicker-inner">
                     <div style={{background: defaultColor}} className="output" onClick={this.onFocus}>
                         <svg className="output-icon" width="9" height="9" xmlns="http://www.w3.org/2000/svg">
