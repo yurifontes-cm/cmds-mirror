@@ -15,9 +15,9 @@
         "start": "npm run preview"
     },
     "files": ["dist"],
-    "cmds:status": "stable", 
-    "cmds:component": "datepicker",
-    "cmds:menuname": "Datepicker",
+    "status": "stable", 
+    "component": "datepicker",
+    "menuname": "Datepicker",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
