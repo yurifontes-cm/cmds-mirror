@@ -2,9 +2,7 @@ import React, {Component} from 'react';
 import {Table, Th, Td} from '../src';
 import {TickIcon, CloseCircleIcon} from '@cmds/icon';
 import {Checkbox} from '@cmds/checkbox';
-import {OverflowMenu, Item} from '@cmds/overflow-menu';
-import {Button} from '@cmds/button';
-import {OverflowIcon} from '@cmds/icon';
+import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 
 const defaultTable = () => (
     <Table>
@@ -327,182 +325,146 @@ const newCampaignsTable = () => (
         </thead>
         <tbody>
             <tr>
-                <Td><a href="#">Keep on Running</a></Td>
+                <Td hasSubtleLink={true}><a href="#">Keep on Running</a></Td>
                 <Td>Just now</Td>
                 <Td textAlign="center">
-                    <OverflowMenu
-                        id="one"
-                        onChange={() => {}}
-                        position="bottom-right"
-                        trigger={
-                            <Button id="one-btn">
-                                <OverflowIcon size="16" />
-                            </Button>
-                        }
-                    >
-                        <Item>Duplicate</Item>
-                        <Item>Run a design and spam test</Item>
-                        <Item>Delete</Item>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
                     </OverflowMenu>
                 </Td>
             </tr>
             <tr>
-                <Td><a href="#">Murder on the Dancefloor</a></Td>
+                <Td hasSubtleLink={true}><a href="#">Murder on the Dancefloor</a></Td>
                 <Td>3 minutes ago</Td>
                 <Td textAlign="center">
-                    <OverflowMenu
-                        id="two"
-                        onChange={() => {}}
-                        position="bottom-right"
-                        trigger={
-                            <Button id="two-btn">
-                                <OverflowIcon size="16" />
-                            </Button>
-                        }
-                    >
-                        <Item>Duplicate</Item>
-                        <Item>Run a design and spam test</Item>
-                        <Item>Delete</Item>
+                    <OverflowMenu id="two">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
                     </OverflowMenu>
                 </Td>
             </tr>
             <tr>
-                <Td><a href="#">Why Don’t We Do Something</a></Td>
+                <Td hasSubtleLink={true}><a href="#">Why Don’t We Do Something</a></Td>
                 <Td>2 days ago</Td>
                 <Td textAlign="center">
-                    <OverflowMenu
-                        id="three"
-                        onChange={() => {}}
-                        position="bottom-right"
-                        trigger={
-                            <Button id="three-btn">
-                                <OverflowIcon size="16" />
-                            </Button>
-                        }
-                    >
-                        <Item>Duplicate</Item>
-                        <Item>Run a design and spam test</Item>
-                        <Item>Delete</Item>
+                    <OverflowMenu id="three">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
                     </OverflowMenu>
                 </Td>
             </tr>
             <tr>
-                <Td><a href="#">Test campaign – 1 July 2019</a></Td>
+                <Td hasSubtleLink={true}><a href="#">Test campaign – 1 July 2019</a></Td>
                 <Td>1 month ago</Td>
                 <Td textAlign="center">
-                    <OverflowMenu
-                        id="four"
-                        onChange={() => {}}
-                        position="bottom-right"
-                        trigger={
-                            <Button id="four-btn">
-                                <OverflowIcon size="16" />
-                            </Button>
-                        }
-                    >
-                        <Item>Duplicate</Item>
-                        <Item>Run a design and spam test</Item>
-                        <Item>Delete</Item>
+                    <OverflowMenu id="four">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
                     </OverflowMenu>
                 </Td>
             </tr>
             <tr>
-                <Td><a href="#">This Old Heart of Mine</a></Td>
+                <Td hasSubtleLink={true}><a href="#">This Old Heart of Mine</a></Td>
                 <Td>2 months ago</Td>
                 <Td textAlign="center">
-                    <OverflowMenu
-                        id="five"
-                        onChange={() => {}}
-                        position="bottom-right"
-                        trigger={
-                            <Button id="five-btn">
-                                <OverflowIcon size="16" />
-                            </Button>
-                        }
-                    >
-                        <Item>Duplicate</Item>
-                        <Item>Run a design and spam test</Item>
-                        <Item>Delete</Item>
+                    <OverflowMenu id="five">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
                     </OverflowMenu>
                 </Td>
             </tr>
             <tr>
-                <Td><a href="#">Superboy and Supergirl</a></Td>
+                <Td hasSubtleLink={true}><a href="#">Superboy and Supergirl</a></Td>
                 <Td>2 months ago</Td>
                 <Td textAlign="center">
-                    <OverflowMenu
-                        id="six"
-                        onChange={() => {}}
-                        position="bottom-right"
-                        trigger={
-                            <Button id="six-btn">
-                                <OverflowIcon size="16" />
-                            </Button>
-                        }
-                    >
-                        <Item>Duplicate</Item>
-                        <Item>Run a design and spam test</Item>
-                        <Item>Delete</Item>
+                    <OverflowMenu id="six">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
                     </OverflowMenu>
                 </Td>
             </tr>
             <tr>
-                <Td><a href="#">Love Really Hurts Without You</a></Td>
+                <Td hasSubtleLink={true}><a href="#">Love Really Hurts Without You</a></Td>
                 <Td>Wednesday, 5 June 2019</Td>
                 <Td textAlign="center">
-                    <OverflowMenu
-                        id="seven"
-                        onChange={() => {}}
-                        position="bottom-right"
-                        trigger={
-                            <Button id="seven-btn">
-                                <OverflowIcon size="16" />
-                            </Button>
-                        }
-                    >
-                        <Item>Duplicate</Item>
-                        <Item>Run a design and spam test</Item>
-                        <Item>Delete</Item>
+                    <OverflowMenu id="seven">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
                     </OverflowMenu>
                 </Td>
             </tr>
             <tr>
-                <Td><a href="#">Everybody Wants to Rule the World</a></Td>
+                <Td hasSubtleLink={true}><a href="#">Everybody Wants to Rule the World</a></Td>
                 <Td>Friday, 23 November 2018</Td>
                 <Td textAlign="center">
-                    <OverflowMenu
-                        id="eight"
-                        onChange={() => {}}
-                        position="bottom-right"
-                        trigger={
-                            <Button id="eight-btn">
-                                <OverflowIcon size="16" />
-                            </Button>
-                        }
-                    >
-                        <Item>Duplicate</Item>
-                        <Item>Run a design and spam test</Item>
-                        <Item>Delete</Item>
+                    <OverflowMenu id="eight">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
                     </OverflowMenu>
                 </Td>
             </tr>
             <tr>
-                <Td><a href="#">I bless the rains down in Africa!</a></Td>
+                <Td hasSubtleLink={true}><a href="#">I bless the rains down in Africa!</a></Td>
                 <Td>Wednesday, 21 November 2018</Td>
                 <Td textAlign="center">
-                    <OverflowMenu
-                        id="nine"
-                        onChange={() => {}}
-                        position="bottom-right"
-                        trigger={
-                            <Button id="nine-btn">
-                                <OverflowIcon size="16" />
-                            </Button>
-                        }
-                    >
-                        <Item>Duplicate</Item>
-                        <Item>Run a design and spam test</Item>
-                        <Item>Delete</Item>
+                    <OverflowMenu id="nine">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
                     </OverflowMenu>
                 </Td>
             </tr>
