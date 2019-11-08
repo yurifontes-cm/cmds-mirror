@@ -7,7 +7,6 @@ import {BoxExamples} from './BoxExamples';
 import {ChartLegendExamples} from './ChartLegendExamples';
 import {CheckboxExamples} from './CheckboxExamples';
 import {ChoiceExamples} from './ChoiceExamples';
-import {RangePickerExamples} from './DatePickerExamples';
 import {DividerExamples} from './DividerExamples';
 import {EditInlineExamples} from './EditInlineExamples';
 import {IconExamples} from './IconExamples';
@@ -55,7 +54,6 @@ export const exampleRegister = {
     Codeblock: CodeblockExamples,
     CmHeader: CmHeaderExamples,
     Colorpicker: ColorpickerExamples,
-    DatePicker: RangePickerExamples,
     Divider: DividerExamples,
     DropMenu: DropMenuExamples,
     EditInline: EditInlineExamples,

@@ -37,7 +37,7 @@ module.exports = function(env = 'dev') {
                 assets: false,
                 chunks: false,
                 colors: false,
-                errors: false,
+                errors: true,
                 errorDetails: false,
                 hash: false,
                 version: false,
