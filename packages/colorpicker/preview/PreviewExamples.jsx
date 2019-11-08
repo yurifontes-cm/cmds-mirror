@@ -28,7 +28,7 @@ class ColorSelectorApp extends Component {
         return (
             <div>
                 <h1 style={{fontSize: '30px', marginBottom: '30px', color: this.state.color}}>Color Picker</h1>
-                <ColorPicker defaultColor={color} onChange={this.handleColorChange} />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} hideLabel={true} />
             </div>
         );
     }
@@ -43,9 +43,7 @@ const ColorpickerLabel = () => {
         setColor(color);
     };
 
-    return (
-        <ColorPicker defaultColor={color} onChange={handleColorChange} labelText="Form color" labelId="form-color" />
-    );
+    return <ColorPicker defaultColor={color} onChange={handleColorChange} label="Form color" id="form-color" />;
 };
 
 const MyWorkingComponent = () => {

@@ -30,7 +30,7 @@ class ColorSelectorApp extends Component {
                         width: '5rem',
                     }}
                 />
-                <ColorPicker defaultColor={color} onChange={this.handleColorChange} />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} hideLabel={true} />
             </div>
         );
     }
@@ -63,12 +63,7 @@ class ColorSelectorLabelApp extends Component {
                         width: '5rem',
                     }}
                 />
-                <ColorPicker
-                    defaultColor={color}
-                    onChange={this.handleColorChange}
-                    labelText="Example"
-                    labelId="example"
-                />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} label="Example" id="example" />
             </div>
         );
     }
@@ -105,7 +100,7 @@ const ColorpickerExamples = () => (
         return (
             <div>
                 <div style={{backgroundColor: this.state.color, borderRadius: '50%', height: '5rem', marginBottom: '2rem', width: '5rem'}} />
-                <ColorPicker defaultColor={color} onChange={this.handleColorChange} />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} hideLabel={true} />
             </div>
         );
     }
@@ -143,7 +138,7 @@ const ColorpickerExamples = () => (
         return (
             <div>
                 <div style={{backgroundColor: this.state.color, borderRadius: '50%', height: '5rem', marginBottom: '2rem', width: '5rem'}} />
-                <ColorPicker defaultColor={color} onChange={this.handleColorChange} labelText="Example" labelId="example" />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} label="Example" id="example" />
             </div>
         );
     }

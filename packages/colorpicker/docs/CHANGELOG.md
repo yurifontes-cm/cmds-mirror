@@ -2,7 +2,7 @@
 
 ### 💅 Enhancement
 
--   Add new prop, `labelText` and `labelId` to display the label.
+-   Add new prop, `id`, `label` and `hideLabel` to display the label.
 
 ### 🐛 Bug Fix
 

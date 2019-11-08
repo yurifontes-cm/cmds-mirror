@@ -9,8 +9,9 @@ import './Colorpicker.scss';
 
 type ColorPickerProps = {
     defaultColor: string;
-    labelText?: string;
-    labelId?: string;
+    hideLabel?: boolean;
+    id: string;
+    label?: string;
     onChange: (color: string) => void;
 };
 
@@ -25,14 +26,12 @@ type ColorPickerState = {
 class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
     inputRef!: React.RefObject<HTMLInputElement>;
 
+    static defaultProps = {
+        hideLabel: false,
+    };
+
     constructor(props: ColorPickerProps) {
         super(props);
-
-        const {labelText, labelId} = this.props;
-
-        if (labelText) {
-            if (!labelId) console.error('Please provide the `labelId` prop.');
-        }
 
         this.inputRef = React.createRef();
 
@@ -151,7 +150,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
     };
 
     render() {
-        const {labelText, labelId} = this.props;
+        const {id, label, hideLabel, defaultColor} = this.props;
         const {color, isActive, inputValue, initLoading} = this.state;
         const [hue, saturation, value] = color;
 
@@ -160,17 +159,17 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
             'is-horizontal': !this.state.isSliderVertical,
         });
 
-        const displayColor = initLoading ? this.props.defaultColor : inputValue;
+        const displayColor = initLoading ? defaultColor : inputValue;
 
         return (
             <div className="colorpicker-wrapper">
-                {labelId && (
-                    <label className="cmds-label" htmlFor={labelId}>
-                        {labelText}
+                {!hideLabel && (
+                    <label className="cmds-label" htmlFor={id}>
+                        {label}
                     </label>
                 )}
                 <div className="colorpicker-inner">
-                    <div style={{background: this.props.defaultColor}} className="output" onClick={this.onFocus}>
+                    <div style={{background: defaultColor}} className="output" onClick={this.onFocus}>
                         <svg className="output-icon" width="9" height="9" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="M6.88 1.12C8.05-.05 9 .35 9 2v4c0 1.657-1.349 3-3 3H2C.343 9-.05 8.05 1.12 6.88l5.76-5.76z"
@@ -197,6 +196,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
                                     onChange={this.onInputChange}
                                     value={displayColor}
                                     ref={this.inputRef}
+                                    id={id}
                                 />
                             </div>
                             {isActive && (
