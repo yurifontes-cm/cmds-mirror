@@ -1,3 +1,6 @@
+#### 4.1.0 (8 Nov 2019)
+* Add: `hasSubtleLink` prop to `Td` component to apply subtle link appearance inside of table cells.
+
 #### 4.0.1 (25 Oct 2019)
 * Change: Update border color.
 

@@ -5,6 +5,7 @@ import React, {PureComponent} from 'react';
 interface Props {
     className?: string;
     children?: React.ReactNode | React.ReactNode[];
+    hasSubtleLink?: boolean;
     textAlign: string;
     verticalAlign: string;
 }
@@ -21,6 +22,10 @@ class Td extends PureComponent<Props> {
          */
         children: PropTypes.node.isRequired,
         /**
+         * Signals if the component includes a link that needs a subtle appearance.
+         */
+        hasSubtleLink: PropTypes.bool,
+        /**
          * Alignment of text in a table data cell. The default is **left**.
          */
         textAlign: PropTypes.string,
@@ -36,13 +41,14 @@ class Td extends PureComponent<Props> {
     };
 
     render() {
-        const {children, className, textAlign, verticalAlign, ...props} = this.props;
+        const {children, className, hasSubtleLink, textAlign, verticalAlign, ...props} = this.props;
 
         const classList = classNames(
             {
                 'cmds-td': true,
+                'has-subtle-link': hasSubtleLink,
                 [`cmds-td--text-align-${textAlign}`]: true,
-                [`cmds-td--vertical-align-${verticalAlign}`]: true
+                [`cmds-td--vertical-align-${verticalAlign}`]: true,
             },
             className
         );
