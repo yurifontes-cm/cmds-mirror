@@ -23,9 +23,9 @@ COPY . .
 
 RUN yarn install
 
-RUN lerna bootstrap
+# RUN lerna bootstrap
 
-RUN yarn deploy:website
+# RUN yarn deploy:website
 
 WORKDIR ./packages/website
 RUN yarn run build
