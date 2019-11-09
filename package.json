@@ -19,14 +19,7 @@
     "syncpack": "syncpack",
     "audit": "package-audit",
     "typecheck": "tsc --skipLibCheck",
-    "format": "prettier-eslint \"packages/**/*.tsx\" --write",
     "tagreset": "node ./build/tagreset.js --tagversion"
-  },
-  "lint-staged": {
-    "*.{js, jsx}": [
-      "prettier-eslint --trailing-comma es5 --tab-width 4 --single-quote --write",
-      "git add"
-    ]
   },
   "dependencies": {
     "@cm-utils/dom-click-outside": "^2.2.0",
@@ -141,8 +134,6 @@
     "postcss-import": "^12.0.1",
     "postcss-loader": "^3.0.0",
     "precss": "^4.0.0",
-    "prettier-eslint": "^8.8.2",
-    "prettier-eslint-cli": "^4.7.1",
     "progress": "^2.0.3",
     "raw-loader": "^1.0.0",
     "release-it": "^9.5.1",
