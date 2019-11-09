@@ -12,6 +12,8 @@ COPY . .
 
 RUN yarn install
 
-RUN lerna bootstrap
+# RUN lerna bootstrap
+
+RUN yarn run lint
 
 RUN yarn run coverage
