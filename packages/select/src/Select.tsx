@@ -150,7 +150,9 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
 
                                 {children}
                             </select>
-                            <CaretIcon className="cmds-select__icon" size="16" />
+                            <span className="cmds-select__icon">
+                                <CaretIcon size="16" />
+                            </span>
                         </span>
                         {Boolean(description || isInvalid) && (
                             <FormHint

@@ -1,4 +1,4 @@
-import {mount, shallow, render} from 'enzyme';
+import {render} from 'enzyme';
 import React from 'react';
 import {Select} from './Select';
 

@@ -42,7 +42,7 @@
     "@cm-utils/react-preview-app": "^3.3.8",
     "@cmds/css-internal": "^3.0.0",
     "@cmds/form-hint": "^3.0.1",
-    "@cmds/icon": "^3.5.0",
+    "@cmds/icon": "^7.0.0",
     "cross-env": "^5.2.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
