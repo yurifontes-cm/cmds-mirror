@@ -113,8 +113,18 @@ module.exports = function(env = 'dev') {
             'react-select': 'react-select',
             idb: 'idb',
             md5: 'md5',
+            'date-fns': 'date-fns',
             // add internally required dependencies
             // to reduce file size
+            '@cmds/datepicker': '@cmds/datepicker',
+            '@cmds/divider': '@cmds/divider',
+            '@cmds/lozenge': '@cmds/lozenge',
+            '@cmds/spacing': '@cmds/spacing',
+            '@cmds/spinner': '@cmds/spinner',
+            '@cmds/card': '@cmds/card',
+            '@cmds/box': '@cmds/box',
+            '@cmds/choice': '@cmds/choice',
+            '@cmds/codeblock': '@cmds/codeblock',
             '@cmds/button': '@cmds/button',
             '@cmds/form-hint': '@cmds/form-hint',
             '@cmds/divider': '@cmds/divider',
