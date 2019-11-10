@@ -59,7 +59,7 @@
     "@cmds/spinner": "^4.0.1",
     "@cmds/statistic": "^4.0.0",
     "@cmds/status-badge": "^4.0.1",
-    "@cmds/table": "^4.0.1",
+    "@cmds/table": "^4.1.0",
     "@cmds/tabs": "^3.1.2",
     "@cmds/textarea": "^4.0.3",
     "@cmds/toast": "^3.0.1",
