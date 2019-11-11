@@ -324,6 +324,16 @@ $cmds-button-transition: 0.1s;
 }
 
 /**
+ * Button with Icon next to text.
+ *
+ * Allows the height of the Button to be maintained.
+ */
+
+.cmds-button__text-wrapper {
+    display: inline-flex;
+}
+
+/**
  * Icon.
  *
  * 1. Removes vertical whitespace around the icon in an icon button.

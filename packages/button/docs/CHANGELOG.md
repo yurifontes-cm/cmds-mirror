@@ -1,3 +1,6 @@
+#### 7.2.4 (12 Nov 2019)
+* Fix: Adjust height of Button with text and icon.
+
 #### 7.2.3 (6 Nov 2019)
 * Fix: Remove whitespace around icon when used in a Button.
 
