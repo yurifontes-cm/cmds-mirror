@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {useState, Component} from 'react';
 import {ColorPicker} from '../src';
 // import {ColorPicker} from '@cmds/colorpicker';
 // import '@cmds/colorpicker/dist/component.css';
@@ -28,11 +28,23 @@ class ColorSelectorApp extends Component {
         return (
             <div>
                 <h1 style={{fontSize: '30px', marginBottom: '30px', color: this.state.color}}>Color Picker</h1>
-                <ColorPicker defaultColor={color} onChange={this.handleColorChange} />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} hideLabel={true} />
             </div>
         );
     }
 }
+
+const ColorpickerLabel = () => {
+    const [color, setColor] = useState('#cc0000');
+
+    const handleColorChange = (color) => {
+        console.log(color);
+
+        setColor(color);
+    };
+
+    return <ColorPicker defaultColor={color} onChange={handleColorChange} label="Form color" id="form-color" />;
+};
 
 const MyWorkingComponent = () => {
     return <ColorSelectorApp />;
@@ -42,6 +54,10 @@ const examples = [
     {
         name: 'Colorpicker',
         component: MyWorkingComponent,
+    },
+    {
+        name: 'Colorpicker Label',
+        component: ColorpickerLabel,
     },
 ];
 

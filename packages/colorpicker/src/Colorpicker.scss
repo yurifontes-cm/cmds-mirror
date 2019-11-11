@@ -14,10 +14,11 @@
     border: 1px solid #d2d7dd;
     border-radius: 3px;
     display: flex;
-    padding: 7px 8px;
+    padding: 6px 7px;
 
     &:focus-within {
-        box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-g-color-blue, 0 0 0 2px rgba($cmds-g-color-periwinkle, 0.25);
+        box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-g-color-blue,
+            0 0 0 2px rgba($cmds-g-color-periwinkle, 0.25);
     }
 }
 
@@ -34,6 +35,10 @@
     margin-top: 8px;
     left: 0;
     z-index: 10;
+
+    .cmds-label:not(.cmds-g-visuallyhidden) + .colorpicker-inner & {
+        top: 76px;
+    }
 }
 
 .map {

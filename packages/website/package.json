@@ -68,6 +68,7 @@
     "@cmds/typeahead": "^5.4.0",
     "autoprefixer": "^9.7.1",
     "clipboard": "^2.0.4",
+    "core-js": "3",
     "postcss-hexrgba": "^1.0.1",
     "prismjs": "^1.14.0",
     "prop-types": "^15.6.1",

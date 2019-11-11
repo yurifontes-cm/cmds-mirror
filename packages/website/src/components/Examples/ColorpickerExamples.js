@@ -21,8 +21,49 @@ class ColorSelectorApp extends Component {
 
         return (
             <div>
-                <div style={{backgroundColor: this.state.color, borderRadius: '50%', height: '5rem', marginBottom: '2rem', width: '5rem'}} />
-                <ColorPicker defaultColor={color} onChange={this.handleColorChange} />
+                <div
+                    style={{
+                        backgroundColor: this.state.color,
+                        borderRadius: '50%',
+                        height: '5rem',
+                        marginBottom: '2rem',
+                        width: '5rem',
+                    }}
+                />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} hideLabel={true} />
+            </div>
+        );
+    }
+}
+
+class ColorSelectorLabelApp extends Component {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            color: '#cc0000',
+        };
+    }
+
+    handleColorChange = (color) => {
+        this.setState({color: color});
+    };
+
+    render() {
+        const {color} = this.state;
+
+        return (
+            <div>
+                <div
+                    style={{
+                        backgroundColor: this.state.color,
+                        borderRadius: '50%',
+                        height: '5rem',
+                        marginBottom: '2rem',
+                        width: '5rem',
+                    }}
+                />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} label="Example" id="example" />
             </div>
         );
     }
@@ -35,7 +76,10 @@ const ColorpickerExamples = () => (
             <div>
                 <ColorSelectorApp />
             </div>
-            <p>Pass a <code>defaultColor</code> and use your own <code>onChange</code> function to set the color. For example:</p>
+            <p>
+                Pass a <code>defaultColor</code> and use your own <code>onChange</code> function to set the color. For
+                example:
+            </p>
             <CodeBlock>
                 {`class ColorSelectorApp extends Component {
     constructor(props) {
@@ -56,7 +100,45 @@ const ColorpickerExamples = () => (
         return (
             <div>
                 <div style={{backgroundColor: this.state.color, borderRadius: '50%', height: '5rem', marginBottom: '2rem', width: '5rem'}} />
-                <ColorPicker defaultColor={color} onChange={this.handleColorChange} />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} hideLabel={true} />
+            </div>
+        );
+    }
+}`}
+            </CodeBlock>
+        </Spacing>
+
+        <Spacing childrenSize="base">
+            <h3 className="doc-h3">With label</h3>
+            <p>Select a color from the Colorpicker to modify the color of the circle.</p>
+            <div>
+                <ColorSelectorLabelApp />
+            </div>
+            <p>
+                Pass a <code>defaultColor</code> and use your own <code>onChange</code> function to set the color. For
+                example:
+            </p>
+            <CodeBlock>
+                {`class ColorSelectorLabelApp extends Component {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            color: '#cc0000',
+        };
+    }
+
+    handleColorChange = (color) => {
+        this.setState({color: color});
+    };
+
+    render() {
+        const {color} = this.state;
+
+        return (
+            <div>
+                <div style={{backgroundColor: this.state.color, borderRadius: '50%', height: '5rem', marginBottom: '2rem', width: '5rem'}} />
+                <ColorPicker defaultColor={color} onChange={this.handleColorChange} label="Example" id="example" />
             </div>
         );
     }
@@ -66,4 +148,4 @@ const ColorpickerExamples = () => (
     </React.Fragment>
 );
 
-export { ColorpickerExamples };
+export {ColorpickerExamples};
