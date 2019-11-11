@@ -44,20 +44,6 @@ const examples = [
         )
     },
     {
-        name: 'With button',
-        category: 'Default',
-        component: () => (
-            <div className="cmds-grid">
-                <Select id="y" label="ho">
-                    <option>wat</option>
-                    <option>hokay</option>
-                    <option>yeaaay</option>
-                </Select>
-                <Button>Click me</Button>
-            </div>
-        )
-    },
-    {
         name: 'Empty default',
         category: 'Default',
         component: () => (

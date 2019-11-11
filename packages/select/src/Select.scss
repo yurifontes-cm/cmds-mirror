@@ -78,17 +78,6 @@
 }
 
 /**
- * Support old method of connecting with button.
- */
-
-.cmds-select + .cmds-button {
-    align-self: flex-end;
-    height: rem(45);
-    margin-left: rem(10);
-    margin-bottom: rem(1);
-}
-
-/**
  * Connecting with Button
  */
 
@@ -103,8 +92,7 @@
 
 .cmds-select__connect-right .cmds-button {
     align-self: flex-start;
-    height: rem(47);
-    line-height: 1;
+    height: rem($cmds-g-input-min-height);
     margin-left: rem($cmds-g-space-tiny);
 }
 
