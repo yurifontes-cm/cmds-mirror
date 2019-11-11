@@ -1,40 +1,34 @@
 {
-  "compilerOptions": {
-    // Target latest version of ECMAScript.
-    "target": "ES6",
-    // Search under node_modules for non-relative imports.
-    "moduleResolution": "node",
+    "compilerOptions": {
+        // Target latest version of ECMAScript.
+        "target": "ES6",
+        // Search under node_modules for non-relative imports.
+        "moduleResolution": "node",
 
-    "lib": [
-      "dom",
-      "es2017"
-    ],
-    "jsx": "react",
-    // Process & infer types from .js files.
-    "allowJs": false,
-    // Don't emit; allow Babel to transform files.
-    "noEmit": true,
-    "importHelpers": false, // importing helper functions from tslib
-    // Enable strictest settings like strictNullChecks & noImplicitAny.
-    "strict": true,
-    // Disallow features that require cross-file information for emit.
-    "isolatedModules": false,
-    // Import non-ES modules as default imports.
-    "esModuleInterop": true,
-    "noFallthroughCasesInSwitch": true,
-  },
-  "files": [
-    "untyped-modules.d.ts"
-  ],
-  "include": [
-    "packages/**/src"
-  ],
-  "exclude": [
-    "node_modules",
-    "**/*.spec.js",
-    "templates",
-    "packages/css-global",
-    "packages/css-internal",
-    "packages/website"
-  ]
+        "lib": ["dom", "es2017"],
+        "jsx": "react",
+        // Process & infer types from .js files.
+        "allowJs": false,
+        // Don't emit; allow Babel to transform files.
+        "noEmit": true,
+        "importHelpers": false, // importing helper functions from tslib
+        // Enable strictest settings like strictNullChecks & noImplicitAny.
+        "strict": true,
+        // Disallow features that require cross-file information for emit.
+        "isolatedModules": false,
+        // Import non-ES modules as default imports.
+        "esModuleInterop": true,
+        "noFallthroughCasesInSwitch": true
+    },
+    "files": ["untyped-modules.d.ts"],
+    "include": ["packages/**/src"],
+    "exclude": [
+        "node_modules",
+        "**/*.spec.js",
+        "templates",
+        "packages/datepicker",
+        "packages/css-global",
+        "packages/css-internal",
+        "packages/website"
+    ]
 }

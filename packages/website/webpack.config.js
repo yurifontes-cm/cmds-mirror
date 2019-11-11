@@ -38,7 +38,7 @@ module.exports = function(env = 'dev') {
                 chunks: false,
                 colors: false,
                 errors: true,
-                errorDetails: false,
+                errorDetails: true,
                 hash: false,
                 version: false,
                 timings: false,
@@ -64,19 +64,6 @@ module.exports = function(env = 'dev') {
             splitChunks: {
                 chunks: 'async',
                 cacheGroups: {
-                    datepicker: {
-                        test(module, chunks) {
-                            const name = module.nameForCondition && module.nameForCondition();
-
-                            return chunks.some((chunk) => {
-                                return chunk.name === 'main' && /[\\/]date-picker[\\/]/.test(name);
-                            });
-                        },
-                        priority: 4,
-                        name: 'cmds-datepicker',
-                        chunks: 'all',
-                        enforce: true,
-                    },
                     react: {
                         test(module, chunks) {
                             const name = module.nameForCondition && module.nameForCondition();

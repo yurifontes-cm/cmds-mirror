@@ -21,13 +21,16 @@ WORKDIR /build
 
 COPY . .
 
-RUN yarn install
+# RUN yarn install
 
-RUN lerna bootstrap
+# RUN lerna bootstrap
 
-RUN yarn deploy:website
+# RUN yarn deploy:website
 
 WORKDIR ./packages/website
+
+RUN yarn install 
+
 RUN yarn run build
 
 RUN export GIT_SSH=/tmp/.git_ssh.tmp && git clone git@git.campmon.com:CMDS/cmds-website.git cmds-website

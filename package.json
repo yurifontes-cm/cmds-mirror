@@ -4,7 +4,7 @@
   "description": "",
   "main": "dist/bundle.js",
   "scripts": {
-    "coverage": "npm run lint && cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
+    "coverage": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "deploy:website": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --coverage",
     "test": "cross-env NODE_ENV=test jest --no-watchman --no-cache --runInBand --silent",
     "prepub": "cross-env-shell ./scripts/prepub.sh",
@@ -19,14 +19,7 @@
     "syncpack": "syncpack",
     "audit": "package-audit",
     "typecheck": "tsc --skipLibCheck",
-    "format": "prettier-eslint \"packages/**/*.tsx\" --write",
     "tagreset": "node ./build/tagreset.js --tagversion"
-  },
-  "lint-staged": {
-    "*.{js, jsx}": [
-      "prettier-eslint --trailing-comma es5 --tab-width 4 --single-quote --write",
-      "git add"
-    ]
   },
   "dependencies": {
     "@cm-utils/dom-click-outside": "^2.2.0",
@@ -69,7 +62,7 @@
     "@cmds/radio": "^4.0.1",
     "@cmds/radio-panel": "^5.0.2",
     "@cmds/search": "^4.0.1",
-    "@cmds/select": "^6.0.4",
+    "@cmds/select": "^8.1.1",
     "@cmds/skeleton-loader": "^3.0.0",
     "@cmds/spacing": "^2.0.10",
     "@cmds/statistic": "^3.0.1",
@@ -141,8 +134,6 @@
     "postcss-import": "^12.0.1",
     "postcss-loader": "^3.0.0",
     "precss": "^4.0.0",
-    "prettier-eslint": "^8.8.2",
-    "prettier-eslint-cli": "^4.7.1",
     "progress": "^2.0.3",
     "raw-loader": "^1.0.0",
     "release-it": "^9.5.1",

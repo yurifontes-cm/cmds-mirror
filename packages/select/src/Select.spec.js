@@ -1,10 +1,10 @@
-import {mount, shallow} from 'enzyme';
+import {render} from 'enzyme';
 import React from 'react';
 import {Select} from './Select';
 
 describe('Select', () => {
     it('should render correctly', () => {
-        const wrapper = mount(
+        const wrapper = render(
             <Select id="yep">
                 <option>wat</option>
                 <option>hokay</option>
@@ -15,20 +15,8 @@ describe('Select', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
-    it('should have extensible classes', () => {
-        const wrapper = shallow(
-            <Select id="yep" className="what">
-                <option>wat</option>
-                <option>hokay</option>
-                <option>yeaaay</option>
-            </Select>
-        );
-
-        expect(wrapper.find('.what').length).toEqual(1);
-    });
-
     it('should show required star if its required and showRequired star is true', () => {
-        const wrapper = shallow(
+        const wrapper = render(
             <Select id="yep" required={true} showRequiredStar={true}>
                 <option>wat</option>
                 <option>hokay</option>
@@ -36,7 +24,7 @@ describe('Select', () => {
             </Select>
         );
 
-        const wrapperNoRequired = shallow(
+        const wrapperNoRequired = render(
             <Select id="yep" required={false} showRequiredStar={true}>
                 <option>wat</option>
                 <option>hokay</option>
@@ -49,7 +37,7 @@ describe('Select', () => {
     });
 
     it('should accept the errorBlock attribute to set the position of the form-hint', () => {
-        const wrapper = mount(
+        const wrapper = render(
             <Select id="yep" errorBlock={false} errorMessage="fark" isInvalid={true}>
                 <option>wat</option>
                 <option>hokay</option>
@@ -61,7 +49,7 @@ describe('Select', () => {
     });
 
     it('should accept disabled', () => {
-        const wrapper = shallow(
+        const wrapper = render(
             <Select id="yep" disabled={true}>
                 <option>wat</option>
                 <option>hokay</option>
@@ -73,7 +61,7 @@ describe('Select', () => {
     });
 
     it('should display an error if it is invalid and has an error message', () => {
-        const wrapper = mount(
+        const wrapper = render(
             <Select errorMessage="this is really invalid"
                 id="yep"
                 isInvalid={true}
@@ -87,7 +75,7 @@ describe('Select', () => {
     });
 
     it('should display a description', () => {
-        const wrapper = mount(
+        const wrapper = render(
             <Select description="help meeeee"
                 id="yep"
             >
@@ -102,7 +90,7 @@ describe('Select', () => {
     });
 
     it('should work with an optGroup', () => {
-        const wrapper = mount(
+        const wrapper = render(
             <Select id="yep">
                 <optgroup label="Group 1">
                     <option>Option 1.1</option>
@@ -125,7 +113,7 @@ describe('Select', () => {
     });
 
     it('should render a hidden label', () => {
-        const wrapper = mount(
+        const wrapper = render(
             <Select hideLabel={true}
                 id="yep"
             >
@@ -138,7 +126,7 @@ describe('Select', () => {
     });
 
     it('should render without the placeholder', () => {
-        const wrapper = mount(
+        const wrapper = render(
             <Select hasPlaceholder={false}
                 id="yep"
             >

@@ -1,3 +1,6 @@
+#### 4.0.0 (11 Nov 2019)
+* Update: Height of form input.
+
 #### 3.4.0 (18 Oct 2019)
 * Add: Named layer variables.
 
