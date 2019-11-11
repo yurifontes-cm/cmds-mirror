@@ -1,4 +1,4 @@
-#### 5.5.0 (11 Nov 2019)
+#### 6.0.0 (11 Nov 2019)
 * Add: `connectRight` prop to add a component or element to the right of the component.
 * Update: Adjust visual appearance of error state.
 
