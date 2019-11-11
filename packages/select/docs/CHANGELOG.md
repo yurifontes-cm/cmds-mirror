@@ -1,3 +1,7 @@
+#### 9.0.0 (12 Nov 2019)
+* Change: Increase height to 46px.
+* Change: Remove support for old pre-`connectRight` functionality.
+
 #### 8.1.0 (8 Oct 2019)
 * Change: Update background color to be white and remove box shadow.
 
