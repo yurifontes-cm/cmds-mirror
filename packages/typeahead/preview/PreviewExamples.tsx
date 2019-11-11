@@ -1,6 +1,8 @@
 import React, {Component} from 'react';
 import {Typeahead} from '../src/Typeahead';
 import {Button} from '@cmds/button';
+import {Input} from '@cmds/input';
+import {Select} from '@cmds/select';
 
 
 const associatedWords: {[key: string]: string} = {
@@ -96,6 +98,77 @@ const errorTypeahead = () => (
     />
 );
 
+const typeaheadConnectRightButton = () => (
+    <Typeahead
+        connectRight={
+            <Button id="connect" onClick={() => {}}>Send</Button>
+        }
+        label="Default"
+        id="default"
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        placeholder="Select your name"
+    />
+);
+
+const typeaheadConnectRightInput = () => (
+    <Typeahead
+        connectRight={
+            <Input id="connect" hideLabel={true} />
+        }
+        label="Default"
+        id="default"
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        placeholder="Select your name"
+    />
+);
+
+const typeaheadConnectRightSelect = () => (
+    <Typeahead
+        connectRight={
+            <Select
+                id="connect"
+                hideLabel={true}
+                label="Select a song"
+                name="select-song"
+            >
+                <option>The End of the World</option>
+                <option>Ruler of My Heart</option>
+                <option>This Would Make Me Happy</option>
+            </Select>
+        }
+        label="Default"
+        id="default"
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        placeholder="Select your name"
+    />
+);
+
+const typeaheadWithErrorConnectRightButton = () => (
+    <Typeahead
+        connectRight={
+            <Button id="connect" onClick={() => {}}>Send</Button>
+        }
+        label="Typeahead with error and button"
+        id="error"
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        errorMessage="Oh no no this is an error message"
+        isInvalid={true}
+        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        placeholder="Select your name"
+    />
+);
+
 const longTypeahead = () => (
     <Typeahead
         label="Long"
@@ -173,6 +246,26 @@ const examples = [
         name: 'Typeahead custom filter',
         component: customFilterTypeahead,
     },
+    {
+        name: 'With Button',
+        category: 'connectRight',
+        component: typeaheadConnectRightButton,
+    },
+    {
+        name: 'With Input',
+        category: 'connectRight',
+        component: typeaheadConnectRightInput,
+    },
+    {
+        name: 'With Select',
+        category: 'connectRight',
+        component: typeaheadConnectRightSelect,
+    },
+    {
+        name: 'With error and Button',
+        category: 'connectRight',
+        component: typeaheadWithErrorConnectRightButton,
+    }
 ];
 
 export {examples};

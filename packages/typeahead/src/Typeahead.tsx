@@ -23,6 +23,10 @@ type Candidate = {
 }
 
 interface Props {
+    /**
+     * Allows you to add a component or element that appears to the right of the Typeahead.
+     */
+    connectRight?: React.ReactNode | React.ReactNode[];
     /** An array of objects with label and value */
     data: Data[];
     /** Id, adds a qa hook and attaches the label to the input */
@@ -54,6 +58,7 @@ class Typeahead extends PureComponent<Props> {
 
     render() {
         const {
+            connectRight,
             data,
             errorMessage,
             id,
@@ -89,22 +94,25 @@ class Typeahead extends PureComponent<Props> {
                     htmlFor={id}>
                     {label}
                 </label>
-                <Select
-                    className={classNames({
-                        'cmds-typeahead__select': true,
-                        'is-invalid': isInvalid,
-                    })}
-                    classNamePrefix="cmds-typeahead"
-                    closeMenuOnSelect={true}
-                    components={animatedComponents}
-                    onChange={onChange}
-                    options={data}
-                    isDisabled={isDisabled}
-                    instanceId={id}
-                    isMulti={isMulti}
-                    placeholder={placeholder}
-                    {...filterOptions}
-                />
+                <div className={classNames({'cmds-typeahead__connect-right': connectRight})}>
+                    <Select
+                        className={classNames({
+                            'cmds-typeahead__select': true,
+                            'is-invalid': isInvalid,
+                        })}
+                        classNamePrefix="cmds-typeahead"
+                        closeMenuOnSelect={true}
+                        components={animatedComponents}
+                        onChange={onChange}
+                        options={data}
+                        isDisabled={isDisabled}
+                        instanceId={id}
+                        isMulti={isMulti}
+                        placeholder={placeholder}
+                        {...filterOptions}
+                    />
+                    {connectRight}
+                </div>
                 {Boolean(isInvalid) && formHint}
             </div>
         );
