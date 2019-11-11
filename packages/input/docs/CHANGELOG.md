@@ -1,3 +1,6 @@
+#### 9.0.0 (11 Nov 2019)
+* Fix: Increase height to 46px.
+
 #### 8.0.1 (5 Nov 2019)
 * Fix: Adjust horizontal padding for component.
 
