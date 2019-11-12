@@ -85,7 +85,7 @@ $cmds-button-transition: 0.1s;
 
 .cmds-button {
     border: 1px solid transparent;
-    border-radius: 2px;
+    border-radius: rem(3);
     display: inline-block;
     font-weight: $cmds-g-font-weight-bold;
     line-height: 1; // [1]

@@ -1,3 +1,6 @@
+#### 8.0.0 (12 Nov 2019)
+* Change: Adjust border-radius of Button.
+
 #### 7.3.0 (12 Nov 2019)
 * Change: Apply disabled appearance when Button is loading.
 
