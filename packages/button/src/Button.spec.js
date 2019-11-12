@@ -62,6 +62,7 @@ describe('Button component', () => {
 
         expect(wrapper.find('.cmds-spinner').length).toEqual(1);
         expect(wrapper.find('.is-disabled').length).toEqual(1);
+        expect(wrapper.find('button[disabled]').length).toEqual(1);
     });
 
     it('should render `cmds-button--secondary` class', () => {

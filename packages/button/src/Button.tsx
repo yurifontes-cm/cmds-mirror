@@ -109,7 +109,7 @@ class Button extends PureComponent<Props, {}> {
                 'aria-label': isIconOnly ? ariaLabel : undefined,
                 'aria-live': 'polite',
                 className: classList,
-                disabled: isDisabled && !href,
+                disabled: isLoading || (isDisabled && !href),
                 href: href && !isDisabled ? href : undefined,
                 id,
                 role: href ? 'button' : null,
