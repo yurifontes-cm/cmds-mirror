@@ -218,12 +218,11 @@ const ButtonExamples = () => (
                         <Spacing childrenSize="small">
                             <Button
                                 id="saving-card"
-                                isDisabled={true}
                                 isLoading={true}
                             >
                                 Saving card
                             </Button>
-                            <p className="doc-small-text">Disabled with loading state</p>
+                            <p className="doc-small-text">Loading state</p>
                         </Spacing>
                     </div>
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
@@ -232,7 +231,6 @@ const ButtonExamples = () => (
                                 {({isLoading, onClick}) => (
                                     <Button
                                         id="pay-now"
-                                        isDisabled={isLoading}
                                         isLoading={isLoading}
                                         onClick={onClick}
                                     >
@@ -240,7 +238,7 @@ const ButtonExamples = () => (
                                     </Button>
                                 )}
                             </StateContainer>
-                            <p className="doc-small-text">With disabled loading state on click</p>
+                            <p className="doc-small-text">With loading state on click</p>
                         </Spacing>
                     </div>
                 </div>
@@ -255,7 +253,6 @@ const ButtonExamples = () => (
 
 <Button
     id="saving-card"
-    isDisabled={true}
     isLoading={true}
 >
     Saving card
@@ -265,7 +262,6 @@ const ButtonExamples = () => (
     {({isLoading, onClick}) => (
         <Button
             id="pay-now"
-            isDisabled={isLoading}
             isLoading={isLoading}
             onClick={onClick}
         >
