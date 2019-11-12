@@ -1,5 +1,8 @@
+#### 9.0.1 (12 Nov 2019)
+* Fix: Remove whitespace around icon.
+
 #### 9.0.0 (11 Nov 2019)
-* Fix: Increase height to 46px.
+* Change: Increase height to 46px.
 
 #### 8.0.1 (5 Nov 2019)
 * Fix: Adjust horizontal padding for component.
