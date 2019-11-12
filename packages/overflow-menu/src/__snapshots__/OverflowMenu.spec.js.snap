@@ -3,13 +3,15 @@
 exports[`OverflowMenu should match snapshot style 1`] = `
 <div
   class="cmds-overflow-menu cmds-overflow-menu--bottom-left qa-overflow-menu-undefined"
+  id="overflow-menu-undefined"
 >
   <button
+    aria-controls="overflow-menu-undefined"
     aria-expanded="true"
     aria-haspopup="true"
     aria-live="polite"
-    class="cmds-button cmds-button--none cmds-button--icon-only qa-button-overflow-menu-trigger-undefined cmds-overflow-menu__trigger is-active"
-    id="overflow-menu-trigger-undefined"
+    class="cmds-button cmds-button--none cmds-button--icon-only qa-button-trigger-overflow-menu-undefined cmds-overflow-menu__trigger is-active"
+    id="trigger-overflow-menu-undefined"
   >
     <span
       class="cmds-button__inner"
@@ -39,6 +41,7 @@ exports[`OverflowMenu should match snapshot style 1`] = `
     class="cmds-overflow-menu__inner"
   >
     <ul
+      aria-labelledby="overflow-menu-undefined"
       class="cmds-overflow-menu__box"
       role="menu"
     >

@@ -10,6 +10,8 @@ import classNames from 'classnames';
 
 type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle' | 'right-middle' | 'top-center' | 'top-left' | 'top-right';
 
+const prependId = (str: string) => `overflow-menu-${str}`;
+
 interface OffsetStyle {
     offsetHorizontal?: number;
     offsetVertical?: number;
@@ -105,7 +107,9 @@ class OverflowMenu extends PureComponent<Props, State> {
     clickOutside = (e: MouseEvent): void => {
         const {id} = this.props;
 
-        domClickOutside(id ? [`#${id}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'], this.closeMenu)(e);
+        const prependedId = prependId(id);
+
+        domClickOutside(id ? [`#${prependedId}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'], this.closeMenu)(e);
     };
 
     closeMenu = (): void => {
@@ -135,23 +139,25 @@ class OverflowMenu extends PureComponent<Props, State> {
     render() {
         const {children, id, isActive: propActive, offsetHorizontal, offsetVertical, position} = this.props;
         const isActive = propActive || this.state.isActive;
-        const triggerId = `overflow-menu-trigger-${id}`;
+        const prependedId = prependId(id);
+
+        const triggerId = `trigger-${prependedId}`;
 
         const classList = classNames(
             {
                 'cmds-overflow-menu': true,
                 [`cmds-overflow-menu--${position}`]: position,
-                [`qa-overflow-menu-${id}`]: true
+                [`qa-${prependedId}`]: true
             }
         );
 
         const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position});
 
         return (
-            <div className={classList} id={id}>
+            <div className={classList} id={prependedId}>
                 <Button
                     aria-haspopup={true}
-                    aria-controls={id}
+                    aria-controls={prependedId}
                     aria-expanded={isActive}
                     id={triggerId}
                     isIconOnly={true}
@@ -166,7 +172,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                 <div className="cmds-overflow-menu__inner" style={overflowMenuOffsetStyle}>
                     {isActive && (
                         <ul
-                            aria-labelledby={id}
+                            aria-labelledby={prependedId}
                             className="cmds-overflow-menu__box"
                             role="menu"
                         >

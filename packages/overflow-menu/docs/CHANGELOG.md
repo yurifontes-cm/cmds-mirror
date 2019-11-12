@@ -1,3 +1,6 @@
+#### 2.2.1 (12 Nov 2019)
+* Fix: Prevent the ability to get an invalid id
+
 #### 2.2.0 (6 Nov 2019)
 * Add: Hover and active states.
 

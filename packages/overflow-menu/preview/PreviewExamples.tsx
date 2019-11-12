@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '../src';
 
 type State = {
@@ -195,6 +195,27 @@ const examples = [
                 </div>
             </div>
         )
+    },
+    {
+        name: 'Multiple',
+        component: () => {
+            return (
+                <div style={{padding: '0 15rem'}}>
+                <OverflowMenu id="123">
+                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem>Move</OverflowMenuItem>
+                    <OverflowMenuItem>Click me</OverflowMenuItem>
+                    <OverflowMenuItem>Delete</OverflowMenuItem>
+                </OverflowMenu>
+                <OverflowMenu id="456">
+                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem>Move</OverflowMenuItem>
+                    <OverflowMenuItem>Click me</OverflowMenuItem>
+                    <OverflowMenuItem>Delete</OverflowMenuItem>
+                </OverflowMenu>
+                </div>
+            )
+        }
     }
 ];
 
