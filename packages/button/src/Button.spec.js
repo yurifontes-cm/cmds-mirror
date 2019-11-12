@@ -52,7 +52,7 @@ describe('Button component', () => {
         expect(wrapper.find('.cmds-button--primary').length).toEqual(1);
     });
 
-    it('should render Spinner if `isLoading`', () => {
+    it('should render Spinner and be disabled if `isLoading`', () => {
         const wrapper = mount(
             <Button id="button"
                 isLoading={true}
@@ -61,6 +61,7 @@ describe('Button component', () => {
             </Button>);
 
         expect(wrapper.find('.cmds-spinner').length).toEqual(1);
+        expect(wrapper.find('.is-disabled').length).toEqual(1);
     });
 
     it('should render `cmds-button--secondary` class', () => {

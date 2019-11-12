@@ -81,12 +81,6 @@ const isLoadingSecondary = () => (
     </Button>
 );
 
-const isDisabledLoading = () => (
-    <Button id="disabledLoading" isDisabled={true} isLoading={true}>
-        Hello Button
-    </Button>
-);
-
 const fullSize = () => (
     <Button id="fullprimary" appearance="primary" size="full">
         Hello Button
@@ -194,10 +188,6 @@ const examples = [
     {
         name: 'Loading secondary',
         component: isLoadingSecondary
-    },
-    {
-        name: 'Disabled loading',
-        component: isDisabledLoading
     },
     {
         name: 'Full size',

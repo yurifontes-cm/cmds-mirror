@@ -90,7 +90,7 @@ class Button extends PureComponent<Props, {}> {
                 'cmds-button': true,
                 [`cmds-button--${appearance}`]: appearance && !isIconOnly,
                 [`cmds-button--${size}`]: size,
-                'is-disabled': isDisabled && href,
+                'is-disabled': isLoading || (isDisabled && href),
                 'is-loading': isLoading,
                 'cmds-button--none': isIconOnly,
                 'cmds-button--icon-only': isIconOnly,

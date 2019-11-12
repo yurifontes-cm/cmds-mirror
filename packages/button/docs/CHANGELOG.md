@@ -1,3 +1,6 @@
+#### 7.3.0 (12 Nov 2019)
+* Change: Apply disabled appearance when Button is loading.
+
 #### 7.2.4 (12 Nov 2019)
 * Fix: Adjust height of Button with text and icon.
 
