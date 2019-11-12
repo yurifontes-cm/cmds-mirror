@@ -9,8 +9,8 @@ interface Props {
     outsideSize?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
     childrenSize?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
     children: React.ReactNode | React.ReactNode[];
-    size: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
-    type: 'inside' | 'inside-horizontal' | 'inside-vertical' | 'outside' | 'children';
+    size?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
+    type?: 'inside' | 'inside-horizontal' | 'inside-vertical' | 'outside' | 'children';
 }
 
 /**

@@ -1,3 +1,7 @@
+
+#### 2.1.2 (13 Nov 2019)
+* Change: make types optional for type/size so we can use the new props.
+
 #### 2.1.0 (16 Oct 2019)
 * Change: Restore interface for v1.0.0 as bridging solution to phase it out.
 
