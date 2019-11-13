@@ -7,9 +7,9 @@ import './Input.scss';
 interface Props {
     autocomplete?: string;
     connectRight?: React.ReactNode | React.ReactNode[];
-    description?: string;
+    description?: React.ReactNode;
     errorBlock: boolean;
-    errorMessage?: string;
+    errorMessage?: React.ReactNode;
     hideLabel: boolean;
     icon?: React.ReactNode | React.ReactNode[];
     iconPosition?: 'left' | 'right';

@@ -1,3 +1,6 @@
+#### 9.1.0 (13 Nov 2019)
+* Change: allow errorMessage to have a ReactNode
+
 #### 9.0.1 (12 Nov 2019)
 * Fix: Remove whitespace around icon.
 
