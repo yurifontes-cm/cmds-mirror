@@ -1,3 +1,6 @@
+#### 4.1.0 (13 Nov 2019)
+* Add: Border radius variables.
+
 #### 4.0.0 (11 Nov 2019)
 * Update: Height of form input.
 
