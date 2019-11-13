@@ -492,6 +492,24 @@ const CardThumbnailTitle = () => (
     />
 );
 
+const CardTallThumbnail = () => (
+    <Card
+        id="sixth"
+        title="Kittens"
+        thumbnailUrl="https://placekitten.com/200/800"
+        href="https://cmds.campmon.com/"
+    />
+);
+
+const TemplateThumbnail = () => (
+    <Card
+        id="sixth"
+        title="Template image"
+        thumbnailUrl="https://img.createsend1.com/static/ed/m/k/screenshot-465x570.jpg"
+        href="https://cmds.campmon.com/"
+    />
+);
+
 const CardThumbnailTitleActions = () => (
     <Card
         id="seventh"
@@ -757,6 +775,16 @@ const examples = [
         name: 'Thumbnail and title only',
         category: 'Card',
         component: CardThumbnailTitle
+    },
+    {
+        name: 'Tall thumbnail',
+        category: 'Card',
+        component: CardTallThumbnail
+    },
+    {
+        name: 'Template thumbnail',
+        category: 'Card',
+        component: TemplateThumbnail,
     },
     {
         name: 'Thumbnail, title and actions',

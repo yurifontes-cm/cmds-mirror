@@ -1,3 +1,6 @@
+#### 0.2.7 (6 Nov 2019)
+* Fix: Adjust thumbnail to be aligned to the top
+
 #### 0.2.6 (6 Nov 2019)
 * Fix: Adjust margin and padding of overflow actions.
 

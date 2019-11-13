@@ -46,7 +46,7 @@
 }
 
 .cmds-card__thumbnail {
-    align-items: center;
+    align-items: flex-start;
     background-color: $cmds-g-color-white;
     border-top-left-radius: inherit;
     border-top-right-radius: inherit;
