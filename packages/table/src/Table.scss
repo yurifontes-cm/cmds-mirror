@@ -21,6 +21,54 @@
 }
 
 /**
+ * Table appearance: data-table
+ *
+ * 13/11/2019
+ * Eventually the `tr` can be replaced with `.cmds-tr` when that child component comes into regular use.
+ *
+ */
+
+.cmds-table.cmds-table--data-table {
+    tr > .cmds-td.cmds-td--subtle-link a,
+    .cmds-tr > .cmds-td a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    tr:hover > .cmds-td.cmds-td--subtle-link a,
+    .cmds-tr:hover > .cmds-td a {
+        color: $cmds-g-color-blue-600;
+        text-decoration: underline;
+    }
+
+    tr:hover .cmds-overflow-menu__trigger {
+        border-color: $cmds-g-color-grey-300;
+    }
+
+    tr:hover .cmds-overflow-menu__trigger.is-active,
+    .cmds-overflow-menu__trigger.is-active,
+    .cmds-overflow-menu__trigger.is-active:hover {
+        border-color: transparent;
+    }
+
+    .cmds-th:first-child,
+    .cmds-td:first-child {
+        padding-left: rem($cmds-g-space-base);
+    }
+
+    .cmds-td.cmds-td--actions {
+        padding-left: rem($cmds-g-space-base);
+        position: relative;
+        width: 72px;
+    }
+
+    .cmds-td__overflow-actions-menu {
+        align-items: center;
+        display: flex;
+    }
+}
+
+/**
  * Table: Th.
  */
 
@@ -86,7 +134,7 @@
     word-wrap: break-word; // [1]
 }
 
-.cmds-td:not(:first-child):not(.cmds-td--text-align-right) {
+.cmds-td--left-padding:not(:first-child):not(.cmds-td--actions) {
     padding-left: rem($cmds-g-spacing-2x-large); // [2]
 }
 
