@@ -487,7 +487,7 @@ const newCampaignDraftsTableDataTable = () => (
             <tr>
                 <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Keep on Running</a></Td>
                 <Td verticalAlign="middle" textAlign="right">Just now</Td>
-                <Td>
+                <Td className="cmds-td--actions">
                     <OverflowMenu id="one">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -503,7 +503,7 @@ const newCampaignDraftsTableDataTable = () => (
             <tr>
                 <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Murder on the Dancefloor</a></Td>
                 <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
-                <Td>
+                <Td className="cmds-td--actions">
                     <OverflowMenu id="two">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -519,7 +519,7 @@ const newCampaignDraftsTableDataTable = () => (
             <tr>
                 <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Why Don’t We Do Something</a></Td>
                 <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
-                <Td>
+                <Td className="cmds-td--actions">
                     <OverflowMenu id="three">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -535,7 +535,7 @@ const newCampaignDraftsTableDataTable = () => (
             <tr>
                 <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Test campaign – 1 July 2019</a></Td>
                 <Td verticalAlign="middle" textAlign="right">1 month ago</Td>
-                <Td>
+                <Td className="cmds-td--actions">
                     <OverflowMenu id="four">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -551,7 +551,7 @@ const newCampaignDraftsTableDataTable = () => (
             <tr>
                 <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">This Old Heart of Mine</a></Td>
                 <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
-                <Td>
+                <Td className="cmds-td--actions">
                     <OverflowMenu id="five">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -567,7 +567,7 @@ const newCampaignDraftsTableDataTable = () => (
             <tr>
                 <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Superboy and Supergirl</a></Td>
                 <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
-                <Td>
+                <Td className="cmds-td--actions">
                     <OverflowMenu id="six">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -583,7 +583,7 @@ const newCampaignDraftsTableDataTable = () => (
             <tr>
                 <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Love Really Hurts Without You</a></Td>
                 <Td verticalAlign="middle" textAlign="right">Wednesday, 5 June 2019</Td>
-                <Td>
+                <Td className="cmds-td--actions">
                     <OverflowMenu id="seven">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -599,7 +599,7 @@ const newCampaignDraftsTableDataTable = () => (
             <tr>
                 <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Everybody Wants to Rule the World</a></Td>
                 <Td verticalAlign="middle" textAlign="right">Friday, 23 November 2018</Td>
-                <Td>
+                <Td className="cmds-td--actions">
                     <OverflowMenu id="eight">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -615,7 +615,7 @@ const newCampaignDraftsTableDataTable = () => (
             <tr>
                 <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">I bless the rains down in Africa!</a></Td>
                 <Td verticalAlign="middle" textAlign="right">Wednesday, 21 November 2018</Td>
-                <Td>
+                <Td className="cmds-td--actions">
                     <OverflowMenu id="nine">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
