@@ -1,6 +1,6 @@
 import React, {Component} from 'react';
 import {Button} from '../src/Button';
-import {AddIcon, CloseCircleIcon} from '@cmds/icon';
+import {AddIcon, CloseCircleIcon, ThumbnailIcon, ListIcon} from '@cmds/icon';
 
 type State = {
     isLoading: boolean;
@@ -152,6 +152,26 @@ const linkDisabled = () => (
     </Button>
 );
 
+const buttonCampaignDrafts = () => (
+    <div className="cmds-g-layout-grouping">
+        <Button
+            appearance="none"
+            id="campaign-thumbnail-view"
+        >
+            <ThumbnailIcon size="16" />
+            Thumbnail
+        </Button>
+        <Button
+            appearance="none"
+            id="campaign-list-view"
+        >
+            <ListIcon size="16" />
+            List
+        </Button>
+    </div>
+);
+
+
 const examples = [
     {
         name: 'Default',
@@ -183,10 +203,12 @@ const examples = [
     },
     {
         name: 'Loading',
+        category: 'Loading',
         component: isLoading
     },
     {
         name: 'Loading secondary',
+        category: 'Loading',
         component: isLoadingSecondary
     },
     {
@@ -195,47 +217,63 @@ const examples = [
     },
     {
         name: 'Full size loading',
+        category: 'Loading',
         component: fullSizeLoading
     },
     {
         name: 'Full size loading to disabled button on click',
+        category: 'Loading',
         component: fullSizeLoadingDisabled
     },
     {
         name: 'Button icon right',
+        category: 'Icon variants',
         component: buttonIconRight
     },
     {
         name: 'Button icon left',
+        category: 'Icon variants',
         component: buttonIconLeft
     },
     {
         name: 'Button Link',
+        category: 'Button link',
         component: buttonLink
     },
     {
         name: 'Button Link _blank',
+        category: 'Button link',
         component: buttonLinkBlank
     },
     {
         name: 'Button Icon only',
+        category: 'Icon variants',
         component: iconOnly
     },
     {
         name: 'Button link style',
+        category: 'Button link',
         component: buttonLinkStyle
     },
     {
         name: 'Link style in text',
+        category: 'Button link',
         component: linkStyleInText
     },
     {
         name: 'Link secondary',
+        category: 'Button link',
         component: linkSecondary
     },
     {
         name: 'Link disabled',
+        category: 'Button link',
         component: linkDisabled
+    },
+    {
+        name: 'Campaign drafts switcher',
+        category: 'Switcher',
+        component: buttonCampaignDrafts
     }
 ];
 
