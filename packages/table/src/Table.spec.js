@@ -3,6 +3,7 @@ import React from 'react';
 import {Table} from './Table';
 import {Td} from './Td';
 import {Th} from './Th';
+import {Tr} from './Tr';
 
 /**
  * TESTS:
@@ -203,5 +204,152 @@ describe('Table', () => {
 
         expect(wrapper).toMatchSnapshot();
 
+    });
+
+    it('should render subtle link', () => {
+        const wrapper = mount(
+            <Table>
+                <thead>
+                    <tr>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Why Don’t We Do Something</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">blah</Td>
+                    </tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(wrapper.find('.cmds-td--subtle-link').length).toEqual(1);
+
+    });
+
+    it('should render table row with 2 cells', () => {
+        const wrapper = mount(
+            <Table>
+                <thead>
+                    <tr>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <Tr id="2">
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(wrapper.find('.cmds-tr').length).toEqual(1);
+        expect(wrapper.find('.cmds-td').length).toEqual(2);
+
+    });
+
+    it('should render table overflow menu', () => {
+        const wrapper = mount(
+            <Table>
+                <thead>
+                    <tr>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <Tr
+                        id="2"
+                        actions={[
+                            {
+                                id: "duplicate",
+                                name: "Duplicate",
+                                onClick: () => {
+                                    console.log("you clicked duplicate");
+                                }
+                            },
+                            {
+                                id: "design-spam-test",
+                                name: "Run a design and spam test",
+                                onClick: () => {
+                                    console.log("you clicked run a design and spam test");
+                                }
+                            },
+                            {
+                                id: "delete-campaign",
+                                name: "Delete",
+                                onClick: () => {
+                                    console.log("you clicked delete");
+                                },
+                                isDestructiveAction: true,
+                            }
+                        ]}
+                        href="#"
+                    >
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(wrapper.find('.qa-button-trigger-overflow-menu-tr-2').length).toEqual(1);
+    });
+
+    it('should render first cell with link', () => {
+        const wrapper = mount(
+            <Table>
+                <thead>
+                    <tr>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <Tr
+                        id="2"
+                        actions={[
+                            {
+                                id: "duplicate",
+                                name: "Duplicate",
+                                onClick: () => {
+                                    console.log("you clicked duplicate");
+                                }
+                            },
+                            {
+                                id: "design-spam-test",
+                                name: "Run a design and spam test",
+                                onClick: () => {
+                                    console.log("you clicked run a design and spam test");
+                                }
+                            },
+                            {
+                                id: "delete-campaign",
+                                name: "Delete",
+                                onClick: () => {
+                                    console.log("you clicked delete");
+                                },
+                                isDestructiveAction: true,
+                            }
+                        ]}
+                        href="https://cmds.campmon.com/"
+                    >
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(wrapper.find('.cmds-td:first-child a').length).toEqual(1);
+        expect(wrapper.find('.cmds-td:first-child a').text()).toEqual('Down to the Sea');
+        expect(wrapper.find('.cmds-td:first-child a').props().href).toEqual('https://cmds.campmon.com/');
     });
 });
