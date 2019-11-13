@@ -40,15 +40,17 @@ export const Content = ({data}) => {
                         </Tab>
                     )}
                     <Tab id="examples" title="Examples">
-                        <Spacing insideVerticalSize="medium">
-                            <Spacing childrenSize="base">
-                                <h2 className="cmds-heading-headline--large"
-                                    id="examples">
-                                    <span role="img" aria-label="Palette icon" aria-hidden="false">🌳</span> Examples
-                                </h2>
-                                <ExampleMarkup />
+                        <div className="doc-examples">
+                            <Spacing insideVerticalSize="medium">
+                                <Spacing childrenSize="base">
+                                    <h2 className="cmds-heading-headline--large"
+                                        id="examples">
+                                        <span role="img" aria-label="Palette icon" aria-hidden="false">🌳</span> Examples
+                                    </h2>
+                                    <ExampleMarkup />
+                                </Spacing>
                             </Spacing>
-                        </Spacing>
+                        </div>
                     </Tab>
                     {props && (
                         <Tab id="props" title="Component API">

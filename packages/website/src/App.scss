@@ -71,7 +71,8 @@ hr {
 }
 
 .doc-description code,
-.doc-props code {
+.doc-props code,
+.doc-examples code:not([class*="language-"]) {
     background-color: $cmds-g-color-light-grey;
     color: $cmds-g-color-almost-black;
     padding: 0.2em 0.4em;
