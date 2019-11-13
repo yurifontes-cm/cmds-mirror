@@ -1,3 +1,6 @@
+#### 3.1.0 (13 Nov 2019)
+* Change: form hint types is now react node for description and errorMessage
+
 #### 3.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
 

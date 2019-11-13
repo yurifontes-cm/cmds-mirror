@@ -11,8 +11,8 @@ import './FormHint.scss';
 interface Props {
     block: boolean;
     className?: string;
-    description?: string;
-    errorMessage?: string;
+    description?: React.ReactNode;
+    errorMessage?: React.ReactNode;
     id: string;
     isInvalid?: boolean;
 }
