@@ -57,7 +57,7 @@
     "@cmds/lozenge": "^2.0.4",
     "@cmds/menu": "^2.0.3",
     "@cmds/modal": "^9.0.1",
-    "@cmds/overflow-menu": "^2.2.0",
+    "@cmds/overflow-menu": "^2.2.1",
     "@cmds/progress": "^3.0.3",
     "@cmds/radio": "^4.0.1",
     "@cmds/radio-panel": "^5.0.2",
