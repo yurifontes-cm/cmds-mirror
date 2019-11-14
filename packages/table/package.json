@@ -44,7 +44,7 @@
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.8",
     "@cmds/icon": "5.2.0",
-    "@cmds/overflow-menu": "^1.0.0",
+    "@cmds/overflow-menu": "^2.2.1",
     "cross-env": "^5.2.0"
   }
 }
