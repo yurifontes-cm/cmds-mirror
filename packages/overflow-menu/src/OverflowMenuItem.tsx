@@ -12,7 +12,7 @@ interface Props {
      */
     className?: string;
     /**
-     * Child elements.
+     * A `href` value for the location the component links to.
      */
     href?: string;
     /**
