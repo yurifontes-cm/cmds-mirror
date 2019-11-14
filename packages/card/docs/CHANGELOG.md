@@ -1,3 +1,6 @@
+#### 0.2.8 (15 Nov 2019)
+* Fix: Pass `href` in `actions`.
+
 #### 0.2.7 (6 Nov 2019)
 * Fix: Adjust thumbnail to be aligned to the top
 
