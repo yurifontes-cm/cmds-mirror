@@ -4,9 +4,10 @@ import React, {PureComponent} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 
 interface RowActionsData {
+    href?: string;
     id: string;
     name: string;
-    onClick: () => void;
+    onClick?: () => void;
     isDestructiveAction?: boolean;
 }
 
@@ -24,6 +25,10 @@ class Tr extends PureComponent<Props> {
          */
         actions: PropTypes.shape({
             /**
+             * A `href` value for the location the component links to.
+             */
+            href: PropTypes.string,
+            /**
              * A unique identifier for the action.
              */
             id: PropTypes.string.isRequired,
@@ -34,7 +39,7 @@ class Tr extends PureComponent<Props> {
             /**
              * A function that calls when clicked.
              */
-            onClick: PropTypes.func.isRequired,
+            onClick: PropTypes.func,
             /**
              * Signals if the action is a destructive action and should be highlighted.
              */
@@ -99,6 +104,7 @@ class Tr extends PureComponent<Props> {
                                     <OverflowMenuItem
                                         key={`${id}-menu-item-${index}`}
                                         isDestructiveAction={actionItem.isDestructiveAction}
+                                        href={actionItem.href}
                                         onClick={actionItem.onClick}
                                     >
                                         {actionItem.name}

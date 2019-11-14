@@ -1112,6 +1112,122 @@ const newCampaignDraftsTable = () => (
     </Table>
 );
 
+const newCampaignDraftsTableLinks = () => (
+    <Table appearance="data-table">
+        <thead>
+            <tr>
+                <Th textAlign="left">Campaign</Th>
+                <Th width="19%" textAlign="right">Last edited</Th>
+                <Th width="72">
+                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                </Th>
+            </tr>
+        </thead>
+        <tbody>
+            <Tr
+                id="1"
+                actions={[
+                    {
+                        href: "https://cmds.campmon.com/",
+                        id: "duplicate",
+                        name: "Duplicate",
+                    },
+                    {
+                        href: "https://cmds.campmon.com/",
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                    },
+                    {
+                        href: "https://cmds.campmon.com/",
+                        id: "delete-campaign",
+                        name: "Delete",
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Keep on Running</Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+            </Tr>
+            <Tr
+                id="2"
+                actions={[
+                    {
+                        href: "https://cmds.campmon.com/",
+                        id: "duplicate",
+                        name: "Duplicate",
+                    },
+                    {
+                        href: "https://cmds.campmon.com/",
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                    },
+                    {
+                        href: "https://cmds.campmon.com/",
+                        id: "delete-campaign",
+                        name: "Delete",
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Down to the Sea</Td>
+                <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+            </Tr>
+            <Tr
+                id="3"
+                actions={[
+                    {
+                        href: "https://cmds.campmon.com/",
+                        id: "duplicate",
+                        name: "Duplicate",
+                    },
+                    {
+                        href: "https://cmds.campmon.com/",
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                    },
+                    {
+                        href: "https://cmds.campmon.com/",
+                        id: "delete-campaign",
+                        name: "Delete",
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Mash Potato</Td>
+                <Td verticalAlign="middle" textAlign="right">1 hour ago</Td>
+            </Tr>
+            <Tr
+                id="4"
+                actions={[
+                    {
+                        href: "https://cmds.campmon.com/",
+                        id: "duplicate",
+                        name: "Duplicate",
+                    },
+                    {
+                        href: "https://cmds.campmon.com/",
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                    },
+                    {
+                        href: "https://cmds.campmon.com/",
+                        id: "delete-campaign",
+                        name: "Delete",
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Beautiful Bad</Td>
+                <Td verticalAlign="middle" textAlign="right">1 day ago</Td>
+            </Tr>
+        </tbody>
+    </Table>
+);
+
 const tableRow = () => (
     <Table>
         <thead>
@@ -1347,14 +1463,19 @@ const examples = [
         component: campaignDraftsTable
     },
     {
-        name: 'Data table appearance, after 4.1.0',
+        name: 'Data table appearance after 4.1.0',
         category: 'Campaign drafts',
         component: newCampaignDraftsTableDataTable
     },
     {
-        name: 'Data table with Tr, after 4.1.0',
+        name: 'Data table with Tr after 4.1.0',
         category: 'Campaign drafts',
         component: newCampaignDraftsTable
+    },
+    {
+        name: 'Data table with Tr after 4.1.0 and links for Overflow menu',
+        category: 'Campaign drafts',
+        component: newCampaignDraftsTableLinks
     },
     {
         name: 'Default table',

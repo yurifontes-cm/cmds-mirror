@@ -1,3 +1,7 @@
+#### 4.2.3 (15 Nov 2019)
+* Fix: Pass `href` in `actions` from `Tr` component.
+* Fix: Defensive styling for links in Overflow menus inside the component.
+
 #### 4.2.2 (14 Nov 2019)
 * Fix: Linting errors.
 
