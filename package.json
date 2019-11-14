@@ -67,7 +67,7 @@
     "@cmds/spacing": "^2.0.10",
     "@cmds/statistic": "^3.0.1",
     "@cmds/status-badge": "^4.0.1",
-    "@cmds/table": "^4.2.1",
+    "@cmds/table": "^4.2.2",
     "@cmds/tabs": "^1.0.3",
     "@cmds/textarea": "^4.0.1",
     "@cmds/toast": "^3.0.2",
