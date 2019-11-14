@@ -1,3 +1,6 @@
+#### 4.2.1 (14 Nov 2019)
+* Change `appearance` prop to not be required.
+
 #### 4.2.0 (13 Nov 2019)
 * Add: `Tr` component to create a table row with optional actions.
 * Add: `appearance` prop.
