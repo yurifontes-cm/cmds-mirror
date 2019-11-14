@@ -60,7 +60,9 @@ class Tr extends PureComponent<Props> {
         return (
             <tr className="cmds-tr">
                 {React.Children.toArray(children).map((tableCell: any, index: number) => {
-                    const {children, hasSubtleLink, textAlign, verticalAlign} = tableCell.props;
+                    const {hasSubtleLink, textAlign, verticalAlign} = tableCell.props;
+
+                    const cellContent = tableCell.props.children;
 
                     const classList = classNames(
                         {
@@ -74,16 +76,17 @@ class Tr extends PureComponent<Props> {
                     if (href && index === 0) {
                         return (
                             <td className={classList}>
-                                <a href={href}>{children}</a>
-                            </td>
-                        )
-                    } else {
-                        return (
-                            <td className={classList}>
-                                {children}
+                                <a href={href}>{cellContent}</a>
                             </td>
                         )
                     }
+
+                    return (
+                        <td className={classList}>
+                            {cellContent}
+                        </td>
+                    )
+
                 })}
                 {actions && (
                     <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle">

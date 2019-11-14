@@ -1,3 +1,6 @@
+#### 4.2.2 (14 Nov 2019)
+* Fix: Linting errors.
+
 #### 4.2.1 (14 Nov 2019)
 * Change `appearance` prop to not be required.
 
