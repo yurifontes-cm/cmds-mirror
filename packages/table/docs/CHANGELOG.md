@@ -1,3 +1,14 @@
+#### 4.2.2 (14 Nov 2019)
+* Fix: Linting errors.
+
+#### 4.2.1 (14 Nov 2019)
+* Change `appearance` prop to not be required.
+
+#### 4.2.0 (13 Nov 2019)
+* Add: `Tr` component to create a table row with optional actions.
+* Add: `appearance` prop.
+* Add: Data table appearance styles.
+
 #### 4.1.0 (8 Nov 2019)
 * Add: `hasSubtleLink` prop to `Td` component to apply subtle link appearance inside of table cells.
 

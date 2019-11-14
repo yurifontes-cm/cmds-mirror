@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {Table, Th, Td} from '../src';
+import {Table, Tr, Th, Td} from '../src';
 import {TickIcon, CloseCircleIcon} from '@cmds/icon';
 import {Checkbox} from '@cmds/checkbox';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
@@ -312,22 +312,22 @@ const campaignsTable = () => (
     </Table>
 );
 
-const newCampaignsTable = () => (
+const campaignDraftsTable = () => (
     <Table>
         <thead>
             <tr>
-                <Th width="61%" textAlign="left">Campaign</Th>
-                <Th width="19%" textAlign="left">Last edited</Th>
-                <Th width="10%" textAlign="center">
+                <Th textAlign="left">Campaign</Th>
+                <Th width="19%" textAlign="right">Last edited</Th>
+                <Th width="72">
                     <span className="cmds-g-visuallyhidden">Other actions</span>
                 </Th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <Td hasSubtleLink={true}><a href="#">Keep on Running</a></Td>
-                <Td>Just now</Td>
-                <Td textAlign="center">
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
                     <OverflowMenu id="one">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -341,9 +341,9 @@ const newCampaignsTable = () => (
                 </Td>
             </tr>
             <tr>
-                <Td hasSubtleLink={true}><a href="#">Murder on the Dancefloor</a></Td>
-                <Td>3 minutes ago</Td>
-                <Td textAlign="center">
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Murder on the Dancefloor</a></Td>
+                <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                <Td>
                     <OverflowMenu id="two">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -357,9 +357,9 @@ const newCampaignsTable = () => (
                 </Td>
             </tr>
             <tr>
-                <Td hasSubtleLink={true}><a href="#">Why Don’t We Do Something</a></Td>
-                <Td>2 days ago</Td>
-                <Td textAlign="center">
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Why Don’t We Do Something</a></Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+                <Td>
                     <OverflowMenu id="three">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -373,9 +373,9 @@ const newCampaignsTable = () => (
                 </Td>
             </tr>
             <tr>
-                <Td hasSubtleLink={true}><a href="#">Test campaign – 1 July 2019</a></Td>
-                <Td>1 month ago</Td>
-                <Td textAlign="center">
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Test campaign – 1 July 2019</a></Td>
+                <Td verticalAlign="middle" textAlign="right">1 month ago</Td>
+                <Td>
                     <OverflowMenu id="four">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -389,9 +389,9 @@ const newCampaignsTable = () => (
                 </Td>
             </tr>
             <tr>
-                <Td hasSubtleLink={true}><a href="#">This Old Heart of Mine</a></Td>
-                <Td>2 months ago</Td>
-                <Td textAlign="center">
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">This Old Heart of Mine</a></Td>
+                <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
+                <Td>
                     <OverflowMenu id="five">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -405,9 +405,9 @@ const newCampaignsTable = () => (
                 </Td>
             </tr>
             <tr>
-                <Td hasSubtleLink={true}><a href="#">Superboy and Supergirl</a></Td>
-                <Td>2 months ago</Td>
-                <Td textAlign="center">
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Superboy and Supergirl</a></Td>
+                <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
+                <Td>
                     <OverflowMenu id="six">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -421,9 +421,9 @@ const newCampaignsTable = () => (
                 </Td>
             </tr>
             <tr>
-                <Td hasSubtleLink={true}><a href="#">Love Really Hurts Without You</a></Td>
-                <Td>Wednesday, 5 June 2019</Td>
-                <Td textAlign="center">
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Love Really Hurts Without You</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Wednesday, 5 June 2019</Td>
+                <Td>
                     <OverflowMenu id="seven">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -437,9 +437,9 @@ const newCampaignsTable = () => (
                 </Td>
             </tr>
             <tr>
-                <Td hasSubtleLink={true}><a href="#">Everybody Wants to Rule the World</a></Td>
-                <Td>Friday, 23 November 2018</Td>
-                <Td textAlign="center">
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Everybody Wants to Rule the World</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Friday, 23 November 2018</Td>
+                <Td>
                     <OverflowMenu id="eight">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -453,9 +453,9 @@ const newCampaignsTable = () => (
                 </Td>
             </tr>
             <tr>
-                <Td hasSubtleLink={true}><a href="#">I bless the rains down in Africa!</a></Td>
-                <Td>Wednesday, 21 November 2018</Td>
-                <Td textAlign="center">
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">I bless the rains down in Africa!</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Wednesday, 21 November 2018</Td>
+                <Td>
                     <OverflowMenu id="nine">
                         <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                         <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
@@ -468,6 +468,749 @@ const newCampaignsTable = () => (
                     </OverflowMenu>
                 </Td>
             </tr>
+        </tbody>
+    </Table>
+);
+
+const newCampaignDraftsTableDataTable = () => (
+    <Table appearance="data-table">
+        <thead>
+            <tr>
+                <Th textAlign="left">Campaign</Th>
+                <Th width="19%" textAlign="right">Last edited</Th>
+                <Th width="72">
+                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                </Th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td className="cmds-td--actions">
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Murder on the Dancefloor</a></Td>
+                <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                <Td className="cmds-td--actions">
+                    <OverflowMenu id="two">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Why Don’t We Do Something</a></Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+                <Td className="cmds-td--actions">
+                    <OverflowMenu id="three">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Test campaign – 1 July 2019</a></Td>
+                <Td verticalAlign="middle" textAlign="right">1 month ago</Td>
+                <Td className="cmds-td--actions">
+                    <OverflowMenu id="four">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">This Old Heart of Mine</a></Td>
+                <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
+                <Td className="cmds-td--actions">
+                    <OverflowMenu id="five">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Superboy and Supergirl</a></Td>
+                <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
+                <Td className="cmds-td--actions">
+                    <OverflowMenu id="six">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Love Really Hurts Without You</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Wednesday, 5 June 2019</Td>
+                <Td className="cmds-td--actions">
+                    <OverflowMenu id="seven">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Everybody Wants to Rule the World</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Friday, 23 November 2018</Td>
+                <Td className="cmds-td--actions">
+                    <OverflowMenu id="eight">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">I bless the rains down in Africa!</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Wednesday, 21 November 2018</Td>
+                <Td className="cmds-td--actions">
+                    <OverflowMenu id="nine">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+        </tbody>
+    </Table>
+);
+
+const newCampaignDraftsTable = () => (
+    <Table appearance="data-table">
+        <thead>
+            <tr>
+                <Th textAlign="left">Campaign</Th>
+                <Th width="19%" textAlign="right">Last edited</Th>
+                <Th width="72">
+                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                </Th>
+            </tr>
+        </thead>
+        <tbody>
+            <Tr
+                id="1"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Keep on Running</Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+            </Tr>
+            <Tr
+                id="2"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Down to the Sea</Td>
+                <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+            </Tr>
+            <Tr
+                id="3"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Mash Potato</Td>
+                <Td verticalAlign="middle" textAlign="right">1 hour ago</Td>
+            </Tr>
+            <Tr
+                id="4"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Beautiful Bad</Td>
+                <Td verticalAlign="middle" textAlign="right">1 day ago</Td>
+            </Tr>
+            <Tr
+                id="5"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">I’ll Race You Home</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="6"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">She Knows</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="7"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Layby Eyes</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="8"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">This Time Tomorrow</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="9"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Something Sweet</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="10"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Wedding March</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="11"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Fly Away</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="12"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Threw It Away</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="13"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Why Are You Crying?</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="14"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+                href="#"
+            >
+                <Td verticalAlign="middle">Meaner Than The Sea</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="15"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate");
+                        }
+                    },
+                    {
+                        id: "design-spam-test",
+                        name: "Run a design and spam test",
+                        onClick: () => {
+                            console.log("you clicked run a design and spam test");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                    }
+                ]}
+            >
+                <Td>Vale</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+        </tbody>
+    </Table>
+);
+
+const tableRow = () => (
+    <Table>
+        <thead>
+            <tr>
+                <Th textAlign="left">Campaign</Th>
+                <Th width="19%" textAlign="right">Last edited</Th>
+            </tr>
+        </thead>
+        <tbody>
+            <Tr
+                id="1"
+            >
+                <Td verticalAlign="middle">Keep on Running</Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+            </Tr>
+            <Tr
+                id="2"
+            >
+                <Td verticalAlign="middle">Down to the Sea</Td>
+                <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+            </Tr>
+            <Tr
+                id="3"
+            >
+                <Td verticalAlign="middle">Mash Potato</Td>
+                <Td verticalAlign="middle" textAlign="right">1 hour ago</Td>
+            </Tr>
+            <Tr
+                id="4"
+            >
+                <Td verticalAlign="middle">Beautiful Bad</Td>
+                <Td verticalAlign="middle" textAlign="right">1 day ago</Td>
+            </Tr>
+            <Tr
+                id="5"
+            >
+                <Td verticalAlign="middle">I’ll Race You Home</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="6"
+            >
+                <Td verticalAlign="middle">She Knows</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="7"
+            >
+                <Td verticalAlign="middle">Layby Eyes</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="8"
+            >
+                <Td verticalAlign="middle">This Time Tomorrow</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="9"
+            >
+                <Td verticalAlign="middle">Something Sweet</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="10"
+            >
+                <Td verticalAlign="middle">Wedding March</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="11"
+            >
+                <Td verticalAlign="middle">Fly Away</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="12"
+            >
+                <Td verticalAlign="middle">Threw It Away</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="13"
+            >
+                <Td verticalAlign="middle">Why Are You Crying?</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="14"
+            >
+                <Td verticalAlign="middle">Meaner Than The Sea</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="15"
+            >
+                <Td>Vale</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
         </tbody>
     </Table>
 );
@@ -595,13 +1338,29 @@ const examples = [
         component: campaignsTable
     },
     {
-        name: 'New campaigns table',
-        component: newCampaignsTable
-    },
-    {
         name: 'Table with checkbox',
         component: checkboxTable
-    }
+    },
+    {
+        name: 'Standard version 4.1.0',
+        category: 'Campaign drafts',
+        component: campaignDraftsTable
+    },
+    {
+        name: 'Data table appearance, after 4.1.0',
+        category: 'Campaign drafts',
+        component: newCampaignDraftsTableDataTable
+    },
+    {
+        name: 'Data table with Tr, after 4.1.0',
+        category: 'Campaign drafts',
+        component: newCampaignDraftsTable
+    },
+    {
+        name: 'Default table',
+        category: 'Table row',
+        component: tableRow
+    },
 ];
 
 export {examples};

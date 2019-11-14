@@ -28,6 +28,7 @@ class ContentErrorBoundary extends Component {
                 <div className="c-content">
                     <Banner appearance="error" heading="Unable to load component examples">
                         <p>Check that an examples file for this component has been both imported and exported in <strong>Examples/index.js</strong>.</p>
+                        <p>If you added a new child component, check that you’ve added it in the the component’s <strong>package.json</strong> as <code>cmds:childcomponents</code>, and also in <strong>docs/sources.js</strong>.</p>
                         <Divider spacing="base" />
                         <Spacing childrenSize="tiny">
                             <p>Logged errors:</p>
