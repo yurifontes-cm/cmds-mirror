@@ -1,0 +1,10 @@
+@import '@cmds/css-internal/index';
+
+/**
+ *  NumberedSteps
+ */
+
+.cmds-steps__title {
+    font-size: rem($cmds-g-font-size--large);
+    font-weight: $cmds-g-font-weight--medium;
+}
