@@ -8,226 +8,205 @@ import {CodeBlock} from '~components/CodeBlock';
 
 const InputExamples = () => (
     <React.Fragment>
-        <Spacing insideVerticalSize="small">
+        <Spacing childrenSize="large">
             <Spacing childrenSize="base">
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="base">
-                            <Input
-                                id="input-default"
-                                label="First name"
-                                required={true}
-                            />
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Default input</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="base">
-                            <Input
-                                id="input-focus"
-                                isFocused={true}
-                                label="Please type your name"
-                                required={true}
-                            />
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with focus</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="base">
-                            <Input
-                                id="input-placeholder"
-                                label="Last name"
-                                placeholder="Smith"
-                            />
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with placeholder</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="base">
-                            <Input
-                                hideLabel={true}
-                                id="input-icon"
-                                label="Search"
-                                placeholder="Search the site"
-                                icon={<SearchIcon size="16" />}
-                            />
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with icon and hidden label</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="base">
-                            <Input
-                                id="clickable-icon-right"
-                                placeholder="Search"
-                                label="Search campaign drafts"
-                                icon={<SearchIcon size="16" />}
-                                iconPosition="right"
-                            />
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with icon positioned on right</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="base">
-                            <Input
-                                id="input-required"
-                                label="Your alias"
-                                required={true}
-                                showRequiredStar={true}
-                            />
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Required input</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="base">
-                            <Input
-                                errorMessage="Uh oh! Spaghettio"
-                                id="input-error"
-                                isInvalid={true}
-                                label="Middle name"
-                            />
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with error</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="base">
-                            <Input
-                                id="input-select-connectright"
-                                label="Your full name"
-                                required={true}
-                                showRequiredStar={true}
-                                connectRight={
-                                    <Select
-                                        defaultValue=""
-                                        hideLabel={true}
-                                        id="name-suffix"
-                                        placeholderText="Choose name suffix..."
-                                    >
-                                        <option>esq.</option>
-                                        <option>B.A.</option>
-                                        <option>B.A., Hons.</option>
-                                        <option>M.A.</option>
-                                        <option>M.Sc.</option>
-                                        <option>M.Eng</option>
-                                        <option>M.D.</option>
-                                        <option>Ph.D.</option>
-                                        <option>D.Phil.</option>
-                                    </Select>
-                                }
-                            />
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with select</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="base">
-                            <Input id="input-connectright" label="Amount"
-                                connectRight={<Button>Calculate</Button>}
-                            />
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with button</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="base">
-                            <Input
-                                errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
-                                id="input-error-connectright"
-                                isInvalid={true}
-                                label="Amount"
-                                connectRight={<Button>Calculate</Button>}
-                            />
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with button and error</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="base">
-                            <Input
-                                description="This is description text to help clarify"
-                                id="input-default"
-                                label="First name"
-                                required
-                            />
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Input with description</p>
-                        </Spacing>
-                    </div>
-                </div>
+                <h3 className="doc-h3">Default</h3>
+                <Input
+                    id="input-default"
+                    label="First name"
+                    required={true}
+                />
                 <CodeBlock>
 {`<Input
     id="input-default"
     label="First name"
     required={true}
-/>
-
-<Input
+/>`}
+                </CodeBlock>
+            </Spacing>
+            <Spacing childrenSize="base">
+                <h3 className="doc-h3">Focused</h3>
+                <Input
+                    id="input-focus"
+                    isFocused={true}
+                    label="Please type your name"
+                    required={true}
+                />
+                <CodeBlock>
+{`<Input
     id="input-focus"
     isFocused={true}
     label="Please type your name"
     required={true}
-/>
-
-<Input
+/>`}
+                </CodeBlock>
+            </Spacing>
+            <Spacing childrenSize="base">
+                <h3 className="doc-h3">With placeholder</h3>
+                <Input
+                    id="input-placeholder"
+                    label="Last name"
+                    placeholder="Smith"
+                />
+                <CodeBlock>
+{`<Input
     id="input-placeholder"
     label="Last name"
     placeholder="Smith"
-/>
-
-<Input
+/>`}
+                </CodeBlock>
+            </Spacing>
+            <Spacing childrenSize="base">
+                <h3 className="doc-h3">With icon and hidden label</h3>
+                <Input
+                    hideLabel={true}
+                    id="input-icon"
+                    label="Search"
+                    placeholder="Search the site"
+                    icon={<SearchIcon size="16" />}
+                />
+                <CodeBlock>
+{`<Input
     hideLabel={true}
     id="input-icon"
     label="Search"
     placeholder="Search the site"
     icon={<SearchIcon size="16" />}
-/>
-
-<Input
+/>`}
+                </CodeBlock>
+            </Spacing>
+            <Spacing childrenSize="base">
+                <h3 className="doc-h3">With icon on right</h3>
+                <Input
+                    id="clickable-icon-right"
+                    placeholder="Search"
+                    label="Search campaign drafts"
+                    icon={<SearchIcon size="16" />}
+                    iconPosition="right"
+                />
+                <CodeBlock>
+{`<Input
     id="clickable-icon-right"
     placeholder="Search"
     label="Search campaign drafts"
     icon={<SearchIcon size="16" />}
     iconPosition="right"
-/>
-
-<Input
+/>`}
+                </CodeBlock>
+            </Spacing>
+            <Spacing childrenSize="base">
+                <h3 className="doc-h3">Required input</h3>
+                <Input
+                    id="input-required"
+                    label="Your alias"
+                    required={true}
+                    showRequiredStar={true}
+                />
+                <CodeBlock>
+{`<Input
     id="input-required"
     label="Your alias"
     required={true}
     showRequiredStar={true}
-/>
-
-<Input
+/>`}
+                </CodeBlock>
+            </Spacing>
+            <Spacing childrenSize="base">
+                <h3 className="doc-h3">With error</h3>
+                <Input
+                    errorMessage="Uh oh! Spaghettio"
+                    id="input-error"
+                    isInvalid={true}
+                    label="Middle name"
+                />
+                <CodeBlock>
+{`<Input
     errorMessage="Uh oh! Spaghettio"
     id="input-error"
     isInvalid={true}
     label="Middle name"
-/>
-
-<Input
+/>`}
+                </CodeBlock>
+            </Spacing>
+            <Spacing childrenSize="base">
+                <h3 className="doc-h3">With Select</h3>
+                <Input
+                    id="input-select-connectright"
+                    label="Your full name"
+                    required={true}
+                    showRequiredStar={true}
+                    connectRight={
+                        <Select
+                            defaultValue=""
+                            hideLabel={true}
+                            id="name-suffix"
+                            placeholderText="Choose name suffix..."
+                        >
+                            <option>esq.</option>
+                            <option>B.A.</option>
+                            <option>B.A., Hons.</option>
+                            <option>M.A.</option>
+                            <option>M.Sc.</option>
+                            <option>M.Eng</option>
+                            <option>M.D.</option>
+                            <option>Ph.D.</option>
+                            <option>D.Phil.</option>
+                        </Select>
+                    }
+                />
+                <CodeBlock>
+{`<Input
+    id="input-select-connectright"
+    label="Your full name"
+    required={true}
+    showRequiredStar={true}
+    connectRight={
+        <Select
+            defaultValue=""
+            hideLabel={true}
+            id="name-suffix"
+            placeholderText="Choose name suffix..."
+        >
+            <option>esq.</option>
+            <option>B.A.</option>
+            <option>B.A., Hons.</option>
+            <option>M.A.</option>
+            <option>M.Sc.</option>
+            <option>M.Eng</option>
+            <option>M.D.</option>
+            <option>Ph.D.</option>
+            <option>D.Phil.</option>
+        </Select>
+    }
+/>`}
+                </CodeBlock>
+            </Spacing>
+            <Spacing childrenSize="base">
+                <h3 className="doc-h3">With Button</h3>
+                <Input id="input-connectright" label="Amount"
+                    connectRight={<Button>Calculate</Button>}
+                />
+                <CodeBlock>
+{`<Input
     id="input-connectright"
     label="Amount"
     connectRight={
         <Button>Calculate</Button>
     }
-/>
-
-<Input
+/>`}
+                </CodeBlock>
+            </Spacing>
+            <Spacing childrenSize="base">
+                <h3 className="doc-h3">With Button and error</h3>
+                <Input
+                    errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
+                    id="input-error-connectright"
+                    isInvalid={true}
+                    label="Amount"
+                    connectRight={<Button>Calculate</Button>}
+                />
+                <CodeBlock>
+{`<Input
     errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
     id="input-error-connectright"
     isInvalid={true}
@@ -235,9 +214,19 @@ const InputExamples = () => (
     connectRight={
         <Button>Calculate</Button>
     }
-/>
-
-<Input
+/>`}
+                </CodeBlock>
+            </Spacing>
+            <Spacing childrenSize="base">
+                <h3 className="doc-h3">With description</h3>
+                <Input
+                    description="This is description text to help clarify"
+                    id="input-default"
+                    label="First name"
+                    required
+                />
+                <CodeBlock>
+{`<Input
     description="This is description text to help clarify"
     id="input-default"
     label="First name"
