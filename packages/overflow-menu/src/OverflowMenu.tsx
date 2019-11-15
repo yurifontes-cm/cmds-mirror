@@ -67,7 +67,7 @@ class OverflowMenu extends PureComponent<Props, State> {
          */
         children: PropTypes.node.isRequired,
         /**
-         * A unique identifier for the component.
+         * A unique identifier for the component. Important to be unique so that only one menu can be open at a time on a single page.
          */
         id: PropTypes.string.isRequired,
         /**
