@@ -21,7 +21,7 @@ const SpacingExamples = () => (
                 </div>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
                     <div className="cmds-grid__item">
-                        <span className="c-component-version">v2.0.0</span>
+                        <span className="c-component-version">v2.2.0</span>
                     </div>
                     <div className="cmds-grid__item">
                         <span className="c-component-status c-component-status--stable">Stable</span>
@@ -47,15 +47,16 @@ const SpacingExamples = () => (
                 <Spacing insideVerticalSize="medium">
                     <Spacing childrenSize="base">
                         <h2 className="cmds-heading-headline--large">
-                            <span role="img" aria-label="Sparkles icon" aria-hidden="false">✨</span>  Current version 2.0.0
+                            <span role="img" aria-label="Sparkles icon" aria-hidden="false">✨</span>  Current version 2.2.0
                         </h2>
                         <div className="doc-description">
                             <p>
-                                Spacing comes with four properties:
+                                Spacing comes with five properties:
                             </p>
                             <ul>
                                 <li><code>insideVerticalSize</code></li>
                                 <li><code>insideHorizontalSize</code></li>
+                                <li><code>insideSize</code></li>
                                 <li><code>outsideSize</code></li>
                                 <li><code>childrenSize</code></li>
                             </ul>
@@ -74,10 +75,10 @@ const SpacingExamples = () => (
                         <div className="doc-description">
                             <h2 className="doc-h2">Inside spacing</h2>
                             <h3 className="doc-h3">Usage</h3>
-                            <p>Applies spacing inside content. Use <code>insideVerticalSize</code> to apply spacing to the top and bottom, and <code>insideHorizontalSize</code> to apply spacing to the right and left. Use both to apply padding to all sides. Different combinations of sizing can be used.</p>
+                            <p>Applies spacing inside content. Use <code>insideSize</code> to apply spacing and the desired <code>size</code> value. The examples below show it being applied to padding to all sides.</p>
                             <Spacing outsideSize="large">
                                 <CodeBlock>
-                                    {`<Spacing insideVerticalSize={size} insideHorizontalSize={size}>
+                                    {`<Spacing insideSize={size}>
     <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
 </Spacing>`}
                                 </CodeBlock>
@@ -90,7 +91,7 @@ const SpacingExamples = () => (
                             </Spacing>
                             <div className="cmds-spacing--children-base">
                                 <div className="doc-c-bg-grey-box">
-                                    <Spacing insideVerticalSize="tiny" insideHorizontalSize="tiny">
+                                    <Spacing insideSize="tiny">
                                         <div className="doc-c-bg-white">
                                             <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
                                         </div>
@@ -98,7 +99,7 @@ const SpacingExamples = () => (
                                 </div>
                                 <p className="doc-small-text" style={{textAlign: 'center'}}>tiny</p>
                                 <div className="doc-c-bg-grey-box">
-                                    <Spacing insideVerticalSize="small" insideHorizontalSize="small">
+                                    <Spacing insideSize="small">
                                         <div className="doc-c-bg-white">
                                             <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
                                         </div>
@@ -106,7 +107,7 @@ const SpacingExamples = () => (
                                 </div>
                                 <p className="doc-small-text" style={{textAlign: 'center'}}>small</p>
                                 <div className="doc-c-bg-grey-box">
-                                    <Spacing insideVerticalSize="base" insideHorizontalSize="base">
+                                    <Spacing insideSize="base">
                                         <div className="doc-c-bg-white">
                                             <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
                                         </div>
@@ -114,7 +115,7 @@ const SpacingExamples = () => (
                                 </div>
                                 <p className="doc-small-text" style={{textAlign: 'center'}}>base</p>
                                 <div className="doc-c-bg-grey-box">
-                                    <Spacing insideVerticalSize="medium" insideHorizontalSize="medium">
+                                    <Spacing insideSize="medium">
                                         <div className="doc-c-bg-white">
                                             <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
                                         </div>
@@ -122,7 +123,7 @@ const SpacingExamples = () => (
                                 </div>
                                 <p className="doc-small-text" style={{textAlign: 'center'}}>medium</p>
                                 <div className="doc-c-bg-grey-box">
-                                    <Spacing insideVerticalSize="medium" insideHorizontalSize="medium">
+                                    <Spacing insideSize="medium">
                                         <div className="doc-c-bg-white">
                                             <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
                                         </div>
@@ -130,7 +131,7 @@ const SpacingExamples = () => (
                                 </div>
                                 <p className="doc-small-text" style={{textAlign: 'center'}}>large</p>
                                 <div className="x-large doc-c-bg-grey-box">
-                                    <Spacing insideVerticalSize="x-large" insideHorizontalSize="x-large">
+                                    <Spacing insideSize="x-large">
                                         <div className="doc-c-bg-white">
                                             <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
                                         </div>
@@ -138,7 +139,7 @@ const SpacingExamples = () => (
                                 </div>
                                 <p className="doc-small-text" style={{textAlign: 'center'}}>x-large</p>
                                 <div className="x-large doc-c-bg-grey-box">
-                                    <Spacing insideVerticalSize="xx-large" insideHorizontalSize="xx-large">
+                                    <Spacing insideSize="xx-large">
                                         <div className="doc-c-bg-white">
                                             <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
                                         </div>
@@ -581,12 +582,12 @@ const SpacingExamples = () => (
                     </Spacing>
                 </Spacing>
             </Tab>
-            <Tab id="pre-v2" title="Versions older than 2.0.0">
+            <Tab id="pre-v2" title="Versions older than 2.2.0">
                 <div className="doc-description">
                     <Spacing insideVerticalSize="medium">
                         <Spacing childrenSize="base">
                             <h2 className="cmds-heading-headline--large">
-                                <span role="img" aria-label="Old clock icon" aria-hidden="false">🕰</span> Versions older than 2.0.0
+                                <span role="img" aria-label="Old clock icon" aria-hidden="false">🕰</span> Versions older than 2.2.0
                             </h2>
                             <p>
                                 Spacing comes with two properties, <code>size</code> and <code>type</code>.

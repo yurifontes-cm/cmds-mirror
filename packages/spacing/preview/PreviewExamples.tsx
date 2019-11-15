@@ -33,7 +33,7 @@ const defaultSpacing = () => (
 
 const insideSpacingTiny = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="tiny" insideHorizontalSize="tiny">
+        <Spacing insideSize="tiny">
             inside tiny spacing
         </Spacing>
     </BorderElement>
@@ -41,7 +41,7 @@ const insideSpacingTiny = () => (
 
 const insideSpacingSmall = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="small" insideHorizontalSize="small">
+        <Spacing insideSize="small">
             inside small spacing
         </Spacing>
     </BorderElement>
@@ -49,7 +49,7 @@ const insideSpacingSmall = () => (
 
 const insideSpacingBase = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="base" insideHorizontalSize="base">
+        <Spacing insideSize="base">
             inside base spacing
         </Spacing>
     </BorderElement>
@@ -57,7 +57,7 @@ const insideSpacingBase = () => (
 
 const insideSpacingMedium = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="medium" insideHorizontalSize="medium">
+        <Spacing insideSize="medium">
             inside medium spacing
         </Spacing>
     </BorderElement>
@@ -65,7 +65,7 @@ const insideSpacingMedium = () => (
 
 const insideSpacingLarge = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="large" insideHorizontalSize="large">
+        <Spacing insideSize="large">
             inside large spacing
         </Spacing>
     </BorderElement>
@@ -73,7 +73,7 @@ const insideSpacingLarge = () => (
 
 const insideSpacingXLarge = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="x-large" insideHorizontalSize="x-large">
+        <Spacing insideSize="x-large">
             inside x-large spacing
         </Spacing>
     </BorderElement>
@@ -81,7 +81,7 @@ const insideSpacingXLarge = () => (
 
 const insideSpacingXXLarge = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="xx-large" insideHorizontalSize="xx-large">
+        <Spacing insideSize="xx-large">
             inside xx-large spacing
         </Spacing>
     </BorderElement>
@@ -89,7 +89,7 @@ const insideSpacingXXLarge = () => (
 
 const insideSpacingNone = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="none" insideHorizontalSize="none">
+        <Spacing insideSize="none">
             inside none spacing
         </Spacing>
     </BorderElement>

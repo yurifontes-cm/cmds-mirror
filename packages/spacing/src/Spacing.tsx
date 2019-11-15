@@ -3,13 +3,16 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Spacing.scss';
 
+type Sizes = 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
+
 interface Props {
-    insideHorizontalSize?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
-    insideVerticalSize?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
-    outsideSize?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
-    childrenSize?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
+    insideHorizontalSize?: Sizes;
+    insideVerticalSize?: Sizes;
+    insideSize?: Sizes;
+    outsideSize?: Sizes;
+    childrenSize?: Sizes;
     children: React.ReactNode | React.ReactNode[];
-    size?: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
+    size?: Sizes;
     type?: 'inside' | 'inside-horizontal' | 'inside-vertical' | 'outside' | 'children';
 }
 
@@ -46,31 +49,17 @@ class Spacing extends PureComponent<Props> {
             'none',
         ]),
         /**
+         * Adds spacing inside the content.
+         */
+        insideSize: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'large', 'x-large', 'xx-large', 'none']),
+        /**
          * Adds spacing to the bottom of the content only.
          */
-        outsideSize: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
+        outsideSize: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'large', 'x-large', 'xx-large', 'none']),
         /**
          * Adds spacing between child elements.
          */
-        childrenSize: PropTypes.oneOf([
-            'tiny',
-            'small',
-            'base',
-            'medium',
-            'large',
-            'x-large',
-            'xx-large',
-            'none',
-        ]),
+        childrenSize: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'large', 'x-large', 'xx-large', 'none']),
     };
 
     static defaultProps = {
@@ -83,6 +72,7 @@ class Spacing extends PureComponent<Props> {
             children,
             insideHorizontalSize,
             insideVerticalSize,
+            insideSize,
             outsideSize,
             childrenSize,
             size,
@@ -92,6 +82,7 @@ class Spacing extends PureComponent<Props> {
         const classList = classNames({
             [`cmds-spacing--inside-vertical-${insideVerticalSize}`]: insideVerticalSize,
             [`cmds-spacing--inside-horizontal-${insideHorizontalSize}`]: insideHorizontalSize,
+            [`cmds-spacing--inside-${insideSize}`]: insideSize,
             [`cmds-spacing--outside-${outsideSize}`]: outsideSize,
             [`cmds-spacing--children-${childrenSize}`]: childrenSize,
             [`cmds-spacing--${type}-${size}`]: type && size,

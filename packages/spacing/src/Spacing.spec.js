@@ -1,6 +1,6 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
-import { Spacing } from './Spacing';
+import {Spacing} from './Spacing';
 
 describe('Spacing', () => {
     it('should render correctly', () => {
@@ -72,28 +72,15 @@ describe('Spacing', () => {
         expect(wrapper.find('.cmds-spacing--children-medium').length).toEqual(1);
     });
 
-    it('should render inside size correctly with two inside values', () => {
+    it('should render inside size correctly', () => {
         const wrapper = shallow(
-            <Spacing insideVerticalSize="small" insideHorizontalSize="large">
+            <Spacing insideSize="large">
                 <div>hello</div>
                 <div>goodbye</div>
             </Spacing>
         );
 
-        expect(wrapper.find('.cmds-spacing--inside-vertical-small').length).toEqual(1);
-        expect(wrapper.find('.cmds-spacing--inside-horizontal-large').length).toEqual(1);
-    });
-
-    it('should render inside size correctly if both values are the same', () => {
-        const wrapper = shallow(
-            <Spacing insideHorizontalSize="small" insideVerticalSize="small">
-                <div>hello</div>
-                <div>goodbye</div>
-            </Spacing>
-        );
-
-        expect(wrapper.find('.cmds-spacing--inside-horizontal-small').length).toEqual(1);
-        expect(wrapper.find('.cmds-spacing--inside-vertical-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-large').length).toEqual(1);
     });
 
     it('should render children when passed in', () => {
@@ -108,21 +95,13 @@ describe('Spacing', () => {
     });
 
     it('should not render a size we have not defined', () => {
-        const wrapper = mount(
-            <Spacing size="humungous-af">
-                hello
-            </Spacing>
-        );
+        const wrapper = mount(<Spacing size="humungous-af">hello</Spacing>);
 
         expect(wrapper.find('.cmds-spacing--humungous-af-base').length).toEqual(0);
     });
 
     it('should not render a type we have not defined', () => {
-        const wrapper = mount(
-            <Spacing type="everywhere">
-                hello
-            </Spacing>
-        );
+        const wrapper = mount(<Spacing type="everywhere">hello</Spacing>);
 
         expect(wrapper.find('.cmds-spacing--inside-everywhere').length).toEqual(0);
     });
@@ -137,5 +116,4 @@ describe('Spacing', () => {
 
         expect(wrapper.find('.cmds-spacing--inside-large-large').length).toEqual(0);
     });
-
 });
