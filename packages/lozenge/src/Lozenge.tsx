@@ -10,6 +10,9 @@ interface Props {
 
 class Lozenge extends PureComponent<Props> {
     static propTypes = {
+        /**
+         * Specifies appearance of the component.
+         */
         appearance: PropTypes.oneOf(['light', 'dark']),
         /**
          * Child elements.

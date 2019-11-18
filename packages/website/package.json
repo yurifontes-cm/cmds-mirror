@@ -45,7 +45,7 @@
     "@cmds/icon": "^7.0.0",
     "@cmds/input": "^9.0.1",
     "@cmds/input-select": "^4.0.1",
-    "@cmds/lozenge": "^2.0.1",
+    "@cmds/lozenge": "^3.0.0",
     "@cmds/menu": "^2.0.1",
     "@cmds/modal": "^11.2.0",
     "@cmds/overflow-menu": "^2.2.1",
