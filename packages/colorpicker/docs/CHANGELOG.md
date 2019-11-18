@@ -1,3 +1,9 @@
+## [2.1.2] - 2019-11-19
+
+### 🐛 Bug Fix
+
+-   Fix versioning issue.
+
 ## [2.1.1] - 2019-11-18
 
 ### 🐛 Bug Fix
