@@ -1,3 +1,6 @@
+#### 2.0.6 (18 Nov 2019)
+* Fix: allow `defaultChecked` in Choice 
+
 #### 2.0.1 (23 Oct 2019)
 * Fix: Reduce spacing from sibling margin to 1rem
 
