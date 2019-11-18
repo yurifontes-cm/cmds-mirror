@@ -1,3 +1,7 @@
+#### 9.0.0 (18 Nov 2019)
+* Change: Remove `className` from code.
+* Add: Defensive styling for heading margin.
+
 #### 8.0.0 (29 Oct 2019)
 * Change: remove className Prop
 
