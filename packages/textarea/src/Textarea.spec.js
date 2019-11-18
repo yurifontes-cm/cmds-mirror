@@ -10,14 +10,6 @@ describe('Textarea', () => {
         expect(wrapper).toMatchSnapshot();
     });
 
-    it('should provide extensible classes', () => {
-        const wrapper = shallow(<Textarea className="bob"
-            id="textarea"
-            label="Standard textarea" />);
-
-        expect(wrapper.find('.bob').length).toEqual(1);
-    });
-
     it('should render the error block position', () => {
         const wrapper = mount(
             <Textarea errorBlock={false}
@@ -118,7 +110,7 @@ describe('Textarea', () => {
             id="error-message"
             isInvalid={true}
             label="Standard with error" />);
-        
+
         expect(wrapper.find('.cmds-textarea.is-invalid').length).toEqual(1);
 
         expect(wrapper.find('.cmds-form-hint').text()).toEqual('Oh dear');

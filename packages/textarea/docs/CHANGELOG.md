@@ -1,3 +1,6 @@
+#### 6.0.0 (18 Nov 2019)
+Change: Remove `className` prop.
+
 #### 5.0.0 (21 Aug 2019)
 Change: Update font size to match that of Input component.
 
