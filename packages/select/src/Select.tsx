@@ -6,7 +6,6 @@ import {CaretIcon} from '@cmds/icon';
 import {FormHint} from '@cmds/form-hint';
 
 interface Props {
-    className?: string;
     connectRight?: React.ReactNode | React.ReactNode[];
     description?: string;
     defaultValue?: string;
@@ -88,7 +87,6 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
 
     render() {
         const {
-            className = '',
             connectRight,
             hasPlaceholder,
             placeholderText,
@@ -115,8 +113,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                 className={classNames(
                     {
                         'cmds-select': true
-                    },
-                    className
+                    }
                 )}
             >
                 <label
