@@ -5,9 +5,7 @@
  */
 
 .cmds-lozenge {
-    background-color: $cmds-g-color-grey-100;
     border-radius: 2px;
-    color: $cmds-g-color-grey-700;
     display: inline-block;
     font-size: rem($cmds-g-font-size-2x-small);
     font-weight: $cmds-g-font-weight-bold;
@@ -15,6 +13,11 @@
     padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-small);
     text-transform: uppercase;
     vertical-align: middle;
+}
+
+.cmds-lozenge--light {
+    background-color: $cmds-g-color-grey-100;
+    color: $cmds-g-color-grey-700;
 }
 
 .cmds-lozenge--dark {
