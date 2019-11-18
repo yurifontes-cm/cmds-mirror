@@ -109,13 +109,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
         }
 
         return (
-            <div
-                className={classNames(
-                    {
-                        'cmds-select': true
-                    }
-                )}
-            >
+            <div className="cmds-select">
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
