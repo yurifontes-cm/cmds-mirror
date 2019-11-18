@@ -14,8 +14,10 @@
         "preview": "cd ../.. && npm run preview @cmds/steps react",
         "start": "npm run preview"
     },
-    "files": ["dist"],
-    "cmds:status": "stable", 
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "stable",
     "cmds:component": "steps",
     "cmds:menuname": "Steps",
     "webpack:entry": "src/index.ts",
@@ -29,7 +31,7 @@
         "@cmds/css-internal": "*"
     },
     "devDependencies": {
-        "cross-env": "^5.2.0"
+        "cross-env": "^6.0.3"
     },
     "peerDependencies": {
         "react": ">=16.0.0"
