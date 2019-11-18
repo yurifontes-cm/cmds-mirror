@@ -48,10 +48,6 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
         };
     }
 
-    componentDidUpdate(prevProps: ColorPickerProps) {
-        const nextState = this.getStateFrom(prevProps);
-    }
-
     getStateFrom = (props: ColorPickerProps) => {
         return {
             color: parseToHsv(props.defaultColor),
@@ -78,7 +74,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
         const {color} = this.state;
         const [h, , , a] = color;
 
-        this.updateInputValue(color);
+        this.updateInputValue([h, saturation, value as any, a]);
         this.update([h, saturation, value as any, a]);
     };
 
@@ -112,7 +108,6 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
 
     update = (color: number[]) => {
         const {onChange} = this.props;
-
         // when we get the hsv, lets save input value
         this.setState({
             color,
