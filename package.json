@@ -64,7 +64,7 @@
     "@cmds/search": "^4.0.1",
     "@cmds/select": "^8.1.1",
     "@cmds/skeleton-loader": "^3.0.0",
-    "@cmds/spacing": "^2.0.10",
+    "@cmds/spacing": "^2.1.2",
     "@cmds/statistic": "^3.0.1",
     "@cmds/status-badge": "^4.0.1",
     "@cmds/table": "^3.0.4",

@@ -1,14 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import Spacing from '@cmds/spacing';
+import {Spacing} from '@cmds/spacing';
+import {TickIcon} from '@cmds/icon';
 import './NumberedSteps.scss';
 
 interface NumberedStepsProps {
     status?: 'completed' | 'active';
     step: number;
     title?: string;
-    children: React.ReactNode | string;
+    children?: React.ReactNode | string;
 }
 
 /**
@@ -21,12 +22,15 @@ const NumberedSteps = (props: NumberedStepsProps) => {
     const {title, children} = props;
 
     return (
-        <Spacing outsideSize="medium">
-            <section className="cmds-steps">
+        <section className="cmds-steps">
+            <div className="cmds-steps__step">
+                <TickIcon isActive={true} size="28" />
+            </div>
+            <div className="cmds-steps__content">
                 <h1 className="cmds-steps__title">{title}</h1>
                 <div>{children}</div>
-            </section>
-        </Spacing>
+            </div>
+        </section>
     );
 };
 
