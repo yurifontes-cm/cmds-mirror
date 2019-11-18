@@ -31,6 +31,19 @@ const examples = [
         )
     },
     {
+        name: 'Lozenge dark appearance',
+        component: () => (
+            <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-large cmds-grid--v-center">
+                <div className="cmds-grid__item">
+                    <h1 className="cmds-heading-headline--large">Authenticate your sending domain</h1>
+                </div>
+                <div className="cmds-grid__item">
+                    <Lozenge appearance="dark">Developer setting</Lozenge>
+                </div>
+            </div>
+        )
+    },
+    {
         name: 'Lozenges in a row',
         component: () => (
             <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-large">

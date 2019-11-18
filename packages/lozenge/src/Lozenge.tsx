@@ -4,26 +4,31 @@ import React, {PureComponent} from 'react';
 import './Lozenge.scss';
 
 interface Props {
+    appearance?: 'light' | 'dark';
     children: React.ReactNode | React.ReactNode[];
-    className?: string;
 }
 
 class Lozenge extends PureComponent<Props> {
     static propTypes = {
+        appearance: PropTypes.oneOf(['light', 'dark']),
         /**
          * Child elements.
          */
         children: PropTypes.node.isRequired,
     };
 
+    static defaultProps = {
+        appearance: 'light',
+    };
+
     render() {
-        const {children, className} = this.props;
+        const {appearance, children} = this.props;
 
         const classList = classNames(
             {
-                'cmds-lozenge': true
+                'cmds-lozenge': true,
+                [`cmds-lozenge--${appearance}`]: appearance,
             },
-            className
         );
 
         return <span className={classList}>{children}</span>;
