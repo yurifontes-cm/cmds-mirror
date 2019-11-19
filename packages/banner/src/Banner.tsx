@@ -12,7 +12,7 @@ export interface Props {
     appearance: 'error' | 'info' | 'caution' | 'success';
     children?: React.ReactNode | React.ReactNode[];
     heading?: string;
-    id?: string;
+    id: string;
     onClose?: () => void;
     toggleActive?: () => void;
 }

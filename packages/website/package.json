@@ -64,7 +64,7 @@
     "@cmds/textarea": "^6.0.0",
     "@cmds/toast": "^3.0.1",
     "@cmds/toggle": "^5.0.0-0",
-    "@cmds/tooltip": "^3.0.5",
+    "@cmds/tooltip": "^4.0.0",
     "@cmds/typeahead": "^6.0.0",
     "autoprefixer": "^9.7.1",
     "clipboard": "^2.0.4",

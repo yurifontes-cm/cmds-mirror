@@ -1,3 +1,6 @@
+#### 4.0.0 (19 Nov 2019)
+* Change: Add mandatory id for tabs so we can generate qa hook
+
 #### 3.1.2 (11 Oct 2019)
 * Fix: Adjust vertical alignment for smaller containing widths.
 

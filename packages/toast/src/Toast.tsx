@@ -11,6 +11,7 @@ interface Props {
     appearance: 'notification' | 'suggestion';
     onClose: () => void;
     children: React.ReactNode | React.ReactNode[];
+    id: string;
 }
 
 /**
@@ -38,12 +39,13 @@ class Toast extends PureComponent<Props> {
     };
 
     render() {
-        const {appearance, children, onClose} = this.props;
+        const {appearance, children, id, onClose} = this.props;
 
         const classList = classNames(
             {
                 'cmds-toast': true,
-                [`cmds-toast--${appearance}`]: true
+                [`cmds-toast--${appearance}`]: true,
+                [`qa-toast-${id}`]: true,
             }
         );
 

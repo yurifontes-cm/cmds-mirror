@@ -1,6 +1,6 @@
 {
   "name": "@cmds/tabs",
-  "version": "3.1.2",
+  "version": "4.0.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -19,6 +19,7 @@
     "dist"
   ],
   "category": "structure",
+  "cmds:qahook": "qa-tabs-${id}",
   "cmds:status": "stable",
   "cmds:component": "tabs",
   "cmds:menuname": "Tabs",

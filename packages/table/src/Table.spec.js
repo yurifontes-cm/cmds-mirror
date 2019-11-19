@@ -1,4 +1,4 @@
-import {mount, shallow} from 'enzyme';
+import {mount, render} from 'enzyme';
 import React from 'react';
 import {Table} from './Table';
 import {Td} from './Td';
@@ -19,8 +19,8 @@ import {Tr} from './Tr';
  */
 describe('Table', () => {
     it('should render', () => {
-        const wrapper = mount(
-            <Table>
+        const wrapper = render(
+            <Table id="render">
                 <thead>
                     <tr>
                         <Th>Table heading</Th>
@@ -52,8 +52,8 @@ describe('Table', () => {
     });
 
     it('should render table headers with fixed widths', () => {
-        const wrapper = mount(
-            <Table>
+        const wrapper = render(
+            <Table id="fixed">
                 <thead>
                     <tr>
                         <Th width="30%">Table heading, 30%</Th>
@@ -85,8 +85,8 @@ describe('Table', () => {
     });
 
     it('should render table headers left aligned if `textAlign` value on `Th` is `left`', () => {
-        const wrapper = mount(
-            <Table>
+        const wrapper = render(
+            <Table id="textalign">
                 <thead>
                     <tr>
                         <Th textAlign="left">Table heading</Th>
@@ -119,8 +119,8 @@ describe('Table', () => {
     });
 
     it('should render all table cells with correct alignment if `textAlign` value is provided', () => {
-        const wrapper = mount(
-            <Table>
+        const wrapper = render(
+            <Table id="alignment">
                 <thead>
                     <tr>
                         <Th textAlign="left">Table heading</Th>
@@ -153,8 +153,8 @@ describe('Table', () => {
     });
 
     it('should render content of table cells vertically centred if `verticalAlign` value of `Td` is `middle`', () => {
-        const wrapper = mount(
-            <Table>
+        const wrapper = render(
+            <Table id="verticalalign">
                 <thead>
                     <tr>
                         <Th>Table heading</Th>
@@ -207,8 +207,8 @@ describe('Table', () => {
     });
 
     it('should render subtle link', () => {
-        const wrapper = mount(
-            <Table>
+        const wrapper = render(
+            <Table id="subtlelink">
                 <thead>
                     <tr>
                         <Th>Table heading</Th>
@@ -231,8 +231,8 @@ describe('Table', () => {
     });
 
     it('should render table row with 2 cells', () => {
-        const wrapper = mount(
-            <Table>
+        const wrapper = render(
+            <Table id="row2">
                 <thead>
                     <tr>
                         <Th>Table heading</Th>
@@ -254,8 +254,8 @@ describe('Table', () => {
     });
 
     it('should render table overflow menu', () => {
-        const wrapper = mount(
-            <Table>
+        const wrapper = render(
+            <Table id="overflow">
                 <thead>
                     <tr>
                         <Th>Table heading</Th>
@@ -304,7 +304,7 @@ describe('Table', () => {
 
     it('should render first cell with link', () => {
         const wrapper = mount(
-            <Table>
+            <Table id="firstcelllink">
                 <thead>
                     <tr>
                         <Th>Table heading</Th>

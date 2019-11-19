@@ -1,6 +1,6 @@
 {
   "name": "@cmds/tooltip",
-  "version": "3.1.1",
+  "version": "4.0.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -19,6 +19,7 @@
     "dist"
   ],
   "category": "overlays",
+  "cmds:qahook": "qa-tooltip-${id}",
   "cmds:status": "stable",
   "cmds:component": "tooltip",
   "cmds:menuname": "Tooltip",
