@@ -138,6 +138,7 @@ class Tooltip extends PureComponent<Props> {
                 'cmds-tooltip': true,
                 [`cmds-tooltip--${position}`]: position,
                 'cmds-tooltip--block': !isInline,
+                [`qa-tooltip-${id}`]: true,
             }
         );
 

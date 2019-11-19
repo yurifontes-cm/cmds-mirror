@@ -9,6 +9,7 @@ interface Props {
     label: string;
     onSelect?: (index: number) => void;
     appearance: 'bright' | 'dark';
+    id: string;
 }
 
 type State = {
@@ -29,6 +30,10 @@ class Tabs extends PureComponent<Props, State> {
          * Child elements. Must be `<Tab>` component.
          */
         children: PropTypes.node.isRequired,
+        /**
+         * Id for qa hook generation
+         */
+        id: PropTypes.string,
         /**
          * Descriptive label for the component.
          */
@@ -58,7 +63,7 @@ class Tabs extends PureComponent<Props, State> {
     };
 
     render() {
-        const {activeTab, children, label, appearance = ''} = this.props;
+        const {activeTab, children, id, label, appearance = ''} = this.props;
         const {currentIndex} = this.state;
 
         const currentTab = activeTab === undefined ? currentIndex : activeTab;
@@ -68,12 +73,13 @@ class Tabs extends PureComponent<Props, State> {
                 className={classNames(
                     {
                         [`cmds-tabs--appearance-${appearance}`]: appearance,
+                        [`qa-tabs-${id}`]: true,
                     },
                     'cmds-tabs'
                 )}>
                 <ul aria-label={label} className="cmds-tabs__tab-list" role="tablist">
                     {React.Children.toArray(children).map((tab: any, index: number) => {
-                        const {id, supplementaryText, title} = tab.props;
+                        const {id: tabId, supplementaryText, title} = tab.props;
 
                         const isCurrentTab = index === currentTab;
 
@@ -83,21 +89,21 @@ class Tabs extends PureComponent<Props, State> {
 
                         return (
                             <li
-                                aria-controls={`tab-${id}`}
+                                aria-controls={`tab-${tabId}`}
                                 aria-selected={ariaSelected}
                                 className={tabStyles}
-                                key={`item-${id}`}
+                                key={`item-${tabId}`}
                                 onClick={this.onTabSelect(index)}
                                 role="tab">
                                 <input
                                     className="cmds-tabs__input cmds-g-visuallyhidden"
-                                    id={`input-${id}`}
+                                    id={`input-${tabId}`}
                                     name={label}
                                     tabIndex={tabindex}
                                     type="radio"
                                 />
-                                <label className="cmds-tabs__label" htmlFor={`input-${id}`}>
-                                    <div id={`tab-name-${id}`} className="cmds-tabs__title" title={title}>
+                                <label className="cmds-tabs__label" htmlFor={`input-${tabId}`}>
+                                    <div id={`tab-name-${tabId}`} className="cmds-tabs__title" title={title}>
                                         {title}
                                     </div>
                                     {supplementaryText && (

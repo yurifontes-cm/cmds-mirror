@@ -18,6 +18,7 @@
   "files": [
     "dist"
   ],
+  "cmds:qahook": "qa-button-${id}",
   "category": "forms",
   "cmds:status": "stable",
   "cmds:component": "button",

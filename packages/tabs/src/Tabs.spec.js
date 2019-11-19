@@ -6,7 +6,7 @@ import {Tab} from './Tab';
 describe('Tabs', () => {
     it('should render correctly', () => {
         const wrapper = mount(
-            <Tabs label="Subscribers">
+            <Tabs id="render" label="Subscribers">
                 <Tab
                     id="active"
                     title="Active"
@@ -39,7 +39,7 @@ describe('Tabs', () => {
 
     it('should render a bright appearance', () => {
         const wrapper = mount(
-            <Tabs label="Subscribers" appearance="bright">
+            <Tabs id="appearance-bright" label="Subscribers" appearance="bright">
                 <Tab
                     id="active"
                     title="Active"
@@ -105,7 +105,7 @@ describe('Tabs', () => {
 
     it('should show all tabs', () => {
         const wrapper = mount(
-            <Tabs label="Subscribers">
+            <Tabs id="showalltabs" label="Subscribers">
                 <Tab
                     id="active"
                     title="Active"
@@ -154,7 +154,7 @@ describe('Tabs', () => {
 
     it('should show tab panel content', () => {
         const wrapper = mount(
-            <Tabs label="Subscribers">
+            <Tabs id="showtabpanel" label="Subscribers">
                 <Tab
                     id="active"
                     supplementaryText="1,520,300"

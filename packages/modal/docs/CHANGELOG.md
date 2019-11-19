@@ -1,3 +1,7 @@
+#### 12.0.0 (18 Nov 2019)
+
+* Change: Remove className prop from modal
+
 #### 11.2.1 (24 Oct 2019)
 
 * Fix: rollback backdrop filter change due to performance concerns.

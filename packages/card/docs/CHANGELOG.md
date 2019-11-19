@@ -1,3 +1,6 @@
+#### 1.0.0 (19 Nov 2019)
+* Change: update overflow menu dependency for qa hooks and pass id to items
+
 #### 0.2.8 (15 Nov 2019)
 * Fix: Pass `href` in `actions`.
 

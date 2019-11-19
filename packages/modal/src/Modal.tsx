@@ -19,7 +19,6 @@ interface Props {
     appearance?: 'modal' | 'takeover';
     ariaLabel?: string;
     children: React.ReactNode | React.ReactNode[];
-    className?: string;
     closeButton: boolean;
     footerText?: string;
     heading?: string;
@@ -117,7 +116,6 @@ class Modal extends PureComponent<Props> {
             ariaLabel,
             appearance,
             children,
-            className,
             closeButton,
             footerText,
             heading,
@@ -138,7 +136,7 @@ class Modal extends PureComponent<Props> {
             'cmds-modal': true,
             [`cmds-modal--appearance-${appearance}`]: true,
             [`qa-modal-${id}`]: id,
-        }, className);
+        });
 
         const modalStyle = {
             width: width ? width + 'px' : 'auto',
