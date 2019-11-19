@@ -1,7 +1,5 @@
 import React, {useState, Component} from 'react';
 import {ColorPicker} from '../src';
-// import {ColorPicker} from '@cmds/colorpicker';
-// import '@cmds/colorpicker/dist/component.css';
 
 class ColorSelectorApp extends Component {
     constructor(props) {

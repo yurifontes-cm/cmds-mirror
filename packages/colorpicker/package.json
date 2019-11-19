@@ -1,6 +1,6 @@
 {
     "name": "@cmds/colorpicker",
-    "version": "2.1.0",
+    "version": "2.1.2",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -19,6 +19,7 @@
         "dist"
     ],
     "category": "forms",
+    "cmds:qahook": "qa-colorpicker-${id}",
     "cmds:status": "stable",
     "cmds:component": "colorpicker",
     "cmds:menuname": "Colorpicker",

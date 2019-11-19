@@ -1,3 +1,12 @@
+#### 7.0.0 (19 Nov 2019)
+* Change: Update overflow menu dependency
+
+#### 6.0.0 (19 Nov 2019)
+* Change: Remove `className` prop.
+
+#### 5.0.0 (19 Nov 2019)
+* Change: Add mandatory id for tabs so we can generate qa hook
+
 #### 4.2.3 (15 Nov 2019)
 * Fix: Pass `href` in `actions` from `Tr` component.
 * Fix: Defensive styling for links in Overflow menus inside the component.

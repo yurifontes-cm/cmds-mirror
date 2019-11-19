@@ -11,9 +11,8 @@ const closeSVGPath =
 export interface Props {
     appearance: 'error' | 'info' | 'caution' | 'success';
     children?: React.ReactNode | React.ReactNode[];
-    className?: string;
     heading?: string;
-    id?: string;
+    id: string;
     onClose?: () => void;
     toggleActive?: () => void;
 }
@@ -58,7 +57,7 @@ class Banner extends PureComponent<Props, {}> {
     }
 
     render() {
-        const {appearance, children, className, heading, id, onClose, toggleActive} = this.props;
+        const {appearance, children, heading, id, onClose, toggleActive} = this.props;
 
         const callBackFn = onClose || toggleActive;
 
@@ -67,8 +66,7 @@ class Banner extends PureComponent<Props, {}> {
                 'cmds-banner': true,
                 [`cmds-banner--${appearance}`]: appearance,
                 [`qa-banner--${id}`]: id
-            },
-            className
+            }
         );
 
         const iconAppearanceTypes: AppearanceDictionary = {

@@ -1,3 +1,6 @@
+#### 10.0.0 (18 Nov 2019)
+* Change: Remove `className` prop.
+
 #### 9.0.1 (14 Nov 2019)
 * Fix: select box arrow was not clickable
 

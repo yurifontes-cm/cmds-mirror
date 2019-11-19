@@ -106,6 +106,7 @@ class Tr extends PureComponent<Props> {
                                         isDestructiveAction={actionItem.isDestructiveAction}
                                         href={actionItem.href}
                                         onClick={actionItem.onClick}
+                                        id={actionItem.id}
                                     >
                                         {actionItem.name}
                                     </OverflowMenuItem>

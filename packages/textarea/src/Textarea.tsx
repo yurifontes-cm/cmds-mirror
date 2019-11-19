@@ -5,7 +5,6 @@ import {FormHint} from '@cmds/form-hint';
 import './Textarea.scss';
 
 interface Props {
-    className?: string;
     description?: string;
     errorBlock: boolean;
     errorMessage?: string;
@@ -82,7 +81,6 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
     render() {
         const {
             children,
-            className,
             description,
             errorBlock,
             errorMessage,
@@ -97,14 +95,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
         } = this.props;
 
         return (
-            <div
-                className={classNames(
-                    {
-                        'cmds-textarea-wrapper': true
-                    },
-                    className
-                )}
-            >
+            <div className="cmds-textarea-wrapper">
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,

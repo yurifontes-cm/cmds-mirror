@@ -69,6 +69,7 @@
 .cmds-banner__heading {
     font-size: rem($cmds-g-font-size-large);
     font-weight: $cmds-g-font-weight-semi-bold;
+    margin: 0; // defensive margin for Approvals banner in monolith: app/js/src/app/global/approvalsbanner/app.scss
 }
 
 .cmds-banner__text {

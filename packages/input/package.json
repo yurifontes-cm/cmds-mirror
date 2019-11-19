@@ -19,6 +19,7 @@
     "dist"
   ],
   "category": "forms",
+  "cmds:qahook": "qa-input-${id}",
   "cmds:status": "stable",
   "cmds:component": "input",
   "cmds:menuname": "Input",

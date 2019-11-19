@@ -77,7 +77,7 @@ class Toggle extends PureComponent<Props> {
                                 {...props}
                                 {...conditionalProps}
                             />
-                            <label className="cmds-toggle__label qa-toggle-label" htmlFor={id}>
+                            <label className={`cmds-toggle__label qa-toggle-label-${id}`} htmlFor={id}>
                                 <span className="cmds-toggle__text cmds-toggle__on">{inputStates.On}</span>
                                 <span className="cmds-toggle__text cmds-toggle__off">{inputStates.Off}</span>
                             </label>

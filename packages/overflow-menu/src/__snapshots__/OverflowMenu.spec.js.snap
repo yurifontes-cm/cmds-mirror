@@ -2,16 +2,16 @@
 
 exports[`OverflowMenu should match snapshot style 1`] = `
 <div
-  class="cmds-overflow-menu cmds-overflow-menu--bottom-left qa-overflow-menu-undefined"
-  id="overflow-menu-undefined"
+  class="cmds-overflow-menu cmds-overflow-menu--bottom-left qa-overflow-menu qa-overflow-menu-render"
+  id="overflow-menu-render"
 >
   <button
-    aria-controls="overflow-menu-undefined"
+    aria-controls="overflow-menu-render"
     aria-expanded="true"
     aria-haspopup="true"
     aria-live="polite"
-    class="cmds-button cmds-button--none cmds-button--icon-only qa-button-trigger-overflow-menu-undefined cmds-overflow-menu__trigger is-active"
-    id="trigger-overflow-menu-undefined"
+    class="cmds-button cmds-button--none cmds-button--icon-only qa-button-trigger-overflow-menu-render cmds-overflow-menu__trigger is-active"
+    id="trigger-overflow-menu-render"
   >
     <span
       class="cmds-button__inner"
@@ -41,7 +41,7 @@ exports[`OverflowMenu should match snapshot style 1`] = `
     class="cmds-overflow-menu__inner"
   >
     <ul
-      aria-labelledby="overflow-menu-undefined"
+      aria-labelledby="overflow-menu-render"
       class="cmds-overflow-menu__box"
       role="menu"
     >
@@ -50,7 +50,7 @@ exports[`OverflowMenu should match snapshot style 1`] = `
         role="none"
       >
         <a
-          class="cmds-overflow-menu__item-inner"
+          class="cmds-overflow-menu__item-inner qa-overflow-menu-render-item-undefined"
           role="menuitem"
           tabindex="-1"
         >
@@ -62,7 +62,7 @@ exports[`OverflowMenu should match snapshot style 1`] = `
         role="none"
       >
         <a
-          class="cmds-overflow-menu__item-inner"
+          class="cmds-overflow-menu__item-inner qa-overflow-menu-render-item-undefined"
           role="menuitem"
           tabindex="-1"
         >
@@ -74,7 +74,7 @@ exports[`OverflowMenu should match snapshot style 1`] = `
         role="none"
       >
         <a
-          class="cmds-overflow-menu__item-inner"
+          class="cmds-overflow-menu__item-inner qa-overflow-menu-render-item-undefined"
           role="menuitem"
           tabindex="-1"
         >
@@ -86,7 +86,7 @@ exports[`OverflowMenu should match snapshot style 1`] = `
         role="none"
       >
         <a
-          class="cmds-overflow-menu__item-inner"
+          class="cmds-overflow-menu__item-inner qa-overflow-menu-render-item-undefined"
           role="menuitem"
           tabindex="-1"
         >

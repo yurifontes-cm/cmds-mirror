@@ -2,10 +2,11 @@
 
 exports[`Tabs should render correctly 1`] = `
 <Tabs
+  id="render"
   label="Subscribers"
 >
   <div
-    className="cmds-tabs"
+    className="qa-tabs-render cmds-tabs"
   >
     <ul
       aria-label="Subscribers"
@@ -131,7 +132,7 @@ exports[`Tabs should render correctly 1`] = `
     >
       <div
         aria-labelledby="tab-name-active"
-        className="cmds-tabs__panel"
+        className="cmds-tabs__panel qa-tab-active"
         id="tab-active"
         role="tabpanel"
       >
