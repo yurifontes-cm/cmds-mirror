@@ -1,46 +1,50 @@
+#### 7.1.0 (20 Nov 2019)
+
+-   Add: Add new icon, `StepsIcon`.
+
 #### 7.0.0 (4 Nov 2019)
 
-* Change: Update viewbox of `SearchIcon`.
+-   Change: Update viewbox of `SearchIcon`.
 
 #### 6.0.0 (28 Oct 2019)
 
-* Change: Remove className property
+-   Change: Remove className property
 
 #### 5.3.0 (25 Oct 2019)
 
-* Add: `ListIcon`.
-* Add: `ThumbnailIcon`.
+-   Add: `ListIcon`.
+-   Add: `ThumbnailIcon`.
 
 #### 5.2.0 (23 Oct 2019)
 
-* Add: `StarIcon`.
+-   Add: `StarIcon`.
 
 #### 5.1.0 (21 Oct 2019)
 
-* Add: `OverflowIcon`.
+-   Add: `OverflowIcon`.
 
 #### 5.0.0 (18 Jan 2019)
 
-* Change: Rewrite component in Typescript with Type definitions.
+-   Change: Rewrite component in Typescript with Type definitions.
 
 #### 4.1.2 (14 Dec 2018)
 
-* Fix: SVG intercepts tab focus.
+-   Fix: SVG intercepts tab focus.
 
 #### 4.0.0
 
-* Added CautionIcon
-* Added InfoIcon
-* Updated CloseCircleIcon
+-   Added CautionIcon
+-   Added InfoIcon
+-   Updated CloseCircleIcon
 
 #### 3.1.0
 
-* Added download icon
+-   Added download icon
 
 #### 1.2.0
 
-* Icon now have base Icon component which is available to use
+-   Icon now have base Icon component which is available to use
 
 #### 1.0.3
 
-* 🎉 Initial Release
+-   🎉 Initial Release
