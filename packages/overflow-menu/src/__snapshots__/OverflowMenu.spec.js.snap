@@ -50,7 +50,7 @@ exports[`OverflowMenu should match snapshot style 1`] = `
         role="none"
       >
         <a
-          class="cmds-overflow-menu__item-inner"
+          class="cmds-overflow-menu__item-inner qa-overflow-menu-undefined-item-undefined"
           role="menuitem"
           tabindex="-1"
         >
@@ -62,7 +62,7 @@ exports[`OverflowMenu should match snapshot style 1`] = `
         role="none"
       >
         <a
-          class="cmds-overflow-menu__item-inner"
+          class="cmds-overflow-menu__item-inner qa-overflow-menu-undefined-item-undefined"
           role="menuitem"
           tabindex="-1"
         >
@@ -74,7 +74,7 @@ exports[`OverflowMenu should match snapshot style 1`] = `
         role="none"
       >
         <a
-          class="cmds-overflow-menu__item-inner"
+          class="cmds-overflow-menu__item-inner qa-overflow-menu-undefined-item-undefined"
           role="menuitem"
           tabindex="-1"
         >
@@ -86,7 +86,7 @@ exports[`OverflowMenu should match snapshot style 1`] = `
         role="none"
       >
         <a
-          class="cmds-overflow-menu__item-inner"
+          class="cmds-overflow-menu__item-inner qa-overflow-menu-undefined-item-undefined"
           role="menuitem"
           tabindex="-1"
         >

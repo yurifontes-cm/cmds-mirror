@@ -34,6 +34,6 @@ describe('Typeahead', () => {
             />
         );
 
-        expect(wrapper.find('.cmds-form-hint').length).toEqual(1);
-    });
+    //     expect(wrapper.find('.cmds-form-hint').length).toEqual(1);
+    // });
 });

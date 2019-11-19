@@ -1,3 +1,7 @@
+#### 3.0.0 (19 Nov 2019)
+* Change: enforce id's on overflow menu item, this is so we can generate qa-hooks. Parent will pass its id to each child so we can generate unique qa hooks for each item.
+* Change: we now allow a link with an onclick on the menu item.
+
 #### 2.2.1 (12 Nov 2019)
 * Fix: Prevent the ability to get an invalid id
 
