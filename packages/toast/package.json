@@ -19,6 +19,7 @@
     "dist"
   ],
   "category": "feedback-indicators",
+  "cmds:qahook": "qa-toast-${id}",
   "cmds:status": "stable",
   "cmds:component": "toast",
   "cmds:menuname": "Toast",

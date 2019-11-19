@@ -6,27 +6,28 @@ const traverse = require('@babel/traverse').default;
 
 const babelParser = require('@babel/parser');
 
-const stripTypescript = (code) => {
-    const transformed = babelParser.parse(code,{
-        sourceType: 'module',
-        plugins: ['typescript','jsx','classProperties']
-    });
+// const stripTypescript = (code) => {
+//     const transformed = babelParser.parse(code,{
+//         sourceType: 'module',
+//         plugins: ['typescript','jsx','classProperties']
+//     });
 
-    traverse(transformed,{
-        TSInterfaceDeclaration(pathname) {
-            pathname.remove();
-        },
-        TSTypeAliasDeclaration(pathname) {
-            pathname.remove();
-        },
-        TSTypeAnnotation(pathname) {
-            pathname.remove();
-        }
-    });
+//     traverse(transformed,{
+//         TSInterfaceDeclaration(pathname) {
+//             pathname.remove();
+//         },
+//         TSTypeAliasDeclaration(pathname) {
+//             pathname.remove();
+//         },
+//         TSTypeAnnotation(pathname) {
+//             pathname.remove();
+//         }
+//     });
 
-    return generate(transformed).code;
-}
+//     return generate(transformed).code;
+// }
 
+// eslint-disable-next-line max-statements
 const packages = fs.readdirSync('..').map(key => {
     console.log('Generating doc for:', key);
     // If not dir or if dir has no package.json, leave
@@ -48,8 +49,9 @@ const packages = fs.readdirSync('..').map(key => {
     const name = packageFile['cmds:component'] || key;
     const status = packageFile['cmds:status'] || status;
     const menuName = packageFile['cmds:menuname'] || name;
+    const qaHook = packageFile['cmds:qahook'] || '';
     const shortdesc = packageFile['cmds:shortdesc'];
-    const category = packageFile.category;
+    const {category} = packageFile;
     const imports = packageFile['cmds:imports'] ? (packageFile['cmds:imports'] || imports) : null;
     const childComponents = packageFile['cmds:childcomponents'] || null;
     const {version} = packageFile;
@@ -76,7 +78,7 @@ const packages = fs.readdirSync('..').map(key => {
 
         const gen = docGen.parse(code);
 
-        const isChildComponent = src.child ? true : false;
+        const isChildComponent = !!src.child;
 
         console.log('what is gen: ', gen);
 
@@ -93,7 +95,8 @@ const packages = fs.readdirSync('..').map(key => {
             changelog,
             changelogData,
             status,
-            version
+            version,
+            qaHook
         });
     });
 

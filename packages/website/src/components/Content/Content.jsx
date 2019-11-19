@@ -13,12 +13,12 @@ import {InstallationInstructions} from './InstallationInstructions';
 
 export const Content = ({data}) => {
 
-    const {folderName, imports, childComponents, version, status, name, shortdesc, props, description, changelog, changelogData} = data;
+    const {folderName, imports, childComponents, version, status, name, shortdesc, props, description, changelog, changelogData, qaHook} = data;
     const ComponentPreview = componentPreviewRegister[name];
     const ExampleMarkup = exampleRegister[name];
     const ComponentGuidelines = guidelinesRegister[name];
 
-    const hasChildComponents = Boolean(childComponents) && childComponents.length > 0 ? true : false;
+    const hasChildComponents = !!(Boolean(childComponents) && childComponents.length > 0);
 
     return (
         <React.Fragment>
@@ -95,6 +95,21 @@ export const Content = ({data}) => {
                             />
                         </Spacing>
                     </Tab>
+                    {qaHook !== '' && (
+                        <Tab id="Testing" title="Testing">
+                        <Spacing insideVerticalSize="medium">
+                            <div className="doc-changelog">
+                                <h2 className="cmds-heading-headline--large"
+                                    id="qahook-heading">
+                                    Testing instruction
+                                </h2>
+                                <Spacing insideVerticalSize="base">
+                                    Using the id, this component will output the following qa hook: {qaHook}
+                                </Spacing>
+                            </div>
+                        </Spacing>
+                    </Tab>
+                    )}
                     {Boolean(changelog) && (
                         <Tab id="changelog" title="Changelog">
                             <Spacing insideVerticalSize="medium">

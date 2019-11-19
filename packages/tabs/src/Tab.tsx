@@ -35,7 +35,7 @@ class Tab extends PureComponent<Props> {
         const {children, id, supplementaryText, title, ...props} = this.props;
 
         return (
-            <div aria-labelledby={`tab-name-${id}`} className="cmds-tabs__panel" id={`tab-${id}`} role="tabpanel" {...props}>
+            <div aria-labelledby={`tab-name-${id}`} className={`cmds-tabs__panel qa-tab-${id}`} id={`tab-${id}`} role="tabpanel" {...props}>
                 {children}
             </div>
         );

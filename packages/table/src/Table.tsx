@@ -7,6 +7,7 @@ interface Props {
     appearance?: 'data-table';
     children: React.ReactNode | React.ReactNode[];
     className?: string;
+    id: string;
 }
 
 class Table extends PureComponent<Props> {
@@ -25,13 +26,15 @@ class Table extends PureComponent<Props> {
         const {
             appearance,
             children,
-            className
+            className,
+            id
         } = this.props;
 
         const classList = classNames(
             {
                 'cmds-table': true,
                 [`cmds-table--${appearance}`]: appearance,
+                [`qa-table-${id}`]: true,
             },
             className
         );

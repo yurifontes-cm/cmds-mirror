@@ -108,6 +108,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
 
     update = (color: number[]) => {
         const {onChange} = this.props;
+
         // when we get the hsv, lets save input value
         this.setState({
             color,
@@ -157,7 +158,7 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
         const displayColor = initLoading ? defaultColor : inputValue;
 
         return (
-            <div className="colorpicker-wrapper">
+            <div className={`colorpicker-wrapper qa-colorpicker-${id}`}>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
