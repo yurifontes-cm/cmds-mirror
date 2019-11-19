@@ -1,6 +1,6 @@
 {
   "name": "@cmds/modal",
-  "version": "11.2.2",
+  "version": "12.0.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -20,6 +20,7 @@
   ],
   "category": "overlays",
   "cmds:status": "stable",
+  "cmds:qahook": "qa-modal-${id}",
   "cmds:component": "modal",
   "cmds:menuname": "Modal",
   "cmds:shortdesc": "A secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.",

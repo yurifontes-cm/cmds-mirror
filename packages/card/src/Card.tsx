@@ -162,6 +162,7 @@ class Card extends PureComponent<CardProps> {
                                             isDestructiveAction={actionItem.isDestructiveAction}
                                             href={actionItem.href}
                                             onClick={actionItem.onClick}
+                                            id={actionItem.id}
                                         >
                                             {actionItem.name}
                                         </OverflowMenuItem>

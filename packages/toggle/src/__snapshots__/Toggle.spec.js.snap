@@ -24,7 +24,7 @@ exports[`Toggle should render the Toggle 1`] = `
           type="checkbox"
         />
         <label
-          className="cmds-toggle__label qa-toggle-label"
+          className="cmds-toggle__label qa-toggle-label-yep"
           htmlFor="yep"
         >
           <span

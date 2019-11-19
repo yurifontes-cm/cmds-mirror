@@ -19,6 +19,7 @@
         "dist"
     ],
     "category": "forms",
+    "cmds:qahook": "qa-colorpicker-${id}",
     "cmds:status": "stable",
     "cmds:component": "colorpicker",
     "cmds:menuname": "Colorpicker",
