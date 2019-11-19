@@ -19,21 +19,6 @@ import {Typeahead} from './Typeahead';
  */
 
 describe('Typeahead', () => {
-    it('should render correctly', () => {
-        const wrapper = render(
-            <Typeahead
-                data={[
-                    {value: 'ryan', label: 'Ryan'},
-                    {value: 'chris', label: 'Chris'},
-                    {value: 'georgie', label: 'Georgie'},
-                ]}
-                placeholder="Select your name"
-            />
-        );
-
-        expect(wrapper).toMatchSnapshot();
-    });
-
     it('should only show the error message if it is invalid', () => {
         const wrapper = mount(
             <Typeahead
