@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {ReactElement} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {Spacing} from '@cmds/spacing';
@@ -19,11 +19,12 @@ interface StepsProps {
  */
 
 const Steps = (props: StepsProps) => {
-    const {step, title, children} = props;
+    const {step, status, title, children} = props;
 
-    const stepIcon = (status) => {
+    const stepIcon = (status: string, step: number) => {
         if (status === 'completed') {
-            <TickIcon isActive={true} size="28" />;
+            return <TickIcon isActive={true} size="28" />;
+        } else if (status === 'active') {
         }
     };
 
@@ -45,7 +46,7 @@ const Steps = (props: StepsProps) => {
 // };
 
 // Steps.defaultProps = {
-//     someProp: 'yep',
+//     status: 'inactive',
 // };
 
 export {Steps};
