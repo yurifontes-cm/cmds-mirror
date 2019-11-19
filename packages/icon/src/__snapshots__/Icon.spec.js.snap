@@ -559,6 +559,18 @@ exports[`Icon should render StarIcon 1`] = `
 </StarIcon>
 `;
 
+exports[`Icon should render StepsIcon 1`] = `
+<StepsIcon
+  step={2}
+>
+  <div
+    className="cmds-icon-step cmds-icon cmds-icon--size-28"
+  >
+    2
+  </div>
+</StepsIcon>
+`;
+
 exports[`Icon should render TickIcon 1`] = `
 <TickIcon
   color="red"
