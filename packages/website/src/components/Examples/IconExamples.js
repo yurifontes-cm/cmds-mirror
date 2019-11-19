@@ -25,6 +25,47 @@ import {
     ThumbnailIcon,
 } from '@cmds/icon';
 
+class StepsIconDoc extends PureComponent {
+    render() {
+        return (
+            <React.Fragment>
+                <Spacing insideVerticalSize="base">
+                    <Spacing childrenSize="base">
+                        <h3 className="doc-h3">Steps icon</h3>
+                        <p>Indicates the step number with inactive status.</p>
+                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h cmds-grid--v-center">
+                            <div className="cmds-grid__item">
+                                <div style={{color: '#70a438', display: 'flex'}}>
+                                    <StepsIcon step={1} active={true} />
+                                </div>
+                            </div>
+                            <div className="cmds-grid__item">
+                                <div style={{color: '#70a438', display: 'flex'}}>
+                                    <StepsIcon step={2} />
+                                </div>
+                            </div>
+                        </div>
+                        <CodeBlock>
+                            {`import React from 'react';
+import {Button} from '@cmds/button';
+import {StepsIcon} from '@cmds/icon';
+
+<div>
+    <div style={{color: '#70a438'}}>
+        <div>
+            <StepsIcon step={1} active={true} />
+            <StepsIcon step={2} />
+        </div>
+    </div>
+</div>`}
+                        </CodeBlock>
+                    </Spacing>
+                </Spacing>
+            </React.Fragment>
+        );
+    }
+}
+
 class TickIconDoc extends PureComponent {
     constructor() {
         super();
@@ -298,31 +339,6 @@ const IconVarieties = () => (
                         <Td verticalAlign="middle">Control to zoom out.</Td>
                     </tr>
                 </tbody>
-                <tbody>
-                    <tr>
-                        <Th scope="rowgroup" className="c-props-table__group-heading" colspan="3" textAlign="left">
-                            Steps
-                        </Th>
-                    </tr>
-                    <tr>
-                        <Td verticalAlign="middle">
-                            <StepsIcon step={1} status={active} />
-                        </Td>
-                        <Td verticalAlign="middle">
-                            <code className="c-props__name">StepsIcon</code>
-                        </Td>
-                        <Td verticalAlign="middle">Indicates the step number with active status.</Td>
-                    </tr>
-                    <tr>
-                        <Td verticalAlign="middle">
-                            <StepsIcon step={2} />
-                        </Td>
-                        <Td verticalAlign="middle">
-                            <code className="c-props__name">StepsIcon</code>
-                        </Td>
-                        <Td verticalAlign="middle">Indicates the step number with inactive status.</Td>
-                    </tr>
-                </tbody>
             </Table>
             <CodeBlock>
                 {`import React from 'react';
@@ -420,6 +436,7 @@ const IconExamples = () => (
         <IconVarieties />
         <IconSizing />
         <TickIconDoc />
+        <StepsIconDoc />
     </React.Fragment>
 );
 

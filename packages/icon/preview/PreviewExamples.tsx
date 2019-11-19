@@ -618,7 +618,7 @@ const examples = [
                 <div>
                     <div style={sizeStyle}>28 (active)</div>
                     <div>
-                        <StepsIcon step={2} status={true} />
+                        <StepsIcon step={2} active={true} />
                     </div>
                 </div>
             </div>
