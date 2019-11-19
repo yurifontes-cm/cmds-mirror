@@ -16,6 +16,7 @@ import {
     ResetIcon,
     SearchIcon,
     StarIcon,
+    StepsIcon,
     TickIcon,
 } from './index';
 
@@ -108,6 +109,12 @@ describe('Icon', () => {
 
     it('should render StarIcon', () => {
         const wrapper = mount(<StarIcon size="16" />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
+    it('should render StepsIcon', () => {
+        const wrapper = mount(<StepsIcon step={2} />);
 
         expect(wrapper).toMatchSnapshot();
     });

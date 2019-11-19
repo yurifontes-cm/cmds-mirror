@@ -17,8 +17,9 @@ import {
     ResetIcon,
     SearchIcon,
     StarIcon,
+    StepsIcon,
     TickIcon,
-    ThumbnailIcon
+    ThumbnailIcon,
 } from '../src';
 
 import {Button} from '@cmds/button';
@@ -30,11 +31,11 @@ const iconContainerStyle = {display: 'flex', justifyContent: 'space-between', ma
 type RenderProps = {
     isActive: boolean;
     toggleActive: () => void;
-}
+};
 
 type State = {
     isActive: boolean;
-}
+};
 interface Props {
     children: (args: RenderProps) => JSX.Element;
 }
@@ -43,12 +44,12 @@ class TickContainer extends React.PureComponent<Props, State> {
     constructor(props) {
         super(props);
         this.state = {
-            isActive: false
+            isActive: false,
         };
     }
 
     toggleActive = () => {
-        this.setState(state => ({isActive: !state.isActive}));
+        this.setState((state) => ({isActive: !state.isActive}));
     };
 
     render() {
@@ -56,7 +57,7 @@ class TickContainer extends React.PureComponent<Props, State> {
 
         return render({
             isActive: this.state.isActive,
-            toggleActive: this.toggleActive
+            toggleActive: this.toggleActive,
         });
     }
 }
@@ -64,7 +65,7 @@ class TickContainer extends React.PureComponent<Props, State> {
 const examples = [
     {
         name: 'Tick Icon',
-        component: () => <TickIcon isActive={true} size="32" />
+        component: () => <TickIcon isActive={true} size="32" />,
     },
     {
         name: 'Tick Icon interactive',
@@ -84,7 +85,7 @@ const examples = [
                     </div>
                 )}
             </TickContainer>
-        )
+        ),
     },
     {
         name: 'Search icon',
@@ -121,7 +122,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Reset icon',
@@ -158,7 +159,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Remove Icon',
@@ -195,7 +196,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Info Icon',
@@ -232,7 +233,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Add Icon',
@@ -269,7 +270,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Caution Icon',
@@ -306,7 +307,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Download Icon',
@@ -343,7 +344,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Arrow Down Icon',
@@ -380,7 +381,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Close circle icon',
@@ -417,7 +418,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Arrow right icon',
@@ -454,7 +455,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Close icon',
@@ -491,7 +492,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Caret icon',
@@ -528,7 +529,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Overflow icon',
@@ -565,7 +566,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Star icon',
@@ -602,7 +603,26 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
+    },
+    {
+        name: 'Steps icon',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>28 - default (inactive)</div>
+                    <div>
+                        <StepsIcon step={1} />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>28 (active)</div>
+                    <div>
+                        <StepsIcon step={2} status={true} />
+                    </div>
+                </div>
+            </div>
+        ),
     },
     {
         name: 'List icon',
@@ -639,7 +659,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Thumbnail icon',
@@ -676,7 +696,7 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
+        ),
     },
     {
         name: 'Check Icon',
@@ -689,8 +709,8 @@ const examples = [
                     </div>
                 </div>
             </div>
-        )
-    }
+        ),
+    },
 ];
 
 export {examples};
