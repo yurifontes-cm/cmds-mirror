@@ -147,7 +147,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             {
                 'cmds-overflow-menu': true,
                 [`cmds-overflow-menu--${position}`]: position,
-                [`qa-${prependedId}`]: true
+                [`qa-overflow-menu qa-${prependedId}`]: true
             }
         );
 
