@@ -3,17 +3,17 @@ import classNames from 'classnames';
 import {BaseIconProps} from '../Icon';
 
 interface Props extends BaseIconProps {
-    active?: boolean;
+    isActive?: boolean;
     step: number;
 }
 
 class StepsIcon extends PureComponent<Props, {}> {
     render() {
-        const {step, active} = this.props;
+        const {step, isActive} = this.props;
 
         const classes = classNames(
             {
-                'cmds-icon-step--active': active,
+                'cmds-icon-step--active': isActive,
             },
             'cmds-icon-step cmds-icon cmds-icon--size-28'
         );
