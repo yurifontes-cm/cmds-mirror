@@ -2,7 +2,7 @@ import React, {ReactElement} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {Spacing} from '@cmds/spacing';
-import {TickIcon} from '@cmds/icon';
+import {TickIcon, StepsIcon} from '@cmds/icon';
 import './Steps.scss';
 
 interface StepsProps {
@@ -19,13 +19,16 @@ interface StepsProps {
  */
 
 const Steps = (props: StepsProps) => {
-    const {step, status, title, children} = props;
+    const {step, status = 'inactive', title, children} = props;
 
     const stepIcon = (status: string, step: number) => {
         if (status === 'completed') {
             return <TickIcon isActive={true} size="28" />;
         } else if (status === 'active') {
+            return <StepsIcon step={step} active={true} />;
         }
+
+        return <StepsIcon step={step} />;
     };
 
     return (
