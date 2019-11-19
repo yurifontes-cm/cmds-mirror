@@ -6,7 +6,6 @@ import './Table.scss';
 interface Props {
     appearance?: 'data-table';
     children: React.ReactNode | React.ReactNode[];
-    className?: string;
     id: string;
 }
 
@@ -26,7 +25,6 @@ class Table extends PureComponent<Props> {
         const {
             appearance,
             children,
-            className,
             id
         } = this.props;
 
@@ -35,8 +33,7 @@ class Table extends PureComponent<Props> {
                 'cmds-table': true,
                 [`cmds-table--${appearance}`]: appearance,
                 [`qa-table-${id}`]: true,
-            },
-            className
+            }
         );
 
         return <table className={classList}>{children}</table>;
