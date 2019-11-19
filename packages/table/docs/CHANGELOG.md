@@ -1,3 +1,6 @@
+#### 7.0.0 (19 Nov 2019)
+* Change: Update overflow menu dependency
+
 #### 6.0.0 (19 Nov 2019)
 * Change: Remove `className` prop.
 
