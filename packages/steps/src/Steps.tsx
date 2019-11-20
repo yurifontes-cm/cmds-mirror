@@ -13,7 +13,7 @@ interface StepsProps {
 }
 
 /**
- * Steps component adds the counter (1, 2, 3 etc) beside each section.
+ * Steps component adds the counter beside each section.
  * The style of the counter will be different depending on its status.
  * Also the counter will be ticked when it has the completed status.
  */
@@ -35,9 +35,11 @@ const Steps = (props: StepsProps) => {
         <section className="cmds-steps">
             <div className="cmds-steps__step">{stepIcon(status, step)}</div>
             <div className="cmds-steps__content">
-                <Spacing outsideSize="medium">
-                    <h1 className="cmds-steps__title">{title}</h1>
-                </Spacing>
+                {title && (
+                    <Spacing outsideSize="medium">
+                        <h1 className="cmds-steps__title">{title}</h1>
+                    </Spacing>
+                )}
                 <Spacing outsideSize="x-large">{children}</Spacing>
             </div>
         </section>

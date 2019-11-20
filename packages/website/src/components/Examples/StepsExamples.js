@@ -1,5 +1,5 @@
 import React from 'react';
-import { Steps } from '@cmds/steps';
+import {Steps} from '@cmds/steps';
 import {Spacing} from '@cmds/spacing';
 import {CodeBlock} from '~components/CodeBlock';
 
@@ -9,10 +9,8 @@ const StepsExamples = () => (
             <Steps />
             <p className="doc-small-text">Default example</p>
         </Spacing>
-        <CodeBlock>
-            {`<Steps />`}
-        </CodeBlock>
+        <CodeBlock>{`<Steps />`}</CodeBlock>
     </React.Fragment>
 );
 
-export { StepsExamples };
+export {StepsExamples};
