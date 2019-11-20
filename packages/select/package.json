@@ -1,6 +1,6 @@
 {
   "name": "@cmds/select",
-  "version": "9.0.0",
+  "version": "10.0.0",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -19,6 +19,7 @@
     "dist"
   ],
   "category": "forms",
+  "cmds:qahook": "qa-select-${id}",
   "cmds:status": "stable",
   "cmds:component": "select",
   "cmds:menuname": "Select",

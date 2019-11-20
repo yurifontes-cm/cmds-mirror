@@ -67,7 +67,7 @@ class OverflowMenu extends PureComponent<Props, State> {
          */
         children: PropTypes.node.isRequired,
         /**
-         * A unique identifier for the component.
+         * A unique identifier for the component. Important to be unique so that only one menu can be open at a time on a single page.
          */
         id: PropTypes.string.isRequired,
         /**
@@ -147,7 +147,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             {
                 'cmds-overflow-menu': true,
                 [`cmds-overflow-menu--${position}`]: position,
-                [`qa-${prependedId}`]: true
+                [`qa-overflow-menu qa-${prependedId}`]: true
             }
         );
 
@@ -169,21 +169,22 @@ class OverflowMenu extends PureComponent<Props, State> {
                 >
                     <OverflowIcon size="16" />
                 </Button>
+                {isActive && (
                 <div className="cmds-overflow-menu__inner" style={overflowMenuOffsetStyle}>
-                    {isActive && (
-                        <ul
-                            aria-labelledby={prependedId}
-                            className="cmds-overflow-menu__box"
-                            role="menu"
-                        >
-                            {React.Children.toArray(children).map((overflowItem: any, index: number) => {
-                                return React.cloneElement(overflowItem, {
-                                    onClose: this.closeMenu,
-                                });
-                            })}
-                        </ul>
-                    )}
+                    <ul
+                        aria-labelledby={prependedId}
+                        className="cmds-overflow-menu__box"
+                        role="menu"
+                    >
+                        {React.Children.toArray(children).map((overflowItem: any, index: number) => {
+                            return React.cloneElement(overflowItem, {
+                                onClose: this.closeMenu,
+                                parentId: prependId(id),
+                            });
+                        })}
+                    </ul>
                 </div>
+                )}
             </div>
         );
     }

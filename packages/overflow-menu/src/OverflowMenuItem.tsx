@@ -12,9 +12,17 @@ interface Props {
      */
     className?: string;
     /**
-     * Child elements.
+     * A `href` value for the location the component links to.
      */
     href?: string;
+    /**
+     * Used to generate qa-hook (passed by the parent component)
+     */
+    parentId?: string;
+    /**
+     * Used to generate qa-hook
+     */
+    id: string;
     /**
      * Signals if the action is a destructive action and should be highlighted.
      */
@@ -41,10 +49,11 @@ class OverflowMenuItem extends PureComponent<Props> {
     render = () => {
         const {
             children,
-            className,
             href,
             isDestructiveAction,
             onClick,
+            parentId,
+            id,
         } = this.props;
 
         const Tag = onClick ? 'button' : 'a';
@@ -62,8 +71,8 @@ class OverflowMenuItem extends PureComponent<Props> {
                 role="none"
             >
                 <Tag
-                    className="cmds-overflow-menu__item-inner"
-                    href={href && !onClick ? href : undefined}
+                    className={`cmds-overflow-menu__item-inner qa-${parentId}-item-${id}`}
+                    href={href && href !== '#' ? href : undefined}
                     onClick={this.handleClick}
                     role="menuitem"
                     tabIndex={-1}

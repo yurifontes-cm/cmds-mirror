@@ -425,6 +425,32 @@ const CardLoadingState = () => (
     />
 );
 
+const CardLinksOverflowMenu = () => (
+    <Card
+        id="seventh"
+        title="Can I please have a hot dog?"
+        actions={[
+            {
+                id: "duplicate",
+                name: "Duplicate",
+                href: "https://cmds.campmon.com/"
+            },
+            {
+                id: "duplicate-campaign",
+                name: "Duplicate",
+                href: "https://cmds.campmon.com/"
+            },
+            {
+                id: "delete-campaign",
+                name: "Delete",
+                href: "https://cmds.campmon.com/"
+            }
+        ]}
+        thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+        href="https://cmds.campmon.com/"
+    />
+);
+
 const CardNoThumbnail = () => (
     <Card
         id="fifth"
@@ -800,6 +826,11 @@ const examples = [
         name: 'Loading state',
         category: 'Card',
         component: CardLoadingState
+    },
+    {
+        name: 'Links or href for Overflow menu',
+        category: 'Card',
+        component: CardLinksOverflowMenu
     },
     {
         name: 'CSS grid',

@@ -1,6 +1,6 @@
 {
   "name": "@cmds/table",
-  "version": "4.2.0",
+  "version": "7.0.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -19,12 +19,14 @@
     "dist"
   ],
   "category": "structure",
+  "cmds:qahook": "qa-table-${id}",
   "cmds:status": "stable",
   "cmds:component": "table",
   "cmds:menuname": "Table",
-  "cmds:shortdesc": "A component that is used for displaying tabular data. Used in conjunction with the Th and Td components.",
-  "cmds:imports": "Table, Th, Td",
+  "cmds:shortdesc": "A component that is used for displaying tabular data. Used in conjunction with the Tr, Th and Td components.",
+  "cmds:imports": "Table, Tr, Th, Td",
   "cmds:childcomponents": [
+    "tr",
     "th",
     "td"
   ],
@@ -44,7 +46,7 @@
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.8",
     "@cmds/icon": "5.2.0",
-    "@cmds/overflow-menu": "^2.2.1",
+    "@cmds/overflow-menu": "^3.0.1",
     "cross-env": "^5.2.0"
   }
 }

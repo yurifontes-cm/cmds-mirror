@@ -15,5 +15,6 @@ export {RemoveIcon} from './RemoveIcon';
 export {ResetIcon} from './ResetIcon';
 export {SearchIcon} from './SearchIcon';
 export {StarIcon} from './StarIcon';
+export {StepsIcon} from './StepsIcon';
 export {ThumbnailIcon} from './ThumbnailIcon';
 export {TickIcon} from './TickIcon';

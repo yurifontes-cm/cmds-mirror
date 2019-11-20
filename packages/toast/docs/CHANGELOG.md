@@ -1,3 +1,7 @@
+#### 5.0.0 (19 Nov 2019)
+
+* Change: make id mandatory to generate qa hook
+
 #### 4.0.0 (28 Oct 2019)
 
 * Change: Remove className property

@@ -21,14 +21,14 @@ describe('Lozenge', () => {
         expect(wrapper.find('.qa-test-lozenge').length).toEqual(1);
     });
 
-    it('should have an extensible className', () => {
+    it('should render dark appearance', () => {
         const wrapper = shallow(
-            <Lozenge className="bob">
+            <Lozenge appearance="dark">
                 Yo
             </Lozenge>
         );
 
-        expect(wrapper.find('.bob').length).toEqual(1);
+        expect(wrapper.find('.cmds-lozenge--dark').length).toEqual(1);
     });
 });
 

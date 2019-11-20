@@ -67,6 +67,7 @@
 
 .cmds-select__icon {
     color: $cmds-g-color-grey-700;
+    pointer-events: none;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);

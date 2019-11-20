@@ -1,3 +1,15 @@
+## [2.1.2] - 2019-11-19
+
+### 🐛 Bug Fix
+
+-   Fix versioning issue.
+
+## [2.1.1] - 2019-11-18
+
+### 🐛 Bug Fix
+
+-   Fix correctly updating the input field when selecting color from the colorpicker palette for the first render.
+
 ## [2.1.0] - 2019-11-08
 
 ### 💅 Enhancement

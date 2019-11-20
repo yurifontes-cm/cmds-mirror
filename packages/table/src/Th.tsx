@@ -29,7 +29,7 @@ class Th extends PureComponent<Props> {
          */
         verticalAlign: PropTypes.string,
         /**
-         * A fixed width for the table cell.
+         * A fixed width for the table cell. Will apply to all cells in that column.
          */
         width: PropTypes.string
     };

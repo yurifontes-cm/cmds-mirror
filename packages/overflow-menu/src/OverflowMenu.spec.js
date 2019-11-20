@@ -5,7 +5,7 @@ import {OverflowMenu, OverflowMenuItem} from './';
 describe('OverflowMenu', () => {
     it('should match snapshot style', () => {
         const wrapper = render(
-            <OverflowMenu isActive={true}>
+            <OverflowMenu id="render" isActive={true}>
                 <OverflowMenuItem>Duplicate</OverflowMenuItem>
                 <OverflowMenuItem>Move</OverflowMenuItem>
                 <OverflowMenuItem>Hide me</OverflowMenuItem>
@@ -37,7 +37,7 @@ describe('OverflowMenu', () => {
     it('should toggle the menu on/off when clicking one of the menu items', () => {
         const wrapper = mount(
             <div>
-                <OverflowMenu>
+                <OverflowMenu id="menu">
                     <OverflowMenuItem>Do Stuff</OverflowMenuItem>
                 </OverflowMenu>
             </div>
@@ -57,7 +57,7 @@ describe('OverflowMenu', () => {
     it('should render item as anchor if onClick is provided', () => {
         const wrapper = mount(
             <div>
-                <OverflowMenu>
+                <OverflowMenu id="onclick">
                     <OverflowMenuItem href="https://cmds.campmon.com/">Do Stuff</OverflowMenuItem>
                 </OverflowMenu>
             </div>
@@ -73,7 +73,7 @@ describe('OverflowMenu', () => {
     it('should render item as button if onClick is provided', () => {
         const wrapper = mount(
             <div>
-                <OverflowMenu>
+                <OverflowMenu id="renderbutton">
                     <OverflowMenuItem onClick={() => {console.log('hello')}}>Do Stuff</OverflowMenuItem>
                 </OverflowMenu>
             </div>
@@ -89,7 +89,7 @@ describe('OverflowMenu', () => {
     it('should render item as button if both onClick and href provided', () => {
         const wrapper = mount(
             <div>
-                <OverflowMenu>
+                <OverflowMenu id="href">
                     <OverflowMenuItem href="https://cmds.campmon.com/" onClick={() => {console.log('hello')}}>Do Stuff</OverflowMenuItem>
                 </OverflowMenu>
             </div>
@@ -106,7 +106,7 @@ describe('OverflowMenu', () => {
         const wrapper = mount(
             <div>
                 <div id="outside" />
-                <OverflowMenu>
+                <OverflowMenu id="triggered">
                     <OverflowMenuItem>Do Stuff</OverflowMenuItem>
                 </OverflowMenu>
             </div>

@@ -32,7 +32,9 @@ const OverflowMenuExamples = () => (
             </div>
         </div>
         <CodeBlock>
-{`<OverflowMenu id="campaigns" position="bottom-right">
+{`/* Both menus need to have a unique ID so that only one menu can be open at a time */
+
+<OverflowMenu id="campaigns" position="bottom-right">
     <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
     <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
     <OverflowMenuItem

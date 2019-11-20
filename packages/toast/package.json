@@ -1,6 +1,6 @@
 {
   "name": "@cmds/toast",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -19,6 +19,7 @@
     "dist"
   ],
   "category": "feedback-indicators",
+  "cmds:qahook": "qa-toast-${id}",
   "cmds:status": "stable",
   "cmds:component": "toast",
   "cmds:menuname": "Toast",

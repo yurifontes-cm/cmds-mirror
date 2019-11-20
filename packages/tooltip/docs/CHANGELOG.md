@@ -1,3 +1,6 @@
+#### 4.0.0 (19 Nov 2019)
+* Change: Remove `className` prop.
+
 #### 3.1.0 (2 Oct 2019)
 * Add: `offsetArrow` property to offset arrow when needed.
 * Add: `offset` support for `left-middle` and `right-middle` positions.

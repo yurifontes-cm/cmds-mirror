@@ -8,6 +8,7 @@ interface ChoiceProps {
     appearance: 'none' | 'list' | 'panel' | 'compact-panel';
     checked?: boolean;
     disabled?: boolean;
+    defaultChecked?: boolean;
     heading?: string;
     hideLabel?: boolean;
     id: string;

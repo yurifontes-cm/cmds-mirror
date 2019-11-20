@@ -1,6 +1,6 @@
 {
   "name": "@cmds/textarea",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -19,6 +19,7 @@
     "dist"
   ],
   "category": "forms",
+  "cmds:qahook": "qa-textarea-${id}",
   "cmds:status": "stable",
   "cmds:component": "textarea",
   "cmds:menuname": "Textarea",

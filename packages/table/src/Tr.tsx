@@ -4,9 +4,10 @@ import React, {PureComponent} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 
 interface RowActionsData {
+    href?: string;
     id: string;
     name: string;
-    onClick: () => void;
+    onClick?: () => void;
     isDestructiveAction?: boolean;
 }
 
@@ -24,6 +25,10 @@ class Tr extends PureComponent<Props> {
          */
         actions: PropTypes.shape({
             /**
+             * A `href` value for the location the component links to.
+             */
+            href: PropTypes.string,
+            /**
              * A unique identifier for the action.
              */
             id: PropTypes.string.isRequired,
@@ -34,7 +39,7 @@ class Tr extends PureComponent<Props> {
             /**
              * A function that calls when clicked.
              */
-            onClick: PropTypes.func.isRequired,
+            onClick: PropTypes.func,
             /**
              * Signals if the action is a destructive action and should be highlighted.
              */
@@ -60,7 +65,9 @@ class Tr extends PureComponent<Props> {
         return (
             <tr className="cmds-tr">
                 {React.Children.toArray(children).map((tableCell: any, index: number) => {
-                    const {children, hasSubtleLink, textAlign, verticalAlign} = tableCell.props;
+                    const {hasSubtleLink, textAlign, verticalAlign} = tableCell.props;
+
+                    const cellContent = tableCell.props.children;
 
                     const classList = classNames(
                         {
@@ -74,16 +81,17 @@ class Tr extends PureComponent<Props> {
                     if (href && index === 0) {
                         return (
                             <td className={classList}>
-                                <a href={href}>{children}</a>
-                            </td>
-                        )
-                    } else {
-                        return (
-                            <td className={classList}>
-                                {children}
+                                <a href={href}>{cellContent}</a>
                             </td>
                         )
                     }
+
+                    return (
+                        <td className={classList}>
+                            {cellContent}
+                        </td>
+                    )
+
                 })}
                 {actions && (
                     <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle">
@@ -96,7 +104,9 @@ class Tr extends PureComponent<Props> {
                                     <OverflowMenuItem
                                         key={`${id}-menu-item-${index}`}
                                         isDestructiveAction={actionItem.isDestructiveAction}
+                                        href={actionItem.href}
                                         onClick={actionItem.onClick}
+                                        id={actionItem.id}
                                     >
                                         {actionItem.name}
                                     </OverflowMenuItem>

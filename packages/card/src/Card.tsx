@@ -9,7 +9,8 @@ import './Card.scss';
 interface CardActionsData {
     id: string;
     name: string;
-    onClick: () => void;
+    href?: string;
+    onClick?: () => void;
     isDestructiveAction?: boolean;
 }
 
@@ -40,9 +41,13 @@ class Card extends PureComponent<CardProps> {
              */
             name: PropTypes.string.isRequired,
             /**
+             * A `href` value for the location the action links to.
+             */
+            href: PropTypes.string,
+            /**
              * A function that calls when clicked.
              */
-            onClick: PropTypes.func.isRequired,
+            onClick: PropTypes.func,
             /**
              * Signals if the action is a destructive action and should be highlighted.
              */
@@ -155,7 +160,9 @@ class Card extends PureComponent<CardProps> {
                                         <OverflowMenuItem
                                             key={`${id}-menu-item-${index}`}
                                             isDestructiveAction={actionItem.isDestructiveAction}
+                                            href={actionItem.href}
                                             onClick={actionItem.onClick}
+                                            id={actionItem.id}
                                         >
                                             {actionItem.name}
                                         </OverflowMenuItem>
