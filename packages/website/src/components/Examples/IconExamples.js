@@ -36,7 +36,7 @@ class StepsIconDoc extends PureComponent {
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h cmds-grid--v-center">
                             <div className="cmds-grid__item">
                                 <div style={{color: '#70a438', display: 'flex'}}>
-                                    <StepsIcon step={1} active={true} />
+                                    <StepsIcon step={1} isActive={true} />
                                 </div>
                             </div>
                             <div className="cmds-grid__item">
@@ -53,7 +53,7 @@ import {StepsIcon} from '@cmds/icon';
 <div>
     <div style={{color: '#70a438'}}>
         <div>
-            <StepsIcon step={1} active={true} />
+            <StepsIcon step={1} isActive={true} />
             <StepsIcon step={2} />
         </div>
     </div>
