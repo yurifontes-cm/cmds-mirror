@@ -7,7 +7,6 @@ import {Spinner} from '@cmds/spinner';
 export interface Props {
     appearance: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'none';
     ariaLabel?: string;
-    className?: string;
     children?: React.ReactNode | React.ReactNode[];
     href?: string;
     iconTitle?: string;
@@ -61,7 +60,8 @@ class Button extends PureComponent<Props, {}> {
         appearance: 'primary',
         isDisabled: false,
         isIconOnly: false,
-        isLoading: false
+        isLoading: false,
+        type: 'button',
     };
     /* eslint-disable-next-line complexity */
     render() {
@@ -69,7 +69,6 @@ class Button extends PureComponent<Props, {}> {
             appearance,
             ariaLabel,
             children,
-            className,
             href,
             id,
             iconTitle,
@@ -95,8 +94,7 @@ class Button extends PureComponent<Props, {}> {
                 'cmds-button--none': isIconOnly,
                 'cmds-button--icon-only': isIconOnly,
                 [`qa-button-${id}`]: id
-            },
-            className
+            }
         );
 
         const childrenArray = React.Children.toArray(this.props.children);

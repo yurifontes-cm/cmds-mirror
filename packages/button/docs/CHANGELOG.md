@@ -1,3 +1,7 @@
+#### 9.0.0 (19 Nov 2019)
+* Change: remove className prop from button
+* Change: the default behaviour of the button component now sets type to 'button'
+
 #### 8.0.0 (12 Nov 2019)
 * Change: Adjust border-radius of Button.
 
