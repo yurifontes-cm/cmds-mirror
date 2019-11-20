@@ -55,7 +55,7 @@ const CardPreview = () => (
                             id: "share-dango",
                             name: "Share dango",
                             onClick: () => {
-                                console.log("you clicked share dangp");
+                                console.log("you clicked share dango");
                             }
                         },
                         {

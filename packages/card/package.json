@@ -23,6 +23,10 @@
     "cmds:component": "card",
     "cmds:menuname": "Card",
     "cmds:shortdesc": "A Card is a flexible container for a collection of actionable items.",
+    "cmds:imports": "Card, CardThumbnailIcon",
+    "cmds:childcomponents": [
+        "card-thumbnail-icon"
+    ],
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",

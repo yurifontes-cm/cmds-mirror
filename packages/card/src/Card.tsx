@@ -22,6 +22,7 @@ interface CardProps {
     id: string;
     isLoading?: boolean;
     subtitle?: string;
+    thumbnailSlot?: React.ReactNode | React.ReactNode[];
     thumbnailUrl?: string;
     title: React.ReactNode | React.ReactNode[];
 }
@@ -78,6 +79,10 @@ class Card extends PureComponent<CardProps> {
          */
         subtitle: PropTypes.string,
         /**
+         * A thumbnail image for the component, e.g. as an `img` tag or a component importing an SVG. Will override `thumbnailUrl`.
+         */
+        thumbnailSlot: PropTypes.node,
+        /**
          * A thumbnail image URL for the component.
          */
         thumbnailUrl: PropTypes.string,
@@ -96,15 +101,18 @@ class Card extends PureComponent<CardProps> {
             id,
             isLoading,
             subtitle,
+            thumbnailSlot,
             thumbnailUrl,
             title,
         } = this.props;
+
+        const hasThumbnailOrThumbnailUrl = thumbnailSlot || (thumbnailUrl !== undefined);
 
         const hasActionsOrIcons = actions || iconSlot;
 
         return (
             <div className="cmds-card">
-                {thumbnailUrl !== undefined && (
+                {hasThumbnailOrThumbnailUrl && (
                     <div className={classNames({
                         'cmds-card__thumbnail': true,
                         'is-loading': isLoading,
@@ -116,23 +124,27 @@ class Card extends PureComponent<CardProps> {
                                 className="cmds-card__thumbnail-link"
                                 href={href}
                             >
-                                <img
-                                    alt={`Thumbnail preview for ${title}`}
-                                    src={thumbnailUrl}
-                                />
+                                {thumbnailSlot ? thumbnailSlot : (
+                                    <img
+                                        alt={`Thumbnail preview for ${title}`}
+                                        src={thumbnailUrl}
+                                    />
+                                )}
                             </a>
                         )}
                     </div>
                 )}
                 <div className="cmds-card__content">
                     <h2 className="cmds-title cmds-g-break-word">
-                        <a
-                            className="cmds-card__title-link cmds-g-line-clamp"
-                            href={href}
-                            title={`${title}`}
-                        >
-                            {title}
-                        </a>
+                        {isLoading ? title : (
+                            <a
+                                className="cmds-card__title-link cmds-g-line-clamp"
+                                href={href}
+                                title={`${title}`}
+                            >
+                                {title}
+                            </a>
+                        )}
                     </h2>
                     {subtitle && (
                         <div className="cmds-card__subtitle">{subtitle}</div>
