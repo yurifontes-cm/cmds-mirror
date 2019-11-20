@@ -146,6 +146,9 @@ const linkStyleInText = () => (
 
 const linkSecondary = () => <Button id="link-secondary" appearance="link-secondary">I look like a link but actually button.</Button>;
 
+const linkDestructive = () => <Button id="link-destructive" appearance="link-destructive">Delete</Button>;
+
+
 const linkDisabled = () => (
     <Button appearance="link" id="disabledLink" isDisabled={true}>
         I look like a link but actually button.
@@ -264,6 +267,11 @@ const examples = [
         name: 'Link secondary',
         category: 'Button link',
         component: linkSecondary
+    },
+    {
+        name: 'Link destructive',
+        category: 'Button link',
+        component: linkDestructive,
     },
     {
         name: 'Link disabled',

@@ -1,3 +1,6 @@
+#### 9.1.0 (21 Nov 2019)
+* Add: link-destructive appearance
+
 #### 9.0.0 (19 Nov 2019)
 * Change: remove className prop from button
 * Change: the default behaviour of the button component now sets type to 'button'
