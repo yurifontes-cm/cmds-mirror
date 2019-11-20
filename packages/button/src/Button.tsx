@@ -6,7 +6,6 @@ import {Spinner} from '@cmds/spinner';
 
 export interface Props {
     appearance: 'primary' | 'secondary' | 'danger' | 'link' | 'link-secondary' | 'link-destructive' | 'none';
-    ariaLabel?: string;
     children?: React.ReactNode | React.ReactNode[];
     href?: string;
     iconTitle?: string;
@@ -36,8 +35,6 @@ class Button extends PureComponent<Props, {}> {
     static propTypes = {
         /** Adds a base styling to the button */
         appearance: PropTypes.oneOf(['primary', 'secondary', 'danger', 'link', 'link-secondary']),
-        /** Adds ARIA label */
-        ariaLabel: PropTypes.string,
         /** Makes a button a link and the provided string should be a URL. */
         href: PropTypes.string,
         /** Add icon title and, if isIconOnly prop is set to true */
@@ -67,7 +64,6 @@ class Button extends PureComponent<Props, {}> {
     render() {
         const {
             appearance,
-            ariaLabel,
             children,
             href,
             id,
@@ -104,7 +100,6 @@ class Button extends PureComponent<Props, {}> {
             {
                 ...props,
                 'aria-disabled': isDisabled && href ? true : undefined,
-                'aria-label': isIconOnly ? ariaLabel : undefined,
                 'aria-live': 'polite',
                 className: classList,
                 disabled: isLoading || (isDisabled && !href),
