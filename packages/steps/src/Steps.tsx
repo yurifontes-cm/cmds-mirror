@@ -25,7 +25,7 @@ const Steps = (props: StepsProps) => {
         if (status === 'completed') {
             return <TickIcon isActive={true} size="28" />;
         } else if (status === 'active') {
-            return <StepsIcon step={step} active={true} />;
+            return <StepsIcon step={step} isActive={true} />;
         }
 
         return <StepsIcon step={step} />;
