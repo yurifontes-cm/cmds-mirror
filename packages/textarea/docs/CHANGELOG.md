@@ -1,3 +1,6 @@
+#### 6.1.0 (20 Nov 2019)
+Add: resize prop to set resize values of the textarea
+
 #### 6.0.0 (18 Nov 2019)
 Change: Remove `className` prop.
 

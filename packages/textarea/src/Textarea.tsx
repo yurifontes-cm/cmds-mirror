@@ -15,6 +15,7 @@ interface Props {
     label: string;
     showRequiredStar: boolean;
     required: boolean;
+    resize?: 'none' | 'horizontal' | 'vertical';
 }
 
 /**
@@ -67,6 +68,10 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
          * Sets the textarea to required.
          */
         required: PropTypes.bool,
+        /**
+         * Sets the resize option of the textarea.
+         */
+        resize: PropTypes.oneOf(['none','horizontal','vertical']),
     };
 
     static defaultProps = {
@@ -90,6 +95,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
             isInvalid,
             label,
             required,
+            resize,
             showRequiredStar,
             ...props
         } = this.props;
@@ -112,6 +118,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                     autoFocus={isFocused}
                     className={classNames({
                         'cmds-textarea': true,
+                        [`cmds-textarea--resize-${resize}`]: resize,
                         'is-invalid': isInvalid,
                         [`qa-textarea-${id}`]: true
                     })}
