@@ -155,35 +155,40 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         return (
             <div className={classList} id={prependedId}>
-                <Button
+                <button 
                     aria-haspopup={true}
                     aria-controls={prependedId}
                     aria-expanded={isActive}
-                    id={triggerId}
-                    isIconOnly={true}
-                    className={classNames({
+                    aria-live="polite"
+                    onClick={this.toggleMenu}
+                    className={classNames('cmds-button cmds-button--none cmds-button--icon-only', {
+                        [`qa-button-${triggerId}`]: true,
                         'cmds-overflow-menu__trigger': true,
                         'is-active': isActive,
                     })}
-                    onClick={this.toggleMenu}
-                >
-                    <OverflowIcon size="16" />
-                </Button>
+                    id={triggerId}>
+                        <span className="cmds-button__inner">
+                            <span className="cmds-button__svg-title" />
+                            <span className="cmds-button__text-wrapper">
+                                <OverflowIcon size="16" />
+                            </span>
+                        </span>
+                    </button>
                 {isActive && (
-                <div className="cmds-overflow-menu__inner" style={overflowMenuOffsetStyle}>
-                    <ul
-                        aria-labelledby={prependedId}
-                        className="cmds-overflow-menu__box"
-                        role="menu"
-                    >
-                        {React.Children.toArray(children).map((overflowItem: any, index: number) => {
-                            return React.cloneElement(overflowItem, {
-                                onClose: this.closeMenu,
-                                parentId: prependId(id),
-                            });
-                        })}
-                    </ul>
-                </div>
+                    <div className="cmds-overflow-menu__inner" style={overflowMenuOffsetStyle}>
+                        <ul
+                            aria-labelledby={prependedId}
+                            className="cmds-overflow-menu__box"
+                            role="menu"
+                        >
+                            {React.Children.toArray(children).map((overflowItem: any, index: number) => {
+                                return React.cloneElement(overflowItem, {
+                                    onClose: this.closeMenu,
+                                    parentId: prependId(id),
+                                });
+                            })}
+                        </ul>
+                    </div>
                 )}
             </div>
         );
