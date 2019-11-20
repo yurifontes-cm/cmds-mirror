@@ -57,9 +57,25 @@
     overflow: hidden;
 }
 
+.cmds-card__thumbnail-link {
+    align-items: flex-start;
+    display: flex;
+    height: rem(200);
+    justify-content: center;
+    width: 100%;
+}
+
 .cmds-card__thumbnail-link:focus {
     opacity: 0.85;
     outline: 0;
+}
+
+.cmds-card__thumbnail-icon-wrapper {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
 }
 
 .cmds-card__thumbnail.is-loading {
@@ -68,10 +84,8 @@
 }
 
 .cmds-card__thumbnail img {
-    height: auto;
-    max-height: 100%;
-    object-fit: cover;
-    width: 100%;
+    max-width: 100%;
+    width: auto;
 }
 
 .cmds-card__title-link {

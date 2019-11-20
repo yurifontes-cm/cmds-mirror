@@ -1,3 +1,8 @@
+#### 1.1.0 (21 Nov 2019)
+* Add: `thumbnailSlot` to add thumbnail node. Will take preference over `thumbnailUrl`.
+* Add: `CardThumbnailIcon` to add icon in thumbnail area.
+* Fix: Render link only when Card has loaded.
+
 #### 1.0.0 (19 Nov 2019)
 * Change: update overflow menu dependency for qa hooks and pass id to items
 
