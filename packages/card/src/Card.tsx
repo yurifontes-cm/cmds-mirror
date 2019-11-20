@@ -79,11 +79,11 @@ class Card extends PureComponent<CardProps> {
          */
         subtitle: PropTypes.string,
         /**
-         * A thumbnail image URL for the component.
+         * A thumbnail image for the component, e.g. as an `img` tag or a component importing an SVG. Will override `thumbnailUrl`.
          */
         thumbnailSlot: PropTypes.string,
         /**
-         * A thumbnail image for the component, as an `img` tag.
+         * A thumbnail image URL for the component.
          */
         thumbnailUrl: PropTypes.node,
         /**
