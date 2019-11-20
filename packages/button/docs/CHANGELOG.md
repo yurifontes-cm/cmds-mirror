@@ -1,3 +1,6 @@
+#### 9.2.0 (21 Nov 2019)
+* Change: remove aria label.
+
 #### 9.1.0 (21 Nov 2019)
 * Add: link-destructive appearance
 
