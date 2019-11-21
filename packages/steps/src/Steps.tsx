@@ -22,18 +22,23 @@ interface StepsProps {
  * Also the counter will be ticked when it has the completed status.
  */
 
+enum Statuses {
+    Completed = 'completed',
+    Active = 'active',
+}
+
+const stepIcon = (status: string, step: number) => {
+    if (status === Statuses.Completed) {
+        return <TickIcon isActive={true} size="28" />;
+    } else if (status === Statuses.Active) {
+        return <StepsIcon step={step} isActive={true} />;
+    }
+
+    return <StepsIcon step={step} />;
+};
+
 const Steps = (props: StepsProps) => {
     const {step, status, title, children} = props;
-
-    const stepIcon = (status: string, step: number) => {
-        if (status === 'completed') {
-            return <TickIcon isActive={true} size="28" />;
-        } else if (status === 'active') {
-            return <StepsIcon step={step} isActive={true} />;
-        }
-
-        return <StepsIcon step={step} />;
-    };
 
     return (
         <section className="cmds-steps">
@@ -49,13 +54,5 @@ const Steps = (props: StepsProps) => {
         </section>
     );
 };
-
-// Steps.propTypes = {
-//     children: PropTypes.node,
-// };
-
-// Steps.defaultProps = {
-//     status: 'inactive',
-// };
 
 export {Steps};

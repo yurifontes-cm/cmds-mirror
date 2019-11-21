@@ -92,7 +92,7 @@
     "rollup-plugin-minify-es": "^1.1.1",
     "rollup-plugin-node-resolve": "^4.0.0",
     "rollup-plugin-postcss": "^2.0.1",
-    "typescript": "^3.3.3"
+    "typescript": "^3.7.2"
   },
   "devDependencies": {
     "@cm-tools/build-scripts": "^7.0.1",
