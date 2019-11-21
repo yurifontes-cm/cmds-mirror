@@ -1,6 +1,6 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
-import {Steps} from './steps';
+import {Steps} from './index';
 import {StepsIcon} from '@cmds/icon';
 
 describe('Steps', () => {
