@@ -1,3 +1,5 @@
-#### 1.0.0
+## [1.0.0] - 2019-11-21
 
-* 🎉 Initial Release
+### 🚀 Initial Launch
+
+-   Complete Steps component
