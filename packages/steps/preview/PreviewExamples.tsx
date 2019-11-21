@@ -5,6 +5,9 @@ import {Steps} from '../src/Steps';
 
 const StepsComponent = () => (
     <div>
+        <Steps step={2} status={false} title="Your domain">
+            Test
+        </Steps>
         <Steps step={1} status="completed" title="Your domain">
             <div>@ripcurl.com.au</div>
         </Steps>
