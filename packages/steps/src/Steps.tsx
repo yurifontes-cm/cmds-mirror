@@ -7,7 +7,7 @@ import './Steps.scss';
 
 interface StepsProps {
     /** Displays the different StepsIcon. */
-    status?: 'completed' | 'active';
+    status: 'completed' | 'active' | 'inactive';
     /** Displays the number in the StepsIcon. */
     step: number;
     /** Adds the title. */
@@ -23,7 +23,7 @@ interface StepsProps {
  */
 
 const Steps = (props: StepsProps) => {
-    const {step, status = 'inactive', title, children} = props;
+    const {step, status, title, children} = props;
 
     const stepIcon = (status: string, step: number) => {
         if (status === 'completed') {
