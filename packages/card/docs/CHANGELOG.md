@@ -1,3 +1,7 @@
+#### 2.0.0 (22 Nov 2019)
+* Change: `subtitle` now accepts type node.
+* Change: `title` to be required type string. Now required so that a full title is supplied to the anchor tag.
+
 #### 1.1.0 (21 Nov 2019)
 * Add: Background color to thumbnail area.
 * Add: `thumbnailSlot` to add thumbnail node. Will take preference over `thumbnailUrl`.

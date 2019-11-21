@@ -21,10 +21,10 @@ interface CardProps {
     iconSlot?: React.ReactNode | React.ReactNode[];
     id: string;
     isLoading?: boolean;
-    subtitle?: string;
+    subtitle?: React.ReactNode | React.ReactNode[];
     thumbnailSlot?: React.ReactNode | React.ReactNode[];
     thumbnailUrl?: string;
-    title: React.ReactNode | React.ReactNode[];
+    title: string;
 }
 
 class Card extends PureComponent<CardProps> {
@@ -77,7 +77,7 @@ class Card extends PureComponent<CardProps> {
         /**
          * A subtitle that appears under the title.
          */
-        subtitle: PropTypes.string,
+        subtitle: PropTypes.node,
         /**
          * A thumbnail image for the component, e.g. as an `img` tag or a component importing an SVG. Will override `thumbnailUrl`.
          */
@@ -87,9 +87,9 @@ class Card extends PureComponent<CardProps> {
          */
         thumbnailUrl: PropTypes.string,
         /**
-         * A title for the component.
+         * A title for the component. Required so that a full title is supplied to the anchor tag.
          */
-        title: PropTypes.node,
+        title: PropTypes.string.isRequired,
     };
 
     render() {
