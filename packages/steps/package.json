@@ -22,6 +22,7 @@
     "cmds:status": "stable",
     "cmds:component": "steps",
     "cmds:menuname": "Steps",
+    "cmds:shortdesc": "Steps",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
