@@ -6,6 +6,10 @@ import './Spacing.scss';
 type Sizes = 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
 
 interface Props {
+    bottomSize?: Sizes;
+    topSize?: Sizes;
+    leftSize?: Sizes;
+    rightSize?: Sizes;
     insideHorizontalSize?: Sizes;
     insideVerticalSize?: Sizes;
     insideSize?: Sizes;
@@ -22,6 +26,58 @@ interface Props {
  */
 class Spacing extends PureComponent<Props> {
     static propTypes = {
+        /**
+         * Adds spacing to a single side. Top.
+         */
+        topSize: PropTypes.oneOf([
+            'tiny',
+            'small',
+            'base',
+            'medium',
+            'large',
+            'x-large',
+            'xx-large',
+            'none',
+        ]),
+        /**
+         * Adds spacing to a single side. Right.
+         */
+        rightSize: PropTypes.oneOf([
+            'tiny',
+            'small',
+            'base',
+            'medium',
+            'large',
+            'x-large',
+            'xx-large',
+            'none',
+        ]),
+        /**
+         * Adds spacing to a single side. Bottom.
+         */
+        bottomSize: PropTypes.oneOf([
+            'tiny',
+            'small',
+            'base',
+            'medium',
+            'large',
+            'x-large',
+            'xx-large',
+            'none',
+        ]),
+        /**
+         * Adds spacing to a single side. Left.
+         */
+        leftSize: PropTypes.oneOf([
+            'tiny',
+            'small',
+            'base',
+            'medium',
+            'large',
+            'x-large',
+            'xx-large',
+            'none',
+        ]),
         /**
          * Adds spacing to the inside of the content on the left and right sides.
          */
@@ -67,6 +123,20 @@ class Spacing extends PureComponent<Props> {
         insideVerticalSize: 'none',
     };
 
+
+    componentDidMount() {
+        const {type, size} = this.props;
+
+        if (type)  {
+            console.warn('<Spacing> type is deprecated, use the new spacing properties found in the documentation.');
+        }
+
+        if (size)  {
+            console.warn('<Spacing> size is deprecated, use the new spacing properties found in the documentation.');
+        }
+        
+    }
+
     render() {
         const {
             children,
@@ -75,14 +145,19 @@ class Spacing extends PureComponent<Props> {
             insideSize,
             outsideSize,
             childrenSize,
+            topSize,
+            rightSize,
+            bottomSize,
+            leftSize,
             size,
             type,
         } = this.props;
 
         const classList = classNames({
-            [`cmds-spacing--inside-vertical-${insideVerticalSize}`]: insideVerticalSize,
-            [`cmds-spacing--inside-horizontal-${insideHorizontalSize}`]: insideHorizontalSize,
-            [`cmds-spacing--inside-${insideSize}`]: insideSize,
+            [`cmds-spacing--inside-top-${topSize || insideVerticalSize || insideSize}`]: (topSize || insideVerticalSize || insideSize),
+            [`cmds-spacing--inside-right-${rightSize || insideHorizontalSize || insideSize}`]: (topSize || insideHorizontalSize || insideSize),
+            [`cmds-spacing--inside-bottom-${bottomSize || insideVerticalSize || insideSize}`]: (topSize || insideVerticalSize || insideSize),
+            [`cmds-spacing--inside-left-${leftSize || insideHorizontalSize || insideSize}`]: (topSize || insideHorizontalSize || insideSize),
             [`cmds-spacing--outside-${outsideSize}`]: outsideSize,
             [`cmds-spacing--children-${childrenSize}`]: childrenSize,
             [`cmds-spacing--${type}-${size}`]: type && size,

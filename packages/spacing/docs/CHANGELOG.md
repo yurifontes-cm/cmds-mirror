@@ -1,3 +1,6 @@
+#### 2.2.0 (21 Nov 2019)
+* Add: single sided inside spacing values. `topSize`, `rightSize`, `leftSize`, `bottomSize`, these values will replace the others going forward. There will be a priority set based on how specific the property is set. Single side -> both directions -> all directions.
+* Add: console.warn for soon to be deprecated type/size values.
 
 #### 2.1.2 (13 Nov 2019)
 * Change: make types optional for type/size so we can use the new props.
