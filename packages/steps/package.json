@@ -10,6 +10,7 @@
         "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
         "typescript:watch": "tsc --watch --noEmit",
         "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "tagreset": "node ../../build/tagreset.js --tagversion",
         "prepublish": "cd ../.. && npm run prepub @cmds/steps",
         "preview": "cd ../.. && npm run preview @cmds/steps react",
         "start": "npm run preview"
