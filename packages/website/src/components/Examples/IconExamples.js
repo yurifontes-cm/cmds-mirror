@@ -47,7 +47,6 @@ class StepsIconDoc extends PureComponent {
                         </div>
                         <CodeBlock>
                             {`import React from 'react';
-import {Button} from '@cmds/button';
 import {StepsIcon} from '@cmds/icon';
 
 <div>

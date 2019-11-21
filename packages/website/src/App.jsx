@@ -34,18 +34,17 @@ import {WordsPhrases} from '~components/WordsPhrases';
 import {Content} from '~components/Content';
 import {HomeContent} from '~components/HomeContent';
 import {Sidebar} from '~components/Sidebar';
-import {GettingStarted} from '~components/GettingStarted'
+import {GettingStarted} from '~components/GettingStarted';
 import {BrowseComponents} from '~components/BrowseComponents';
 import './App.scss';
 
 const componentsByCategory = docs.reduce((acc, curr) => {
-
     const {category, folderName} = curr;
 
     return {
         ...acc,
         [`/${folderName}`]: category,
-    }
+    };
 }, {});
 
 const App = () => (
@@ -89,37 +88,41 @@ const App = () => (
             <Route exact={true} path="/validation" render={() => <Validation />} />
             <Route exact={true} path="/words" render={() => <WordList />} />
             <Route exact={true} path="/words-phrases" render={() => <WordsPhrases />} />
-            {docs.filter(component => {
-                return !component.isChildComponent;
-            }).map((x, index) => {
-                return (
-                    <Route
-                        key={`route-${index}`}
-                        path={`/${x.folderName}`}
-                        render={(routeProps) => {
-                            const {childComponents} = x;
+            {docs
+                .filter((component) => {
+                    return !component.isChildComponent;
+                })
+                .map((x, index) => {
+                    return (
+                        <Route
+                            key={`route-${index}`}
+                            path={`/${x.folderName}`}
+                            render={(routeProps) => {
+                                const {childComponents} = x;
 
-                            const getChildComponents = (childComponentsArray) => {
-                                return childComponentsArray.map(childComponentName => {
-                                    return docs.find(componentDoc => {
-                                        return componentDoc.name === childComponentName;
+                                const getChildComponents = (childComponentsArray) => {
+                                    return childComponentsArray.map((childComponentName) => {
+                                        return docs.find((componentDoc) => {
+                                            return componentDoc.name === childComponentName;
+                                        });
                                     });
-                                });
-                            }
+                                };
 
-                            const hasChildComponents = Boolean(childComponents) && childComponents.length > 0;
+                                const hasChildComponents = Boolean(childComponents) && childComponents.length > 0;
 
-                            const childComponentsArr = hasChildComponents ? getChildComponents(childComponents) : [];
+                                const childComponentsArr = hasChildComponents
+                                    ? getChildComponents(childComponents)
+                                    : [];
 
-                            return (
-                                <ContentErrorBoundary>
-                                    <Content data={{...routeProps, ...x, childComponents: childComponentsArr}} />
-                                </ContentErrorBoundary>
-                            )
-                        }}
-                    />
-                );
-            })}
+                                return (
+                                    <ContentErrorBoundary>
+                                        <Content data={{...routeProps, ...x, childComponents: childComponentsArr}} />
+                                    </ContentErrorBoundary>
+                                );
+                            }}
+                        />
+                    );
+                })}
         </div>
     </Router>
 );

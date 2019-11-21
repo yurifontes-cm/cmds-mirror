@@ -25,6 +25,7 @@ import {SpacingExamples} from './SpacingExamples';
 import {SpinnerExamples} from './SpinnerExamples';
 import {StatisticExamples} from './StatisticExamples';
 import {StatusBadgeExamples} from './StatusBadgeExamples';
+import {StepsExamples} from './StepsExamples';
 import {TableExamples} from './TableExamples';
 import {TabsExamples} from './TabsExamples';
 import {TextareaExamples} from './TextareaExamples';
@@ -75,6 +76,7 @@ export const exampleRegister = {
     Spinner: SpinnerExamples,
     Statistic: StatisticExamples,
     StatusBadge: StatusBadgeExamples,
+    Steps: StepsExamples,
     Table: TableExamples,
     Tabs: TabsExamples,
     Textarea: TextareaExamples,

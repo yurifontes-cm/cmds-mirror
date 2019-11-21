@@ -1,0 +1,40 @@
+@import '@cmds/css-internal/index';
+@import '@cmds/spacing/dist/component.css';
+@import '@cmds/icon/dist/component.css';
+
+/**
+ *  NumberedSteps
+ */
+
+$step-height: 28;
+
+.cmds-steps {
+    display: flex;
+    position: relative;
+
+    &::before {
+        border: rem(1) dashed #d2d7df;
+        content: '';
+        height: calc(100% - #{$step-height}px);
+        left: 13px;
+        position: absolute;
+        top: rem($step-height);
+    }
+
+    &:last-child::before {
+        content: none;
+    }
+}
+
+.cmds-steps__step {
+    color: #70a438;
+}
+
+.cmds-steps__content {
+    margin-left: rem($cmds-g-spacing-base);
+}
+
+.cmds-steps__title {
+    font-size: rem($cmds-g-font-size--large);
+    font-weight: $cmds-g-font-weight--medium;
+}
