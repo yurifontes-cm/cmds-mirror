@@ -51,7 +51,7 @@ const SpacingExamples = () => (
                         </h2>
                         <div className="doc-description">
                             <p>
-                                Spacing comes with five properties:
+                                Spacing comes with nine properties:
                             </p>
                             <ul>
                                 <li><code>insideVerticalSize</code></li>
@@ -59,7 +59,12 @@ const SpacingExamples = () => (
                                 <li><code>insideSize</code></li>
                                 <li><code>outsideSize</code></li>
                                 <li><code>childrenSize</code></li>
+                                <li><code>topSize</code></li>
+                                <li><code>rightSize</code></li>
+                                <li><code>bottomSize</code></li>
+                                <li><code>leftSize</code></li>
                             </ul>
+                            <p>In the case of conflicting properties, the most specific property always wins. E.g <code>topSize</code> beats <code>insideVerticalSize</code> which beats <code>insideSize</code>.</p>
                             <p>Each of the properties comes with the following values for size:</p>
                             <ul>
                                 <li><code>tiny</code> (8px)</li>
