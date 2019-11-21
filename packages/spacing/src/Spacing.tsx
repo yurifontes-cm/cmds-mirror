@@ -119,8 +119,7 @@ class Spacing extends PureComponent<Props> {
     };
 
     static defaultProps = {
-        insideHorizontalSize: 'none',
-        insideVerticalSize: 'none',
+        insideSize: 'none',
     };
 
 
