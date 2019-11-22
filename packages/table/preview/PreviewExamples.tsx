@@ -1331,6 +1331,125 @@ const tableRow = () => (
     </Table>
 );
 
+const tableRowLeft = () => (
+    <Table>
+        <thead>
+            <tr>
+                <Th textAlign="left">Song title</Th>
+                <Th width="30%" textAlign="left">Artist</Th>
+                <Th width="19%" textAlign="left">Last edited</Th>
+            </tr>
+        </thead>
+        <tbody>
+            <Tr
+                id="1"
+            >
+                <Td verticalAlign="middle">Keep on Running</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">Just now</Td>
+            </Tr>
+            <Tr
+                id="2"
+            >
+                <Td verticalAlign="middle">Down to the Sea</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">3 minutes ago</Td>
+            </Tr>
+            <Tr
+                id="3"
+            >
+                <Td verticalAlign="middle">Mash Potato</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">1 hour ago</Td>
+            </Tr>
+            <Tr
+                id="4"
+            >
+                <Td verticalAlign="middle">Beautiful Bad</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">1 day ago</Td>
+            </Tr>
+            <Tr
+                id="5"
+            >
+                <Td verticalAlign="middle">I’ll Race You Home</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="6"
+            >
+                <Td verticalAlign="middle">She Knows</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="7"
+            >
+                <Td verticalAlign="middle">Layby Eyes</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="8"
+            >
+                <Td verticalAlign="middle">This Time Tomorrow</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="9"
+            >
+                <Td verticalAlign="middle">Something Sweet</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="10"
+            >
+                <Td verticalAlign="middle">Wedding March</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="11"
+            >
+                <Td verticalAlign="middle">Fly Away</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="12"
+            >
+                <Td verticalAlign="middle">Threw It Away</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="13"
+            >
+                <Td verticalAlign="middle">Why Are You Crying?</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="14"
+            >
+                <Td verticalAlign="middle">Meaner Than The Sea</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">2 days ago</Td>
+            </Tr>
+            <Tr
+                id="15"
+            >
+                <Td>Vale</Td>
+                <Td verticalAlign="middle">Graham Coxon</Td>
+                <Td verticalAlign="middle" textAlign="left">2 days ago</Td>
+            </Tr>
+        </tbody>
+    </Table>
+);
+
 const checkboxTable = () => (
     <Table style={{tableLayout: 'auto'}}>
         <thead>
@@ -1481,6 +1600,11 @@ const examples = [
         name: 'Default table',
         category: 'Table row',
         component: tableRow
+    },
+    {
+        name: 'Text aligned left',
+        category: 'Table row',
+        component: tableRowLeft
     },
 ];
 
