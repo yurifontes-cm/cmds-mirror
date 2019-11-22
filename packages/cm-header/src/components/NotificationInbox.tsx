@@ -169,6 +169,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                         isIconOnly={true}
                         className="cmds-notification-inbox__btn"
                         onClick={this.onNotificationButtonClick}>
+                        <span className="cmds-g-visuallyhidden">Toggle notification inbox</span>
                         <svg
                             className={classNames(
                                 'cmds-notification-inbox__svg',
