@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import './{{Name}}.scss';
 
 interface {{Name}}Props {
-    children: React.ReactNode | string;
+    children: React.ReactNode | React.ReactNode[];
     someProp: string;
 }
 /**

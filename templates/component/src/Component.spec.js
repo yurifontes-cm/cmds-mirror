@@ -1,6 +1,6 @@
 import {mount, shallow} from 'enzyme';
 import React from 'react';
-import { {{Name}} } from './{{Name}}';
+import { {{Name}} } from './index';
 
 describe('{{Name}}', () => {
     it('should work', () => {
