@@ -83,8 +83,13 @@
     width: 100%;
 }
 
+/**
+ * 1. Make the max-width the width of the container to fix IE11 flexbug.
+ */
+
 .cmds-card__thumbnail img {
-    max-width: 100%;
+    height: auto;
+    max-width: rem(300); // [1]
     width: auto;
 }
 

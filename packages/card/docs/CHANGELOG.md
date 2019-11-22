@@ -1,3 +1,6 @@
+#### 2.0.1 (22 Nov 2019)
+* Fix: Image flexbug in IE11.
+
 #### 2.0.0 (22 Nov 2019)
 * Change: `subtitle` now accepts type node.
 * Change: `title` to be required type string. Now required so that a full title is supplied to the anchor tag.
