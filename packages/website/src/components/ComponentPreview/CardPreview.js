@@ -34,7 +34,7 @@ const CardPreview = () => (
                             isDestructiveAction: true,
                         }
                     ]}
-                    thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.ObSWJrpQqIvn_xkFz7toOAHaNK%26pid%3DApi&f=1"
+                    thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.4y2IWRL5ERzediiMHu7OowHaFj%26pid%3DApi&f=1"
                     href="https://cmds.campmon.com/"
                 />
             </div>
@@ -67,7 +67,7 @@ const CardPreview = () => (
                             isDestructiveAction: true,
                         }
                     ]}
-                    thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi0.wp.com%2Fwww.chopstickchronicles.com%2Fwp-content%2Fuploads%2F2016%2F03%2FSansyoku-Dango-3.jpg&f=1&nofb=1"
+                    thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F1.bp.blogspot.com%2F-bJizeS7o7U4%2FTb1QESEQHhI%2FAAAAAAAAAhc%2FYD379eOffds%2Fs1600%2FP1190136.JPG&f=1&nofb=1"
                     iconSlot={
                         <div>
                             <StarIcon />

@@ -37,7 +37,7 @@
     "@cmds/box": "^2.0.4",
     "@cmds/breadcrumbs": "^2.0.1",
     "@cmds/button": "^7.2.0",
-    "@cmds/card": "^0.2.8",
+    "@cmds/card": "^2.0.1",
     "@cmds/chart-legend": "^2.0.1",
     "@cmds/checkbox": "^9.1.2",
     "@cmds/choice": "^2.0.6",

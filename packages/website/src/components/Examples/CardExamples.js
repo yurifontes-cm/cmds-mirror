@@ -38,7 +38,7 @@ const CardExamples = () => (
                                 isDestructiveAction: true,
                             }
                         ]}
-                        thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.ObSWJrpQqIvn_xkFz7toOAHaNK%26pid%3DApi&f=1"
+                        thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.4y2IWRL5ERzediiMHu7OowHaFj%26pid%3DApi&f=1"
                         href="https://cmds.campmon.com/"
                     />
                 </Spacing>
