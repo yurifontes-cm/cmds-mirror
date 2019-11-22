@@ -1,3 +1,6 @@
+#### 2.0.2 (22 Nov 2019)
+* Fix: Allow link to be rendered when Card is still loading.
+
 #### 2.0.1 (22 Nov 2019)
 * Fix: Image flexbug in IE11.
 

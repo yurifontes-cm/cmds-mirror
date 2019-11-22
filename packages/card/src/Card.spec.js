@@ -58,7 +58,7 @@ describe('Card', () => {
         expect(wrapper.render().find('.cmds-card__thumbnail-icon-wrapper').length).toEqual(1);
     });
 
-    it('should render loading state and not render links if loading', () => {
+    it('should render loading state', () => {
         const wrapper = mount(
             <Card
                 isLoading={true}
@@ -75,8 +75,7 @@ describe('Card', () => {
         );
 
         expect(wrapper.render().find('.cmds-spinner').length).toEqual(1);
-        expect(wrapper.render().find('.cmds-card__thumbnail-icon-wrapper').length).toEqual(0);
-        expect(wrapper.render().find('.cmds-card__thumbnail-link').length).toEqual(0);
+        expect(wrapper.render().find('.cmds-card__thumbnail-link').length).toEqual(1);
     });
 
     it('should render Overflow menu if 2 or more actions are provided', () => {
