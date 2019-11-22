@@ -22,6 +22,11 @@ exports[`NotificationInbox renders correctly 1`] = `
         <span
           class="cmds-button__text-wrapper"
         >
+          <span
+            class="cmds-g-visuallyhidden"
+          >
+            Toggle notification inbox
+          </span>
           <svg
             class="cmds-notification-inbox__svg"
             viewBox="0 0 512 512"
