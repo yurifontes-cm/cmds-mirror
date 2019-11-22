@@ -1,13 +1,11 @@
-import React, {ReactElement} from 'react';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import React from 'react';
 import {Spacing} from '@cmds/spacing';
 import {TickIcon, StepsIcon} from '@cmds/icon';
 import './Steps.scss';
 
 interface StepsProps {
     /** Displays the different StepsIcon. */
-    status?: 'completed' | 'active';
+    status: 'completed' | 'active' | 'inactive';
     /** Displays the number in the StepsIcon. */
     step: number;
     /** Adds the title. */
@@ -16,24 +14,23 @@ interface StepsProps {
     children?: React.ReactNode | string;
 }
 
-/**
- * Steps component adds the counter beside each section.
- * The style of the counter will be different depending on its status.
- * Also the counter will be ticked when it has the completed status.
- */
+enum Statuses {
+    Completed = 'completed',
+    Active = 'active',
+}
+
+const stepIcon = (status: string, step: number) => {
+    if (status === Statuses.Completed) {
+        return <TickIcon isActive={true} size="28" />;
+    } else if (status === Statuses.Active) {
+        return <StepsIcon step={step} isActive={true} />;
+    }
+
+    return <StepsIcon step={step} />;
+};
 
 const Steps = (props: StepsProps) => {
-    const {step, status = 'inactive', title, children} = props;
-
-    const stepIcon = (status: string, step: number) => {
-        if (status === 'completed') {
-            return <TickIcon isActive={true} size="28" />;
-        } else if (status === 'active') {
-            return <StepsIcon step={step} isActive={true} />;
-        }
-
-        return <StepsIcon step={step} />;
-    };
+    const {step, status, title, children} = props;
 
     return (
         <section className="cmds-steps">
@@ -49,13 +46,5 @@ const Steps = (props: StepsProps) => {
         </section>
     );
 };
-
-// Steps.propTypes = {
-//     children: PropTypes.node,
-// };
-
-// Steps.defaultProps = {
-//     status: 'inactive',
-// };
 
 export {Steps};

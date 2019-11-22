@@ -2,7 +2,7 @@
 
 exports[`Spacing should render correctly 1`] = `
 <div
-  className="cmds-spacing--inside-vertical-none cmds-spacing--inside-horizontal-none"
+  className="cmds-spacing--inside-top-none cmds-spacing--inside-right-none cmds-spacing--inside-bottom-none cmds-spacing--inside-left-none"
 >
   <div>
     hello

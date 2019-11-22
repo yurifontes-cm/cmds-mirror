@@ -24,6 +24,196 @@ const toggleNoneSpacing = () => {
     );
 };
 
+const singleOverrideSpacing = () => (
+    <BorderElement>
+        <Spacing insideVerticalSize="large" topSize="tiny">Inside vertical large, tiny top</Spacing>
+    </BorderElement>
+);
+
+
+const topTinySpacing = () => (
+    <BorderElement>
+        <Spacing topSize="tiny">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const topSmallSpacing = () => (
+    <BorderElement>
+        <Spacing topSize="small">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const topBaseSpacing = () => (
+    <BorderElement>
+        <Spacing topSize="base">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const topMediumSpacing = () => (
+    <BorderElement>
+        <Spacing topSize="medium">Good morning!</Spacing>
+    </BorderElement>
+);
+
+
+const topLargeSpacing = () => (
+    <BorderElement>
+        <Spacing topSize="large">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const topXLargeSpacing = () => (
+    <BorderElement>
+        <Spacing topSize="x-large">Good morning!</Spacing>
+    </BorderElement>
+);
+
+
+const topXXLargeSpacing = () => (
+    <BorderElement>
+        <Spacing topSize="xx-large">Good morning!</Spacing>
+    </BorderElement>
+);
+
+// bottom
+
+
+const bottomTinySpacing = () => (
+    <BorderElement>
+        <Spacing bottomSize="tiny">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const bottomSmallSpacing = () => (
+    <BorderElement>
+        <Spacing bottomSize="small">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const bottomBaseSpacing = () => (
+    <BorderElement>
+        <Spacing bottomSize="base">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const bottomMediumSpacing = () => (
+    <BorderElement>
+        <Spacing bottomSize="medium">Good morning!</Spacing>
+    </BorderElement>
+);
+
+
+const bottomLargeSpacing = () => (
+    <BorderElement>
+        <Spacing bottomSize="large">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const bottomXLargeSpacing = () => (
+    <BorderElement>
+        <Spacing bottomSize="x-large">Good morning!</Spacing>
+    </BorderElement>
+);
+
+
+const bottomXXLargeSpacing = () => (
+    <BorderElement>
+        <Spacing bottomSize="xx-large">Good morning!</Spacing>
+    </BorderElement>
+);
+// left
+
+const leftTinySpacing = () => (
+    <BorderElement>
+        <Spacing leftSize="tiny">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const leftSmallSpacing = () => (
+    <BorderElement>
+        <Spacing leftSize="small">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const leftBaseSpacing = () => (
+    <BorderElement>
+        <Spacing leftSize="base">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const leftMediumSpacing = () => (
+    <BorderElement>
+        <Spacing leftSize="medium">Good morning!</Spacing>
+    </BorderElement>
+);
+
+
+const leftLargeSpacing = () => (
+    <BorderElement>
+        <Spacing leftSize="large">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const leftXLargeSpacing = () => (
+    <BorderElement>
+        <Spacing leftSize="x-large">Good morning!</Spacing>
+    </BorderElement>
+);
+
+
+const leftXXLargeSpacing = () => (
+    <BorderElement>
+        <Spacing leftSize="xx-large">Good morning!</Spacing>
+    </BorderElement>
+);
+
+// right
+
+const rightTinySpacing = () => (
+    <BorderElement>
+        <Spacing rightSize="tiny">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const rightSmallSpacing = () => (
+    <BorderElement>
+        <Spacing rightSize="small">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const rightBaseSpacing = () => (
+    <BorderElement>
+        <Spacing rightSize="base">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const rightMediumSpacing = () => (
+    <BorderElement>
+        <Spacing rightSize="medium">Good morning!</Spacing>
+    </BorderElement>
+);
+
+
+const rightLargeSpacing = () => (
+    <BorderElement>
+        <Spacing rightSize="large">Good morning!</Spacing>
+    </BorderElement>
+);
+
+const rightXLargeSpacing = () => (
+    <BorderElement>
+        <Spacing rightSize="x-large">Good morning!</Spacing>
+    </BorderElement>
+);
+
+
+const rightXXLargeSpacing = () => (
+    <BorderElement>
+        <Spacing rightSize="xx-large">Good morning!</Spacing>
+    </BorderElement>
+);
+
+
 
 const defaultSpacing = () => (
     <BorderElement>
@@ -818,11 +1008,165 @@ const oldChildrenSpacing = () => (
 );
 
 const examples = [
+   
     {
         category: 'Default',
         name: 'Default',
         component: defaultSpacing,
     },
+    {
+
+        category: 'Single override',
+        name:  'Top tiny, inside vertical large',
+        component: singleOverrideSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Top tiny',
+        component: topTinySpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Top Small',
+        component: topSmallSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Top Base',
+        component: topBaseSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Top Medium',
+        component: topMediumSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Top large',
+        component: topLargeSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Top X large',
+        component: topXLargeSpacing,
+    },
+
+    {
+        category: 'Single',
+        name: 'Top XX large',
+        component: topXXLargeSpacing,
+    },
+    // right
+    {
+        category: 'Single',
+        name: 'Right tiny',
+        component: rightTinySpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Right Small',
+        component: rightSmallSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Right Base',
+        component: rightBaseSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Right Medium',
+        component: rightMediumSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Right large',
+        component: rightLargeSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Right X large',
+        component: rightXLargeSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Right XX large',
+        component: rightXXLargeSpacing,
+    },
+    // bottom
+    {
+        category: 'Single',
+        name: 'Bottom tiny',
+        component: bottomTinySpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Bottom Small',
+        component: bottomSmallSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Bottom Base',
+        component: bottomBaseSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Bottom Medium',
+        component: bottomMediumSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Bottom large',
+        component: bottomLargeSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Bottom X large',
+        component: bottomXLargeSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Bottom XX large',
+        component: bottomXXLargeSpacing,
+    },
+    // left
+    {
+        category: 'Single',
+        name: 'Left tiny',
+        component: leftTinySpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Left Small',
+        component: leftSmallSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Left Base',
+        component: leftBaseSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Left Medium',
+        component: leftMediumSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Left large',
+        component: leftLargeSpacing,
+    },
+    {
+        category: 'Single',
+        name: 'Left X large',
+        component: leftXLargeSpacing,
+    },
+
+    {
+        category: 'Single',
+        name: 'Left XX large',
+        component: leftXXLargeSpacing,
+    },
+
+    // inside
     {
         category: 'Inside',
         name: 'Inside spacing: tiny',

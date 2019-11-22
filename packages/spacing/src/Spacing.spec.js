@@ -22,8 +22,11 @@ describe('Spacing', () => {
             </Spacing>
         );
 
-        expect(wrapper.find('.cmds-spacing--inside-horizontal-none').length).toEqual(1);
-        expect(wrapper.find('.cmds-spacing--inside-vertical-none').length).toEqual(1);
+       
+        expect(wrapper.find('.cmds-spacing--inside-bottom-none').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-top-none').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-left-none').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-right-none').length).toEqual(1);
     });
 
     it('should render inside horizontal size correctly', () => {
@@ -34,8 +37,11 @@ describe('Spacing', () => {
             </Spacing>
         );
 
-        expect(wrapper.find('.cmds-spacing--inside-horizontal-small').length).toEqual(1);
-        expect(wrapper.find('.cmds-spacing--inside-vertical-none').length).toEqual(1);
+
+        expect(wrapper.find('.cmds-spacing--inside-left-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-right-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-top-none').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-bottom-none').length).toEqual(1);
     });
 
     it('should render inside vertical size correctly', () => {
@@ -46,8 +52,10 @@ describe('Spacing', () => {
             </Spacing>
         );
 
-        expect(wrapper.find('.cmds-spacing--inside-vertical-small').length).toEqual(1);
-        expect(wrapper.find('.cmds-spacing--inside-horizontal-none').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-top-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-left-none').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-bottom-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-right-none').length).toEqual(1);
     });
 
     it('should render outside size correctly', () => {
@@ -80,7 +88,10 @@ describe('Spacing', () => {
             </Spacing>
         );
 
-        expect(wrapper.find('.cmds-spacing--inside-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-top-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-left-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-bottom-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-right-large').length).toEqual(1);
     });
 
     it('should render children when passed in', () => {
@@ -114,6 +125,23 @@ describe('Spacing', () => {
             </Spacing>
         );
 
-        expect(wrapper.find('.cmds-spacing--inside-large-large').length).toEqual(0);
+        expect(wrapper.find('.cmds-spacing--inside-top-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-left-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-bottom-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-right-large').length).toEqual(1);
+    });
+
+    it('should override less specific sizes with more specific sizes', () => {
+        const wrapper = shallow(
+            <Spacing insideVerticalSize="large" insideHorizontalSize="large" topSize="tiny">
+                <div>hello</div>
+                <div>goodbye</div>
+            </Spacing>
+        );
+
+        expect(wrapper.find('.cmds-spacing--inside-top-tiny').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-left-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-bottom-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-spacing--inside-right-large').length).toEqual(1);
     });
 });

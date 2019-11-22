@@ -66,10 +66,10 @@
     "@cmds/search": "^4.0.1",
     "@cmds/select": "^10.0.0",
     "@cmds/skeleton-loader": "^3.0.0",
-    "@cmds/spacing": "^2.1.2",
+    "@cmds/spacing": "^2.2.1",
     "@cmds/statistic": "^3.0.1",
     "@cmds/status-badge": "^4.0.1",
-    "@cmds/steps": "^1.0.0",
+    "@cmds/steps": "^1.1.1",
     "@cmds/table": "^4.2.3",
     "@cmds/tabs": "^1.0.3",
     "@cmds/textarea": "^6.0.0",
@@ -93,7 +93,7 @@
     "rollup-plugin-minify-es": "^1.1.1",
     "rollup-plugin-node-resolve": "^4.0.0",
     "rollup-plugin-postcss": "^2.0.1",
-    "typescript": "^3.3.3"
+    "typescript": "^3.7.2"
   },
   "devDependencies": {
     "@cm-tools/build-scripts": "^7.0.1",

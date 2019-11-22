@@ -13,6 +13,7 @@ import {ProgressGuidelines} from './ProgressGuidelines';
 import {SelectGuidelines} from './SelectGuidelines';
 import {SkeletonLoaderGuidelines} from './SkeletonLoaderGuidelines';
 import {SpinnerGuidelines} from './SpinnerGuidelines';
+import {StepsGuidelines} from './StepsGuidelines';
 import {TableGuidelines} from './TableGuidelines';
 import {TabsGuidelines} from './TabsGuidelines';
 import {TextareaGuidelines} from './TextareaGuidelines';
@@ -36,6 +37,7 @@ export const guidelinesRegister = {
     Select: SelectGuidelines,
     SkeletonLoader: SkeletonLoaderGuidelines,
     Spinner: SpinnerGuidelines,
+    Steps: StepsGuidelines,
     Table: TableGuidelines,
     Tabs: TabsGuidelines,
     Textarea: TextareaGuidelines,

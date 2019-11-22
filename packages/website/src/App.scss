@@ -24,6 +24,7 @@
 @import '@cmds/spinner/dist/component.css';
 @import '@cmds/statistic/dist/component.css';
 @import '@cmds/status-badge/dist/component.css';
+@import '@cmds/steps/dist/component.css';
 @import '@cmds/table/dist/component.css';
 @import '@cmds/tabs/dist/component.css';
 @import '@cmds/textarea/dist/component.css';
@@ -72,7 +73,7 @@ hr {
 
 .doc-description code,
 .doc-props code,
-.doc-examples code:not([class*="language-"]) {
+.doc-examples code:not([class*='language-']) {
     background-color: $cmds-g-color-light-grey;
     color: $cmds-g-color-almost-black;
     padding: 0.2em 0.4em;

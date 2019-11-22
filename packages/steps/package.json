@@ -1,6 +1,6 @@
 {
     "name": "@cmds/steps",
-    "version": "1.0.0",
+    "version": "1.1.1",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -10,6 +10,7 @@
         "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
         "typescript:watch": "tsc --watch --noEmit",
         "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+        "tagreset": "node ../../build/tagreset.js --tagversion",
         "prepublish": "cd ../.. && npm run prepub @cmds/steps",
         "preview": "cd ../.. && npm run preview @cmds/steps react",
         "start": "npm run preview"
@@ -17,9 +18,11 @@
     "files": [
         "dist"
     ],
+    "category": "structure",
     "cmds:status": "stable",
     "cmds:component": "steps",
     "cmds:menuname": "Steps",
+    "cmds:shortdesc": "Steps component adds the counter beside each section.",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
