@@ -3,11 +3,16 @@ import React from 'react';
 import {Textarea} from './Textarea';
 
 describe('Textarea', () => {
-    it('should render correctly', () => {
-        const wrapper = shallow(<Textarea id="textarea"
-            label="Standard textarea" />);
 
-        expect(wrapper).toMatchSnapshot();
+    it('should render correct qa hook', () => {
+        const wrapper = mount(
+            <Textarea
+                id="testymctest"
+                isInvalid={true}
+                label="Standard textarea" />
+        );
+
+        expect(wrapper.find('.qa-textarea-testymctest').length).toEqual(1);
     });
 
     it('should render the error block position', () => {

@@ -3,18 +3,31 @@ import React from 'react';
 import {OverflowMenu, OverflowMenuItem} from './';
 
 describe('OverflowMenu', () => {
-    it('should match snapshot style', () => {
-        const wrapper = render(
-            <OverflowMenu id="render" isActive={true}>
-                <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                <OverflowMenuItem>Move</OverflowMenuItem>
-                <OverflowMenuItem>Hide me</OverflowMenuItem>
-                <OverflowMenuItem>Delete</OverflowMenuItem>
+
+
+    it('should render with the correct qa hook', () => {
+        const wrapper = mount(
+            <OverflowMenu id="testymctest">
+                <OverflowMenuItem id="single-item">Do Stuff</OverflowMenuItem>
             </OverflowMenu>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.qa-overflow-menu').length).toEqual(1);
+
+        expect(wrapper.find('.qa-overflow-menu-testymctest').length).toEqual(1);
+
     });
+
+    it('should render a qa hook on the child item with its id', () => {
+        const wrapper = mount(
+            <OverflowMenu isActive={true} id="testymctest">
+                <OverflowMenuItem id="single-item">Do Stuff</OverflowMenuItem>
+            </OverflowMenu>
+        );
+
+        expect(wrapper.find('.qa-overflow-menu-testymctest-item-single-item').length).toEqual(1);
+    });
+
 
     it('should toggle the menu on/off when clicking trigger', () => {
         const wrapper = mount(

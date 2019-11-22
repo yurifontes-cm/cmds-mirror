@@ -1,25 +1,5 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Textarea should render correctly 1`] = `
-<div
-  className="cmds-textarea-wrapper"
->
-  <label
-    className="cmds-label"
-    htmlFor="textarea"
-  >
-    Standard textarea
-     
-  </label>
-  <textarea
-    autoFocus={false}
-    className="cmds-textarea qa-textarea-textarea"
-    id="textarea"
-    required={false}
-  />
-</div>
-`;
-
 exports[`Textarea should render focused 1`] = `
 <div
   className="cmds-textarea-wrapper"

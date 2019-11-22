@@ -1,40 +1,24 @@
-import {mount, shallow} from 'enzyme';
+import {mount, shallow, render} from 'enzyme';
 import React from 'react';
 import {Tabs} from './Tabs';
 import {Tab} from './Tab';
 
 describe('Tabs', () => {
-    it('should render correctly', () => {
+
+    it('should render with a correct qa hook', () => {
         const wrapper = mount(
-            <Tabs id="render" label="Subscribers">
+            <Tabs id="testymctest" label="Subscribers">
                 <Tab
                     id="active"
+                    supplementaryText="1,520,300"
                     title="Active"
                 >
                     Active subscribers
                 </Tab>
-                <Tab
-                    id="unsubscribed"
-                    title="Unsubscribed"
-                >
-                    Unsubscribed
-                </Tab>
-                <Tab
-                    id="bounced"
-                    title="Bounced"
-                >
-                    Bounced
-                </Tab>
-                <Tab
-                    id="deleted"
-                    title="Deleted"
-                >
-                    Deleted
-                </Tab>
             </Tabs>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.qa-tabs-testymctest').length).toEqual(1);
     });
 
     it('should render a bright appearance', () => {

@@ -1,9 +1,20 @@
-import {mount, shallow} from 'enzyme';
+import {mount, shallow, render} from 'enzyme';
 import React from 'react';
 import {Choice} from './Choice';
 import {ChoiceGroup} from './ChoiceGroup';
 
 describe('Choice', () => {
+
+    it('should have the correct qa hook', () => {
+
+        const wrapper = render(<form>
+            <Choice id="songs_1" label="Island in the Sun 🌴" name="songs" type="radio" />
+        </form>);
+
+        expect(wrapper.find('.qa-choice-label-songs_1').length).toEqual(1);
+        expect(wrapper.find('.qa-input-songs_1').length).toEqual(1);
+    });
+
     it('should render a group of radio buttons', () => {
         const wrapper = mount(
             <form>

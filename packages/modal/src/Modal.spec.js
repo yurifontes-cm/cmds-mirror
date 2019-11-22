@@ -1,34 +1,17 @@
-import {mount, shallow} from 'enzyme';
+import {mount, shallow, render} from 'enzyme';
 import React from 'react';
 import {Modal} from './Modal';
 
 const className = '.cmds-modal';
 
-/**
- * TESTS
- * it should have extensible classes
- * it should accept the actions provided and render correctly
- * it should render its children
- * it should add footer text
- * it should turn on /off the close button
- * it should render the heading
- * it should set the height on the modal
- * it should fire the onOpen call back when mounted
- * it should set the position to absolute or fixed
- * it should take the width property and set the width
- */
 
 describe('Modal', () => {
-    it('renders correctly', () => {
-        const wrapper = shallow(<Modal id="modal">Button</Modal>);
 
-        expect(wrapper).toMatchSnapshot();
-    });
+    it('should have a correct qa hook based on id', () => {
+        const wrapper = render(<div><Modal id="testymctest">Button</Modal></div>);
 
-    it('opens modal without button', () => {
-        const wrapper = shallow(<Modal id="modal" closeButton={false}>Button</Modal>);
+        expect(wrapper.find('.qa-modal-testymctest').length).toEqual(1);
 
-        expect(wrapper.prop('className')).toMatchSnapshot();
     });
 
     it('opens modal with correct heading text', () => {

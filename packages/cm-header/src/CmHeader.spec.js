@@ -1,4 +1,4 @@
-import {mount} from 'enzyme';
+import {mount, render} from 'enzyme';
 import React, {Component} from 'react';
 import {CmHeader} from './CmHeader';
 import {memberNavigationLinks} from './CmHeader.paths';
@@ -11,6 +11,52 @@ describe('CMHeader', () => {
             }
         };
     };
+
+    describe('Qa hooks', () => {
+        it('should have the basic qa hooks available on render', () => {
+                const data = {
+                    accountType: 'Direct',
+                    backgroundColor: 'ffffff',
+                    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                    billingPlanSelected: false,
+                    clientName: 'chrisw',
+                    clientId: '7A9C2FC7378FE3A5',
+                    email: 'chrisw@campaignmonitor.com',
+                    logoUrl: '',
+                    name: 'Chris',
+                    permissions: {
+                        automation: true,
+                        campaigns: true,
+                        insights: true,
+                        integrations: true,
+                        overview: true,
+                        subscribers: true,
+                        transactional: true,
+                    },
+                    siteName: 'Campaign Monitor',
+            };
+    
+                const wrapper = render(<div><CmHeader {...data} /></div>);
+
+                expect(wrapper.find('.qa-site-header').length).toEqual(1);
+                expect(wrapper.find('.qa-site-header-direct').length).toEqual(1);
+
+                expect(wrapper.find('.qa-nav-main-link-Campaigns').length).toEqual(1);
+
+                expect(wrapper.find('.qa-nav-main-link-Automation').length).toEqual(1);
+                expect(wrapper.find('.qa-nav-main-link-Transactional').length).toEqual(1);
+
+                expect(wrapper.find('.qa-nav-main-link-Lists').length).toEqual(1);
+
+                expect(wrapper.find('.qa-nav-main-link-Insights').length).toEqual(1);
+
+                expect(wrapper.find('.qa-nav-main-link-App').length).toEqual(1);
+                expect(wrapper.find('.qa-drop-down-menu-list-link-help').length).toEqual(1);
+                expect(wrapper.find('.qa-member-menu-trigger').length).toEqual(1);
+                expect(wrapper.find('.qa-avatar').length).toEqual(1);
+    
+        });
+    });
 
     describe('Account type', () => {
         it('should show the Direct header, if the accountType is direct', () => {

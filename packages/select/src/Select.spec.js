@@ -3,17 +3,19 @@ import React from 'react';
 import {Select} from './Select';
 
 describe('Select', () => {
-    it('should render correctly', () => {
+
+    it('should render with the required qa hook based on id', () => {
         const wrapper = render(
-            <Select id="yep">
+            <Select id="testymctest" required={true}>
                 <option>wat</option>
                 <option>hokay</option>
                 <option>yeaaay</option>
             </Select>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.qa-select-testymctest').length).toEqual(1);
     });
+   
 
     it('should show required star if its required and showRequired star is true', () => {
         const wrapper = render(

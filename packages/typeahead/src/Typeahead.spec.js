@@ -4,6 +4,26 @@ import {Typeahead} from './Typeahead';
 
 
 describe('Typeahead', () => {
+
+    it('should render the correct qa hook', () => {
+        const wrapper = render(<div>
+            <Typeahead
+                id="testing"
+                data={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                placeholder="Select your name"
+                errorMessage="yep its an error"
+                isInvalid={true}
+                connectRight={<div className="qa-wat">wat</div>}
+            />
+       </div>);
+
+        expect(wrapper.find('.qa-typeahead-testing').length).toEqual(1);
+    });
+
     it('should only show the error message if it is invalid', () => {
         const wrapper = render(
             <Typeahead

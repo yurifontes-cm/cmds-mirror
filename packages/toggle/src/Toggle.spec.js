@@ -3,13 +3,14 @@ import React from 'react';
 import {Toggle} from './Toggle';
 
 describe('Toggle', () => {
-    it('should render the Toggle', () => {
-        const wrapper = shallow(<Toggle id="yep"
+    
+
+    it('should render the correct qa hook', () => {
+        const wrapper = shallow(<Toggle label="hokay" id="testymctest"
             name="bob" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(wrapper.find('.qa-toggle-label-testymctest').length).toEqual(1);
     });
-
     it('should accept a label for the toggle', () => {
         const wrapper = shallow(<Toggle label="hokay" id="yep"
             name="bob" />);
