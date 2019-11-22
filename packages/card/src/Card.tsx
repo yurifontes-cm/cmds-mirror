@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {OverflowIcon} from '@cmds/icon';
 import {Spinner} from '@cmds/spinner';
+import {CardThumbnailIcon} from './CardThumbnailIcon';
 import './Card.scss';
 
 interface CardActionsData {
@@ -117,34 +118,36 @@ class Card extends PureComponent<CardProps> {
                         'cmds-card__thumbnail': true,
                         'is-loading': isLoading,
                     })}>
-                        {isLoading ? (
-                            <Spinner />
-                        ) : (
-                            <a
-                                className="cmds-card__thumbnail-link"
-                                href={href}
-                            >
-                                {thumbnailSlot ? thumbnailSlot : (
-                                    <img
-                                        alt={`Thumbnail preview for ${title}`}
-                                        src={thumbnailUrl}
-                                    />
-                                )}
-                            </a>
-                        )}
+                        <a
+                            className="cmds-card__thumbnail-link"
+                            href={href}
+                        >
+                            {isLoading ? (
+                                <CardThumbnailIcon>
+                                    <Spinner />
+                                </CardThumbnailIcon>
+                            ) : (
+                                <React.Fragment>
+                                    {thumbnailSlot ? thumbnailSlot : (
+                                        <img
+                                            alt={`Thumbnail preview for ${title}`}
+                                            src={thumbnailUrl}
+                                        />
+                                    )}
+                                </React.Fragment>
+                            )}
+                        </a>
                     </div>
                 )}
                 <div className="cmds-card__content">
                     <h2 className="cmds-title cmds-g-break-word">
-                        {isLoading ? title : (
-                            <a
-                                className="cmds-card__title-link cmds-g-line-clamp"
-                                href={href}
-                                title={`${title}`}
-                            >
-                                {title}
-                            </a>
-                        )}
+                        <a
+                            className="cmds-card__title-link cmds-g-line-clamp"
+                            href={href}
+                            title={`${title}`}
+                        >
+                            {title}
+                        </a>
                     </h2>
                     {subtitle && (
                         <div className="cmds-card__subtitle">{subtitle}</div>
