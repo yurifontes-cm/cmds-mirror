@@ -167,8 +167,9 @@ class OverflowMenu extends PureComponent<Props, State> {
                         'is-active': isActive,
                     })}
                     id={triggerId}>
+
                         <span className="cmds-button__inner">
-                            <span className="cmds-button__svg-title" />
+                            <span className="cmds-button__svg-title">Trigger menu navigation</span>
                             <span className="cmds-button__text-wrapper">
                                 <OverflowIcon size="16" />
                             </span>
