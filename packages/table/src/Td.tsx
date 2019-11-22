@@ -45,7 +45,7 @@ class Td extends PureComponent<Props> {
         const classList = classNames(
             {
                 'cmds-td': true,
-                'cmds-td--left-padding': verticalAlign !== 'right',
+                'cmds-td--left-padding': textAlign !== 'right',
                 'cmds-td--subtle-link': hasSubtleLink,
                 [`cmds-td--text-align-${textAlign}`]: true,
                 [`cmds-td--vertical-align-${verticalAlign}`]: true,
