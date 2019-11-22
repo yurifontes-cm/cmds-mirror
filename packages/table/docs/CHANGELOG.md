@@ -1,3 +1,6 @@
+#### 7.0.1 (22 Nov 2019)
+* Fix: Add padding class to left and center aligned cells using `Tr` component.
+
 #### 7.0.0 (19 Nov 2019)
 * Change: Update overflow menu dependency
 
