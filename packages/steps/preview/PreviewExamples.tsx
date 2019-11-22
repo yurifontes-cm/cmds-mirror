@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {Tabs, Tab} from '@cmds/tabs';
 import {Spacing} from '@cmds/spacing';
-import {Steps} from '../src/Steps';
+import {Steps} from '@cmds/Steps';
 
 const StepsComponent = () => (
     <div>
