@@ -26,7 +26,7 @@ class Grid extends PureComponent {
                     </Spacing>
                 </Spacing>
 
-                <div className="doc-description">
+                <div className="doc-examples">
                     <p>By default the grid columns are of fixed size (i.e. columns set to pixel values). <code>cmds-grid-&lt;number&gt;</code> is assigned to each grid item, where the number represents a fraction of the 12-column grid.</p>
                     <p>When not using all of the available space, <code>cmds-grid--split</code> will push the content to the opposite end of the x-axis, leaving a gap and “splitting” the grid.</p>
                     <p>Nested grids can be created by adding a new grid directly inside of a grid item.</p>
@@ -144,7 +144,7 @@ class Grid extends PureComponent {
                     </CodeBlockExample>
                 </div>
 
-                <div className="doc-description">
+                <div className="doc-examples">
                     <h2 className="doc-h2">Fluid grid</h2>
                     <p>To get a fluid and fractional grid that fills your container, use the <code>cmds-grid--fluid</code> class modifier. Use <code>cmds-grid--wrap</code> to allow the items to wrap.</p>
                     <p>All direct children in a fluid grid container must have the class <code>cmds-grid__item</code>. This should behave as the outermost wrapper of the content of that grid item: you must separate layout from content.</p>
@@ -253,7 +253,7 @@ class Grid extends PureComponent {
                     </CodeBlockExample>
                 </div>
 
-                <div className="doc-description">
+                <div className="doc-examples">
                     <h2 className="doc-h2">Grid gutters</h2>
                     <p>Adding a vertical or horizontal gutter to your grid can be done by adding <code>cmds-grid--gutter-&lt;direction&gt;-&lt;size&gt;</code> to your grid (<code>cmds-grid</code>).</p>
                     <p>Replace <code>&lt;direction&gt;-&lt;size&gt;</code> with one of the following options:</p>

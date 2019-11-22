@@ -70,7 +70,9 @@ hr {
     margin-top: 2rem;
 }
 
-.doc-description code,
+.doc-usage code,
+.doc-longdesc__content code,
+.doc-changelog code,
 .doc-props code,
 .doc-examples code:not([class*="language-"]) {
     background-color: $cmds-g-color-light-grey;
@@ -524,6 +526,10 @@ blockquote {
     color: $cmds-g-color-almost-black;
     font-weight: $cmds-g-font-weight-bold;
     padding-bottom: 0.75rem;
+}
+
+.c-props-table td {
+    border-bottom-color: $cmds-g-color-light-grey;
 }
 
 .c-props-table .c-props-table__group-heading {
