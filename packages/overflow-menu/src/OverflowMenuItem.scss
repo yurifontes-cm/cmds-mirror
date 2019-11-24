@@ -15,7 +15,8 @@
     width: 100%;
 }
 
-.cmds-overflow-menu__item-inner:hover {
+.cmds-overflow-menu__item-inner:hover,
+.cmds-overflow-menu__item-inner:focus {
     background-color: $cmds-g-color-blue-500;
     color: $cmds-g-color-white;
     cursor: pointer;
@@ -26,7 +27,8 @@
     color: $cmds-g-color-red;
 }
 
-.cmds-overflow-menu__item.is-destructive .cmds-overflow-menu__item-inner:hover {
+.cmds-overflow-menu__item.is-destructive .cmds-overflow-menu__item-inner:hover,
+.cmds-overflow-menu__item.is-destructive .cmds-overflow-menu__item-inner:focus {
     background-color: $cmds-g-color-red;
     color: $cmds-g-color-white;
 }

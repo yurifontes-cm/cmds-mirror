@@ -39,7 +39,8 @@
         "@cm-utils/react-preview-app": "^3.3.8",
         "@cmds/button": "^7.2.3",
         "@cmds/css-internal": "*",
-        "@cmds/icon": "^5.2.0"
+        "@cmds/icon": "^5.2.0",
+        "react-hotkeys": "^2.0.0"
     },
     "devDependencies": {
         "cross-env": "^5.2.0"

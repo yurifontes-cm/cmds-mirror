@@ -2,8 +2,8 @@ import React, {PureComponent} from 'react';
 import {domClickOutside} from '@cm-utils/dom-click-outside';
 import {OverflowMenuItem} from './OverflowMenuItem';
 import './OverflowMenu.scss';
-import {Button} from '@cmds/button';
 import {OverflowIcon} from '@cmds/icon';
+import {GlobalHotKeys} from 'react-hotkeys';
 
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
@@ -11,6 +11,9 @@ import classNames from 'classnames';
 type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle' | 'right-middle' | 'top-center' | 'top-left' | 'top-right';
 
 const prependId = (str: string) => `overflow-menu-${str}`;
+
+// eslint-disable-next-line compat/compat
+const getFocusableElements = (domNode: HTMLElement) => Array.from(domNode.querySelectorAll('a:not(.is-disabled), button:not([disabled])'));
 
 interface OffsetStyle {
     offsetHorizontal?: number;
@@ -61,6 +64,8 @@ type State = {
 };
 
 class OverflowMenu extends PureComponent<Props, State> {
+    overflowMenu: any;
+    trigger: any;
     static propTypes = {
         /**
          * Child elements. Must be `<OverflowMenuItem>` component.
@@ -102,6 +107,23 @@ class OverflowMenu extends PureComponent<Props, State> {
         this.state = {
             isActive: false,
         };
+
+        this.overflowMenu = React.createRef();
+        this.trigger = React.createRef();
+    }
+
+    componentDidUpdate(prevProps: Props, prevState: State) {
+        const {isActive: prevActive} = prevState;
+        const {isActive} = this.state;
+
+        if (isActive === true && prevActive === false) {
+            
+            const menu = this.overflowMenu.current
+            const focusableElements = getFocusableElements(menu);
+            const [firstFocusableEl] = focusableElements;
+
+            (firstFocusableEl as HTMLElement).focus();
+        }
     }
 
     clickOutside = (e: MouseEvent): void => {
@@ -115,6 +137,10 @@ class OverflowMenu extends PureComponent<Props, State> {
     closeMenu = (): void => {
         this.setState({isActive: false});
         document.removeEventListener('click', this.clickOutside);
+        const {trigger} = this;
+        const {current} = trigger;
+
+        current.focus();
     };
 
     openMenu = (): void => {
@@ -131,6 +157,59 @@ class OverflowMenu extends PureComponent<Props, State> {
             this.openMenu();
         }
     };
+
+    downMenu = () => { 
+        const menu = this.overflowMenu.current
+
+        const focusableElements = getFocusableElements(menu);
+
+        const {activeElement} = document;
+
+        const [firstFocusableEl] = focusableElements;
+
+        const currentIndex = focusableElements.findIndex((el) => el === activeElement);
+
+        if (currentIndex === -1) {
+            (firstFocusableEl as HTMLElement).focus();
+            return; 
+        }
+
+        if (currentIndex === (focusableElements.length - 1)) {
+            (firstFocusableEl as HTMLElement).focus();
+            return;
+        }
+
+        const nextFocusableElement = focusableElements[currentIndex + 1];
+
+        (nextFocusableElement as HTMLElement).focus();
+
+    }
+
+    upMenu = () => {
+        const menu = this.overflowMenu.current
+
+        const focusableElements = getFocusableElements(menu);
+
+        const {activeElement} = document;
+
+        const currentIndex = focusableElements.findIndex((el) => el === activeElement);
+
+        if (currentIndex === -1) {
+            return; 
+        }
+
+        if (currentIndex === 0) {
+            const [nextFocusableElement] = focusableElements.slice(-1);
+
+            (nextFocusableElement as HTMLElement).focus();
+            return;
+        }
+
+        const nextFocusableElement = focusableElements[currentIndex - 1];
+
+        (nextFocusableElement as HTMLElement).focus();
+
+    }
 
     static defaultProps = {
         position: 'bottom-left',
@@ -151,16 +230,24 @@ class OverflowMenu extends PureComponent<Props, State> {
             }
         );
 
+        const handlers = {
+            CLOSE: this.closeMenu,
+            DOWN: this.downMenu,
+            UP: this.upMenu,
+        }
+
         const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position});
 
         return (
             <div className={classList} id={prependedId}>
+                
                 <button 
                     aria-haspopup={true}
                     aria-controls={prependedId}
                     aria-expanded={isActive}
                     aria-live="polite"
                     onClick={this.toggleMenu}
+                    ref={this.trigger}
                     className={classNames('cmds-button cmds-button--none cmds-button--icon-only', {
                         [`qa-button-${triggerId}`]: true,
                         'cmds-overflow-menu__trigger': true,
@@ -175,22 +262,30 @@ class OverflowMenu extends PureComponent<Props, State> {
                             </span>
                         </span>
                     </button>
-                {isActive && (
-                    <div className="cmds-overflow-menu__inner" style={overflowMenuOffsetStyle}>
-                        <ul
-                            aria-labelledby={prependedId}
-                            className="cmds-overflow-menu__box"
-                            role="menu"
-                        >
-                            {React.Children.toArray(children).map((overflowItem: any, index: number) => {
-                                return React.cloneElement(overflowItem, {
-                                    onClose: this.closeMenu,
-                                    parentId: prependId(id),
-                                });
-                            })}
-                        </ul>
-                    </div>
-                )}
+                    
+                    {isActive && (
+                        <GlobalHotKeys handlers={handlers} keyMap={{
+                            CLOSE: ["esc", "Escape", "Tab", "Shift+Tab"],
+                            DOWN: ["ArrowDown"],
+                            UP: ["ArrowUp"]
+                        }}>
+                            <div ref={this.overflowMenu} className="cmds-overflow-menu__inner" style={overflowMenuOffsetStyle}>
+                                <ul
+                                    aria-labelledby={prependedId}
+                                    className="cmds-overflow-menu__box"
+                                    role="menu"
+                                >
+                                    {React.Children.toArray(children).map((overflowItem: any, index: number) => {
+                                        return React.cloneElement(overflowItem, {
+                                            onClose: this.closeMenu,
+                                            parentId: prependId(id),
+                                        });
+                                    })}
+                                </ul>
+                            </div>
+                        </GlobalHotKeys>
+                    )}
+                
             </div>
         );
     }
