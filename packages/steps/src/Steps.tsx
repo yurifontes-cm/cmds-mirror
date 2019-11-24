@@ -1,6 +1,4 @@
-import React, {ReactElement} from 'react';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import React from 'react';
 import {Spacing} from '@cmds/spacing';
 import {TickIcon, StepsIcon} from '@cmds/icon';
 import './Steps.scss';
@@ -15,12 +13,6 @@ interface StepsProps {
     /** Adds the children elements. */
     children?: React.ReactNode | string;
 }
-
-/**
- * Steps component adds the counter beside each section.
- * The style of the counter will be different depending on its status.
- * Also the counter will be ticked when it has the completed status.
- */
 
 enum Statuses {
     Completed = 'completed',
