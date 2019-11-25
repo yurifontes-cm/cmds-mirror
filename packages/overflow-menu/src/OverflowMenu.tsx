@@ -304,7 +304,9 @@ class OverflowMenu extends PureComponent<Props, State> {
             CLOSE: this.closeMenu,
             DOWN: this.downMenu,
             UP: this.upMenu,
-        } : {}
+        } : {
+            CLOSE: this.closeMenu,
+        }
 
         const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position, collisions});
 
@@ -332,7 +334,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                     </button>
                     
                     {isActive && (
-                        <GlobalHotKeys handlers={handlers} keyMap={{
+                        <GlobalHotKeys handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}} keyMap={{
                             CLOSE: ["esc", "Escape", "Tab", "Shift+Tab"],
                             DOWN: ["ArrowDown"],
                             UP: ["ArrowUp"]
