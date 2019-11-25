@@ -108,7 +108,7 @@ class OverflowMenu extends PureComponent<Props, State> {
          */
         id: PropTypes.string.isRequired,
         /**
-         * Signals if the menu is active.
+         * The isActive prop can be controlled programattically, this is not recommended, and will disable the keyboard management.
          */
         isActive: PropTypes.bool,
         /**
@@ -300,11 +300,11 @@ class OverflowMenu extends PureComponent<Props, State> {
             }
         );
 
-        const handlers = {
+        const handlers = !propActive ? {
             CLOSE: this.closeMenu,
             DOWN: this.downMenu,
             UP: this.upMenu,
-        }
+        } : {}
 
         const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position, collisions});
 
