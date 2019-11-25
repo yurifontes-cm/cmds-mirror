@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {ReactPreviewApp} from '@cm-utils/react-preview-app';
 import './Preview.css';
+import '@cm-utils/polyfills';
 import '@cm-utils/react-preview-app/dist/component.css';
 
 import {examples} from './PreviewExamples';
