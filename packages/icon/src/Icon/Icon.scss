@@ -36,19 +36,3 @@
     height: rem(64);
     width: rem(64);
 }
-
-.cmds-icon-step {
-    align-items: center;
-    border: rem(2) solid $cmds-g-color-medium-grey;
-    border-radius: 50%;
-    color: $cmds-g-color-grey;
-    display: flex;
-    font-size: rem($cmds-g-font-size--small);
-    justify-content: center;
-}
-
-.cmds-icon-step--active {
-    background-color: $cmds-g-color-green;
-    border-color: $cmds-g-color-green;
-    color: $cmds-g-color-white;
-}

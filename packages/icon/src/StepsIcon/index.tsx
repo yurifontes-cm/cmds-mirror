@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import classNames from 'classnames';
 import {BaseIconProps} from '../Icon';
+import './StepsIcon.scss';
 
 interface Props extends BaseIconProps {
     isActive?: boolean;
