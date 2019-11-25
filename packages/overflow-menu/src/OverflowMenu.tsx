@@ -19,6 +19,12 @@ interface OffsetStyle {
     offsetHorizontal?: number;
     offsetVertical?: number;
     position: Position;
+    collisions?: Collisions;
+}
+
+interface Collisions {
+    bottom: boolean;
+    top: boolean;
 }
 
 interface DirectionDictionary {
@@ -26,6 +32,8 @@ interface DirectionDictionary {
 }
 
 const generateOffsetStyles = ({offsetHorizontal, offsetVertical, position}: OffsetStyle) => {
+
+
     if (!offsetHorizontal && !offsetVertical) {
         return {};
     }
@@ -45,13 +53,36 @@ const generateOffsetStyles = ({offsetHorizontal, offsetVertical, position}: Offs
 
     const offsetStyleMap = getPositionDirection();
 
-    const offsetStyles = {...offsetStyleMap};
+    const offsetStyles = {
+        ...offsetStyleMap,
+    };
 
     return Object.keys(offsetStyles).length > 0 ? offsetStyles : {};
 };
 
+// we may want  to export this from something like css internal
+enum SpazingSizes {
+    Auto = 'auto',
+    None = '0px',
+    Tiny = '8px',
+    Small = '16px',
+    Base = '24px',
+    Large = '48px',
+    XLarge = '64px',
+    XXLarge = '96px',
+}
+
+const getMenuCollisionStyles = (collisions: Collisions) => {
+    const {bottom, top} = collisions;
+
+    return bottom ? {
+        bottom: SpazingSizes.Large,
+        top: SpazingSizes.Auto,
+    } : {};
+}
+
 interface Props {
-    children: React.ReactElement<OverflowMenuItem>[] | JSX.Element[];
+    children: React.ReactElement<OverflowMenuItem>[] | React.ReactNode;
     id: string;
     isActive?: boolean;
     offsetHorizontal?: number;
@@ -61,6 +92,7 @@ interface Props {
 
 type State = {
     isActive: boolean;
+    collisions: Collisions;
 };
 
 class OverflowMenu extends PureComponent<Props, State> {
@@ -106,6 +138,10 @@ class OverflowMenu extends PureComponent<Props, State> {
         super(props);
         this.state = {
             isActive: false,
+            collisions: {
+                bottom: false,
+                top: false,
+            }
         };
 
         this.overflowMenu = React.createRef();
@@ -115,16 +151,47 @@ class OverflowMenu extends PureComponent<Props, State> {
     componentDidUpdate(prevProps: Props, prevState: State) {
         const {isActive: prevActive} = prevState;
         const {isActive} = this.state;
-
+ 
+        // when menu switches between closed and open, focus first focusable element
+        // when the menu switches, check if there is available space and report it
         if (isActive === true && prevActive === false) {
+
+            const {overflowMenu, trigger} = this;
+
+            const {current: menu} = overflowMenu;
+            const {current: sourceButton} = trigger;
+
+            const dimensions = menu.getBoundingClientRect();
+
+            const triggerDimensions = sourceButton.getBoundingClientRect();
+
+            const {top} = triggerDimensions;
+
+            const {left, width, height} = dimensions;
+
+            const collisions = {
+                top: top - height < 0,
+                bottom: window.innerHeight < top + height,
+            };
+
+            this.setCollisionSpace(collisions);
             
-            const menu = this.overflowMenu.current
             const focusableElements = getFocusableElements(menu);
             const [firstFocusableEl] = focusableElements;
 
             (firstFocusableEl as HTMLElement).focus();
         }
     }
+
+    setCollisionSpace = (collisions: Collisions) => {
+        this.setState((currentState) => {
+           return {
+            ...currentState,
+            collisions,
+           }
+        });
+    }
+
 
     clickOutside = (e: MouseEvent): void => {
         const {id} = this.props;
@@ -158,8 +225,8 @@ class OverflowMenu extends PureComponent<Props, State> {
         }
     };
 
-    downMenu = (event: React.KeyboardEvent) => {
-        event.preventDefault();
+    downMenu = (event?: KeyboardEvent) => {
+        event!.preventDefault();
         const menu = this.overflowMenu.current
 
         const focusableElements = getFocusableElements(menu);
@@ -186,8 +253,8 @@ class OverflowMenu extends PureComponent<Props, State> {
 
     }
 
-    upMenu = (event: React.KeyboardEvent) => {
-        event.preventDefault();
+    upMenu = (event?: KeyboardEvent) => {
+        event!.preventDefault();
         const menu = this.overflowMenu.current
 
         const focusableElements = getFocusableElements(menu);
@@ -219,6 +286,7 @@ class OverflowMenu extends PureComponent<Props, State> {
 
     render() {
         const {children, id, isActive: propActive, offsetHorizontal, offsetVertical, position} = this.props;
+        const {collisions} = this.state;
         const isActive = propActive || this.state.isActive;
         const prependedId = prependId(id);
 
@@ -238,25 +306,23 @@ class OverflowMenu extends PureComponent<Props, State> {
             UP: this.upMenu,
         }
 
-        const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position});
+        const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position, collisions});
 
         return (
             <div className={classList} id={prependedId}>
-                
                 <button 
+                    ref={this.trigger}
                     aria-haspopup={true}
                     aria-controls={prependedId}
                     aria-expanded={isActive}
                     aria-live="polite"
                     onClick={this.toggleMenu}
-                    ref={this.trigger}
                     className={classNames('cmds-button cmds-button--none cmds-button--icon-only', {
                         [`qa-button-${triggerId}`]: true,
                         'cmds-overflow-menu__trigger': true,
                         'is-active': isActive,
                     })}
                     id={triggerId}>
-
                         <span className="cmds-button__inner">
                             <span className="cmds-button__svg-title">Trigger menu navigation</span>
                             <span className="cmds-button__text-wrapper">
@@ -271,7 +337,11 @@ class OverflowMenu extends PureComponent<Props, State> {
                             DOWN: ["ArrowDown"],
                             UP: ["ArrowUp"]
                         }}>
-                            <div ref={this.overflowMenu} className="cmds-overflow-menu__inner" style={overflowMenuOffsetStyle}>
+                            <div ref={this.overflowMenu} className="cmds-overflow-menu__inner"
+                            style={{
+                                    ...overflowMenuOffsetStyle,
+                                    ...getMenuCollisionStyles(collisions),
+                                }}>
                                 <ul
                                     aria-labelledby={prependedId}
                                     className="cmds-overflow-menu__box"
@@ -287,7 +357,6 @@ class OverflowMenu extends PureComponent<Props, State> {
                             </div>
                         </GlobalHotKeys>
                     )}
-                
             </div>
         );
     }

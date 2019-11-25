@@ -48,10 +48,41 @@ const examples = [
         )
     },
     {
+        name: 'Bottom viewport',
+        category: 'Viewport',
+        component: () => (
+            <div style={{padding: '0 15rem'}}>
+                <div style={{minHeight: '95vh'}}></div>
+                <OverflowMenu id="yup">
+                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem>Move</OverflowMenuItem>
+                    <OverflowMenuItem>Click me</OverflowMenuItem>
+                    <OverflowMenuItem>Delete</OverflowMenuItem>
+                </OverflowMenu>
+            </div>
+        )
+    },
+    {
         name: 'Tall container',
+        category: 'Viewport',
         component: () => (
             <div style={{minHeight: '200vh', padding: '0 15rem'}}>
                 <OverflowMenu id="yup">
+                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem>Move</OverflowMenuItem>
+                    <OverflowMenuItem>Click me</OverflowMenuItem>
+                    <OverflowMenuItem>Delete</OverflowMenuItem>
+                </OverflowMenu>
+            </div>
+        )
+    },
+    {
+        name: 'Offset collisions',
+        category: 'Viewport',
+        component: () => (
+            <div style={{padding: '0 15rem'}}>
+                <div style={{minHeight: '95vh'}}></div>
+                <OverflowMenu id="yup" offsetHorizontal={50} offsetVertical={50}>
                     <OverflowMenuItem>Duplicate</OverflowMenuItem>
                     <OverflowMenuItem>Move</OverflowMenuItem>
                     <OverflowMenuItem>Click me</OverflowMenuItem>
