@@ -30,12 +30,12 @@ class Toast extends PureComponent<Props> {
         /**
          * A hook to fire when the close button is clicked. To be set in the parent component.
          */
-        onClose: PropTypes.func.isRequired
+        onClose: PropTypes.func.isRequired,
     };
 
     static defaultProps = {
         appearance: 'notification',
-        onClose: () => {}
+        onClose: () => {},
     };
 
     render() {

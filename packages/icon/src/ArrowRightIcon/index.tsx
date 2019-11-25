@@ -10,7 +10,8 @@ interface Props extends BaseIconProps {
 class ArrowRightIcon extends PureComponent<Props, {}> {
     render() {
         return (
-            <Icon viewBox="0 0 14 12"
+            <Icon
+                viewBox="0 0 14 12"
                 {...this.props}
             >
                 <path

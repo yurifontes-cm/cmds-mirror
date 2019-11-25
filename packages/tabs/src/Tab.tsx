@@ -28,7 +28,7 @@ class Tab extends PureComponent<Props> {
         /**
          * Title for the component.
          */
-        title: PropTypes.string
+        title: PropTypes.string,
     };
 
     render() {

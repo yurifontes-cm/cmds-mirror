@@ -41,13 +41,15 @@ class Spinner extends PureComponent<Props> {
                     }
                 )}
             >
-                <div aria-live="polite"
+                <div
+                    aria-live="polite"
                     className="cmds-g-visuallyhidden"
                     role="status"
                 >
                     Loading, please wait
                 </div>
-                <div aria-hidden={true}
+                <div
+                    aria-hidden={true}
                     className="cmds-spinner__indicator"
                 />
             </div>

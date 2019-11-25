@@ -30,11 +30,11 @@ class FormHint extends PureComponent<Props> {
         /** A unique identifier for the component. */
         id: PropTypes.string.isRequired,
         /** Flags whether or not to show desription or error text */
-        isInvalid: PropTypes.bool
+        isInvalid: PropTypes.bool,
     };
 
     static defaultProps = {
-        block: true
+        block: true,
     };
 
     render() {
@@ -46,7 +46,7 @@ class FormHint extends PureComponent<Props> {
                     'cmds-form-hint': true,
                     'cmds-form-hint--no-block': !block,
                     'is-invalid': isInvalid,
-                    [`qa-form-hint-${id}`]: true
+                    [`qa-form-hint-${id}`]: true,
                 })}
                 id={`${id}-hint`}
             >

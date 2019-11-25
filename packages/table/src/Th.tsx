@@ -31,12 +31,12 @@ class Th extends PureComponent<Props> {
         /**
          * A fixed width for the table cell. Will apply to all cells in that column.
          */
-        width: PropTypes.string
+        width: PropTypes.string,
     };
 
     static defaultProps = {
         textAlign: 'center',
-        verticalAlign: 'top'
+        verticalAlign: 'top',
     };
 
     render() {
@@ -46,13 +46,13 @@ class Th extends PureComponent<Props> {
             {
                 'cmds-th': true,
                 [`cmds-th--text-align-${textAlign}`]: true,
-                [`cmds-th--vertical-align-${verticalAlign}`]: true
+                [`cmds-th--vertical-align-${verticalAlign}`]: true,
             },
             className
         );
 
         const cellWidth = {
-            width: `${width}`
+            width: `${width}`,
         };
 
         return (

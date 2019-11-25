@@ -49,7 +49,7 @@ class Banner extends PureComponent<Props, {}> {
         /**
          * A hook to fire when the close button is clicked. To be set in the parent component.
          */
-        onClose: PropTypes.func
+        onClose: PropTypes.func,
     };
 
     static defaultProps = {
@@ -65,7 +65,7 @@ class Banner extends PureComponent<Props, {}> {
             {
                 'cmds-banner': true,
                 [`cmds-banner--${appearance}`]: appearance,
-                [`qa-banner--${id}`]: id
+                [`qa-banner--${id}`]: id,
             }
         );
 
@@ -73,7 +73,7 @@ class Banner extends PureComponent<Props, {}> {
             info: InfoIcon,
             success: TickIcon,
             error: CloseCircleIcon,
-            caution: CautionIcon
+            caution: CautionIcon,
         };
 
         const AppearanceIcon = iconAppearanceTypes[appearance] || InfoIcon;

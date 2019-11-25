@@ -154,7 +154,8 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                 </label>
                 <div className={classNames({'cmds-input__connect-right': connectRight})}>
                     <div className={classNames({'cmds-select__connect-right-inner': connectRight})}>
-                        <div className={classNames({
+                        <div
+                            className={classNames({
                             'cmds-input-icon-wrapper': icon,
                             [`cmds-input-icon-wrapper--position-${iconPosition}`]: icon && iconPosition,
                         })}>

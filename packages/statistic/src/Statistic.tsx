@@ -7,8 +7,8 @@ import {Tooltip} from '@cmds/tooltip';
 const I18N = {
     ASSISTIVE_TEXT: {
         STATISTIC_HEADING: 'Metric for: ',
-        STATISTIC_VALUE: 'Currently no data available.'
-    }
+        STATISTIC_VALUE: 'Currently no data available.',
+    },
 };
 
 interface Props {
@@ -32,7 +32,7 @@ const convertToDecimal = (num: number, decCount: number = 0) => {
 };
 
 const formatValue = (value: number, type: boolean) =>
-    type ? appendPercentageSymbol(convertToDecimal(value, 1)) : numberWithCommas(convertToDecimal(value));
+    (type ? appendPercentageSymbol(convertToDecimal(value, 1)) : numberWithCommas(convertToDecimal(value)));
 
 class Statistic extends PureComponent<Props> {
     static propTypes = {
@@ -77,12 +77,12 @@ class Statistic extends PureComponent<Props> {
          * Not providing a `value` makes
          * the component render in its empty state.
          */
-        value: PropTypes.number
+        value: PropTypes.number,
     };
 
     static defaultProps = {
         isEmpty: false,
-        isValuePercentage: true
+        isValuePercentage: true,
     };
 
     render() {
@@ -95,13 +95,13 @@ class Statistic extends PureComponent<Props> {
             labelDescription,
             supplementaryLabel,
             supplementaryValue,
-            value
+            value,
         } = this.props;
 
         const classList = classNames(
             {
                 'cmds-statistic': true,
-                'cmds-statistic--empty': isEmpty
+                'cmds-statistic--empty': isEmpty,
             }
         );
 

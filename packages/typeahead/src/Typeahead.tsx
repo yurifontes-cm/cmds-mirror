@@ -73,7 +73,7 @@ class Typeahead extends PureComponent<Props> {
         } = this.props;
 
         const filterOptions = customFilter ? {
-            filterOption: customFilter
+            filterOption: customFilter,
         } : {}
 
         const formHint = (

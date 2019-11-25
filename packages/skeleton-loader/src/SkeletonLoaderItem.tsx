@@ -10,7 +10,7 @@ class SkeletonLoaderItem extends PureComponent<Props> {
         const {width} = this.props;
 
         const itemWidth = {
-            width: `${width}`
+            width: `${width}`,
         };
 
         return (

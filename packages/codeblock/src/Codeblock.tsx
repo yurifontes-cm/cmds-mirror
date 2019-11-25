@@ -6,8 +6,6 @@ import './prismjs-vs.scss';
 import Prism from 'prismjs';
 import 'prismjs/components/prism-jsx';
 
-/* eslint react/no-danger: 0 */
-
 interface CodeblockProps {
     /**
      * Child elements.
@@ -33,10 +31,12 @@ class Codeblock extends PureComponent<CodeblockProps> {
                 className={classNames({
                     [`cmds-codeblock`]: true,
                 })}>
-                <pre className={classNames({
+                <pre
+                    className={classNames({
                         [`language-${language}`]: language,
                     })}>
-                    <code className={classNames({
+                    <code
+                        className={classNames({
                             [`language-${language}`]: language,
                         })}
                         dangerouslySetInnerHTML={prismHTML}
@@ -47,4 +47,4 @@ class Codeblock extends PureComponent<CodeblockProps> {
     }
 };
 
-export { Codeblock };
+export {Codeblock};

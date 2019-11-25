@@ -1,2 +1,2 @@
-export { Card } from './Card';
-export { CardThumbnailIcon } from './CardThumbnailIcon';
+export {Card} from './Card';
+export {CardThumbnailIcon} from './CardThumbnailIcon';

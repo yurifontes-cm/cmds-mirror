@@ -83,7 +83,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                         <button
                                             onClick={() => actionOnNotification(NotificationInboxAction.READ)}
                                             disabled={notifications.every((x) => x.read)}
-                                            aria-live="polite" className="cmds-button cmds-button--link-secondary qa-button-mark-all cmds-notification-inbox__markall" 
+                                            aria-live="polite" className="cmds-button cmds-button--link-secondary qa-button-mark-all cmds-notification-inbox__markall"
                                             id="mark-all">
                                             <span className="cmds-button__inner">
                                                 <span className="cmds-button__text-wrapper">

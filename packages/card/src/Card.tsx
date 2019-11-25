@@ -114,7 +114,8 @@ class Card extends PureComponent<CardProps> {
         return (
             <div className="cmds-card">
                 {hasThumbnailOrThumbnailUrl && (
-                    <div className={classNames({
+                    <div
+                        className={classNames({
                         'cmds-card__thumbnail': true,
                         'is-loading': isLoading,
                     })}>
@@ -192,4 +193,4 @@ class Card extends PureComponent<CardProps> {
     }
 };
 
-export { Card };
+export {Card};

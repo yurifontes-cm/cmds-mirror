@@ -24,12 +24,12 @@ class Icon extends PureComponent<IconProps> {
         /** Allows you to choose one of the sizes: 8, 16, 24, 32, 64 for the Icon. */
         size: PropTypes.oneOf(['8', '16', '24', '28', '32', '64']),
         /** SVG viewbox */
-        viewBox: PropTypes.string
+        viewBox: PropTypes.string,
     };
 
     static defaultProps = {
         color: 'currentColor',
-        size: '16'
+        size: '16',
     };
 
     render() {
@@ -42,7 +42,7 @@ class Icon extends PureComponent<IconProps> {
                 className={classNames(
                     'cmds-icon',
                     {
-                        [`cmds-icon--size-${size}`]: true
+                        [`cmds-icon--size-${size}`]: true,
                     }
                 )}
                 focusable="false"

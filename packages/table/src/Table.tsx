@@ -25,7 +25,7 @@ class Table extends PureComponent<Props> {
         const {
             appearance,
             children,
-            id
+            id,
         } = this.props;
 
         const classList = classNames(

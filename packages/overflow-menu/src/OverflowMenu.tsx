@@ -130,7 +130,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             'right-middle',
             'top-center',
             'top-left',
-            'top-right'
+            'top-right',
         ]),
     };
 
@@ -141,7 +141,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             collisions: {
                 bottom: false,
                 top: false,
-            }
+            },
         };
 
         this.overflowMenu = React.createRef();
@@ -151,7 +151,7 @@ class OverflowMenu extends PureComponent<Props, State> {
     componentDidUpdate(prevProps: Props, prevState: State) {
         const {isActive: prevActive} = prevState;
         const {isActive} = this.state;
- 
+
         // when menu switches between closed and open, focus first focusable element
         // when the menu switches, check if there is available space and report it
         if (isActive === true && prevActive === false) {
@@ -175,7 +175,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             };
 
             this.setCollisionSpace(collisions);
-            
+
             const focusableElements = getFocusableElements(menu);
             const [firstFocusableEl] = focusableElements;
 
@@ -239,7 +239,7 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         if (currentIndex === -1) {
             (firstFocusableEl as HTMLElement).focus();
-            return; 
+            return;
         }
 
         if (currentIndex === (focusableElements.length - 1)) {
@@ -264,7 +264,7 @@ class OverflowMenu extends PureComponent<Props, State> {
         const currentIndex = focusableElements.findIndex((el) => el === activeElement);
 
         if (currentIndex === -1) {
-            return; 
+            return;
         }
 
         if (currentIndex === 0) {
@@ -296,7 +296,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             {
                 'cmds-overflow-menu': true,
                 [`cmds-overflow-menu--${position}`]: position,
-                [`qa-overflow-menu qa-${prependedId}`]: true
+                [`qa-overflow-menu qa-${prependedId}`]: true,
             }
         );
 
@@ -310,7 +310,7 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         return (
             <div className={classList} id={prependedId}>
-                <button 
+                <button
                     ref={this.trigger}
                     aria-haspopup={true}
                     aria-controls={prependedId}
@@ -330,15 +330,17 @@ class OverflowMenu extends PureComponent<Props, State> {
                             </span>
                         </span>
                     </button>
-                    
+
                     {isActive && (
-                        <GlobalHotKeys handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}} keyMap={{
-                            CLOSE: ["esc", "Escape", "Tab", "Shift+Tab"],
-                            DOWN: ["ArrowDown"],
-                            UP: ["ArrowUp"]
+                        <GlobalHotKeys
+                            handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}} keyMap={{
+                            CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
+                            DOWN: ['ArrowDown'],
+                            UP: ['ArrowUp'],
                         }}>
-                            <div ref={this.overflowMenu} className="cmds-overflow-menu__inner"
-                            style={{
+                            <div
+                                ref={this.overflowMenu} className="cmds-overflow-menu__inner"
+                                style={{
                                     ...overflowMenuOffsetStyle,
                                     ...getMenuCollisionStyles(collisions),
                                 }}>

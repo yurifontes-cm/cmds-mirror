@@ -32,12 +32,12 @@ class Td extends PureComponent<Props> {
         /**
          * Vertical alignment of text in a table data cell. The default is **top**.
          */
-        verticalAlign: PropTypes.string
+        verticalAlign: PropTypes.string,
     };
 
     static defaultProps = {
         textAlign: 'left',
-        verticalAlign: 'top'
+        verticalAlign: 'top',
     };
 
     render() {

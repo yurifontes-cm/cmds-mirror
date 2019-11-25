@@ -43,7 +43,7 @@ class Progress extends PureComponent<Props> {
         appearance: 'line',
         color: 'green',
         percent: 0,
-        stepMax: 100
+        stepMax: 100,
     };
 
     render() {
@@ -51,13 +51,13 @@ class Progress extends PureComponent<Props> {
 
         const appearanceTypes = {
             line: 'line',
-            'line-top': 'line-top'
+            'line-top': 'line-top',
         };
 
         const appearanceType = appearanceTypes[appearance];
 
         const colorTypes = {
-            green: 'green'
+            green: 'green',
         };
 
         const colorType = colorTypes[color];
@@ -66,16 +66,16 @@ class Progress extends PureComponent<Props> {
             {
                 'cmds-progress': true,
                 [`cmds-progress--${appearanceType}`]: appearanceType,
-                [`cmds-progress--${color}`]: colorType
+                [`cmds-progress--${color}`]: colorType,
             }
         );
 
         const svgPath = {
-            line: 'M 0,2 L 100,2'
+            line: 'M 0,2 L 100,2',
         };
 
         const progressStyle = {
-            strokeDashoffset: reversePercent(percent)
+            strokeDashoffset: reversePercent(percent),
         };
 
         return (

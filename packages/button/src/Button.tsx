@@ -50,7 +50,7 @@ class Button extends PureComponent<Props, {}> {
         /** Add a size of the button. */
         size: PropTypes.oneOf(['small', 'large', 'full']),
         /** Add target attribute to a link within the button component, if a href prop is provided. */
-        target: PropTypes.string
+        target: PropTypes.string,
     };
 
     static defaultProps = {
@@ -89,7 +89,7 @@ class Button extends PureComponent<Props, {}> {
                 'is-loading': isLoading,
                 'cmds-button--none': isIconOnly,
                 'cmds-button--icon-only': isIconOnly,
-                [`qa-button-${id}`]: id
+                [`qa-button-${id}`]: id,
             }
         );
 
@@ -108,7 +108,7 @@ class Button extends PureComponent<Props, {}> {
                 role: href ? 'button' : null,
                 tabIndex: href && isDisabled ? -1 : undefined,
                 type: href ? undefined : type,
-                target: href && target ? target : undefined
+                target: href && target ? target : undefined,
             },
             <span className="cmds-button__inner">
                 {isIconOnly && <span className="cmds-button__svg-title">{iconTitle}</span>}
@@ -120,7 +120,7 @@ class Button extends PureComponent<Props, {}> {
                 )}
                 <span
                     className={classNames({
-                        'cmds-button__text-wrapper': true
+                        'cmds-button__text-wrapper': true,
                     })}
                 >
                     {childrenArray.map((element, index) => {
