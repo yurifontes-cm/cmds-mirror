@@ -48,6 +48,19 @@ const examples = [
         )
     },
     {
+        name: 'Tall container',
+        component: () => (
+            <div style={{minHeight: '200vh', padding: '0 15rem'}}>
+                <OverflowMenu id="yup">
+                    <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem>Move</OverflowMenuItem>
+                    <OverflowMenuItem>Click me</OverflowMenuItem>
+                    <OverflowMenuItem>Delete</OverflowMenuItem>
+                </OverflowMenu>
+            </div>
+        )
+    },
+    {
         name: 'Passing `isActive` prop',
         component: () => (
             <div style={{padding: '0 15rem'}}>

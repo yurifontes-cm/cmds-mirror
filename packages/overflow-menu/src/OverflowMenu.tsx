@@ -158,7 +158,8 @@ class OverflowMenu extends PureComponent<Props, State> {
         }
     };
 
-    downMenu = () => { 
+    downMenu = (event: React.KeyboardEvent) => {
+        event.preventDefault();
         const menu = this.overflowMenu.current
 
         const focusableElements = getFocusableElements(menu);
@@ -185,7 +186,8 @@ class OverflowMenu extends PureComponent<Props, State> {
 
     }
 
-    upMenu = () => {
+    upMenu = (event: React.KeyboardEvent) => {
+        event.preventDefault();
         const menu = this.overflowMenu.current
 
         const focusableElements = getFocusableElements(menu);
