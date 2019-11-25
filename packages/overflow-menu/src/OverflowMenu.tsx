@@ -304,9 +304,7 @@ class OverflowMenu extends PureComponent<Props, State> {
             CLOSE: this.closeMenu,
             DOWN: this.downMenu,
             UP: this.upMenu,
-        } : {
-            CLOSE: this.closeMenu,
-        }
+        } : {}
 
         const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position, collisions});
 
