@@ -1,3 +1,6 @@
+#### 12.1.0 (26 Nov 2019)
+* Add: focus locking to modal
+
 #### 12.0.0 (18 Nov 2019)
 
 * Change: Remove className prop from modal
