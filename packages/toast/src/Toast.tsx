@@ -1,15 +1,12 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import {CloseIcon} from '@cmds/icon';
 import './Toast.scss';
 
-// eslint-disable-next-line max-len
-const closeSVGPath =
-    'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
-
 interface Props {
-    appearance: 'notification' | 'suggestion';
-    onClose: () => void;
+    appearance: 'caution' | 'success' | 'error';
+    onClose?: () => void;
     children: React.ReactNode | React.ReactNode[];
     id: string;
 }
@@ -26,16 +23,23 @@ class Toast extends PureComponent<Props> {
         /**
          * Specifies the appearance of the component.
          */
-        appearance: PropTypes.oneOf(['notification', 'suggestion']),
+        appearance: PropTypes.oneOf(['caution', 'success', 'error']),
+        /**
+         * Child elements.
+         */
+        children: PropTypes.node.isRequired,
+        /**
+         * A unique identifier for the component.
+         */
+        id: PropTypes.string.isRequired,
         /**
          * A hook to fire when the close button is clicked. To be set in the parent component.
          */
-        onClose: PropTypes.func.isRequired,
+        onClose: PropTypes.func,
     };
 
     static defaultProps = {
-        appearance: 'notification',
-        onClose: () => {},
+        appearance: 'caution',
     };
 
     render() {
@@ -52,11 +56,11 @@ class Toast extends PureComponent<Props> {
         return (
             <div className={classList} role="alert">
                 <div className="cmds-toast__inner">
-                    <button className="cmds-toast__close" onClick={onClose}>
-                        <svg focusable="false" height="8" role="presentation" viewBox="8 8 8 8" width="8">
-                            <path d={closeSVGPath} fill="currentColor" />
-                        </svg>
-                    </button>
+                    {onClose && (
+                        <button className="cmds-toast__close" onClick={onClose}>
+                            <CloseIcon size="16" />
+                        </button>
+                    )}
                     {children}
                 </div>
             </div>

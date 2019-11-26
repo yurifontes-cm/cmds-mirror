@@ -13,13 +13,21 @@ const examples = [
         )
     },
     {
-        name: 'Suggestion',
+        name: 'Success',
         component: () => (
-            <Toast appearance="suggestion">
+            <Toast appearance="success">
                 <h3 className="cmds-toast__heading">Sign up forms</h3>
                 <p>
                     Make it easy for <a href="#">people to join your list</a> from your site, Facebook, or your iPad.
                 </p>
+            </Toast>
+        )
+    },
+    {
+        name: 'Error',
+        component: () => (
+            <Toast appearance="error">
+                <p>Can’t duplicate ‘Welcome template’ right now. <a href="#">Refresh</a></p>
             </Toast>
         )
     }

@@ -4,32 +4,57 @@
  *  Toast
  */
 
+$cmds-toast-padding: rem($cmds-g-space-base);
+
+/**
+ * 1. Defensive line-height for when parent is aligned center, e.g. Journeys.
+ */
+
 .cmds-toast {
     background: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-grey-300;
-    border-left: rem(4) solid;
-    border-radius: rem(3);
-    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-700, 0.1);
+    border-radius: rem($cmds-g-border-radius-large);
+    box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
     max-width: rem(320);
-    text-align: left;
+    text-align: left; // [1]
     width: 100%;
 }
 
-.cmds-toast--notification {
-    border-left-color: $cmds-g-color-orange-400;
+.cmds-toast__inner {
+    &::before {
+        content: '';
+        border-top-left-radius: rem($cmds-g-border-radius-large);
+        border-bottom-left-radius: rem($cmds-g-border-radius-large);
+        height: 100%;
+        left: 0;
+        position: absolute;
+        top: 0;
+        width: rem(11);
+    }
 }
 
-.cmds-toast--suggestion {
-    border-left-color: $cmds-g-color-green-400;
+.cmds-toast--caution .cmds-toast__inner::before {
+    background-color: $cmds-g-color-orange-400;
+}
+
+.cmds-toast--success .cmds-toast__inner::before {
+    background-color: $cmds-g-legacy-color-green-600; // this is very legacy (pre 2017) and will eventually be replaced
+}
+
+.cmds-toast--error .cmds-toast__inner::before {
+    background-color: $cmds-g-color-red-700;
 }
 
 .cmds-toast__inner {
-    padding: rem($cmds-g-spacing-x-large);
+    padding-bottom: $cmds-toast-padding;
+    padding-left: calc($cmds-toast-padding + 11px);
+    padding-right: rem($cmds-g-space-large);
+    padding-top: $cmds-toast-padding;
     position: relative;
 }
 
 .cmds-toast__inner > p {
-    font-size: rem($cmds-g-font-size-small);
+    font-size: rem($cmds-g-font-size);
 }
 
 .cmds-toast__inner > p:not(:last-child) {
