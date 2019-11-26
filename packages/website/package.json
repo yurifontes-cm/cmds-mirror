@@ -41,11 +41,7 @@
     "@cmds/divider": "^3.0.0",
     "@cmds/drop-menu": "^1.0.1",
     "@cmds/edit-inline": "^7.1.1",
-<<<<<<< HEAD
-    "@cmds/form-hint": "^3.0.1",
-=======
     "@cmds/form-hint": "^3.1.0",
->>>>>>> bcb57204a477f5d2f95db545610599d497ec1dea
     "@cmds/icon": "^7.1.1",
     "@cmds/input": "^9.0.1",
     "@cmds/input-select": "^4.0.1",
