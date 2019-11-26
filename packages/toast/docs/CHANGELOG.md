@@ -1,3 +1,10 @@
+#### 6.0.0 (26 Nov 2019)
+
+* Change: Update visual appearance of component.
+* Change: Update `appearance` values to be more consistent with other components.
+* Add: Subtle fade in animation.
+* Add: `Toaster` wrapper component to position Toast or multiple Toasts and handle spacing.
+
 #### 5.0.0 (19 Nov 2019)
 
 * Change: make id mandatory to generate qa hook
