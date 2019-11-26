@@ -1,6 +1,7 @@
-import {mount, shallow} from 'enzyme';
+import {mount, render, shallow} from 'enzyme';
 import React from 'react';
 import {Toast} from './Toast';
+import {Toaster} from './Toaster';
 
 /**
  * TESTS
@@ -20,6 +21,29 @@ describe('Toast', () => {
         );
 
         expect(wrapper.find('.qa-toast-testymctest').length).toEqual(1);
+    });
+
+});
+
+describe('Toaster', () => {
+    it('should render the correct position', () => {
+        const wrapper = render(
+            <div style={{position: 'relative', width: '100%', height: '100%', zIndex: '1', backgroundColor: 'rgba(236, 236, 237, 0.8)'}}>
+                <Toaster position="bottom-right">
+                    <Toast id="duplicate-welcome" appearance="error" onClose={() => {console.log('Toast closed')}}>
+                        <p>Can’t duplicate ‘Welcome template’ right now. <a href="#">Refresh</a></p>
+                    </Toast>
+                    <Toast id="duplicate-you-give-love-a-bad-name" appearance="error" onClose={() => {console.log('Toast closed')}}>
+                        <p>Can’t duplicate ‘You Give Love A Bad Name’ right now. <a href="#">Refresh</a></p>
+                    </Toast>
+                    <Toast id="duplicate-covered-in-chrome" appearance="error" onClose={() => {console.log('Toast closed')}}>
+                        <p>Can’t duplicate ‘Covered in Chrome’ right now. <a href="#">Refresh</a></p>
+                    </Toast>
+                </Toaster>
+            </div>
+        );
+
+        expect(wrapper.find('.cmds-toaster--bottom-right').length).toEqual(1);
     });
 
 });

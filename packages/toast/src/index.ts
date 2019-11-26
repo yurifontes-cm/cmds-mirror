@@ -1,3 +1,4 @@
 import {Toast} from './Toast';
+import {Toaster} from './Toaster';
 
-export {Toast};
+export {Toast, Toaster};
