@@ -27,6 +27,7 @@ interface Props {
     onClose: () => void;
     onOpen: () => void;
     scrollableContent?: boolean;
+    size?: 'base' | 'large';
     width?: number;
 }
 
@@ -56,11 +57,13 @@ class Modal extends PureComponent<Props> {
          * Specifies if the content of the Modal should be scrollable.
          */
         scrollableContent: PropTypes.bool,
+        /** Adds the size of the modal. */
+        size: PropTypes.oneOf(['base', 'large']),
         /**
          * Sets the width of the modal. Provide a pixel value (without the unit).
          * If not provided, will be as wide as the content within.
          */
-        width: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+        width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
     };
 
     static defaultProps = {
@@ -70,6 +73,7 @@ class Modal extends PureComponent<Props> {
         onClose: () => {},
         onOpen: () => {},
         scrollableContent: false,
+        size: 'base',
     };
 
     componentDidMount() {
@@ -123,24 +127,33 @@ class Modal extends PureComponent<Props> {
             onClose,
             onOpen,
             scrollableContent,
+            size,
             width,
             ...props
         } = this.props;
 
         const modalInnerClassList = classNames({
             'cmds-modal__inner': true,
-            'is-active': true
+            'is-active': true,
         });
 
         const modalClassList = classNames({
             'cmds-modal': true,
             [`cmds-modal--appearance-${appearance}`]: true,
             [`qa-modal-${id}`]: id,
+            [`cmds-modal--size-${size}`]: size && true,
         });
 
         const modalStyle = {
-            width: width ? width + 'px' : 'auto',
+            width: width && size !== 'large' ? width + 'px' : 'auto',
         };
+
+        // display a warning message that having a `large` `size` will disable `width`
+        if (width && size === 'large') {
+            console.warn(
+                'CMDS Warning: The `large` value for the `size` prop will override the `width` prop value so no need the `width` prop. Please remove it.'
+            );
+        }
 
         return (
             <div className={modalClassList}>
@@ -150,8 +163,7 @@ class Modal extends PureComponent<Props> {
                     aria-modal="true"
                     className={modalInnerClassList}
                     role="dialog"
-                    style={modalStyle}
-                >
+                    style={modalStyle}>
                     {closeButton && (
                         <button className="cmds-modal__close" onClick={onClose}>
                             <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24">
@@ -170,12 +182,11 @@ class Modal extends PureComponent<Props> {
                         className="cmds-modal__content"
                         style={{
                             overflowY: scrollableContent ? 'auto' : 'initial',
-                        }}
-                    >
+                        }}>
                         {children}
                     </div>
 
-                    {(actions !== undefined) && (
+                    {actions !== undefined && (
                         <footer className="cmds-modal__footer">
                             {actions.map((action, index) => {
                                 const {appearance: buttonAppearance, text, onClick, ...actionProps} = action;
