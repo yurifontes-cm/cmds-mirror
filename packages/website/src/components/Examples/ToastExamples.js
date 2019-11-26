@@ -6,8 +6,15 @@ import {CodeBlock} from '~components/CodeBlock';
 
 const MultipleToastsExample = () => {
     const [isActive, setActive] = useState(false);
+    const [toastActive, setToastActive] = useState(true);
 
     const [bread, createToast] = useState([
+        {
+            id: 'duplicate-the-curse',
+            text: 'Can’t duplicate ‘The Curse – Atreyu’ right now.',
+            appearance: 'error',
+            onClose: () => {console.log('pass your own onClose event')}
+        },
         {
             id: 'duplicate-hungry-ghost',
             text: 'Duplicating ‘Hungry Ghost – Violent Soho',
@@ -17,7 +24,13 @@ const MultipleToastsExample = () => {
             id: 'duplicate-waking-the-fallen',
             text: 'Successfully duplicated ‘Waking the Fallen – Avenged Sevenfold’.',
             appearance: 'success',
-            onClose: () => {console.log('Toast closed')},
+            onClose: () => {console.log('pass your own onClose event')}
+        },
+        {
+            id: 'duplicate-pacific-daydream',
+            text: 'Successfully duplicated ‘Pacific Daydream – Weezer’.',
+            appearance: 'success',
+            onClose: () => {console.log('pass your own onClose event')}
         },
     ]);
 
@@ -33,6 +46,10 @@ const MultipleToastsExample = () => {
         ]);
     }
 
+    const closeToast = () => {
+
+    }
+
     return (
         <React.Fragment>
             <div style={{zIndex: '3'}}>
@@ -42,7 +59,7 @@ const MultipleToastsExample = () => {
                     onClick={() => {setActive(!isActive)}}
                 >
                     <span role="img">🍞</span>&nbsp;
-                    {isActive ? 'Hide' : 'Show'}&nbsp;multiple Toast components
+                    Show multiple Toast components
                 </Button>
             </div>
             {isActive && (
@@ -81,9 +98,6 @@ const MultipleToastsExample = () => {
                         </div>
                     </div>
                     <Toaster position="bottom-right">
-                        <Toast appearance="error">
-                            <p>Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a></p>
-                        </Toast>
                         {bread.map((toast) => (
                             <Toast
                                 id={toast.id}
@@ -155,6 +169,9 @@ const ToastExamples = () => (
     </Toast>
     <Toast id="duplicate-waking-the-fallen" appearance="success" onClose={() => {console.log('Toast closed')}}>
         <p>Successfully duplicated ‘Waking the Fallen – Avenged Sevenfold’.</p>
+    </Toast>
+    <Toast id="duplicate-pacific-daydream" appearance="success" onClose={() => {console.log('Toast closed')}}>
+        <p>Successfully duplicated ‘Pacific Daydream – Weezer’.</p>
     </Toast>
 </Toaster>`}
             </CodeBlock>
