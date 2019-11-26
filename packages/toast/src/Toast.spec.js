@@ -23,6 +23,17 @@ describe('Toast', () => {
         expect(wrapper.find('.qa-toast-testymctest').length).toEqual(1);
     });
 
+    it('should render the correct qa hook on the close button', () => {
+        const wrapper = shallow(
+            <Toast id="burnttoast" onClose={() => {console.log('aye')}}>
+                <h3 className="cmds-toast__heading">Journey off</h3>
+                <p>No new subscribers will enter the journey.</p>
+                <p>Existing subscribers will continue to move through the journey steps but no emails will be sent.</p>
+            </Toast>
+        );
+
+        expect(wrapper.find('.qa-toast-close-burnttoast').length).toEqual(1);
+    });
 });
 
 describe('Toaster', () => {

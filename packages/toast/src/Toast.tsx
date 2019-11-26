@@ -45,7 +45,7 @@ class Toast extends PureComponent<Props> {
     render() {
         const {appearance, children, id, onClose} = this.props;
 
-        const classList = classNames(
+        const toastClassList = classNames(
             {
                 'cmds-toast': true,
                 [`cmds-toast--${appearance}`]: true,
@@ -53,11 +53,18 @@ class Toast extends PureComponent<Props> {
             }
         );
 
+        const toastCloseClassList = classNames(
+            {
+                'cmds-toast__close': true,
+                [`qa-toast-close-${id}`]: true,
+            }
+        );
+
         return (
-            <div className={classList} role="alert">
+            <div className={toastClassList} role="alert">
                 <div className="cmds-toast__inner">
                     {onClose && (
-                        <button className="cmds-toast__close" onClick={onClose}>
+                        <button className={toastCloseClassList} onClick={onClose}>
                             <CloseIcon size="16" />
                         </button>
                     )}
