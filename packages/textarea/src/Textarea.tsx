@@ -105,7 +105,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
-                        'cmds-label': true
+                        'cmds-label': true,
                     })}
                     htmlFor={id}
                 >
@@ -120,7 +120,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                         'cmds-textarea': true,
                         [`cmds-textarea--resize-${resize}`]: resize,
                         'is-invalid': isInvalid,
-                        [`qa-textarea-${id}`]: true
+                        [`qa-textarea-${id}`]: true,
                     })}
                     id={id}
                     required={required}

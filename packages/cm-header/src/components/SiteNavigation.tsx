@@ -47,7 +47,7 @@ const SiteNavigation = ({accountType, permissions, active, hasErrors}: SiteNavig
                                     'cmds-header__site-navigation-link--direct': isDirectAccount,
                                     'cmds-header__site-navigation-link--agency': !isDirectAccount,
                                     [`qa-nav-main-link-${name}`]: true,
-                                    'is-active': active === id
+                                    'is-active': active === id,
                                 })}
                                 href={link}
                                 title={name}

@@ -18,7 +18,7 @@ const DropDownMenu = ({children, className, position, id, offsetTop, offsetLeft}
 
     const offsetStyles = {
         ...marginTop,
-        ...marginLeft
+        ...marginLeft,
     };
 
     return (
@@ -27,7 +27,7 @@ const DropDownMenu = ({children, className, position, id, offsetTop, offsetLeft}
                 {
                     'cmds-header__drop-down-menu': true,
                     [`cmds-header__drop-down-menu--position-${position}`]: true,
-                    'qa-menu-target': true
+                    'qa-menu-target': true,
                 },
                 className
             )}
@@ -35,7 +35,7 @@ const DropDownMenu = ({children, className, position, id, offsetTop, offsetLeft}
             <div
                 className={classNames(
                     {
-                        'cmds-header__drop-down-menu-inner': true
+                        'cmds-header__drop-down-menu-inner': true,
                     },
                     className
                 )}

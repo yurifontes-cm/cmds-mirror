@@ -86,18 +86,18 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
 
     componentDidMount() {
         const {
-            children
+            children,
         } = this.props;
 
         const {
-            checkedItems
+            checkedItems,
         } = this.state;
 
         this.setState(() => ({
             checkedItems: {
                 ...checkedItems,
                 [parentName]: (getCheckedChildrenCount(checkedItems) > 0) !== false,
-            }
+            },
         }), () => {
             if (getCheckedChildrenCount(checkedItems) > 0) {
                 updateIndeterminate(this.parentInput, checkedItems, this.childrenCount);
@@ -125,7 +125,7 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
 
             this.setState(() => ({
                 checkedItems: Object.keys(checkedItems).reduce(
-                    (items, i) => ({ ...items, [i]: newCheckedState }),
+                    (items, i) => ({...items, [i]: newCheckedState}),
                     {},
                 ),
             }), () => {
@@ -136,7 +136,7 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
                 ...checkedItems,
                 [itemId]: !checkedItems[itemId],
             } : {
-                ...checkedItems
+                ...checkedItems,
             };
 
             this.setState(() => ({
@@ -168,7 +168,9 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
                         <div className="cmds-choice__inner">
                             <input
                                 className="cmds-choice-input"
-                                ref={(input) => {this.parentInput = input}}
+                                ref={(input) => {
+this.parentInput = input
+}}
                                 checked={checkedItems.parent}
                                 id={id}
                                 key={id}
@@ -179,7 +181,9 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
                                 className={classNames({
                                     'is-indeterminate': isIndeterminate(checkedItems, this.childrenCount),
                                 }, 'cmds-choice-styled cmds-choice-styled--checkbox')}
-                                ref={(input) => {this.parentInput = input}}
+                                ref={(input) => {
+this.parentInput = input
+}}
                             >
                                 <div className="cmds-choice-styled__inner cmds-choice-styled-checkbox__inner" />
                             </div>
@@ -218,4 +222,4 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
     }
 };
 
-export { ChoiceGroup };
+export {ChoiceGroup};

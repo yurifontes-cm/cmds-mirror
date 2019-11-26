@@ -114,7 +114,7 @@ module.exports = function(env = 'dev') {
             idb: 'idb',
             md5: 'md5',
             'date-fns': 'date-fns',
-            'react-hot-keys': 'react-hot-keys',
+            'react-hotkeys': 'react-hotkeys',
             // add internally required dependencies
             // to reduce file size
             '@cmds/datepicker': '@cmds/datepicker',

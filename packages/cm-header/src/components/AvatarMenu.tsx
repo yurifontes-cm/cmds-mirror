@@ -25,7 +25,7 @@ const AvatarMenu = ({name, email, onClick, isActive, accountType}: AvatarMenuPro
             'cmds-header__avatar-menu': true,
             'cmds-header__avatar-menu--agency': accountType !== 'Direct',
             'qa-member-menu-trigger': true,
-            'is-visible': isActive
+            'is-visible': isActive,
         })}
         onClick={onClick}
     >

@@ -126,14 +126,14 @@ class Spacing extends PureComponent<Props> {
     componentDidMount() {
         const {type, size} = this.props;
 
-        if (type)  {
+        if (type) {
             console.warn('<Spacing> type is deprecated, use the new spacing properties found in the documentation.');
         }
 
-        if (size)  {
+        if (size) {
             console.warn('<Spacing> size is deprecated, use the new spacing properties found in the documentation.');
         }
-        
+
     }
 
     render() {

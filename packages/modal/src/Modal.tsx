@@ -60,7 +60,7 @@ class Modal extends PureComponent<Props> {
          * Sets the width of the modal. Provide a pixel value (without the unit).
          * If not provided, will be as wide as the content within.
          */
-        width: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+        width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
     };
 
     static defaultProps = {
@@ -129,7 +129,7 @@ class Modal extends PureComponent<Props> {
 
         const modalInnerClassList = classNames({
             'cmds-modal__inner': true,
-            'is-active': true
+            'is-active': true,
         });
 
         const modalClassList = classNames({

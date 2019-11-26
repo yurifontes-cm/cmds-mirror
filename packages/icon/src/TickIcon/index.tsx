@@ -14,11 +14,11 @@ interface Props extends BaseIconProps {
 class TickIcon extends PureComponent<Props> {
     static propTypes = {
         /** Adds a base styling to the progress bar */
-        isActive: PropTypes.bool.isRequired
+        isActive: PropTypes.bool.isRequired,
     };
 
     static defaultProps = {
-        isActive: false
+        isActive: false,
     };
 
     render() {
@@ -26,7 +26,7 @@ class TickIcon extends PureComponent<Props> {
 
         const classList = classNames(
             {
-                'is-active': isActive
+                'is-active': isActive,
             }
         );
 

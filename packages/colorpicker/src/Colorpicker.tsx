@@ -87,7 +87,9 @@ class ColorPicker extends PureComponent<ColorPickerProps, ColorPickerState> {
     };
 
     onFocus = () => {
-        if (this.state.initLoading) this.setState({initLoading: false});
+        if (this.state.initLoading) {
+this.setState({initLoading: false});
+}
 
         (this.inputRef as any).current.focus();
 

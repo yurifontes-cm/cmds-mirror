@@ -32,7 +32,7 @@ class ChartLegend extends PureComponent<Props, {}> {
                 /**
                  * The shade of blue for a legend item.
                  */
-                shade: PropTypes.oneOf(['100', '300', '500', '700', '900'])
+                shade: PropTypes.oneOf(['100', '300', '500', '700', '900']),
             })
         ).isRequired,
         /**
@@ -42,12 +42,12 @@ class ChartLegend extends PureComponent<Props, {}> {
         /**
          * Makes legend items stack on top of each other.
          */
-        isStacked: PropTypes.bool
+        isStacked: PropTypes.bool,
     };
 
     static defaultProps = {
         isHidden: true,
-        isStacked: false
+        isStacked: false,
     };
 
     render() {
@@ -56,7 +56,7 @@ class ChartLegend extends PureComponent<Props, {}> {
         const classList = classNames(
             {
                 'cmds-chart-legend': true,
-                'cmds-chart-legend--stacked': isStacked
+                'cmds-chart-legend--stacked': isStacked,
             }
         );
 

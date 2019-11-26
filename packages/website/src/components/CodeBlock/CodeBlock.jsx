@@ -20,7 +20,6 @@ class CodeBlock extends PureComponent {
         };
     }
 
-    /* eslint-disable react/no-did-mount-set-state */
     componentDidMount() {
         const height = this.divElement.clientHeight;
 
@@ -68,7 +67,6 @@ class CodeBlock extends PureComponent {
                         [`language-${language}`]: language,
                     })}>
                     <button className="c-codeblock-copy">copy code</button>
-                        {/* eslint-disable-next-line react/no-danger */}
                         <code
                             className={classNames({
                                 [`language-${language}`]: language,

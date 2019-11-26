@@ -45,7 +45,7 @@ const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, positi
             return {};
         }
         return {
-            display: isActive ? 'block' : 'none'
+            display: isActive ? 'block' : 'none',
         };
     };
 
@@ -143,7 +143,7 @@ class Tooltip extends PureComponent<Props> {
         );
 
         const tooltipStyle = width ? {
-            width: this.convertPxToRem(width)
+            width: this.convertPxToRem(width),
         } : {};
 
         const Tag = isInline ? 'span' : 'div';
@@ -153,7 +153,7 @@ class Tooltip extends PureComponent<Props> {
             isActive,
             offset,
             offsetArrow,
-            position
+            position,
         });
 
         const tooltipArrowOffset = getTooltipArrowOffset({offsetArrow, position});
@@ -163,7 +163,8 @@ class Tooltip extends PureComponent<Props> {
                 {React.Children.map(children, (child, i) => {
                     if (i === 0) {
                         return (
-                            <Tag aria-describedby={id}
+                            <Tag
+                                aria-describedby={id}
                                 className="cmds-tooltip__trigger"
                                 tabIndex={(cssControlled && !isActive) ? 0 : undefined}
                             >

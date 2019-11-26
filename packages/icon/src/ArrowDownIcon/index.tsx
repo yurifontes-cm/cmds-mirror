@@ -1,5 +1,5 @@
 import React, {PureComponent} from 'react';
-import { Icon, IconSize } from '../Icon';
+import {Icon, IconSize} from '../Icon';
 import {BaseIconProps} from '../Icon';
 
 interface Props extends BaseIconProps {
@@ -10,10 +10,12 @@ interface Props extends BaseIconProps {
 class ArrowDownIcon extends PureComponent<Props, {}> {
     render() {
         return (
-            <Icon viewBox="0 0 8 4"
+            <Icon
+                viewBox="0 0 8 4"
                 {...this.props}
             >
-                <path d="M0 0l4 4 4-4"
+                <path
+                    d="M0 0l4 4 4-4"
                     fillRule="evenodd"
                 />
             </Icon>

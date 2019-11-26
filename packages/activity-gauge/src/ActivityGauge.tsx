@@ -24,7 +24,7 @@ const calculateCircleData = ({percentage, radius}: CalculateCircle): CircleData 
     return {
         circumference,
         fill,
-        offset: circumference * (1 - fill)
+        offset: circumference * (1 - fill),
     };
 };
 
@@ -38,7 +38,7 @@ const percentageValue = (val: number = 0) => appendPercentageSymbol(convertToDec
 
 const numberWithCommas = (num: number) => Number(num).toLocaleString();
 const formatValue = (val: number, isPercentage: boolean = false) =>
-    isPercentage ? appendPercentageSymbol(convertToDecimal(val, 1)) : numberWithCommas(convertToDecimal(val));
+    (isPercentage ? appendPercentageSymbol(convertToDecimal(val, 1)) : numberWithCommas(convertToDecimal(val)));
 
 type BadgeResult = 'growth' | 'neutral' | 'reduction';
 
@@ -99,7 +99,7 @@ class ActivityGauge extends PureComponent<Props, {}> {
          * A percentage value to compare `comparisonPercentage` against. Will be rounded up to one decimal place. If not provided, the
          * component will render in its empty state.
          */
-        valuePercentage: PropTypes.number
+        valuePercentage: PropTypes.number,
     };
 
     render() {
@@ -113,7 +113,7 @@ class ActivityGauge extends PureComponent<Props, {}> {
             heading,
             id,
             value,
-            valuePercentage
+            valuePercentage,
         } = this.props;
 
         const renderTooltipInfo = Boolean(valuePercentage && value && comparisonPercentage && comparisonValue && periodOfTime);
@@ -121,25 +121,25 @@ class ActivityGauge extends PureComponent<Props, {}> {
         // Calculate SVG `strokeDasharray` and `strokeDashoffset` attributes for outer ring
         const outerCircleData = calculateCircleData({
             percentage: valuePercentage,
-            radius: 76
+            radius: 76,
         });
 
         // Calculate SVG `strokeDasharray` and `strokeDashoffset` attributes for comparison ring
         const innerCircleData = calculateCircleData({
             percentage: comparisonPercentage,
-            radius: 68
+            radius: 68,
         });
 
         const tooltipId = classNames(
             {
-                [`${id}-tip`]: true
+                [`${id}-tip`]: true,
             }
         );
 
         const ringClassList = classNames(
             {
                 'cmds-activity-gauge__ring': true,
-                'cmds-activity-gauge__ring--compared-to': Boolean(comparisonPercentage)
+                'cmds-activity-gauge__ring--compared-to': Boolean(comparisonPercentage),
             }
         );
 

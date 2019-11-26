@@ -19,4 +19,4 @@ class CardThumbnailIcon extends PureComponent<CardProps> {
     }
 }
 
-export { CardThumbnailIcon };
+export {CardThumbnailIcon};
