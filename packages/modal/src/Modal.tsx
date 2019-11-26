@@ -2,6 +2,7 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Modal.scss';
+import FocusLock from 'react-focus-lock';
 
 import {Button} from '@cmds/button';
 
@@ -143,63 +144,65 @@ class Modal extends PureComponent<Props> {
         };
 
         return (
-            <div className={modalClassList}>
-                <div
-                    {...props}
-                    aria-label={ariaLabel || heading}
-                    aria-modal="true"
-                    className={modalInnerClassList}
-                    role="dialog"
-                    style={modalStyle}
-                >
-                    {closeButton && (
-                        <button className="cmds-modal__close" onClick={onClose}>
-                            <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24">
-                                <path d={closeSVGPath} fill="currentColor" />
-                            </svg>
-                        </button>
-                    )}
-
-                    {heading && (
-                        <header className="cmds-modal__header">
-                            <h1 className="cmds-modal__heading">{heading}</h1>
-                        </header>
-                    )}
-
+            <FocusLock>
+                <div className={modalClassList}>
                     <div
-                        className="cmds-modal__content"
-                        style={{
-                            overflowY: scrollableContent ? 'auto' : 'initial',
-                        }}
+                        {...props}
+                        aria-label={ariaLabel || heading}
+                        aria-modal="true"
+                        className={modalInnerClassList}
+                        role="dialog"
+                        style={modalStyle}
                     >
-                        {children}
+                        {closeButton && (
+                            <button className="cmds-modal__close" onClick={onClose}>
+                                <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24">
+                                    <path d={closeSVGPath} fill="currentColor" />
+                                </svg>
+                            </button>
+                        )}
+
+                        {heading && (
+                            <header className="cmds-modal__header">
+                                <h1 className="cmds-modal__heading">{heading}</h1>
+                            </header>
+                        )}
+
+                        <div
+                            className="cmds-modal__content"
+                            style={{
+                                overflowY: scrollableContent ? 'auto' : 'initial',
+                            }}
+                        >
+                            {children}
+                        </div>
+
+                        {(actions !== undefined) && (
+                            <footer className="cmds-modal__footer">
+                                {actions.map((action, index) => {
+                                    const {appearance: buttonAppearance, text, onClick, ...actionProps} = action;
+
+                                    return (
+                                        <span className="cmds-modal__action" key={index}>
+                                            <Button
+                                                {...actionProps}
+                                                appearance={buttonAppearance}
+                                                className="cmds-modal__btn"
+                                                id="modal-button"
+                                                key={index}
+                                                onClick={onClick}>
+                                                {text}
+                                            </Button>
+                                        </span>
+                                    );
+                                })}
+                            </footer>
+                        )}
+
+                        {footerText && <p className="cmds-modal__footer-text">{footerText}</p>}
                     </div>
-
-                    {(actions !== undefined) && (
-                        <footer className="cmds-modal__footer">
-                            {actions.map((action, index) => {
-                                const {appearance: buttonAppearance, text, onClick, ...actionProps} = action;
-
-                                return (
-                                    <span className="cmds-modal__action" key={index}>
-                                        <Button
-                                            {...actionProps}
-                                            appearance={buttonAppearance}
-                                            className="cmds-modal__btn"
-                                            id="modal-button"
-                                            key={index}
-                                            onClick={onClick}>
-                                            {text}
-                                        </Button>
-                                    </span>
-                                );
-                            })}
-                        </footer>
-                    )}
-
-                    {footerText && <p className="cmds-modal__footer-text">{footerText}</p>}
                 </div>
-            </div>
+            </FocusLock>
         );
     }
 }
