@@ -21,17 +21,15 @@ $cmds-toast-padding: rem($cmds-g-space-base);
     width: 100%;
 }
 
-.cmds-toast__inner {
-    &::before {
-        content: '';
-        border-top-left-radius: rem($cmds-g-border-radius-large);
-        border-bottom-left-radius: rem($cmds-g-border-radius-large);
-        height: 100%;
-        left: 0;
-        position: absolute;
-        top: 0;
-        width: rem(11);
-    }
+.cmds-toast__inner::before {
+    content: '';
+    border-top-left-radius: rem($cmds-g-border-radius-large);
+    border-bottom-left-radius: rem($cmds-g-border-radius-large);
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: rem(11);
 }
 
 .cmds-toast--caution .cmds-toast__inner::before {
@@ -85,7 +83,7 @@ $cmds-toast-padding: rem($cmds-g-space-base);
  * Toaster styles.
  */
 
-.cmds-toaster > * + * {
+.cmds-toaster > .cmds-toast + .cmds-toast {
     margin-top: rem($cmds-g-space-base);
 }
 
