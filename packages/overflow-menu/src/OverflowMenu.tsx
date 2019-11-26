@@ -151,12 +151,19 @@ class OverflowMenu extends PureComponent<Props, State> {
     componentDidUpdate(prevProps: Props, prevState: State) {
         const {isActive: prevActive} = prevState;
         const {isActive} = this.state;
+        const {overflowMenu, trigger} = this;
+        const {offsetHorizontal} = this.props;
+
+        // if menu is switching to close, focus the source button
+        if (isActive === false && prevActive === true) {
+            const {current: sourceButton} = trigger;
+
+            sourceButton.focus();
+        }
 
         // when menu switches between closed and open, focus first focusable element
         // when the menu switches, check if there is available space and report it
         if (isActive === true && prevActive === false) {
-
-            const {overflowMenu, trigger} = this;
 
             const {current: menu} = overflowMenu;
             const {current: sourceButton} = trigger;
@@ -169,9 +176,15 @@ class OverflowMenu extends PureComponent<Props, State> {
 
             const {left, width, height} = dimensions;
 
+            const COLLISION_BUFFER = 48;
+
+            const offsetBuffer = offsetHorizontal || 0;
+
+            const bufferedHeight = COLLISION_BUFFER + height + offsetBuffer;
+
             const collisions = {
-                top: top - height < 0,
-                bottom: window.innerHeight < top + height,
+                top: top - bufferedHeight < 0,
+                bottom: window.innerHeight < top + bufferedHeight,
             };
 
             this.setCollisionSpace(collisions);
@@ -204,10 +217,6 @@ class OverflowMenu extends PureComponent<Props, State> {
     closeMenu = (): void => {
         this.setState({isActive: false});
         document.removeEventListener('click', this.clickOutside);
-        const {trigger} = this;
-        const {current} = trigger;
-
-        current.focus();
     };
 
     openMenu = (): void => {
