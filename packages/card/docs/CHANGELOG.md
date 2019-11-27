@@ -1,3 +1,6 @@
+#### 2.0.3 (27 Nov 2019)
+* Fix: Add hover state for component.
+
 #### 2.0.2 (22 Nov 2019)
 * Fix: Allow link to be rendered when Card is still loading.
 
