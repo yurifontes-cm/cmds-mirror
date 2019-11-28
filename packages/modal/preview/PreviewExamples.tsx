@@ -176,24 +176,32 @@ const noActions = () => (
     </ModalContainer>
 );
 
-
 const focusLockTest = () => (
     <div>
         <button>Hi I can take focus</button>
         <ModalContainer>
-    {({actions, isActive, onClose}) => (
-        <div>
-            <Button id="a" onClick={onClose}>Open modal dialog</Button>
-            {isActive && (
-                <Modal id="focuslocker" actions={actions} heading="Are you sure you want to skip?" onClose={onClose} width={666}>
-                    <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
-                </Modal>
+            {({actions, isActive, onClose}) => (
+                <div>
+                    <Button id="a" onClick={onClose}>
+                        Open modal dialog
+                    </Button>
+                    {isActive && (
+                        <Modal
+                            id="focuslocker"
+                            actions={actions}
+                            heading="Are you sure you want to skip?"
+                            onClose={onClose}
+                            width={666}>
+                            <p>
+                                Completing these actions will help you to get a good start, and get the most out of
+                                Campaign Monitor.
+                            </p>
+                        </Modal>
+                    )}
+                </div>
             )}
-        </div>
-    )}
-</ModalContainer>
-    
-</div>
+        </ModalContainer>
+    </div>
 );
 
 const footerText = () => (
@@ -1113,6 +1121,7 @@ const examples = [
         name: 'Large scrollable content',
         component: largeScrollableContent,
     },
+    {
         name: 'Focus lock test',
         component: focusLockTest,
     },
