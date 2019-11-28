@@ -12,20 +12,21 @@ const getGravatarUrl = (email: string): string => `${GRAVATAR_BASE_URL}/${md5(em
 interface AvatarMenuProps {
     name: string;
     email: string;
-    onClick: () => {};
+    onClick: (event: any) => void;
     isActive: boolean;
     accountType: AccountType;
 }
 
-const AvatarMenu = ({name, email, onClick, isActive, accountType}: AvatarMenuProps) => (
+const AvatarMenu = React.forwardRef(({name, email, onClick, isActive, accountType}: AvatarMenuProps, ref: any) => (
     <button
+        ref={ref}
         aria-expanded="false"
         aria-haspopup="true"
         className={classNames({
             'cmds-header__avatar-menu': true,
             'cmds-header__avatar-menu--agency': accountType !== 'Direct',
             'qa-member-menu-trigger': true,
-            'is-visible': isActive
+            'is-visible': isActive,
         })}
         onClick={onClick}
     >
@@ -36,6 +37,6 @@ const AvatarMenu = ({name, email, onClick, isActive, accountType}: AvatarMenuPro
         <span className="h-hide-visually">{I18N.MENU_ASSISTANCE_TEXT}</span>
         <ArrowDownIcon className="cmds-header__avatar-arrow" />
     </button>
-);
+));
 
 export {AvatarMenu};

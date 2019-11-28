@@ -14,13 +14,13 @@ class SiteNavigationPanel extends PureComponent<Props> {
             <div
                 className={classNames({
                     'cmds-header__site-navigation-panel': true,
-                    'qa-site-navigation-panel': true
+                    'qa-site-navigation-panel': true,
                 })}
             >
                 <div className="cmds-header__inner">
                     <div
                         className={classNames({
-                            'cmds-header__inner-agency-offset': isAgencyClient
+                            'cmds-header__inner-agency-offset': isAgencyClient,
                         })}
                     >
                         <div className="cmds-header__site-navigation-panel-inner">

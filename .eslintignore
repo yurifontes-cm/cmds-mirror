@@ -8,6 +8,8 @@ docgen.js
 webpack.config.js
 docs.js
 bundle.js
+babel.config.js
+proxyrep.sample.config.js
 packages/**/docs/
 packages/**/node_modules/
 packages/**/dist/
@@ -16,7 +18,6 @@ packages/**/.storybook/
 packages/**/src/**/*.spec.js
 packages/website/**/*
 packages/datepicker
-packages/cm-header
 coverage
 packages/**/preview/
 proxyrep.config.js

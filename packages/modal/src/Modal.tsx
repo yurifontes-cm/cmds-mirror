@@ -2,6 +2,7 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Modal.scss';
+import FocusLock from 'react-focus-lock';
 
 import {Button} from '@cmds/button';
 
@@ -156,6 +157,7 @@ class Modal extends PureComponent<Props> {
         }
 
         return (
+          <FocusLock>
             <div className={modalClassList}>
                 <div
                     {...props}
@@ -210,7 +212,8 @@ class Modal extends PureComponent<Props> {
 
                     {footerText && <p className="cmds-modal__footer-text">{footerText}</p>}
                 </div>
-            </div>
+            <div>
+          </FocusLock>
         );
     }
 }

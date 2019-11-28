@@ -1,3 +1,6 @@
+### 7.4.0 (26 Nov 2019)
+* Add: keyboard controls to avatar menu
+
 ### 7.3.3 (4 Nov 2019)
 * Fix: Refactor NotificationInboxProvider into HeaderDataProvider
 

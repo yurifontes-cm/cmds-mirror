@@ -73,7 +73,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
         /**
          * Shows a required star next to the label
          */
-        showRequiredStar: PropTypes.bool
+        showRequiredStar: PropTypes.bool,
     };
 
     static defaultProps = {
@@ -82,7 +82,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
         hasPlaceholder: true,
         hideLabel: false,
         placeholderText: 'Select...',
-        showRequiredStar: false
+        showRequiredStar: false,
     };
 
     render() {
@@ -113,7 +113,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
-                        'cmds-label': true
+                        'cmds-label': true,
                     })}
                     htmlFor={id}
                 >
@@ -128,7 +128,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                                 className={classNames({
                                     'cmds-select__control': true,
                                     [`qa-select-${id}`]: true,
-                                    'is-invalid': isInvalid
+                                    'is-invalid': isInvalid,
                                 })}
                                 disabled={disabled}
                                 id={id}

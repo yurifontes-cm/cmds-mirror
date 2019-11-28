@@ -3,8 +3,8 @@ import './SkeletonLoader.scss';
 
 const I18N = {
     EN_US: {
-        LOADING_TEXT: 'Data is loading, please wait.'
-    }
+        LOADING_TEXT: 'Data is loading, please wait.',
+    },
 };
 
 interface Props {

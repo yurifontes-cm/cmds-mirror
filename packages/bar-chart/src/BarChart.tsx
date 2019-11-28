@@ -33,9 +33,9 @@ class BarChart extends PureComponent<Props, {}> {
                 /**
                  * A Bar sparkline bar's value.
                  */
-                value: PropTypes.number.isRequired
+                value: PropTypes.number.isRequired,
             })
-        ).isRequired
+        ).isRequired,
     };
 
     render() {
@@ -43,7 +43,7 @@ class BarChart extends PureComponent<Props, {}> {
 
         const classList = classNames(
             {
-                'cmds-bar-chart': true
+                'cmds-bar-chart': true,
             }
         );
 

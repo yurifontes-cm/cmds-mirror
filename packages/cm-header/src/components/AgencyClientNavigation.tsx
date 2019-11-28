@@ -45,7 +45,7 @@ const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientI
                                     'cmds-header__agency-link': true,
                                     'cmds-header__client-name': true,
                                     'qa-client-drop-down': true,
-                                    'is-visible': !activeKey.default
+                                    'is-visible': !activeKey.default,
                                 })}
                                 disabled={isOnlyClient}
                                 onClick={toggleActive()}
@@ -66,7 +66,7 @@ const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientI
                                     <ReactKeyControls
                                         keyMap={{
                                             esc: toggleActive(),
-                                            escape: toggleActive()
+                                            escape: toggleActive(),
                                         }}
                                     >
                                         <AgencyClientMenu id="clients" clientId={clientId} clients={clients} />

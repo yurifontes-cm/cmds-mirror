@@ -82,7 +82,7 @@ class Confetti extends PureComponent<Props, State> {
         /** Spread of the angle confetti explode */
         spread: PropTypes.number,
         /** Velocity of confetti falling down */
-        velocity: PropTypes.number
+        velocity: PropTypes.number,
     };
 
     static defaultProps = {
@@ -92,7 +92,7 @@ class Confetti extends PureComponent<Props, State> {
         gravity: 2.5,
         particles: 120,
         spread: 60,
-        velocity: 10000
+        velocity: 10000,
     };
 
     constructor(props: Props) {
@@ -100,7 +100,7 @@ class Confetti extends PureComponent<Props, State> {
 
         this.state = {
             posX: props.posX ? props.posX : window.innerWidth,
-            posY: props.posY ? props.posY : -100
+            posY: props.posY ? props.posY : -100,
         };
     }
 
@@ -180,8 +180,8 @@ class Confetti extends PureComponent<Props, State> {
                 tiltAngleIncremental,
                 velocity,
                 x,
-                y
-            }
+                y,
+            },
         };
 
         // eslint-disable-next-line
@@ -207,7 +207,7 @@ class Confetti extends PureComponent<Props, State> {
             onComplete: () => {
                 // remove confetti sprite and id
                 delete this.confettiSprites[id];
-            }
+            },
         });
     };
 

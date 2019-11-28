@@ -103,7 +103,8 @@ class StatusBadge extends PureComponent<Props> {
                 })}
             >
                 {valueDefined ? (
-                    <span aria-hidden="true"
+                    <span
+                        aria-hidden="true"
                         className="cmds-status-badge__inner"
                     >
                         <span className="cmds-g-visuallyhidden">{CHANGE_TEXT[status]} change</span>
@@ -115,7 +116,8 @@ class StatusBadge extends PureComponent<Props> {
                         id={id}
                         position={tooltipPosition}
                     >
-                        <span aria-hidden="true"
+                        <span
+                            aria-hidden="true"
                             className="cmds-status-badge__inner"
                         >
                             <span>{STATUS_SYMBOL[result]}</span>

@@ -33,11 +33,11 @@ class Box extends PureComponent<Props, {}> {
          * A hook to fire when the close button is clicked. To be set in the parent component.
          * The close button will only appear if this is specified.
          */
-        onClose: PropTypes.func
+        onClose: PropTypes.func,
     };
 
     static defaultProps = {
-        appearance: 'light'
+        appearance: 'light',
     };
 
     render() {
@@ -49,7 +49,7 @@ class Box extends PureComponent<Props, {}> {
 
         const appearanceTypes = {
             light: 'light',
-            dark: 'dark'
+            dark: 'dark',
         };
 
         const appearanceType = appearanceTypes[appearance];
@@ -57,7 +57,7 @@ class Box extends PureComponent<Props, {}> {
         const classList = classNames(
             {
                 'cmds-box': true,
-                [`cmds-box--${appearanceType}`]: appearanceType
+                [`cmds-box--${appearanceType}`]: appearanceType,
             },
         );
 

@@ -1,3 +1,9 @@
+## [1.2.0] - 2019-11-28
+
+### 💅 Enhancement
+
+-   Added the styles for the `inactive` status making the title color gray and hide the content
+
 ## [1.1.1] - 2019-11-21
 
 ### 📝 Documentation

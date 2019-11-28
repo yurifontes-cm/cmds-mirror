@@ -35,9 +35,9 @@ class Breadcrumbs extends PureComponent<Props, {}> {
                 /**
                  * Adds a breadcrumb item URL.
                  */
-                url: PropTypes.string
+                url: PropTypes.string,
             })
-        ).isRequired
+        ).isRequired,
     };
 
     render() {
@@ -45,7 +45,7 @@ class Breadcrumbs extends PureComponent<Props, {}> {
 
         const classList = classNames(
             {
-                'cmds-breadcrumbs': true
+                'cmds-breadcrumbs': true,
             },
             className
         );

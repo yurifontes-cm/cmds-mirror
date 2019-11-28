@@ -34,6 +34,22 @@
     width: rem(300);
 }
 
+.cmds-card:hover {
+    .cmds-card__title-link {
+        color: $cmds-g-color-blue-600;
+        text-decoration: underline;
+    }
+
+    .cmds-overflow-menu__trigger {
+        border-color: $cmds-g-color-grey-300;
+    }
+
+    .cmds-overflow-menu__trigger.is-active,
+    .cmds-overflow-menu__trigger.is-active:hover {
+        border-color: transparent;
+    }
+}
+
 .cmds-card .cmds-title {
     margin-top: 0;
     max-height: calc(1.42 * 2em); // 1.42 is the line-height of .cmds-title
