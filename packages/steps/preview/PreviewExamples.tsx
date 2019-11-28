@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {Tabs, Tab} from '@cmds/tabs';
 import {Spacing} from '@cmds/spacing';
-import {Steps} from '@cmds/Steps';
+import {Steps} from '../src/Steps';
 
 const StepsComponent = () => (
     <div>
@@ -29,7 +29,7 @@ const StepsComponent = () => (
             </Tabs>
         </Steps>
         <Steps step={3} status="inactive" title="Confirmation" />
-        <Steps step={4} status="inactive">
+        <Steps step={4} status="inactive" title="This is title">
             <p>It has no title</p>
         </Steps>
         <Steps step={5} status="inactive" title="I am a title">

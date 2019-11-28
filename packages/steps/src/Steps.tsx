@@ -1,4 +1,5 @@
 import React from 'react';
+import classNames from 'classnames';
 import {Spacing} from '@cmds/spacing';
 import {TickIcon, StepsIcon} from '@cmds/icon';
 import './Steps.scss';
@@ -9,7 +10,7 @@ interface StepsProps {
     /** Displays the number in the StepsIcon. */
     step: number;
     /** Adds the title. */
-    title?: string;
+    title: string;
     /** Adds the children elements. */
     children?: React.ReactNode | string;
 }
@@ -32,16 +33,25 @@ const stepIcon = (status: string, step: number) => {
 const Steps = (props: StepsProps) => {
     const {step, status, title, children} = props;
 
+    const stepsClassList = classNames({
+        'cmds-steps': true,
+        'cmds-steps--inactive': status === 'inactive' && true,
+    });
+
     return (
-        <section className="cmds-steps">
+        <section className={stepsClassList}>
             <div className="cmds-steps__step">{stepIcon(status, step)}</div>
-            <div className="cmds-steps__content">
+            <div className="cmds-steps__inner">
                 {title && (
                     <Spacing outsideSize="medium">
                         <h1 className="cmds-steps__title">{title}</h1>
                     </Spacing>
                 )}
-                <Spacing outsideSize="x-large">{children}</Spacing>
+                {status === 'inactive' || (
+                    <Spacing outsideSize="x-large">
+                        <div className="cmds-steps__content">{children}</div>
+                    </Spacing>
+                )}
             </div>
         </section>
     );
