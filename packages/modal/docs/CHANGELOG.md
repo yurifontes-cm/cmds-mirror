@@ -1,113 +1,118 @@
+#### 12.2.0 (28 Nov 2019)
+
+-   Add: large size to modal
+
 #### 12.1.0 (26 Nov 2019)
-* Add: focus locking to modal
+
+-   Add: focus locking to modal
 
 #### 12.0.0 (18 Nov 2019)
 
-* Change: Remove className prop from modal
+-   Change: Remove className prop from modal
 
 #### 11.2.1 (24 Oct 2019)
 
-* Fix: rollback backdrop filter change due to performance concerns.
+-   Fix: rollback backdrop filter change due to performance concerns.
 
 #### 11.2.0 (17 Oct 2019)
 
-* Add: backdrop filter blur to modal.
+-   Add: backdrop filter blur to modal.
 
 #### 11.1.0 (16 Oct 2019)
 
-* Add: takeover appearance, this is a version of the modal where there is no transparent overlay.
+-   Add: takeover appearance, this is a version of the modal where there is no transparent overlay.
 
 #### 11.0.0 (2 Oct 2019)
 
-* Change: Make `scrollableContent` value `{false}` by default.
-* Fix: Show footer only if `actions` are present.
-* Fix: Remove `tabIndex={0}` from Modal content to remove focus state.
+-   Change: Make `scrollableContent` value `{false}` by default.
+-   Fix: Show footer only if `actions` are present.
+-   Fix: Remove `tabIndex={0}` from Modal content to remove focus state.
 
 #### 10.1.0 (18 Sep 2019)
 
-* Add: `id` prop.
+-   Add: `id` prop.
 
 #### 10.0.0 (23 Aug 2019)
 
-* Change: Conditionally display header element based on `heading`.
+-   Change: Conditionally display header element based on `heading`.
 
 #### 9.0.1 (15 Aug 2019)
 
-* Fix: Add box sizing.
+-   Fix: Add box sizing.
 
 #### 9.0.0 (12 Aug 2019)
 
-* Change: Remove unneeded `position` prop.
+-   Change: Remove unneeded `position` prop.
 
 #### 8.3.3 (12 Aug 2019)
 
-* Fix: Add `will-change: transform` for subpixel rendering in Firefox.
+-   Fix: Add `will-change: transform` for subpixel rendering in Firefox.
 
 #### 8.3.2 (12 Aug 2019)
 
-* Fix: Remove rem conversion for `width` value to avoid subpixel rendering.
+-   Fix: Remove rem conversion for `width` value to avoid subpixel rendering.
 
 #### 8.3.1 (12 Aug 2019)
 
-* Fix: Make `scrollableContent` optional in Type definitions.
+-   Fix: Make `scrollableContent` optional in Type definitions.
 
 #### 8.3.0 (9 Aug 2019)
 
-* Add: `scrollableContent` prop.
+-   Add: `scrollableContent` prop.
 
 #### 8.2.0 (6 Aug 2019)
 
-* Add: `scrollable` as option for `position` prop.
+-   Add: `scrollable` as option for `position` prop.
 
 #### 8.1.0 (1 May 2019)
 
-* Add: class based api to the modal overlay
+-   Add: class based api to the modal overlay
 
 #### 8.0.0 (1 May 2019)
 
-* Change: by default CMDS modal now applies position as a style (fixed is the default), can be set to absolute
+-   Change: by default CMDS modal now applies position as a style (fixed is the default), can be set to absolute
 
 #### 7.0.2 (23 Jan 2019)
 
-* Fix: Add z-index:8 to Modal
+-   Fix: Add z-index:8 to Modal
 
 #### 7.0.0 (18 Jan 2019)
 
-* Change: Rewrite component in Typescript with Type definitions.
+-   Change: Rewrite component in Typescript with Type definitions.
 
 #### 6.0.0 (09 Jan 2019)
 
-* Update: Remove the height and position props and make the entir modalbox always scrollable.
+-   Update: Remove the height and position props and make the entir modalbox always scrollable.
 
 #### 5.0.2 (21 Dec 2018)
 
-* Fix: Remove visibility hidden from animations, this was causing autofocus in inputs not to work.
+-   Fix: Remove visibility hidden from animations, this was causing autofocus in inputs not to work.
 
 #### 5.0.1 (28 Nov 2018)
 
-* Fix: an issue where the layout of actions weren't positioned well cross browser (particularly IE11).
+-   Fix: an issue where the layout of actions weren't positioned well cross browser (particularly IE11).
 
 #### 5.0.0 (26 Nov 2018)
 
-* Change: Rename `toggleActive` to `onClose`.
+-   Change: Rename `toggleActive` to `onClose`.
 
 #### 4.1.0
 
-* Change: make actions extensible
+-   Change: make actions extensible
 
 #### 4.0.0
 
-* Update: Change the component markup to make it easier to use.
-* Change: Extract CMDS button peer dependency to prevent css overlap
+-   Update: Change the component markup to make it easier to use.
+-   Change: Extract CMDS button peer dependency to prevent css overlap
 
 #### 3.0.0
 
-* Remove: Focus Trap from Modal - due to stability issues around Focus trap and its interaction with Insights, we will restore this when we can garauntee there aren't major side effects
+-   Remove: Focus Trap from Modal - due to stability issues around Focus trap and its interaction with Insights, we will restore this when we can garauntee there aren't major side effects
 
 ### 2.2.0
 
-* Feature: Add onOpen callback, a function that will be passed when the modal first mounts.
+-   Feature: Add onOpen callback, a function that will be passed when the modal first mounts.
 
 #### 1.0.0
 
-* 🎉 Initial Release
+-   🎉 Initial Release
