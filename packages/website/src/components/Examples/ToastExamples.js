@@ -52,51 +52,40 @@ const MultipleToastsExample = () => {
 
     return (
         <React.Fragment>
-            <div style={{zIndex: '3'}}>
-                <Button
-                    id="multiple-toast"
-                    appearance="secondary"
-                    onClick={() => {setActive(!isActive)}}
-                >
-                    <span role="img">🍞</span>&nbsp;
-                    Show multiple Toast components
-                </Button>
-            </div>
+            <Button
+                id="multiple-toast"
+                appearance="secondary"
+                onClick={() => {setActive(!isActive)}}
+            >
+                <span role="img">🍞</span>&nbsp;
+                Show multiple Toast components
+            </Button>
             {isActive && (
+                <React.Fragment>
                 <div style={{
-                    backgroundColor: 'rgba(236, 236, 237, 0.8)',
-                    bottom: '0',
-                    height: '100%',
-                    left: '0',
-                    marginTop: '0',
-                    position: 'absolute',
-                    right: '0',
-                    top: '0',
-                    width: '100%',
-                    zIndex: '2',
+                    bottom: '1rem',
+                    left: '1rem',
+                    position: 'fixed',
+                    zIndex: '3'
                 }}>
-                    <div style={{
-                        bottom: '1rem',
-                        position: 'absolute',
-                        left: '1rem',
-                    }}>
-                        <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
-                            <Button
-                                id="dismiss-toast"
-                                appearance="secondary"
-                                onClick={() => {setActive(!isActive)}}
-                            >
-                                Hide example
-                            </Button>
-                            <Button
-                                id="add-bread"
-                                appearance="secondary"
-                                onClick={addBread}
-                            >
-                                Add bread
-                            </Button>
-                        </div>
+                    <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+                        <Button
+                            id="dismiss-toast"
+                            appearance="secondary"
+                            onClick={() => {setActive(!isActive)}}
+                        >
+                            Hide example
+                        </Button>
+                        <Button
+                            id="add-bread"
+                            appearance="secondary"
+                            onClick={addBread}
+                        >
+                            Add bread
+                        </Button>
                     </div>
+                </div>
+                <div style={{position: 'fixed', zIndex: '3'}}>
                     <Toaster position="bottom-right">
                         {bread.map((toast) => (
                             <Toast
@@ -109,6 +98,20 @@ const MultipleToastsExample = () => {
                         ))}
                     </Toaster>
                 </div>
+                <div style={{
+                    backgroundColor: 'rgba(236, 236, 237, 0.8)',
+                    bottom: '0',
+                    height: '100%',
+                    left: '0',
+                    marginTop: '0',
+                    pointerEvents: 'none',
+                    position: 'fixed',
+                    right: '0',
+                    top: '0',
+                    width: '100%',
+                    zIndex: '2',
+                }} />
+                </React.Fragment>
             )}
         </React.Fragment>
     );
