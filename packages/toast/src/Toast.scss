@@ -88,7 +88,7 @@ $cmds-toast-padding: rem($cmds-g-space-base);
 }
 
 .cmds-toaster {
-    position: absolute;
+    position: fixed;
 }
 
 .cmds-toaster--bottom-left {

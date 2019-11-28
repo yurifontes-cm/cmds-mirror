@@ -1,3 +1,7 @@
+#### 6.0.1 (28 Nov 2019)
+
+* Fix: Use `position: fixed` to allow fixed position of Toaster while scrolling.
+
 #### 6.0.0 (26 Nov 2019)
 
 * Change: Update visual appearance of component.
