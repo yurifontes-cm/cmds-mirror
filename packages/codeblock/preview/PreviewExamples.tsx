@@ -124,27 +124,121 @@ class Previews extends Component {
 
 export {Previews};`
 
+const exampleDefault = `import {Button} from '../Button';
+
+// we export these, so we can use them in our Button.spec.js file
+export const examples = [{
+    name: 'Primary with text',
+    category: 'Buttons',
+    component: () => <Button appearance="primary">Click me</Button>
+    displayProps: () => <Button>Choose to show different props here</Button>
+}];
+
+class Previews extends Component {
+
+    const prismHTML = {
+        __html: Prism.highlight(children, Prism.languages.jsx),
+    };
+
+    const clipboard = new Clipboard('.c-codeblock-copy', {
+        target: (trigger) => {
+            return trigger.nextElementSibling;
+        }
+    });
+
+    clipboard.on('success', (event) => {
+        event.trigger.textContent = 'code copied!';
+        setTimeout(() => {
+            event.clearSelection();
+            event.trigger.textContent = 'copy code';
+        }, 2000);
+    });
+
+    render() {
+        return (<ReactPreviewApp
+            examples={examples} />);
+    }
+};
+
+export {Previews};`
+
+const exampleOneLine = `cm._domainkey`
+
+const exampleNone = `I am setting up our Campaign Monitor account, and to improve the chances of our emails reaching the inbox of our subscribers, I need to authenticate our sending domain @ripcurl.com.au
+
+Please add the following TXT record to our domain's DNS:
+
+Name/host: cm._domainkey.ripcurl.com.au
+
+Value: k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCybUGQ4xa/odvq9KJdE5mQkrW6cqFLn0ytwB70UGHpy2BG2NBeckxHRfRl7x3RaRApiRa+KxfeOLb58v5QBePqQXJXdW5TYWaONzvk3LbYOjtJEytvsVYud3qg7zamBGAHtrwKQsapyTgsrCn1THVszhw3fQq9Zr4/J4dfdOkdhQIDAQAB
+
+TTL: 300
+
+Let me know once this record is added so that I can finalise the authentication process.`
+
+const CodeblockDefaultExample = () => (
+    <div>
+        <Codeblock id="default-example">
+            {exampleDefault}
+        </Codeblock>
+    </div>
+);
+
 const CodeblockHtmlExample = () => (
-    <Codeblock language="html">
+    <Codeblock language="html" id="html-example">
         {exampleHtml}
     </Codeblock>
 );
 
 const CodeblockCssExample = () => (
-    <Codeblock language="css">
+    <Codeblock language="css" id="css-example">
         {exampleCss}
     </Codeblock>
 );
 
 const CodeblockJsExample = () => (
-    <Codeblock language="js">
+    <Codeblock language="js" id="js-example">
         {exampleJs}
     </Codeblock>
 );
 
+const CodeblockOneLineExample = () => (
+    <Codeblock language="none" id="one-line-example">
+        {exampleOneLine}
+    </Codeblock>
+);
+
+const CodeblockNoneExample = () => (
+    <Codeblock language="none" id="none-example">
+        {exampleNone}
+    </Codeblock>
+);
+
+const CodeblockMultipleExample = () => (
+    <React.Fragment>
+        <Codeblock language="js" id="js-example">
+            {exampleJs}
+        </Codeblock>
+        <Codeblock language="none" id="none-example">
+            {exampleNone}
+        </Codeblock>
+        <Codeblock language="none" id="one-line-example">
+            {exampleOneLine}
+        </Codeblock>
+        <Codeblock language="css" id="css-example">
+            {exampleCss}
+        </Codeblock>
+    </React.Fragment>
+);
+
 const examples = [
     {
-        name: 'HTML – default',
+        name: 'Default',
+        category: 'Codeblock',
+        component: CodeblockDefaultExample
+    },
+    {
+        name: 'HTML',
         category: 'Codeblock',
         component: CodeblockHtmlExample
     },
@@ -157,7 +251,22 @@ const examples = [
         name: 'JS',
         category: 'Codeblock',
         component: CodeblockJsExample
-    }
+    },
+    {
+        name: 'One line',
+        category: 'Codeblock',
+        component: CodeblockOneLineExample
+    },
+    {
+        name: 'No syntax highlighting',
+        category: 'Codeblock',
+        component: CodeblockNoneExample
+    },
+    {
+        name: 'Multiples',
+        category: 'Codeblock',
+        component: CodeblockMultipleExample
+    },
 ];
 
 export {examples};
