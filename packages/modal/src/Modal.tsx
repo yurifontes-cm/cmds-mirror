@@ -156,8 +156,6 @@ class Modal extends PureComponent<Props> {
             );
         }
 
-        console.log(scrollableContent);
-
         return (
             <FocusLock autoFocus={scrollableContent && false}>
                 <div className={modalClassList}>
