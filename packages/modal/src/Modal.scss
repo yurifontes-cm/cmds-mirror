@@ -162,12 +162,17 @@
 ----------------------------------------------------------------------------- */
 .cmds-modal--size-large {
     .cmds-modal__inner {
+        display: flex;
+        flex-direction: column;
         max-height: rem(800);
         max-width: rem(1314);
+        min-height: rem(800);
+        padding-bottom: rem($cmds-g-space-base);
     }
 
     .cmds-modal__header {
-        padding-bottom: rem(48);
+        border-bottom: 1px solid $cmds-g-color-grey-200;
+        padding-bottom: rem($cmds-g-space-large);
     }
 
     .cmds-modal__heading {
@@ -176,9 +181,16 @@
 
     .cmds-modal__content {
         border-bottom: 1px solid $cmds-g-color-grey-200;
-        border-top: 1px solid $cmds-g-color-grey-200;
-        padding-bottom: rem(48);
-        padding-top: rem(48);
+        flex-grow: 1;
+        padding-bottom: rem($cmds-g-space-large);
+    }
+
+    .cmds-modal__header + .cmds-modal__content {
+        padding-top: rem($cmds-g-space-large);
+    }
+
+    .cmds-modal__footer {
+        padding-top: rem($cmds-g-space-base);
     }
 }
 

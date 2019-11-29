@@ -1,3 +1,10 @@
+#### 12.3.0 (29 Nov 2019)
+
+-   Change: When there is no heading, remove the border and padding of the heading.
+-   Fix: Update the button top/bottom paddings in the footer matching with design.
+-   Fix: The height should have min-height so the modal still looks good with the short content.
+-   Fix: Disable autofocus for the FocusLock when scrollable.
+
 #### 12.2.0 (28 Nov 2019)
 
 -   Add: large size to modal
