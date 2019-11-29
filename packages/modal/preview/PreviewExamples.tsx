@@ -1076,6 +1076,104 @@ const largeScrollableContent = () => (
     </ModalContainer>
 );
 
+const largeScrollableContentNoHeading = () => (
+    <ModalContainer>
+        {({actions, isActive, onClose}) => (
+            <div>
+                <Button onClick={onClose}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal
+                        actions={actions}
+                        id="large-scrollable-content"
+                        onClose={onClose}
+                        size="large"
+                        closeButton={false}
+                        scrollableContent={true}>
+                            <p>String</p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                        <Button>A button that shouldn’t create a scrollbar when it’s active!</Button>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+);
+
 const examples = [
     {
         name: 'Default',
@@ -1120,6 +1218,10 @@ const examples = [
     {
         name: 'Large scrollable content',
         component: largeScrollableContent,
+    },
+    {
+        name: 'Large scrollable content with no heading',
+        component: largeScrollableContentNoHeading,
     },
     {
         name: 'Focus lock test',
