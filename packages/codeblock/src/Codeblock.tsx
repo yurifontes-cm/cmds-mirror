@@ -59,7 +59,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
 
         copy(rawMarkup);
 
-        this.copyCodeButton.current.textContent = 'Code copied';
+        this.copyCodeButton.current.textContent = 'Copied';
         this.setState({isSelected: true});
 
         setTimeout(() => {
