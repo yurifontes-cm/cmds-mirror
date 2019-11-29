@@ -51,6 +51,7 @@ $cmds-button-transition: 0.1s;
     }
 }
 
+.cmds-codeblock-button:focus,
 .cmds-codeblock:hover .cmds-codeblock-button {
     opacity: 1;
 }
