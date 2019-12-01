@@ -147,6 +147,21 @@ code[class*="language-css"],
 }`}
             </Codeblock>
         </Spacing>
+        <Spacing childrenSize="base">
+            <h3 className="doc-h3">No language</h3>
+            <Codeblock language="none">{`I am setting up our Campaign Monitor account, and to improve the chances of our emails reaching the inbox of our subscribers, I need to authenticate our sending domain @ripcurl.com.au
+
+Please add the following TXT record to our domain's DNS:
+
+Name/host: cm._domainkey.ripcurl.com.au
+
+Value: k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCybUGQ4xa/odvq9KJdE5mQkrW6cqFLn0ytwB70UGHpy2BG2NBeckxHRfRl7x3RaRApiRa+KxfeOLb58v5QBePqQXJXdW5TYWaONzvk3LbYOjtJEytvsVYud3qg7zamBGAHtrwKQsapyTgsrCn1THVszhw3fQq9Zr4/J4dfdOkdhQIDAQAB
+
+TTL: 300
+
+Let me know once this record is added so that I can finalise the authentication process.`}
+            </Codeblock>
+        </Spacing>
         <h3 className="doc-h3">Example code</h3>
         <Codeblock>
             {exampleCode}
