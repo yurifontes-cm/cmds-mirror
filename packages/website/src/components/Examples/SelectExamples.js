@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {Select} from '@cmds/select';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 import {Button} from '@cmds/button';
 
 const SelectExamples = () => {
@@ -24,7 +24,7 @@ const SelectExamples = () => {
                     <option>Bananas</option>
                     <option>Oranges</option>
                 </Select>
-                <CodeBlock>
+                <Codeblock>
 {`const [selectedValue, setSelectedValue] = useState('');
 
 return (<Select
@@ -37,7 +37,7 @@ return (<Select
     <option>Bananas</option>
     <option>Oranges</option>
 </Select>);`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">With placeholder</h3>
@@ -50,7 +50,7 @@ return (<Select
                     <option>Bananas</option>
                     <option>Oranges</option>
                 </Select>
-                <CodeBlock>
+                <Codeblock>
 {`<Select
     id="select-fruit"
     label="What is your preferred fruit?"
@@ -61,7 +61,7 @@ return (<Select
     <option>Bananas</option>
     <option>Oranges</option>
 </Select>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">With Button</h3>
@@ -74,7 +74,7 @@ return (<Select
                     <option>Mie Goreng</option>
                     <option>Beef Pho</option>
                 </Select>
-                <CodeBlock>
+                <Codeblock>
 {`<Select
     id="select-fave-food"
     label="What is your preferred food?"
@@ -87,7 +87,7 @@ return (<Select
     <option>Mie Goreng</option>
     <option>Beef Pho</option>
 </Select>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">With error</h3>
@@ -101,7 +101,7 @@ return (<Select
                     <option>Kale</option>
                     <option>Spinach</option>
                 </Select>
-                <CodeBlock>
+                <Codeblock>
 {`<Select
     errorMessage="Please select an option"
     id="select-vegetable"
@@ -113,7 +113,7 @@ return (<Select
     <option>Kale</option>
     <option>Spinach</option>
 </Select>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">Option groups</h3>
@@ -131,7 +131,7 @@ return (<Select
                         <option>Option 3.3</option>
                     </optgroup>
                 </Select>
-                <CodeBlock>
+                <Codeblock>
 {`<Select
     id="select-version"
     label="What is your preferred version?"
@@ -152,7 +152,7 @@ return (<Select
         <option>Option 3.3</option>
     </optgroup>
 </Select>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">Pre-selected option</h3>
@@ -165,7 +165,7 @@ return (<Select
                     <option>Protein shake</option>
                     <option>Cola</option>
                 </Select>
-                <CodeBlock>
+                <Codeblock>
 {`<Select
     id="select-beverage"
     label="What is your preferred beverage?"
@@ -179,7 +179,7 @@ return (<Select
     <option>Protein shake</option>
     <option>Cola</option>
 </Select>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     );

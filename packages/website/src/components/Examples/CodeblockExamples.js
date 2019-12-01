@@ -1,7 +1,6 @@
 import React from 'react';
 import { Codeblock } from '@cmds/codeblock';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
 
 const jsExampleCode = `import {Button} from '../Button';
 
@@ -148,9 +147,10 @@ code[class*="language-css"],
 }`}
             </Codeblock>
         </Spacing>
-        <CodeBlock>
+        <h3 className="doc-h3">Example code</h3>
+        <Codeblock>
             {exampleCode}
-        </CodeBlock>
+        </Codeblock>
     </React.Fragment>
 );
 

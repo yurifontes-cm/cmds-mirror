@@ -1,7 +1,7 @@
 import React from 'react';
 import {ActivityGauge} from '@cmds/activity-gauge';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 /* eslint-disable max-len */
 const ActivityGaugeExamples = () => (
     <React.Fragment>
@@ -43,7 +43,7 @@ const ActivityGaugeExamples = () => (
                     />
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<ActivityGauge
     heading="Heading text"
     id="unique-id"
@@ -74,7 +74,7 @@ const ActivityGaugeExamples = () => (
     value={34567890}
     valuePercentage={99}
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

@@ -1,7 +1,7 @@
 import React from 'react';
 import {StatusBadge} from '@cmds/status-badge';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const StatusBadgeExamples = () => (
     <React.Fragment>
@@ -78,7 +78,7 @@ const StatusBadgeExamples = () => (
                     />
                 </div>
             </div>
-            <CodeBlock>
+            <Codeblock>
 {`<StatusBadge id="default" />
 
 <StatusBadge
@@ -137,18 +137,18 @@ const StatusBadgeExamples = () => (
     result="reduction"
     status="negative"
 />`}
-            </CodeBlock>
+            </Codeblock>
             <h3 className="doc-h3">Change tooltip position (on empty <code>badgeValue</code> only)</h3>
             <StatusBadge
                 id="custom-tooltip-position"
                 tooltipPosition="top-center"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<StatusBadge
     id="custom-tooltip-position"
     tooltipPosition="top-center"
 />`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
     </React.Fragment>
 );

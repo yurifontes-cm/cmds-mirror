@@ -2,7 +2,7 @@ import React from 'react';
 import {Typeahead} from '@cmds/typeahead';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const associatedWords = {
     air: 'hawk',
@@ -36,7 +36,7 @@ const TypeaheadExamples = () => (
                 ]}
                 placeholder="Select your name"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Typeahead
     id="Default"
     label="Default typeahead"
@@ -51,7 +51,7 @@ const TypeaheadExamples = () => (
     ]}
     placeholder="Select your name"
 />`}
-            </CodeBlock>
+            </Codeblock>
             <h3 className="doc-h3">With Button</h3>
             <Typeahead
                 connectRight={
@@ -75,7 +75,7 @@ const TypeaheadExamples = () => (
                 ]}
                 placeholder="Select your name"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Typeahead
     connectRight={
         <Button
@@ -98,7 +98,7 @@ const TypeaheadExamples = () => (
     ]}
     placeholder="Select your name"
 />`}
-            </CodeBlock>
+            </Codeblock>
             <h3 className="doc-h3">Multi Typeahead</h3>
             <Typeahead
                 id="Multi"
@@ -119,7 +119,7 @@ const TypeaheadExamples = () => (
                 ]}
                 placeholder="One of the seven colors of the rainbow"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Typeahead
     id="Multi"
     label="Color of wallpaper"
@@ -139,7 +139,7 @@ const TypeaheadExamples = () => (
     ]}
     placeholder="One of the seven colors of the rainbow"
 />`}
-            </CodeBlock>
+            </Codeblock>
             <h3 className="doc-h3">Disabled</h3>
             <Typeahead
                 id="Disabled"
@@ -156,7 +156,7 @@ const TypeaheadExamples = () => (
                 ]}
                 placeholder="Select your name"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Typeahead
     id="Disabled"
     label="Name"
@@ -172,7 +172,7 @@ const TypeaheadExamples = () => (
     ]}
     placeholder="Select your name"
 />`}
-            </CodeBlock>
+            </Codeblock>
             <h3 className="doc-h3">Long (with many options) and label hidden</h3>
             <Typeahead
                 id="Long"
@@ -224,7 +224,7 @@ const TypeaheadExamples = () => (
                 ]}
                 placeholder="Select your favourite Beatles song"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Typeahead
     id="Long"
     label="Long typeahead"
@@ -275,7 +275,7 @@ const TypeaheadExamples = () => (
     ]}
     placeholder="Select your favourite Beatles song"
 />`}
-            </CodeBlock>
+            </Codeblock>
             <h3 className="doc-h3">With error</h3>
             <Typeahead
                 id="Error"
@@ -294,7 +294,7 @@ const TypeaheadExamples = () => (
                 ]}
                 placeholder="Choose a meal"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Typeahead
     id="Error"
     label="Main meal"
@@ -312,7 +312,7 @@ const TypeaheadExamples = () => (
     ]}
     placeholder="Choose a meal"
 />`}
-            </CodeBlock>
+            </Codeblock>
             <h3 className="doc-h3">With custom filter</h3>
             <Typeahead
                 label="Custom filter"
@@ -337,7 +337,7 @@ const TypeaheadExamples = () => (
                 ]}
                 placeholder="Select your name"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Typeahead
     label="Custom filter"
     id="Custom filter"
@@ -374,7 +374,7 @@ const TypeaheadExamples = () => (
     ]}
     placeholder="Select an animal or land/water/air"
 />`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
     </React.Fragment>
 );

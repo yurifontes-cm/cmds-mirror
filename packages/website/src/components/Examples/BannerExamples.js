@@ -1,9 +1,9 @@
 import React, {PureComponent} from 'react';
 import {Banner} from '@cmds/banner';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 /* eslint-disable max-len */
-class BannerWrapper extends PureComponent<Props, State> {
+class BannerWrapper extends PureComponent {
     constructor(props) {
         super(props);
         this.state = {
@@ -83,7 +83,7 @@ const BannerExamples = () => (
                         </Spacing>
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<Banner
     appearance="info"
     heading="Your card has been saved"
@@ -113,7 +113,7 @@ const BannerExamples = () => (
         </div>
     )}
 </BannerWrapper>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

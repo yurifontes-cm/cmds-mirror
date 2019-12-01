@@ -5,7 +5,7 @@ import {Button} from '@cmds/button';
 import {Input} from '@cmds/input';
 import {Feedback} from '~components/Feedback';
 import {Tabs, Tab} from '@cmds/tabs';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const SpacingExamples = () => (
     <div className="c-content">
@@ -27,7 +27,7 @@ const SpacingExamples = () => (
                         <span className="c-component-status c-component-status--stable">Stable</span>
                     </div>
                 </div>
-                
+
                 <p className="doc-shortdesc">
                     Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside
                     spacing to its children.
@@ -74,11 +74,11 @@ const SpacingExamples = () => (
                             <h3 className="doc-h3">Usage</h3>
                             <p>Applies spacing inside content. Use <code>insideSize</code> to apply spacing and the desired <code>size</code> value. The examples below show it being applied to padding to all sides.</p>
                             <Spacing outsideSize="large">
-                                <CodeBlock>
+                                <Codeblock>
                                     {`<Spacing insideSize={size}>
     <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.</p>
 </Spacing>`}
-                                </CodeBlock>
+                                </Codeblock>
                             </Spacing>
                         </div>
                         <div className="doc-description">
@@ -87,7 +87,7 @@ const SpacingExamples = () => (
                                 <p>These examples apply spacing to the paragraph of text.</p>
                             </Spacing>
                             <div className="cmds-spacing--children-base">
-                                
+
                                 <div className="doc-c-bg-grey-box">
                                     <Spacing insideSize="tiny">
                                         <div className="doc-c-bg-white">
@@ -151,7 +151,7 @@ const SpacingExamples = () => (
                             <h3 className="doc-h3">Usage</h3>
                             <p>Applies inside spacing to any direction, takes priority over the other inside spacing types.</p>
                             <Spacing outsideSize="large">
-                                <CodeBlock>
+                                <Codeblock>
                                     {`<Spacing topSize={size} leftSize={size}>
     <h2 className="cmds-heading-sub-title">Reimbursement</h2>
     <p>Use the form below to calculate how much you will be reimbursed.</p>
@@ -159,7 +159,7 @@ const SpacingExamples = () => (
         connectRight={<Button>Calculate</Button>}
     />
 </Spacing>`}
-                                </CodeBlock>
+                                </Codeblock>
                             </Spacing>
                         </div>
 
@@ -221,7 +221,7 @@ const SpacingExamples = () => (
                             <h3 className="doc-h3">Usage</h3>
                             <p>Applies inside spacing horizontally only. Use <code>insideHorizontalSize</code> and the desired <code>size</code> value. The examples below show it being applied to the sides of the form.</p>
                             <Spacing outsideSize="large">
-                                <CodeBlock>
+                                <Codeblock>
                                     {`<Spacing insideHorizontalSize={size}>
     <h2 className="cmds-heading-sub-title">Reimbursement</h2>
     <p>Use the form below to calculate how much you will be reimbursed.</p>
@@ -229,7 +229,7 @@ const SpacingExamples = () => (
         connectRight={<Button>Calculate</Button>}
     />
 </Spacing>`}
-                                </CodeBlock>
+                                </Codeblock>
                             </Spacing>
                         </div>
                         <div className="doc-c-example">
@@ -326,7 +326,7 @@ const SpacingExamples = () => (
                             <h3 className="doc-h3">Usage</h3>
                             <p>Applies inside spacing vertically only. Use <code>insideVerticalSize</code> and the desired <code>size</code> value. The examples below show it being applied above and below the Input.</p>
                             <Spacing outsideSize="large">
-                                <CodeBlock>
+                                <Codeblock>
                                     {`<Spacing insideVerticalSize={size}>
     <Input
         id="input-placeholder"
@@ -334,7 +334,7 @@ const SpacingExamples = () => (
         placeholder="Smith"
     />
 </Spacing>`}
-                                </CodeBlock>
+                                </Codeblock>
                             </Spacing>
                         </div>
                         <div className="doc-c-example">
@@ -420,7 +420,7 @@ const SpacingExamples = () => (
                             <p>Use <code>outsideSize</code> and the desired <code>size</code> value. Outside spacing applies to the bottom of the
                             content, and is often used to adjust spacing below a single component and the first component of the next section of content. The examples below show it being applied under a Banner, before a page title.</p>
                             <Spacing outsideSize="large">
-                                <CodeBlock>
+                                <Codeblock>
                                     {`<Spacing outsideSize={size}>
     <Banner appearance="success"
         heading="Your card has been saved"
@@ -428,7 +428,7 @@ const SpacingExamples = () => (
 </Spacing>
 <h2 className="cmds-heading-sub-title">Update card details</h2>
 <p>Update your card details below...</p>`}
-                                </CodeBlock>
+                                </Codeblock>
                             </Spacing>
                         </div>
                         <div className="doc-c-example">
@@ -513,7 +513,7 @@ const SpacingExamples = () => (
                             <h3 className="doc-h3">Usage</h3>
                             <p>Use <code>childrenSize</code> and the desired <code>size</code> value. Applies outside spacing to child elements.</p>
                             <Spacing outsideSize="large">
-                                <CodeBlock>
+                                <Codeblock>
                                     {`<Spacing childrenSize={size}>
     <h2 className="cmds-heading-sub-title">Subtitle of page</h2>
     <p>Paragraph of text: Children spacing applies outside spacing to child elements, so the elements become visually spaced out.</p>
@@ -527,7 +527,7 @@ const SpacingExamples = () => (
     <p>Do you want to click the button below?</p>
     <Button>Approve</Button>
 </Spacing>`}
-                                </CodeBlock>
+                                </Codeblock>
                             </Spacing>
                         </div>
                         <div className="doc-c-example">
@@ -650,7 +650,7 @@ const SpacingExamples = () => (
                     </Spacing>
                 </Spacing>
             </Tab>
-            
+
             <Tab id="install" title="Installation">
                 <Spacing insideVerticalSize="medium">
                     <div className="doc-install">
@@ -660,17 +660,17 @@ const SpacingExamples = () => (
                             </h2>
                         </Spacing>
                         <p>Install the component dependency:</p>
-                        <CodeBlock>
+                        <Codeblock>
                             {`yarn add @cmds/spacing`}
-                        </CodeBlock>
+                        </Codeblock>
                         <p>Include this component in your application</p>
-                        <CodeBlock>
+                        <Codeblock>
                             {`import {Spacing} from '@cmds/spacing';`}
-                        </CodeBlock>
+                        </Codeblock>
                         <p>Import CSS for the component:</p>
-                        <CodeBlock>
+                        <Codeblock>
                             {`@import '@cmds/spacing/dist/component.css';`}
-                        </CodeBlock>
+                        </Codeblock>
                     </div>
                 </Spacing>
             </Tab>

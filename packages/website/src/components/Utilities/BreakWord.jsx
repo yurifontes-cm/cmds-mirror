@@ -1,5 +1,5 @@
 import React, {PureComponent} from 'react';
-import {CodeBlock} from '../CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 import {Spacing} from '@cmds/spacing';
 
 class BreakWord extends PureComponent {
@@ -35,7 +35,7 @@ class BreakWord extends PureComponent {
                     </div>
 
                     <div>
-                        <CodeBlock>{'.cmds-g-break-word'}</CodeBlock>
+                        <Codeblock language="css">{'.cmds-g-break-word'}</Codeblock>
                     </div>
                 </div>
             </div>

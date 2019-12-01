@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card } from '@cmds/card';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 import {StarIcon} from '@cmds/icon';
 
 const CardExamples = () => (
@@ -42,7 +42,7 @@ const CardExamples = () => (
                         href="https://cmds.campmon.com/"
                     />
                 </Spacing>
-                <CodeBlock>
+                <Codeblock>
 {`<Card
     id="spooky"
     title="Create your own spooky pumpkins, cakepops, and more!"
@@ -74,7 +74,7 @@ const CardExamples = () => (
     thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.ObSWJrpQqIvn_xkFz7toOAHaNK%26pid%3DApi&f=1"
     href="https://cmds.campmon.com/"
 />`}
-                </CodeBlock>
+                </Codeblock>
             </div>
             <div>
                 <h3 className="doc-h3">Loading state</h3>
@@ -112,7 +112,7 @@ const CardExamples = () => (
                         href="https://cmds.campmon.com/"
                     />
                 </Spacing>
-                <CodeBlock>
+                <Codeblock>
 {`<Card
     isLoading={true}
     id="loading"
@@ -145,7 +145,7 @@ const CardExamples = () => (
     thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fohmyomiyage.files.wordpress.com%2F2012%2F03%2Fhanami-dango2.jpg&f=1&nofb=1"
     href="https://cmds.campmon.com/"
 />`}
-                </CodeBlock>
+                </Codeblock>
             </div>
             <div>
                 <h3 className="doc-h3">No menu</h3>
@@ -158,7 +158,7 @@ const CardExamples = () => (
                         href="https://cmds.campmon.com/"
                     />
                 </Spacing>
-                <CodeBlock>
+                <Codeblock>
 {`<Card
     id="no-menu"
     title="no menu no taco 🌮"
@@ -166,7 +166,7 @@ const CardExamples = () => (
     thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fimg1.cookinglight.timeinc.net%2Fsites%2Fdefault%2Ffiles%2Fstyles%2F4_3_horizontal_-_1200x900%2Fpublic%2Fimage%2F2017%2F04%2Fmain%2Fbbq-chicken-black-bean-tacos-1706p36.jpg%3Fitok%3DtibOjsTH&f=1&nofb=1"
     href="https://cmds.campmon.com/"
 />`}
-                </CodeBlock>
+                </Codeblock>
             </div>
             <div>
                 <h3 className="doc-h3">No thumbnail</h3>
@@ -202,7 +202,7 @@ const CardExamples = () => (
                         href="https://cmds.campmon.com/"
                     />
                 </Spacing>
-                <CodeBlock>
+                <Codeblock>
 {`<Card
     id="no-thumbnail"
     title="I have no thumbnail. Leave me alone"
@@ -233,7 +233,7 @@ const CardExamples = () => (
     ]}
     href="https://cmds.campmon.com/"
 />`}
-                </CodeBlock>
+                </Codeblock>
             </div>
             <div>
                 <h3 className="doc-h3">With all possible configurations</h3>
@@ -277,7 +277,7 @@ const CardExamples = () => (
                         Dango is a Japanese dumpling and sweet made from mochiko, related to mochi. It is often served with green tea.
                     </Card>
                 </Spacing>
-                <CodeBlock>
+                <Codeblock>
 {`import {StarIcon} from '@cmds/icon';
 
 <Card
@@ -318,7 +318,7 @@ const CardExamples = () => (
 >
     Dango is a Japanese dumpling and sweet made from mochiko, related to mochi. It is often served with green tea.
 </Card>`}
-                </CodeBlock>
+                </Codeblock>
             </div>
         </Spacing>
     </React.Fragment>

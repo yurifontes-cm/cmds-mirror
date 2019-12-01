@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import {Button} from '@cmds/button';
 import {Modal} from '@cmds/modal';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 class ModalExamples extends PureComponent {
     constructor() {
@@ -132,7 +132,7 @@ class ModalExamples extends PureComponent {
                             </Spacing>
                         </div>
                     </div>
-                    <CodeBlock>
+                    <Codeblock>
                         {`<Button onClick={this.onClose}>Open modal dialog</Button>
 {this.state.isActive && (
     <Modal
@@ -163,7 +163,7 @@ class ModalExamples extends PureComponent {
         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
     </Modal>
 )}`}
-                    </CodeBlock>
+                    </Codeblock>
                 </Spacing>
             </React.Fragment>
         );

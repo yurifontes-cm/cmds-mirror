@@ -1,5 +1,5 @@
 import React, {PureComponent} from 'react';
-import {CodeBlock} from '../CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 import {Spacing} from '@cmds/spacing';
 
 class Opacity extends PureComponent {
@@ -20,9 +20,9 @@ class Opacity extends PureComponent {
                     </Spacing>
                     <h2 className="doc-h2">Disabled state</h2>
                     <p>This opacity value should only be used for an element’s disabled state.</p>
-                    <CodeBlock>
+                    <Codeblock language="css">
                         $cmds-g-opacity-disabled: 0.6;
-                    </CodeBlock>
+                    </Codeblock>
                 </div>
             </div>
         );

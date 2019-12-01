@@ -3,7 +3,7 @@ import {Spacing} from '@cmds/spacing';
 import {Feedback} from '~components/Feedback';
 import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
-import {CodeBlock} from '../CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 class SpacingLegacy extends PureComponent {
     constructor(props) {
@@ -90,9 +90,9 @@ class SpacingLegacy extends PureComponent {
                         <p>Applies equal padding to all sides of an element.</p>
                         <h3 className="doc-h3">Usage</h3>
                         <p>Use the class as an additional one on the element that requires the inner spacing.</p>
-                        <CodeBlock>
+                        <Codeblock>
                             {`<div class="c-sample cmds-spacing--inner-large"></div>`}
-                        </CodeBlock>
+                        </Codeblock>
                     </Spacing>
                 </Spacing>
                 <div className="doc-c-example">
@@ -150,9 +150,9 @@ class SpacingLegacy extends PureComponent {
                         <em>@cmds/css-internal</em></p>
                     <p>The spacing variables are numeric, meaning that to use them, you must use them with the <code>rem()</code>
                         function:</p>
-                    <CodeBlock>
+                    <Codeblock>
                         {`padding: rem($cmds-g-spacing-large) rem($cmds-g-spacing);`}
-                    </CodeBlock>
+                    </Codeblock>
                     <h3 className="doc-h3">Variables list</h3>
                     <ul>
                         <li>
@@ -200,9 +200,9 @@ class SpacingLegacy extends PureComponent {
                     <p>Applies downward margin on the element where the class is added.</p>
                     <h3 className="doc-h3">Usage</h3>
                     <p>Use the class as an additional one on the element that requires the outer spacing.</p>
-                    <CodeBlock>
+                    <Codeblock>
                         {`<div class="c-sample cmds-spacing--outer-small"></div>`}
-                    </CodeBlock>
+                    </Codeblock>
                 </div>
                 <div className="doc-c-example">
                     <h4 className="doc-h3">Examples</h4>
@@ -259,14 +259,14 @@ class SpacingLegacy extends PureComponent {
                         Use the class as an additional one on the parent element. The two available classes are
                         <code>cmds-spacing--auto</code> and <code>cmds-spacing--auto-large</code>.
                     </p>
-                    <CodeBlock>
+                    <Codeblock>
                         {`<div class="c-sample cmds-spacing--auto">
     <div class="cmds-spacing--inner">text</div>
     <div class="cmds-spacing--inner">text</div>
     <div class="cmds-spacing--inner">text</div>
     <div class="cmds-spacing--inner">text</div>
 </div>`}
-                    </CodeBlock>
+                    </Codeblock>
                 </div>
                 <div className="doc-c-example">
                     <h4 className="doc-h3">Spacing auto example</h4>
@@ -329,9 +329,9 @@ class SpacingLegacy extends PureComponent {
                         Use the class as an additional one on the element. The two available classes are
                         <code>cmds-spacing--horizontal-only</code> and <code>cmds-spacing--vertical-only</code>.
                     </p>
-                    <CodeBlock>
+                    <Codeblock>
                         {`<div class="cmds-spacing--inner cmds-spacing--horizontal-only"></div>`}
-                    </CodeBlock>
+                    </Codeblock>
                 </div>
                 <div className="doc-c-example">
                     <h4 className="doc-h3">Horizontal only example</h4>

@@ -1,7 +1,7 @@
 import React from 'react';
 import {CmHeader} from '@cmds/cm-header';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '../CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 import './cm-header-examples.scss';
 
 const CmHeaderExamples = () => {
@@ -36,7 +36,7 @@ const CmHeaderExamples = () => {
                             siteName: 'Campaign Monitor',
                         }}
                     />
-                    <CodeBlock>
+                    <Codeblock>
                         {`<CmHeader
     {...{
         active: 'automation',
@@ -61,7 +61,7 @@ const CmHeaderExamples = () => {
         siteName: 'Campaign Monitor',
     }}
 />`}
-                    </CodeBlock>
+                    </Codeblock>
                     <h3 className="doc-h3">Agency</h3>
                     <CmHeader
                         {...{
@@ -94,7 +94,7 @@ const CmHeaderExamples = () => {
                             ],
                         }}
                     />
-                    <CodeBlock>
+                    <Codeblock>
                         {`<CmHeader
     {...{
         accountType: 'Agency',
@@ -126,7 +126,7 @@ const CmHeaderExamples = () => {
         ],
     }}
 />`}
-                    </CodeBlock>
+                    </Codeblock>
                     <h3 className="doc-h3">Agency - Admin panel</h3>
                     <CmHeader
                         {...{
@@ -161,7 +161,7 @@ const CmHeaderExamples = () => {
                             ],
                         }}
                     />
-                    <CodeBlock>
+                    <Codeblock>
                         {`<CmHeader
         {...{
             active: 'account',
@@ -194,7 +194,7 @@ const CmHeaderExamples = () => {
             ],
         }}
     />`}
-                    </CodeBlock>
+                    </Codeblock>
 
                     <h3 className="doc-h3">Direct w/Notification</h3>
                     <CmHeader
@@ -224,7 +224,7 @@ const CmHeaderExamples = () => {
                             siteName: 'Campaign Monitor',
                         }}
                     />
-                    <CodeBlock>
+                    <Codeblock>
                         {`<CmHeader
     {...{
         active: 'automation',
@@ -251,7 +251,7 @@ const CmHeaderExamples = () => {
         siteName: 'Campaign Monitor',
     }}
 />`}
-                    </CodeBlock>
+                    </Codeblock>
 
                     <h3 className="doc-h3">Direct w/Notification items</h3>
                     <CmHeader
@@ -293,7 +293,7 @@ const CmHeaderExamples = () => {
                             siteName: 'Campaign Monitor',
                         }}
                     />
-                    <CodeBlock>
+                    <Codeblock>
                         {`<CmHeader
     {...{
         active: 'automation',
@@ -331,7 +331,7 @@ const CmHeaderExamples = () => {
         siteName: 'Campaign Monitor',
     }}
 />`}
-                    </CodeBlock>
+                    </Codeblock>
 
                     <h3 className="doc-h3">Agency w/notification</h3>
                     <CmHeader
@@ -366,7 +366,7 @@ const CmHeaderExamples = () => {
                             ],
                         }}
                     />
-                    <CodeBlock>
+                    <Codeblock>
                         {`<CmHeader
     {...{
         accountType: 'Agency',
@@ -400,7 +400,7 @@ const CmHeaderExamples = () => {
         ],
     }}
 />`}
-                    </CodeBlock>
+                    </Codeblock>
 
                     <h3 className="doc-h3">Using the data providers</h3>
                     <p>
@@ -433,7 +433,7 @@ const CmHeaderExamples = () => {
                             siteName: 'Campaign Monitor',
                         }}
                     />
-                    <CodeBlock>
+                    <Codeblock>
                         {`import {HeaderDataProvider, NotificationInboxProvider, CmHeader} from '@cmds/cm-header';
 
 const App = () => (
@@ -460,7 +460,7 @@ const App = () => (
         )}
     </HeaderDataProvider>
 );`}
-                    </CodeBlock>
+                    </Codeblock>
                 </Spacing>
             </Spacing>
         </React.Fragment>

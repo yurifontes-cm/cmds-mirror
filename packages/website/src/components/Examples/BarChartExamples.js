@@ -1,7 +1,7 @@
 import React from 'react';
 import {BarChart} from '@cmds/bar-chart';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 /* eslint-disable max-len */
 const BarChartExamples = () => (
     <React.Fragment>
@@ -92,7 +92,7 @@ const BarChartExamples = () => (
                     ]}
                 />
                 <p className="doc-small-text" style={{textAlign: 'center'}}>Example with more data</p>
-                <CodeBlock>
+                <Codeblock>
 {`<BarChart
     data={[
         {
@@ -177,7 +177,7 @@ const BarChartExamples = () => (
         },
     ]}
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

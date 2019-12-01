@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import {Feedback} from '~components/Feedback';
-import {CodeBlock} from '../CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
+import {Spacing} from '@cmds/spacing';
 import './TypographyLegacy.scss';
 
 const cmdsFontStack = '$cmds-g-font-family: \'Helvetica Neue\', sans-serif;';
@@ -77,13 +78,15 @@ class TypographyLegacy extends PureComponent {
                         </div>
                     </div>
                     <h2 className="doc-h2">Font stacks</h2>
-                    <CodeBlock>{cmdsFontStack}</CodeBlock>
+                    <Codeblock>{cmdsFontStack}</Codeblock>
                     <h2 className="doc-h2">Font sizes</h2>
                     <p>
                         When copying these variables, make sure you use the <code>rem()</code> function,
                         which will convert the value into <code>rem</code> units:
                     </p>
-                    <CodeBlock>{cmdsRemFontSize}</CodeBlock>
+                    <Spacing outsideSize="medium">
+                        <Codeblock>{cmdsRemFontSize}</Codeblock>
+                    </Spacing>
                 </div>
 
                 <div className="doc-c-zebra">
@@ -176,7 +179,7 @@ class TypographyLegacy extends PureComponent {
 
                 <div className="doc-description">
                     <h2 className="doc-h2">Leading</h2>
-                    <CodeBlock>line-height: 1.5;</CodeBlock>
+                    <Codeblock>line-height: 1.5;</Codeblock>
                     <h2 className="doc-h2">Headings</h2>
                     <p>
                         When using headings, the elements <code>h1</code> through to <code>h6</code> should be used and correctly
@@ -190,9 +193,9 @@ class TypographyLegacy extends PureComponent {
                         Heading classes should only be used if the default appearance of the correct heading element is
                         not desired. Use the class on the heading element that requires modification.
                     </p>
-                    <CodeBlock>
+                    <Codeblock>
                         {`<h2 class="cmds-heading-title">Coffee queue</h2>`}
-                    </CodeBlock>
+                    </Codeblock>
                 </div>
                 <div className="doc-c-zebra">
                     <div className="doc-c-samplebox">

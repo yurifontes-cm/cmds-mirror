@@ -2,9 +2,9 @@ import React, {PureComponent} from 'react';
 import {Box} from '@cmds/box';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
-class BoxWrapper extends PureComponent<Props, State> {
+class BoxWrapper extends PureComponent {
     constructor(props) {
         super(props);
         this.state = {
@@ -90,7 +90,7 @@ const BoxExamples = () => (
                         </Spacing>
                     </div>
                 </div>
-            <CodeBlock>
+            <Codeblock>
 {`<Box>
     <Spacing
         childrenSize="base"
@@ -132,7 +132,7 @@ const BoxExamples = () => (
         </div>
     )}
 </BoxWrapper>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

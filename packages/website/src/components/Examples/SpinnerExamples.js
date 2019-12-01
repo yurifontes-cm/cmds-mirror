@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import {Button} from '@cmds/button';
 import {Spinner} from '@cmds/spinner';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 class SpinnerExamples extends PureComponent {
     constructor() {
@@ -42,7 +42,7 @@ class SpinnerExamples extends PureComponent {
                         </Spacing>
                         <p className="doc-small-text">Full size (apply height, width and positioning to parent)</p>
                     </div>
-                    <CodeBlock>
+                    <Codeblock>
 {`<Spinner />
 
 <Spinner size="large" />
@@ -51,7 +51,7 @@ class SpinnerExamples extends PureComponent {
 <div style={{backgroundColor: '#cae1fc', height: '20rem', width: '100%', position: 'relative'}}>
     <Spinner size="full" />
 </div>`}
-                    </CodeBlock>
+                    </Codeblock>
                 </Spacing>
             </React.Fragment>
         );

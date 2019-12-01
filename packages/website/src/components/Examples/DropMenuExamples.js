@@ -2,7 +2,7 @@ import React from 'react';
 import {DropMenu, Item} from '@cmds/drop-menu';
 import {Button} from '@cmds/button';
 import {CaretIcon} from '@cmds/icon';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const DropMenuExamples = () => (
     <React.Fragment>
@@ -41,7 +41,7 @@ const DropMenuExamples = () => (
                 <p className="doc-small-text">bottom-right position</p>
             </div>
         </div>
-        <CodeBlock>
+        <Codeblock>
 {`<DropMenu
     id="menu-1"
     onChange={selected => {
@@ -70,7 +70,7 @@ const DropMenuExamples = () => (
     <Item>Stringy loins</Item>
 </DropMenu>
 `}
-        </CodeBlock>
+        </Codeblock>
     </React.Fragment>
 );
 

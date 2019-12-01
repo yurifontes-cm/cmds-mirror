@@ -1,5 +1,5 @@
 import React, {PureComponent} from 'react';
-import {CodeBlock} from '../CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 import './List.scss';
 
 class List extends PureComponent {
@@ -43,11 +43,11 @@ class List extends PureComponent {
                             </li>
                             <li>Turkey flank pork belly, cow fatback sirloin rump leberkas strip steak pig buffalo venison.</li>
                         </ul>
-                        <CodeBlock>
+                        <Codeblock>
                             {`<ul class="cmds-list">
     <li>List item</li>
 </ul>`}
-                        </CodeBlock>
+                        </Codeblock>
                     </div>
                 </div>
                 <div>
@@ -80,11 +80,11 @@ class List extends PureComponent {
                             </li>
                             <li>Turkey flank pork belly, cow fatback sirloin rump leberkas strip steak pig buffalo venison.</li>
                         </ol>
-                        <CodeBlock>
+                        <Codeblock>
                             {`<ol class="cmds-numbered-list">
     <li>List item</li>
 </ol>`}
-                        </CodeBlock>
+                        </Codeblock>
                     </div>
                 </div>
                 <div>
@@ -132,7 +132,7 @@ class List extends PureComponent {
                                 </ul>
                             </li>
                         </ul>
-                        <CodeBlock>
+                        <Codeblock>
                             {`<ul class="cmds-list">
     <li>List item
         <ul class="cmds-list">
@@ -140,7 +140,7 @@ class List extends PureComponent {
         </ul>
     </li>
 </ul>`}
-                        </CodeBlock>
+                        </Codeblock>
                         <h3 className="doc-h3">Example 2</h3>
                         <ul className="c-list">
                             <li>Red</li>
@@ -182,7 +182,7 @@ class List extends PureComponent {
                                 </ul>
                             </li>
                         </ul>
-                        <CodeBlock>
+                        <Codeblock>
                             {`<ul class="cmds-list">
     <li>List item
         <ol class="cmds-numbered-list">
@@ -194,7 +194,7 @@ class List extends PureComponent {
         </ol>
     </li>
 </ul>`}
-                        </CodeBlock>
+                        </Codeblock>
                         <h3 className="doc-h3">Example 3</h3>
                         <ol className="c-numbered-list">
                             <li>
@@ -222,7 +222,7 @@ class List extends PureComponent {
                             </li>
                             <li>Turkey flank pork belly, cow fatback sirloin rump leberkas strip steak pig buffalo venison.</li>
                         </ol>
-                        <CodeBlock>
+                        <Codeblock>
                             {`<ol class="cmds-numbered-list">
     <li>List item
         <ul class="cmds-list">
@@ -230,7 +230,7 @@ class List extends PureComponent {
         </ul>
     </li>
 </ol>`}
-                        </CodeBlock>
+                        </Codeblock>
                         <h3 className="doc-h3">Example 4</h3>
                         <ol className="c-numbered-list">
                             <li>
@@ -266,7 +266,7 @@ class List extends PureComponent {
                             <li>Juliett</li>
                             <li>Kilo</li>
                         </ol>
-                        <CodeBlock>
+                        <Codeblock>
                             {`<ol class="cmds-numbered-list">
     <li>List item
         <ol class="cmds-numbered-list">
@@ -274,7 +274,7 @@ class List extends PureComponent {
         </ol>
     </li>
 </ol>`}
-                        </CodeBlock>
+                        </Codeblock>
                     </div>
                 </div>
             </div>

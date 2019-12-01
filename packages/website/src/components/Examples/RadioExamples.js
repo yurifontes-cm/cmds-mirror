@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {Radio} from '@cmds/radio';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 class StateContainer extends Component {
     constructor() {
@@ -50,7 +50,7 @@ const RadioExamples = () => (
                         label="The Ballad of John and Yoko 🎶"
                         name="songs" />
                 </form>
-                <CodeBlock>
+                <Codeblock>
 {`<form>
     <Radio
         id="songs_1"
@@ -73,7 +73,7 @@ const RadioExamples = () => (
         name="songs"
     />
 </form>`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Radio group with pre-selected option</h3>
                 <StateContainer>
                     {({onCheck, checked}) => (
@@ -109,7 +109,7 @@ const RadioExamples = () => (
                         </form>
                     )}
                 </StateContainer>
-                <CodeBlock>
+                <Codeblock>
 {`<StateContainer>
     {({onCheck, checked}) => (
         <form>
@@ -144,7 +144,7 @@ const RadioExamples = () => (
         </form>
     )}
 </StateContainer>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

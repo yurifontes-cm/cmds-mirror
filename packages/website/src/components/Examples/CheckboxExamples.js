@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {Checkbox, CheckboxGroup} from '@cmds/checkbox';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 class StateContainer extends Component {
     constructor() {
@@ -89,7 +89,7 @@ const CheckboxExamples = () => (
                         </Spacing>
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<Checkbox id="book-copy"
     label="Please send me a copy of the book"
 />
@@ -125,7 +125,7 @@ const CheckboxExamples = () => (
     isInvalid={true}
     label="You cannot do that"
 />`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Checkbox group</h3>
                 <Spacing type="children">
                     <StateContainer>
@@ -141,7 +141,7 @@ const CheckboxExamples = () => (
                             </CheckboxGroup>
                         )}
                     </StateContainer>
-                    <CodeBlock>
+                    <Codeblock>
 {`<StateContainer>
     {(onChange) => (
         <CheckboxGroup
@@ -155,7 +155,7 @@ const CheckboxExamples = () => (
         </CheckboxGroup>
     )}
 </StateContainer>`}
-                    </CodeBlock>
+                    </Codeblock>
                 </Spacing>
             </Spacing>
         </Spacing>

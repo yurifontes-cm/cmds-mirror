@@ -1,7 +1,7 @@
 import React from 'react';
 import {Lozenge} from '@cmds/lozenge';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const LozengeExamples = () => (
     <React.Fragment>
@@ -9,16 +9,16 @@ const LozengeExamples = () => (
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">Default</h3>
                 <Lozenge>Developer</Lozenge>
-                <CodeBlock>
+                <Codeblock>
 {`<Lozenge>Developer</Lozenge>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">Dark appearance</h3>
                 <Lozenge appearance="dark">New tier</Lozenge>
-                <CodeBlock>
+                <Codeblock>
 {`<Lozenge appearance="dark">Developer</Lozenge>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

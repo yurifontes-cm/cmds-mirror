@@ -4,7 +4,7 @@ import {Button} from '@cmds/button';
 import {Select} from '@cmds/select';
 import {SearchIcon} from '@cmds/icon';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const InputExamples = () => (
     <React.Fragment>
@@ -16,13 +16,13 @@ const InputExamples = () => (
                     label="First name"
                     required={true}
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<Input
     id="input-default"
     label="First name"
     required={true}
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">Focused</h3>
@@ -32,14 +32,14 @@ const InputExamples = () => (
                     label="Please type your name"
                     required={true}
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<Input
     id="input-focus"
     isFocused={true}
     label="Please type your name"
     required={true}
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">With placeholder</h3>
@@ -48,13 +48,13 @@ const InputExamples = () => (
                     label="Last name"
                     placeholder="Smith"
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<Input
     id="input-placeholder"
     label="Last name"
     placeholder="Smith"
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">With icon and hidden label</h3>
@@ -65,7 +65,7 @@ const InputExamples = () => (
                     placeholder="Search the site"
                     icon={<SearchIcon size="16" />}
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<Input
     hideLabel={true}
     id="input-icon"
@@ -73,7 +73,7 @@ const InputExamples = () => (
     placeholder="Search the site"
     icon={<SearchIcon size="16" />}
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">With icon on right</h3>
@@ -84,7 +84,7 @@ const InputExamples = () => (
                     icon={<SearchIcon size="16" />}
                     iconPosition="right"
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<Input
     id="clickable-icon-right"
     placeholder="Search"
@@ -92,7 +92,7 @@ const InputExamples = () => (
     icon={<SearchIcon size="16" />}
     iconPosition="right"
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">Required input</h3>
@@ -102,14 +102,14 @@ const InputExamples = () => (
                     required={true}
                     showRequiredStar={true}
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<Input
     id="input-required"
     label="Your alias"
     required={true}
     showRequiredStar={true}
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">With error</h3>
@@ -119,14 +119,14 @@ const InputExamples = () => (
                     isInvalid={true}
                     label="Middle name"
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<Input
     errorMessage="Uh oh! Spaghettio"
     id="input-error"
     isInvalid={true}
     label="Middle name"
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">With Select</h3>
@@ -154,7 +154,7 @@ const InputExamples = () => (
                         </Select>
                     }
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<Input
     id="input-select-connectright"
     label="Your full name"
@@ -179,14 +179,14 @@ const InputExamples = () => (
         </Select>
     }
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">With Button</h3>
                 <Input id="input-connectright" label="Amount"
                     connectRight={<Button>Calculate</Button>}
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<Input
     id="input-connectright"
     label="Amount"
@@ -194,7 +194,7 @@ const InputExamples = () => (
         <Button>Calculate</Button>
     }
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">With Button and error</h3>
@@ -205,7 +205,7 @@ const InputExamples = () => (
                     label="Amount"
                     connectRight={<Button>Calculate</Button>}
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<Input
     errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
     id="input-error-connectright"
@@ -215,7 +215,7 @@ const InputExamples = () => (
         <Button>Calculate</Button>
     }
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
             <Spacing childrenSize="base">
                 <h3 className="doc-h3">With description</h3>
@@ -225,14 +225,14 @@ const InputExamples = () => (
                     label="First name"
                     required
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<Input
     description="This is description text to help clarify"
     id="input-default"
     label="First name"
     required
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

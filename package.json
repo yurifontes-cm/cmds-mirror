@@ -43,6 +43,7 @@
     "@cmds/choice": "^2.0.6",
     "@cmds/click-outside": "^2.0.2",
     "@cmds/cm-header": "^7.3.5",
+    "@cmds/codeblock": "^0.3.0",
     "@cmds/colorpicker": "^2.1.2",
     "@cmds/confetti": "^2.0.1",
     "@cmds/css-global": "^11.0.0",

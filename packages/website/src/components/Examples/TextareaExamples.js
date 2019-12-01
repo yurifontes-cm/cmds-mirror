@@ -1,7 +1,7 @@
 import React from 'react';
 import {Textarea} from '@cmds/textarea';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 /* eslint-disable max-len */
 const TextareaExamples = () => (
     <Spacing childrenSize="large">
@@ -11,12 +11,12 @@ const TextareaExamples = () => (
                 id="textarea-default"
                 label="Describe your ideal component"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Textarea
     id="textarea-default"
     label="Describe your ideal component"
 />`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
         <Spacing childrenSize="base">
             <h3 className="doc-h3">Focused</h3>
@@ -25,13 +25,13 @@ const TextareaExamples = () => (
                 id="textarea-autofocus"
                 label="Focus on the fox"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Textarea
     isFocused={true}
     id="textarea-autofocus"
     label="Focus on the fox"
 />`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
         <Spacing childrenSize="base">
             <h3 className="doc-h3">With placeholder</h3>
@@ -40,13 +40,13 @@ const TextareaExamples = () => (
                 label="What would you like for breakfast?"
                 placeholder="Eggs, spinach, omelette!"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Textarea
     id="textarea-placeholder"
     label="What would you like for breakfast?"
     placeholder="Eggs, spinach, omelette!"
 />`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
         <Spacing childrenSize="base">
             <h3 className="doc-h3">Pre-filled</h3>
@@ -56,14 +56,14 @@ const TextareaExamples = () => (
             >
                 I want all the food! 🍣🍕🌮🍔🍜🥞
             </Textarea>
-            <CodeBlock>
+            <Codeblock>
 {`<Textarea
     id="textarea-pre-filled"
     label="What would you like for breakfast?"
 >
     I want all the food! 🍣🍕🌮🍔🍜🥞
 </Textarea>`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
         <Spacing childrenSize="base">
             <h3 className="doc-h3">Pre-filled with placeholder</h3>
@@ -78,7 +78,7 @@ Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
 
 Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}
             </Textarea>
-            <CodeBlock>
+            <Codeblock>
 {`<Textarea
     id="textarea-placeholder-pre-filled"
     label="What would you like for breakfast?"
@@ -90,7 +90,7 @@ Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip.
 
 Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.
 </Textarea>`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
         <Spacing childrenSize="base">
             <h3 className="doc-h3">With description</h3>
@@ -99,13 +99,13 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 id="textarea-description"
                 label="Your description"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Textarea
     description="Describe your ideal component in CMDS. Include details about functionality"
     id="textarea-description"
     label="Your description"
 />`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
         <Spacing childrenSize="base">
             <h3 className="doc-h3">Required</h3>
@@ -115,14 +115,14 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 required={true}
                 showRequiredStar={true}
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Textarea
     id="textarea-required"
     label="Tell us in 50 words or less why CMDS is important"
     required={true}
     showRequiredStar={true}
 />`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
         <Spacing childrenSize="base">
             <h3 className="doc-h3">Hidden label</h3>
@@ -131,13 +131,13 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 id="textarea-hidden-label"
                 label="Describe your ideal component"
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Textarea
     hideLabel={true}
     id="textarea-hidden-label"
     label="Describe your ideal component"
 />`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
         <Spacing childrenSize="base">
             <h3 className="doc-h3">Error state</h3>
@@ -149,7 +149,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
                 required={true}
                 showRequiredStar={true}
             />
-            <CodeBlock>
+            <Codeblock>
 {`<Textarea
     errorMessage="Sorry, you need a better description"
     id="textarea-error-message"
@@ -158,7 +158,7 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
     required={true}
     showRequiredStar={true}
 />`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
     </Spacing>
 );

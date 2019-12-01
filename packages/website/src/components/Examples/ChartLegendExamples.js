@@ -1,7 +1,7 @@
 import React from 'react';
 import {ChartLegend} from '@cmds/chart-legend';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const ChartLegendExamples = () => (
     <React.Fragment>
@@ -36,7 +36,7 @@ const ChartLegendExamples = () => (
                         },
                     ]}
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<ChartLegend
     data={[
         {
@@ -66,7 +66,7 @@ const ChartLegendExamples = () => (
         },
     ]}
 />`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Stacked version</h3>
                 <ChartLegend
                     data={[
@@ -98,7 +98,7 @@ const ChartLegendExamples = () => (
                     ]}
                     isStacked={true}
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<ChartLegend
     data={[
         {
@@ -129,7 +129,7 @@ const ChartLegendExamples = () => (
     ]}
     isStacked={true}
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

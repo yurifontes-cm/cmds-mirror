@@ -2,7 +2,7 @@ import React from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Button} from '@cmds/button';
 import {OverflowIcon} from '@cmds/icon';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const OverflowMenuExamples = () => (
     <React.Fragment>
@@ -31,7 +31,7 @@ const OverflowMenuExamples = () => (
                 <p className="doc-small-text">bottom-left position (default)</p>
             </div>
         </div>
-        <CodeBlock>
+        <Codeblock>
 {`/* Both menus need to have a unique ID so that only one menu can be open at a time */
 
 <OverflowMenu id="campaigns" position="bottom-right">
@@ -52,7 +52,7 @@ const OverflowMenuExamples = () => (
     <OverflowMenuItem href="https://cssguide.campmon.com/">CSS Guide</OverflowMenuItem>
 </OverflowMenu>
 `}
-        </CodeBlock>
+        </Codeblock>
     </React.Fragment>
 );
 

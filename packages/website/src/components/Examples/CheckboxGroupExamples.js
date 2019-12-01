@@ -1,6 +1,6 @@
 import React from 'react';
 import { CheckboxGroup } from '@cmds/CheckboxGroup';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const CheckboxGroupExamples = () => (
     <React.Fragment>
@@ -16,9 +16,9 @@ const CheckboxGroupExamples = () => (
                     </div>
                 </div>
                 <div className="c-codeblock-target">
-                    <CodeBlock>
+                    <Codeblock>
                         {`<CheckboxGroup />`}
-                    </CodeBlock>
+                    </Codeblock>
                 </div>
             </div>
             <div className="cmds-grid--doc doc--no-style">
