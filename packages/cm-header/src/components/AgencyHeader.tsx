@@ -52,7 +52,7 @@ const AgencyHeader = ({
     name,
     notifications,
 }: AgencyHeaderProps) => {
-    const {chromeOptions, templates} = permissions;
+    const {chromeOptions} = permissions;
 
     const isTabsMode = chromeOptions === 'tabs';
 
@@ -97,6 +97,7 @@ const AgencyHeader = ({
                         <ul className="cmds-header__site-navigation-secondary">
                             {createAgencySiteNavigationSecondaryLinks(clientId)
                                 .filter((item) => {
+
                                     const hasNoPermissionRequirement = item.permissions.length === 0;
 
                                     if (hasNoPermissionRequirement) {
@@ -105,7 +106,7 @@ const AgencyHeader = ({
 
                                     return (
                                         permissions.admin ||
-                                        item.permissions.every((permission) => permissions[permission] as boolean)
+                                        item.permissions.every((permission) => permissions[permission] as boolean) && !isTabsMode
                                     );
                                 })
                                 .map(({name: linkName, link, qaHook}, index) => {
