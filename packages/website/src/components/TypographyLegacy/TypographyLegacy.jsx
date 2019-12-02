@@ -193,9 +193,11 @@ class TypographyLegacy extends PureComponent {
                         Heading classes should only be used if the default appearance of the correct heading element is
                         not desired. Use the class on the heading element that requires modification.
                     </p>
-                    <Codeblock>
-                        {`<h2 class="cmds-heading-title">Coffee queue</h2>`}
-                    </Codeblock>
+                    <Spacing outsideSize="medium">
+                        <Codeblock>
+                            {`<h2 class="cmds-heading-title">Coffee queue</h2>`}
+                        </Codeblock>
+                    </Spacing>
                 </div>
                 <div className="doc-c-zebra">
                     <div className="doc-c-samplebox">

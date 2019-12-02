@@ -72,10 +72,11 @@ hr {
 }
 
 .doc-usage code,
+.doc-description code:not(.cmds-codeblock__code),
 .doc-longdesc__content code,
 .doc-changelog code,
 .doc-props code,
-.doc-examples code:not([class*='language-']) {
+.doc-examples code:not(.cmds-codeblock__code) {
     background-color: $cmds-g-color-light-grey;
     color: $cmds-g-color-almost-black;
     padding: 0.2em 0.4em;
