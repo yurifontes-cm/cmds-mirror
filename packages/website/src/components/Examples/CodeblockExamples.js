@@ -14,23 +14,21 @@ export const examples = [{
 
 class Previews extends Component {
 
-    const prismHTML = {
-        __html: Prism.highlight(children, Prism.languages.jsx),
-    };
+    copyCode = (event: any) => {
+        const {codeSnippet, copyCodeButton} = this;
+        const {current} = codeSnippet;
+        const rawMarkup = current.textContent;
 
-    const clipboard = new Clipboard('.c-codeblock-copy', {
-        target: (trigger) => {
-            return trigger.nextElementSibling;
-        }
-    });
+        copy(rawMarkup);
 
-    clipboard.on('success', (event) => {
-        event.trigger.textContent = 'code copied!';
+        this.copyCodeButton.current.textContent = 'Copied';
+        this.setState({isSelected: true});
+
         setTimeout(() => {
-            event.clearSelection();
-            event.trigger.textContent = 'copy code';
-        }, 2000);
-    });
+            this.copyCodeButton.current.textContent = 'Copy';
+            this.setState({isSelected: false})
+        }, 1200);
+    }
 
     render() {
         return (<ReactPreviewApp
@@ -67,9 +65,9 @@ code[class*="language-css"],
     color: $cmds-g-color-grey;
 }`;
 
-const exampleCode = '<Codeblock>' + '\n' + '{`' + jsExampleCode + '`}' + '\n' + '</Codeblock>' + '\n\n' +
-                    '<Codeblock language="html">' + '\n' + '{`' + htmlExampleCode + '`}' + '\n' + '</Codeblock>' + '\n\n' +
-                    '<Codeblock language="css">' + '\n' + '{`' + cssExampleCode + '`}' + '\n' + '</Codeblock>';
+const exampleCode = '<Codeblock language="html">' + '\n' + '{`' + htmlExampleCode + '`}' + '\n' + '</Codeblock>' + '\n\n' +
+                    '<Codeblock language="css">' + '\n' + '{`' + cssExampleCode + '`}' + '\n' + '</Codeblock>'  + '\n\n' +
+                    '<Codeblock language="none" suffixText=".ripcurl.com.au">' + '\n' + '{`' + 'cm._domainkey' + '`}' + '\n' + '</Codeblock>';
 
 const CodeblockExamples = () => (
     <React.Fragment>
@@ -87,23 +85,21 @@ export const examples = [{
 
 class Previews extends Component {
 
-    const prismHTML = {
-        __html: Prism.highlight(children, Prism.languages.jsx),
-    };
+    copyCode = (event: any) => {
+        const {codeSnippet, copyCodeButton} = this;
+        const {current} = codeSnippet;
+        const rawMarkup = current.textContent;
 
-    const clipboard = new Clipboard('.c-codeblock-copy', {
-        target: (trigger) => {
-            return trigger.nextElementSibling;
-        }
-    });
+        copy(rawMarkup);
 
-    clipboard.on('success', (event) => {
-        event.trigger.textContent = 'code copied!';
+        this.copyCodeButton.current.textContent = 'Copied';
+        this.setState({isSelected: true});
+
         setTimeout(() => {
-            event.clearSelection();
-            event.trigger.textContent = 'copy code';
-        }, 2000);
-    });
+            this.copyCodeButton.current.textContent = 'Copy';
+            this.setState({isSelected: false})
+        }, 1200);
+    }
 
     render() {
         return (<ReactPreviewApp
@@ -162,8 +158,14 @@ TTL: 300
 Let me know once this record is added so that I can finalise the authentication process.`}
             </Codeblock>
         </Spacing>
+        <Spacing childrenSize="base">
+            <h3 className="doc-h3">Appended text (only when <code>language="none"</code>)</h3>
+            <Codeblock language="none" id="appended-text" suffixText=".ripcurl.com.au">
+                {`cm._domainkey`}
+            </Codeblock>
+        </Spacing>
         <h3 className="doc-h3">Example code</h3>
-        <Codeblock>
+        <Codeblock language="html">
             {exampleCode}
         </Codeblock>
     </React.Fragment>
