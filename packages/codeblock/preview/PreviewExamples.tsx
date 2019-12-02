@@ -231,6 +231,12 @@ const CodeblockMultipleExample = () => (
     </React.Fragment>
 );
 
+const CodeblockSuffixText = () => (
+    <Codeblock language="none" id="appended-text" suffixText=".ripcurl.com.au">
+        {exampleOneLine}
+    </Codeblock>
+);
+
 const examples = [
     {
         name: 'Default',
@@ -266,6 +272,11 @@ const examples = [
         name: 'Multiples',
         category: 'Codeblock',
         component: CodeblockMultipleExample
+    },
+    {
+        name: 'Appended text',
+        category: 'Codeblock',
+        component: CodeblockSuffixText
     },
 ];
 
