@@ -11,6 +11,7 @@ interface CodeblockProps {
     children: React.ReactNode;
     id?: string;
     language?: 'html' | 'css' | 'js' | 'none';
+    suffixText?: string;
 }
 
 interface CodeblockState {
@@ -39,6 +40,10 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             'js',
             'none',
         ]),
+        /**
+         * Suffix text to appear immediately after the text to be copied. Applicable only when `language` is set to `none`.
+         */
+        suffixText: PropTypes.string,
     }
 
     constructor(props: any) {
@@ -72,7 +77,8 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
         const {
             children,
             id,
-            language = 'js'
+            language = 'js',
+            suffixText,
         } = this.props;
 
         const {isSelected} = this.state;
@@ -133,6 +139,9 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
                         >
                             {children}
                         </span>
+                    )}
+                    {(language === 'none' && suffixText) && (
+                        <span className="cmds-codeblock__suffix-text">{suffixText}</span>
                     )}
                 </pre>
             </div>

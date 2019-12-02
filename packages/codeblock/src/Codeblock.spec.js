@@ -76,4 +76,24 @@ describe('Codeblock', () => {
         expect(wrapper.find('span').length).toEqual(1);
     });
 
+    it('should render suffix text', () => {
+        const wrapper = mount(
+            <Codeblock id="suffix-example" language="none" suffixText="@campaignmonitor.com">
+                hey hey!
+            </Codeblock>
+        );
+
+        expect(wrapper.find('.cmds-codeblock__suffix-text').length).toEqual(1);
+    });
+
+    it('should not render suffix text if language is not none', () => {
+        const wrapper = mount(
+            <Codeblock id="suffix-example" suffixText="@campaignmonitor.com">
+                hey hey!
+            </Codeblock>
+        );
+
+        expect(wrapper.find('.cmds-codeblock__suffix-text').length).toEqual(0);
+    });
+
 });

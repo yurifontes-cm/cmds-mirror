@@ -64,6 +64,10 @@ $cmds-button-transition: 0.1s;
     background-color: $cmds-codeblock-select-color;
 }
 
+.cmds-codeblock__suffix-text {
+    color: $cmds-g-color-grey-600;
+}
+
 /**
  * 1. Custom non-variable spacing for positioning, particularly to be visually aligned in the case of a single line Codeblock.
  */
