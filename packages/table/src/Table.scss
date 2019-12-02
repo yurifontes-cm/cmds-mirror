@@ -119,6 +119,7 @@
  * 2. Padding between data cells. Don’t apply to first column as this should sit
  *    flush to the edge. Right aligned cells don’t need it as the `<th>` takes
  *    care of it.
+ * 3. Remove left cell padding when `cellSpacing` is set to `none`.
  */
 
 .cmds-td {
@@ -138,9 +139,21 @@
     padding-left: rem($cmds-g-spacing-2x-large); // [2]
 }
 
-.cmds-table tr:last-child .cmds-td {
+.cmds-table.cmds-table--cellspacing-none .cmds-td--left-padding {
+    padding-left: 0; // [3]
+}
+
+/**
+ * Bottom border application
+ */
+
+.cmds-table:not(.cmds-table--has-border-bottom) tr:last-child .cmds-td {
     border-bottom: 0;
 }
+
+/**
+ * Cell alignment
+ */
 
 .cmds-td--text-align-center {
     text-align: center;
