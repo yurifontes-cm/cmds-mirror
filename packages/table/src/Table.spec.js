@@ -18,7 +18,7 @@ import {Tr} from './Tr';
  * TH should accept vertical alignment
  */
 describe('Table', () => {
-    
+
     it('should apply the qa hook to the table', () => {
         const wrapper = render(
         <div>
@@ -43,6 +43,50 @@ describe('Table', () => {
 
         expect(wrapper.find('.qa-table-testymctest').length).toEqual(1);
     })
+
+    it('should render table with no padding', () => {
+        const wrapper = mount(
+            <Table id="no-padding" cellSpacing="none">
+                <thead>
+                    <tr>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <Tr id="2">
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(wrapper.find('.cmds-table--cellspacing-none').length).toEqual(1);
+
+    });
+
+    it('should render table with border bottom', () => {
+        const wrapper = mount(
+            <Table id="border-bottom" hasBorderBottom={true}>
+                <thead>
+                    <tr>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <Tr id="2">
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(wrapper.find('.cmds-table--has-border-bottom').length).toEqual(1);
+
+    });
 
     it('should render subtle link', () => {
         const wrapper = render(

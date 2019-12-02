@@ -1,3 +1,7 @@
+#### 7.1.0. (2 Dec 2019)
+* Add: `cellSpacing` prop to allow ability to specify cell spacing or turn it off.
+* Add: `hasBorderBottom` prop to turn on border on the last row of the Table.
+
 #### 7.0.1 (22 Nov 2019)
 * Fix: Add padding class to left and center aligned cells using `Tr` component.
 

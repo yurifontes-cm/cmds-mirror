@@ -1539,6 +1539,99 @@ const checkboxTable = () => (
     </Table>
 );
 
+const cellSpacingNone = () => (
+    <Table cellSpacing="none">
+        <thead>
+            <tr>
+                <Th>Table heading</Th>
+                <Th>Table heading</Th>
+                <Th>Table heading</Th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <Td>
+                    Bacon ipsum dolor amet tail drumstick shank sausage, frankfurter andouille ball tip prosciutto pig meatball rump shankle
+                    pork chop. Meatloaf bacon filet mignon shankle kielbasa capicola picanha turkey tenderloin landjaeger tongue.
+                </Td>
+                <Td>Carrots and beans</Td>
+                <Td>Broccoli</Td>
+            </tr>
+            <tr>
+                <Td>Veggies</Td>
+                <Td>
+                    Doner turkey venison alcatra short loin. Bacon kielbasa frankfurter ham hock, shoulder fatback capicola pork short ribs.
+                    Fatback pork belly short loin pancetta swine pork loin. Porchetta doner chicken drumstick, fatback short ribs prosciutto
+                    beef meatloaf rump bacon pig pork pancetta beef ribs.
+                </Td>
+                <Td>Wagyu beef</Td>
+            </tr>
+            <tr>
+                <Td>Rice and potatoes</Td>
+                <Td>Oranges</Td>
+                <Td>Pig filet mignon corned beef picanha shoulder pork belly t-bone prosciutto tri-tip swine bacon shankle.</Td>
+            </tr>
+            <tr>
+                <Td>Green onion</Td>
+                <Td>
+                    Ham landjaeger drumstick leberkas jerky. Salami ham beef filet mignon, sirloin turducken turkey prosciutto. Venison
+                    andouille brisket tongue, flank pastrami jowl. Kevin chuck t-bone, picanha porchetta ribeye fatback. Chuck picanha
+                    ground round short ribs pork chop swine jowl meatball ham boudin hamburger. Chicken ground round jerky capicola biltong
+                    short ribs.
+                </Td>
+                <Td>Rib-eye steak</Td>
+            </tr>
+        </tbody>
+    </Table>
+);
+
+
+const hasBorderBottom = () => (
+    <Table hasBorderBottom={true}>
+        <thead>
+            <tr>
+                <Th>Table heading</Th>
+                <Th>Table heading</Th>
+                <Th>Table heading</Th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <Td>
+                    Bacon ipsum dolor amet tail drumstick shank sausage, frankfurter andouille ball tip prosciutto pig meatball rump shankle
+                    pork chop. Meatloaf bacon filet mignon shankle kielbasa capicola picanha turkey tenderloin landjaeger tongue.
+                </Td>
+                <Td>Carrots and beans</Td>
+                <Td>Broccoli</Td>
+            </tr>
+            <tr>
+                <Td>Veggies</Td>
+                <Td>
+                    Doner turkey venison alcatra short loin. Bacon kielbasa frankfurter ham hock, shoulder fatback capicola pork short ribs.
+                    Fatback pork belly short loin pancetta swine pork loin. Porchetta doner chicken drumstick, fatback short ribs prosciutto
+                    beef meatloaf rump bacon pig pork pancetta beef ribs.
+                </Td>
+                <Td>Wagyu beef</Td>
+            </tr>
+            <tr>
+                <Td>Rice and potatoes</Td>
+                <Td>Oranges</Td>
+                <Td>Pig filet mignon corned beef picanha shoulder pork belly t-bone prosciutto tri-tip swine bacon shankle.</Td>
+            </tr>
+            <tr>
+                <Td>Green onion</Td>
+                <Td>
+                    Ham landjaeger drumstick leberkas jerky. Salami ham beef filet mignon, sirloin turducken turkey prosciutto. Venison
+                    andouille brisket tongue, flank pastrami jowl. Kevin chuck t-bone, picanha porchetta ribeye fatback. Chuck picanha
+                    ground round short ribs pork chop swine jowl meatball ham boudin hamburger. Chicken ground round jerky capicola biltong
+                    short ribs.
+                </Td>
+                <Td>Rib-eye steak</Td>
+            </tr>
+        </tbody>
+    </Table>
+);
+
 const examples = [
     {
         name: 'Default',
@@ -1605,6 +1698,16 @@ const examples = [
         name: 'Text aligned left',
         category: 'Table row',
         component: tableRowLeft
+    },
+    {
+        name: 'No spacing',
+        category: 'Cell spacing',
+        component: cellSpacingNone
+    },
+    {
+        name: 'Has border bottom',
+        category: 'Border',
+        component: hasBorderBottom
     },
 ];
 
