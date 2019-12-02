@@ -16,6 +16,7 @@ export type ActivePage =
     | 'overview'
     | 'campaigns'
     | 'automation'
+    | 'subscribers'
     | 'transactional'
     | 'insights'
     | 'integrations';
