@@ -1,3 +1,6 @@
+#### 2.0.4 (2 Dec 2019)
+* Fix: Add qa hook for component.
+
 #### 2.0.3 (27 Nov 2019)
 * Fix: Add hover state for component.
 
