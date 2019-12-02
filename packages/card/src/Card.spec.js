@@ -40,6 +40,18 @@ describe('Card', () => {
         expect(wrapper.render().find('.cmds-card__thumbnail').length).toEqual(1);
     });
 
+    it('should render qa hook', () => {
+        const wrapper = mount(
+            <Card
+                id="seventh"
+                title="Can I please have a hot dog?"
+            />
+        );
+
+        expect(wrapper.find('.cmds-card').length).toEqual(1);
+        expect(wrapper.find('.qa-card-seventh').length).toEqual(1);
+    });
+
     it('should render thumbnail slot contents if provided', () => {
         const wrapper = mount(
             <Card

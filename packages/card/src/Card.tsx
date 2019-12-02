@@ -111,8 +111,15 @@ class Card extends PureComponent<CardProps> {
 
         const hasActionsOrIcons = actions || iconSlot;
 
+        const classList = classNames(
+            {
+                'cmds-card': true,
+                [`qa-card-${id}`]: true,
+            }
+        );
+
         return (
-            <div className="cmds-card">
+            <div className={classList}>
                 {hasThumbnailOrThumbnailUrl && (
                     <div
                         className={classNames({
