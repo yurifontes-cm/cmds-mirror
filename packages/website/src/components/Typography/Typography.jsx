@@ -107,20 +107,24 @@ class Typography extends PureComponent {
                                 <div className="doc-c-subtitle__value">24px</div>
                             </div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Rem function:</div>
+                                <div className="doc-c-subtitle__value"><code>rem($cmds-g-font-size--x-large)</code></div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                <div className="doc-c-subtitle__value">.cmds-title</div>
+                                <div className="doc-c-subtitle__value"><code>.cmds-title</code></div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">Font size variable:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-size--x-large</div>
+                                <div className="doc-c-subtitle__value"><code>$cmds-g-font-size--x-large</code></div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">Font weight:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-weight--medium</div>
+                                <div className="doc-c-subtitle__value"><code>$cmds-g-font-weight--medium</code></div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">Color:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-color-almost-black</div>
+                                <div className="doc-c-subtitle__value"><code>$cmds-g-color-almost-black</code></div>
                             </div>
                         </div>
                     </div>
@@ -134,20 +138,24 @@ class Typography extends PureComponent {
                                 <div className="doc-c-subtitle__value">36px</div>
                             </div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Rem function:</div>
+                                <div className="doc-c-subtitle__value"><code>rem($cmds-g-font-weight--medium)</code></div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                <div className="doc-c-subtitle__value">.cmds-title--large</div>
+                                <div className="doc-c-subtitle__value"><code>.cmds-title--large</code></div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">Font size variable:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-size--2x-large</div>
+                                <div className="doc-c-subtitle__value"><code>$cmds-g-font-size--2x-large</code></div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">Font weight:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-weight--medium</div>
+                                <div className="doc-c-subtitle__value"><code>$cmds-g-font-weight--medium</code></div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">Color:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-color-almost-black</div>
+                                <div className="doc-c-subtitle__value"><code>$cmds-g-color-almost-black</code></div>
                             </div>
                         </div>
                     </div>
@@ -161,20 +169,24 @@ class Typography extends PureComponent {
                                 <div className="doc-c-subtitle__value">42px</div>
                             </div>
                             <div className="doc-c-subtitle">
+                                <div className="doc-c-subtitle__heading">Rem function:</div>
+                                <div className="doc-c-subtitle__value"><code>rem($cmds-g-font-size--3x-large)</code></div>
+                            </div>
+                            <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                <div className="doc-c-subtitle__value">.cmds-title--x-large</div>
+                                <div className="doc-c-subtitle__value"><code>.cmds-title--x-large</code></div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">Font size variable:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-size--3x-large</div>
+                                <div className="doc-c-subtitle__value"><code>$cmds-g-font-size--3x-large</code></div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">Font weight:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-weight--medium</div>
+                                <div className="doc-c-subtitle__value"><code>$cmds-g-font-weight--medium</code></div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">Color:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-color-almost-black</div>
+                                <div className="doc-c-subtitle__value"><code>$cmds-g-color-almost-black</code></div>
                             </div>
                         </div>
                     </div>
@@ -205,15 +217,19 @@ class Typography extends PureComponent {
                                     <div className="doc-c-subtitle__value">{font.size}px</div>
                                 </div>
                                 <div className="doc-c-subtitle">
+                                    <div className="doc-c-subtitle__heading">Rem function:</div>
+                                    <div className="doc-c-subtitle__value"><code>rem($cmds-g-font-size{font.token && <span>--{font.token}</span>})</code></div>
+                                </div>
+                                <div className="doc-c-subtitle">
                                     <div className="doc-c-subtitle__heading">CSS Class:</div>
                                     <div className="doc-c-subtitle__value">
-                                        .cmds-font-size{font.token && <span>--{font.token}</span>}
+                                        <code>.cmds-font-size{font.token && <span>--{font.token}</span>}</code>
                                     </div>
                                 </div>
                                 <div className="doc-c-subtitle">
                                     <div className="doc-c-subtitle__heading">SASS token:</div>
                                     <div className="doc-c-subtitle__value">
-                                        $cmds-g-font-size{font.token && <span>--{font.token}</span>}
+                                        <code>$cmds-g-font-size{font.token && <span>--{font.token}</span>}</code>
                                     </div>
                                 </div>
                             </div>
@@ -234,11 +250,11 @@ class Typography extends PureComponent {
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                <div className="doc-c-subtitle__value">.cmds-font-weight--normal</div>
+                                <div className="doc-c-subtitle__value"><code>.cmds-font-weight--normal</code></div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">SASS token:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-weight--normal</div>
+                                <div className="doc-c-subtitle__value"><code>$cmds-g-font-weight--normal</code></div>
                             </div>
                         </div>
                     </div>
@@ -249,15 +265,15 @@ class Typography extends PureComponent {
                         <div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">Font weight:</div>
-                                <div className="doc-c-subtitle__value">500</div>
+                                <div className="doc-c-subtitle__value"><code>500</code></div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">CSS Class:</div>
-                                <div className="doc-c-subtitle__value">.cmds-font-weight--medium</div>
+                                <div className="doc-c-subtitle__value"><code>.cmds-font-weight--medium</code></div>
                             </div>
                             <div className="doc-c-subtitle">
                                 <div className="doc-c-subtitle__heading">SASS token:</div>
-                                <div className="doc-c-subtitle__value">$cmds-g-font-weight--medium</div>
+                                <div className="doc-c-subtitle__value"><code>$cmds-g-font-weight--medium</code></div>
                             </div>
                         </div>
                     </div>

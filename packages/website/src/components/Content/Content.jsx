@@ -104,7 +104,7 @@ export const Content = ({data}) => {
                                     Testing instruction
                                 </h2>
                                 <Spacing insideVerticalSize="base">
-                                    Using the id, this component will output the following qa hook: {qaHook}
+                                    Using the <code>id</code>, this component will output the following qa hook: <code>{qaHook}</code>
                                 </Spacing>
                             </div>
                         </Spacing>
