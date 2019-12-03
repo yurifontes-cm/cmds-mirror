@@ -44,8 +44,8 @@ describe('Textarea', () => {
                 showRequiredStar={true} />
         );
 
-        expect(allConditions.find('.cmds-input-help-text--error').text()).toEqual('*');
-        expect(someConditions.find('.cmds-input-help-text--error').length).toEqual(0);
+        expect(allConditions.find('.cmds-textarea-help-text--error').text()).toEqual('*');
+        expect(someConditions.find('.cmds-textarea-help-text--error').length).toEqual(0);
 
     });
 

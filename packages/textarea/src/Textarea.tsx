@@ -109,7 +109,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                     })}
                     htmlFor={id}
                 >
-                    {label} {required && showRequiredStar && <span className="cmds-input-help-text--error">*</span>}
+                    {label} {required && showRequiredStar && <span className="cmds-textarea-help-text--error">*</span>}
                 </label>
                 <textarea
                     {...props}
