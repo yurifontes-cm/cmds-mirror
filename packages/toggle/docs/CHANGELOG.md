@@ -1,3 +1,6 @@
+#### 6.0.1 (4 Dec 2019)
+* Fix: Label color to match other form elements.
+
 #### 6.0.0 (28 Oct 2019)
 
 * Change: remove className property
