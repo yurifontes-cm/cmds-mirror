@@ -1,3 +1,7 @@
+#### 9.1.1 (4 Dec 2019)
+* Fix: Align `box-shadow` style with other form elements.
+* Fix: Code cleanup.
+
 #### 9.1.0 (13 Nov 2019)
 * Change: allow errorMessage to have a ReactNode
 
