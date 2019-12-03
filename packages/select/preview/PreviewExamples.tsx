@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {Select} from '../src';
 import {Button} from '@cmds/button';
+import {Input} from '@cmds/input';
 
 const optionList = [
     {
@@ -220,6 +221,44 @@ const examples = [
                 >
                     <option selected={true}>wat</option>
                     <option>hokay</option>
+                </Select>
+            </div>
+        )
+    },
+    {
+        name: 'Select and Select',
+        category: 'connectRight',
+        component: () => (
+            <div className="example">
+                <Select
+                    id="uidesign"
+                    label="Name"
+                    connectRight={
+                        <Select
+                            defaultValue=""
+                            hideLabel={true}
+                            id="name-suffix"
+                            placeholderText="Choose name suffix..."
+                        >
+                            <option>esq.</option>
+                            <option>B.A.</option>
+                            <option>B.A., Hons.</option>
+                            <option>M.A.</option>
+                            <option>M.Sc.</option>
+                            <option>M.Eng</option>
+                            <option>M.D.</option>
+                            <option>Ph.D.</option>
+                            <option>D.Phil.</option>
+                        </Select>
+                    }
+                >
+                    <option selected={true}>Chris Wright</option>
+                    <option>Ryan Yu</option>
+                    <option>Georgie Cooke</option>
+                    <option>Elle Hennessy</option>
+                    <option>Daniel Salom</option>
+                    <option>Krystalyn De Mesa</option>
+                    <option>Gemma Wong</option>
                 </Select>
             </div>
         )
