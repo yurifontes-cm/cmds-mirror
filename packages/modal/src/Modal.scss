@@ -121,10 +121,20 @@
     }
 }
 
+/**
+ * Legacy
+ *
+ * We no longer need this but for the older version, will leave it here for now.
+ */
 .cmds-modal__btn:not(.cmds-button--link) {
     font-weight: $cmds-g-font-weight-normal;
 }
 
+/**
+ * Legacy
+ *
+ * Seems not in use anymore but just in case, leave it here for now.
+ */
 .cmds-modal__or {
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-small);
