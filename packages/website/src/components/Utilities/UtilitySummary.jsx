@@ -1,11 +1,14 @@
 import React, {Fragment} from 'react';
-import {CodeBlock} from '../CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
+import {Spacing} from '@cmds/spacing';
 
 const UtilitySummary = ({title, description, selector}) => (
     <Fragment>
         <h2 className="doc-h2">{title}</h2>
-        <p>{description}</p>
-        {selector ? <CodeBlock>{`${selector}`}</CodeBlock> : null }
+        <Spacing outsideSize={selector ? 'base' : 'none'}>
+            <p>{description}</p>
+        </Spacing>
+        {selector ? <Codeblock language="css">{`${selector}`}</Codeblock> : null }
     </Fragment>
 );
 

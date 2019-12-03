@@ -1,7 +1,7 @@
 import React from 'react';
 import {SkeletonLoader, SkeletonLoaderRow, SkeletonLoaderItem} from '@cmds/skeleton-loader';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const SkeletonLoaderExamples = () => (
     <React.Fragment>
@@ -51,7 +51,7 @@ const SkeletonLoaderExamples = () => (
                     </SkeletonLoaderRow>
                 </SkeletonLoader>
             </div>
-            <CodeBlock>
+            <Codeblock>
 {`<SkeletonLoader>
     <SkeletonLoaderItem />
 </SkeletonLoader>
@@ -85,7 +85,7 @@ const SkeletonLoaderExamples = () => (
         <SkeletonLoaderItem width="20%" />
     </SkeletonLoaderRow>
 </SkeletonLoader>`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
     </React.Fragment>
 );

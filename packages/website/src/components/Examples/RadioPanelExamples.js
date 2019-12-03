@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import uuid from 'uuid';
 import {RadioPanel} from '@cmds/radio-panel';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 class StatePanel extends Component {
     constructor() {
@@ -95,7 +95,7 @@ const RadioPanelExamples = () => (
                         </StatePanel>
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--gutter-v-small">
     <div className="cmds-grid-6 cmds-grid cmds-grid--fluid cmds-grid__item">
         <RadioPanel
@@ -148,7 +148,7 @@ const RadioPanelExamples = () => (
         />
     </div>
 </div>`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Compact Radio panel</h3>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-12 cmds-grid__item">
@@ -196,7 +196,7 @@ const RadioPanelExamples = () => (
                         </StatePanel>
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<div className="cmds-radio-panel--compact cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--gutter-v-small">
     <div className="cmds-grid-12 cmds-grid cmds-grid--fluid cmds-grid__item">
         <RadioPanel
@@ -235,7 +235,7 @@ const RadioPanelExamples = () => (
         />
     </div>
 </div>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

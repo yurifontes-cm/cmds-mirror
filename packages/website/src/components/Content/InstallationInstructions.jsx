@@ -1,8 +1,8 @@
 import React from 'react';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
-const createCSSCodeBlock = (folderName, dependencies) => {
+const createCSSCodeblock = (folderName, dependencies) => {
 
     const dependencyString = dependencies ? dependencies.map(dependency => `
 @import '~${dependency}/dist/component.css';`) : '';
@@ -22,17 +22,17 @@ const InstallationInstructions = (data) => {
                 </h2>
             </Spacing>
             <p>Install the component dependency:</p>
-            <CodeBlock>
+            <Codeblock>
                 {`yarn add @cmds/${folderName}`}
-            </CodeBlock>
+            </Codeblock>
             <p>Include this component in your application</p>
-            <CodeBlock>
+            <Codeblock>
                 {`import {${imports ? imports : name}} from '@cmds/${folderName}';`}
-            </CodeBlock>
+            </Codeblock>
             <p>Import CSS for the component:</p>
-            <CodeBlock>
-                {createCSSCodeBlock(folderName, cssDependencies)}
-            </CodeBlock>
+            <Codeblock>
+                {createCSSCodeblock(folderName, cssDependencies)}
+            </Codeblock>
         </div>
     );
 };

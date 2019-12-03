@@ -2,7 +2,7 @@ import React from 'react';
 import {Steps} from '@cmds/steps';
 import {Spacing} from '@cmds/spacing';
 import {Tabs, Tab} from '@cmds/tabs';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const StepsExamples = () => (
     <React.Fragment>
@@ -43,7 +43,7 @@ const StepsExamples = () => (
                 </p>
             </Steps>
         </Spacing>
-        <CodeBlock>{`<Steps step={1} status="completed" title="Your domain">
+        <Codeblock>{`<Steps step={1} status="completed" title="Your domain">
     <div>@ripcurl.com.au</div>
 </Steps>
 <Steps step={2} status="active" title="DNS settings">
@@ -77,7 +77,7 @@ const StepsExamples = () => (
         consectetur ac, vestibulum at eros. Nullam quis risus eget urna mollis ornare vel eu leo. Integer
         posuere erat a ante venenatis dapibus posuere velit aliquet.
     </p>
-</Steps>`}</CodeBlock>
+</Steps>`}</Codeblock>
     </React.Fragment>
 );
 

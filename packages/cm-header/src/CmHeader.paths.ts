@@ -54,7 +54,6 @@ interface MemberNavigationLink {
     qaHook: string;
 }
 
-
 export const memberNavigationLinks: MemberNavigationLink[] = [
     {
         link: '/settings/',
@@ -203,6 +202,7 @@ interface AgencySecondaryLink {
     link: string;
     name: string;
     permissions: string[];
+    chromeOptions: string[];
     qaHook: string;
 }
 
@@ -211,12 +211,14 @@ export const createAgencySiteNavigationSecondaryLinks = (clientId: string): Agen
         link: '/templates/',
         name: 'My templates',
         permissions: ['templates'],
+        chromeOptions: ['all'],
         qaHook: 'templates',
     },
     {
         link: `/admin/client/settings/${clientId}`,
         name: 'Client settings',
         permissions: ['admin'],
+        chromeOptions: ['all'],
         qaHook: 'client-settings',
     },
 ];

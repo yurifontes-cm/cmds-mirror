@@ -1,6 +1,6 @@
 {
   "name": "@cmds/select",
-  "version": "10.0.0",
+  "version": "10.0.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -41,7 +41,7 @@
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.8",
-    "@cmds/css-internal": "^4.0.0",
+    "@cmds/css-internal": "^4.1.0",
     "@cmds/form-hint": "^3.0.1",
     "@cmds/icon": "^7.0.0",
     "cross-env": "^5.2.0"

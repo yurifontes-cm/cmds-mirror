@@ -1,5 +1,5 @@
 import React, {PureComponent} from 'react';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Table, Th, Td} from '@cmds/table';
@@ -45,7 +45,7 @@ class StepsIconDoc extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <CodeBlock>
+                        <Codeblock>
                             {`import React from 'react';
 import {StepsIcon} from '@cmds/icon';
 
@@ -57,7 +57,7 @@ import {StepsIcon} from '@cmds/icon';
         </div>
     </div>
 </div>`}
-                        </CodeBlock>
+                        </Codeblock>
                     </Spacing>
                 </Spacing>
             </React.Fragment>
@@ -94,7 +94,7 @@ class TickIconDoc extends PureComponent {
                                 </div>
                             </div>
                         </div>
-                        <CodeBlock>
+                        <Codeblock>
                             {`import React from 'react';
 import {Button} from '@cmds/button';
 import {TickIcon} from '@cmds/icon';
@@ -107,7 +107,7 @@ import {TickIcon} from '@cmds/icon';
         </div>
     </div>
 </div>`}
-                        </CodeBlock>
+                        </Codeblock>
                     </Spacing>
                 </Spacing>
             </React.Fragment>
@@ -339,7 +339,7 @@ const IconVarieties = () => (
                     </tr>
                 </tbody>
             </Table>
-            <CodeBlock>
+            <Codeblock>
                 {`import React from 'react';
 import {
     AddIcon,
@@ -380,7 +380,7 @@ import {
 <StepsIcon step={2} status={true} />
 <TickIcon isActive={true} size="32" />
 <ThumbnailIcon size="32" />`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
     </React.Fragment>
 );
@@ -420,13 +420,13 @@ const IconSizing = () => (
                 <p className="doc-small-text">64</p>
             </div>
         </div>
-        <CodeBlock>
+        <Codeblock>
             {`<CloseCircleIcon size="8" />
 <CloseCircleIcon size="16" />
 <CloseCircleIcon size="24" />
 <CloseCircleIcon size="32" />
 <CloseCircleIcon size="64" />`}
-        </CodeBlock>
+        </Codeblock>
     </React.Fragment>
 );
 

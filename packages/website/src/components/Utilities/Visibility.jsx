@@ -1,5 +1,5 @@
 import React, {PureComponent} from 'react';
-import {CodeBlock} from '../CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 import {Spacing} from '@cmds/spacing';
 
 class Visibility extends PureComponent {
@@ -28,25 +28,25 @@ class Visibility extends PureComponent {
                         Prevent an element from being displayed on the screen. When the element is focussed, it will be visible.
                     </p>
                     <div>
-                        <CodeBlock>
+                        <Codeblock language="css">
                             {'.cmds-g-visuallyhidden'}
-                        </CodeBlock>
+                        </Codeblock>
                     </div>
 
                     <h2 className="doc-h2">Hidden</h2>
                     <p className="cmds-spacing--outer-large">Hide an element from both screenreaders and browsers.</p>
                     <div>
-                        <CodeBlock>
+                        <Codeblock language="css">
                             {'.cmds-g-hidden'}
-                        </CodeBlock>
+                        </Codeblock>
                     </div>
 
                     <h2 className="doc-h2">Invisible</h2>
                     <p className="cmds-spacing--outer-large">Hide an element visually and from screenreaders, but maintain layout.</p>
                     <div>
-                        <CodeBlock>
+                        <Codeblock language="css">
                             {'.cmds-g-invisible'}
-                        </CodeBlock>
+                        </Codeblock>
                     </div>
                 </div>
             </div>

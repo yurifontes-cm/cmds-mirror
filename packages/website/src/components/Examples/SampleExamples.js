@@ -1,6 +1,6 @@
 import React from 'react';
 import {Sample} from '@cmds/Sample';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const SampleExamples = () => (
     <React.Fragment>
@@ -20,11 +20,9 @@ const SampleExamples = () => (
                                 </label>
                             </div>
                         </div>
-                        <div className="c-codeblock-target">
-                            <CodeBlock>
-                                {`<Sample />`}
-                            </CodeBlock>
-                        </div>
+                        <Codeblock>
+                            {`<Sample />`}
+                        </Codeblock>
                     </div>
                     <div className="cmds-grid--doc doc--no-style">
                         <Sample />

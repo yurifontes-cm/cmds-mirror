@@ -5,26 +5,46 @@ import './Table.scss';
 
 interface Props {
     appearance?: 'data-table';
+    cellSpacing?: 'none';
     children: React.ReactNode | React.ReactNode[];
+    hasBorderBottom?: boolean;
     id: string;
 }
 
 class Table extends PureComponent<Props> {
     static propTypes = {
         /**
+         * Adds styling to the component.
+         */
+        appearance: PropTypes.oneOf(['data-table']),
+        /**
+         * Set cell spacing. The Table cells have spacing by default; `none` will turn it off.
+         */
+        cellSpacing: PropTypes.oneOf(['none']),
+        /**
          * Child elements: only `<thead>` and `<tbody>` are permitted as direct children.
          */
         children: PropTypes.node.isRequired,
         /**
-         * Adds styling to the component.
+         * Signals if the last row of the table has a border. Turned off by default.
          */
-        appearance: PropTypes.oneOf(['data-table']),
+        hasBorderBottom: PropTypes.bool,
+        /**
+         * A unique identifier for the component.
+         */
+        id: PropTypes.string,
     };
+
+    static defaultProps = {
+        hasBorderBottom: false,
+    }
 
     render() {
         const {
             appearance,
+            cellSpacing,
             children,
+            hasBorderBottom,
             id,
         } = this.props;
 
@@ -32,6 +52,8 @@ class Table extends PureComponent<Props> {
             {
                 'cmds-table': true,
                 [`cmds-table--${appearance}`]: appearance,
+                [`cmds-table--cellspacing-${cellSpacing}`]: cellSpacing,
+                [`cmds-table--has-border-bottom`]: hasBorderBottom,
                 [`qa-table-${id}`]: true,
             }
         );

@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {ArrowRightIcon, CloseCircleIcon} from '@cmds/icon';
-import {CodeBlock} from '../CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 class StateContainer extends Component {
     constructor() {
@@ -90,7 +90,7 @@ const ButtonExamples = () => (
                         </Spacing>
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<Button id="send-campaign">Send campaign</Button>
 
 <Button
@@ -121,7 +121,7 @@ const ButtonExamples = () => (
 >
     <CloseCircleIcon size="32" />
 </Button>`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Sizes</h3>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
@@ -169,7 +169,7 @@ const ButtonExamples = () => (
                         </Spacing>
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<Button
     id="send-campaign"
     size="small"
@@ -199,7 +199,7 @@ const ButtonExamples = () => (
 >
     Send campaign
 </Button>`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Disabled</h3>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
@@ -244,7 +244,7 @@ const ButtonExamples = () => (
                         </Spacing>
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<Button
     href="http://campaignmonitor.com"
     id="duplicate-campaign"
@@ -273,7 +273,7 @@ const ButtonExamples = () => (
         </Button>
     )}
 </StateContainer>`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">As link</h3>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
@@ -299,7 +299,7 @@ const ButtonExamples = () => (
                         </Spacing>
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<Button
     appearance="link"
     id="watch-video"
@@ -313,7 +313,7 @@ const ButtonExamples = () => (
 >
     Skip this step
 </Button>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

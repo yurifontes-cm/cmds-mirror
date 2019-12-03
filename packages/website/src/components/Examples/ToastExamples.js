@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import {Toast, Toaster} from '@cmds/toast';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const MultipleToastsExample = () => {
     const [isActive, setActive] = useState(false);
@@ -141,7 +141,7 @@ const ToastExamples = () => (
                     <p>Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a></p>
                 </Toast>
             </Spacing>
-            <CodeBlock>
+            <Codeblock>
 {`<Toast>
     <h3 className="cmds-toast__heading">Toast heading</h3>
     <p>Toast text</p>
@@ -156,13 +156,13 @@ const ToastExamples = () => (
     <h3 className="cmds-toast__heading">Toast heading</h3>
     <p>Toast text</p>
 </Toast>`}
-            </CodeBlock>
+            </Codeblock>
             <Spacing childrenSize="small">
                 <h3 className="doc-h3">Positioning a group of Toasts</h3>
                 <p>Click the button below to view an example of multiple instances of Toast using the <code>Toaster</code> for positioning. You will need to apply <code>position: relative</code> to the parent element.</p>
                 <MultipleToastsExample />
             </Spacing>
-            <CodeBlock>
+            <Codeblock>
 {`<Toaster position="bottom-right">
     <Toast id="duplicate-the-curse" appearance="error" onClose={() => {console.log('Toast closed')}}>
         <p>Can’t duplicate ‘The Curse – Atreyu’ right now.</p>
@@ -177,7 +177,7 @@ const ToastExamples = () => (
         <p>Successfully duplicated ‘Pacific Daydream – Weezer’.</p>
     </Toast>
 </Toaster>`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
     </React.Fragment>
 );

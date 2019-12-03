@@ -1,5 +1,5 @@
 import React, {PureComponent} from 'react';
-import {CodeBlock, CodeBlockExample} from '../CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 import {Spacing} from '@cmds/spacing';
 import {Feedback} from '~components/Feedback';
 import './Grid.scss';
@@ -26,83 +26,74 @@ class Grid extends PureComponent {
                     </Spacing>
                 </Spacing>
 
-                <div className="doc-examples">
+                <div className="doc-description">
                     <p>By default the grid columns are of fixed size (i.e. columns set to pixel values). <code>cmds-grid-&lt;number&gt;</code> is assigned to each grid item, where the number represents a fraction of the 12-column grid.</p>
                     <p>When not using all of the available space, <code>cmds-grid--split</code> will push the content to the opposite end of the x-axis, leaving a gap and “splitting” the grid.</p>
                     <p>Nested grids can be created by adding a new grid directly inside of a grid item.</p>
                 </div>
 
                 <div className="doc-c-example">
-                    <CodeBlockExample
-                        codeString={`<div className="cmds-grid">
+                    <Codeblock>
+{`<div className="cmds-grid">
     <div className="cmds-grid-8">Main</div>
     <aside className="cmds-grid-4">Sidebar</aside>
 </div>`}
-                        id="grid-2col"
-                        title="2 Columns"
-                    >
-                        <div className="cmds-grid cmds-grid--doc">
-                            <div className="cmds-grid-8 cmds-grid--doc__item cmds-grid--doc__item--border">
-                                Main
-                            </div>
-                            <aside className="cmds-grid-4 cmds-grid--doc__item cmds-grid--doc__item--border">
-                                Sidebar
-                            </aside>
+                    </Codeblock>
+                    <div className="cmds-grid cmds-grid--doc">
+                        <div className="cmds-grid-8 cmds-grid--doc__item cmds-grid--doc__item--border">
+                            Main
                         </div>
-                    </CodeBlockExample>
+                        <aside className="cmds-grid-4 cmds-grid--doc__item cmds-grid--doc__item--border">
+                            Sidebar
+                        </aside>
+                    </div>
                 </div>
 
                 <div className="doc-c-example">
-                    <CodeBlockExample
-                        codeString={`<div className="cmds-grid cmds-grid--h-center">
+                    <Codeblock>
+{`<div className="cmds-grid cmds-grid--h-center">
     <div className="cmds-grid-2">cmds-grid-2</div>
     <div className="cmds-grid-2">cmds-grid-2</div>
 </div>`}
-                        id="grid-2col-horizontal-center"
-                        title="2 Columns - horizontally center"
-                    >
-                        <div className="cmds-grid cmds-grid--h-center cmds-grid--doc">
-                            <div className="cmds-grid-2 cmds-grid--doc__item cmds-grid--doc__item--border">
-                                cmds-grid-2
-                            </div>
-                            <div className="cmds-grid-2 cmds-grid--doc__item cmds-grid--doc__item--border">
-                                cmds-grid-2
-                            </div>
+                    </Codeblock>
+                    <div className="cmds-grid cmds-grid--h-center cmds-grid--doc">
+                        <div className="cmds-grid-2 cmds-grid--doc__item cmds-grid--doc__item--border">
+                            cmds-grid-2
                         </div>
-                    </CodeBlockExample>
+                        <div className="cmds-grid-2 cmds-grid--doc__item cmds-grid--doc__item--border">
+                            cmds-grid-2
+                        </div>
+                    </div>
                 </div>
 
                 <div className="doc-c-example">
-                    <CodeBlockExample
-                        codeString={`<div className="cmds-grid">
+                    <Codeblock>
+{`<div className="cmds-grid">
     <div className="cmds-grid-2">cmds-grid-2</div>
     <div className="cmds-grid-2">cmds-grid-2</div>
     <div className="cmds-grid-3 cmds-grid--split">cmds-grid-3</div>
     <div className="cmds-grid-4">cmds-grid-4</div>
 </div>`}
-                        id="grid-split-col"
-                        title="Split Columns"
-                    >
-                        <div className="cmds-grid cmds-grid--doc">
-                            <div className="cmds-grid-2 cmds-grid--doc__item cmds-grid--doc__item--border">
-                                cmds-grid-2
-                            </div>
-                            <div className="cmds-grid-2 cmds-grid--doc__item cmds-grid--doc__item--border">
-                                cmds-grid-2
-                            </div>
-                            <div className="cmds-grid-3 cmds-grid--split cmds-grid--doc__item cmds-grid--doc__item--border">
-                                cmds-grid-3
-                            </div>
-                            <div className="cmds-grid-4 cmds-grid--doc__item cmds-grid--doc__item--border">
-                                cmds-grid-4
-                            </div>
+                    </Codeblock>
+                    <div className="cmds-grid cmds-grid--doc">
+                        <div className="cmds-grid-2 cmds-grid--doc__item cmds-grid--doc__item--border">
+                            cmds-grid-2
                         </div>
-                    </CodeBlockExample>
+                        <div className="cmds-grid-2 cmds-grid--doc__item cmds-grid--doc__item--border">
+                            cmds-grid-2
+                        </div>
+                        <div className="cmds-grid-3 cmds-grid--split cmds-grid--doc__item cmds-grid--doc__item--border">
+                            cmds-grid-3
+                        </div>
+                        <div className="cmds-grid-4 cmds-grid--doc__item cmds-grid--doc__item--border">
+                            cmds-grid-4
+                        </div>
+                    </div>
                 </div>
 
                 <div className="doc-c-example">
-                    <CodeBlockExample
-                        codeString={`<div className="cmds-grid">
+                    <Codeblock>
+{`<div className="cmds-grid">
     <div className="cmds-grid-8">
         Main
         <div className="cmds-grid">
@@ -119,32 +110,29 @@ class Grid extends PureComponent {
     </div>
     <aside className="cmds-grid-4">Sidebar</aside>
 </div>`}
-                        id="grid-nested"
-                        title="Nested grid example"
-                    >
-                        <div className="cmds-grid cmds-grid--doc">
-                            <div className="cmds-grid-8 cmds-grid--doc__item cmds-grid--doc__item--border">
-                                Main
-                                <div className="cmds-grid">
-                                    <div className="cmds-grid-4 cmds-grid--doc__item cmds-grid--doc__item--border">
-                                        Card
-                                    </div>
-                                    <div className="cmds-grid-4 cmds-grid--doc__item cmds-grid--doc__item--border">
-                                        Card
-                                    </div>
-                                    <div className="cmds-grid-4 cmds-grid--doc__item cmds-grid--doc__item--border">
-                                        Card
-                                    </div>
+                    </Codeblock>
+                    <div className="cmds-grid cmds-grid--doc">
+                        <div className="cmds-grid-8 cmds-grid--doc__item cmds-grid--doc__item--border">
+                            Main
+                            <div className="cmds-grid">
+                                <div className="cmds-grid-4 cmds-grid--doc__item cmds-grid--doc__item--border">
+                                    Card
+                                </div>
+                                <div className="cmds-grid-4 cmds-grid--doc__item cmds-grid--doc__item--border">
+                                    Card
+                                </div>
+                                <div className="cmds-grid-4 cmds-grid--doc__item cmds-grid--doc__item--border">
+                                    Card
                                 </div>
                             </div>
-                            <aside className="cmds-grid-4 cmds-grid--doc__item cmds-grid--doc__item--border">
-                                Sidebar
-                            </aside>
                         </div>
-                    </CodeBlockExample>
+                        <aside className="cmds-grid-4 cmds-grid--doc__item cmds-grid--doc__item--border">
+                            Sidebar
+                        </aside>
+                    </div>
                 </div>
 
-                <div className="doc-examples">
+                <div className="doc-description">
                     <h2 className="doc-h2">Fluid grid</h2>
                     <p>To get a fluid and fractional grid that fills your container, use the <code>cmds-grid--fluid</code> class modifier. Use <code>cmds-grid--wrap</code> to allow the items to wrap.</p>
                     <p>All direct children in a fluid grid container must have the class <code>cmds-grid__item</code>. This should behave as the outermost wrapper of the content of that grid item: you must separate layout from content.</p>
@@ -152,8 +140,8 @@ class Grid extends PureComponent {
                 </div>
 
                 <div className="doc-c-example">
-                    <CodeBlockExample
-                        codeString={`<div className="cmds-grid cmds-grid--gutter-h cmds-grid--gutter-v cmds-grid--wrap cmds-grid--fluid">
+                    <Codeblock>
+{`<div className="cmds-grid cmds-grid--gutter-h cmds-grid--gutter-v cmds-grid--wrap cmds-grid--fluid">
     <div className="cmds-grid__item">
         <div>grid item</div>
     </div>
@@ -203,57 +191,54 @@ class Grid extends PureComponent {
         <div>grid item</div>
     </div>
 </div>`}
-                        id="fluid-grid"
-                        title="Fluid grid example with wrap"
-                    >
-                        <div className="cmds-grid cmds-grid--gutter-h cmds-grid--gutter-v cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
+                    </Codeblock>
+                    <div className="cmds-grid cmds-grid--gutter-h cmds-grid--gutter-v cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
                         </div>
-                    </CodeBlockExample>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                    </div>
                 </div>
 
-                <div className="doc-examples">
+                <div className="doc-description">
                     <h2 className="doc-h2">Grid gutters</h2>
                     <p>Adding a vertical or horizontal gutter to your grid can be done by adding <code>cmds-grid--gutter-&lt;direction&gt;-&lt;size&gt;</code> to your grid (<code>cmds-grid</code>).</p>
                     <p>Replace <code>&lt;direction&gt;-&lt;size&gt;</code> with one of the following options:</p>
@@ -284,8 +269,8 @@ class Grid extends PureComponent {
                 </div>
 
                 <div className="doc-c-example">
-                    <CodeBlockExample
-                        codeString={`<div className="cmds-grid cmds-grid--gutter-h-large cmds-grid--wrap cmds-grid--fluid">
+                    <Codeblock>
+{`<div className="cmds-grid cmds-grid--gutter-h-large cmds-grid--wrap cmds-grid--fluid">
     <div className="cmds-grid__item">
         <div>grid item</div>
     </div>
@@ -371,101 +356,98 @@ class Grid extends PureComponent {
         <div>grid item</div>
     </div>
 </div>`}
-                        id="grid-gutter"
-                        title="Fluid grid example with large horizontal gutters"
-                    >
-                        <div className="cmds-grid cmds-grid--gutter-h-large cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">grid item</div>
-                            </div>
+                    </Codeblock>
+                    <div className="cmds-grid cmds-grid--gutter-h-large cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
                         </div>
-                    </CodeBlockExample>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">grid item</div>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="doc-c-example">
-                    <CodeBlockExample
-                        codeString={`<div className="cmds-grid cmds-grid--gutter-h-small cmds-grid--gutter-v-large cmds-grid--wrap cmds-grid--fluid">
+                    <Codeblock>
+{`<div className="cmds-grid cmds-grid--gutter-h-small cmds-grid--gutter-v-large cmds-grid--wrap cmds-grid--fluid">
     <div className="cmds-grid__item">
         <div>big grid item</div>
     </div>
@@ -497,47 +479,44 @@ class Grid extends PureComponent {
         <div>big grid item</div>
     </div>
 </div>`}
-                        id="grid-gutter-2"
-                        title="Fluid grid example with large vertical gutters, small horizontal gutters"
-                    >
-                        <div className="cmds-grid cmds-grid--gutter-h-small cmds-grid--gutter-v-large cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
+                    </Codeblock>
+                    <div className="cmds-grid cmds-grid--gutter-h-small cmds-grid--gutter-v-large cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
                         </div>
-                    </CodeBlockExample>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="doc-c-example">
-                    <CodeBlockExample
-                        codeString={`<div className="cmds-grid cmds-grid--gutter-h-x-large cmds-grid--gutter-v-x-large cmds-grid--wrap cmds-grid--fluid">
+                    <Codeblock>
+{`<div className="cmds-grid cmds-grid--gutter-h-x-large cmds-grid--gutter-v-x-large cmds-grid--wrap cmds-grid--fluid">
     <div className="cmds-grid__item">
         <div>big grid item</div>
     </div>
@@ -581,59 +560,56 @@ class Grid extends PureComponent {
         <div>big grid item</div>
     </div>
 </div>`}
-                        id="grid-gutter-x-large"
-                        title="Fluid grid example with x-large vertical and horizontal gutters"
-                    >
-                        <div className="cmds-grid cmds-grid--gutter-h-x-large cmds-grid--gutter-v-x-large cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div className="cmds-grid--doc__item">big grid item</div>
-                            </div>
+                    </Codeblock>
+                    <div className="cmds-grid cmds-grid--gutter-h-x-large cmds-grid--gutter-v-x-large cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
                         </div>
-                    </CodeBlockExample>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                        <div className="cmds-grid__item">
+                            <div className="cmds-grid--doc__item">big grid item</div>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="doc-c-example">
-                    <CodeBlockExample
-                        codeString={`<div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
+                    <Codeblock>
+{`<div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
     <div className="cmds-grid-4">cmds-grid-4</div>
     <div className="cmds-grid-4">cmds-grid-4</div>
     <div className="cmds-grid-4">cmds-grid-4</div>
@@ -645,42 +621,39 @@ class Grid extends PureComponent {
     <div className="cmds-grid-4">cmds-grid-4</div>
     <div className="cmds-grid-4">cmds-grid-4</div>
 </div>`}
-                        id="grid-fluid-3col"
-                        title="Fixed 3-column layout with fluid grid"
-                    >
-                        <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
-                            <div className="cmds-grid-4">
-                                <div className="cmds-grid--doc__item">cmds-grid-4</div>
-                            </div>
-                            <div className="cmds-grid-4">
-                                <div className="cmds-grid--doc__item">cmds-grid-4</div>
-                            </div>
-                            <div className="cmds-grid-4">
-                                <div className="cmds-grid--doc__item">cmds-grid-4</div>
-                            </div>
-                            <div className="cmds-grid-4">
-                                <div className="cmds-grid--doc__item">cmds-grid-4</div>
-                            </div>
-                            <div className="cmds-grid-4">
-                                <div className="cmds-grid--doc__item">cmds-grid-4</div>
-                            </div>
-                            <div className="cmds-grid-4">
-                                <div className="cmds-grid--doc__item">cmds-grid-4</div>
-                            </div>
-                            <div className="cmds-grid-4">
-                                <div className="cmds-grid--doc__item">cmds-grid-4</div>
-                            </div>
-                            <div className="cmds-grid-4">
-                                <div className="cmds-grid--doc__item">cmds-grid-4</div>
-                            </div>
-                            <div className="cmds-grid-4">
-                                <div className="cmds-grid--doc__item">cmds-grid-4</div>
-                            </div>
-                            <div className="cmds-grid-4">
-                                <div className="cmds-grid--doc__item">cmds-grid-4</div>
-                            </div>
+                    </Codeblock>
+                    <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid cmds-grid--doc">
+                        <div className="cmds-grid-4">
+                            <div className="cmds-grid--doc__item">cmds-grid-4</div>
                         </div>
-                    </CodeBlockExample>
+                        <div className="cmds-grid-4">
+                            <div className="cmds-grid--doc__item">cmds-grid-4</div>
+                        </div>
+                        <div className="cmds-grid-4">
+                            <div className="cmds-grid--doc__item">cmds-grid-4</div>
+                        </div>
+                        <div className="cmds-grid-4">
+                            <div className="cmds-grid--doc__item">cmds-grid-4</div>
+                        </div>
+                        <div className="cmds-grid-4">
+                            <div className="cmds-grid--doc__item">cmds-grid-4</div>
+                        </div>
+                        <div className="cmds-grid-4">
+                            <div className="cmds-grid--doc__item">cmds-grid-4</div>
+                        </div>
+                        <div className="cmds-grid-4">
+                            <div className="cmds-grid--doc__item">cmds-grid-4</div>
+                        </div>
+                        <div className="cmds-grid-4">
+                            <div className="cmds-grid--doc__item">cmds-grid-4</div>
+                        </div>
+                        <div className="cmds-grid-4">
+                            <div className="cmds-grid--doc__item">cmds-grid-4</div>
+                        </div>
+                        <div className="cmds-grid-4">
+                            <div className="cmds-grid--doc__item">cmds-grid-4</div>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="c-section">
@@ -763,7 +736,7 @@ class Grid extends PureComponent {
                     <Spacing childrenSize="base">
                         <h3 className="doc-h3">Debug</h3>
                         <p>To display the grid guideline, locate to @cmds/css-global/src/imports/grid.scss and change to:</p>
-                        <CodeBlock>$cmds-grid: ( debug: true, );</CodeBlock>
+                        <Codeblock>$cmds-grid: ( debug: true, );</Codeblock>
                     </Spacing>
                 </div>
             </div>

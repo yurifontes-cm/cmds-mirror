@@ -1,7 +1,7 @@
 import React, {PureComponent} from 'react';
 import {Progress} from '@cmds/progress';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 import styled from 'styled-components';
 
@@ -81,11 +81,11 @@ class ProgressExamples extends PureComponent {
                             <button onClick={() => this.updateProgress(true)}>+</button>
                         </ProgressButton>
                     </ProgressInner>
-                    <CodeBlock>
+                    <Codeblock>
 {`<Progress percent={completedActions / totalActions * 100}>
     You have completed {completedActions} of {totalActions} actions
 </Progress>`}
-                    </CodeBlock>
+                    </Codeblock>
                     <h3 className="doc-h3">Top line</h3>
                     <p>This configuration places the progress bar at the top of the page. See the top of the page and press the buttons to see it in action.</p>
                     <ProgressInner>
@@ -100,13 +100,13 @@ class ProgressExamples extends PureComponent {
                             <button onClick={() => this.updateProgress(true)}>+</button>
                         </ProgressButton>
                     </ProgressInner>
-                    <CodeBlock>
+                    <Codeblock>
 {`<Progress appearance="line-top"
     percent={completedActions / totalActions * 100}
     stepMax={totalActions}
     stepNow={currentAction}
 />`}
-                    </CodeBlock>
+                    </Codeblock>
                 </Spacing>
             </React.Fragment>
         );

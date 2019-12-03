@@ -1,7 +1,7 @@
 import React from 'react';
 import {Menu} from '@cmds/menu';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const MenuExamples = () => (
     <React.Fragment>
@@ -40,7 +40,7 @@ const MenuExamples = () => (
                     </ul>
                 </div>
             </Menu>
-            <CodeBlock>
+            <Codeblock>
 {`<Menu ariaLabel="Sidebar Navigation">
     <div>
         <h2 className="cmds-heading-sub-title">First part</h2>
@@ -74,7 +74,7 @@ const MenuExamples = () => (
         </ul>
     </div>
 </Menu>`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
         </Spacing>
     </React.Fragment>

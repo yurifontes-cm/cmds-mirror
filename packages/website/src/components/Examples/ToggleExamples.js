@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Toggle} from '@cmds/toggle';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 class StateContainer extends Component {
     constructor() {
@@ -85,7 +85,7 @@ const ToggleExamples = () => (
                     </Spacing>
                 </div>
             </div>
-            <CodeBlock>
+            <Codeblock>
 {`<Toggle
     hideLabel={true}
     id="toggle"
@@ -94,7 +94,7 @@ const ToggleExamples = () => (
         console.log('You clicked the Toggle!');
     }}
 />`}
-            </CodeBlock>
+            </Codeblock>
             <h3 className="doc-h3">Using a click delay</h3>
             <p>The following example has its label visible. The Toggle has a timeout on <code>handleClick</code> and will fire five seconds after clicking it.</p>
             <form>
@@ -110,7 +110,7 @@ const ToggleExamples = () => (
                     )}
                 </StateContainer>
             </form>
-            <CodeBlock>
+            <Codeblock>
 {`<StateContainer>
     {({handleClick, isActive}) => (
         <Toggle
@@ -121,7 +121,7 @@ const ToggleExamples = () => (
         />
     )}
 </StateContainer>`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
     </React.Fragment>
 );

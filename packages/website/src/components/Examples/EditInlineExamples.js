@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {EditInline} from '@cmds/edit-inline';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 class StateContainer extends Component {
     constructor() {
@@ -72,7 +72,7 @@ const EditInlineExamples = () => (
                         />
                     )}
                 </StateContainer>
-                <CodeBlock>
+                <Codeblock>
 {`<StateContainer>
     {({textValue, editTextValue, isEditable, enterEditMode}) => (
         <EditInline
@@ -86,7 +86,7 @@ const EditInlineExamples = () => (
         />
     )}
 </StateContainer>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

@@ -72,13 +72,17 @@ hr {
 }
 
 .doc-usage code,
+.doc-description code:not(.cmds-codeblock__code),
 .doc-longdesc__content code,
 .doc-changelog code,
 .doc-props code,
-.doc-examples code:not([class*='language-']) {
+.doc-examples code:not(.cmds-codeblock__code) {
     background-color: $cmds-g-color-light-grey;
+    border-radius: rem($cmds-g-border-radius-small);
     color: $cmds-g-color-almost-black;
-    padding: 0.2em 0.4em;
+    padding: 0.3em 0.45em;
+    margin-left: rem(2);
+    margin-right: rem(2);
 }
 
 a {
@@ -308,6 +312,7 @@ blockquote {
 
 .doc-props-list {
     list-style-type: disc;
+    line-height: 1.8;
     margin-left: rem(20);
 }
 
@@ -320,7 +325,7 @@ blockquote {
 }
 
 .doc-c-subtitle__heading {
-    color: hsla(218, 14%, 62%, 1);
+    color: $cmds-g-color-dark-grey;
     font-size: rem(14);
 }
 
@@ -386,12 +391,20 @@ blockquote {
 .doc-c-samplebox {
     display: flex;
     justify-content: stretch;
+    line-height: 2;
+}
+
+.doc-c-samplebox code {
+    background-color: $cmds-g-color-grey-200;
+    border-radius: rem($cmds-g-border-radius-small);
+    color: $cmds-g-color-almost-black;
+    padding: 0.35em 0.6em;
 }
 
 .doc-c-samplebox_example {
     align-self: center;
     text-align: center;
-    width: 70%;
+    width: 60%;
 }
 
 .doc-c-table {
@@ -481,39 +494,6 @@ blockquote {
 }
 
 /**
- * Codeblock
- */
-
-// .doc-c-codeblock {
-//     background-color: hsla(220, 13%, 18%, 1); // #282c34
-//     border-radius: 0.5rem;
-//     color: hsla(0, 0%, 100%, 1);
-//     line-height: 1.5;
-//     padding: 1.5rem;
-
-//     > pre {
-//         white-space: pre-wrap;
-//     }
-// }
-
-// .c-codeblock {
-//     font-size: 14px;
-//     padding: 0;
-//     transition: all 0.5s ease;
-
-//     code {
-//         background: inherit;
-//         color: inherit;
-//         padding: 0 !important;
-//     }
-// }
-
-.c-codeblock-action,
-.c-codeblock-trigger {
-    display: none;
-}
-
-/**
  * Props table.
  * 1. To override cmds-table purely for the variables table, as it has nested `th` for groups of items.
  */
@@ -565,27 +545,49 @@ blockquote {
     vertical-align: middle;
 }
 
+.c-props-table td em {
+    color: $cmds-g-color-tangerine;
+}
+
 /**
- * Changelog box.
+ * Changelog.
  */
+
+.doc-changelog {
+    line-height: 1.7;
+}
 
 .doc-changelog h2:not(.cmds-heading-headline--large),
 .doc-changelog h4 {
     color: rgb(0, 108, 209);
     font-size: rem($cmds-g-font-size-large);
-    font-weight: 700;
 }
 
-.doc-changelog h2 + h3,
 .doc-changelog h2 + ul,
-.doc-changelog h3 + ul,
-.doc-changelog h4 + ul {
+.doc-changelog h4 + ul,
+.doc-changelog li + li {
     margin-top: rem($cmds-g-space-tiny);
 }
 
 .doc-changelog ul + h2,
 .doc-changelog ul + h4 {
     margin-top: rem($cmds-g-space-medium);
+}
+
+/** Subheading **/
+
+.doc-changelog h2 + h3 {
+    font-size: rem($cmds-g-font-size--large);
+    margin-top: rem($cmds-g-space-small);
+}
+
+.doc-changelog h3 + ul {
+    margin-top: rem($cmds-g-space-tiny);
+    margin-left: rem($cmds-g-space-x-large);
+}
+
+.doc-changelog ul + h3 {
+    margin-top: rem($cmds-g-space-base);
 }
 
 /**

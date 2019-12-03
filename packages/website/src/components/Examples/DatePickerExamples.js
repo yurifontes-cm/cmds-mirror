@@ -1,7 +1,7 @@
 import React from 'react';
 import { Datepicker } from '@cmds/datepicker';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const DatepickerExamples = () => (
     <React.Fragment>
@@ -9,9 +9,9 @@ const DatepickerExamples = () => (
             <Datepicker />
             <p className="doc-small-text">Default example</p>
         </Spacing>
-        <CodeBlock>
+        <Codeblock>
             {`<Datepicker />`}
-        </CodeBlock>
+        </Codeblock>
     </React.Fragment>
 );
 

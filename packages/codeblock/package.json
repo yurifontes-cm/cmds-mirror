@@ -1,6 +1,6 @@
 {
     "name": "@cmds/codeblock",
-    "version": "0.2.0",
+    "version": "0.4.0",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -33,6 +33,7 @@
     "dependencies": {
         "@cmds/css-internal": "*",
         "@types/prismjs": "^1.16.0",
+        "clipboard-copy": "^3.1.0",
         "prismjs": "^1.17.1"
     },
     "devDependencies": {

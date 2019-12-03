@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import {Tooltip} from '@cmds/tooltip';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const tooltipExample = {
     backgroundColor: '#fafafb',
@@ -14,7 +14,7 @@ const tooltipExample = {
     width: '25rem',
 };
 
-class TooltipContainer extends Component<Props, State> {
+class TooltipContainer extends Component {
     constructor(props) {
         super(props);
         this.state = {
@@ -96,7 +96,7 @@ const TooltipExamples = () => (
                     </TooltipContainer>
                 </div>
             </div>
-            <CodeBlock>
+            <Codeblock>
 {`<Tooltip id="first-tooltip-example" isInline={false}>
     <p>Tooltip trigger text</p>
     <span>Tooltip text</span>
@@ -116,7 +116,7 @@ const TooltipExamples = () => (
     <p>Tooltip trigger text</p>
     <span>Tooltip text</span>
 </Tooltip>`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
     </Spacing>
 );
@@ -131,12 +131,12 @@ const TooltipInline = () => (
                     <div>💡 Tip: Don’t use a new line when inserting a tooltip you want to display inline.</div>
                 </Tooltip>?</p>
             </div>
-            <CodeBlock>
+            <Codeblock>
 {`<p>Hello, why not <Tooltip id="inline-tip">
     <strong>hover over this text</strong>
     <div>💡 Tip: Don’t use a new line when inserting a tooltip you want to display inline.</div>
 </Tooltip>?</p>`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
     </Spacing>
 );
@@ -154,7 +154,7 @@ const TooltipVisible = () => (
                     <div>🏝 Tooltips should only contain text (and maybe emoji). 🏝</div>
                 </Tooltip>
             </div>
-            <CodeBlock>
+            <Codeblock>
 {`<Tooltip
     id="default-tip"
     cssControlled={false}
@@ -164,7 +164,7 @@ const TooltipVisible = () => (
     <strong>Island in the Sun</strong>
     <div>Tooltip text</div>
 </Tooltip>`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
     </React.Fragment>
 );

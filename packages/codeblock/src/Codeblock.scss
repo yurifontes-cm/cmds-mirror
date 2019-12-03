@@ -2,22 +2,39 @@
 
 /**
  *  Codeblock
- *  Most of these styles override the prismjs-vs.css file.
+ *  Most of these styles override the prismjs-vs.css file. If updating, check that you aren’t removing an override.
+ */
+
+$cmds-codeblock-font-family: "Consolas", "Bitstream Vera Sans Mono", "Courier New", Courier, monospace;
+$cmds-codeblock-select-color: #c1def1;
+$cmds-button-padding-ends: $cmds-g-spacing-small;
+$cmds-button-padding-sides: $cmds-g-spacing-large;
+$cmds-button-transform-pressed: translateY(rem(1));
+$cmds-button-transition: 0.1s;
+
+/**
+ * 1. Allows non-code text to wrap when it is really long (e.g. TXT records).
+ * 2. Custom line height to match design. Specific to Codeblock component only.
  */
 
 .cmds-codeblock {
     position: relative;
 
-    pre[class*="language-"] {
+    .cmds-codeblock__inner {
         background-color: $cmds-g-color-white;
-        border: 1px solid $cmds-g-color-grey-300;
-        border-radius: rem(5);
+        border: 1px solid $cmds-g-color-grey-200;
+        border-radius: rem($cmds-g-border-radius-small);
+        font-family: $cmds-codeblock-font-family;
+        margin: 0;
         padding: rem($cmds-g-space-base);
+        white-space: pre-wrap; // [1]
     }
 
-    code[class*="language-"],
-    pre[class*="language-"] {
-        white-space: pre-wrap;
+    .cmds-codeblock__code {
+        background-color: $cmds-g-color-white;
+        font-size: rem($cmds-g-font-size);
+        line-height: 1.1875; // [2]
+        transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
     }
 
     code[class*="language-css"],
@@ -31,5 +48,65 @@
 
     .token.attr-name {
         color: $cmds-g-color-grey;
+    }
+}
+
+.cmds-codeblock-button:focus,
+.cmds-codeblock:hover .cmds-codeblock-button {
+    opacity: 1;
+}
+
+.cmds-codeblock.cmds-codeblock--no-syntax .cmds-codeblock__inner {
+    color: $cmds-g-color-grey-900;
+}
+
+.cmds-codeblock__code.is-selected {
+    background-color: $cmds-codeblock-select-color;
+}
+
+.cmds-codeblock__suffix-text {
+    color: $cmds-g-color-grey-600;
+}
+
+/**
+ * 1. Custom non-variable spacing for positioning, particularly to be visually aligned in the case of a single line Codeblock.
+ */
+
+.cmds-codeblock-button {
+    background-color: $cmds-g-color-white;
+    border: 1px solid $cmds-g-color-grey-300;
+    border-radius: rem($cmds-g-border-radius-small);
+    box-shadow: inset 0 1px 0 0 $cmds-g-color-white;
+    color: $cmds-g-color-grey-900;
+    display: inline-block;
+    font-family: $cmds-g-font-family;
+    font-size: rem($cmds-g-font-size);
+    font-weight: $cmds-g-font-weight-bold;
+    line-height: 1;
+    opacity: 0;
+    outline: 0;
+    padding: rem($cmds-button-padding-ends) rem($cmds-button-padding-sides);
+    position: absolute;
+    right: rem($cmds-g-space-base);
+    text-decoration: none;
+    text-shadow: none;
+    top: rem(13); // [1]
+    // stylelint-disable-next-line max-line-length
+    transition: background-color $cmds-button-transition $cmds-g-transition-ease-in,
+                box-shadow $cmds-button-transition $cmds-g-transition-ease-in,
+                opacity $cmds-button-transition;
+
+    &:hover {
+        background-color: $cmds-g-color-grey-50;
+    }
+
+    &:focus {
+        background-color: $cmds-g-color-grey-200;
+        box-shadow: none;
+    }
+
+    &:active {
+        transform: $cmds-button-transform-pressed;
+        text-shadow: none;
     }
 }

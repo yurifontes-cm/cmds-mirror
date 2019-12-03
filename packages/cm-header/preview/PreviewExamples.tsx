@@ -211,6 +211,36 @@ const CmHeaderDirectTeamActive = () => (
     />
 );
 
+
+const CmHeaderDirectSubscribersActive = () => (
+    <CmHeader
+        {...{
+            active: 'subscribers',
+            accountType: 'Direct',
+            backgroundColor: 'ffffff',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'chrisw',
+            clientId: '7A9C2FC7378FE3A5',
+            email: 'chrisw@campaignmonitor.com',
+            logoUrl: '',
+            name: 'Chris',
+            permissions: {
+                admin: true,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+            },
+            siteName: 'Campaign Monitor',
+        }}
+    />
+);
+
+
 const CmHeaderDirectTeamActivePurple = () => (
     <CmHeader
         {...{
@@ -922,6 +952,36 @@ const CmHeaderAgencyChromeOptionsTabs = () => (
     />
 );
 
+
+const CmHeaderAgencyNoAdminChromeOptionsTabs = () => (
+    <CmHeader
+        {...{
+            accountType: 'Agency',
+            backgroundColor: '000',
+            billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+            billingPlanSelected: true,
+            clientName: 'Why not zoidberg',
+            clientId: '900647BE60FD78D9',
+            email: 'hello@chriswrightdesign.com',
+            logoUrl: '',
+            name: 'Chris Wright',
+            permissions: {
+                admin: false,
+                automation: true,
+                campaigns: true,
+                insights: true,
+                integrations: true,
+                overview: true,
+                subscribers: true,
+                transactional: true,
+                chromeOptions: 'tabs',
+            },
+            siteName: 'Chris Wright design',
+            clients: [{id: '900647BE60FD78D9', name: 'Why not zoidberg'}],
+        }}
+    />
+);
+
 const CmHeaderAgencyChromeOptionsAll = () => (
     <CmHeader
         {...{
@@ -1285,6 +1345,11 @@ const examples = [
         category: 'Direct',
     },
     {
+        name: 'Direct subscribers active',
+        component: CmHeaderDirectSubscribersActive,
+        category: 'Direct',
+    },
+    {
         name: 'Direct team active purple',
         component: CmHeaderDirectTeamActivePurple,
         category: 'Direct',
@@ -1385,8 +1450,13 @@ const examples = [
         category: 'Chrome options',
     },
     {
-        name: 'Agency Chrome Options Tabs',
+        name: 'Admin Chrome Options Tabs',
         component: CmHeaderAgencyChromeOptionsTabs,
+        category: 'Chrome options',
+    },
+    {
+        name: 'Non-Admin Chrome Options Tabs',
+        component: CmHeaderAgencyNoAdminChromeOptionsTabs,
         category: 'Chrome options',
     },
     {

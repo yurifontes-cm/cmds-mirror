@@ -7,8 +7,6 @@ import {ColorLegacy} from '~components/ColorLegacy';
 import {Variables} from '~components/Variables';
 import {ComponentStatus} from '~components/ComponentStatus';
 import {List} from '~components/List';
-import {SpacingLegacy} from '~components/SpacingLegacy';
-import {SpacingExamples} from '~components/Examples/SpacingExamples';
 import {Typography} from '~components/Typography';
 import {TypographyLegacy} from '~components/TypographyLegacy';
 import {Grid} from '~components/Grid';
@@ -67,8 +65,6 @@ const App = () => (
             <Route exact={true} path="/grid" render={() => <Grid />} />
             <Route exact={true} path="/list" render={() => <List />} />
             <Route exact={true} path="/motion" render={() => <Motion />} />
-            <Route exact={true} path="/spacing" render={() => <SpacingExamples />} />
-            <Route exact={true} path="/spacing-legacy" render={() => <SpacingLegacy />} />
             <Route exact={true} path="/typography" render={() => <Typography />} />
             <Route exact={true} path="/typography-legacy" render={() => <TypographyLegacy />} />
             <Route exact={true} path="/voice-tone" render={() => <VoiceTone />} />

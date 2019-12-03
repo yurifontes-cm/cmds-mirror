@@ -2,7 +2,7 @@ import React from 'react';
 import {InputSelect} from '@cmds/input-select';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const InputSelectExamples = () => (
     <React.Fragment>
@@ -88,7 +88,7 @@ const InputSelectExamples = () => (
                         </Spacing>
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<InputSelect
     defaultValue=""
     id="inputselect-default"
@@ -144,7 +144,7 @@ const InputSelectExamples = () => (
     <option>fantasy</option>
     <option>caught in a landslide</option>
 </InputSelect>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

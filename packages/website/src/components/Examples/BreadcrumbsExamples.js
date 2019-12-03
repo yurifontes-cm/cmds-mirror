@@ -1,7 +1,7 @@
 import React, {Fragment} from 'react';
 import {Breadcrumbs} from '@cmds/breadcrumbs';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const BreadcrumbsExamples = () => (
     <React.Fragment>
@@ -26,7 +26,7 @@ const BreadcrumbsExamples = () => (
                         },
                     ]
                 } />
-                <CodeBlock>
+                <Codeblock>
 {`<Breadcrumbs data={
     [
         {
@@ -47,7 +47,7 @@ const BreadcrumbsExamples = () => (
     ]
 } />
 `}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

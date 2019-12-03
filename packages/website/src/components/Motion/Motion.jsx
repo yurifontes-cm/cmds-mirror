@@ -1,6 +1,6 @@
 import React, {PureComponent} from 'react';
 import {Feedback} from '~components/Feedback';
-import {CodeBlock} from '../CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 import {Spacing} from '@cmds/spacing';
 import './Motion.scss';
 
@@ -30,21 +30,21 @@ class Motion extends PureComponent {
                     </Spacing>
                 </Spacing>
                 <h2 className="doc-h2">Timing</h2>
-                <CodeBlock>
+                <Codeblock>
                     {`$cmds-g-transition-base: 0.4s;
 $cmds-g-transition-fast: 0.3s;
 $cmds-g-transition-instant: 0.2s;
 $cmds-g-transition-slow: 0.6s;`}
-                </CodeBlock>
+                </Codeblock>
 
                 <h2 className="doc-h2">Easing</h2>
-                <CodeBlock>
+                <Codeblock>
                     {`$cmds-g-transition-ease: cubic-bezier(0.17, 0.67, 0.83, 0.67);
 $cmds-g-transition-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
 $cmds-g-transition-ease-out: cubic-bezier(0, 0, 0.58, 1);
 $cmds-g-transition-ease-in: cubic-bezier(0.42, 0, 1, 1);
 $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
-                </CodeBlock>
+                </Codeblock>
                 <div>
                     <h2 className="doc-h2">Animation</h2>
                     <p>
@@ -53,9 +53,9 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
                         and can be paused by hovering over the element.
                     </p>
                     <h3 className="doc-h3">Slight fade</h3>
-                    <CodeBlock>
+                    <Codeblock>
                         {'animation: cmds-slightfade $cmds-g-transition-slow;'}
-                    </CodeBlock>
+                    </Codeblock>
                 </div>
                 <div>
                     <div className="doc-c-example">
@@ -74,9 +74,9 @@ $cmds-g-transition-linear: cubic-bezier(0, 0, 1, 1);`}
 
                 <div>
                     <h3 className="doc-h3">Scale horizontally</h3>
-                    <CodeBlock>
+                    <Codeblock>
                         {'animation: cmds-scale-x $cmds-g-transition-base;'}
-                    </CodeBlock>
+                    </Codeblock>
                 </div>
                 <div className="cmds-spacing--outer-4x-large">
                     <div className="doc-c-example">

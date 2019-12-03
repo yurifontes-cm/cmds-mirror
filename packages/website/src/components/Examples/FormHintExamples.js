@@ -1,38 +1,31 @@
 import React from 'react';
 import {FormHint} from '@cmds/form-hint';
-import {CodeBlockExample} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const FormHintExamples = () => (
     <React.Fragment>
-        <CodeBlockExample
-            codeString={`<FormHint
+        <FormHint
+            errorMessage="noooo"
+            id="error"
+            isInvalid={true}
+        />
+        <Codeblock>
+{`<FormHint
     errorMessage="noooo"
     id="error"
     isInvalid={true}
 />`}
-            id="error"
-            title="Error style"
-        >
-            <FormHint
-                errorMessage="noooo"
-                id="error"
-                isInvalid={true}
-            />
-        </CodeBlockExample>
-
-        <CodeBlockExample
-            codeString={`<FormHint
+        </Codeblock>
+        <FormHint
+            description="this would be under an input"
+            id="hint"
+        />
+        <Codeblock>
+{`<FormHint
     description="this would be under an input"
     id="hint"
 />`}
-            id="description"
-            title="Description"
-        >
-            <FormHint
-                description="this would be under an input"
-                id="hint"
-            />
-        </CodeBlockExample>
+        </Codeblock>
     </React.Fragment>
 );
 

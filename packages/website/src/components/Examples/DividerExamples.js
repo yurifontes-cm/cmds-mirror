@@ -1,7 +1,7 @@
 import React from 'react';
 import {Divider} from '@cmds/divider';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const DividerExamples = () => (
     <React.Fragment>
@@ -10,9 +10,9 @@ const DividerExamples = () => (
             <Divider spacing="base" />
             Above this is a divider.
         </Spacing>
-        <CodeBlock>
+        <Codeblock>
 {`<Divider />`}
-        </CodeBlock>
+        </Codeblock>
     </React.Fragment>
 );
 

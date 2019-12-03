@@ -2,7 +2,7 @@ import React from 'react';
 import {Search} from '@cmds/search';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const SearchExamples = () => (
     <React.Fragment>
@@ -83,7 +83,7 @@ const SearchExamples = () => (
                         </Spacing>
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<Search
     id="default-search"
     label="Default input"
@@ -121,7 +121,7 @@ const SearchExamples = () => (
     />
     <Button>Search</Button>
 </div>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

@@ -1,5 +1,5 @@
 import React, {PureComponent} from 'react';
-import {CodeBlock} from '../CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
 import {Tabs, Tab} from '@cmds/tabs';
@@ -52,9 +52,9 @@ class Layout extends PureComponent {
                                         <Button>Calculate</Button>
                                     </div>
                                 </Spacing>
-                                <CodeBlock>
+                                <Codeblock language="html">
                                     {`<div className="cmds-g-layout-vertical-center" style={{height: '200px'}}><Button>Calculate</Button></div>`}
-                                </CodeBlock>
+                                </Codeblock>
                             </Spacing>
                         </div>
                         <UtilitySummary
@@ -72,9 +72,9 @@ class Layout extends PureComponent {
                                         <div><Button>Calculate</Button></div>
                                     </div>
                                 </Spacing>
-                                <CodeBlock>
+                                <Codeblock language="html">
                                     {`<div className="cmds-g-layout-horizontal-center" style={{height: '200px'}}><div><Button>Calculate</Button></div></div>`}
-                                </CodeBlock>
+                                </Codeblock>
                             </Spacing>
                         </div>
                     </Tab>
@@ -95,12 +95,12 @@ class Layout extends PureComponent {
                                         <Button>A button</Button>
                                     </div>
                                 </Spacing>
-                                <CodeBlock>
+                                <Codeblock language="html">
                                     {`<div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
     <h2>Some text</h2>
     <Button>A button</Button>
 </div>`}
-                                </CodeBlock>
+                                </Codeblock>
                             </Spacing>
                         </div>
                         <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
@@ -113,13 +113,13 @@ class Layout extends PureComponent {
                                         <Button>A button</Button>
                                     </div>
                                 </Spacing>
-                                <CodeBlock>
+                                <Codeblock language="html">
                                     {`<div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
     <h2>Some text</h2>
     <Button>A middle button</Button>
     <Button>A button</Button>
 </div>`}
-                                </CodeBlock>
+                                </Codeblock>
                             </Spacing>
                         </div>
                         </Spacing>
@@ -133,7 +133,7 @@ class Layout extends PureComponent {
                         {positionDirections.map((direction) => (
                             <React.Fragment>
                                 <h3 className="doc-h3">{direction}</h3>
-                                <CodeBlock>{`.cmds-g-layout-position-${direction}`}</CodeBlock>
+                                <Codeblock language="css">{`.cmds-g-layout-position-${direction}`}</Codeblock>
                             </React.Fragment>
                         ))}
                     </Tab>
@@ -150,7 +150,7 @@ class Layout extends PureComponent {
                         {containSizes.map((containSize) => (
                             <React.Fragment>
                                 <h3 className="doc-h3">{containSize}</h3>
-                                <CodeBlock>{`.cmds-g-layout-contain-${containSize}`}</CodeBlock>
+                                <Codeblock language="css">{`.cmds-g-layout-contain-${containSize}`}</Codeblock>
                             </React.Fragment>
                         ))}
                     </Tab>
@@ -170,14 +170,14 @@ class Layout extends PureComponent {
                                             </div>
                                         </div>
                                     </Spacing>
-                                    <CodeBlock>
+                                    <Codeblock language="html">
                                 {`<div className="cmds-g-layout-grouping" style={{height: '100px'}}>
     <Button>Proceed</Button>{' '}
     <div>
         or <Button appearance="link-secondary">cancel</Button>
     </div>
 </div>`}
-                                    </CodeBlock>
+                                    </Codeblock>
                                 </Spacing>
                             </div>
                             <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
@@ -193,14 +193,14 @@ class Layout extends PureComponent {
                                             </div>
                                         </div>
                                     </Spacing>
-                                    <CodeBlock>
+                                    <Codeblock language="html">
                                 {`<div className="cmds-g-layout-grouping cmds-g-layout-grouping--small" style={{height: '100px'}}>
     <Button>Proceed</Button>{' '}
     <div>
         or <Button appearance="link-secondary">cancel</Button>
     </div>
 </div>`}
-                                    </CodeBlock>
+                                    </Codeblock>
                                 </Spacing>
                             </div>
                             <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
@@ -216,14 +216,14 @@ class Layout extends PureComponent {
                                             </div>
                                         </div>
                                     </Spacing>
-                                    <CodeBlock>
+                                    <Codeblock language="html">
                                 {`<div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny" style={{height: '100px'}}>
     <Button>Proceed</Button>{' '}
     <div>
         or <Button appearance="link-secondary">cancel</Button>
     </div>
 </div>`}
-                                    </CodeBlock>
+                                    </Codeblock>
                                 </Spacing>
                             </div>
                             </Spacing>

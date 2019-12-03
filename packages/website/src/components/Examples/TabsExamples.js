@@ -1,7 +1,7 @@
 import React from 'react';
 import {Tabs, Tab} from '@cmds/tabs';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const TabsExamples = () => (
     <React.Fragment>
@@ -27,7 +27,7 @@ const TabsExamples = () => (
                         Georgie likes orange
                     </Tab>
                 </Tabs>
-                <CodeBlock>
+                <Codeblock>
 {`<Tabs label="Label for tab group">
     <Tab
         id="tab-id-1"
@@ -48,7 +48,7 @@ const TabsExamples = () => (
         Tab content
     </Tab>
 </Tabs>`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Tabs with supplementary text</h3>
                 <Tabs label="UI Services">
                     <Tab id="ryan" supplementaryText="2017" title="Ryan Yu">
@@ -61,7 +61,7 @@ const TabsExamples = () => (
                         Georgie likes orange
                     </Tab>
                 </Tabs>
-                <CodeBlock>
+                <Codeblock>
 {`<Tabs label="Label for tab group">
     <Tab
         id="tab-id-1"
@@ -85,7 +85,7 @@ const TabsExamples = () => (
         Tab content
     </Tab>
 </Tabs>`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Bright appearance</h3>
                 <Tabs appearance="bright" label="Design">
                     <Tab
@@ -113,7 +113,7 @@ const TabsExamples = () => (
                         Hey Elle!
                     </Tab>
                 </Tabs>
-                <CodeBlock>
+                <Codeblock>
 {`<Tabs
     appearance="bright"
     label="Label for tab group"
@@ -137,7 +137,7 @@ const TabsExamples = () => (
         Tab content
     </Tab>
 </Tabs>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>

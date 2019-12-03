@@ -1,7 +1,6 @@
 import React from 'react';
 import { Codeblock } from '@cmds/codeblock';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
 
 const jsExampleCode = `import {Button} from '../Button';
 
@@ -15,23 +14,21 @@ export const examples = [{
 
 class Previews extends Component {
 
-    const prismHTML = {
-        __html: Prism.highlight(children, Prism.languages.jsx),
-    };
+    copyCode = (event: any) => {
+        const {codeSnippet, copyCodeButton} = this;
+        const {current} = codeSnippet;
+        const rawMarkup = current.textContent;
 
-    const clipboard = new Clipboard('.c-codeblock-copy', {
-        target: (trigger) => {
-            return trigger.nextElementSibling;
-        }
-    });
+        copy(rawMarkup);
 
-    clipboard.on('success', (event) => {
-        event.trigger.textContent = 'code copied!';
+        this.copyCodeButton.current.textContent = 'Copied';
+        this.setState({isSelected: true});
+
         setTimeout(() => {
-            event.clearSelection();
-            event.trigger.textContent = 'copy code';
-        }, 2000);
-    });
+            this.copyCodeButton.current.textContent = 'Copy';
+            this.setState({isSelected: false})
+        }, 1200);
+    }
 
     render() {
         return (<ReactPreviewApp
@@ -68,9 +65,9 @@ code[class*="language-css"],
     color: $cmds-g-color-grey;
 }`;
 
-const exampleCode = '<Codeblock>' + '\n' + '{`' + jsExampleCode + '`}' + '\n' + '</Codeblock>' + '\n\n' +
-                    '<Codeblock language="html">' + '\n' + '{`' + htmlExampleCode + '`}' + '\n' + '</Codeblock>' + '\n\n' +
-                    '<Codeblock language="css">' + '\n' + '{`' + cssExampleCode + '`}' + '\n' + '</Codeblock>';
+const exampleCode = '<Codeblock language="html">' + '\n' + '{`' + htmlExampleCode + '`}' + '\n' + '</Codeblock>' + '\n\n' +
+                    '<Codeblock language="css">' + '\n' + '{`' + cssExampleCode + '`}' + '\n' + '</Codeblock>'  + '\n\n' +
+                    '<Codeblock language="none" suffixText=".ripcurl.com.au">' + '\n' + '{`' + 'cm._domainkey' + '`}' + '\n' + '</Codeblock>';
 
 const CodeblockExamples = () => (
     <React.Fragment>
@@ -88,23 +85,21 @@ export const examples = [{
 
 class Previews extends Component {
 
-    const prismHTML = {
-        __html: Prism.highlight(children, Prism.languages.jsx),
-    };
+    copyCode = (event: any) => {
+        const {codeSnippet, copyCodeButton} = this;
+        const {current} = codeSnippet;
+        const rawMarkup = current.textContent;
 
-    const clipboard = new Clipboard('.c-codeblock-copy', {
-        target: (trigger) => {
-            return trigger.nextElementSibling;
-        }
-    });
+        copy(rawMarkup);
 
-    clipboard.on('success', (event) => {
-        event.trigger.textContent = 'code copied!';
+        this.copyCodeButton.current.textContent = 'Copied';
+        this.setState({isSelected: true});
+
         setTimeout(() => {
-            event.clearSelection();
-            event.trigger.textContent = 'copy code';
-        }, 2000);
-    });
+            this.copyCodeButton.current.textContent = 'Copy';
+            this.setState({isSelected: false})
+        }, 1200);
+    }
 
     render() {
         return (<ReactPreviewApp
@@ -148,9 +143,31 @@ code[class*="language-css"],
 }`}
             </Codeblock>
         </Spacing>
-        <CodeBlock>
+        <Spacing childrenSize="base">
+            <h3 className="doc-h3">No language</h3>
+            <Codeblock language="none">{`I am setting up our Campaign Monitor account, and to improve the chances of our emails reaching the inbox of our subscribers, I need to authenticate our sending domain @ripcurl.com.au
+
+Please add the following TXT record to our domain's DNS:
+
+Name/host: cm._domainkey.ripcurl.com.au
+
+Value: k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCybUGQ4xa/odvq9KJdE5mQkrW6cqFLn0ytwB70UGHpy2BG2NBeckxHRfRl7x3RaRApiRa+KxfeOLb58v5QBePqQXJXdW5TYWaONzvk3LbYOjtJEytvsVYud3qg7zamBGAHtrwKQsapyTgsrCn1THVszhw3fQq9Zr4/J4dfdOkdhQIDAQAB
+
+TTL: 300
+
+Let me know once this record is added so that I can finalise the authentication process.`}
+            </Codeblock>
+        </Spacing>
+        <Spacing childrenSize="base">
+            <h3 className="doc-h3">Appended text (only when <code>language="none"</code>)</h3>
+            <Codeblock language="none" id="appended-text" suffixText=".ripcurl.com.au">
+                {`cm._domainkey`}
+            </Codeblock>
+        </Spacing>
+        <h3 className="doc-h3">Example code</h3>
+        <Codeblock language="html">
             {exampleCode}
-        </CodeBlock>
+        </Codeblock>
     </React.Fragment>
 );
 

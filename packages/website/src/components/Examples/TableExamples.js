@@ -1,7 +1,7 @@
 import React from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Table, Tr, Th, Td} from '@cmds/table';
-import {CodeBlock, CodeBlockExample} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 import {TickIcon, CloseCircleIcon} from '@cmds/icon';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 /* eslint-disable max-len */
@@ -53,7 +53,7 @@ const TableExamples = () => (
             </tr>
         </tbody>
     </Table>
-    <CodeBlock>
+    <Codeblock>
 {`<Table>
     <thead>
         <tr>
@@ -92,7 +92,7 @@ const TableExamples = () => (
         </tr>
     </tbody>
 </Table>`}
-    </CodeBlock>
+    </Codeblock>
     <h3 className="doc-h3">Data table with <code>Tr</code> component</h3>
     <Table appearance="data-table">
         <thead>
@@ -354,7 +354,7 @@ const TableExamples = () => (
             </Tr>
         </tbody>
     </Table>
-    <CodeBlock>
+    <Codeblock>
 {`<Table appearance="data-table">
     <thead>
         <tr>
@@ -615,7 +615,7 @@ const TableExamples = () => (
         </Tr>
     </tbody>
 </Table>`}
-    </CodeBlock>
+    </Codeblock>
 
     </React.Fragment>
 );

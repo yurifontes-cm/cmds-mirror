@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {ColorPicker} from '@cmds/colorpicker';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 class ColorSelectorApp extends Component {
     constructor(props) {
@@ -80,7 +80,7 @@ const ColorpickerExamples = () => (
                 Pass a <code>defaultColor</code> and use your own <code>onChange</code> function to set the color. For
                 example:
             </p>
-            <CodeBlock>
+            <Codeblock>
                 {`class ColorSelectorApp extends Component {
     constructor(props) {
         super(props);
@@ -105,7 +105,7 @@ const ColorpickerExamples = () => (
         );
     }
 }`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
 
         <Spacing childrenSize="base">
@@ -118,7 +118,7 @@ const ColorpickerExamples = () => (
                 Pass a <code>defaultColor</code> and use your own <code>onChange</code> function to set the color. For
                 example:
             </p>
-            <CodeBlock>
+            <Codeblock>
                 {`class ColorSelectorLabelApp extends Component {
     constructor(props) {
         super(props);
@@ -143,7 +143,7 @@ const ColorpickerExamples = () => (
         );
     }
 }`}
-            </CodeBlock>
+            </Codeblock>
         </Spacing>
     </React.Fragment>
 );

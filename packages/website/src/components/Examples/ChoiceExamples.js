@@ -1,7 +1,7 @@
 import React, {Component, useState} from 'react';
 import {Choice, ChoiceGroup} from '@cmds/choice';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 class StateContainer extends Component {
     constructor() {
@@ -90,7 +90,7 @@ const ChoiceExamples = () => {
                         </form>
                     )}
                 </StateContainer>
-                <CodeBlock>
+                <Codeblock>
                     {`const [currentChoice, setChoice] = useState('');
 return (<form>
         <Choice
@@ -122,7 +122,7 @@ return (<form>
             name="songs-pre-selected"
         />
     </form>);`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Checkbox group</h3>
                 <StateContainer>
                     {({handleCheckboxChange, checkbox}) => {
@@ -160,7 +160,7 @@ return (<form>
                         );
                     }}
                 </StateContainer>
-                <CodeBlock>
+                <Codeblock>
                     {`<StateContainer>
     {({handleCheckboxChange, checked}) => {
         return (
@@ -197,7 +197,7 @@ return (<form>
         );
     }}
 </StateContainer>`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Choice radio group with panel appearance</h3>
                 <StateContainer>
                     {({toggleCheck, checked}) => {
@@ -262,7 +262,7 @@ return (<form>
                         );
                     }}
                 </StateContainer>
-                <CodeBlock>
+                <Codeblock>
                     {`<StateContainer>
     {({toggleCheck, checked}) => {
         return (
@@ -326,7 +326,7 @@ return (<form>
         );
     }}
 </StateContainer>`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Choice radio group with compact panel appearance</h3>
                 <StateContainer>
                     {({toggleCheck, checked}) => {
@@ -370,7 +370,7 @@ return (<form>
                         );
                     }}
                 </StateContainer>
-                <CodeBlock>
+                <Codeblock>
                     {`<StateContainer>
     {({toggleCheck, checked}) => {
         return (
@@ -413,7 +413,7 @@ return (<form>
         );
     }}
 </StateContainer>`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Choice checkbox group with compact panel appearance</h3>
                 <StateContainer>
                     {({handleCheckboxChange, checkbox}) => {
@@ -455,7 +455,7 @@ return (<form>
                         );
                     }}
                 </StateContainer>
-                <CodeBlock>
+                <Codeblock>
                     {`<StateContainer>
     {({handleCheckboxChange, checkbox}) => {
         return (
@@ -496,7 +496,7 @@ return (<form>
         );
     }}
 </StateContainer>`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Choice checkbox group with list appearance</h3>
                 <StateContainer>
                     {({handleCheckboxChange, checkbox}) => {
@@ -578,7 +578,7 @@ return (<form>
                         );
                     }}
                 </StateContainer>
-                <CodeBlock>
+                <Codeblock>
                     {`<StateContainer>
     {({handleCheckboxChange, checkbox}) => {
         return (
@@ -659,7 +659,7 @@ return (<form>
         );
     }}
 </StateContainer>`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">Choice checkbox group with indeterminate state</h3>
                 <StateContainer>
                     {(onChange) => (
@@ -694,7 +694,7 @@ return (<form>
                         </React.Fragment>
                     )}
                 </StateContainer>
-                <CodeBlock>
+                <Codeblock>
                     {`<ChoiceGroup
     id="parent1"
     label="Supposedly unique foods"
@@ -720,7 +720,7 @@ return (<form>
     <Choice type="checkbox" id="child12" label="Coca Cola" />
     <Choice type="checkbox" id="child13" label="Boba" defaultChecked={true} />
 </ChoiceGroup>`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </React.Fragment>
     );

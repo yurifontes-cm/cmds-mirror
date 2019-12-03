@@ -3,7 +3,7 @@ import {Statistic} from '@cmds/statistic';
 import {StatusBadge} from '@cmds/status-badge';
 import {Spacing} from '@cmds/spacing';
 import {Divider} from '@cmds/divider';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const StatisticExamples = () => (
     <React.Fragment>
@@ -40,7 +40,7 @@ const StatisticExamples = () => (
                         />
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<Statistic
     id="subscribe"
     label="Subscribe rate"
@@ -64,7 +64,7 @@ const StatisticExamples = () => (
     label="Emails sent"
     value={354855.9999}
 />`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">With supplementary label and label description</h3>
                 <p>The label description will appear in a tooltip when the label is hovered over. The supplementary label appears under the value.</p>
                 <Statistic
@@ -76,7 +76,7 @@ const StatisticExamples = () => (
                     supplementaryValue={489}
                     value={22}
                 />
-                <CodeBlock>
+                <Codeblock>
 {`<Statistic
     id="label-desc"
     isValuePercentage={true}
@@ -86,7 +86,7 @@ const StatisticExamples = () => (
     supplementaryValue={489}
     value={22}
 />`}
-                </CodeBlock>
+                </Codeblock>
                 <h3 className="doc-h3">With Status badge</h3>
                 <div className="cmds-grid">
                     <div className="cmds-grid-3">
@@ -147,7 +147,7 @@ const StatisticExamples = () => (
                         />
                     </div>
                 </div>
-                <CodeBlock>
+                <Codeblock>
 {`<Statistic
     connectRight={
         <StatusBadge
@@ -200,7 +200,7 @@ const StatisticExamples = () => (
     isValuePercentage={true}
     label="Emails sent"
 />`}
-                </CodeBlock>
+                </Codeblock>
             </Spacing>
         </Spacing>
     </React.Fragment>
