@@ -1,17 +1,22 @@
+#### 6.1.2 (4 Dec 2019)
+* Fix: Align `box-shadow` style with other form elements.
+* Fix: Apply transition to shadow.
+* Fix: Required star color.
+
 #### 6.1.0 (20 Nov 2019)
-Add: resize prop to set resize values of the textarea
+* Add: resize prop to set resize values of the textarea
 
 #### 6.0.0 (18 Nov 2019)
-Change: Remove `className` prop.
+* Change: Remove `className` prop.
 
 #### 5.0.0 (21 Aug 2019)
-Change: Update font size to match that of Input component.
+* Change: Update font size to match that of Input component.
 
 #### 4.0.3 (11 Jun 2019)
-Fix: Error state and focused error state.
+* Fix: Error state and focused error state.
 
 #### 4.0.2 (5 Jun 2019)
-Add: External dependency for `form-hint`.
+* Add: External dependency for `form-hint`.
 
 #### 4.0.0 (18 Jan 2019)
 * Change: Rewrite component in Typescript with Type definitions.
