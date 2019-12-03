@@ -51,7 +51,7 @@ class Toggle extends PureComponent<Props> {
             <div
                 className="cmds-toggle">
                 <fieldset>
-                    <div className="cmds-toggle__container">
+                    <div className="cmds-toggle__inner">
                         <legend
                             className={classNames(
                                 {
