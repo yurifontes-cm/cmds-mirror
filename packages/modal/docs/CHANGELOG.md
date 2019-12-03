@@ -1,3 +1,7 @@
+#### 12.3.1 (04 Dec 2019)
+
+-   Fix: Versining issue.
+
 #### 12.3.0 (29 Nov 2019)
 
 -   Change: When there is no heading, remove the border and padding of the heading.
