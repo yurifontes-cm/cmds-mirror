@@ -1,3 +1,7 @@
+#### 12.3.2 (04 Dec 2019)
+
+-   Fix: Remove className from Button component.
+
 #### 12.3.1 (04 Dec 2019)
 
 -   Fix: Versining issue.
