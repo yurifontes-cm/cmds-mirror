@@ -91,7 +91,7 @@ class Modal extends PureComponent<Props> {
     }
 
     componentWillUnmount() {
-        // handle the null without !
+        // handle the null without `!`
         const body = document.querySelector('body');
 
         if (body) {
