@@ -545,6 +545,10 @@ blockquote {
     vertical-align: middle;
 }
 
+.c-props-table td em {
+    color: $cmds-g-color-tangerine;
+}
+
 /**
  * Changelog.
  */

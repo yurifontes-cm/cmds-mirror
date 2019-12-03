@@ -20,12 +20,12 @@ interface Props {
     type?: 'inside' | 'inside-horizontal' | 'inside-vertical' | 'outside' | 'children';
 }
 
-/**
- * Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its
- * children.
- */
 class Spacing extends PureComponent<Props> {
     static propTypes = {
+        /**
+         * Child elements.
+         */
+        children: PropTypes.node.isRequired,
         /**
          * Adds spacing to a single side. Top.
          */
@@ -116,6 +116,14 @@ class Spacing extends PureComponent<Props> {
          * Adds spacing between child elements.
          */
         childrenSize: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'large', 'x-large', 'xx-large', 'none']),
+        /**
+         * _Note that this property is now deprecated._ Use one of the other available props.
+         */
+        size: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'large', 'x-large', 'xx-large', 'none']),
+        /**
+         * _Note that this property is now deprecated._ Use one of the other available props.
+         */
+        type: PropTypes.oneOf(['inside', 'inside-horizontal', 'inside-vertical', 'outside', 'children']),
     };
 
     static defaultProps = {
