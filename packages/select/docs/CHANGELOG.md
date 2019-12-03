@@ -1,3 +1,6 @@
+#### 10.0.1 (3 Dec 2019)
+* Fix: Adjust `box-shadow` and height of component.
+
 #### 10.0.0 (18 Nov 2019)
 * Change: Remove `className` prop.
 
