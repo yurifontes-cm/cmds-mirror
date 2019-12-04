@@ -9,14 +9,6 @@ const foundationRoutes = [
         folderName: '/color',
     },
     {
-        name: 'Grid',
-        folderName: '/grid',
-    },
-    {
-        name: 'Spacing',
-        folderName: '/spacing',
-    },
-    {
         name: 'Motion',
         folderName: '/motion',
     },

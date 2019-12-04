@@ -22,7 +22,7 @@
     "cmds:component": "spacing",
     "cmds:menuname": "Spacing",
     "cmds:shortdesc": "Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.",
-    "category": "foundation",
+    "category": "layout",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",

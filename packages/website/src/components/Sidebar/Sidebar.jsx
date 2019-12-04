@@ -4,6 +4,7 @@ import {withRouter} from 'react-router';
 import {CategoryHeading} from './CategoryHeading';
 import {overviewRoutes} from './overviewRoutes';
 import {foundationRoutes} from './foundationRoutes';
+import {layoutRoutes} from './layoutRoutes';
 import {utilityRoutes} from './utilityRoutes';
 import {navigationRoutes} from './navigationRoutes';
 
@@ -32,6 +33,8 @@ const copyKeys = createHashMapFromRoutes(copyRoutes, 'copy');
 
 const foundationKeys = createHashMapFromRoutes(foundationRoutes, 'foundation');
 
+const layoutKeys = createHashMapFromRoutes(layoutRoutes, 'layout');
+
 const utilityKeys = createHashMapFromRoutes(utilityRoutes, 'utilities');
 
 const overviewKeys = createHashMapFromRoutes(overviewRoutes, 'overview');
@@ -41,6 +44,7 @@ const navigationKeys = createHashMapFromRoutes(navigationRoutes, 'navigation');
 const routesGroupedByPathName = {
     ...copyKeys,
     ...foundationKeys,
+    ...layoutKeys,
     ...utilityKeys,
     ...overviewKeys,
     ...navigationKeys,
@@ -170,6 +174,29 @@ class SidebarApp extends React.Component {
                                                 activeClassName="is-active"
                                                 className="c-sidebar__link"
                                                 exact={true}
+                                                to={folderName}>
+                                                {name}
+                                            </NavLink>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys.layout}
+                                ariaControls="list-layout"
+                                onClick={this.toggleActiveKey('layout')}>
+                                Layout
+                            </CategoryHeading>
+
+                            {activeKeys.layout && (
+                                <ul id="list-layout" className="c-sidebar__category-list">
+                                    {layoutRoutes.map(({name, folderName}) => (
+                                        <li key={folderName}>
+                                            <NavLink
+                                                className="c-sidebar__link"
+                                                activeClassName="is-active"
                                                 to={folderName}>
                                                 {name}
                                             </NavLink>
@@ -383,29 +410,6 @@ class SidebarApp extends React.Component {
                                                 </li>
                                             );
                                         })}
-                                </ul>
-                            )}
-                        </div>
-                        <div>
-                            <CategoryHeading
-                                activeKey={activeKeys.utilities}
-                                ariaControls="list-utilities"
-                                onClick={this.toggleActiveKey('utilities')}>
-                                CSS Utilities
-                            </CategoryHeading>
-
-                            {activeKeys.utilities && (
-                                <ul id="list-utilities" className="c-sidebar__category-list">
-                                    {utilityRoutes.map(({name, folderName}) => (
-                                        <li key={folderName}>
-                                            <NavLink
-                                                className="c-sidebar__link"
-                                                activeClassName="is-active"
-                                                to={folderName}>
-                                                {name}
-                                            </NavLink>
-                                        </li>
-                                    ))}
                                 </ul>
                             )}
                         </div>
