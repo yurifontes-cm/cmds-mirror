@@ -189,10 +189,6 @@ class OverflowMenu extends PureComponent<Props, State> {
 
             this.setCollisionSpace(collisions);
 
-            const focusableElements = getFocusableElements(menu);
-            const [firstFocusableEl] = focusableElements;
-
-            (firstFocusableEl as HTMLElement).focus();
         }
     }
 
@@ -221,6 +217,17 @@ class OverflowMenu extends PureComponent<Props, State> {
 
     openMenu = (): void => {
         this.setState({isActive: true});
+        document.addEventListener('click', this.clickOutside);
+    };
+
+    openMenuKeys = (): void => {
+        this.setState(() => {
+            return {
+                isActive: true,
+            }
+        }, () => {
+           this.toFirstItem();
+        });
         document.addEventListener('click', this.clickOutside);
     };
 
@@ -384,7 +391,7 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         return (
             <div className={classList} id={prependedId}>
-                <HotKeys handlers={{ENTER_MENU: this.openMenu}} keyMap={{ENTER_MENU: ['ArrowDown']}}>
+                <HotKeys handlers={{ENTER_MENU: this.openMenuKeys}} keyMap={{ENTER_MENU: ['ArrowDown', 'Enter']}}>
                     <button
                         ref={this.trigger}
                         aria-haspopup={true}
