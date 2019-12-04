@@ -156,7 +156,7 @@ class Modal extends PureComponent<Props> {
         });
 
         const modalStyle = {
-            width: width && size !== 'large' && width + 'px',
+            width: width && size !== 'large' ? width + 'px' : 'initial',
         };
 
         // display a warning message that having a `large` `size` will disable `width`
@@ -165,6 +165,8 @@ class Modal extends PureComponent<Props> {
                 'CMDS Warning: The `large` value for the `size` prop will override the `width` prop value so no need the `width` prop. Please remove it.'
             );
         }
+
+        console.log(modalStyle);
 
         return (
             <FocusLock autoFocus={!scrollableContent}>

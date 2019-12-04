@@ -195,7 +195,7 @@
             margin-left: 0;
             margin-right: 0;
             transform: translateX(-50%);
-            width: calc(100% - 20px);
+            width: calc(100% - 20px) !important; // to override the inline style
         }
 
         // For height
