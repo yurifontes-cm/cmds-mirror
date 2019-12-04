@@ -392,9 +392,8 @@ class OverflowMenu extends PureComponent<Props, State> {
                         aria-expanded={isActive}
                         aria-live="polite"
                         onClick={this.toggleMenu}
-                        className={classNames('cmds-button cmds-button--none cmds-button--icon-only', {
+                        className={classNames('cmds-overflow-menu__trigger cmds-button cmds-button--none cmds-button--icon-only', {
                             [`qa-button-${triggerId}`]: true,
-                            'cmds-overflow-menu__trigger': true,
                             'is-active': isActive,
                         })}
                         id={triggerId}>
