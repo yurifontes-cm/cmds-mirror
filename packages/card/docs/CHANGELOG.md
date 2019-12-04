@@ -1,3 +1,6 @@
+#### 2.1.0 (4 Dec 2019)
+* Add: `isActive` prop to apply active state.
+
 #### 2.0.4 (2 Dec 2019)
 * Fix: Add qa hook for component.
 

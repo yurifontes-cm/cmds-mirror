@@ -21,6 +21,7 @@ interface CardProps {
     href: string;
     iconSlot?: React.ReactNode | React.ReactNode[];
     id: string;
+    isActive?: boolean;
     isLoading?: boolean;
     subtitle?: React.ReactNode | React.ReactNode[];
     thumbnailSlot?: React.ReactNode | React.ReactNode[];
@@ -76,6 +77,10 @@ class Card extends PureComponent<CardProps> {
          */
         isLoading: PropTypes.bool,
         /**
+         * Signals if the component is in an active state.
+         */
+        isActive: PropTypes.bool,
+        /**
          * A subtitle that appears under the title.
          */
         subtitle: PropTypes.node,
@@ -100,6 +105,7 @@ class Card extends PureComponent<CardProps> {
             href,
             iconSlot,
             id,
+            isActive,
             isLoading,
             subtitle,
             thumbnailSlot,
@@ -115,6 +121,7 @@ class Card extends PureComponent<CardProps> {
             {
                 'cmds-card': true,
                 [`qa-card-${id}`]: true,
+                'is-active': isActive,
             }
         );
 

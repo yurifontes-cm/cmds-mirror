@@ -34,6 +34,7 @@
     width: rem(300);
 }
 
+.cmds-card.is-active,
 .cmds-card:hover {
     .cmds-card__title-link {
         color: $cmds-g-color-blue-600;
@@ -48,6 +49,10 @@
     .cmds-overflow-menu__trigger.is-active:hover {
         border-color: transparent;
     }
+}
+
+.cmds-card.is-active {
+    border-color: $cmds-g-color-blue-600;
 }
 
 .cmds-card .cmds-title {

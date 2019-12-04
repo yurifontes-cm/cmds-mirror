@@ -425,6 +425,41 @@ const CardLoadingState = () => (
     />
 );
 
+const CardActiveState = () => (
+    <Card
+        isActive={true}
+        id="fourth"
+        title="Last dog to London"
+        subtitle="Last edited 20 Oct 2019"
+        actions={[
+            {
+                id: "duplicate",
+                name: "Duplicate",
+                onClick: () => {
+                    console.log("you clicked edit draft");
+                }
+            },
+            {
+                id: "duplicate-campaign",
+                name: "Duplicate",
+                onClick: () => {
+                    console.log("you clicked duplicate campaign");
+                }
+            },
+            {
+                id: "delete-campaign",
+                name: "Delete",
+                onClick: () => {
+                    console.log("you clicked delete");
+                },
+                isDestructiveAction: true,
+            }
+        ]}
+        thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.wikihow.com%2Fimages%2F6%2F64%2FStop-a-Dog-from-Jumping-Step-6-Version-2.jpg&f=1&nofb=1"
+        href="https://cmds.campmon.com/"
+    />
+);
+
 const CardThumbnailSlot = () => (
     <div className="c-card-thumbnail-slot">
         <Card
@@ -864,11 +899,6 @@ const examples = [
         component: CardTruncatedTitle
     },
     {
-        name: 'Loading state',
-        category: 'Card',
-        component: CardLoadingState
-    },
-    {
         name: 'Thumbnail slot',
         category: 'Card',
         component: CardThumbnailSlot
@@ -877,6 +907,16 @@ const examples = [
         name: 'Links or href for Overflow menu',
         category: 'Card',
         component: CardLinksOverflowMenu
+    },
+    {
+        name: 'Loading state',
+        category: 'States',
+        component: CardLoadingState
+    },
+    {
+        name: 'Active state',
+        category: 'States',
+        component: CardActiveState
     },
     {
         name: 'CSS grid',
