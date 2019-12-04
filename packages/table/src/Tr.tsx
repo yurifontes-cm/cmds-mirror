@@ -68,7 +68,8 @@ class Tr extends PureComponent<Props> {
         const {actions, children, href, id, isActive, ...props} = this.props;
 
         return (
-            <tr className={classNames(
+            <tr
+                className={classNames(
                 {
                     'cmds-tr': true,
                     'is-active': isActive,

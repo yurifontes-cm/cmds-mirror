@@ -53,7 +53,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
         this.codeSnippet = React.createRef();
 
         this.state = {
-            isSelected: false
+            isSelected: false,
         }
     }
 
@@ -97,7 +97,8 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
                     'cmds-codeblock--no-syntax': !hasLanguageSet,
                 })}
             >
-                <pre className={classNames({
+                <pre
+                    className={classNames({
                     'cmds-codeblock__inner': true,
                     'cmds-g-break-word': true,
                     [`language-${language}`]: hasLanguageSet,
