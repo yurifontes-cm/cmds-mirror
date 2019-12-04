@@ -119,6 +119,12 @@
     > p:last-child {
         margin-bottom: 0;
     }
+
+    &.is-center {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+    }
 }
 
 /**

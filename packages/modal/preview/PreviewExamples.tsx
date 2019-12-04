@@ -1076,6 +1076,32 @@ const largeScrollableContent = () => (
     </ModalContainer>
 );
 
+const largeScrollableContentCentered = () => (
+    <ModalContainer>
+        {({actions, isActive, onClose}) => (
+            <div>
+                <Button onClick={onClose}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal
+                        actions={actions}
+                        id="large-scrollable-content"
+                        heading="Add a sending domain"
+                        onClose={onClose}
+                        scrollableContent={true}
+                        size="large"
+                        closeButton={false}
+                        isContentCenter={true}>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                    </Modal>
+                )}
+            </div>
+        )}
+    </ModalContainer>
+);
+
 const largeScrollableContentNoHeading = () => (
     <ModalContainer>
         {({actions, isActive, onClose}) => (
@@ -1294,6 +1320,10 @@ const examples = [
     {
         name: 'Large scrollable content with no heading',
         component: largeScrollableContentNoHeading,
+    },
+    {
+        name: 'Large scrollable content centered',
+        component: largeScrollableContentCentered,
     },
     {
         name: 'Focus lock test',
