@@ -135,6 +135,29 @@ describe('Table', () => {
 
     });
 
+    it('should render active table row', () => {
+        const wrapper = render(
+            <Table id="row2">
+                <thead>
+                    <tr>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <Tr id="2" isActive={true}>
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(wrapper.find('.cmds-tr').length).toEqual(1);
+        expect(wrapper.find('.is-active').length).toEqual(1);
+
+    });
+
     it('should render table overflow menu', () => {
         const wrapper = render(
             <Table id="overflow">

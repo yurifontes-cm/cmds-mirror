@@ -16,6 +16,7 @@ interface Props {
     children: React.ReactNode | React.ReactNode[];
     href?: string;
     id: string;
+    isActive?: boolean;
 }
 
 class Tr extends PureComponent<Props> {
@@ -57,13 +58,22 @@ class Tr extends PureComponent<Props> {
          * A unique identifier for the component.
          */
         id: PropTypes.string.isRequired,
+        /**
+         * Signals if the component is in an active state. Will apply to `data-table` appearance only.
+         */
+        isActive: PropTypes.bool,
     }
 
     render() {
-        const {actions, children, href, id, ...props} = this.props;
+        const {actions, children, href, id, isActive, ...props} = this.props;
 
         return (
-            <tr className="cmds-tr">
+            <tr className={classNames(
+                {
+                    'cmds-tr': true,
+                    'is-active': isActive,
+                }
+            )}>
                 {React.Children.toArray(children).map((tableCell: any, index: number) => {
                     const {hasSubtleLink, textAlign, verticalAlign} = tableCell.props;
 
