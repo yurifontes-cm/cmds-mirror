@@ -25,6 +25,7 @@ interface Props {
     heading?: string;
     height?: number;
     id?: string;
+    isContentCenter?: boolean,
     onClose: () => void;
     onOpen: () => void;
     scrollableContent?: boolean;
@@ -50,6 +51,8 @@ class Modal extends PureComponent<Props> {
         heading: PropTypes.string,
         /** A unique identifier for the component. */
         id: PropTypes.string,
+        /** Align the content center both vertically and horizontally. */
+        isContentCenter: PropTypes.bool,
         /** A hook to fire when the close button is clicked. To be set in the parent component. */
         onClose: PropTypes.func.isRequired,
         /** Triggers when the modal is open */
@@ -71,6 +74,7 @@ class Modal extends PureComponent<Props> {
         actions: [],
         appearance: 'modal',
         closeButton: true,
+        isContentCenter: false,
         onClose: () => {},
         onOpen: () => {},
         scrollableContent: false,
@@ -125,6 +129,7 @@ class Modal extends PureComponent<Props> {
             footerText,
             heading,
             id,
+            isContentCenter,
             onClose,
             onOpen,
             scrollableContent,
@@ -133,11 +138,6 @@ class Modal extends PureComponent<Props> {
             ...props
         } = this.props;
 
-        const modalInnerClassList = classNames({
-            'cmds-modal__inner': true,
-            'is-active': true,
-        });
-
         const modalClassList = classNames({
             'cmds-modal': true,
             [`cmds-modal--appearance-${appearance}`]: true,
@@ -145,8 +145,18 @@ class Modal extends PureComponent<Props> {
             [`cmds-modal--size-${size}`]: size && true,
         });
 
+        const modalInnerClassList = classNames({
+            'cmds-modal__inner': true,
+            'is-active': true,
+        });
+
+        const modalContentClassList = classNames({
+            'cmds-modal__content': true,
+            'is-center': isContentCenter,
+        });
+
         const modalStyle = {
-            width: width && size !== 'large' ? width + 'px' : 'auto',
+            width: width && size !== 'large' && width + 'px',
         };
 
         // display a warning message that having a `large` `size` will disable `width`
@@ -181,7 +191,7 @@ class Modal extends PureComponent<Props> {
                         )}
 
                         <div
-                            className="cmds-modal__content"
+                            className={modalContentClassList}
                             style={{
                                 overflowY: scrollableContent ? 'auto' : 'initial',
                             }}>
