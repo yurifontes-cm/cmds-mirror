@@ -1,3 +1,9 @@
+#### 12.4.0 (05 Dec 2019)
+
+-   Add: Added the margin left/right on the modal so there will be enough gabs between the modal and the screen in smaller browsers.
+-   Add: Added new prop, isContentCenter, for align the scrollable content center vertically and horizontally.
+-   Change: Updated the height to follow vh in a smaller browsers (vertically) in order to avoid having the browser scrollbar.
+
 #### 12.3.2 (04 Dec 2019)
 
 -   Fix: Remove className from Button component.
