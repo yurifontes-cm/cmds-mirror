@@ -1,3 +1,7 @@
+#### 12.4.1 (05 Dec 2019)
+
+-   Fix: Fix the styles.
+
 #### 12.4.0 (05 Dec 2019)
 
 -   Add: Added the margin left/right on the modal so there will be enough gabs between the modal and the screen in smaller browsers.
