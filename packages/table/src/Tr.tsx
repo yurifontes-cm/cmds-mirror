@@ -59,7 +59,7 @@ class Tr extends PureComponent<Props> {
          */
         id: PropTypes.string.isRequired,
         /**
-         * Signals if the component is in an active state.
+         * Signals if the component is in an active state. Will apply to `data-table` appearance only.
          */
         isActive: PropTypes.bool,
     }
