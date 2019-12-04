@@ -1,4 +1,7 @@
-#### 7.1.0. (2 Dec 2019)
+#### 7.2.0 (4 Dec 2019)
+* Add: `isActive` prop to `Tr` component to apply active state.
+
+#### 7.1.0 (2 Dec 2019)
 * Add: `cellSpacing` prop to allow ability to specify cell spacing or turn it off.
 * Add: `hasBorderBottom` prop to turn on border on the last row of the Table.
 
