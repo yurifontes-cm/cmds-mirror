@@ -146,7 +146,7 @@ class Modal extends PureComponent<Props> {
         });
 
         const modalStyle = {
-            width: width && size !== 'large' ? width + 'px' : 'auto',
+            width: width && size !== 'large' && width + 'px',
         };
 
         // display a warning message that having a `large` `size` will disable `width`
