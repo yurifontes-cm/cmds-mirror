@@ -69,6 +69,7 @@ const configureBabel = ({browsers = [], presets = [], plugins = []}) => {
                         browsers,
                     },
                     useBuiltIns: 'entry',
+                    corejs: 3,
                 },
             ],
             ...presets,
@@ -78,6 +79,7 @@ const configureBabel = ({browsers = [], presets = [], plugins = []}) => {
 
 const javascriptRule = {
     test: /\.(j|t)sx?$/,
+    exclude: /(node_modules|bower_components)/,
     use: {
         loader: 'babel-loader',
         options: configureBabel({
