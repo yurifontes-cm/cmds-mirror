@@ -180,26 +180,23 @@
     .cmds-modal__inner {
         display: flex;
         flex-direction: column;
-        left: 0;
-        margin-left: rem(10);
-        margin-right: rem(10);
+        //margin-left: rem(10);
+        //margin-right: rem(10);
+        margin-right: 0;
+        margin-left: 0;
         max-height: calc(100vh - 100px);
         max-width: rem(1314);
         padding-bottom: rem($cmds-g-space-base);
-        transform: none;
         top: rem(50);
+        width: calc(100% - 20px) !important; // to override the inline style
 
         // For margin left and right
-        @media screen and (min-width: 1334px) {
-            left: 50%;
-            margin-left: 0;
-            margin-right: 0;
-            transform: translateX(-50%);
-            width: calc(100% - 20px) !important; // to override the inline style
-        }
+        // @media screen and (min-width: 1334px) {
+            
+        // }
 
         // For height
-        @media screen and (min-height: 1000px) {
+        @media screen and (min-height: 950px) {
             max-height: rem(800);
             min-height: rem(800);
             top: rem(100);
