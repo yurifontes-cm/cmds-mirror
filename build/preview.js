@@ -79,7 +79,7 @@ const configureBabel = ({browsers = [], presets = [], plugins = []}) => {
 
 const javascriptRule = {
     test: /\.(j|t)sx?$/,
-    exclude: /(node_modules|bower_components)/,
+    exclude: /node_modules\/(?!(@cm-utils|@cmds)\/).*/,
     use: {
         loader: 'babel-loader',
         options: configureBabel({
