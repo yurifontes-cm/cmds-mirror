@@ -1,7 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {Button} from '@cmds/button';
+import {GlobalHotKeys} from 'react-hotkeys';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {Notification, NotificationInboxActions, NotificationInboxAction} from '../CmHeader.types';
 import './NotificationInbox.scss';
@@ -75,6 +75,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                         </div>
                     )}
                     {isInboxVisible && (
+                        <GlobalHotKeys keyMap={{CLOSE: ['tab', 'Escape', 'shift+tab']}} handlers={{CLOSE: this.onClickOutside}}>
                         <div className="cmds-notification-inbox__message-box" aria-hidden="true">
                             <ul className="cmds-notification-inbox__list">
                                 <li className="cmds-notification-inbox__item cmds-notification-inbox__heading">
@@ -167,6 +168,7 @@ class NotificationInbox extends PureComponent<NotificationInboxProps, Notificati
                                 <span className="cmds-notification-inbox-arrow__svg-overlap" />
                             </span>
                         </div>
+                        </GlobalHotKeys>
                     )}
                     <button aria-live="polite" id="notification-button" onClick={this.onNotificationButtonClick} className="cmds-button cmds-button--none cmds-button--icon-only qa-button-notification-button cmds-notification-inbox__btn">
                         <span className="cmds-button__inner">
