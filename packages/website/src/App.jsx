@@ -1,4 +1,5 @@
 import React from 'react';
+import 'es7-object-polyfill';
 import {HashRouter as Router, Route} from 'react-router-dom';
 import {docs} from './docs';
 import {ContentErrorBoundary} from '~components/ContentErrorBoundary';
