@@ -33,37 +33,39 @@ class ComponentStatus extends PureComponent {
                 </Spacing>
                 <div className="c-section">
                     <Spacing insideVerticalSize="large">
-                        <Table className="c-props-table">
-                            <thead>
-                                <Th width="20%" textAlign="left">Component</Th>
-                                <Th width="50%" textAlign="left">Description</Th>
-                                <Th width="15%" textAlign="left">Latest</Th>
-                                <Th textAlign="left">Status</Th>
-                            </thead>
-                            <tbody>
-                                {sortedComponents.filter(component => {
-                                    return !component.isChildComponent
-                                })
-                                    .map((component) => {
-                                        return (
-                                            <tr key={component.folderName}>
-                                                <Td className="c-props-table__row-heading">
-                                                    <a href={`/#/${component.folderName}`}>{component.name}</a>
-                                                </Td>
-                                                <Td>{component.shortdesc}</Td>
-                                                <Td>
-                                                    <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${component.folderName}`}>{component.version}</a>
-                                                </Td>
-                                                <Td>
-                                                    <span className={`${'c-component-status c-component-status'}--${component.status}`}>
-                                                        {component.status === 'under-review' ? 'Under review' : component.status}
-                                                    </span>
-                                                </Td>
-                                            </tr>
-                                        );
-                                    })}
-                            </tbody>
-                        </Table>
+                        <div className="c-props-table">
+                            <Table>
+                                <thead>
+                                    <Th width="20%" textAlign="left">Component</Th>
+                                    <Th width="50%" textAlign="left">Description</Th>
+                                    <Th width="15%" textAlign="left">Latest</Th>
+                                    <Th textAlign="left">Status</Th>
+                                </thead>
+                                <tbody>
+                                    {sortedComponents.filter(component => {
+                                        return !component.isChildComponent
+                                    })
+                                        .map((component) => {
+                                            return (
+                                                <tr key={component.folderName}>
+                                                    <Td className="c-props-table__row-heading">
+                                                        <a href={`/#/${component.folderName}`}>{component.name}</a>
+                                                    </Td>
+                                                    <Td>{component.shortdesc}</Td>
+                                                    <Td>
+                                                        <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${component.folderName}`}>{component.version}</a>
+                                                    </Td>
+                                                    <Td>
+                                                        <span className={`${'c-component-status c-component-status'}--${component.status}`}>
+                                                            {component.status === 'under-review' ? 'Under review' : component.status}
+                                                        </span>
+                                                    </Td>
+                                                </tr>
+                                            );
+                                        })}
+                                </tbody>
+                            </Table>
+                        </div>
                     </Spacing>
                 </div>
             </div>
