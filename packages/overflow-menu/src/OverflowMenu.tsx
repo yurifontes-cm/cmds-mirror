@@ -7,6 +7,7 @@ import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
 
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import 'es7-object-polyfill';
 
 type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle' | 'right-middle' | 'top-center' | 'top-left' | 'top-right';
 
