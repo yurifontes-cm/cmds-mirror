@@ -116,6 +116,7 @@ module.exports = function(env = 'dev') {
             'date-fns': 'date-fns',
             'react-hotkeys': 'react-hotkeys',
             'react-focus-lock': 'react-focus-lock',
+            'es7-object-polyfill': 'es7-object-polyfill',
             // add internally required dependencies
             // to reduce file size
             '@cmds/datepicker': '@cmds/datepicker',

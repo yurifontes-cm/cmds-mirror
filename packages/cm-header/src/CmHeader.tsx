@@ -5,6 +5,7 @@ import './CmHeader.scss';
 import {I18N, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES, NAVIGATION_PAGE} from './CmHeader.constants';
 import {LINKS_SKIP} from './CmHeader.paths';
 import {NotificationInboxActions} from './CmHeader.types';
+import 'es7-object-polyfill';
 
 export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
 
