@@ -1,17 +1,17 @@
 import React from 'react';
 import { {{PascalName}} } from '@cmds/{{KebabName}}';
 import {Spacing} from '@cmds/spacing';
-import {CodeBlock} from '~components/CodeBlock';
+import {Codeblock} from '@cmds/codeblock';
 
 const {{Name}}Examples = () => (
     <React.Fragment>
         <Spacing childrenSize="base">
+            <h3 className="doc-h3">Default example</h3>
             <{{Name}} />
-            <p className="doc-small-text">Default example</p>
+            <Codeblock>
+                {`<{{Name}} />`}
+            </Codeblock>
         </Spacing>
-        <CodeBlock>
-            {`<{{Name}} />`}
-        </CodeBlock>
     </React.Fragment>
 );
 
