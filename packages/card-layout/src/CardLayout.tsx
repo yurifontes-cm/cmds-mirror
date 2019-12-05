@@ -11,9 +11,9 @@ interface CardLayoutProps {
  * Write your component purpose here.
  */
 const CardLayout = ({children}: CardLayoutProps) => (
-    <div className="l-card-layout">
+    <div className="cmds-l-card-layout">
         {React.Children.toArray(children).map((cardLayoutItem: any, index: number) => {
-            return <div className="l-card-layout__item">{cardLayoutItem}</div>;
+            return <div className="cmds-l-card-layout__item">{cardLayoutItem}</div>;
         })}
     </div>
 );
