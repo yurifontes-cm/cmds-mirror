@@ -113,6 +113,7 @@ module.exports = function(env = 'dev') {
             'react-select': 'react-select',
             idb: 'idb',
             md5: 'md5',
+            'react-spring':'react-spring',
             'date-fns': 'date-fns',
             'react-hotkeys': 'react-hotkeys',
             'react-focus-lock': 'react-focus-lock',
