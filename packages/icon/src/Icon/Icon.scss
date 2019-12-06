@@ -36,3 +36,11 @@
     height: rem(64);
     width: rem(64);
 }
+
+.cmds-icon-wrapper--left {
+    transform: rotate(-180deg);
+}
+
+.cmds-icon-wrapper--right {
+    transform: rotate(0);
+}

@@ -1,3 +1,6 @@
+#### 7.2.0 (6 Dec 2019)
+* Add: Add new icon, `HorizontalArrowIcon`, with `direction` prop (`left` is default; can also be specified as `right`).
+
 #### 7.1.1 (25 Nov 2019)
 
 -   Update: Update the green color for `StepsIcon`.
