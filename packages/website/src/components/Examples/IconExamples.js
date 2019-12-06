@@ -5,7 +5,6 @@ import {Spacing} from '@cmds/spacing';
 import {Table, Th, Td} from '@cmds/table';
 import {
     AddIcon,
-    ArrowRightIcon,
     ArrowDownIcon,
     CaretIcon,
     CautionIcon,
@@ -13,6 +12,7 @@ import {
     CloseCircleIcon,
     CloseIcon,
     DownloadIcon,
+    HorizontalArrowIcon,
     InfoIcon,
     ListIcon,
     OverflowIcon,
@@ -218,12 +218,12 @@ const IconVarieties = () => (
                         </tr>
                         <tr>
                             <Td verticalAlign="middle">
-                                <ArrowRightIcon size="32" className="cmds-g-block" />
+                                <HorizontalArrowIcon size="32" className="cmds-g-block" />
                             </Td>
                             <Td verticalAlign="middle">
-                                <code className="c-props__name">ArrowRightIcon</code>
+                                <code className="c-props__name">HorizontalArrowIcon</code>
                             </Td>
-                            <Td verticalAlign="middle">Indicates moving forwards, or backwards if visually reversed.</Td>
+                            <Td verticalAlign="middle">Indicates moving backwards, or forwards if using the prop <code>direction="right"</code>.</Td>
                         </tr>
                         <tr>
                             <Td verticalAlign="middle">
