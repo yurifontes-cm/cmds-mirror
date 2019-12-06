@@ -1,3 +1,6 @@
+#### 7.2.1 (6 Dec 2019)
+* Fix: Update CSS class for `HorizontalArrowIcon`.
+
 #### 7.2.0 (6 Dec 2019)
 * Add: Add new icon, `HorizontalArrowIcon`, with `direction` prop (`left` is default; can also be specified as `right`).
 
