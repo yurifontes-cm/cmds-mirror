@@ -1,45 +1,45 @@
 {
-    "name": "@cmds/spacing",
-    "version": "2.2.1",
-    "description": "",
-    "main": "dist",
-    "module": "dist/esm/index.js",
-    "typings": "dist/index.d.ts",
-    "scripts": {
-        "define": "tsc",
-        "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
-        "typescript:watch": "tsc --watch --noEmit",
-        "test": "../../node_modules/.bin/cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublish": "cd ../.. && npm run prepub @cmds/spacing",
-        "preview": "cd ../.. && npm run preview @cmds/spacing react",
-        "tagreset": "node ../../build/tagreset.js --tagversion",
-        "start": "npm run preview"
-    },
-    "files": [
-        "dist"
-    ],
-    "cmds:status": "stable",
-    "cmds:component": "spacing",
-    "cmds:menuname": "Spacing",
-    "cmds:shortdesc": "Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.",
-    "category": "layout",
-    "webpack:entry": "src/index.ts",
-    "publishConfig": {
-        "access": "public",
-        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-    },
-    "private": false,
-    "license": "ISC",
-    "dependencies": {
-        "@cmds/css-internal": "^3.2.0",
-        "prop-types": "^15.6.0"
-    },
-    "peerDependencies": {
-        "react": "^16.0.0"
-    },
-    "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
-    "devDependencies": {
-        "@cm-utils/react-preview-app": "^3.3.8",
-        "cross-env": "^5.2.0"
-    }
+  "name": "@cmds/spacing",
+  "version": "2.2.1",
+  "description": "",
+  "main": "dist",
+  "module": "dist/esm/index.js",
+  "typings": "dist/index.d.ts",
+  "scripts": {
+    "define": "tsc",
+    "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+    "typescript:watch": "tsc --watch --noEmit",
+    "test": "../../node_modules/.bin/cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "prepublish": "cd ../.. && npm run prepub @cmds/spacing",
+    "preview": "cd ../.. && npm run preview @cmds/spacing react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
+    "start": "npm run preview"
+  },
+  "files": [
+    "dist"
+  ],
+  "cmds:status": "stable",
+  "cmds:component": "spacing",
+  "cmds:menuname": "Spacing",
+  "cmds:shortdesc": "Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children.",
+  "category": "layout",
+  "webpack:entry": "src/index.ts",
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "private": false,
+  "license": "ISC",
+  "dependencies": {
+    "@cmds/css-internal": "*",
+    "prop-types": "^15.6.2"
+  },
+  "peerDependencies": {
+    "react": "^16.9.0"
+  },
+  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
+  "devDependencies": {
+    "@cm-utils/react-preview-app": "^3.3.8",
+    "cross-env": "^6.0.3"
+  }
 }

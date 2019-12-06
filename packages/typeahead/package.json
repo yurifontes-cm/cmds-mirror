@@ -32,24 +32,24 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/form-hint": "^3.0.1",
+    "@cmds/form-hint": "^3.1.0",
     "@types/react-select": "^3.0.4",
-    "prop-types": "^15.6.1",
+    "prop-types": "^15.6.2",
     "react-select": "^3.0.4"
   },
   "peerDependencies": {
-    "@cmds/form-hint": ">=2.0.2",
-    "@cmds/input": ">=2.2.0",
-    "react": ">=16.0.0",
+    "@cmds/form-hint": "^3.1.0",
+    "@cmds/input": "^9.1.1",
+    "react": "^16.9.0",
     "react-select": "^3.0.4"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.8",
-    "@cmds/button": "^5.1.0",
-    "@cmds/css-internal": "^4.0.0",
-    "@cmds/form-hint": "^3.0.1",
-    "@cmds/input": "^2.2.0",
-    "cross-env": "^5.2.0"
+    "@cmds/button": "^9.2.0",
+    "@cmds/css-internal": "*",
+    "@cmds/form-hint": "^3.1.0",
+    "@cmds/input": "^9.1.1",
+    "cross-env": "^6.0.3"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }
