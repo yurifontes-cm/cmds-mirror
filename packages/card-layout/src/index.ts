@@ -1,1 +1,1 @@
-export { CardLayout } from './CardLayout';
+export {CardLayout} from './CardLayout';

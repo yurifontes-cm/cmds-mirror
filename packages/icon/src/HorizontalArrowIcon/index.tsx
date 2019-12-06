@@ -18,9 +18,10 @@ class HorizontalArrowIcon extends PureComponent<Props, {}> {
         const {direction} = this.props;
 
         return (
-            <div className={classNames({
+            <div
+                className={classNames({
                 'cmds-icon-wrapper': true,
-                [`cmds-icon-wrapper--${direction}`]: true
+                [`cmds-icon-wrapper--${direction}`]: true,
             })}>
                 <Icon
                     viewBox="0 0 14 12"

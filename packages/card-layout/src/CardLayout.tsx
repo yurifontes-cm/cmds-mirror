@@ -18,4 +18,4 @@ const CardLayout = ({children}: CardLayoutProps) => (
     </div>
 );
 
-export { CardLayout };
+export {CardLayout};
