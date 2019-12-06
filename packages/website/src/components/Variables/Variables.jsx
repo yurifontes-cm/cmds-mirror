@@ -27,7 +27,7 @@ class Variables extends PureComponent {
                 <div className="c-section">
                     <Spacing insideVerticalSize="large">
                         <div className="c-props-table">
-                            <Table>
+                            <Table hasBorderBottom={true}>
                                 <thead>
                                     <Th width="70%" textAlign="left">Variable</Th>
                                     <Th textAlign="left">Value</Th>
