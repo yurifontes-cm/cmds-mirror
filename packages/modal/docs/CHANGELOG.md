@@ -1,3 +1,7 @@
+#### 12.4.2 (06 Dec 2019)
+
+-   Fix: Fix the versioning issue.
+
 #### 12.4.1 (05 Dec 2019)
 
 -   Fix: Fix the styles.
