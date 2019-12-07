@@ -161,13 +161,6 @@ module.exports = function(env = 'dev') {
                             cacheName: 'cmds-images',
                         },
                     },
-                    // {
-                    //     handler: 'staleWhileRevalidate',
-                    //     urlPattern: /\.(?:js|css)$/,
-                    //     options: {
-                    //         cacheName: 'cmds-static-resources',
-                    //     },
-                    // },
                     {
                         handler: 'cacheFirst',
                         urlPattern: /vendors.+.js$/,

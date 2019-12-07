@@ -11,7 +11,7 @@ import {exampleRegister} from '~components/Examples';
 import {ComponentAPI} from './ComponentAPI';
 import {InstallationInstructions} from './InstallationInstructions';
 
-export const Content = ({data}) => {
+const Content = ({data}) => {
 
     const {folderName, imports, childComponents, version, status, name, shortdesc, props, description, changelog, changelogData, qaHook} = data;
     const ComponentPreview = componentPreviewRegister[name];
@@ -130,3 +130,5 @@ export const Content = ({data}) => {
         </React.Fragment>
     );
 };
+
+export default Content;

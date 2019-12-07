@@ -27,7 +27,10 @@ const config = {
                 '@babel/preset-react'
             ],
             sourceMap: 'inline',
-            plugins: [moduleResolverPlugin, '@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'],
+            plugins: [moduleResolverPlugin, 
+                '@babel/plugin-proposal-class-properties', 
+                '@babel/plugin-proposal-object-rest-spread'
+            ],
             ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))']
         },
         legacy: {
@@ -64,7 +67,11 @@ const config = {
         '@babel/preset-react'
     ],
 
-    plugins: [moduleResolverPlugin, '@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'],
+    plugins: [
+        moduleResolverPlugin, 
+        '@babel/plugin-proposal-class-properties', 
+        '@babel/plugin-proposal-object-rest-spread'
+    ],
 };
 
 module.exports = config;
