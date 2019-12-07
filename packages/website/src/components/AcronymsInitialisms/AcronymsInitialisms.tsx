@@ -2,6 +2,7 @@ import React, {PureComponent} from 'react';
 import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
 import {Feedback} from '~components/Feedback';
+
 class AcronymsInitialisms extends PureComponent {
 
     render() {

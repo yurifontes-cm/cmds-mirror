@@ -1,3 +1,3 @@
-import {AcronymsInitialisms} from './AcronymsInitialisms.jsx';
+import {AcronymsInitialisms} from './AcronymsInitialisms';
 
 export {AcronymsInitialisms};
