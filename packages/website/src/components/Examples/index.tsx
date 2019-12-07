@@ -5,22 +5,16 @@ import {BannerExamples} from './BannerExamples';
 import {BarChartExamples} from './BarChartExamples';
 import {BoxExamples} from './BoxExamples';
 import {ChartLegendExamples} from './ChartLegendExamples';
-import {CheckboxExamples} from './CheckboxExamples';
 import {ChoiceExamples} from './ChoiceExamples';
 import {DividerExamples} from './DividerExamples';
 import {EditInlineExamples} from './EditInlineExamples';
 import {IconExamples} from './IconExamples';
 import {InputExamples} from './InputExamples';
-import {InputSelectExamples} from './InputSelectExamples';
 import {LozengeExamples} from './LozengeExamples';
-import {MenuExamples} from './MenuExamples';
 import {ModalExamples} from './ModalExamples';
 import {ProgressExamples} from './ProgressExamples';
-import {RadioExamples} from './RadioExamples';
 import {SelectExamples} from './SelectExamples';
-import {RadioPanelExamples} from './RadioPanelExamples';
 import {SkeletonLoaderExamples} from './SkeletonLoaderExamples';
-import {SearchExamples} from './SearchExamples';
 import {SpacingExamples} from './SpacingExamples';
 import {SpinnerExamples} from './SpinnerExamples';
 import {StatisticExamples} from './StatisticExamples';
@@ -50,7 +44,6 @@ export const exampleRegister = {
     Button: ButtonExamples,
     Card: CardExamples,
     ChartLegend: ChartLegendExamples,
-    Checkbox: CheckboxExamples,
     Choice: ChoiceExamples,
     Codeblock: CodeblockExamples,
     CmHeader: CmHeaderExamples,
@@ -61,15 +54,10 @@ export const exampleRegister = {
     FormHint: FormHintExamples,
     Icon: IconExamples,
     Input: InputExamples,
-    InputSelect: InputSelectExamples,
     Lozenge: LozengeExamples,
-    Menu: MenuExamples,
     Modal: ModalExamples,
     OverflowMenu: OverflowMenuExamples,
     Progress: ProgressExamples,
-    Radio: RadioExamples,
-    RadioPanel: RadioPanelExamples,
-    Search: SearchExamples,
     Select: SelectExamples,
     SkeletonLoader: SkeletonLoaderExamples,
     Spacing: SpacingExamples,
