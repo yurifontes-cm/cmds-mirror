@@ -22,6 +22,7 @@ const config = {
                     '@babel/preset-env',
                     {
                         useBuiltIns: 'entry',
+                        corejs: 3,
                     }
                 ],
                 '@babel/preset-react'
@@ -59,6 +60,7 @@ const config = {
             {
                 modules: false,
                 useBuiltIns: 'entry',
+                corejs: 3,
                 targets: {
                     browsers: ['ie 11', 'last 2 versions'],
                 }
