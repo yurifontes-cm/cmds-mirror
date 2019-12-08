@@ -1,0 +1,1 @@
+export {AcronymsInitialisms} from './AcronymsInitialisms';
