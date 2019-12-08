@@ -74,4 +74,4 @@ class AcronymsInitialisms extends PureComponent {
     }
 }
 
-export {AcronymsInitialisms};
+export default AcronymsInitialisms;

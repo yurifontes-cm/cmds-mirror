@@ -290,4 +290,4 @@ class AddressingUsers extends PureComponent {
     }
 }
 
-export {AddressingUsers};
+export default AddressingUsers;
