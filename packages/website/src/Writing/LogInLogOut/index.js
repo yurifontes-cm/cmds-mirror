@@ -1,3 +1,3 @@
-import {LogInLogOut} from './LoginLogout.jsx';
+import {LogInLogOut} from './LoginLogout';
 
 export {LogInLogOut};

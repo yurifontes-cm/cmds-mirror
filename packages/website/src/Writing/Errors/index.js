@@ -1,3 +1,3 @@
-import {Errors} from './Errors.jsx';
+import {Errors} from './Errors';
 
 export {Errors};

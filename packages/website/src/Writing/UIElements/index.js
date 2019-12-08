@@ -1,3 +1,3 @@
-import {UIElements} from './UIElements.jsx';
+import {UIElements} from './UIElements';
 
 export {UIElements};

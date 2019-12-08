@@ -1,3 +1,3 @@
-import {AddressingUsers} from './AddressingUsers.jsx';
+import {AddressingUsers} from './AddressingUsers';
 
 export {AddressingUsers};

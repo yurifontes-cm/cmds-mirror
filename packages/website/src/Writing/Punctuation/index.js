@@ -1,3 +1,3 @@
-import {Punctuation} from './Punctuation.jsx';
+import {Punctuation} from './Punctuation';
 
 export {Punctuation};

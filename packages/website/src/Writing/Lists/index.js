@@ -1,3 +1,3 @@
-import {Lists} from './Lists.jsx';
+import {Lists} from './Lists';
 
 export {Lists};

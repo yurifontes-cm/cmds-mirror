@@ -1,3 +1,3 @@
-import {FileExtensions} from './FileExtensions.jsx';
+import {FileExtensions} from './FileExtensions';
 
 export {FileExtensions};

@@ -1,3 +1,3 @@
-import {DatesTimes} from './DatesTimes.jsx';
+import {DatesTimes} from './DatesTimes';
 
 export {DatesTimes};

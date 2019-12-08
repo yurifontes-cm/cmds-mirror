@@ -1,3 +1,3 @@
-import {Capitalization} from './Capitalization.jsx';
+import {Capitalization} from './Capitalization';
 
 export {Capitalization};

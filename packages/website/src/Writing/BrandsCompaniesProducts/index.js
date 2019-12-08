@@ -1,3 +1,3 @@
-import {BrandsCompaniesProducts} from './BrandsCompaniesProducts.jsx';
+import {BrandsCompaniesProducts} from './BrandsCompaniesProducts';
 
 export {BrandsCompaniesProducts};

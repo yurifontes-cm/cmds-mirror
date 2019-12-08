@@ -1,3 +1,3 @@
-import {Currency} from './Currency.jsx';
+import {Currency} from './Currency';
 
 export {Currency};
