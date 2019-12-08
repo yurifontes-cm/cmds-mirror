@@ -3,7 +3,7 @@ import {Spacing} from '@cmds/spacing';
 import {Lozenge} from '@cmds/lozenge';
 import {Feedback} from '~components/Feedback';
 import {DescriptionPanel} from '~components/DescriptionPanel';
-import {componentPreviewRegister} from '~components/ComponentPreview';
+import {componentPreviewRegister} from '~examples/ComponentPreview';
 
 const Header = (data) => {
 

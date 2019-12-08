@@ -5,9 +5,9 @@ import {Spacing} from '@cmds/spacing';
 import {Tabs, Tab} from '@cmds/tabs';
 
 import {Header} from './Header';
-import {componentPreviewRegister} from '~components/ComponentPreview';
-import {guidelinesRegister} from '~components/Guidelines';
-import {exampleRegister} from '~components/Examples';
+import {componentPreviewRegister} from '~examples/ComponentPreview';
+import {guidelinesRegister} from '~examples/Guidelines';
+import {exampleRegister} from '~examples/Examples';
 import {ComponentAPI} from './ComponentAPI';
 import {InstallationInstructions} from './InstallationInstructions';
 

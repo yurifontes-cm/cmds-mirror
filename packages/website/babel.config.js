@@ -3,7 +3,11 @@ const moduleResolverPlugin = [
     {
         alias: {
             '~components': './src/components',
-            '~writing': './src/writing',
+            '~writing': './src/Writing',
+            '~foundation': './src/Foundation',
+            '~examples': './src/ComponentExamples',
+            '~layout': './src/Layout',
+            '~overview': './src/Overview',
         }
     }
 ];
@@ -35,17 +39,6 @@ const config = {
             ],
             ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))']
         },
-        legacy: {
-            presets: [
-                [
-                    'env',
-                    {
-                        modules: false,
-                        useBuiltIns: 'entry',
-                    }
-                ]
-            ]
-        }
     },
 
     presets: [

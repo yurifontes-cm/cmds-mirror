@@ -23,7 +23,15 @@
             "~components/*": ["src/components/*"],
             "~components": ["src/components"],
             "~writing": ["src/writing"],
-            "~writing/*": ["src/writing/*"]
+            "~writing/*": ["src/writing/*"],
+            "~foundation": ["src/Foundation"],
+            "~foundation/*": ["src/Foundation/*"],
+            "~examples": ["src/ComponentExamples"],
+            "~examples/*": ["src/ComponentExamples/*"],
+            "~layout": ["src/Layout"],
+            "~layout/*": ["src/Layout/*"],
+            "~overview": ["src/Overview"],
+            "~overview/*": ["src/Overview/*"]
         }
     },
     "include": ["src/app/**/*.tsx", "src/app/**/*.ts", "src/components/**/*.ts", "src/components/**/*.tsx"],

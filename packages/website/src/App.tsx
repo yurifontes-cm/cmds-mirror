@@ -2,16 +2,11 @@ import React from 'react';
 import 'es7-object-polyfill';
 import {HashRouter as Router, Route} from 'react-router-dom';
 import {docs} from './docs';
+
+import {Sidebar} from '~components/Sidebar';
 import {ContentErrorBoundary} from '~components/ContentErrorBoundary';
-import {Color} from '~components/Color';
-import {ColorLegacy} from '~components/ColorLegacy';
-import {Variables} from '~components/Variables';
-import {ComponentStatus} from '~components/ComponentStatus';
-import {Typography} from '~components/Typography';
-import {TypographyLegacy} from '~components/TypographyLegacy';
-import {Grid} from '~components/Grid';
-import {Motion} from '~components/Motion';
-import {Visibility, BreakWord, Layering, Opacity, Layout} from '~components/Utilities';
+
+// writing
 import {VoiceTone} from '~writing/VoiceTone';
 import {AcronymsInitialisms} from '~writing/AcronymsInitialisms';
 import {AddressingUsers} from '~writing/AddressingUsers';
@@ -21,7 +16,7 @@ import {Currency} from '~writing/Currency';
 import {DatesTimes} from '~writing/DatesTimes';
 import {Errors} from '~writing/Errors';
 import {FileExtensions} from '~writing/FileExtensions';
-import {Lists} from '~components/Lists';
+import {Lists} from '~writing/Lists';
 import {LogInLogOut} from '~writing/LogInLogOut';
 import {Numbers} from '~writing/Numbers';
 import {Punctuation} from '~writing/Punctuation';
@@ -29,11 +24,29 @@ import {UIElements} from '~writing/UIElements';
 import {Validation} from '~writing/Validation';
 import {WordList} from '~writing/WordList';
 import {WordsPhrases} from '~writing/WordsPhrases';
-import {Content} from '~components/Content';
-import {HomeContent} from '~components/HomeContent';
-import {Sidebar} from '~components/Sidebar';
-import {GettingStarted} from '~components/GettingStarted';
-import {BrowseComponents} from '~components/BrowseComponents';
+
+// examples
+import {Content} from '~examples/Content';
+
+// overview
+import {HomeContent} from '~overview/HomeContent';
+import {GettingStarted} from '~overview/GettingStarted';
+import {BrowseComponents} from '~overview/BrowseComponents';
+import {ComponentStatus} from '~overview/ComponentStatus';
+
+// layout
+import {Grid} from '~layout/Grid';
+import {Visibility, BreakWord, Layering, Opacity, Layout} from '~layout/Utilities';
+
+// foundation
+import {Color} from '~foundation/Color';
+import {ColorLegacy} from '~foundation/ColorLegacy';
+import {Variables} from '~foundation/Variables';
+import {Motion} from '~foundation/Motion';
+import {Typography} from '~foundation/Typography';
+import {TypographyLegacy} from '~foundation/TypographyLegacy';
+
+
 import './App.scss';
 
 const componentsByCategory = docs.reduce((acc, curr) => {
