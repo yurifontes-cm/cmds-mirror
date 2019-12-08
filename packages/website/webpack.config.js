@@ -31,7 +31,7 @@ module.exports = function(env = 'dev') {
             },
             hot: true,
             inline: true,
-            open: false,
+            open: true,
             watchContentBase: false,
             stats: {
                 assets: false,
