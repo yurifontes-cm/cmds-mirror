@@ -7,29 +7,28 @@ import {Color} from '~components/Color';
 import {ColorLegacy} from '~components/ColorLegacy';
 import {Variables} from '~components/Variables';
 import {ComponentStatus} from '~components/ComponentStatus';
-import {List} from '~components/List';
 import {Typography} from '~components/Typography';
 import {TypographyLegacy} from '~components/TypographyLegacy';
 import {Grid} from '~components/Grid';
 import {Motion} from '~components/Motion';
 import {Visibility, BreakWord, Layering, Opacity, Layout} from '~components/Utilities';
-import {VoiceTone} from '~components/VoiceTone';
-import {AcronymsInitialisms} from '~components/AcronymsInitialisms';
-import {AddressingUsers} from '~components/AddressingUsers';
-import {BrandsCompaniesProducts} from '~components/BrandsCompaniesProducts';
-import {Capitalization} from '~components/Capitalization';
-import {Currency} from '~components/Currency';
-import {DatesTimes} from '~components/DatesTimes';
-import {Errors} from '~components/Errors';
-import {FileExtensions} from '~components/FileExtensions';
+import {VoiceTone} from '~writing/VoiceTone';
+import {AcronymsInitialisms} from '~writing/AcronymsInitialisms';
+import {AddressingUsers} from '~writing/AddressingUsers';
+import {BrandsCompaniesProducts} from '~writing/BrandsCompaniesProducts';
+import {Capitalization} from '~writing/Capitalization';
+import {Currency} from '~writing/Currency';
+import {DatesTimes} from '~writing/DatesTimes';
+import {Errors} from '~writing/Errors';
+import {FileExtensions} from '~writing/FileExtensions';
 import {Lists} from '~components/Lists';
-import {LogInLogOut} from '~components/LogInLogOut';
-import {Numbers} from '~components/Numbers';
-import {Punctuation} from '~components/Punctuation';
-import {UIElements} from '~components/UIElements';
-import {Validation} from '~components/Validation';
-import {WordList} from '~components/WordList';
-import {WordsPhrases} from '~components/WordsPhrases';
+import {LogInLogOut} from '~writing/LogInLogOut';
+import {Numbers} from '~writing/Numbers';
+import {Punctuation} from '~writing/Punctuation';
+import {UIElements} from '~writing/UIElements';
+import {Validation} from '~writing/Validation';
+import {WordList} from '~writing/WordList';
+import {WordsPhrases} from '~writing/WordsPhrases';
 import {Content} from '~components/Content';
 import {HomeContent} from '~components/HomeContent';
 import {Sidebar} from '~components/Sidebar';
@@ -51,11 +50,21 @@ const App = () => (
         <div className="l-docs-app c-docs-app">
             <Sidebar docs={docs} componentCategories={componentsByCategory} />
 
+            {/** Overview routes  */}
             <Route exact={true} path="/browse-components" render={() => <BrowseComponents docs={docs} />} />
             <Route exact={true} path="/" render={() => <HomeContent />} />
             <Route exact={true} path="/getting-started" render={() => <GettingStarted />} />
+            {/** End: Overview routes */}
+
+            {/** Foundation routes  */}
             <Route exact={true} path="/color" render={() => <Color />} />
             <Route exact={true} path="/color-legacy" render={() => <ColorLegacy />} />
+            <Route exact={true} path="/motion" render={() => <Motion />} />
+            <Route exact={true} path="/typography" render={() => <Typography />} />
+            <Route exact={true} path="/typography-legacy" render={() => <TypographyLegacy />} />
+            {/** End: Foundation routes */}
+
+            {/** Layout routes  */}
             <Route exact={true} path="/variables" render={() => <Variables />} />
             <Route exact={true} path="/status" render={() => <ComponentStatus />} />
             <Route exact={true} path="/visibility" render={() => <Visibility />} />
@@ -64,10 +73,9 @@ const App = () => (
             <Route exact={true} path="/opacity" render={() => <Opacity />} />
             <Route exact={true} path="/layout" render={() => <Layout />} />
             <Route exact={true} path="/grid" render={() => <Grid />} />
-            <Route exact={true} path="/list" render={() => <List />} />
-            <Route exact={true} path="/motion" render={() => <Motion />} />
-            <Route exact={true} path="/typography" render={() => <Typography />} />
-            <Route exact={true} path="/typography-legacy" render={() => <TypographyLegacy />} />
+            {/** End: Layout routes */}
+
+            {/** Writing routes */}
             <Route exact={true} path="/voice-tone" render={() => <VoiceTone />} />
             <Route exact={true} path="/acronyms" render={() => <AcronymsInitialisms />} />
             <Route exact={true} path="/addressing-users" render={() => <AddressingUsers />} />
@@ -85,6 +93,8 @@ const App = () => (
             <Route exact={true} path="/validation" render={() => <Validation />} />
             <Route exact={true} path="/words" render={() => <WordList />} />
             <Route exact={true} path="/words-phrases" render={() => <WordsPhrases />} />
+            {/** End: Writing routes */}
+
             {docs
                 .filter((component) => {
                     return !component.isChildComponent;
@@ -97,6 +107,7 @@ const App = () => (
                             render={(routeProps) => {
                                 const {childComponents} = x;
 
+                                // for each component: we create a route
                                 const getChildComponents = (childComponentsArray) => {
                                     return childComponentsArray.map((childComponentName) => {
                                         return docs.find((componentDoc) => {

@@ -2,7 +2,8 @@ const moduleResolverPlugin = [
     'module-resolver',
     {
         alias: {
-            '~components': './src/components'
+            '~components': './src/components',
+            '~writing': './src/writing',
         }
     }
 ];
