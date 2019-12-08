@@ -8,7 +8,7 @@ class SiteSearch extends Component {
 
         const {folderName} = currentItem;
 
-        window.location = `/#/${folderName}`;
+        window.location.assign(`/#/${folderName}`);
     };
 
     render() {

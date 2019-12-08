@@ -2,7 +2,7 @@ import React, {PureComponent} from 'react';
 import {Feedback} from '~components/Feedback';
 import {Table, Th, Td} from '@cmds/table';
 import {Spacing} from '@cmds/spacing';
-import {docs} from './../../docs';
+import {docs} from '../../docs';
 
 const sortComponents = (componentList) => componentList.concat().sort((a, b) => (a.name < b.name ? -1 : 1));
 
