@@ -1,11 +1,12 @@
 import React, { Component } from 'react';
+import { Meter } from '../src';
 
-const MyWorkingComponent = () => <div>This definitely works</div>;
+const MyWorkingComponent = () => <Meter />;
 
 const examples = [
     {
-        name: 'It might work',
-        category: 'You can add a Category',
+        name: 'Default',
+        category: 'Default',
         component: MyWorkingComponent
     }
 ];

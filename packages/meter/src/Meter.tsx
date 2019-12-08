@@ -4,11 +4,11 @@ import classNames from 'classnames';
 import './Meter.scss';
 
 interface MeterProps {
-    children: React.ReactNode | React.ReactNode[];
     someProp: string;
 }
+
 /**
- * Write your component purpose here.
+ * Display the meter gauge with different state.
  */
 class Meter extends PureComponent<MeterProps> {
     static propTypes = {
@@ -23,7 +23,7 @@ class Meter extends PureComponent<MeterProps> {
 
     render() {
         const {children} = this.props;
-        
+
         return (
             <div>
                 {children}
