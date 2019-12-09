@@ -41,7 +41,6 @@
     "@cmds/css-internal": "*",
     "@cmds/icon": "^7.2.1",
     "es7-object-polyfill": "^1.0.1",
-    "react-focus-lock": "^2.2.1",
     "react-hotkeys": "^2.0.0"
   },
   "devDependencies": {
