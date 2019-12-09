@@ -8,6 +8,10 @@ const layoutRoutes = [
         folderName: '/spacing',
     },
     {
+        name: 'Templates',
+        folderName: '/templates',
+    },
+    {
         name: 'Layout utilities',
         folderName: '/layout',
     },

@@ -34,6 +34,7 @@ import {CodeblockExamples} from './CodeblockExamples';
 import {ColorpickerExamples} from './ColorpickerExamples';
 import {CardExamples} from './CardExamples';
 import {CmHeaderExamples} from './CmHeaderExamples';
+import {CardLayoutExamples} from './CardLayoutExamples';
 
 export const exampleRegister = {
     ActivityGauge: ActivityGaugeExamples,
@@ -43,6 +44,7 @@ export const exampleRegister = {
     Breadcrumbs: BreadcrumbsExamples,
     Button: ButtonExamples,
     Card: CardExamples,
+    CardLayout: CardLayoutExamples,
     ChartLegend: ChartLegendExamples,
     Choice: ChoiceExamples,
     Codeblock: CodeblockExamples,

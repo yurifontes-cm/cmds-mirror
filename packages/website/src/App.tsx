@@ -37,6 +37,7 @@ import {ComponentStatus} from '~overview/ComponentStatus';
 // layout
 import {Grid} from '~layout/Grid';
 import {Visibility, BreakWord, Layering, Opacity, Layout} from '~layout/Utilities';
+import {Templates} from '~layout/Templates';
 
 // foundation
 import {Color} from '~foundation/Color';
@@ -86,6 +87,7 @@ const App = () => (
             <Route exact={true} path="/opacity" render={() => <Opacity />} />
             <Route exact={true} path="/layout" render={() => <Layout />} />
             <Route exact={true} path="/grid" render={() => <Grid />} />
+            <Route exact={true} path="/templates" render={() => <Templates />} />
             {/** End: Layout routes */}
 
             {/** Writing routes */}

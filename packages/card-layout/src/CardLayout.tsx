@@ -7,8 +7,9 @@ interface CardLayoutProps {
      */
     children: React.ReactNode | React.ReactNode[];
 }
+
 /**
- * Write your component purpose here.
+ * The Card layout is used to lay out a number of [Cards](/#/card/). The layout controls the spacing. The maximum width needs to be specified in a parent element of the `<CardLayout>`.
  */
 const CardLayout = ({children}: CardLayoutProps) => (
     <div className="cmds-l-card-layout">
