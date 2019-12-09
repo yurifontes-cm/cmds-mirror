@@ -5,9 +5,11 @@ import './OverflowMenu.scss';
 import {OverflowIcon} from '@cmds/icon';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
 
+import {focusFirstElement, focusLastElement, focusNextElementInList, focusPreviousElementInList, focusFirstLetterElement} from './focusUtils';
+
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import 'es7-object-polyfill';
+import { allSettled } from 'q';
 
 type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle' | 'right-middle' | 'top-center' | 'top-left' | 'top-right';
 
@@ -155,13 +157,6 @@ class OverflowMenu extends PureComponent<Props, State> {
         const {overflowMenu, trigger} = this;
         const {offsetHorizontal} = this.props;
 
-        // if menu is switching to close, focus the source button
-        if (isActive === false && prevActive === true) {
-            const {current: sourceButton} = trigger;
-
-            sourceButton.focus();
-        }
-
         // when menu switches between closed and open, focus first focusable element
         // when the menu switches, check if there is available space and report it
         if (isActive === true && prevActive === false) {
@@ -212,22 +207,40 @@ class OverflowMenu extends PureComponent<Props, State> {
     };
 
     closeMenu = (): void => {
-        this.setState({isActive: false});
+        this.setState(() => {
+            return {
+                isActive: false,
+            };
+        }, () => {
+            const {trigger} = this;
+            const {current: sourceButton} = trigger;
+
+            sourceButton.focus();
+        });
         document.removeEventListener('click', this.clickOutside);
     };
 
     openMenu = (): void => {
-        this.setState({isActive: true});
+        this.setState(() => {
+            return {
+                isActive: true,
+            }
+        });
         document.addEventListener('click', this.clickOutside);
     };
 
-    openMenuKeys = (): void => {
+    openMenuKeys = (event?: KeyboardEvent): void => {
+
+        event!.preventDefault();
+
         this.setState(() => {
             return {
                 isActive: true,
             }
         }, () => {
-           this.toFirstItem();
+            const menu = this.overflowMenu.current;
+
+            focusFirstElement(menu);
         });
         document.addEventListener('click', this.clickOutside);
     };
@@ -242,6 +255,7 @@ class OverflowMenu extends PureComponent<Props, State> {
         }
     };
 
+
     /**
      * Moves focus to the next menu item with a label that starts with the typed character if such an menu item exists.
      * Otherwise, focus does not move.
@@ -250,23 +264,7 @@ class OverflowMenu extends PureComponent<Props, State> {
         const menu = this.overflowMenu.current
         const {key} = event;
 
-        const {activeElement} = document;
-
-        const focusableElements = getFocusableElements(menu);
-
-        const currentIndex = focusableElements.findIndex((el) => el === activeElement);
-
-        const remainingFocusableElements = focusableElements.slice(currentIndex + 1);
-
-        const focusableTexts = remainingFocusableElements.map(item => item.textContent!.charAt(0).toLowerCase());
-
-        const foundFocusableIndex = focusableTexts.findIndex(element => key === element);
-
-        const nextIndex = foundFocusableIndex + currentIndex + 1;
-
-        const nextFocusElement = focusableElements[nextIndex];
-
-        (nextFocusElement as HTMLElement).focus();
+        focusFirstLetterElement(menu, key);
 
     }
 
@@ -274,26 +272,18 @@ class OverflowMenu extends PureComponent<Props, State> {
      * Moves focus to the first menu item.
      */
     toFirstItem = () => {
-        const menu = this.overflowMenu.current
+        const menu = this.overflowMenu.current;
 
-        const focusableElements = getFocusableElements(menu);
-
-        const [firstFocusableEl] = focusableElements;
-
-        (firstFocusableEl as HTMLElement).focus();
+        focusFirstElement(menu);
     }
 
     /**
      * 	Moves focus to the last menu item.
      */
     toLastItem = () => {
-        const menu = this.overflowMenu.current
+        const menu = this.overflowMenu.current;
 
-        const focusableElements = getFocusableElements(menu);
-
-        const [lastFocusableEl] = focusableElements.slice(-1);
-
-        (lastFocusableEl as HTMLElement).focus();
+        focusLastElement(menu);
     }
 
     /**
@@ -302,30 +292,14 @@ class OverflowMenu extends PureComponent<Props, State> {
      */
     downMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
-        const menu = this.overflowMenu.current
+        const menu = this.overflowMenu.current;
 
-        const focusableElements = getFocusableElements(menu);
+        focusNextElementInList(menu);
 
-        const {activeElement} = document;
+    }
 
-        const [firstFocusableEl] = focusableElements;
-
-        const currentIndex = focusableElements.findIndex((el) => el === activeElement);
-
-        if (currentIndex === -1) {
-            (firstFocusableEl as HTMLElement).focus();
-            return;
-        }
-
-        if (currentIndex === (focusableElements.length - 1)) {
-            (firstFocusableEl as HTMLElement).focus();
-            return;
-        }
-
-        const nextFocusableElement = focusableElements[currentIndex + 1];
-
-        (nextFocusableElement as HTMLElement).focus();
-
+    preventScroll = (event?: KeyboardEvent) => {
+        event!.preventDefault();
     }
 
     /**
@@ -334,29 +308,19 @@ class OverflowMenu extends PureComponent<Props, State> {
      */
     upMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
-        const menu = this.overflowMenu.current
+        const menu = this.overflowMenu.current;
 
-        const focusableElements = getFocusableElements(menu);
+        focusPreviousElementInList(menu);
 
-        const {activeElement} = document;
+    }
 
-        const currentIndex = focusableElements.findIndex((el) => el === activeElement);
-
-        if (currentIndex === -1) {
-            return;
-        }
-
-        if (currentIndex === 0) {
-            const [nextFocusableElement] = focusableElements.slice(-1);
-
-            (nextFocusableElement as HTMLElement).focus();
-            return;
-        }
-
-        const nextFocusableElement = focusableElements[currentIndex - 1];
-
-        (nextFocusableElement as HTMLElement).focus();
-
+    onSelect = (event?: KeyboardEvent) => {
+        // don't prevent default, but close menu
+        this.setState(() => {
+            return {
+                isActive: false,
+            }
+        });
     }
 
     static defaultProps = {
@@ -386,13 +350,15 @@ class OverflowMenu extends PureComponent<Props, State> {
             FIRST: this.toFirstItem,
             LAST: this.toLastItem,
             SEEK: this.seekItem,
+            SPACE: this.preventScroll,
+            SELECT: this.onSelect,
         } : {}
 
         const overflowMenuOffsetStyle = generateOffsetStyles({offsetHorizontal, offsetVertical, position, collisions});
 
         return (
             <div className={classList} id={prependedId}>
-                <HotKeys handlers={{ENTER_MENU: this.openMenuKeys}} keyMap={{ENTER_MENU: ['ArrowDown', 'Enter']}}>
+                <HotKeys handlers={{ENTER_MENU: this.openMenuKeys}} keyMap={{ENTER_MENU: ['ArrowDown', 'Enter', 'Space']}}>
                     <button
                         ref={this.trigger}
                         aria-haspopup={true}
@@ -415,10 +381,12 @@ class OverflowMenu extends PureComponent<Props, State> {
                 </HotKeys>
 
                 {isActive && (
-                    <GlobalHotKeys
+                    <HotKeys
                         handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}} keyMap={{
                         CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
                         DOWN: ['ArrowDown'],
+                        SPACE: ['Space'],
+                        SELECT: ['Enter'],
                         UP: ['ArrowUp'],
                         LAST: ['End'],
                         FIRST: ['Home'],
@@ -443,7 +411,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                                 })}
                             </ul>
                         </div>
-                    </GlobalHotKeys>
+                    </HotKeys>
                 )}
             </div>
         );
