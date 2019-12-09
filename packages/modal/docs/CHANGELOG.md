@@ -1,3 +1,11 @@
+#### 12.4.4 (09 Dec 2019)
+
+-   Fix: Fix the min-height issue on the large modal in the small browser.
+
+#### 12.4.3 (09 Dec 2019)
+
+-   Fix: Fix merge conflict issue.
+
 #### 12.4.2 (06 Dec 2019)
 
 -   Fix: Fix the versioning issue.
