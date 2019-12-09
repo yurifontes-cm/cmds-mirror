@@ -1,6 +1,5 @@
 import React, {PureComponent} from 'react';
 import classNames from 'classnames';
-import {ReactToggleActive} from '@cm-utils/react-toggle-active';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {AvatarMenu} from './AvatarMenu';
 import {NotificationInbox} from './NotificationInbox';
@@ -8,19 +7,17 @@ import {MemberMenu} from './MemberMenu';
 import {I18N, ACCOUNT_TYPES} from '../CmHeader.constants';
 import {Pill} from './Pill';
 import {GENERAL_LINKS} from '../CmHeader.paths';
-import {GlobalHotKeys} from 'react-hotkeys';
+import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
+import {focusFirstLetterElement, focusNextElementInList, focusPreviousElementInList, focusFirstElement} from '../CmHeaderUtils';
 
 import {ActivePage, AccountType, Permissions, Notification, NotificationInboxActions} from '../CmHeader.types';
+
 import './member-navigation.scss';
 
 const MEMBER_MENU_ID = {
     [ACCOUNT_TYPES.direct]: 'menu-button',
     [ACCOUNT_TYPES.agency]: 'agency-account-menu',
 };
-
-// eslint-disable-next-line compat/compat
-const getFocusableElements = (domNode: HTMLElement) => Array.from(domNode.querySelectorAll('a:not(.is-disabled), button:not([disabled])'));
-
 
 interface MenuNavigationProps {
     active: ActivePage;
@@ -59,7 +56,6 @@ class MemberNavigation extends PureComponent<MenuNavigationProps, MenuNavigation
         const {isActive: prevActive} = prevState;
         const {isActive} = this.state;
 
-
         // if it's going to false, set focus to the trigger
         if (isActive === false && prevActive === true) {
             const {trigger} = this;
@@ -70,22 +66,7 @@ class MemberNavigation extends PureComponent<MenuNavigationProps, MenuNavigation
 
         }
 
-        // if it switches from false to true, set focus on the first item
-        if (isActive === true && prevActive === false) {
-            const {menuPanel} = this;
-
-            const {current} = menuPanel;
-
-            const focusableElements = getFocusableElements(current);
-
-            const [firstFocusableElement] = focusableElements;
-
-
-            (firstFocusableElement as HTMLElement).focus();
-        }
-
     }
-
 
     toggleActive = (event: any) => {
         this.setState((currentState) => {
@@ -98,63 +79,62 @@ class MemberNavigation extends PureComponent<MenuNavigationProps, MenuNavigation
         });
     }
 
+    /**
+     * Moves focus to the next menu item with a label that starts with the typed character if such an menu item exists.
+     * Otherwise, focus does not move.
+     */
+    seekItem = (event: KeyboardEvent) => {
+        event!.preventDefault();
+        const menu = this.menuPanel.current
+        const {key} = event;
+
+        focusFirstLetterElement(menu, key);
+
+    }
+
 
     downMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
         const menu = this.menuPanel.current
 
-        const focusableElements = getFocusableElements(menu);
+        focusNextElementInList(menu);
 
-        const {activeElement} = document;
 
-        const [firstFocusableEl] = focusableElements;
+    }
 
-        const currentIndex = focusableElements.findIndex((el) => el === activeElement);
+    /**
+     * Necessary to stop the menu losing focus if space is pressed while the menu is focused
+     */
+    preventScroll = (event?: KeyboardEvent) => {
+        event!.preventDefault();
+    }
 
-        if (currentIndex === -1) {
-            (firstFocusableEl as HTMLElement).focus();
-            return;
-        }
+    enterMenu = (event?: KeyboardEvent) => {
+        event!.preventDefault();
 
-        if (currentIndex === (focusableElements.length - 1)) {
-            (firstFocusableEl as HTMLElement).focus();
-            return;
-        }
+        this.setState((currentState) => {
 
-        const nextFocusableElement = focusableElements[currentIndex + 1];
+            const {isActive} = currentState;
 
-        (nextFocusableElement as HTMLElement).focus();
+            return {
+                isActive: !isActive,
+            }
+        }, () => {
+            const menu = this.menuPanel.current;
+
+            focusFirstElement(menu);
+
+        });
 
     }
 
     upMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
-        const menu = this.menuPanel.current
+        const menu = this.menuPanel.current;
 
-        const focusableElements = getFocusableElements(menu);
-
-        const {activeElement} = document;
-
-        const currentIndex = focusableElements.findIndex((el) => el === activeElement);
-
-        if (currentIndex === -1) {
-            return;
-        }
-
-        if (currentIndex === 0) {
-            const [nextFocusableElement] = focusableElements.slice(-1);
-
-            (nextFocusableElement as HTMLElement).focus();
-            return;
-        }
-
-        const nextFocusableElement = focusableElements[currentIndex - 1];
-
-        (nextFocusableElement as HTMLElement).focus();
+        focusPreviousElementInList(menu);
 
     }
-
-
 
     render() {
         const {
@@ -198,29 +178,35 @@ class MemberNavigation extends PureComponent<MenuNavigationProps, MenuNavigation
                 )}
                 <li>
                     <div className="cmds-header__drop-down-menu-container" id={MEMBER_MENU_ID[accountType]}>
-                        <AvatarMenu
-                            accountType={accountType}
-                            email={email}
-                            isActive={isActive}
-                            name={name}
-                            ref={this.trigger}
-                            onClick={this.toggleActive}
-                        />
+                        <HotKeys keyMap={{OPEN: ['ArrowDown', 'Enter', 'Space']}} handlers={{OPEN: this.enterMenu}}>
+                            <AvatarMenu
+                                accountType={accountType}
+                                email={email}
+                                isActive={isActive}
+                                name={name}
+                                ref={this.trigger}
+                                onClick={this.toggleActive}
+                            />
+                        </HotKeys>
 
                         {isActive && (
                             <ReactClickOutside
                                 id="member-navigation"
                                 callback={this.toggleActive}
                                 excludeIds={[MEMBER_MENU_ID[accountType]]}>
-                                    <GlobalHotKeys
+                                    <HotKeys
                                         handlers={{
                                             CLOSE: this.toggleActive,
                                             UP: this.upMenu,
                                             DOWN: this.downMenu,
+                                            SEEK: this.seekItem,
+                                            SPACE: this.preventScroll,
                                         } as {[key: string]: (event?: KeyboardEvent) => void}} keyMap={{
                                         CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
+                                        SPACE: ['Space'],
                                         DOWN: ['ArrowDown'],
                                         UP: ['ArrowUp'],
+                                        SEEK: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'],
                                         }}>
                                     <div ref={this.menuPanel}>
                                         <MemberMenu
@@ -229,7 +215,7 @@ class MemberNavigation extends PureComponent<MenuNavigationProps, MenuNavigation
                                             permissions={permissions}
                                         />
                                     </div>
-                                </GlobalHotKeys>
+                                </HotKeys>
                             </ReactClickOutside>
                         )}
                     </div>

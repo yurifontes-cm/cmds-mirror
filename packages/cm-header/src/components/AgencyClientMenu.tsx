@@ -4,48 +4,64 @@ import classNames from 'classnames';
 import {CLIENT_FILTER_THRESHOLD} from '../CmHeader.constants';
 import {Client} from '../CmHeader.types';
 import {SearchFilter} from './SearchFilter';
+import {getFilteredClients} from '../CmHeaderUtils';
+import {HotKeys} from 'react-hotkeys';
 
 interface AgencyClientMenuProps {
     clients: Client[];
     clientId: string;
     id: string;
+    innerRef?: any;
+    searchFilter?: string;
+    handleFilter: (event: React.FormEvent<HTMLInputElement>) => void;
 }
 
 interface AgencyClientMenuState {
     searchFilter?: string;
 }
 
-class AgencyClientMenu extends Component<AgencyClientMenuProps, AgencyClientMenuState> {
-    constructor(props: AgencyClientMenuProps) {
-        super(props);
-        this.state = {
-            searchFilter: undefined,
-        };
+class AgencyClientMenuBase extends Component<AgencyClientMenuProps, AgencyClientMenuState> {
+
+
+    navigateToClient = (event?: KeyboardEvent) => {
+        event!.preventDefault();
+
+        const {clients, searchFilter} = this.props;
+
+        const filteredClients = getFilteredClients(clients, searchFilter);
+
+        if (filteredClients.length === 1) {
+
+            const [filteredClient] = filteredClients;
+
+            const {id} = filteredClient;
+
+            window.location.assign(`/?=ID=${id}`);
+        }
+
     }
 
-    handleChange = (event: React.FormEvent<HTMLInputElement>) => {
-        const {currentTarget} = event;
-        const {value} = currentTarget;
-
-        this.setState(() => ({searchFilter: value}));
-    };
-
     render() {
-        const {clients, clientId, id: dropDownMenuId} = this.props;
+        const {clients, clientId, id: dropDownMenuId, innerRef, searchFilter, handleFilter} = this.props;
 
-        const {searchFilter} = this.state;
         const clientAmount = clients.length;
         const clientFilterEnabled = clientAmount > CLIENT_FILTER_THRESHOLD;
 
-        const filteredClients =
-            searchFilter === undefined ? clients : clients.filter(({name}) => name.includes(searchFilter));
+        const filteredClients = getFilteredClients(clients, searchFilter);
 
         return (
             <DropDownMenu offsetLeft={16} offsetTop={-16} id="menu-button-target-1">
-                <div>
+                <div ref={innerRef}>
                     {clientFilterEnabled && (
-                        <SearchFilter onChange={this.handleChange} filterText={searchFilter} results={clientAmount} />
+                        <HotKeys keyMap={{NAVIGATE: ['Enter']}} handlers={{NAVIGATE: this.navigateToClient}}>
+                            <SearchFilter onChange={handleFilter} filterText={searchFilter} results={clientAmount} />
+                        </HotKeys>
                     )}
+                    <HotKeys
+                        keyMap={{SPACE: ['Space']}}
+                        handlers={{SPACE: (event?: KeyboardEvent) => {
+                        event!.preventDefault();
+                    }}}>
                     <ul className="cmds-header__client-filter qa-filter-results">
                         {filteredClients.map(({id, name}) => (
                             <li key={`${dropDownMenuId}-clientmenu-${id}`} role="presentation">
@@ -61,10 +77,13 @@ class AgencyClientMenu extends Component<AgencyClientMenuProps, AgencyClientMenu
                             </li>
                         ))}
                     </ul>
+                    </HotKeys>
                 </div>
             </DropDownMenu>
         );
     }
 }
+
+const AgencyClientMenu = React.forwardRef((props: any, ref: any) => <AgencyClientMenuBase {...props} innerRef={ref} />)
 
 export {AgencyClientMenu};

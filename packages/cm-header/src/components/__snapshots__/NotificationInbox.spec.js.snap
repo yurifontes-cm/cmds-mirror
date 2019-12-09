@@ -2,11 +2,10 @@
 
 exports[`NotificationInbox renders correctly 1`] = `
 <div
-  class="c-click-outside"
-  id="notification-inbox"
+  class="cmds-notification-inbox"
 >
   <div
-    class="cmds-notification-inbox"
+    tabindex="-1"
   >
     <button
       aria-live="polite"
