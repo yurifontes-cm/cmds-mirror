@@ -3,15 +3,21 @@ import {BoxPreview} from './BoxPreview';
 import {ButtonPreview} from './ButtonPreview';
 import {CardPreview} from './CardPreview';
 import {ChoicePreview} from './ChoicePreview';
+import {CodeblockPreview} from './CodeblockPreview';
+import {ColorpickerPreview} from './ColorpickerPreview';
 import {DividerPreview} from './DividerPreview';
 import {OverflowMenuPreview} from './OverflowMenuPreview';
 import {InputPreview} from './InputPreview';
 import {LozengePreview} from './LozengePreview';
+import {ProgressPreview} from './ProgressPreview';
 import {SelectPreview} from './SelectPreview';
+import {SkeletonLoaderPreview} from './SkeletonLoaderPreview';
 import {SpinnerPreview} from './SpinnerPreview';
+import {StepsPreview} from './StepsPreview';
 import {TablePreview} from './TablePreview';
 import {TabsPreview} from './TabsPreview';
 import {TextareaPreview} from './TextareaPreview';
+import {ToastPreview} from './ToastPreview';
 import {TogglePreview} from './TogglePreview';
 import {TooltipPreview} from './TooltipPreview';
 import {TypeaheadPreview} from './TypeaheadPreview';
@@ -22,15 +28,21 @@ export const componentPreviewRegister = {
     Button: ButtonPreview,
     Card: CardPreview,
     Choice: ChoicePreview,
+    Codeblock: CodeblockPreview,
+    Colorpicker: ColorpickerPreview,
     Divider: DividerPreview,
     Input: InputPreview,
     Lozenge: LozengePreview,
     OverflowMenu: OverflowMenuPreview,
+    Progress: ProgressPreview,
     Select: SelectPreview,
+    SkeletonLoader: SkeletonLoaderPreview,
     Spinner: SpinnerPreview,
+    Steps: StepsPreview,
     Table: TablePreview,
     Tabs: TabsPreview,
     Textarea: TextareaPreview,
+    Toast: ToastPreview,
     Toggle: TogglePreview,
     Tooltip: TooltipPreview,
     Typeahead: TypeaheadPreview,
