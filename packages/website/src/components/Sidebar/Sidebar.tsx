@@ -189,10 +189,31 @@ class SidebarApp extends React.Component {
                                 onClick={this.toggleActiveKey('layout')}>
                                 Layout
                             </CategoryHeading>
-
                             {activeKeys.layout && (
                                 <ul id="list-layout" className="c-sidebar__category-list">
                                     {layoutRoutes.map(({name, folderName}) => (
+                                        <li key={folderName}>
+                                            <NavLink
+                                                className="c-sidebar__link"
+                                                activeClassName="is-active"
+                                                to={folderName}>
+                                                {name}
+                                            </NavLink>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                        <div>
+                            <CategoryHeading
+                                activeKey={activeKeys.utilities}
+                                ariaControls="list-utilities"
+                                onClick={this.toggleActiveKey('utilities')}>
+                                CSS Utilities
+                            </CategoryHeading>
+                            {activeKeys.utilities && (
+                                <ul id="list-utilities" className="c-sidebar__category-list">
+                                    {utilityRoutes.map(({name, folderName}) => (
                                         <li key={folderName}>
                                             <NavLink
                                                 className="c-sidebar__link"
