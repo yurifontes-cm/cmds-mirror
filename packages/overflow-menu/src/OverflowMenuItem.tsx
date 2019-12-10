@@ -17,6 +17,10 @@ interface Props {
      */
     href?: string;
     /**
+     * Allows you to add an icon to the left of the component’s text.
+     */
+    iconSlot?: React.ReactNode | React.ReactNode[];
+    /**
      * Used to generate qa-hook (passed by the parent component)
      */
     parentId?: string;
@@ -59,6 +63,7 @@ class OverflowMenuItem extends PureComponent<Props> {
         const {
             children,
             href,
+            iconSlot,
             isDestructiveAction,
             onClick,
             parentId,
@@ -87,7 +92,8 @@ class OverflowMenuItem extends PureComponent<Props> {
                         role="menuitem"
                         tabIndex={-1}
                     >
-                        {children}
+                        <span className="cmds-overflow-menu__item-icon">{iconSlot}</span>
+                        <span className="cmds-overflow-menu__item-text">{children}</span>
                     </Tag>
                 </HotKeys>
             </li>
