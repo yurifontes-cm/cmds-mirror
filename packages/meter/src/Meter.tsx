@@ -1,35 +1,47 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import {MeterGauge, MeterIndicator} from './Icons';
 import './Meter.scss';
 
 interface MeterProps {
-    someProp: string;
+    color: string;
+    length: number;
 }
+
+const meterTotalLength = 65;
+const meterMaxDegree = 50;
 
 /**
  * Display the meter gauge with different state.
  */
 class Meter extends PureComponent<MeterProps> {
     static propTypes = {
-        children: PropTypes.node,
-        /** Some prop you should define and write about for documentation */
-        someProp: PropTypes.string
+        /** Color of the gauge */
+        color: PropTypes.string,
+        /** Ranged between 0 and 100  */
+        length: PropTypes.number,
     };
 
     static defaultProps = {
-        someProp: 'yep'
-    }
+        color: '#dcbd56',
+        length: 50,
+    };
 
     render() {
-        const {children} = this.props;
+        const {color, length} = this.props;
+
+        const meterLength = (meterTotalLength * length) / 100 - meterTotalLength;
+        let meterDegree = 0;
+
+        meterDegree = (length % 180) - meterMaxDegree;
 
         return (
-            <div>
-                {children}
+            <div className="c-meter">
+                <MeterGauge color={color} length={meterLength} />
+                <MeterIndicator degree={meterDegree} />
             </div>
-        )
+        );
     }
-};
+}
 
-export { Meter };
+export {Meter};

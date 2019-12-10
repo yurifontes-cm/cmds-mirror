@@ -5,9 +5,9 @@
         "noEmit": false,
         "declarationDir": "./dist",
         "declaration": true,
-        "skipLibCheck": true
+        "skipLibCheck": true,
     },
     "include": [
         "./src"
-    ]
+    ],
 }
