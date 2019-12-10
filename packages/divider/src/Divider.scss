@@ -4,41 +4,42 @@
  *  Divider
  */
 
-.cmds-divider {
+.cmds-divider,
+.cmds-divider.cmds-divider--spacing-none {
     border-bottom: 1px solid $cmds-g-color-light-grey;
 }
 
-.cmds-divider--spacing-tiny {
+.cmds-divider.cmds-divider--spacing-tiny {
     margin-bottom: rem($cmds-g-space-tiny);
     padding-top: rem($cmds-g-space-tiny);
 }
 
-.cmds-divider--spacing-small {
+.cmds-divider.cmds-divider--spacing-small {
     margin-bottom: rem($cmds-g-space-small);
     padding-top: rem($cmds-g-space-small);
 }
 
-.cmds-divider--spacing-base {
+.cmds-divider.cmds-divider--spacing-base {
     margin-bottom: rem($cmds-g-space-base);
     padding-top: rem($cmds-g-space-base);
 }
 
-.cmds-divider--spacing-medium {
+.cmds-divider.cmds-divider--spacing-medium {
     margin-bottom: rem($cmds-g-space-medium);
     padding-top: rem($cmds-g-space-medium);
 }
 
-.cmds-divider--spacing-large {
+.cmds-divider.cmds-divider--spacing-large {
     margin-bottom: rem($cmds-g-space-large);
     padding-top: rem($cmds-g-space-large);
 }
 
-.cmds-divider--spacing-x-large {
+.cmds-divider.cmds-divider--spacing-x-large {
     margin-bottom: rem($cmds-g-space-x-large);
     padding-top: rem($cmds-g-space-x-large);
 }
 
-.cmds-divider--spacing-xx-large {
+.cmds-divider.cmds-divider--spacing-xx-large {
     margin-bottom: rem($cmds-g-space-xx-large);
     padding-top: rem($cmds-g-space-xx-large);
 }

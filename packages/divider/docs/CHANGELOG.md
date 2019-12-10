@@ -1,3 +1,6 @@
+#### 3.1.0 (11 Dec 2019)
+* Add: Explicit `none` value for spacing property.
+
 #### 3.0.0 (4 Oct 2019)
 * Change: Update `spacing` values.
 
