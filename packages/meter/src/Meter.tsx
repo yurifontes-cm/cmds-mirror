@@ -30,7 +30,8 @@ class Meter extends PureComponent<MeterProps> {
     render() {
         const {color, length} = this.props;
 
-        const meterLength = (meterTotalLength * length) / 100 - meterTotalLength;
+        // Need `meterTotalLength * 2` at the end as the negative stroke-dashoffset is not working with Safari so force to make it positive.
+        const meterLength = (meterTotalLength * length) / 100 - meterTotalLength + meterTotalLength * 2;
         let meterDegree = 0;
 
         meterDegree = (length % 180) - meterMaxDegree;
