@@ -115,6 +115,7 @@ const App = () => (
                     return !component.isChildComponent;
                 })
                 .map((x, index) => {
+                    console.log(x);
                     return (
                         <Route
                             key={`route-${index}`}
