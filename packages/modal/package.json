@@ -1,6 +1,6 @@
 {
     "name": "@cmds/modal",
-    "version": "12.4.1",
+    "version": "12.4.4",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -32,21 +32,20 @@
     "private": false,
     "license": "ISC",
     "dependencies": {
-        "prop-types": "^15.6.1",
-        "react-focus-lock": "1.19.1",
-        "react-spring": "^8.0.27"
+        "prop-types": "^15.6.2",
+        "react-focus-lock": "1.19.1"
     },
     "devDependencies": {
         "@cm-utils/react-preview-app": "^3.3.8",
-        "@cmds/button": "^7.0.1",
-        "@cmds/choice": "^0.5.2",
-        "@cmds/css-internal": "^3.0.0",
-        "@cmds/input": "^4.0.1",
-        "cross-env": "^5.2.0"
+        "@cmds/button": "^9.2.0",
+        "@cmds/choice": "^2.0.6",
+        "@cmds/css-internal": "*",
+        "@cmds/input": "^9.1.1",
+        "cross-env": "^6.0.3"
     },
     "peerDependencies": {
-        "@cmds/button": ">=6.0.0",
-        "react": ">=16.0.0"
+        "@cmds/button": "^9.2.0",
+        "react": "^16.9.0"
     },
     "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

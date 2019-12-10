@@ -29,7 +29,7 @@ const babelParser = require('@babel/parser');
 
 // eslint-disable-next-line max-statements
 const packages = fs.readdirSync('..').map(key => {
-    console.log('Generating doc for:', key);
+    // console.log('Generating doc for:', key);
     // If not dir or if dir has no package.json, leave
     if (!fs.statSync(path.resolve('..', key)).isDirectory()) {
         return false;
@@ -80,7 +80,7 @@ const packages = fs.readdirSync('..').map(key => {
 
         const isChildComponent = !!src.child;
 
-        console.log('what is gen: ', gen);
+        // console.log('what is gen: ', gen);
 
 
         return Object.assign(gen, {

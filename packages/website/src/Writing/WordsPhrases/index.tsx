@@ -1,0 +1,1 @@
+export {WordsPhrases} from './WordsPhrases';

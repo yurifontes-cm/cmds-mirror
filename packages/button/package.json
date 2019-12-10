@@ -37,18 +37,18 @@
   "private": false,
   "license": "ISC",
   "peerDependencies": {
-    "@cmds/icon": ">=3.5.1",
-    "@cmds/spinner": ">=2.1.3",
-    "react": ">=16.0.0"
+    "@cmds/icon": "^7.2.1",
+    "@cmds/spinner": "^4.0.1",
+    "react": "^16.9.0"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.8",
-    "@cmds/icon": "^7.0.0",
-    "@cmds/spinner": "^3.0.1",
-    "cross-env": "^5.2.0"
+    "@cmds/icon": "^7.2.1",
+    "@cmds/spinner": "^4.0.1",
+    "cross-env": "^6.0.3"
   },
   "dependencies": {
-    "@cmds/css-internal": "^4.0.0",
+    "@cmds/css-internal": "*",
     "prop-types": "^15.6.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

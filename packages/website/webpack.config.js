@@ -31,7 +31,7 @@ module.exports = function(env = 'dev') {
             },
             hot: true,
             inline: true,
-            open: false,
+            open: true,
             watchContentBase: false,
             stats: {
                 assets: false,
@@ -52,7 +52,7 @@ module.exports = function(env = 'dev') {
             },
         },
         devtool: ifProd ? 'none' : 'cheap-source-map',
-        entry: ifProd ? './src/index.js' : ['react-hot-loader/patch', './src/index.js'],
+        entry: ifProd ? './src/index.tsx' : ['react-hot-loader/patch', './src/index.tsx'],
         mode: ifProd ? 'production' : 'development',
         output: {
             chunkFilename: '[name].bundle.js',
@@ -161,13 +161,6 @@ module.exports = function(env = 'dev') {
                             cacheName: 'cmds-images',
                         },
                     },
-                    // {
-                    //     handler: 'staleWhileRevalidate',
-                    //     urlPattern: /\.(?:js|css)$/,
-                    //     options: {
-                    //         cacheName: 'cmds-static-resources',
-                    //     },
-                    // },
                     {
                         handler: 'cacheFirst',
                         urlPattern: /vendors.+.js$/,

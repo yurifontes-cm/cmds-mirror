@@ -19,7 +19,7 @@ class StateContainer extends React.PureComponent<Props, State> {
     constructor(props: Props) {
         super(props);
         this.state = {
-            isActive: true
+            isActive: true,
         };
     }
 
@@ -157,7 +157,10 @@ const examples = [
                     <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
                     <OverflowMenuItem
                         isDestructiveAction={true}
-                        onClick={() => console.log('Delete!')}
+                        onClick={(event) => {
+                            // event!.preventDefault();
+                            console.log('Delete!');
+                        }}
                     >
                         Delete
                     </OverflowMenuItem>

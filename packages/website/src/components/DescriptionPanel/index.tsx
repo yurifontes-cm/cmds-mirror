@@ -1,0 +1,2 @@
+export {DescriptionPanel} from './DescriptionPanel';
+

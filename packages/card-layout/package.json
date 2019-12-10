@@ -1,0 +1,43 @@
+{
+  "name": "@cmds/card-layout",
+  "version": "0.2.0",
+  "description": "",
+  "main": "dist",
+  "module": "dist/esm/index.js",
+  "typings": "dist/index.d.ts",
+  "scripts": {
+    "define": "tsc",
+    "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+    "typescript:watch": "tsc --watch --noEmit",
+    "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "test:watch": "yarn run test -- --watch",
+    "prepublish": "cd ../.. && npm run prepub @cmds/card-layout",
+    "preview": "cd ../.. && npm run preview @cmds/card-layout react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
+    "start": "npm run preview"
+  },
+  "files": [
+    "dist"
+  ],
+  "cmds:status": "stable",
+  "category": "templates",
+  "cmds:component": "card-layout",
+  "cmds:menuname": "CardLayout",
+  "cmds:shortdesc": "A layout template to display a number of Card components.",
+  "webpack:entry": "src/index.ts",
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "private": false,
+  "license": "ISC",
+  "dependencies": {
+    "@cmds/css-internal": "*"
+  },
+  "devDependencies": {
+    "cross-env": "^6.0.3"
+  },
+  "peerDependencies": {
+    "react": "^16.9.0"
+  }
+}

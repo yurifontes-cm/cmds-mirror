@@ -1,0 +1,1 @@
+export {BrandsCompaniesProducts} from './BrandsCompaniesProducts';
