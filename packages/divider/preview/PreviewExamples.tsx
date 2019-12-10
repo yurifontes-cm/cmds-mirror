@@ -1,5 +1,24 @@
-import React, {Component} from 'react';
+import React, {useState} from 'react';
 import {Divider} from '../src';
+
+const toggleNoneDivider = () => {
+    const [isActive, setActive] = useState(true);
+
+    return (
+        <React.Fragment>
+            <p>Text before Divider</p>
+            <Divider spacing={isActive ? 'large' : 'none'} />
+            <p>Text after Divider</p>
+            <button
+                style={{backgroundColor: 'peachpuff', border: '1px solid #df9f66', borderRadius: '3px', marginTop: '2rem', padding: '0.5rem 1rem'}}
+                onClick={() => {
+                    setActive(!isActive);
+                }}>
+                Change Divider spacing
+            </button>
+        </React.Fragment>
+    );
+};
 
 const examples = [
     {
@@ -71,7 +90,12 @@ const examples = [
                 <Divider spacing="xx-large" />
             </div>
         )
-    }
+    },
+    {
+        category: 'Conditional',
+        name: 'Toggle Divider spacing none',
+        component: toggleNoneDivider,
+    },
 ];
 
 export {examples};
