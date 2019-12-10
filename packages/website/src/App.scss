@@ -92,6 +92,14 @@ blockquote {
     padding: rem($cmds-g-space-medium) rem($cmds-g-space-large);
 }
 
+dd {
+    margin-left: rem($cmds-g-space-small);
+}
+
+dd + dt {
+    margin-top: rem($cmds-g-space-small);
+}
+
 .c-docs-app {
     transition: margin 0.5s ease-in;
 }
@@ -492,7 +500,7 @@ blockquote {
     color: $cmds-g-color-red;
 }
 
-.c-component-status--under-review {
+.c-component-status--experimental {
     color: #ce7007;
 }
 
