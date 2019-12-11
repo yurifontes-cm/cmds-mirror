@@ -9,6 +9,7 @@ import {
     CloseCircleIcon,
     CloseIcon,
     DownloadIcon,
+    HorizontalArrowIcon,
     Icon,
     InfoIcon,
     OverflowIcon,
@@ -73,6 +74,12 @@ describe('Icon', () => {
 
     it('should render DownloadIcon', () => {
         const wrapper = mount(<DownloadIcon color="red" size="16" />);
+
+        expect(wrapper).toMatchSnapshot();
+    });
+
+    it('should render HorizontalArrowIcon', () => {
+        const wrapper = mount(<HorizontalArrowIcon color="red" size="16" />);
 
         expect(wrapper).toMatchSnapshot();
     });

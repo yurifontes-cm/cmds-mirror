@@ -32,18 +32,18 @@
   "license": "ISC",
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.8",
-    "@cmds/css-internal": "^3.0.0",
-    "@cmds/divider": "^2.0.1",
-    "@cmds/status-badge": "^2.2.0",
-    "@cmds/tooltip": "^3.0.1",
-    "cross-env": "^5.2.0",
+    "@cmds/css-internal": "*",
+    "@cmds/divider": "^3.0.0",
+    "@cmds/status-badge": "^4.0.1",
+    "@cmds/tooltip": "^4.0.0",
+    "cross-env": "^6.0.3",
     "prop-types": "^15.6.2"
   },
   "peerDependencies": {
-    "@cmds/divider": ">=1.0.0",
-    "@cmds/status-badge": ">=2.2.0",
-    "@cmds/tooltip": ">=2.2.1",
-    "react": ">=16.0.0"
+    "@cmds/divider": "^3.0.0",
+    "@cmds/status-badge": "^4.0.1",
+    "@cmds/tooltip": "^4.0.0",
+    "react": "^16.9.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

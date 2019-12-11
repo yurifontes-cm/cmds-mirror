@@ -1,5 +1,6 @@
 import React, {PureComponent} from 'react';
 import classNames from 'classnames';
+import {HotKeys} from 'react-hotkeys';
 import './OverflowMenuItem.scss';
 
 interface Props {
@@ -46,6 +47,14 @@ class OverflowMenuItem extends PureComponent<Props> {
         onClose();
     }
 
+    handleEnter = (event?: KeyboardEvent) => {
+        event!.preventDefault();
+        const {onClose = () => {}, href, onClick = () => {}} = this.props;
+
+        onClick(event as any);
+        onClose();
+    }
+
     render = () => {
         const {
             children,
@@ -70,15 +79,17 @@ class OverflowMenuItem extends PureComponent<Props> {
                 className={classList}
                 role="none"
             >
-                <Tag
-                    className={`cmds-overflow-menu__item-inner qa-${parentId}-item-${id}`}
-                    href={href && href !== '#' ? href : undefined}
-                    onClick={this.handleClick}
-                    role="menuitem"
-                    tabIndex={-1}
-                >
-                    {children}
-                </Tag>
+                <HotKeys keyMap={{ENTER: ['Enter']}} handlers={{ENTER: this.handleEnter}}>
+                    <Tag
+                        className={`cmds-overflow-menu__item-inner qa-${parentId}-item-${id}`}
+                        href={href && href !== '#' ? href : undefined}
+                        onClick={this.handleClick}
+                        role="menuitem"
+                        tabIndex={-1}
+                    >
+                        {children}
+                    </Tag>
+                </HotKeys>
             </li>
         );
     };

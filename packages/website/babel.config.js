@@ -2,7 +2,12 @@ const moduleResolverPlugin = [
     'module-resolver',
     {
         alias: {
-            '~components': './src/components'
+            '~components': './src/components',
+            '~writing': './src/Writing',
+            '~foundation': './src/Foundation',
+            '~examples': './src/ComponentExamples',
+            '~layout': './src/Layout',
+            '~overview': './src/Overview',
         }
     }
 ];
@@ -22,25 +27,18 @@ const config = {
                     '@babel/preset-env',
                     {
                         useBuiltIns: 'entry',
+                        corejs: 3,
                     }
                 ],
                 '@babel/preset-react'
             ],
             sourceMap: 'inline',
-            plugins: [moduleResolverPlugin, '@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'],
+            plugins: [moduleResolverPlugin, 
+                '@babel/plugin-proposal-class-properties', 
+                '@babel/plugin-proposal-object-rest-spread'
+            ],
             ignore: ['node_modules/(?!(@cm-utils/.+/.*?\\.js$))']
         },
-        legacy: {
-            presets: [
-                [
-                    'env',
-                    {
-                        modules: false,
-                        useBuiltIns: 'entry',
-                    }
-                ]
-            ]
-        }
     },
 
     presets: [
@@ -56,6 +54,7 @@ const config = {
             {
                 modules: false,
                 useBuiltIns: 'entry',
+                corejs: 3,
                 targets: {
                     browsers: ['ie 11', 'last 2 versions'],
                 }
@@ -64,7 +63,11 @@ const config = {
         '@babel/preset-react'
     ],
 
-    plugins: [moduleResolverPlugin, '@babel/plugin-proposal-class-properties', '@babel/plugin-proposal-object-rest-spread'],
+    plugins: [
+        moduleResolverPlugin, 
+        '@babel/plugin-proposal-class-properties', 
+        '@babel/plugin-proposal-object-rest-spread'
+    ],
 };
 
 module.exports = config;

@@ -1,0 +1,2 @@
+export {Capitalization} from './Capitalization';
+

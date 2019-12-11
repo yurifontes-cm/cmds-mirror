@@ -1,26 +1,26 @@
 {
-    "name": "@cmds/css-internal",
-    "version": "4.1.0",
-    "description": "",
-    "main": "index.js",
-    "scripts": {
-        "preview": "cd ../.. && npm run preview @cmds/css-internal react",
-        "start": "npm run preview",
-        "tagreset": "node ../../build/tagreset.js --tagversion",
-        "release": "cross-env-shell ../../node_modules/.bin/release-it"
-    },
-    "publishConfig": {
-        "access": "public",
-        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-    },
-    "author": {
-        "name": "Ryan Yu",
-        "url": "https://github.com/iamryanyu"
-    },
-    "private": false,
-    "license": "ISC",
-    "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
-    "devDependencies": {
-        "cross-env": "^5.2.0"
-    }
+  "name": "@cmds/css-internal",
+  "version": "4.1.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "preview": "cd ../.. && npm run preview @cmds/css-internal react",
+    "start": "npm run preview",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
+    "release": "cross-env-shell ../../node_modules/.bin/release-it"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "author": {
+    "name": "Ryan Yu",
+    "url": "https://github.com/iamryanyu"
+  },
+  "private": false,
+  "license": "ISC",
+  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
+  "devDependencies": {
+    "cross-env": "^6.0.3"
+  }
 }

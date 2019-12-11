@@ -10,6 +10,7 @@ import {
     CloseCircleIcon,
     CloseIcon,
     DownloadIcon,
+    HorizontalArrowIcon,
     InfoIcon,
     ListIcon,
     OverflowIcon,
@@ -706,6 +707,79 @@ const examples = [
                     <div style={sizeStyle}>16</div>
                     <div style={colorStyle}>
                         <CheckIcon size="16" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
+    {
+        name: 'Horizontal Arrow icon',
+        component: () => (
+            <div>
+                <h3>direction left (default)</h3>
+                <div style={iconContainerStyle}>
+                    <div>
+                        <div style={sizeStyle}>8</div>
+                        <div>
+                            <HorizontalArrowIcon size="8" />
+                        </div>
+                    </div>
+                    <div>
+                        <div style={sizeStyle}>16</div>
+                        <div>
+                            <HorizontalArrowIcon size="16" />
+                        </div>
+                    </div>
+                    <div>
+                        <div style={sizeStyle}>24</div>
+                        <div>
+                            <HorizontalArrowIcon size="24" />
+                        </div>
+                    </div>
+                    <div>
+                        <div style={sizeStyle}>32</div>
+                        <div>
+                            <HorizontalArrowIcon size="32" />
+                        </div>
+                    </div>
+                    <div>
+                        <div style={sizeStyle}>64</div>
+                        <div>
+                            <HorizontalArrowIcon size="64" />
+                        </div>
+                    </div>
+                </div>
+                <h3>direction right</h3>
+                <div style={iconContainerStyle}>
+                    <div>
+                        <div style={sizeStyle}>8</div>
+                        <div>
+                            <HorizontalArrowIcon direction="right" size="8" />
+                        </div>
+                    </div>
+                    <div>
+                        <div style={sizeStyle}>16</div>
+                        <div>
+                            <HorizontalArrowIcon direction="right" size="16" />
+                        </div>
+                    </div>
+                    <div>
+                        <div style={sizeStyle}>24</div>
+                        <div>
+                            <HorizontalArrowIcon direction="right" size="24" />
+                        </div>
+                    </div>
+                    <div>
+                        <div style={sizeStyle}>32</div>
+                        <div>
+                            <HorizontalArrowIcon direction="right" size="32" />
+                        </div>
+                    </div>
+                    <div>
+                        <div style={sizeStyle}>64</div>
+                        <div>
+                            <HorizontalArrowIcon direction="right" size="64" />
+                        </div>
                     </div>
                 </div>
             </div>

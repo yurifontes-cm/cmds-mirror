@@ -1,55 +1,54 @@
 {
-    "name": "@cmds/overflow-menu",
-    "version": "3.3.4",
-    "description": "",
-    "main": "dist",
-    "module": "dist/esm/index.js",
-    "typings": "dist/index.d.ts",
-    "scripts": {
-        "define": "tsc",
-        "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
-        "typescript:watch": "tsc --watch --noEmit",
-        "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublish": "cd ../.. && npm run prepub @cmds/overflow-menu",
-        "preview": "cd ../.. && npm run preview @cmds/overflow-menu react",
-        "tagreset": "node ../../build/tagreset.js --tagversion",
-        "start": "npm run preview"
-    },
-    "files": [
-        "dist"
-    ],
-    "category": "overlays",
-    "cmds:qahook": "qa-overflow-menu-${id}",
-    "cmds:status": "stable",
-    "cmds:component": "overflow-menu",
-    "cmds:menuname": "OverflowMenu",
-    "cmds:shortdesc": "An Overflow menu is a transient menu that appears above other content, and provides the user with available actions. It can be dismissed by interacting outside of the menu.",
-    "cmds:imports": "OverflowMenu, OverflowMenuItem",
-    "cmds:childcomponents": [
-        "overflow-menu-item"
-    ],
-    "webpack:entry": "src/index.ts",
-    "publishConfig": {
-        "access": "public",
-        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-    },
-    "private": false,
-    "license": "ISC",
-    "dependencies": {
-        "@cm-utils/react-preview-app": "^3.3.8",
-        "@cmds/button": "^7.2.3",
-        "@cmds/css-internal": "*",
-        "@cmds/icon": "^5.2.0",
-        "es7-object-polyfill": "^1.0.1",
-        "react-focus-lock": "^2.2.1",
-        "react-hotkeys": "^2.0.0"
-    },
-    "devDependencies": {
-        "cross-env": "^5.2.0"
-    },
-    "peerDependencies": {
-        "@cmds/button": ">=7.2.3",
-        "@cmds/icon": ">=5.2.0",
-        "react": ">=16.0.0"
-    }
+  "name": "@cmds/overflow-menu",
+  "version": "3.3.6",
+  "description": "",
+  "main": "dist",
+  "module": "dist/esm/index.js",
+  "typings": "dist/index.d.ts",
+  "scripts": {
+    "define": "tsc",
+    "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+    "typescript:watch": "tsc --watch --noEmit",
+    "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "prepublish": "cd ../.. && npm run prepub @cmds/overflow-menu",
+    "preview": "cd ../.. && npm run preview @cmds/overflow-menu react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
+    "start": "npm run preview"
+  },
+  "files": [
+    "dist"
+  ],
+  "category": "overlays",
+  "cmds:qahook": "qa-overflow-menu-${id}",
+  "cmds:status": "stable",
+  "cmds:component": "overflow-menu",
+  "cmds:menuname": "OverflowMenu",
+  "cmds:shortdesc": "An Overflow menu is a transient menu that appears above other content, and provides the user with available actions. It can be dismissed by interacting outside of the menu.",
+  "cmds:imports": "OverflowMenu, OverflowMenuItem",
+  "cmds:childcomponents": [
+    "overflow-menu-item"
+  ],
+  "webpack:entry": "src/index.ts",
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "private": false,
+  "license": "ISC",
+  "dependencies": {
+    "@cm-utils/react-preview-app": "^3.3.8",
+    "@cmds/button": "^9.2.0",
+    "@cmds/css-internal": "*",
+    "@cmds/icon": "^7.2.1",
+    "es7-object-polyfill": "^1.0.1",
+    "react-hotkeys": "^2.0.0"
+  },
+  "devDependencies": {
+    "cross-env": "^6.0.3"
+  },
+  "peerDependencies": {
+    "@cmds/button": "^9.2.0",
+    "@cmds/icon": "^7.2.1",
+    "react": "^16.9.0"
+  }
 }

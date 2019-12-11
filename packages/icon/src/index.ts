@@ -7,6 +7,7 @@ export {CheckIcon} from './CheckIcon';
 export {CloseCircleIcon} from './CloseCircleIcon';
 export {CloseIcon} from './CloseIcon';
 export {DownloadIcon} from './DownloadIcon';
+export {HorizontalArrowIcon} from './HorizontalArrowIcon';
 export {Icon} from './Icon';
 export {InfoIcon} from './InfoIcon';
 export {ListIcon} from './ListIcon';

@@ -32,6 +32,7 @@
 @import '@cmds/choice/dist/component.css';
 @import '@cmds/codeblock/dist/component.css';
 @import '@cmds/colorpicker/dist/component.css';
+@import '@cmds/card-layout/dist/component.css';
 /* autoprefixer: off */
 @import '@cmds/card/dist/component.css';
 /* autoprefixer: on */
@@ -260,6 +261,11 @@ blockquote {
 .doc-h2 {
     font-size: rem(32);
     margin: rem(40) 0 rem(20);
+}
+
+.doc-h2--enlarged {
+    font-size: rem(48);
+    font-weight: 700;
 }
 
 .doc-h3 {
