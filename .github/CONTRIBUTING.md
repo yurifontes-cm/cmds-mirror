@@ -24,7 +24,7 @@ We determine how urgent the change is - we have a system for approaching this. W
 
 - Step 6. Execution. We/you do the code thing.
 
-- Step 7. Review. The team takes  into account previous discussions and we ensure  the relevant parties (design if applicable) are aware of the work/ have seen it / have reviewed it. HTML/CSS crew and Javascript crew need to have reviewed it. 
+- Step 7. Pull request & review. The team takes into account previous discussions and we ensure  the relevant parties (design if applicable) are aware of the work/ have seen it / have reviewed it. HTML/CSS crew and Javascript crew need to have reviewed it. It's important here that your pull request name is searchable for us and since we don't use Jira it should match in name to its corresponding git issue.
 
 - Step 8. Merge and publish
 The code gets merged, we publish a version based on the agreed upon versioning.
