@@ -1,6 +1,6 @@
 {
     "name": "@cmds/meter",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -16,10 +16,11 @@
         "tagreset": "node ../../build/tagreset.js --tagversion",
         "start": "npm run preview"
     },
-    "category": "data-visualization",
-    "files": ["dist"],
-    "cmds:status": "stable", 
     "category": "structure",
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "stable",
     "cmds:component": "meter",
     "cmds:menuname": "Meter",
     "cmds:shortdesc": "A short description goes here",
