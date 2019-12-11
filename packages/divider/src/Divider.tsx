@@ -17,7 +17,16 @@ class Divider extends PureComponent<Props> {
         /**
          * Specifies amount of spacing above and below the divider.
          */
-        spacing: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'large', 'x-large', 'xx-large', 'none']),
+        spacing: PropTypes.oneOf([
+            'tiny',
+            'small',
+            'base',
+            'medium',
+            'large',
+            'x-large',
+            'xx-large',
+            'none',
+        ]),
     };
 
     static defaultProps = {

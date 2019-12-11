@@ -1,3 +1,6 @@
+#### 3.0.1 (11 Dec 2019)
+* Fix: rem function for margin value.
+
 #### 3.0.0 (28 Oct 2019)
 
 * Change: remove className prop
