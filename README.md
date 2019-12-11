@@ -82,3 +82,8 @@ describe('Button component', () => {
     });
 });
 ```
+#### Running tests as you change code
+Jest will run tests against only code that you change.
+```
+yarn run test:watch
+```
