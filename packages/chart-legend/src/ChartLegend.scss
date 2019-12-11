@@ -21,11 +21,11 @@
 
     &::before {
         background-color: $cmds-g-color-blue-100;
-        border-radius: rem(3);
+        border-radius: rem($cmds-g-border-radius-small);
         content: '';
         display: block;
         height: rem($cmds-g-spacing-small);
-        margin-right: rem($cmds-g-spacing-x-small - 2);
+        margin-right: rem(6);
         width: rem($cmds-g-spacing-small);
     }
 
