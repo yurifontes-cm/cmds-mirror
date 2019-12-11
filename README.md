@@ -31,7 +31,7 @@ Fire up the preview app
 ```
 yarn start
 ```
-![](https://git.campmon.com/raw/CMDS/cmds/master/documentation/preview-app-example.png?token=AAAAbRQlLpoVK3ML1fnvb9i3_n8h5cBEks5d-rENwA%3D%3D)
+![Preview app](https://git.campmon.com/raw/CMDS/cmds/master/documentation/preview-app-example.png?token=AAAAbRQlLpoVK3ML1fnvb9i3_n8h5cBEks5d-rENwA%3D%3D)
 This app exists so that you can document and verify different permutations of a component, and share those same documented permutations to your tests.
 
 To create previews we go into 
@@ -87,6 +87,7 @@ Jest will run tests against only code that you change.
 ```
 yarn run test:watch
 ```
+![Jest test](https://git.campmon.com/CMDS/cmds/blob/master/documentation/jesttest.png)
 
 ### Checking types
 Check if typescript is happy. This is the command it also uses in the build to generate the typescript definition file.
