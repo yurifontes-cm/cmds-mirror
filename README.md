@@ -55,7 +55,12 @@ const examples = [
         category: 'Loading', // menu category
         component: isLoadingSecondary // component
   },
- ];
-
+];
+```
+Now our preview might need access to some CSS that we don't necessarily want to publish with the component, so editing `Preview.css` will allow us to do anything we need for our visual setup
+```scss
+@import '@cmds/css-global/dist/cmds.css';
+@import '@cmds/icon/dist/component.css';
+@import '@cmds/spinner/dist/component.css';
 ```
 
