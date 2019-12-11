@@ -1,3 +1,5 @@
-#### 0.2.0
+## [0.3.0] - 2019-12-11
 
--   🎉 Initial Release
+### 🚀 Initial Launch
+
+-   #848 Complete Steps component (@ryany)
