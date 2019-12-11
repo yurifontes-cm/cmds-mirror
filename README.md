@@ -89,7 +89,7 @@ yarn run test:watch
 ```
 
 ### Checking types
-Check if typescript is happy.
+Check if typescript is happy. This is the command it also uses in the build to generate the typescript definition file.
 ```
 yarn run define
 ```
@@ -107,6 +107,6 @@ As a general rule a new component must:
 
 We have a tool for scaffolding out new components which provides a prompt
 ```
-yarn run generate
+yarn run create
 ```
 This will scaffold out all the necessary files to get started with a new component.
