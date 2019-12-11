@@ -1,6 +1,6 @@
 # CMDS - Component library
 
-## Prereq
+## Prerequisite
  * Install [node/npm](https://nodejs.org/en/)
  * Install [yarn](https://yarnpkg.com/lang/en/)
 
@@ -127,5 +127,24 @@ When a component must come with dependencies, we want to de-duplicate as much as
 - Ensure that those are added as dependencies in your module
 - Install the dependency to the root of the project to ensure `lerna boostrap` can do its thing.
 - Check the [Javascript crew libraries](https://git.campmon.com/crews/javascript/blob/master/libraries.md) page to ensure it's one of those
+
+### Merge & Review
+Some pointers on merge and review.
+- You've linted and tested the typescript definition.
+- Your changelog change is ready.
+- Your code has had all the appropriate testing required.
+- Before merge we sometimes encourage publishing an alpha version, to do that you publish an @next release.
+
+### Publishing
+Prerequisite
+ * Install [np](https://github.com/sindresorhus/np) version 2.17.0 - We use this version due to later versions not working with nexus/our network.
+* Have setup with the correct permissions in `npmconfig` - look on secret server.
+
+
+
+
+ 
+
+
 
 
