@@ -25,7 +25,7 @@ class Divider extends PureComponent<Props> {
             'large',
             'x-large',
             'xx-large',
-            'none'
+            'none',
         ]),
     };
 
