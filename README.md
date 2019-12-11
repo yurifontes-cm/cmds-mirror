@@ -1,6 +1,6 @@
 # CMDS - Component library
 
-## Prereq
+## Prerequisite
  * Install [node/npm](https://nodejs.org/en/)
  * Install [yarn](https://yarnpkg.com/lang/en/)
 
@@ -89,7 +89,7 @@ yarn run test:watch
 ```
 
 ### Checking types
-Check if typescript is happy.
+Check if typescript is happy. This is the command it also uses in the build to generate the typescript definition file.
 ```
 yarn run define
 ```
@@ -107,6 +107,58 @@ As a general rule a new component must:
 
 We have a tool for scaffolding out new components which provides a prompt
 ```
-yarn run generate
+yarn run create
 ```
 This will scaffold out all the necessary files to get started with a new component.
+Includes:
+- babel config
+- typescript config
+- a simple test
+- component structure
+- component css file
+- changelog
+- package.json setup
+- preview app setup
+
+#### Adding dependencies to a component
+When a component must come with dependencies, we want to de-duplicate as much as possible for two reasons, one is for performance the otehr is with CSS - having 2 different versions of the same CSS file is non-optimal because you might get the version you don't want.
+
+- Ensure that dependencies used are added to our `webpack externals` found in `build/base.js`
+- Ensure that those are added as dependencies in your module
+- Install the dependency to the root of the project to ensure `lerna boostrap` can do its thing.
+- Check the [Javascript crew libraries](https://git.campmon.com/crews/javascript/blob/master/libraries.md) page to ensure it's one of those
+
+### Merge & Review
+Some pointers on merge and review.
+- You've linted and tested the typescript definition.
+- Your changelog change is ready.
+- Your code has had all the appropriate testing required.
+- Before merge we sometimes encourage publishing an alpha version, to do that you publish an @next release.
+
+### Publishing
+Prerequisite
+ * Install [np](https://github.com/sindresorhus/np) version 2.17.0 - We use this version due to later versions not working with nexus/our network.
+* Have setup with the correct permissions in `npmconfig` - look on secret server.
+
+### Performing the publish
+We can assume you've already had the discussion around the nature of the change, we follow semantic versioning which can be broken down to Breaking (API Change/Deletion), Minor (non-required addition, feature add on), Fix (something was expected to work this way in this version but didn't, so we're fixing it).
+
+
+#### Troubleshooting
+Since we switched to yarn we've had the unforunate side effect of `np` not correctly pushing tags to git, so instead of individual tags, it pushes a global version which sometimes you'll encounter a `version already exists`
+We've added a script to handle this scenario
+```
+yarn run tagreset [versionnumber]
+```
+This will clean up and allow you to publish, there are no nasty side effects to this, other than the fact that git releases don't look great, but since we don't really care about the git releases at this time, this is acceptable.
+Changelog
+
+
+
+
+
+ 
+
+
+
+
