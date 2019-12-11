@@ -57,7 +57,7 @@ const examples = [
   },
 ];
 ```
-Now our preview might need access to some CSS that we don't necessarily want to publish with the component, so editing `Preview.css` will allow us to do anything we need for our visual setup
+Now our preview might need access to some CSS that we don't necessarily want to publish with the component, so editing `Preview.css` will allow us to do anything we need for our visual setup. Such as some other component CSS files:
 ```scss
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
