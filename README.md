@@ -110,3 +110,13 @@ We have a tool for scaffolding out new components which provides a prompt
 yarn run create
 ```
 This will scaffold out all the necessary files to get started with a new component.
+Includes:
+- babel config
+- typescript config
+- a simple test
+- component structure
+- component css file
+- changelog
+- package.json setup
+- preview app setup
+
