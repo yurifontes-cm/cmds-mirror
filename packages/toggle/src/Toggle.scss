@@ -22,8 +22,12 @@
  * The Toggle “checkbox”.
  */
 
-.cmds-toggle__box.cmds-toggle__box--left-margin {
+.cmds-toggle__box {
     margin-left: rem(10);
+}
+
+.cmds-g-visuallyhidden + .cmds-toggle__box {
+    margin-left: 0;
 }
 
 .cmds-toggle__label {
