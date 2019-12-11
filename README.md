@@ -34,5 +34,5 @@ yarn start
 
 This app exists so that you can document and verify different permutations of a component, and share those same documented permutations to your tests.
 
-![Preview app](/CMDS/cmds/blob/master/documentation/preview-app-example.png
+![Previewapp](/CMDS/cmds/blob/master/documentation/preview-app-example.png
 
