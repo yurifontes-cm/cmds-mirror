@@ -8,7 +8,7 @@ interface Props {
 }
 
 interface SpacingDictionary {
-    [key: string]: string
+    [key: string]: string;
 }
 // need to make typescript understand a default prop
 
@@ -31,7 +31,7 @@ class Divider extends PureComponent<Props> {
 
     static defaultProps = {
         spacing: 'none',
-    }
+    };
 
     render() {
         const {spacing} = this.props;
@@ -44,7 +44,7 @@ class Divider extends PureComponent<Props> {
             large: 'large',
             'x-large': 'x-large',
             'xx-large': 'xx-large',
-            'none': 'none',
+            none: 'none',
         };
 
         const spacingType = spacingTypes[spacing];
@@ -54,9 +54,7 @@ class Divider extends PureComponent<Props> {
             [`cmds-divider--spacing-${spacingType}`]: spacingType,
         });
 
-        return (
-            <div className={classList} />
-        );
+        return <div className={classList} />;
     }
 }
 
