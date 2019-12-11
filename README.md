@@ -34,5 +34,28 @@ yarn start
 
 This app exists so that you can document and verify different permutations of a component, and share those same documented permutations to your tests.
 
-![Previewapp](/CMDS/cmds/blob/master/documentation/preview-app-example.png
+To create previews we go into 
+```/packages/button/previews/PreviewExamples.tsx```
+
+We might make a preview for a loading secondary button
+
+```tsx
+export const isLoadingSecondary = () => (
+    <Button id="secondaryLoading" appearance="secondary" isLoading={true}>
+        Hello Button
+    </Button>
+);
+```
+We'd then add it to the examples array.
+
+```tsx
+const examples = [
+ {
+        name: 'Loading secondary', // name in the menu
+        category: 'Loading', // menu category
+        component: isLoadingSecondary // component
+  },
+ ];
+
+```
 
