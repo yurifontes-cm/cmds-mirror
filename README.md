@@ -140,6 +140,20 @@ Prerequisite
  * Install [np](https://github.com/sindresorhus/np) version 2.17.0 - We use this version due to later versions not working with nexus/our network.
 * Have setup with the correct permissions in `npmconfig` - look on secret server.
 
+### Performing the publish
+We can assume you've already had the discussion around the nature of the change, we follow semantic versioning which can be broken down to Breaking (API Change/Deletion), Minor (non-required addition, feature add on), Fix (something was expected to work this way in this version but didn't, so we're fixing it).
+
+
+#### Troubleshooting
+Since we switched to yarn we've had the unforunate side effect of `np` not correctly pushing tags to git, so instead of individual tags, it pushes a global version which sometimes you'll encounter a `version already exists`
+We've added a script to handle this scenario
+```
+yarn run tagreset [versionnumber]
+```
+This will clean up and allow you to publish, there are no nasty side effects to this, other than the fact that git releases don't look great, but since we don't really care about the git releases at this time, this is acceptable.
+Changelog
+
+
 
 
 
