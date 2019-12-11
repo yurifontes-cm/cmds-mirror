@@ -9,7 +9,6 @@ import {focusFirstElement, focusLastElement, focusNextElementInList, focusPrevio
 
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { allSettled } from 'q';
 
 type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle' | 'right-middle' | 'top-center' | 'top-left' | 'top-right';
 
@@ -206,7 +205,16 @@ class OverflowMenu extends PureComponent<Props, State> {
         domClickOutside(id ? [`#${prependedId}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'], this.closeMenu)(e);
     };
 
+    closeWithoutFocus = () => {
+        this.setState(() => {
+            return {
+                isActive: false,
+            }
+        });
+    }
+
     closeMenu = (): void => {
+
         this.setState(() => {
             return {
                 isActive: false,
@@ -381,37 +389,39 @@ class OverflowMenu extends PureComponent<Props, State> {
                 </HotKeys>
 
                 {isActive && (
-                    <HotKeys
-                        handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}} keyMap={{
-                        CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
-                        DOWN: ['ArrowDown'],
-                        SPACE: ['Space'],
-                        SELECT: ['Enter'],
-                        UP: ['ArrowUp'],
-                        LAST: ['End'],
-                        FIRST: ['Home'],
-                        SEEK: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'],
-                    }}>
-                        <div
-                            ref={this.overflowMenu} className="cmds-overflow-menu__inner"
-                            style={{
-                                ...overflowMenuOffsetStyle,
-                                ...getMenuCollisionStyles(collisions),
-                            }}>
-                            <ul
-                                aria-labelledby={prependedId}
-                                className="cmds-overflow-menu__box"
-                                role="menu"
-                            >
-                                {React.Children.toArray(children).map((overflowItem: any, index: number) => {
-                                    return React.cloneElement(overflowItem, {
-                                        onClose: this.closeMenu,
-                                        parentId: prependId(id),
-                                    });
-                                })}
-                            </ul>
-                        </div>
-                    </HotKeys>
+                    <GlobalHotKeys handlers={{CLOSE: this.closeWithoutFocus}} keyMap={{CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab']}}>
+                        <HotKeys
+                            handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}} keyMap={{
+                            CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
+                            DOWN: ['ArrowDown'],
+                            SPACE: ['Space'],
+                            SELECT: ['Enter'],
+                            UP: ['ArrowUp'],
+                            LAST: ['End'],
+                            FIRST: ['Home'],
+                            SEEK: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'],
+                        }}>
+                            <div
+                                ref={this.overflowMenu} className="cmds-overflow-menu__inner"
+                                style={{
+                                    ...overflowMenuOffsetStyle,
+                                    ...getMenuCollisionStyles(collisions),
+                                }}>
+                                <ul
+                                    aria-labelledby={prependedId}
+                                    className="cmds-overflow-menu__box"
+                                    role="menu"
+                                >
+                                    {React.Children.toArray(children).map((overflowItem: any, index: number) => {
+                                        return React.cloneElement(overflowItem, {
+                                            onClose: this.closeMenu,
+                                            parentId: prependId(id),
+                                        });
+                                    })}
+                                </ul>
+                            </div>
+                        </HotKeys>
+                        </GlobalHotKeys>
                 )}
             </div>
         );
