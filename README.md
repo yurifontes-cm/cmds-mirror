@@ -87,3 +87,9 @@ Jest will run tests against only code that you change.
 ```
 yarn run test:watch
 ```
+
+### Checking types
+Check if typescript is happy.
+```
+yarn run define
+```
