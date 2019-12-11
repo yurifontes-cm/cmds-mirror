@@ -5,10 +5,10 @@ import './Meter.scss';
 
 interface MeterProps {
     color: string;
-    length: number;
+    value: number;
 }
 
-const meterTotalLength = 65;
+const meterTotalValue = 65;
 const meterMaxDegree = 50;
 
 /**
@@ -19,26 +19,26 @@ class Meter extends PureComponent<MeterProps> {
         /** Color of the gauge */
         color: PropTypes.string,
         /** Ranged between 0 and 100  */
-        length: PropTypes.number,
+        value: PropTypes.number,
     };
 
     static defaultProps = {
         color: '#dcbd56',
-        length: 50,
+        value: 50,
     };
 
     render() {
-        const {color, length} = this.props;
+        const {color, value} = this.props;
 
-        // Need `meterTotalLength * 2` at the end as the negative stroke-dashoffset is not working with Safari so force to make it positive.
-        const meterLength = (meterTotalLength * length) / 100 - meterTotalLength + meterTotalLength * 2;
+        // Need `meterTotalValue * 2` at the end as the negative stroke-dashoffset is not working with Safari so force to make it positive.
+        const meterValue = (meterTotalValue * value) / 100 - meterTotalValue + meterTotalValue * 2;
         let meterDegree = 0;
 
-        meterDegree = (length % 180) - meterMaxDegree;
+        meterDegree = (value % 180) - meterMaxDegree;
 
         return (
             <div className="c-meter">
-                <MeterGauge color={color} length={meterLength} />
+                <MeterGauge color={color} value={meterValue} />
                 <MeterIndicator degree={meterDegree} />
             </div>
         );

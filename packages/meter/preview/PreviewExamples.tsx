@@ -1,14 +1,13 @@
 import React, {useState} from 'react';
 import {Button} from '@cmds/button';
 import {Meter} from '../src';
-import '@cmds/button/dist/component.css';
 
 const MyWorkingComponent = () => {
-    const [meterLength, setMeterLength] = useState(50);
+    const [meterValue, setMeterValue] = useState(50);
     const [meterColor, setMeterColor] = useState('#dcbd56');
 
-    const handleClick = (length, color) => {
-        setMeterLength(length);
+    const handleClick = (value, color) => {
+        setMeterValue(value);
         setMeterColor(color);
     };
 
@@ -40,7 +39,7 @@ const MyWorkingComponent = () => {
                     100
                 </Button>
             </div>
-            <Meter length={meterLength} color={meterColor} />
+            <Meter value={meterValue} color={meterColor} />
         </div>
     );
 };

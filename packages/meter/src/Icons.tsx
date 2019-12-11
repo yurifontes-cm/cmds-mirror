@@ -2,17 +2,17 @@ import React from 'react';
 
 interface MeterGaugeProps {
     color: string;
-    length: number;
+    value: number;
 }
 
 interface MeterIndicatorProps {
     degree: number;
 }
 
-export const MeterGauge = ({color, length}: MeterGaugeProps) => {
+export const MeterGauge = ({color, value}: MeterGaugeProps) => {
     const gaugeStyles = {
         stroke: color,
-        strokeDashoffset: length,
+        strokeDashoffset: value,
     };
 
     return (
