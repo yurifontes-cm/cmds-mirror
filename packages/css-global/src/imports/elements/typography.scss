@@ -2,7 +2,6 @@
    TYPOGRAPHY (CORE)
    ========================================================================= */
 
-
 /* Root element
    ========================================================================= */
 
@@ -58,30 +57,24 @@ html {
 /* Titles
    ========================================================================= */
 .cmds-title--x-large {
-    color: $cmds-g-color-almost-black;
     font-size: rem($cmds-g-font-size--3x-large);
     font-weight: $cmds-g-font-weight--medium;
     letter-spacing: rem(-0.25);
     line-height: 1.19;
-    margin: rem(16) 0;
 }
 
 .cmds-title--large {
-    color: $cmds-g-color-almost-black;
     font-size: rem($cmds-g-font-size--2x-large);
     font-weight: $cmds-g-font-weight--medium;
     letter-spacing: rem(-0.28);
     line-height: 1.16;
-    margin: rem(16) 0;
 }
 
 .cmds-title {
-    color: $cmds-g-color-almost-black;
     font-size: rem($cmds-g-font-size--x-large);
     font-weight: $cmds-g-font-weight--medium;
     letter-spacing: rem(-0.25);
     line-height: 1.42;
-    margin: rem(8) 0;
 }
 
 /* Legacy: Headings

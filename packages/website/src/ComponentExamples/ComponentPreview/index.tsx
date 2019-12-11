@@ -1,7 +1,10 @@
+import {ActivityGaugePreview} from './ActivityGaugePreview';
 import {BannerPreview} from './BannerPreview';
+import {BarChartPreview} from './BarChartPreview';
 import {BoxPreview} from './BoxPreview';
 import {ButtonPreview} from './ButtonPreview';
 import {CardPreview} from './CardPreview';
+import {ChartLegendPreview} from './ChartLegendPreview';
 import {ChoicePreview} from './ChoicePreview';
 import {CodeblockPreview} from './CodeblockPreview';
 import {ColorpickerPreview} from './ColorpickerPreview';
@@ -13,6 +16,8 @@ import {ProgressPreview} from './ProgressPreview';
 import {SelectPreview} from './SelectPreview';
 import {SkeletonLoaderPreview} from './SkeletonLoaderPreview';
 import {SpinnerPreview} from './SpinnerPreview';
+import {StatisticPreview} from './StatisticPreview';
+import {StatusBadgePreview} from './StatusBadgePreview';
 import {StepsPreview} from './StepsPreview';
 import {TablePreview} from './TablePreview';
 import {TabsPreview} from './TabsPreview';
@@ -23,10 +28,13 @@ import {TooltipPreview} from './TooltipPreview';
 import {TypeaheadPreview} from './TypeaheadPreview';
 
 export const componentPreviewRegister = {
+    ActivityGauge: ActivityGaugePreview,
     Banner: BannerPreview,
+    BarChart: BarChartPreview,
     Box: BoxPreview,
     Button: ButtonPreview,
     Card: CardPreview,
+    ChartLegend: ChartLegendPreview,
     Choice: ChoicePreview,
     Codeblock: CodeblockPreview,
     Colorpicker: ColorpickerPreview,
@@ -38,6 +46,8 @@ export const componentPreviewRegister = {
     Select: SelectPreview,
     SkeletonLoader: SkeletonLoaderPreview,
     Spinner: SpinnerPreview,
+    Statistic: StatisticPreview,
+    StatusBadge: StatusBadgePreview,
     Steps: StepsPreview,
     Table: TablePreview,
     Tabs: TabsPreview,

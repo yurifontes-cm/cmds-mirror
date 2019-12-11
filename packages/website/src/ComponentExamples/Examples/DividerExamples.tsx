@@ -10,8 +10,15 @@ const DividerExamples = () => (
             <Divider spacing="base" />
             Above this is a divider.
         </Spacing>
+        <Spacing insideVerticalSize="base">
+            Below this is a divider with no spacing.
+            <Divider spacing="none" />
+            Above this is a divider.
+        </Spacing>
         <Codeblock>
-{`<Divider />`}
+{`<Divider spacing="base" />
+
+<Divider spacing="none" />`}
         </Codeblock>
     </React.Fragment>
 );
