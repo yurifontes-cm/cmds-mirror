@@ -8,15 +8,16 @@ const StatusBadgePreview = () => (
             id="neutral"
         />
         <StatusBadge
+            badgeValue={2}
             id="negative-growth"
             result="growth"
             status="negative"
         />
         <StatusBadge
             badgeValue={8.6}
-            id="negative-reduction-value"
+            id="positive-reduction-value"
             result="reduction"
-            status="negative"
+            status="positive"
         />
     </div>
 );

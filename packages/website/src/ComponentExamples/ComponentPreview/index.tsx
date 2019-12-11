@@ -47,7 +47,7 @@ export const componentPreviewRegister = {
     SkeletonLoader: SkeletonLoaderPreview,
     Spinner: SpinnerPreview,
     Statistic: StatisticPreview,
-    StatusBadgePreview: StatusBadgePreview,
+    StatusBadge: StatusBadgePreview,
     Steps: StepsPreview,
     Table: TablePreview,
     Tabs: TabsPreview,
