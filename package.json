@@ -11,7 +11,7 @@
     "prepublishpackage": "cross-env-shell ./scripts/prepublish.sh",
     "preview": "cross-env-shell ./scripts/preview.sh",
     "prepub:css": "cross-env-shell ./scripts/prepubcss.sh",
-    "generate": "node ./scripts/generate.js",
+    "create": "node ./scripts/generate.js",
     "help": "node ./scripts/help.js",
     "lint": "eslint --ext .jsx,.js,.ts,.tsx packages/ --quiet",
     "lint:watch": "npm run lint -- --watch",
