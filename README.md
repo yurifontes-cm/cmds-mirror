@@ -120,3 +120,12 @@ Includes:
 - package.json setup
 - preview app setup
 
+#### Adding dependencies to a component
+When a component must come with dependencies, we want to de-duplicate as much as possible for two reasons, one is for performance the otehr is with CSS - having 2 different versions of the same CSS file is non-optimal because you might get the version you don't want.
+
+- Ensure that dependencies used are added to our `webpack externals` found in `build/base.js`
+- Ensure that those are added as dependencies in your module
+- Install the dependency to the root of the project to ensure `lerna boostrap` can do its thing.
+- Check the [Javascript crew libraries](https://git.campmon.com/crews/javascript/blob/master/libraries.md) page to ensure it's one of those
+
+
