@@ -93,3 +93,20 @@ Check if typescript is happy.
 ```
 yarn run define
 ```
+
+## Creating new components from scratch
+
+Adoption of a new component into the library is not taken lightly, ensure that the team is aware of this and has agreed we are actually adding this to the library.
+
+As a general rule a new component must:
+- Have the majority of its use cases known
+- Clearly have a need in multiple places
+- Be very well fleshed out, and not be in a state of flux and indecision
+- Have a solid user interface component
+- Not be coupled to implementations (request logic, timeouts etc)
+
+We have a tool for scaffolding out new components which provides a prompt
+```
+yarn run generate
+```
+This will scaffold out all the necessary files to get started with a new component.
