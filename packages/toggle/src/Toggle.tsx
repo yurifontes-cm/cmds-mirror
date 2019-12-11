@@ -61,7 +61,13 @@ class Toggle extends PureComponent<Props> {
                             )}>
                             {label}
                         </legend>
-                        <div className="cmds-toggle__box">
+                        <div
+                            className={classNames(
+                            {
+                                'cmds-toggle__box--left-margin': !hideLabel,
+                            },
+                            'cmds-toggle__box'
+                        )}>
                             <input
                                 aria-label={checked ? inputStates.On : inputStates.Off}
                                 className={classNames({

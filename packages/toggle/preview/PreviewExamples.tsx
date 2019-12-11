@@ -106,7 +106,24 @@ const examples = [
                 label="Journey"
             />
             </div>
-        
+
+            ),
+    },
+    {
+        name: 'Toggle with hidden label',
+        component: () => (
+            <div style={{maxWidth: '100px'}}>
+            <Toggle
+                hideLabel={true}
+                name="toggle-hide-label"
+                id="toggle-hide-label"
+                onChange={() => {
+                    console.log('woo');
+                }}
+                label="Hide me"
+            />
+            </div>
+
             ),
     },
 ];
