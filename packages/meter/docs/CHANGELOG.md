@@ -2,4 +2,4 @@
 
 ### 🚀 Initial Launch
 
--   #848 Complete Steps component (@ryany)
+-   [#848](https://git.campmon.com/CMDS/cmds/pull/848) Complete Steps component ([@ryany](https://git.campmon.com/ryany))
