@@ -64,3 +64,21 @@ Now our preview might need access to some CSS that we don't necessarily want to 
 @import '@cmds/spinner/dist/component.css';
 ```
 
+### Reusing our preview setup in our testing spec file
+Remember how we exported `isLoadingSecondary` in our preview file? We can now import that into our `Button.spec.js` file.
+
+```tsx
+import {isLoadingSecondary} from '../preview/PreviewExamples';
+```
+and then use it in our assertions
+```tsx
+describe('Button component', () => {
+    it('should render Spinner and be disabled if `isLoading`', () => {
+        const wrapper = mount(<isLoadingSecondary />);
+
+        expect(wrapper.find('.cmds-spinner').length).toEqual(1);
+        expect(wrapper.find('.is-disabled').length).toEqual(1);
+        expect(wrapper.find('button[disabled]').length).toEqual(1);
+    });
+});
+```
