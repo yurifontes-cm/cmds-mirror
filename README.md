@@ -179,8 +179,7 @@ Once your module is published, the next step is to ensure that the website is up
 ## Announce
 Announce the updated version in the #ui-cm channel. As a general rule to reduce noise, we only announce breaking and minor changes.
 
-
- 
+![Announce](https://git.campmon.com/CMDS/cmds/blob/master/documentation/announce.png)
 
 
 
