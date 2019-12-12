@@ -94,6 +94,7 @@ Check if typescript is happy. This is the command it also uses in the build to g
 ```
 yarn run define
 ```
+![Typescript definition](https://git.campmon.com/CMDS/cmds/blob/master/documentation/define.png)
 
 ## Creating new components from scratch
 
