@@ -1,4 +1,5 @@
 # CMDS - Component library
+Last updated: 12 Dec 2019
 
 ## Prerequisite
  * Install [node/npm](https://nodejs.org/en/)
@@ -172,6 +173,8 @@ Once published, ensure the changelog is up to date
 
 ## Adding to the website
 Once your module is published, the next step is to ensure that the website is up to date.
+
+![Website](https://git.campmon.com/CMDS/cmds/blob/master/documentation/website.png)
 
 ## Announce
 Announce the updated version in the #ui-cm channel. As a general rule to reduce noise, we only announce breaking and minor changes.
