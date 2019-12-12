@@ -94,6 +94,7 @@ Check if typescript is happy. This is the command it also uses in the build to g
 ```
 yarn run define
 ```
+![Typescript definition](https://git.campmon.com/CMDS/cmds/blob/master/documentation/define.png)
 
 ## Creating new components from scratch
 
@@ -131,12 +132,14 @@ When a component must come with dependencies, we want to de-duplicate as much as
 - Install the dependency to the root of the project to ensure `lerna boostrap` can do its thing.
 - Check the [Javascript crew libraries](https://git.campmon.com/crews/javascript/blob/master/libraries.md) page to ensure it's one of those
 
+![Externals](https://git.campmon.com/CMDS/cmds/blob/master/documentation/externals.png)
+
 ### Merge & Review
 Some pointers on merge and review.
 - You've linted and tested the typescript definition.
 - Your changelog change is ready.
 - Your code has had all the appropriate testing required.
-- Before merge we sometimes encourage publishing an alpha version, to do that you publish an @next release.
+- Before merge we sometimes encourage publishing an alpha version, to do that you publish an @next release. (Read on to publish to see instructions)
 
 ### Publishing
 Prerequisite
@@ -145,6 +148,12 @@ Prerequisite
 
 ### Performing the publish
 We can assume you've already had the discussion around the nature of the change, we follow semantic versioning which can be broken down to Breaking (API Change/Deletion), Minor (non-required addition, feature add on), Fix (something was expected to work this way in this version but didn't, so we're fixing it).
+
+In the package that you want to publish
+
+```
+np
+```
 
 ![NP](https://git.campmon.com/CMDS/cmds/blob/master/documentation/np-example.png)
 
