@@ -16,7 +16,7 @@ interface ActionObject {
 }
 
 interface Props {
-    actions: ActionObject[];
+    actions?: ActionObject[];
     appearance?: 'modal' | 'takeover';
     ariaLabel?: string;
     children: React.ReactNode | React.ReactNode[];
@@ -71,7 +71,6 @@ class Modal extends PureComponent<Props> {
     };
 
     static defaultProps = {
-        actions: [],
         appearance: 'modal',
         closeButton: true,
         isContentCenter: false,

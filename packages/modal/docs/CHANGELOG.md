@@ -1,3 +1,7 @@
+#### 13.0.0 (13 Dec 2019)
+- Change: Make `actions` optional.
+- Fix: Don’t render empty footer when no `actions` are present.
+
 #### 12.4.4 (09 Dec 2019)
 
 -   Fix: Fix the min-height issue on the large modal in the small browser.
