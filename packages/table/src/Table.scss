@@ -71,6 +71,11 @@
      * Active table row.
      */
 
+    .cmds-tr .cmds-td {
+        background-color: transparent;
+        transition: background-color 1000ms linear;
+    }
+
     .cmds-tr.is-active .cmds-td {
         background-color: rgba($cmds-g-color-light-grey, 0.5);
     }
