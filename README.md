@@ -191,6 +191,8 @@ Helpful places to know about:
 - The Guidelines are found in a directory like: `src/ComponentExamples/Guidelines/ButtonGuidelines.tsx`
 - To register a new component to the examples register you add it to: `src/ComponentExamples/Examples/index.tsx`
 
+#### Help! my compoonent isn't opening the correct category in the sidebar!
+To ensure that it's correctly matching go to `src/components/Sidebar` and check in any of the `routes.js` files
 
 ## Announce
 Announce the updated version in the #ui-cm channel. As a general rule to reduce noise, we only announce breaking and minor changes.
