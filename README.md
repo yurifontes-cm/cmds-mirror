@@ -152,7 +152,7 @@ In the package that you want to publish
 
 ```
 np
-``
+```
 
 ![NP](https://git.campmon.com/CMDS/cmds/blob/master/documentation/np-example.png)
 
