@@ -194,6 +194,17 @@ We then either add or modify the examples file related to the component.
 #### Help! my component isn't opening the correct category in the sidebar!
 To ensure that it's correctly matching go to `src/components/Sidebar` and check in any of the `routes.js` files
 
+### Other useful information for display
+We try to keep meta data related to components local to the components, when it comes to displaying examples we leave this up to the website setup. Most of this data is found in the `package.json` in the components.
+
+These are fields found in the `Button` package.json
+- "cmds:qahook": "qa-button-${id}",
+- "category": "forms",
+-  "cmds:status": "stable",
+- "cmds:component": "button",
+- "cmds:menuname": "Button",
+- "cmds:shortdesc": "The main button that is used as Call to Actions (CTAs) or form submit buttons.",
+
 ## Announce
 Announce the updated version in the #ui-cm channel. As a general rule to reduce noise, we only announce breaking and minor changes.
 
