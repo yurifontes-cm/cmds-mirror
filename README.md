@@ -165,10 +165,16 @@ We've added a script to handle this scenario
 yarn run tagreset [versionnumber]
 ```
 This will clean up and allow you to publish, there are no nasty side effects to this, other than the fact that git releases don't look great, but since we don't really care about the git releases at this time, this is acceptable.
-Changelog
 
+#### Changelog
+Once published, ensure the changelog is up to date
+![Changelog](https://git.campmon.com/CMDS/cmds/blob/master/documentation/changelog.png)
 
+## Adding to the website
+Once your module is published, the next step is to ensure that the website is up to date.
 
+## Announce
+Announce the updated version in the #ui-cm channel. As a general rule to reduce noise, we only announce breaking and minor changes.
 
 
  
