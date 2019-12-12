@@ -110,6 +110,8 @@ We have a tool for scaffolding out new components which provides a prompt
 ```
 yarn run create
 ```
+
+![yarn run create](https://git.campmon.com/CMDS/cmds/blob/master/documentation/yarnruncreate.png)
 This will scaffold out all the necessary files to get started with a new component.
 Includes:
 - babel config
