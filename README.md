@@ -131,6 +131,8 @@ When a component must come with dependencies, we want to de-duplicate as much as
 - Install the dependency to the root of the project to ensure `lerna boostrap` can do its thing.
 - Check the [Javascript crew libraries](https://git.campmon.com/crews/javascript/blob/master/libraries.md) page to ensure it's one of those
 
+![Externals](https://git.campmon.com/CMDS/cmds/blob/master/documentation/externals.png)
+
 ### Merge & Review
 Some pointers on merge and review.
 - You've linted and tested the typescript definition.
