@@ -1,3 +1,6 @@
+#### 6.0.3 (12 Dec 2019)
+* Fix: Remove left margin when `hideLabel={true}`.
+
 #### 6.0.2 (4 Dec 2019)
 * Fix: Label color to match other form elements.
 
