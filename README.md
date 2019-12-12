@@ -176,6 +176,22 @@ Once your module is published, the next step is to ensure that the website is up
 
 ![Website](https://git.campmon.com/CMDS/cmds/blob/master/documentation/website.png)
 
+In order to protect the website from unintended version breakages, we have designed it so that you must install the specific package you want in the website.
+
+```
+cd /packages/website
+yarn add @cmds/whateverpackage@latest
+```
+
+We then either add or modify the examples file related to the component.
+
+Helpful places to know about:
+- Component examples are found in a directory like: `src/ComponentExamples/Examples/ButtonExamples.tsx`
+- The intro previews to each component are found in a directory like: `src/ComponentExamples/ComponentPreview/ButtonPreview.tsx`
+- The Guidelines are found in a directory like: `src/ComponentExamples/Guidelines/ButtonGuidelines.tsx`
+- To register a new component to the examples register you add it to: `src/ComponentExamples/Examples/index.tsx`
+
+
 ## Announce
 Announce the updated version in the #ui-cm channel. As a general rule to reduce noise, we only announce breaking and minor changes.
 
