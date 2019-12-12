@@ -144,6 +144,8 @@ Prerequisite
 ### Performing the publish
 We can assume you've already had the discussion around the nature of the change, we follow semantic versioning which can be broken down to Breaking (API Change/Deletion), Minor (non-required addition, feature add on), Fix (something was expected to work this way in this version but didn't, so we're fixing it).
 
+![NP](https://git.campmon.com/CMDS/cmds/blob/master/documentation/np-example.png)
+
 
 #### Troubleshooting
 Since we switched to yarn we've had the unforunate side effect of `np` not correctly pushing tags to git, so instead of individual tags, it pushes a global version which sometimes you'll encounter a `version already exists`
