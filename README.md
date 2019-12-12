@@ -185,13 +185,13 @@ yarn add @cmds/whateverpackage@latest
 
 We then either add or modify the examples file related to the component.
 
-Helpful places to know about:
+#### Helpful files to know about:
 - Component examples are found in a directory like: `src/ComponentExamples/Examples/ButtonExamples.tsx`
 - The intro previews to each component are found in a directory like: `src/ComponentExamples/ComponentPreview/ButtonPreview.tsx`
 - The Guidelines are found in a directory like: `src/ComponentExamples/Guidelines/ButtonGuidelines.tsx`
 - To register a new component to the examples register you add it to: `src/ComponentExamples/Examples/index.tsx`
 
-#### Help! my compoonent isn't opening the correct category in the sidebar!
+#### Help! my component isn't opening the correct category in the sidebar!
 To ensure that it's correctly matching go to `src/components/Sidebar` and check in any of the `routes.js` files
 
 ## Announce
