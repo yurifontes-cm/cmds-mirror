@@ -6,6 +6,7 @@ import {ButtonPreview} from './ButtonPreview';
 import {CardPreview} from './CardPreview';
 import {ChartLegendPreview} from './ChartLegendPreview';
 import {ChoicePreview} from './ChoicePreview';
+import {CmHeaderPreview} from './CmHeaderPreview';
 import {CodeblockPreview} from './CodeblockPreview';
 import {ColorpickerPreview} from './ColorpickerPreview';
 import {DividerPreview} from './DividerPreview';
@@ -37,6 +38,7 @@ export const componentPreviewRegister = {
     Card: CardPreview,
     ChartLegend: ChartLegendPreview,
     Choice: ChoicePreview,
+    CmHeader: CmHeaderPreview,
     Codeblock: CodeblockPreview,
     Colorpicker: ColorpickerPreview,
     Divider: DividerPreview,
