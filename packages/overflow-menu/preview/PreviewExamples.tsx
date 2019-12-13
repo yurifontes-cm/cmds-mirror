@@ -275,8 +275,8 @@ const examples = [
                         offsetHorizontal={10}
                         offsetVertical={10}
                     >
-                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
                     </OverflowMenu>
                     <div style={{paddingTop: '1rem'}}>(bottom left)</div>
                 </div>
@@ -288,8 +288,8 @@ const examples = [
                         offsetHorizontal={10}
                         offsetVertical={10}
                     >
-                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
                     </OverflowMenu>
                     <div style={{paddingTop: '1rem'}}>(bottom right)</div>
                 </div>
@@ -301,8 +301,8 @@ const examples = [
                         offsetHorizontal={10}
                         offsetVertical={10}
                     >
-                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
-                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
                     </OverflowMenu>
                     <div style={{paddingTop: '1rem'}}>(top left)</div>
                 </div>
