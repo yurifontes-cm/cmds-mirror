@@ -84,7 +84,7 @@ class OverflowMenuItem extends PureComponent<Props> {
                         className={`cmds-overflow-menu__item-inner qa-${parentId}-item-${id}`}
                         href={href && href !== '#' ? href : undefined}
                         onClick={this.handleClick}
-                        onKeyUp={(event) => {
+                        onKeyUp={(event: any) => {
                             event.preventDefault();
                         }}
                         role="menuitem"
