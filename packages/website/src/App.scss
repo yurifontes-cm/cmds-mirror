@@ -368,6 +368,15 @@ dd + dt {
     padding: 3.5rem rem($cmds-g-space-large);
     position: relative;
 
+    .doc-h3,
+    .doc-h4 {
+        margin-top: 0;
+    }
+
+    p {
+        margin: 0;
+    }
+
     /**
      * Modal preview overrides
      */
