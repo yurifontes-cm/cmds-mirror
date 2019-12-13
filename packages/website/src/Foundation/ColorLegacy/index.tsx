@@ -1,1 +1,0 @@
-export {ColorLegacy} from './ColorLegacy';

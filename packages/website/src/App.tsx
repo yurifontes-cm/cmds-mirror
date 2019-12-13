@@ -40,8 +40,7 @@ import {Visibility, BreakWord, Layering, Opacity, Layout} from '~layout/Utilitie
 import {Templates} from '~layout/Templates';
 
 // foundation
-import {Color} from '~foundation/Color';
-import {ColorLegacy} from '~foundation/ColorLegacy';
+import {Color, ColorEnvelope} from '~foundation/Color';
 import {Variables} from '~foundation/Variables';
 import {Motion} from '~foundation/Motion';
 import {Typography} from '~foundation/Typography';
@@ -72,7 +71,7 @@ const App = () => (
 
             {/** Foundation routes  */}
             <Route exact={true} path="/color" render={() => <Color />} />
-            <Route exact={true} path="/color-legacy" render={() => <ColorLegacy />} />
+            <Route exact={true} path="/color-envelope" render={() => <ColorEnvelope />} />
             <Route exact={true} path="/motion" render={() => <Motion />} />
             <Route exact={true} path="/typography" render={() => <Typography />} />
             <Route exact={true} path="/typography-legacy" render={() => <TypographyLegacy />} />
