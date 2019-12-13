@@ -27,8 +27,7 @@ const OverflowMenuPreview = () => (
                 {({isActive}) => {
                     console.log(isActive);
                     return (
-                        <OverflowMenu id="campaigns"
-                        isActive={isActive}>
+                        <OverflowMenu id="campaigns">
                             <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
                             <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
                             <OverflowMenuItem
