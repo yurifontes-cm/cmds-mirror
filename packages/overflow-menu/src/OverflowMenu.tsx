@@ -160,6 +160,7 @@ class OverflowMenu extends PureComponent<Props, State> {
         // when the menu switches, check if there is available space and report it
         if (isActive === true && prevActive === false) {
 
+
             const {current: menu} = overflowMenu;
             const {current: sourceButton} = trigger;
 
@@ -198,6 +199,8 @@ class OverflowMenu extends PureComponent<Props, State> {
 
 
     clickOutside = (e: MouseEvent): void => {
+
+        console.log('clickOutside');
         const {id} = this.props;
 
         const prependedId = prependId(id);
@@ -214,7 +217,6 @@ class OverflowMenu extends PureComponent<Props, State> {
     }
 
     closeMenu = (): void => {
-
         this.setState(() => {
             return {
                 isActive: false,
@@ -224,8 +226,8 @@ class OverflowMenu extends PureComponent<Props, State> {
             const {current: sourceButton} = trigger;
 
             sourceButton.focus();
+            document.removeEventListener('click', this.clickOutside);
         });
-        document.removeEventListener('click', this.clickOutside);
     };
 
     openMenu = (): void => {
@@ -233,12 +235,13 @@ class OverflowMenu extends PureComponent<Props, State> {
             return {
                 isActive: true,
             }
+        }, () => {
+            document.addEventListener('click', this.clickOutside);
         });
-        document.addEventListener('click', this.clickOutside);
+
     };
 
-    openMenuKeys = (event?: KeyboardEvent): void => {
-
+    openMenuKeys = (event: KeyboardEvent): void => {
         event!.preventDefault();
 
         this.setState(() => {
@@ -366,13 +369,19 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         return (
             <div className={classList} id={prependedId}>
-                <HotKeys handlers={{ENTER_MENU: this.openMenuKeys}} keyMap={{ENTER_MENU: ['ArrowDown', 'Enter', 'Space']}}>
                     <button
                         ref={this.trigger}
                         aria-haspopup={true}
                         aria-controls={prependedId}
                         aria-expanded={isActive}
                         aria-live="polite"
+                        type="button"
+                        onKeyDown={(event) => {
+                            if (['Enter', 'ArrowDown', ' ', 'Spacebar'].includes(event.key)) {
+                                event.preventDefault();
+                                this.openMenuKeys(event as any);
+                            }
+                        }}
                         onClick={this.toggleMenu}
                         className={classNames({
                             [`qa-button-${triggerId}`]: true,
@@ -386,7 +395,6 @@ class OverflowMenu extends PureComponent<Props, State> {
                                 </span>
                             </span>
                     </button>
-                </HotKeys>
 
                 {isActive && (
                     <GlobalHotKeys handlers={{CLOSE: this.closeWithoutFocus}} keyMap={{CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab']}}>

@@ -263,7 +263,87 @@ const examples = [
                 </div>
             )
         }
-    }
+    },
+    {
+        name: 'Focus keyboard test',
+        component: () => (
+            <div style={{display: 'flex', padding: '5rem 10rem'}}>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="menu-1"
+                        position="bottom-left"
+                        offsetHorizontal={10}
+                        offsetVertical={10}
+                    >
+                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(bottom left)</div>
+                </div>
+                <button>Some button that takes focus</button>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="menu-2"
+                        position="bottom-right"
+                        offsetHorizontal={10}
+                        offsetVertical={10}
+                    >
+                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(bottom right)</div>
+                </div>
+                <button>Some button that takes focus</button>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="menu-3"
+                        position="top-left"
+                        offsetHorizontal={10}
+                        offsetVertical={10}
+                    >
+                        <OverflowMenuItem>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(top left)</div>
+                </div>
+                <button>Some button that takes focus</button>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="menu-4"
+                        position="top-right"
+                        offsetHorizontal={10}
+                        offsetVertical={10}
+                    >
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(top right)</div>
+                </div>
+                <button>Some button that takes focus</button>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="menu-5"
+                        position="top-center"
+                        offsetVertical={20}
+                    >
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(top center)</div>
+                </div>
+                <button>Some button that takes focus</button>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="menu-6"
+                        position="bottom-center"
+                        offsetHorizontal={20}
+                        offsetVertical={-5}
+                    >
+                        <OverflowMenuItem>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(bottom center)</div>
+                </div>
+            </div>
+        )
+    },
 ];
 
 export {examples};
