@@ -17,6 +17,7 @@ import {LozengePreview} from './LozengePreview';
 import {ProgressPreview} from './ProgressPreview';
 import {SelectPreview} from './SelectPreview';
 import {SkeletonLoaderPreview} from './SkeletonLoaderPreview';
+import {SpacingPreview} from './SpacingPreview';
 import {SpinnerPreview} from './SpinnerPreview';
 import {StatisticPreview} from './StatisticPreview';
 import {StatusBadgePreview} from './StatusBadgePreview';
@@ -49,6 +50,7 @@ export const componentPreviewRegister = {
     Progress: ProgressPreview,
     Select: SelectPreview,
     SkeletonLoader: SkeletonLoaderPreview,
+    Spacing: SpacingPreview,
     Spinner: SpinnerPreview,
     Statistic: StatisticPreview,
     StatusBadge: StatusBadgePreview,

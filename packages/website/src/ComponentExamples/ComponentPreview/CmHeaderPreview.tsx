@@ -1,8 +1,6 @@
 import React, {Component} from 'react';
 import {CmHeader} from '@cmds/cm-header';
 
-
-
 const CmHeaderPreview = () => (
     <CmHeader
         {...{
@@ -33,5 +31,3 @@ const CmHeaderPreview = () => (
 );
 
 export {CmHeaderPreview};
-
-
