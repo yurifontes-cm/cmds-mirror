@@ -60,7 +60,7 @@
     "@cmds/statistic": "^4.0.0",
     "@cmds/status-badge": "^4.0.1",
     "@cmds/steps": "^1.1.1",
-    "@cmds/table": "^7.2.0",
+    "@cmds/table": "^7.3.1",
     "@cmds/tabs": "^3.1.2",
     "@cmds/textarea": "^6.1.1",
     "@cmds/toast": "^6.0.1",
