@@ -367,6 +367,19 @@ dd + dt {
     border-radius: rem(5);
     padding: 3.5rem rem($cmds-g-space-large);
     position: relative;
+
+    /**
+     * Modal preview overrides
+     */
+
+    .cmds-modal {
+        position: static;
+    }
+
+    .cmds-modal__inner {
+        margin-bottom: 0;
+        top: 0;
+    }
 }
 
 .doc-component-preview__label {

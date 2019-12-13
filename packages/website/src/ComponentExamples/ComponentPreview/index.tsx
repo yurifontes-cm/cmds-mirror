@@ -9,6 +9,7 @@ import {ChoicePreview} from './ChoicePreview';
 import {CodeblockPreview} from './CodeblockPreview';
 import {ColorpickerPreview} from './ColorpickerPreview';
 import {DividerPreview} from './DividerPreview';
+import {ModalPreview} from './ModalPreview';
 import {OverflowMenuPreview} from './OverflowMenuPreview';
 import {InputPreview} from './InputPreview';
 import {LozengePreview} from './LozengePreview';
@@ -41,6 +42,7 @@ export const componentPreviewRegister = {
     Divider: DividerPreview,
     Input: InputPreview,
     Lozenge: LozengePreview,
+    Modal: ModalPreview,
     OverflowMenu: OverflowMenuPreview,
     Progress: ProgressPreview,
     Select: SelectPreview,
