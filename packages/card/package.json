@@ -36,7 +36,7 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/css-internal": "*",
-    "@cmds/overflow-menu": "^3.3.9",
+    "@cmds/overflow-menu": "^3.3.10",
     "@cmds/spinner": "^4.0.1"
   },
   "devDependencies": {
