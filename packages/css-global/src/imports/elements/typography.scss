@@ -15,31 +15,32 @@ html {
 
 /* Font sizes
    ========================================================================= */
-.cmds-font-size--x-small {
+.cmds-font-size--x-small:not(div):not(span) {
     font-size: rem($cmds-g-font-size--x-small);
 }
 
-.cmds-font-size--small {
+// cant do  yet because of subject line rating
+.cmds-font-size--small:not(div):not(span) {
     font-size: rem($cmds-g-font-size--small);
 }
 
-.cmds-font-size--base {
+.cmds-font-size--base:not(div):not(span) {
     font-size: rem($cmds-g-font-size);
 }
 
-.cmds-font-size--large {
+.cmds-font-size--large:not(div):not(span) {
     font-size: rem($cmds-g-font-size--large);
 }
 
-.cmds-font-size--x-large {
+.cmds-font-size--x-large:not(div):not(span) {
     font-size: rem($cmds-g-font-size--x-large);
 }
 
-.cmds-font-size--2x-large {
+.cmds-font-size--2x-large:not(div):not(span) {
     font-size: rem($cmds-g-font-size--2x-large);
 }
 
-.cmds-font-size--3x-large {
+.cmds-font-size--3x-large:not(div):not(span) {
     font-size: rem($cmds-g-font-size--3x-large);
 }
 
@@ -56,21 +57,21 @@ html {
 
 /* Titles
    ========================================================================= */
-.cmds-title--x-large {
+.cmds-title--x-large:not(div):not(span) {
     font-size: rem($cmds-g-font-size--3x-large);
     font-weight: $cmds-g-font-weight--medium;
     letter-spacing: rem(-0.25);
     line-height: 1.19;
 }
 
-.cmds-title--large {
+.cmds-title--large:not(div):not(span) {
     font-size: rem($cmds-g-font-size--2x-large);
     font-weight: $cmds-g-font-weight--medium;
     letter-spacing: rem(-0.28);
     line-height: 1.16;
 }
 
-.cmds-title {
+.cmds-title:not(div):not(span) {
     font-size: rem($cmds-g-font-size--x-large);
     font-weight: $cmds-g-font-weight--medium;
     letter-spacing: rem(-0.25);
@@ -108,20 +109,20 @@ h6 {
     line-height: $cmds-g-line-height;
 }
 
-.cmds-heading-headline {
+.cmds-heading-headline:not(div):not(span) {
     font-size: rem($cmds-g-font-size-x-large);
     font-weight: $cmds-g-font-weight-bold;
 }
 
-.cmds-heading-headline--large {
+.cmds-heading-headline--large:not(div):not(span) {
     font-size: rem($cmds-g-font-size-2x-large);
 }
 
-.cmds-heading-title {
+.cmds-heading-title:not(div):not(span) {
     font-size: rem($cmds-g-font-size-large);
 }
 
-.cmds-heading-sub-title {
+.cmds-heading-sub-title:not(div):not(span) {
     font-weight: $cmds-g-font-weight-bold;
 }
 
@@ -130,7 +131,7 @@ h6 {
  * This is optional text that appears below a heading.
  */
 
-.cmds-heading-supplementary {
+.cmds-heading-supplementary:not(div):not(span) {
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-small);
 }
