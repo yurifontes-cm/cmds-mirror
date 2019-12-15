@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import ReactMarkdown from 'react-markdown';
 
 import {Spacing} from '@cmds/spacing';
@@ -13,6 +13,15 @@ import {InstallationInstructions} from './InstallationInstructions';
 
 const Content = ({data}) => {
 
+    const {match} = data;
+    const {params} = match;
+    const {topic} = params;
+
+    //  if topic is undefined - do what you're doing now.
+
+    // if topic is one of the assigned, open that tab
+
+
     const {folderName, imports, childComponents, version, status, name, shortdesc, props, description, changelog, changelogData, qaHook} = data;
     const ComponentPreview = componentPreviewRegister[name];
     const ExampleMarkup = exampleRegister[name];
@@ -20,11 +29,53 @@ const Content = ({data}) => {
 
     const hasChildComponents = !!(Boolean(childComponents) && childComponents.length > 0);
 
+    const usageSection = guidelinesRegister[name] ? ['usage'] : [];
+    const propsSection = props ? ['props'] : [];
+    const testingSection = qaHook !== '' ? ['testing'] : [];
+    const changelogSection = changelog ? ['changelog'] : [];
+
+    const constructedSections = [
+        ...usageSection,
+        'examples',
+        ...propsSection,
+        'installation',
+        ...testingSection,
+        ...changelogSection,
+    ];
+
+    const [currentTab, setActiveTab] = useState(0);
+
+    useEffect(() => {
+        // on  first load, set the active tab
+
+        if (topic === undefined) {
+            setActiveTab(0);
+            return;
+        }
+
+        const activeTab = constructedSections.findIndex(section => {
+            return section === topic;
+        })
+
+        setActiveTab(activeTab);
+
+        const targetId = document.querySelector(`#tab-name-${topic}`);
+
+
+        if (targetId) {
+            targetId.scrollIntoView(true);
+        }
+
+    }, []);
+
     return (
         <React.Fragment>
             <div className="c-content">
                 <Header {...data} />
-                <Tabs label="Component information">
+                <Tabs id="component-tabs" label="Component information" activeTab={currentTab} onSelect={(selectedIndex) => {
+                    history.pushState({}, '', `/#/${folderName}/${constructedSections[selectedIndex]}`);
+                    setActiveTab(selectedIndex);
+                }}>
                     {guidelinesRegister[name] && (
                         <Tab id="usage" title="Usage">
                             <Spacing insideVerticalSize="medium">
@@ -58,7 +109,7 @@ const Content = ({data}) => {
                                 <div className="doc-props">
                                     <Spacing childrenSize="base">
                                         <h1 className="cmds-heading-headline--large"
-                                            id="props">
+                                            id="props-header">
                                             <span role="img" aria-label="Gear icon" aria-hidden="false">⚙️</span> Component API
                                         </h1>
                                         <Spacing outsideSize="large">
@@ -86,7 +137,7 @@ const Content = ({data}) => {
                             </Spacing>
                         </Tab>
                     )}
-                    <Tab id="install" title="Installation">
+                    <Tab id="installation" title="Installation">
                         <Spacing insideVerticalSize="medium">
                             <InstallationInstructions
                                 folderName={folderName}
@@ -96,7 +147,7 @@ const Content = ({data}) => {
                         </Spacing>
                     </Tab>
                     {qaHook !== '' && (
-                        <Tab id="Testing" title="Testing">
+                        <Tab id="testing" title="Testing">
                         <Spacing insideVerticalSize="medium">
                             <div className="doc-changelog">
                                 <h2 className="cmds-heading-headline--large"

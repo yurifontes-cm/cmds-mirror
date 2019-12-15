@@ -58,6 +58,31 @@ const componentsByCategory = docs.reduce((acc, curr) => {
     };
 }, {});
 
+const ContentRoute = ({routeProps, docComponent}) => {
+    const {childComponents} = docComponent;
+
+    // for each component: we create a route
+    const getChildComponents = (childComponentsArray) => {
+        return childComponentsArray.map((childComponentName) => {
+            return docs.find((componentDoc) => {
+                return componentDoc.name === childComponentName;
+            });
+        });
+    };
+
+    const hasChildComponents = Boolean(childComponents) && childComponents.length > 0;
+
+    const childComponentsArr = hasChildComponents
+        ? getChildComponents(childComponents)
+        : [];
+
+    return (
+        <ContentErrorBoundary>
+            <Content data={{...routeProps, ...docComponent, childComponents: childComponentsArr}} />
+        </ContentErrorBoundary>
+    );
+}
+
 const App = () => (
     <Router>
         <div className="l-docs-app c-docs-app">
@@ -115,34 +140,20 @@ const App = () => (
                 })
                 .map((x, index) => {
                     return (
-                        <Route
-                            key={`route-${index}`}
-                            path={`/${x.folderName}`}
-                            render={(routeProps) => {
-                                const {childComponents} = x;
-
-                                // for each component: we create a route
-                                const getChildComponents = (childComponentsArray) => {
-                                    return childComponentsArray.map((childComponentName) => {
-                                        return docs.find((componentDoc) => {
-                                            return componentDoc.name === childComponentName;
-                                        });
-                                    });
-                                };
-
-                                const hasChildComponents = Boolean(childComponents) && childComponents.length > 0;
-
-                                const childComponentsArr = hasChildComponents
-                                    ? getChildComponents(childComponents)
-                                    : [];
-
-                                return (
-                                    <ContentErrorBoundary>
-                                        <Content data={{...routeProps, ...x, childComponents: childComponentsArr}} />
-                                    </ContentErrorBoundary>
-                                );
-                            }}
-                        />
+                        <React.Fragment>
+                            <Route
+                                exact={true}
+                                key={`route-${index}`}
+                                path={`/${x.folderName}/:topic`}
+                                render={(routeProps) => <ContentRoute docComponent={x} routeProps={routeProps} />}
+                            />
+                            <Route
+                                exact={true}
+                                key={`route-${index}`}
+                                path={`/${x.folderName}`}
+                                render={(routeProps) => <ContentRoute docComponent={x} routeProps={routeProps} />}
+                            />
+                        </React.Fragment>
                     );
                 })}
         </div>

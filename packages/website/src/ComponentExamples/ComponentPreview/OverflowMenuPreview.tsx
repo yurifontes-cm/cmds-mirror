@@ -25,7 +25,6 @@ const OverflowMenuPreview = () => (
         <div style={{height: '12rem', paddingLeft: '15rem'}}>
             <StateContainer>
                 {({isActive}) => {
-                    console.log(isActive);
                     return (
                         <OverflowMenu id="campaigns">
                             <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>

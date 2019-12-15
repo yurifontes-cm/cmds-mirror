@@ -71,7 +71,10 @@ class SidebarApp extends React.Component {
 
     setSidebarActive = (prevProps = {}) => {
         const {location, componentCategories} = this.props;
+
+
         const {location: prevLocation} = prevProps;
+    
         const {pathname} = location;
 
         const categorized = {
@@ -79,7 +82,11 @@ class SidebarApp extends React.Component {
             ...componentCategories,
         };
 
-        const activeCategory = categorized[pathname];
+        const [firstSlash, pathPrefix] = pathname.split('/');
+
+        const currentCategory = `/${pathPrefix}`;
+
+        const activeCategory = categorized[currentCategory];
 
         const hasLocationChanged = prevLocation !== location;
 
@@ -97,6 +104,7 @@ class SidebarApp extends React.Component {
     toggleActiveKey = (key) => () => {
         this.setState((currentState) => {
             const {activeKeys} = currentState;
+    
             const currentKey = activeKeys[key];
 
             return {
