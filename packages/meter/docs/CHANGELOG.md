@@ -1,3 +1,9 @@
+## [0.3.3] - 2019-12-17
+
+### 🐛 Bug Fix
+
+-   Fix the position of the indicator.
+
 ## [0.3.2] - 2019-12-12
 
 ### 🐛 Bug Fix
