@@ -15,223 +15,217 @@ class Color extends PureComponent {
                 colors: [
                     {
                         hex: '000',
+                        name: 'black',
                     },
                 ],
                 name: 'Black',
-                sass: 'black',
             },
             {
                 colors: [
                     {
                         hex: 'fff',
+                        name: 'white',
                     },
                 ],
                 name: 'White',
-                sass: 'white',
             },
             {
                 colors: [
                     {
-                        name: 50,
+                        name: 'grey-50',
                         hex: 'fafafb',
                     },
                     {
-                        name: 100,
+                        name: 'grey-100',
                         hex: 'f5f6f8',
                     },
                     {
-                        name: 200,
+                        name: 'grey-200',
                         hex: 'e9ebef',
                     },
                     {
-                        name: 300,
+                        name: 'grey-300',
                         hex: 'd2d7df',
                     },
                     {
-                        name: 400,
+                        name: 'grey-400',
                         hex: 'c7cdd6',
                     },
                     {
-                        name: 500,
+                        name: 'grey-500',
                         hex: 'bcc3ce',
                     },
                     {
-                        name: 600,
+                        name: 'grey-600',
                         hex: 'a5afbe',
                     },
                     {
-                        name: 700,
+                        name: 'grey-700',
                         hex: '8e9aad',
                     },
                     {
-                        name: 800,
+                        name: 'grey-800',
                         hex: '717a8a',
                     },
                     {
-                        name: 900,
+                        name: 'grey-900',
                         hex: '434d5d',
                     },
                 ],
                 name: 'Greys',
-                sass: 'grey',
             },
             {
                 colors: [
                     {
-                        name: 50,
+                        name: 'green-50',
                         hex: 'f3fbf7',
                     },
                     {
-                        name: 100,
+                        name: 'green-100',
                         hex: 'bae8cf',
                     },
                     {
-                        name: 200,
+                        name: 'green-200',
                         hex: '98ddb8',
                     },
                     {
-                        name: 300,
+                        name: 'green-300',
                         hex: '76d1a1',
                     },
                     {
-                        name: 400,
+                        name: 'green-400',
                         hex: '23c576',
                     },
                     {
-                        name: 500,
+                        name: 'green-500',
                         hex: '1bb362',
                     },
                     {
-                        name: 600,
+                        name: 'green-600',
                         hex: '14a553',
                     },
                     {
-                        name: 700,
+                        name: 'green-700',
                         hex: '0e9843',
                     },
                     {
-                        name: 800,
+                        name: 'green-800',
                         hex: '088a35',
                     },
                     {
-                        name: 900,
+                        name: 'green-900',
                         hex: '016a19',
                     },
                 ],
                 name: 'Greens',
-                sass: 'green',
             },
             {
                 colors: [
                     {
-                        name: 50,
+                        name: 'blue-50',
                         hex: 'eef5ff',
                     },
                     {
-                        name: 100,
+                        name: 'blue-100',
                         hex: 'cae1fc',
                     },
                     {
-                        name: 200,
+                        name: 'blue-200',
                         hex: 'b0d2fb',
                     },
                     {
-                        name: 300,
+                        name: 'blue-300',
                         hex: '96c4fa',
                     },
                     {
-                        name: 400,
+                        name: 'blue-400',
                         hex: '63b1f9',
                     },
                     {
-                        name: 500,
+                        name: 'blue-500',
                         hex: '509cf6',
                     },
                     {
-                        name: 600,
+                        name: 'blue-600',
                         hex: '428cf4',
                     },
                     {
-                        name: 700,
+                        name: 'blue-700',
                         hex: '347df1',
                     },
                     {
-                        name: 800,
+                        name: 'blue-800',
                         hex: '266ef0',
                     },
                     {
-                        name: 900,
+                        name: 'blue-900',
                         hex: '104ce8',
                     },
                 ],
                 name: 'Blues',
-                sass: 'blue',
             },
             {
                 colors: [
                     {
-                        name: 500,
+                        name: 'sky-blue-500',
                         hex: '19a9e5',
                     },
                 ],
                 name: 'Sky blues',
-                sass: 'sky-blue',
             },
             {
                 colors: [
                     {
-                        name: 50,
+                        name: 'red-50',
                         hex: 'fef7f6',
                     },
                     {
-                        name: 100,
+                        name: 'red-100',
                         hex: 'f9cbc7',
                     },
                     {
-                        name: 200,
+                        name: 'red-200',
                         hex: 'f5b1ab',
                     },
                     {
-                        name: 300,
+                        name: 'red-300',
                         hex: 'f2988f',
                     },
                     {
-                        name: 400,
+                        name: 'red-400',
                         hex: 'f26d5c',
                     },
                     {
-                        name: 500,
+                        name: 'red-500',
                         hex: 'e85244',
                     },
                     {
-                        name: 600,
+                        name: 'red-600',
                         hex: 'e24437',
                     },
                     {
-                        name: 700,
+                        name: 'red-700',
                         hex: 'dd362a',
                     },
                     {
-                        name: 800,
+                        name: 'red-800',
                         hex: 'd8281e',
                     },
                     {
-                        name: 900,
+                        name: 'red-900',
                         hex: 'ad0201',
                     },
                 ],
                 name: 'Reds',
-                sass: 'red',
             },
             {
                 colors: [
                     {
-                        name: 400,
+                        name: 'orange-400',
                         hex: 'fb911b',
                     },
                 ],
                 name: 'Oranges',
-                sass: 'orange',
             },
         ];
     }
@@ -289,8 +283,7 @@ class Color extends PureComponent {
                         <React.Fragment>
                             <h2 className="doc-h2">{color.name}</h2>
                             <ul className="c-color">
-                                {color.colors.map(colorVal => (<ColorPalette colorSass={color.sass}
-                                    colorVal={colorVal} />))}
+                                {color.colors.map(colorVal => (<ColorPalette colorVal={colorVal} />))}
                             </ul>
                         </React.Fragment>
                     ))}
