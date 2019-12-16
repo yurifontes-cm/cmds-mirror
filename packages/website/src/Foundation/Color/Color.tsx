@@ -32,43 +32,43 @@ class Color extends PureComponent {
             {
                 colors: [
                     {
-                        code: 50,
+                        name: 50,
                         hex: 'fafafb',
                     },
                     {
-                        code: 100,
+                        name: 100,
                         hex: 'f5f6f8',
                     },
                     {
-                        code: 200,
+                        name: 200,
                         hex: 'e9ebef',
                     },
                     {
-                        code: 300,
+                        name: 300,
                         hex: 'd2d7df',
                     },
                     {
-                        code: 400,
+                        name: 400,
                         hex: 'c7cdd6',
                     },
                     {
-                        code: 500,
+                        name: 500,
                         hex: 'bcc3ce',
                     },
                     {
-                        code: 600,
+                        name: 600,
                         hex: 'a5afbe',
                     },
                     {
-                        code: 700,
+                        name: 700,
                         hex: '8e9aad',
                     },
                     {
-                        code: 800,
+                        name: 800,
                         hex: '717a8a',
                     },
                     {
-                        code: 900,
+                        name: 900,
                         hex: '434d5d',
                     },
                 ],
@@ -78,43 +78,43 @@ class Color extends PureComponent {
             {
                 colors: [
                     {
-                        code: 50,
+                        name: 50,
                         hex: 'f3fbf7',
                     },
                     {
-                        code: 100,
+                        name: 100,
                         hex: 'bae8cf',
                     },
                     {
-                        code: 200,
+                        name: 200,
                         hex: '98ddb8',
                     },
                     {
-                        code: 300,
+                        name: 300,
                         hex: '76d1a1',
                     },
                     {
-                        code: 400,
+                        name: 400,
                         hex: '23c576',
                     },
                     {
-                        code: 500,
+                        name: 500,
                         hex: '1bb362',
                     },
                     {
-                        code: 600,
+                        name: 600,
                         hex: '14a553',
                     },
                     {
-                        code: 700,
+                        name: 700,
                         hex: '0e9843',
                     },
                     {
-                        code: 800,
+                        name: 800,
                         hex: '088a35',
                     },
                     {
-                        code: 900,
+                        name: 900,
                         hex: '016a19',
                     },
                 ],
@@ -124,43 +124,43 @@ class Color extends PureComponent {
             {
                 colors: [
                     {
-                        code: 50,
+                        name: 50,
                         hex: 'eef5ff',
                     },
                     {
-                        code: 100,
+                        name: 100,
                         hex: 'cae1fc',
                     },
                     {
-                        code: 200,
+                        name: 200,
                         hex: 'b0d2fb',
                     },
                     {
-                        code: 300,
+                        name: 300,
                         hex: '96c4fa',
                     },
                     {
-                        code: 400,
+                        name: 400,
                         hex: '63b1f9',
                     },
                     {
-                        code: 500,
+                        name: 500,
                         hex: '509cf6',
                     },
                     {
-                        code: 600,
+                        name: 600,
                         hex: '428cf4',
                     },
                     {
-                        code: 700,
+                        name: 700,
                         hex: '347df1',
                     },
                     {
-                        code: 800,
+                        name: 800,
                         hex: '266ef0',
                     },
                     {
-                        code: 900,
+                        name: 900,
                         hex: '104ce8',
                     },
                 ],
@@ -170,7 +170,7 @@ class Color extends PureComponent {
             {
                 colors: [
                     {
-                        code: 500,
+                        name: 500,
                         hex: '19a9e5',
                     },
                 ],
@@ -180,43 +180,43 @@ class Color extends PureComponent {
             {
                 colors: [
                     {
-                        code: 50,
+                        name: 50,
                         hex: 'fef7f6',
                     },
                     {
-                        code: 100,
+                        name: 100,
                         hex: 'f9cbc7',
                     },
                     {
-                        code: 200,
+                        name: 200,
                         hex: 'f5b1ab',
                     },
                     {
-                        code: 300,
+                        name: 300,
                         hex: 'f2988f',
                     },
                     {
-                        code: 400,
+                        name: 400,
                         hex: 'f26d5c',
                     },
                     {
-                        code: 500,
+                        name: 500,
                         hex: 'e85244',
                     },
                     {
-                        code: 600,
+                        name: 600,
                         hex: 'e24437',
                     },
                     {
-                        code: 700,
+                        name: 700,
                         hex: 'dd362a',
                     },
                     {
-                        code: 800,
+                        name: 800,
                         hex: 'd8281e',
                     },
                     {
-                        code: 900,
+                        name: 900,
                         hex: 'ad0201',
                     },
                 ],
@@ -226,7 +226,7 @@ class Color extends PureComponent {
             {
                 colors: [
                     {
-                        code: 400,
+                        name: 400,
                         hex: 'fb911b',
                     },
                 ],

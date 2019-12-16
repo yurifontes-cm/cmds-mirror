@@ -145,7 +145,7 @@ class ColorEnvelope extends PureComponent {
                     <p>To switch the color between the background and foreground, click on the color area for each color palette.</p>
                 </div>
 
-                <div className="cmds-spacing--outer-4x-large">
+                <Spacing outsideSize="large">
                     {this.state.map(color => (
                         <React.Fragment>
                             <h2 className="doc-h2">{color.name}</h2>
@@ -154,7 +154,7 @@ class ColorEnvelope extends PureComponent {
                             </ul>
                         </React.Fragment>
                     ))}
-                </div>
+                </Spacing>
             </div>
         );
     }
