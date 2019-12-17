@@ -1,5 +1,6 @@
-#### 3.4.0 (date TBC)
+#### 4.0.0 (17 Dec 2019)
 * Add: `iconSlot` prop for the ability to add an icon to the left of the Overflow menu item’s text.
+* Change: Adjust padding to visually accommodate icon.
 
 #### 3.3.0 (27 Nov 2019)
 * Add: Enhanced keyboard support. `End` will go the last item, `Home` will go to the first item. `a-z` will match the next item that starts with that letter.

@@ -95,7 +95,11 @@ class OverflowMenuItem extends PureComponent<Props> {
                         role="menuitem"
                         tabIndex={-1}
                     >
-                        <span className="cmds-overflow-menu__item-icon">{iconSlot}</span>
+                        {iconSlot && (
+                            <span className="cmds-overflow-menu__item-icon">
+                                {iconSlot}
+                            </span>
+                        )}
                         <span className="cmds-overflow-menu__item-text">{children}</span>
                     </Tag>
                 </HotKeys>
