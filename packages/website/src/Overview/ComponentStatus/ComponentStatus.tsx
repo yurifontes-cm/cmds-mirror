@@ -2,6 +2,7 @@ import React, {PureComponent} from 'react';
 import {Feedback} from '~components/Feedback';
 import {Table, Th, Td} from '@cmds/table';
 import {Spacing} from '@cmds/spacing';
+import {Box} from '@cmds/box';
 import {docs} from '../../docs';
 
 const sortComponents = (componentList) => componentList.concat().sort((a, b) => (a.name < b.name ? -1 : 1));
@@ -32,7 +33,23 @@ class ComponentStatus extends PureComponent {
                     </Spacing>
                 </Spacing>
                 <div className="c-section">
-                    <Spacing insideVerticalSize="large">
+                        <div className="doc-description">
+                            <Spacing outsideSize="large">
+                                <Box appearance="dark">
+                                    <Spacing insideSize="medium">
+                                        <Spacing outsideSize="base"><h2 className="cmds-title">Legend</h2></Spacing>
+                                        <dl>
+                                            <dt><span className="c-component-status c-component-status--stable">Stable</span></dt>
+                                            <dd>Well supported and safe to use. High chance of already existing in parts of the product.</dd>
+                                            <dt><span className="c-component-status c-component-status--experimental">Experimental</span></dt>
+                                            <dd>Still undergoing testing and reviewing. Use with caution, as there may be bugs in functionality or appearance. Expect frequent package updates.</dd>
+                                            <dt><span className="c-component-status c-component-status--deprecated">Deprecated</span></dt>
+                                            <dd>No longer supported. Avoid using deprecated components and find an alternative.</dd>
+                                        </dl>
+                                    </Spacing>
+                                </Box>
+                            </Spacing>
+                        </div>
                         <div className="c-props-table">
                             <Table>
                                 <thead>
@@ -57,7 +74,7 @@ class ComponentStatus extends PureComponent {
                                                     </Td>
                                                     <Td>
                                                         <span className={`${'c-component-status c-component-status'}--${component.status}`}>
-                                                            {component.status === 'under-review' ? 'Under review' : component.status}
+                                                            {component.status}
                                                         </span>
                                                     </Td>
                                                 </tr>
@@ -66,7 +83,6 @@ class ComponentStatus extends PureComponent {
                                 </tbody>
                             </Table>
                         </div>
-                    </Spacing>
                 </div>
             </div>
         );

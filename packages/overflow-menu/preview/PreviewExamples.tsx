@@ -279,6 +279,96 @@ const examples = [
             </div>
         )
     },
+    {
+        name: 'Focus keyboard test',
+        component: () => (
+            <div style={{display: 'flex', padding: '5rem 10rem'}}>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="key-menu-1"
+                        position="bottom-left"
+                        offsetHorizontal={10}
+                        offsetVertical={10}
+                    >
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>1</div>
+                </div>
+                <button>Some button that takes focus</button>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="key-menu-2"
+                        offsetHorizontal={10}
+                        offsetVertical={10}
+                    >
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>2</div>
+                </div>
+                <button>Some button that takes focus</button>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="key-menu-3"
+                        offsetHorizontal={10}
+                        offsetVertical={10}
+                    >
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>3</div>
+                </div>
+                <button>Some button that takes focus</button>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="key-menu-4"
+                        offsetHorizontal={10}
+                        offsetVertical={10}
+                    >
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>4</div>
+                </div>
+                <button>Some button that takes focus</button>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="key-menu-5"
+                        offsetVertical={20}
+                    >
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>(top center)</div>
+                </div>
+                <button>Some button that takes focus</button>
+                <div style={{width: '10rem', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <OverflowMenu
+                        id="key-menu-6"
+                        offsetHorizontal={20}
+                        offsetVertical={-5}
+                    >
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => {console.log('duplicate clicked')}}>Delete</OverflowMenuItem>
+                    </OverflowMenu>
+                    <div style={{paddingTop: '1rem'}}>5</div>
+                </div>
+            </div>
+        )
+    },
 ];
 
 export {examples};

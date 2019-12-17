@@ -26,6 +26,10 @@
     margin-left: rem(10);
 }
 
+.cmds-g-visuallyhidden + .cmds-toggle__box {
+    margin-left: 0;
+}
+
 .cmds-toggle__label {
     background-color: $cmds-g-color-grey-800;
     border-radius: rem(10);

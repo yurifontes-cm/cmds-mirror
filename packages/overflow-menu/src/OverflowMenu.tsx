@@ -9,14 +9,10 @@ import {focusFirstElement, focusLastElement, focusNextElementInList, focusPrevio
 
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { allSettled } from 'q';
 
 type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle' | 'right-middle' | 'top-center' | 'top-left' | 'top-right';
 
 const prependId = (str: string) => `overflow-menu-${str}`;
-
-// eslint-disable-next-line compat/compat
-const getFocusableElements = (domNode: HTMLElement) => Array.from(domNode.querySelectorAll('a:not(.is-disabled), button:not([disabled])'));
 
 interface OffsetStyle {
     offsetHorizontal?: number;
@@ -161,6 +157,7 @@ class OverflowMenu extends PureComponent<Props, State> {
         // when the menu switches, check if there is available space and report it
         if (isActive === true && prevActive === false) {
 
+
             const {current: menu} = overflowMenu;
             const {current: sourceButton} = trigger;
 
@@ -199,12 +196,21 @@ class OverflowMenu extends PureComponent<Props, State> {
 
 
     clickOutside = (e: MouseEvent): void => {
+
         const {id} = this.props;
 
         const prependedId = prependId(id);
 
-        domClickOutside(id ? [`#${prependedId}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'], this.closeMenu)(e);
+        domClickOutside(id ? [`#${prependedId}`] : ['.cmds-overflow-menu__inner', '.cmds-overflow-menu'], this.closeWithoutFocus)(e);
     };
+
+    closeWithoutFocus = () => {
+        this.setState(() => {
+            return {
+                isActive: false,
+            }
+        });
+    }
 
     closeMenu = (): void => {
         this.setState(() => {
@@ -216,22 +222,30 @@ class OverflowMenu extends PureComponent<Props, State> {
             const {current: sourceButton} = trigger;
 
             sourceButton.focus();
+            document.removeEventListener('click', this.clickOutside);
         });
-        document.removeEventListener('click', this.clickOutside);
     };
+
+    // SPACEBAR ON THE LEFT ONE
+    // CLICK ON THE RIGHT ONE
+    // FOCUS IS STILL ON THE LEFT ONE
+    // HITTING DOWN NOW OPENS BOTH
 
     openMenu = (): void => {
         this.setState(() => {
             return {
                 isActive: true,
             }
+        }, () => {
+            document.addEventListener('click', this.clickOutside);
         });
-        document.addEventListener('click', this.clickOutside);
+
     };
 
-    openMenuKeys = (event?: KeyboardEvent): void => {
+    openMenuKeys = (event: KeyboardEvent): void => {
 
         event!.preventDefault();
+        document.addEventListener('click', this.clickOutside);
 
         this.setState(() => {
             return {
@@ -242,14 +256,14 @@ class OverflowMenu extends PureComponent<Props, State> {
 
             focusFirstElement(menu);
         });
-        document.addEventListener('click', this.clickOutside);
+
     };
 
     toggleMenu = (): void => {
         const isActive = this.props.isActive || this.state.isActive;
 
         if (isActive) {
-            this.closeMenu();
+            this.closeWithoutFocus();
         } else {
             this.openMenu();
         }
@@ -358,60 +372,70 @@ class OverflowMenu extends PureComponent<Props, State> {
 
         return (
             <div className={classList} id={prependedId}>
-                <HotKeys handlers={{ENTER_MENU: this.openMenuKeys}} keyMap={{ENTER_MENU: ['ArrowDown', 'Enter', 'Space']}}>
-                    <button
-                        ref={this.trigger}
-                        aria-haspopup={true}
-                        aria-controls={prependedId}
-                        aria-expanded={isActive}
-                        aria-live="polite"
-                        onClick={this.toggleMenu}
-                        className={classNames({
-                            [`qa-button-${triggerId}`]: true,
-                            'is-active': isActive,
-                        }, 'cmds-overflow-menu__trigger cmds-button cmds-button--none cmds-button--icon-only')}
-                        id={triggerId}>
-                            <span className="cmds-button__inner">
-                                <span className="cmds-button__svg-title">Trigger menu navigation</span>
-                                <span className="cmds-button__text-wrapper">
-                                    <OverflowIcon size="16" />
-                                </span>
+                <button
+                    ref={this.trigger}
+                    aria-haspopup={true}
+                    aria-controls={prependedId}
+                    aria-expanded={isActive}
+                    aria-live="polite"
+                    type="button"
+                    onKeyUp={(event) => {
+                        event.preventDefault();
+                    }}
+                    onKeyDown={(event) => {
+                        if (['Enter', 'ArrowDown', ' ', 'Spacebar'].includes(event.key)) {
+                            event.preventDefault();
+                            this.openMenuKeys(event as any);
+                        }
+                    }}
+                    onClick={this.toggleMenu}
+                    className={classNames({
+                        [`qa-button-${triggerId}`]: true,
+                        'is-active': isActive,
+                    }, 'cmds-overflow-menu__trigger cmds-button cmds-button--none cmds-button--icon-only')}
+                    id={triggerId}>
+                        <span className="cmds-button__inner">
+                            <span className="cmds-button__svg-title">Trigger menu navigation</span>
+                            <span className="cmds-button__text-wrapper">
+                                <OverflowIcon size="16" />
                             </span>
-                    </button>
-                </HotKeys>
+                        </span>
+                </button>
 
                 {isActive && (
-                    <HotKeys
-                        handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}} keyMap={{
-                        CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
-                        DOWN: ['ArrowDown'],
-                        SPACE: ['Space'],
-                        SELECT: ['Enter'],
-                        UP: ['ArrowUp'],
-                        LAST: ['End'],
-                        FIRST: ['Home'],
-                        SEEK: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'],
-                    }}>
-                        <div
-                            ref={this.overflowMenu} className="cmds-overflow-menu__inner"
-                            style={{
-                                ...overflowMenuOffsetStyle,
-                                ...getMenuCollisionStyles(collisions),
-                            }}>
-                            <ul
-                                aria-labelledby={prependedId}
-                                className="cmds-overflow-menu__box"
-                                role="menu"
-                            >
-                                {React.Children.toArray(children).map((overflowItem: any, index: number) => {
-                                    return React.cloneElement(overflowItem, {
-                                        onClose: this.closeMenu,
-                                        parentId: prependId(id),
-                                    });
-                                })}
-                            </ul>
-                        </div>
-                    </HotKeys>
+                    <GlobalHotKeys handlers={{CLOSE: this.closeMenu, CLOSE_NO_FOCUS: this.closeWithoutFocus}} keyMap={{CLOSE: ['esc', 'Escape'], CLOSE_NO_FOCUS: ['Tab', 'Shift+Tab']}}>
+                        <HotKeys
+                            handlers={handlers as {[key: string]: (event?: KeyboardEvent) => void}} keyMap={{
+                            CLOSE: ['esc', 'Escape', 'Tab', 'Shift+Tab'],
+                            DOWN: ['ArrowDown'],
+                            SPACE: ['Space'],
+                            SELECT: ['Enter'],
+                            UP: ['ArrowUp'],
+                            LAST: ['End'],
+                            FIRST: ['Home'],
+                            SEEK: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'],
+                        }}>
+                            <div
+                                ref={this.overflowMenu} className="cmds-overflow-menu__inner"
+                                style={{
+                                    ...overflowMenuOffsetStyle,
+                                    ...getMenuCollisionStyles(collisions),
+                                }}>
+                                <ul
+                                    aria-labelledby={prependedId}
+                                    className="cmds-overflow-menu__box"
+                                    role="menu"
+                                >
+                                    {React.Children.toArray(children).map((overflowItem: any, index: number) => {
+                                        return React.cloneElement(overflowItem, {
+                                            onClose: this.closeMenu,
+                                            parentId: prependId(id),
+                                        });
+                                    })}
+                                </ul>
+                            </div>
+                        </HotKeys>
+                        </GlobalHotKeys>
                 )}
             </div>
         );

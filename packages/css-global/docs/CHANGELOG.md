@@ -1,3 +1,9 @@
+#### 13.0.0 (16 Dec 2019)
+* Change: Exclude divs/spans from typographic styles to promote semantic HTML
+
+#### 12.0.0 (11 Dec 2019)
+* Change: Remove colour and margins from `.cmds-title`
+
 #### 11.0.0 (23 Oct 2019)
 * Update: Color of `a` element.
 

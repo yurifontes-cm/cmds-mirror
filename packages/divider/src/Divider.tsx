@@ -4,11 +4,11 @@ import classNames from 'classnames';
 import './Divider.scss';
 
 interface Props {
-    spacing: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large';
+    spacing: 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
 }
 
 interface SpacingDictionary {
-    [key: string]: string
+    [key: string]: string;
 }
 // need to make typescript understand a default prop
 
@@ -25,7 +25,12 @@ class Divider extends PureComponent<Props> {
             'large',
             'x-large',
             'xx-large',
+            'none',
         ]),
+    };
+
+    static defaultProps = {
+        spacing: 'none',
     };
 
     render() {
@@ -39,6 +44,7 @@ class Divider extends PureComponent<Props> {
             large: 'large',
             'x-large': 'x-large',
             'xx-large': 'xx-large',
+            none: 'none',
         };
 
         const spacingType = spacingTypes[spacing];
@@ -48,9 +54,7 @@ class Divider extends PureComponent<Props> {
             [`cmds-divider--spacing-${spacingType}`]: spacingType,
         });
 
-        return (
-            <div className={classList} />
-        );
+        return <div className={classList} />;
     }
 }
 

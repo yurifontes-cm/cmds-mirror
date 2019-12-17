@@ -1,3 +1,6 @@
+#### 7.3.0 (13 Dec 2019)
+* Add: background transition for the data table `Tr`
+
 #### 7.2.0 (4 Dec 2019)
 * Add: `isActive` prop to `Tr` component to apply active state.
 

@@ -40,8 +40,7 @@ import {Visibility, BreakWord, Layering, Opacity, Layout} from '~layout/Utilitie
 import {Templates} from '~layout/Templates';
 
 // foundation
-import {Color} from '~foundation/Color';
-import {ColorLegacy} from '~foundation/ColorLegacy';
+import {Color, ColorEnvelope} from '~foundation/Color';
 import {Variables} from '~foundation/Variables';
 import {Motion} from '~foundation/Motion';
 import {Typography} from '~foundation/Typography';
@@ -59,6 +58,31 @@ const componentsByCategory = docs.reduce((acc, curr) => {
     };
 }, {});
 
+const ContentRoute = ({routeProps, docComponent}) => {
+    const {childComponents} = docComponent;
+
+    // for each component: we create a route
+    const getChildComponents = (childComponentsArray) => {
+        return childComponentsArray.map((childComponentName) => {
+            return docs.find((componentDoc) => {
+                return componentDoc.name === childComponentName;
+            });
+        });
+    };
+
+    const hasChildComponents = Boolean(childComponents) && childComponents.length > 0;
+
+    const childComponentsArr = hasChildComponents
+        ? getChildComponents(childComponents)
+        : [];
+
+    return (
+        <ContentErrorBoundary>
+            <Content data={{...routeProps, ...docComponent, childComponents: childComponentsArr}} />
+        </ContentErrorBoundary>
+    );
+}
+
 const App = () => (
     <Router>
         <div className="l-docs-app c-docs-app">
@@ -72,7 +96,7 @@ const App = () => (
 
             {/** Foundation routes  */}
             <Route exact={true} path="/color" render={() => <Color />} />
-            <Route exact={true} path="/color-legacy" render={() => <ColorLegacy />} />
+            <Route exact={true} path="/color-envelope" render={() => <ColorEnvelope />} />
             <Route exact={true} path="/motion" render={() => <Motion />} />
             <Route exact={true} path="/typography" render={() => <Typography />} />
             <Route exact={true} path="/typography-legacy" render={() => <TypographyLegacy />} />
@@ -116,34 +140,20 @@ const App = () => (
                 })
                 .map((x, index) => {
                     return (
-                        <Route
-                            key={`route-${index}`}
-                            path={`/${x.folderName}`}
-                            render={(routeProps) => {
-                                const {childComponents} = x;
-
-                                // for each component: we create a route
-                                const getChildComponents = (childComponentsArray) => {
-                                    return childComponentsArray.map((childComponentName) => {
-                                        return docs.find((componentDoc) => {
-                                            return componentDoc.name === childComponentName;
-                                        });
-                                    });
-                                };
-
-                                const hasChildComponents = Boolean(childComponents) && childComponents.length > 0;
-
-                                const childComponentsArr = hasChildComponents
-                                    ? getChildComponents(childComponents)
-                                    : [];
-
-                                return (
-                                    <ContentErrorBoundary>
-                                        <Content data={{...routeProps, ...x, childComponents: childComponentsArr}} />
-                                    </ContentErrorBoundary>
-                                );
-                            }}
-                        />
+                        <React.Fragment>
+                            <Route
+                                exact={true}
+                                key={`route-${index}`}
+                                path={`/${x.folderName}/:topic`}
+                                render={(routeProps) => <ContentRoute docComponent={x} routeProps={routeProps} />}
+                            />
+                            <Route
+                                exact={true}
+                                key={`route-${index}`}
+                                path={`/${x.folderName}`}
+                                render={(routeProps) => <ContentRoute docComponent={x} routeProps={routeProps} />}
+                            />
+                        </React.Fragment>
                     );
                 })}
         </div>
