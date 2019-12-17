@@ -21,7 +21,7 @@
         "dist"
     ],
     "cmds:status": "stable",
-    "cmds:component": "meter",
+    "cmdscomponent": "meter",
     "cmds:menuname": "Meter",
     "cmds:shortdesc": "A short description goes here",
     "webpack:entry": "src/index.ts",
