@@ -16,7 +16,7 @@
         "tagreset": "node ../../build/tagreset.js --tagversion",
         "start": "npm run preview"
     },
-    "category": "structure",
+    "category": "data-visualization",
     "files": [
         "dist"
     ],
