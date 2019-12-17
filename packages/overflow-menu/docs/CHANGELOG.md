@@ -1,5 +1,9 @@
+#### 4.0.0 (17 Dec 2019)
+* Add: `iconSlot` prop for the ability to add an icon to the left of the Overflow menu item’s text.
+* Change: Adjust padding to visually accommodate icon.
+
 #### 3.3.0 (27 Nov 2019)
-* Add: Enhanced keyboard support. `End` will go the last item, `Home` will go to the first item. `a-z` will match the next item that starts with that letter. 
+* Add: Enhanced keyboard support. `End` will go the last item, `Home` will go to the first item. `a-z` will match the next item that starts with that letter.
 
 #### 3.2.0 (25 Nov 2019)
 * Add: Viewport collision detection on button press. If the overflow menu is close to the edge of the bottom of the viewport, it will estimate the height of the menu and try to determine if there is enough visibile height remaining on the window, if there is not - it will switch the overflow menu to launch from above.

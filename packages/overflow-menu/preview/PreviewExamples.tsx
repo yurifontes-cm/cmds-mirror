@@ -1,5 +1,6 @@
 import React, {Component, useState} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '../src';
+import {CloseIcon, DownloadIcon, StarIcon, SearchIcon} from '@cmds/icon';
 
 type State = {
     isActive: boolean;
@@ -263,6 +264,20 @@ const examples = [
                 </div>
             )
         }
+    },
+    {
+        name: 'Default',
+        category: 'With icons',
+        component: () => (
+            <div style={{padding: '0 25rem'}}>
+                <OverflowMenu id="icons">
+                    <OverflowMenuItem iconSlot={<StarIcon size="24" />}>Favorite</OverflowMenuItem>
+                    <OverflowMenuItem iconSlot={<SearchIcon size="24" />}>Magnify that shit</OverflowMenuItem>
+                    <OverflowMenuItem iconSlot={<DownloadIcon size="24" />}>Download that shit</OverflowMenuItem>
+                    <OverflowMenuItem isDestructiveAction={true} iconSlot={<CloseIcon size="24" />}>Cancel and move to drafts</OverflowMenuItem>
+                </OverflowMenu>
+            </div>
+        )
     },
     {
         name: 'Focus keyboard test',
