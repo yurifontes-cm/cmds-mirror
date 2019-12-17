@@ -19,7 +19,7 @@ interface Props {
     /**
      * Allows you to add an icon to the left of the component’s text.
      */
-    iconSlot?: React.ReactNode | React.ReactNode[];
+    iconSlot?: React.ReactNode;
     /**
      * Used to generate qa-hook (passed by the parent component)
      */
