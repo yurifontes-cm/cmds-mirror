@@ -48,15 +48,14 @@ const Layout = ({routeParams}) => {
         const {topic} = params;
 
         useEffect(() => {
-            // on  first load, set the active tab
-    
+            // on  first load, set the active tab, if there is no param, set to default (0)
             if (topic === undefined) {
                 setActiveTab(0);
                 return;
             }
 
+            // find the active topic that matches the section
             const activeTab = layoutTabs.findIndex(section => {
-
                 return section.id === topic;
             });
     
@@ -79,7 +78,7 @@ const Layout = ({routeParams}) => {
                 <Tabs id="layout-utils" activeTab={currentTab} label="Layout utilities" onSelect={(selectedIndex) => {
 
                     const newTab = layoutTabs[selectedIndex];
-                    // look up the index
+                    // since we can't pass in a React router link into this component yet, use the history API
                     history.pushState({}, '', `/#/layout/${newTab.id}`);
                     setActiveTab(selectedIndex);
                 }}>

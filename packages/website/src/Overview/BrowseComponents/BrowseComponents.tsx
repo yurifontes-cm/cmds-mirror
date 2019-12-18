@@ -1,5 +1,6 @@
 import React from 'react';
 import {Typeahead} from '@cmds/typeahead';
+import {Spacing} from '@cmds/spacing';
 
 /**
  * Version 1: they make a selection, we navigate - Done
@@ -24,6 +25,9 @@ const BrowseComponents = ({docs}) => {
 
     return (
         <div className="c-content">
+            <Spacing bottomSize="base">
+                <h1 className="doc-h1">Browse components</h1>
+            </Spacing>
             <div>
                 <Typeahead
                     id="Long"
