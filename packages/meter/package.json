@@ -16,12 +16,12 @@
         "tagreset": "node ../../build/tagreset.js --tagversion",
         "start": "npm run preview"
     },
-    "category": "structure",
+    "category": "data-visualization",
     "files": [
         "dist"
     ],
     "cmds:status": "stable",
-    "cmds:component": "meter",
+    "cmdscomponent": "meter",
     "cmds:menuname": "Meter",
     "cmds:shortdesc": "A short description goes here",
     "webpack:entry": "src/index.ts",

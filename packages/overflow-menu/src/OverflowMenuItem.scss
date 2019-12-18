@@ -1,15 +1,19 @@
 @import '@cmds/css-internal/index.scss';
 
+$overflow-menu-item-vertical-padding: 12;
+
 /**
  * Overflow menu Item
  *
  * 1. Aligns text to the left when the element is a button.
+ * 2. Defensively set explicit line height.
  */
 
 .cmds-overflow-menu__item-inner {
     color: $cmds-g-color-grey-900;
     display: block;
-    padding: rem($cmds-g-spacing-x-small) rem($cmds-g-space-regular);
+    padding: rem($overflow-menu-item-vertical-padding) rem($cmds-g-space-regular);
+    position: relative;
     text-align: left; // [1]
     text-decoration: none;
     width: 100%;
@@ -31,4 +35,17 @@
 .cmds-overflow-menu__item.is-destructive .cmds-overflow-menu__item-inner:focus {
     background-color: $cmds-g-color-red;
     color: $cmds-g-color-white;
+}
+
+.cmds-overflow-menu__item-icon {
+    position: absolute;
+}
+
+.cmds-overflow-menu__item-icon + .cmds-overflow-menu__item-text {
+    padding-left: rem($cmds-g-space-medium);
+}
+
+.cmds-overflow-menu__item-text {
+    line-height: 1.5; // [2]
+    white-space: nowrap;
 }

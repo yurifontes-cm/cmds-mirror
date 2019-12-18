@@ -1,3 +1,6 @@
+#### 5.0.1 (17 Dec 2019)
+* Fix: Remove whitespace underneath the spinner.
+
 #### 5.0.0 (28 Oct 2019)
 
 * Change: Remove className property
