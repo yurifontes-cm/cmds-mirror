@@ -1,4 +1,4 @@
-import React, {PureComponent} from 'react';
+import React, {useState, useEffect} from 'react';
 import {Codeblock} from '@cmds/codeblock';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
@@ -19,12 +19,51 @@ const  positionDirections = [
     'center-left',
 ];
 
-class Layout extends PureComponent {
-    constructor(props) {
-        super(props);
-    }
+const layoutTabs = [
+   {
+       id: 'center-alignment',
+   },
+   {
+       id: 'pinned',
+   },
+   {
+       id: 'positioning',
+   },
+   {
+       id: 'contained',
+   },
+   {
+       id: 'grouping',
+   }
+]
 
-    render() {
+const Layout = ({routeParams}) => {
+
+        const [currentTab, setActiveTab] = useState(0);
+
+        const {match} = routeParams;
+
+        const {params} = match;
+
+        const {topic} = params;
+
+        useEffect(() => {
+            // on  first load, set the active tab
+    
+            if (topic === undefined) {
+                setActiveTab(0);
+                return;
+            }
+
+            const activeTab = layoutTabs.findIndex(section => {
+
+                return section.id === topic;
+            });
+    
+            setActiveTab(activeTab);
+    
+        }, []);
+
 
         return (
             <div className="c-content">
@@ -37,7 +76,13 @@ class Layout extends PureComponent {
                     </Spacing>
                 </div>
 
-                <Tabs label="Layout utilities">
+                <Tabs id="layout-utils" activeTab={currentTab} label="Layout utilities" onSelect={(selectedIndex) => {
+
+                    const newTab = layoutTabs[selectedIndex];
+                    // look up the index
+                    history.pushState({}, '', `/#/layout/${newTab.id}`);
+                    setActiveTab(selectedIndex);
+                }}>
                     <Tab id="center-alignment" title="Center alignment">
                         <UtilitySummary
                             title="Vertical align center"
@@ -49,7 +94,7 @@ class Layout extends PureComponent {
                             <Spacing insideHorizontalSize="tiny">
                                 <Spacing outsideSize="base">
                                     <div className="doc-c-bg-white cmds-g-layout-vertical-center" style={{height: '200px'}}>
-                                        <Button>Calculate</Button>
+                                        <Button id="calculate">Calculate</Button>
                                     </div>
                                 </Spacing>
                                 <Codeblock language="html">
@@ -232,7 +277,7 @@ class Layout extends PureComponent {
                 </Tabs>
             </div>
         );
-    }
+
 }
 
 export {Layout};

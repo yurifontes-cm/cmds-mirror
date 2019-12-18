@@ -46,6 +46,7 @@ import {Motion} from '~foundation/Motion';
 import {Typography} from '~foundation/Typography';
 import {TypographyLegacy} from '~foundation/TypographyLegacy';
 
+import {GenericErrorBoundary} from '~components/GenericErrorBoundary';
 
 import './App.scss';
 
@@ -109,7 +110,11 @@ const App = () => (
             <Route exact={true} path="/break-word" render={() => <BreakWord />} />
             <Route exact={true} path="/layering" render={() => <Layering />} />
             <Route exact={true} path="/opacity" render={() => <Opacity />} />
-            <Route exact={true} path="/layout" render={() => <Layout />} />
+
+            <GenericErrorBoundary>
+                <Route path="/layout/:topic?" render={(routeParams) => <Layout routeParams={routeParams} />} />
+            </GenericErrorBoundary>
+
             <Route exact={true} path="/grid" render={() => <Grid />} />
             <Route exact={true} path="/templates" render={() => <Templates />} />
             {/** End: Layout routes */}
@@ -144,13 +149,7 @@ const App = () => (
                             <Route
                                 exact={true}
                                 key={`route-${index}`}
-                                path={`/${x.folderName}/:topic`}
-                                render={(routeProps) => <ContentRoute docComponent={x} routeProps={routeProps} />}
-                            />
-                            <Route
-                                exact={true}
-                                key={`route-${index}`}
-                                path={`/${x.folderName}`}
+                                path={`/${x.folderName}/:topic?`}
                                 render={(routeProps) => <ContentRoute docComponent={x} routeProps={routeProps} />}
                             />
                         </React.Fragment>
