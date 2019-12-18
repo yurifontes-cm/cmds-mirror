@@ -11,7 +11,7 @@ const toggleNoneSpacing = () => {
 
     return (
         <BorderElement>
-            <Spacing outsideSize={isActive ? 'large' : 'none'}>
+            <Spacing below={isActive ? 'large' : 'none'}>
                 What is this large spacing?{' '}
                 <button
                     onClick={() => {
@@ -26,52 +26,52 @@ const toggleNoneSpacing = () => {
 
 const singleOverrideSpacing = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="large" topSize="tiny">Inside vertical large, tiny top</Spacing>
+        <Spacing vertical="large" top="tiny">Inside vertical large, tiny top</Spacing>
     </BorderElement>
 );
 
 
 const topTinySpacing = () => (
     <BorderElement>
-        <Spacing topSize="tiny">Good morning!</Spacing>
+        <Spacing top="tiny">Good morning!</Spacing>
     </BorderElement>
 );
 
 const topSmallSpacing = () => (
     <BorderElement>
-        <Spacing topSize="small">Good morning!</Spacing>
+        <Spacing top="small">Good morning!</Spacing>
     </BorderElement>
 );
 
 const topBaseSpacing = () => (
     <BorderElement>
-        <Spacing topSize="base">Good morning!</Spacing>
+        <Spacing top="base">Good morning!</Spacing>
     </BorderElement>
 );
 
 const topMediumSpacing = () => (
     <BorderElement>
-        <Spacing topSize="medium">Good morning!</Spacing>
+        <Spacing top="medium">Good morning!</Spacing>
     </BorderElement>
 );
 
 
 const topLargeSpacing = () => (
     <BorderElement>
-        <Spacing topSize="large">Good morning!</Spacing>
+        <Spacing top="large">Good morning!</Spacing>
     </BorderElement>
 );
 
 const topXLargeSpacing = () => (
     <BorderElement>
-        <Spacing topSize="x-large">Good morning!</Spacing>
+        <Spacing top="x-large">Good morning!</Spacing>
     </BorderElement>
 );
 
 
 const topXXLargeSpacing = () => (
     <BorderElement>
-        <Spacing topSize="xx-large">Good morning!</Spacing>
+        <Spacing top="xx-large">Good morning!</Spacing>
     </BorderElement>
 );
 
@@ -80,90 +80,90 @@ const topXXLargeSpacing = () => (
 
 const bottomTinySpacing = () => (
     <BorderElement>
-        <Spacing bottomSize="tiny">Good morning!</Spacing>
+        <Spacing bottom="tiny">Good morning!</Spacing>
     </BorderElement>
 );
 
 const bottomSmallSpacing = () => (
     <BorderElement>
-        <Spacing bottomSize="small">Good morning!</Spacing>
+        <Spacing bottom="small">Good morning!</Spacing>
     </BorderElement>
 );
 
 const bottomBaseSpacing = () => (
     <BorderElement>
-        <Spacing bottomSize="base">Good morning!</Spacing>
+        <Spacing bottom="base">Good morning!</Spacing>
     </BorderElement>
 );
 
 const bottomMediumSpacing = () => (
     <BorderElement>
-        <Spacing bottomSize="medium">Good morning!</Spacing>
+        <Spacing bottom="medium">Good morning!</Spacing>
     </BorderElement>
 );
 
 
 const bottomLargeSpacing = () => (
     <BorderElement>
-        <Spacing bottomSize="large">Good morning!</Spacing>
+        <Spacing bottom="large">Good morning!</Spacing>
     </BorderElement>
 );
 
 const bottomXLargeSpacing = () => (
     <BorderElement>
-        <Spacing bottomSize="x-large">Good morning!</Spacing>
+        <Spacing bottom="x-large">Good morning!</Spacing>
     </BorderElement>
 );
 
 
 const bottomXXLargeSpacing = () => (
     <BorderElement>
-        <Spacing bottomSize="xx-large">Good morning!</Spacing>
+        <Spacing bottom="xx-large">Good morning!</Spacing>
     </BorderElement>
 );
 // left
 
 const leftTinySpacing = () => (
     <BorderElement>
-        <Spacing leftSize="tiny">Good morning!</Spacing>
+        <Spacing left="tiny">Good morning!</Spacing>
     </BorderElement>
 );
 
 const leftSmallSpacing = () => (
     <BorderElement>
-        <Spacing leftSize="small">Good morning!</Spacing>
+        <Spacing left="small">Good morning!</Spacing>
     </BorderElement>
 );
 
 const leftBaseSpacing = () => (
     <BorderElement>
-        <Spacing leftSize="base">Good morning!</Spacing>
+        <Spacing left="base">Good morning!</Spacing>
     </BorderElement>
 );
 
 const leftMediumSpacing = () => (
     <BorderElement>
-        <Spacing leftSize="medium">Good morning!</Spacing>
+        <Spacing left="medium">Good morning!</Spacing>
     </BorderElement>
 );
 
 
 const leftLargeSpacing = () => (
     <BorderElement>
-        <Spacing leftSize="large">Good morning!</Spacing>
+        <Spacing left="large">Good morning!</Spacing>
     </BorderElement>
 );
 
 const leftXLargeSpacing = () => (
     <BorderElement>
-        <Spacing leftSize="x-large">Good morning!</Spacing>
+        <Spacing left="x-large">Good morning!</Spacing>
     </BorderElement>
 );
 
 
 const leftXXLargeSpacing = () => (
     <BorderElement>
-        <Spacing leftSize="xx-large">Good morning!</Spacing>
+        <Spacing left="xx-large">Good morning!</Spacing>
     </BorderElement>
 );
 
@@ -171,45 +171,45 @@ const leftXXLargeSpacing = () => (
 
 const rightTinySpacing = () => (
     <BorderElement>
-        <Spacing rightSize="tiny">Good morning!</Spacing>
+        <Spacing right="tiny">Good morning!</Spacing>
     </BorderElement>
 );
 
 const rightSmallSpacing = () => (
     <BorderElement>
-        <Spacing rightSize="small">Good morning!</Spacing>
+        <Spacing right="small">Good morning!</Spacing>
     </BorderElement>
 );
 
 const rightBaseSpacing = () => (
     <BorderElement>
-        <Spacing rightSize="base">Good morning!</Spacing>
+        <Spacing right="base">Good morning!</Spacing>
     </BorderElement>
 );
 
 const rightMediumSpacing = () => (
     <BorderElement>
-        <Spacing rightSize="medium">Good morning!</Spacing>
+        <Spacing right="medium">Good morning!</Spacing>
     </BorderElement>
 );
 
 
 const rightLargeSpacing = () => (
     <BorderElement>
-        <Spacing rightSize="large">Good morning!</Spacing>
+        <Spacing right="large">Good morning!</Spacing>
     </BorderElement>
 );
 
 const rightXLargeSpacing = () => (
     <BorderElement>
-        <Spacing rightSize="x-large">Good morning!</Spacing>
+        <Spacing right="x-large">Good morning!</Spacing>
     </BorderElement>
 );
 
 
 const rightXXLargeSpacing = () => (
     <BorderElement>
-        <Spacing rightSize="xx-large">Good morning!</Spacing>
+        <Spacing right="xx-large">Good morning!</Spacing>
     </BorderElement>
 );
 
@@ -223,7 +223,7 @@ const defaultSpacing = () => (
 
 const insideSpacingTiny = () => (
     <BorderElement>
-        <Spacing insideSize="tiny">
+        <Spacing inside="tiny">
             inside tiny spacing
         </Spacing>
     </BorderElement>
@@ -231,7 +231,7 @@ const insideSpacingTiny = () => (
 
 const insideSpacingSmall = () => (
     <BorderElement>
-        <Spacing insideSize="small">
+        <Spacing inside="small">
             inside small spacing
         </Spacing>
     </BorderElement>
@@ -239,7 +239,7 @@ const insideSpacingSmall = () => (
 
 const insideSpacingBase = () => (
     <BorderElement>
-        <Spacing insideSize="base">
+        <Spacing inside="base">
             inside base spacing
         </Spacing>
     </BorderElement>
@@ -247,7 +247,7 @@ const insideSpacingBase = () => (
 
 const insideSpacingMedium = () => (
     <BorderElement>
-        <Spacing insideSize="medium">
+        <Spacing inside="medium">
             inside medium spacing
         </Spacing>
     </BorderElement>
@@ -255,7 +255,7 @@ const insideSpacingMedium = () => (
 
 const insideSpacingLarge = () => (
     <BorderElement>
-        <Spacing insideSize="large">
+        <Spacing inside="large">
             inside large spacing
         </Spacing>
     </BorderElement>
@@ -263,7 +263,7 @@ const insideSpacingLarge = () => (
 
 const insideSpacingXLarge = () => (
     <BorderElement>
-        <Spacing insideSize="x-large">
+        <Spacing inside="x-large">
             inside x-large spacing
         </Spacing>
     </BorderElement>
@@ -271,7 +271,7 @@ const insideSpacingXLarge = () => (
 
 const insideSpacingXXLarge = () => (
     <BorderElement>
-        <Spacing insideSize="xx-large">
+        <Spacing inside="xx-large">
             inside xx-large spacing
         </Spacing>
     </BorderElement>
@@ -279,7 +279,7 @@ const insideSpacingXXLarge = () => (
 
 const insideSpacingNone = () => (
     <BorderElement>
-        <Spacing insideSize="none">
+        <Spacing inside="none">
             inside none spacing
         </Spacing>
     </BorderElement>
@@ -287,7 +287,7 @@ const insideSpacingNone = () => (
 
 const insideHorizontalSpacingTiny = () => (
     <BorderElement>
-        <Spacing insideHorizontalSize="tiny">
+        <Spacing horizontal="tiny">
             <strong>inside horizontal tiny spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -297,7 +297,7 @@ const insideHorizontalSpacingTiny = () => (
 
 const insideHorizontalSpacingSmall = () => (
     <BorderElement>
-        <Spacing insideHorizontalSize="small">
+        <Spacing horizontal="small">
             <strong>inside horizontal small spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -307,7 +307,7 @@ const insideHorizontalSpacingSmall = () => (
 
 const insideHorizontalSpacingBase = () => (
     <BorderElement>
-        <Spacing insideHorizontalSize="base">
+        <Spacing horizontal="base">
             <strong>inside horizontal base spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -317,7 +317,7 @@ const insideHorizontalSpacingBase = () => (
 
 const insideHorizontalSpacingMedium = () => (
     <BorderElement>
-        <Spacing insideHorizontalSize="medium">
+        <Spacing horizontal="medium">
             <strong>inside horizontal medium spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -327,7 +327,7 @@ const insideHorizontalSpacingMedium = () => (
 
 const insideHorizontalSpacingLarge = () => (
     <BorderElement>
-        <Spacing insideHorizontalSize="large">
+        <Spacing horizontal="large">
             <strong>inside horizontal large spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -337,7 +337,7 @@ const insideHorizontalSpacingLarge = () => (
 
 const insideHorizontalSpacingXLarge = () => (
     <BorderElement>
-        <Spacing insideHorizontalSize="x-large">
+        <Spacing horizontal="x-large">
             <strong>inside horizontal x-large</strong> spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -347,7 +347,7 @@ const insideHorizontalSpacingXLarge = () => (
 
 const insideHorizontalSpacingXXLarge = () => (
     <BorderElement>
-        <Spacing insideHorizontalSize="xx-large">
+        <Spacing horizontal="xx-large">
             <strong>inside horizontal xx-large</strong> spacing Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -357,7 +357,7 @@ const insideHorizontalSpacingXXLarge = () => (
 
 const insideHorizontalSpacingNone = () => (
     <BorderElement>
-        <Spacing insideHorizontalSize="none">
+        <Spacing horizontal="none">
             <strong>inside horizontal none spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -367,7 +367,7 @@ const insideHorizontalSpacingNone = () => (
 
 const insideVerticalSpacingTiny = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="tiny">
+        <Spacing vertical="tiny">
             <strong>inside vertical tiny spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -377,7 +377,7 @@ const insideVerticalSpacingTiny = () => (
 
 const insideVerticalSpacingSmall = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="small">
+        <Spacing vertical="small">
             <strong>inside vertical small spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -387,7 +387,7 @@ const insideVerticalSpacingSmall = () => (
 
 const insideVerticalSpacingBase = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="base">
+        <Spacing vertical="base">
             <strong>inside vertical base spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -397,7 +397,7 @@ const insideVerticalSpacingBase = () => (
 
 const insideVerticalSpacingMedium = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="medium">
+        <Spacing vertical="medium">
             <strong>inside vertical large spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -407,7 +407,7 @@ const insideVerticalSpacingMedium = () => (
 
 const insideVerticalSpacingLarge = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="large">
+        <Spacing vertical="large">
             <strong>inside vertical large spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -417,7 +417,7 @@ const insideVerticalSpacingLarge = () => (
 
 const insideVerticalSpacingXLarge = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="x-large">
+        <Spacing vertical="x-large">
             <strong>inside vertical x-large spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -427,7 +427,7 @@ const insideVerticalSpacingXLarge = () => (
 
 const insideVerticalSpacingXXLarge = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="xx-large">
+        <Spacing vertical="xx-large">
             <strong>inside vertical xx-large spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -437,7 +437,7 @@ const insideVerticalSpacingXXLarge = () => (
 
 const insideVerticalSpacingNone = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="none">
+        <Spacing vertical="none">
             <strong>inside vertical none spacing</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -447,7 +447,7 @@ const insideVerticalSpacingNone = () => (
 
 const insideSpacingLargeSmall = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="large" insideHorizontalSize="small">
+        <Spacing vertical="large" horizontal="small">
             <strong>inside large (vertical) and small (horizontal)</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -457,7 +457,7 @@ const insideSpacingLargeSmall = () => (
 
 const insideSpacingBaseMedium = () => (
     <BorderElement>
-        <Spacing insideVerticalSize="base" insideHorizontalSize="medium">
+        <Spacing vertical="base" horizontal="medium">
             <strong>inside base (vertical) and medium (horizontal)</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground
             round. T-bone bresaola hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken
             pastrami leberkas buffalo ground round sirloin short loin ham hock.
@@ -467,10 +467,10 @@ const insideSpacingBaseMedium = () => (
 
 const outsideSpacingTiny = () => (
     <div>
-        <Spacing outsideSize="tiny">
+        <Spacing below="tiny">
             <BorderElement>outside tiny spacing</BorderElement>
         </Spacing>
-        <Spacing outsideSize="tiny">
+        <Spacing below="tiny">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
@@ -478,10 +478,10 @@ const outsideSpacingTiny = () => (
 
 const outsideSpacingSmall = () => (
     <div>
-        <Spacing outsideSize="small">
+        <Spacing below="small">
             <BorderElement>outside small spacing</BorderElement>
         </Spacing>
-        <Spacing outsideSize="small">
+        <Spacing below="small">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
@@ -489,10 +489,10 @@ const outsideSpacingSmall = () => (
 
 const outsideSpacingBase = () => (
     <div>
-        <Spacing outsideSize="base">
+        <Spacing below="base">
             <BorderElement>outside base spacing</BorderElement>
         </Spacing>
-        <Spacing outsideSize="base">
+        <Spacing below="base">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
@@ -500,10 +500,10 @@ const outsideSpacingBase = () => (
 
 const outsideSpacingMedium = () => (
     <div>
-        <Spacing outsideSize="medium">
+        <Spacing below="medium">
             <BorderElement>outside medium spacing</BorderElement>
         </Spacing>
-        <Spacing outsideSize="medium">
+        <Spacing below="medium">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
@@ -511,10 +511,10 @@ const outsideSpacingMedium = () => (
 
 const outsideSpacingLarge = () => (
     <div>
-        <Spacing outsideSize="large">
+        <Spacing below="large">
             <BorderElement>outside large spacing</BorderElement>
         </Spacing>
-        <Spacing outsideSize="large">
+        <Spacing below="large">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
@@ -522,10 +522,10 @@ const outsideSpacingLarge = () => (
 
 const outsideSpacingXLarge = () => (
     <div>
-        <Spacing outsideSize="x-large">
+        <Spacing below="x-large">
             <BorderElement>outside x-large spacing</BorderElement>
         </Spacing>
-        <Spacing outsideSize="x-large">
+        <Spacing below="x-large">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
@@ -533,10 +533,10 @@ const outsideSpacingXLarge = () => (
 
 const outsideSpacingXXLarge = () => (
     <div>
-        <Spacing outsideSize="xx-large">
+        <Spacing below="xx-large">
             <BorderElement>outside xx-large spacing</BorderElement>
         </Spacing>
-        <Spacing outsideSize="xx-large">
+        <Spacing below="xx-large">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
@@ -544,17 +544,17 @@ const outsideSpacingXXLarge = () => (
 
 const outsideSpacingNone = () => (
     <div>
-        <Spacing outsideSize="none">
+        <Spacing below="none">
             <BorderElement>outside none spacing</BorderElement>
         </Spacing>
-        <Spacing outsideSize="none">
+        <Spacing below="none">
             <BorderElement>next element</BorderElement>
         </Spacing>
     </div>
 );
 
 const childrenSpacingTiny = () => (
-    <Spacing childrenSize="tiny">
+    <Spacing between="tiny">
         <BorderElement>children tiny spacing</BorderElement>
         <BorderElement>children tiny spacing</BorderElement>
         <BorderElement>children tiny spacing</BorderElement>
@@ -565,7 +565,7 @@ const childrenSpacingTiny = () => (
 );
 
 const childrenSpacingSmall = () => (
-    <Spacing childrenSize="small">
+    <Spacing between="small">
         <BorderElement>children small spacing</BorderElement>
         <BorderElement>children small spacing</BorderElement>
         <BorderElement>children small spacing</BorderElement>
@@ -576,7 +576,7 @@ const childrenSpacingSmall = () => (
 );
 
 const childrenSpacingBase = () => (
-    <Spacing childrenSize="base">
+    <Spacing between="base">
         <BorderElement>children base spacing</BorderElement>
         <BorderElement>children base spacing</BorderElement>
         <BorderElement>children base spacing</BorderElement>
@@ -587,7 +587,7 @@ const childrenSpacingBase = () => (
 );
 
 const childrenSpacingMedium = () => (
-    <Spacing childrenSize="medium">
+    <Spacing between="medium">
         <BorderElement>children medium spacing</BorderElement>
         <BorderElement>children medium spacing</BorderElement>
         <BorderElement>children medium spacing</BorderElement>
@@ -598,7 +598,7 @@ const childrenSpacingMedium = () => (
 );
 
 const childrenSpacingLarge = () => (
-    <Spacing childrenSize="large">
+    <Spacing between="large">
         <BorderElement>children large spacing</BorderElement>
         <BorderElement>children large spacing</BorderElement>
         <BorderElement>children large spacing</BorderElement>
@@ -609,7 +609,7 @@ const childrenSpacingLarge = () => (
 );
 
 const childrenSpacingXLarge = () => (
-    <Spacing childrenSize="x-large">
+    <Spacing between="x-large">
         <BorderElement>children x-large spacing</BorderElement>
         <BorderElement>children x-large spacing</BorderElement>
         <BorderElement>children x-large spacing</BorderElement>
@@ -620,16 +620,16 @@ const childrenSpacingXLarge = () => (
 );
 
 const nestedChildrenSpacingSmallInnerSpacingLarge = () => (
-    <Spacing childrenSize="small">
+    <Spacing between="small">
         <BorderElement>
-            <Spacing insideVerticalSize="large" insideHorizontalSize="large">
+            <Spacing vertical="large" horizontal="large">
                 Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
                 hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
                 buffalo ground round sirloin short loin ham hock.
             </Spacing>
         </BorderElement>
         <BorderElement>
-            <Spacing insideVerticalSize="large" insideHorizontalSize="large">
+            <Spacing vertical="large" horizontal="large">
                 Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
                 hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
                 buffalo ground round sirloin short loin ham hock.
@@ -640,375 +640,29 @@ const nestedChildrenSpacingSmallInnerSpacingLarge = () => (
 
 const nestedOutsideSpacingLargeInnerSpacingBase = () => (
     <div>
-        <Spacing outsideSize="large">
+        <Spacing below="large">
             <BorderElement>
-                <Spacing insideVerticalSize="base" insideHorizontalSize="base">
+                <Spacing vertical="base" horizontal="base">
                     Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
                     hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
                     buffalo ground round sirloin short loin ham hock.
                 </Spacing>
             </BorderElement>
         </Spacing>
-        <Spacing outsideSize="large">
+        <Spacing below="large">
             <BorderElement>
-                <Spacing insideVerticalSize="base" insideHorizontalSize="base">
+                <Spacing vertical="base" horizontal="base">
                     Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
                     hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
                     buffalo ground round sirloin short loin ham hock.
                 </Spacing>
-            </BorderElement>
-        </Spacing>
-    </div>
-);
-
-const oldInsideSpacing = () => (
-    <div>
-        <BorderElement>
-            <Spacing type="inside" size="tiny">
-                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside" size="small">
-                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside" size="base">
-                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside" size="medium">
-                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside" size="large">
-                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside" size="x-large">
-                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside" size="xx-large">
-                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-    </div>
-);
-
-const oldInsideVerticalSpacing = () => (
-    <div>
-        <BorderElement>
-            <Spacing type="inside-vertical" size="tiny">
-                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside-vertical" size="small">
-                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside-vertical" size="base">
-                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside-vertical" size="medium">
-                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside-vertical" size="large">
-                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside-vertical" size="x-large">
-                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside-vertical" size="xx-large">
-                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-    </div>
-);
-
-const oldInsideHorizontalSpacing = () => (
-    <div>
-        <BorderElement>
-            <Spacing type="inside-horizontal" size="tiny">
-                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside-horizontal" size="small">
-                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside-horizontal" size="base">
-                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside-horizontal" size="medium">
-                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside-horizontal" size="large">
-                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside-horizontal" size="x-large">
-                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-        <BorderElement>
-            <Spacing type="inside-horizontal" size="xx-large">
-                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </Spacing>
-        </BorderElement>
-    </div>
-);
-
-const oldOutsideSpacing = () => (
-    <div>
-        <Spacing type="outside" size="tiny">
-            <BorderElement>
-                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-        <Spacing type="outside" size="small">
-            <BorderElement>
-                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-        <Spacing type="outside" size="base">
-            <BorderElement>
-                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-        <Spacing type="outside" size="medium">
-            <BorderElement>
-                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-        <Spacing type="outside" size="large">
-            <BorderElement>
-                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-        <Spacing type="outside" size="x-large">
-            <BorderElement>
-                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-        <Spacing type="outside" size="xx-large">
-            <BorderElement>
-                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-    </div>
-);
-
-const oldChildrenSpacing = () => (
-    <div>
-        <Spacing type="children" size="tiny">
-            <BorderElement>
-                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>tiny size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-        <Divider spacing="medium" />
-        <Spacing type="children" size="small">
-            <BorderElement>
-                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>small size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-        <Divider spacing="medium" />
-        <Spacing type="children" size="base">
-            <BorderElement>
-                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>base size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-        <Divider spacing="medium" />
-        <Spacing type="children" size="medium">
-            <BorderElement>
-                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>medium size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-        <Divider spacing="medium" />
-        <Spacing type="children" size="large">
-            <BorderElement>
-                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-        <Divider spacing="medium" />
-        <Spacing type="children" size="x-large">
-            <BorderElement>
-                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>x-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-        </Spacing>
-        <Divider spacing="medium" />
-        <Spacing type="children" size="xx-large">
-            <BorderElement>
-                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
-            </BorderElement>
-            <BorderElement>
-                <strong>xx-large size</strong> Bacon ipsum dolor amet cupim ball tip tenderloin frankfurter. Swine flank strip steak ground round. T-bone bresaola
-                hamburger shank alcatra jerky. Frankfurter pork loin chicken tail, meatloaf jerky picanha turducken pastrami leberkas
-                buffalo ground round sirloin short loin ham hock.
             </BorderElement>
         </Spacing>
     </div>
 );
 
 const examples = [
-   
+
     {
         category: 'Default',
         name: 'Default',
@@ -1381,31 +1035,6 @@ const examples = [
         category: 'Conditional',
         name: 'Outside toggle',
         component: toggleNoneSpacing,
-    },
-    {
-        category: '🕰 legacy shit',
-        name: 'Inside spacing',
-        component: oldInsideSpacing,
-    },
-    {
-        category: '🕰 legacy shit',
-        name: 'Inside vertical spacing',
-        component: oldInsideVerticalSpacing,
-    },
-    {
-        category: '🕰 legacy shit',
-        name: 'Inside horizontal spacing',
-        component: oldInsideHorizontalSpacing,
-    },
-    {
-        category: '🕰 legacy shit',
-        name: 'Outside spacing',
-        component: oldOutsideSpacing,
-    },
-    {
-        category: '🕰 legacy shit',
-        name: 'Children spacing',
-        component: oldChildrenSpacing,
     },
 ];
 

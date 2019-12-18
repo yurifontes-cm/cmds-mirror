@@ -22,7 +22,7 @@ describe('Spacing', () => {
             </Spacing>
         );
 
-       
+
         expect(wrapper.find('.cmds-spacing--inside-bottom-none').length).toEqual(1);
         expect(wrapper.find('.cmds-spacing--inside-top-none').length).toEqual(1);
         expect(wrapper.find('.cmds-spacing--inside-left-none').length).toEqual(1);
@@ -31,7 +31,7 @@ describe('Spacing', () => {
 
     it('should render inside horizontal size correctly', () => {
         const wrapper = shallow(
-            <Spacing insideHorizontalSize="small">
+            <Spacing horizontal="small">
                 <div>hello</div>
                 <div>goodbye</div>
             </Spacing>
@@ -46,7 +46,7 @@ describe('Spacing', () => {
 
     it('should render inside vertical size correctly', () => {
         const wrapper = shallow(
-            <Spacing insideVerticalSize="small">
+            <Spacing vertical="small">
                 <div>hello</div>
                 <div>goodbye</div>
             </Spacing>
@@ -60,7 +60,7 @@ describe('Spacing', () => {
 
     it('should render outside size correctly', () => {
         const wrapper = shallow(
-            <Spacing outsideSize="x-large">
+            <Spacing below="x-large">
                 <div>hello</div>
                 <div>goodbye</div>
             </Spacing>
@@ -71,7 +71,7 @@ describe('Spacing', () => {
 
     it('should render children class correctly', () => {
         const wrapper = shallow(
-            <Spacing childrenSize="medium">
+            <Spacing between="medium">
                 <div>hello</div>
                 <div>goodbye</div>
             </Spacing>
@@ -82,7 +82,7 @@ describe('Spacing', () => {
 
     it('should render inside size correctly', () => {
         const wrapper = shallow(
-            <Spacing insideSize="large">
+            <Spacing inside="large">
                 <div>hello</div>
                 <div>goodbye</div>
             </Spacing>
@@ -119,7 +119,7 @@ describe('Spacing', () => {
 
     it('should not render inside size with repeated name', () => {
         const wrapper = shallow(
-            <Spacing insideVerticalSize="large" insideHorizontalSize="large">
+            <Spacing vertical="large" horizontal="large">
                 <div>hello</div>
                 <div>goodbye</div>
             </Spacing>
@@ -133,7 +133,7 @@ describe('Spacing', () => {
 
     it('should override less specific sizes with more specific sizes', () => {
         const wrapper = shallow(
-            <Spacing insideVerticalSize="large" insideHorizontalSize="large" topSize="tiny">
+            <Spacing vertical="large" horizontal="large" top="tiny">
                 <div>hello</div>
                 <div>goodbye</div>
             </Spacing>
