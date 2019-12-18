@@ -41,6 +41,23 @@ const displayMonth = (month: number) => {
 };
 
 const displayDate = (date: number) => {
+    // IE 11 polyfill for padStart
+    if (!String.prototype.padStart) {
+        String.prototype.padStart = function padStart(targetLength, padString) {
+            targetLength = targetLength >> 0; //truncate if number or convert non-number to 0;
+            padString = String(typeof padString !== 'undefined' ? padString : ' ');
+            if (this.length > targetLength) {
+                return String(this);
+            } else {
+                targetLength = targetLength - this.length;
+                if (targetLength > padString.length) {
+                    padString += padString.repeat(targetLength / padString.length); //append to original to ensure we are longer than needed
+                }
+                return padString.slice(0, targetLength) + String(this);
+            }
+        };
+    }
+
     return date.toString().padStart(2, '0');
 };
 
@@ -49,7 +66,7 @@ const getCalDetails = (
     selectedMonth: number,
     selectedYear: number,
     direction: 'prev' | 'next' | 'current'
-): (number)[] => {
+): number[] => {
     const cTable = generateCalendarTableArray(calendar);
 
     let cSelectedMonth = 0;
