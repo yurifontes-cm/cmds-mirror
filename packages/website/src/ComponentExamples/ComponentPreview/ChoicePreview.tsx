@@ -47,12 +47,12 @@ const ChoicePreview = () => (
             </Spacing>
             <Choice
                 defaultChecked={true}
-                id="apple"
+                id="preview-apple"
                 label="Apples"
                 name="fruit"
             />
             <Choice
-                id="pear"
+                id="preview-pear"
                 label="Pears"
                 name="fruit"
             />
@@ -69,28 +69,28 @@ const ChoicePreview = () => (
                                 type="checkbox"
                                 name="checkboxes"
                                 label="Ur Life One Night"
-                                id="checkbox-1"
+                                id="preview-checkbox-1"
                                 onChange={handleCheckboxChange}
                             />
                             <Choice
                                 type="checkbox"
                                 name="checkboxes"
                                 label="Can’t Keep Checking My Phone"
-                                id="checkbox-2"
+                                id="preview-checkbox-2"
                                 onChange={handleCheckboxChange}
                             />
                             <Choice
                                 type="checkbox"
                                 name="checkboxes"
                                 label="Extreme Wealth and Casual Cruelty"
-                                id="checkbox-3"
+                                id="preview-checkbox-3"
                                 onChange={handleCheckboxChange}
                             />
                             <Choice
                                 type="checkbox"
                                 name="checkboxes"
                                 label="The World Is Crowded"
-                                id="checkbox-4"
+                                id="preview-checkbox-4"
                                 onChange={handleCheckboxChange}
                             />
                         </div>
@@ -113,7 +113,7 @@ const ChoicePreview = () => (
                                     label="Musician, deceased"
                                     name="radio-panel"
                                     heading="David Bowie"
-                                    id="panel-1"
+                                    id="preview-panel-1"
                                     onChange={toggleCheck('one')}
                                 />
                             </div>
@@ -125,7 +125,7 @@ const ChoicePreview = () => (
                                     defaultChecked={true}
                                     name="radio-panel"
                                     heading="Kurt Cobain"
-                                    id="panel-2"
+                                    id="preview-panel-2"
                                     onChange={toggleCheck('two')}
                                 />
                             </div>
@@ -136,7 +136,7 @@ const ChoicePreview = () => (
                                     label="Foo Fighters"
                                     name="radio-panel"
                                     heading="Dave Grohl"
-                                    id="panel-3"
+                                    id="preview-panel-3"
                                     onChange={toggleCheck('three')}
                                 />
                             </div>
@@ -147,7 +147,7 @@ const ChoicePreview = () => (
                                     label="Marianas Trench"
                                     name="radio-panel"
                                     heading="Josh Ramsay"
-                                    id="panel-4"
+                                    id="preview-panel-4"
                                     onChange={toggleCheck('four')}
                                 />
                             </div>
