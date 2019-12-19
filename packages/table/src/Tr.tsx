@@ -18,6 +18,7 @@ interface Props {
     id: string;
     isActive?: boolean;
     isActionsHidden?: boolean;
+    isSelected?: boolean;
 }
 
 class Tr extends PureComponent<Props> {
@@ -63,10 +64,15 @@ class Tr extends PureComponent<Props> {
          * Signals if the component is in an active state. Will apply to `data-table` appearance only.
          */
         isActive: PropTypes.bool,
+        /**
+         * Signals if the component is selected. Controls the checkbox.
+         */
+        isSelected: PropTypes.bool,
     }
 
     render() {
-        const {actions, children, href, isActionsHidden, id, isActive, ...props} = this.props;
+        const {actions, children, href, isActionsHidden, isSelected, id, isActive, ...props} = this.props;
+
 
         return (
             <tr
@@ -74,6 +80,7 @@ class Tr extends PureComponent<Props> {
                 {
                     'cmds-tr': true,
                     'is-active': isActive,
+                    'is-selected': isSelected,
                 }
             )}>
                 {React.Children.toArray(children).map((tableCell: any, index: number) => {

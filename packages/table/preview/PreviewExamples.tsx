@@ -2071,6 +2071,74 @@ const tableWithActionsHidden = () => (
         </Tr>
     </Table>
 
+);
+
+
+const tableWithIsSelected = () => (
+    <Table appearance="data-table">
+        <Tr
+            id="1"
+            actions={[
+                {
+                    id: 'duplicate',
+                    name: 'Duplicate',
+                    onClick: () => {
+                        console.log('you clicked duplicate');
+                    },
+                },
+                {
+                    id: 'design-spam-test',
+                    name: 'Run a design and spam test',
+                    onClick: () => {
+                        console.log('you clicked run a design and spam test');
+                    },
+                },
+                {
+                    id: 'delete-campaign',
+                    name: 'Delete',
+                    onClick: () => {
+                        console.log('you clicked delete');
+                    },
+                    isDestructiveAction: true,
+                },
+            ]}
+            href="#"
+        >
+            <td>We have actions</td>
+        </Tr>
+        <Tr
+            id="2"
+            actions={[
+                {
+                    id: 'duplicate',
+                    name: 'Duplicate',
+                    onClick: () => {
+                        console.log('you clicked duplicate');
+                    },
+                },
+                {
+                    id: 'design-spam-test',
+                    name: 'Run a design and spam test',
+                    onClick: () => {
+                        console.log('you clicked run a design and spam test');
+                    },
+                },
+                {
+                    id: 'delete-campaign',
+                    name: 'Delete',
+                    onClick: () => {
+                        console.log('you clicked delete');
+                    },
+                    isDestructiveAction: true,
+                },
+            ]}
+            isSelected={true}
+            href="#"
+        >
+            <td>I should be selected</td>
+        </Tr>
+    </Table>
+
 )
 
 
@@ -2176,6 +2244,11 @@ const examples = [
         name: 'Actions Hidden',
         category: 'isActionsHidden',
         component: tableWithActionsHidden,
+    },
+    {
+        name: 'Selected',
+        category: 'isSelected',
+        component: tableWithIsSelected,
     },
 ];
 
