@@ -17,6 +17,7 @@ interface Props {
     href?: string;
     id: string;
     isActive?: boolean;
+    isActionsHidden?: boolean;
 }
 
 class Tr extends PureComponent<Props> {
@@ -65,7 +66,7 @@ class Tr extends PureComponent<Props> {
     }
 
     render() {
-        const {actions, children, href, id, isActive, ...props} = this.props;
+        const {actions, children, href, isActionsHidden, id, isActive, ...props} = this.props;
 
         return (
             <tr
@@ -107,6 +108,7 @@ class Tr extends PureComponent<Props> {
                 })}
                 {actions && (
                     <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle">
+                        {!isActionsHidden ? (
                         <div className="cmds-td__overflow-actions-menu">
                             <OverflowMenu
                                 id={`tr-${id}`}
@@ -124,7 +126,8 @@ class Tr extends PureComponent<Props> {
                                     </OverflowMenuItem>
                                 ))}
                             </OverflowMenu>
-                        </div>
+                        </div>) : (<React.Fragment>&nbsp;</React.Fragment>)
+                        }
                     </td>
                 )}
             </tr>

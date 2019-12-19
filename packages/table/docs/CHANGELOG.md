@@ -1,3 +1,6 @@
+#### 7.5.0 (19 Dec 2019)
+* Add: isActionsHidden boolean - this hides the actions of the `Tr` component
+
 #### 7.4.0 (19 Dec 2019)
 * Add: density property to table, `comfortable` (default) and `compact` controls the vertical spacing of each cell
 

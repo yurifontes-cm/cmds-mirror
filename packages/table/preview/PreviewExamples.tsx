@@ -2006,6 +2006,73 @@ const densityComfortableTable = () => {
     );
 }
 
+const tableWithActionsHidden = () => (
+    <Table>
+        <Tr
+            id="1"
+            actions={[
+                {
+                    id: 'duplicate',
+                    name: 'Duplicate',
+                    onClick: () => {
+                        console.log('you clicked duplicate');
+                    },
+                },
+                {
+                    id: 'design-spam-test',
+                    name: 'Run a design and spam test',
+                    onClick: () => {
+                        console.log('you clicked run a design and spam test');
+                    },
+                },
+                {
+                    id: 'delete-campaign',
+                    name: 'Delete',
+                    onClick: () => {
+                        console.log('you clicked delete');
+                    },
+                    isDestructiveAction: true,
+                },
+            ]}
+            href="#"
+        >
+            <td>We have actions</td>
+        </Tr>
+        <Tr
+            id="2"
+            actions={[
+                {
+                    id: 'duplicate',
+                    name: 'Duplicate',
+                    onClick: () => {
+                        console.log('you clicked duplicate');
+                    },
+                },
+                {
+                    id: 'design-spam-test',
+                    name: 'Run a design and spam test',
+                    onClick: () => {
+                        console.log('you clicked run a design and spam test');
+                    },
+                },
+                {
+                    id: 'delete-campaign',
+                    name: 'Delete',
+                    onClick: () => {
+                        console.log('you clicked delete');
+                    },
+                    isDestructiveAction: true,
+                },
+            ]}
+            isActionsHidden={true}
+            href="#"
+        >
+            <td>We have hidden actions</td>
+        </Tr>
+    </Table>
+
+)
+
 
 
 const examples = [
@@ -2104,6 +2171,11 @@ const examples = [
         name: 'Comfortable',
         category: 'Density',
         component: densityComfortableTable,
+    },
+    {
+        name: 'Actions Hidden',
+        category: 'isActionsHidden',
+        component: tableWithActionsHidden,
     },
 ];
 
