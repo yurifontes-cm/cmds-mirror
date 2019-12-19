@@ -13,6 +13,8 @@ import {InstallationInstructions} from './InstallationInstructions';
 
 const Content = ({data}) => {
 
+    const {ga = () => {}} = window;
+
     const {match} = data;
     const {params} = match;
     const {topic} = params;
@@ -26,6 +28,13 @@ const Content = ({data}) => {
     const ComponentPreview = componentPreviewRegister[name];
     const ExampleMarkup = exampleRegister[name];
     const ComponentGuidelines = guidelinesRegister[name];
+
+
+    const analyticsPage = topic ? `/${folderName}/${topic}` : `/${folderName}`;
+    ga('set', 'page', analyticsPage);
+    ga('set', 'title', `${folderName}`);
+    ga('send', 'pageview');
+
 
     const hasChildComponents = !!(Boolean(childComponents) && childComponents.length > 0);
 
