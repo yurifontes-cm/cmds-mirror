@@ -18,6 +18,7 @@ interface Props {
     id: string;
     isActive?: boolean;
     isActionsHidden?: boolean;
+    isSelectable?: boolean;
     isSelected?: boolean;
 }
 
@@ -70,9 +71,22 @@ class Tr extends PureComponent<Props> {
         isSelected: PropTypes.bool,
     }
 
-    render() {
-        const {actions, children, href, isActionsHidden, isSelected, id, isActive, ...props} = this.props;
+    static defaultProps = {
+        isSelectable: false,
+    }
 
+    render() {
+        const {
+            actions,
+            children,
+            href,
+            isActionsHidden,
+            isSelectable,
+            isSelected,
+            id,
+            isActive,
+            ...props
+        } = this.props;
 
         return (
             <tr
@@ -80,6 +94,7 @@ class Tr extends PureComponent<Props> {
                 {
                     'cmds-tr': true,
                     'is-active': isActive,
+                    'is-selectable': isSelectable,
                     'is-selected': isSelected,
                 }
             )}>
@@ -98,7 +113,16 @@ class Tr extends PureComponent<Props> {
                         }
                     );
 
-                    if (href && index === 0) {
+                    const isSelectableRow = (isSelectable: any) => {
+                        if (isSelectable) {
+                            return index === 1;
+                        }
+                        if (!isSelectable) {
+                            return index === 0;
+                        }
+                    }
+
+                    if (href && isSelectableRow(isSelectable)) {
                         return (
                             <td className={classList}>
                                 <a href={href}>{cellContent}</a>

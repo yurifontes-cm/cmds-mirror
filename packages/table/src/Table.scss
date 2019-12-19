@@ -89,6 +89,67 @@
     .cmds-tr.is-active .cmds-td {
         background-color: rgba($cmds-g-color-light-grey, 0.5);
     }
+
+    /**
+     * Checkboxes in selectable table rows.
+     * 1. Remove padding from checkbox cell so that cell takes up no space.
+     * 2. Adjust left padding on first row with content.
+     */
+
+    .cmds-tr.is-selectable {
+        position: relative;
+
+        .cmds-td:first-child {
+            padding-left: 0; // [1]
+        }
+
+        .cmds-td:nth-child(2) {
+            padding-left: 0; // [2]
+        }
+
+        .cmds-choice {
+            align-items: center;
+            bottom: 0;
+            display: flex;
+            opacity: 0;
+            position: absolute;
+            left: rem(-$cmds-g-space-medium);
+            top: 0;
+            transition: opacity 0.1s $cmds-g-transition-ease-out;
+        }
+    }
+
+    .cmds-tr.is-selectable:hover .cmds-choice,
+    .cmds-tr.is-selectable:focus .cmds-choice {
+        opacity: 1;
+    }
+
+    /**
+     * Total annihilation of checkbox styles.
+     */
+
+    .cmds-choice--none .cmds-choice-styled--checkbox {
+        top: 0;
+    }
+
+    .cmds-choice-input.cmds-choice-input--checkbox {
+        height: rem($cmds-g-space-base);
+        width: rem($cmds-g-space-base);
+    }
+
+    .cmds-choice-styled.cmds-choice-styled--checkbox {
+        border-radius: rem($cmds-g-border-radius-small);
+        border-width: 2px;
+        height: rem($cmds-g-space-base);
+        width: rem($cmds-g-space-base);
+    }
+
+    .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
+        border-width: 3px;
+        height: rem($cmds-g-space-tiny);
+        top: rem(4);
+        width: rem($cmds-g-space-small);
+    }
 }
 
 /**

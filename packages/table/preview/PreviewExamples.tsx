@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import {Table, Tr, Th, Td} from '../src';
 import {TickIcon, CloseCircleIcon} from '@cmds/icon';
 import {Button} from '@cmds/button';
-import {Checkbox} from '@cmds/checkbox';
+import {Choice} from '@cmds/choice';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 
 class FadingTable extends Component<{}, { isActive: boolean}> {
@@ -1776,7 +1776,7 @@ const checkboxTable = () => (
         </thead>
         <tbody>
             <tr>
-                <Td><Checkbox id="check-1" /></Td>
+                <Td><Choice type="checkbox" id="check-1" /></Td>
                 <Td><a href="#">Keep on Running</a></Td>
                 <Td>Tuesday, 9 July 2019</Td>
                 <Td>14</Td>
@@ -1784,7 +1784,7 @@ const checkboxTable = () => (
                 <Td>50%</Td>
             </tr>
             <tr>
-                <Td><Checkbox id="check-2" /></Td>
+                <Td><Choice type="checkbox" id="check-2" /></Td>
                 <Td><a href="#">Murder on the Dancefloor</a></Td>
                 <Td>Thursday, 4 July 2019</Td>
                 <Td>380</Td>
@@ -1792,7 +1792,7 @@ const checkboxTable = () => (
                 <Td>0%</Td>
             </tr>
             <tr>
-                <Td><Checkbox id="check-3" /></Td>
+                <Td><Choice type="checkbox" id="check-3" /></Td>
                 <Td><a href="#">Why Don’t We Do Something</a></Td>
                 <Td>Thursday, 4 July 2019</Td>
                 <Td>1,206</Td>
@@ -1800,7 +1800,7 @@ const checkboxTable = () => (
                 <Td>80%</Td>
             </tr>
             <tr>
-                <Td><Checkbox id="check-4" /></Td>
+                <Td><Choice type="checkbox" id="check-4" /></Td>
                 <Td><a href="#">Test campaign – 1 July 2019</a></Td>
                 <Td>Monday, 1 July 2019</Td>
                 <Td>38</Td>
@@ -1808,7 +1808,7 @@ const checkboxTable = () => (
                 <Td>66.67%</Td>
             </tr>
             <tr>
-                <Td><Checkbox id="check-5" /></Td>
+                <Td><Choice type="checkbox" id="check-5" /></Td>
                 <Td><a href="#">This Old Heart of Mine</a></Td>
                 <Td>Thursday, 13 June 2019</Td>
                 <Td>94</Td>
@@ -1816,7 +1816,7 @@ const checkboxTable = () => (
                 <Td>100%</Td>
             </tr>
             <tr>
-                <Td><Checkbox id="check-6" /></Td>
+                <Td><Choice type="checkbox" id="check-6" /></Td>
                 <Td><a href="#">Superboy and Supergirl</a></Td>
                 <Td>Wednesday, 12 June 2019</Td>
                 <Td>9,109</Td>
@@ -1824,7 +1824,7 @@ const checkboxTable = () => (
                 <Td>99.92%</Td>
             </tr>
             <tr>
-                <Td><Checkbox id="check-7" /></Td>
+                <Td><Choice type="checkbox" id="check-7" /></Td>
                 <Td><a href="#">Love Really Hurts Without You</a></Td>
                 <Td>Wednesday, 5 June 2019</Td>
                 <Td>344</Td>
@@ -1832,7 +1832,7 @@ const checkboxTable = () => (
                 <Td>87.5%</Td>
             </tr>
             <tr>
-                <Td><Checkbox id="check-8" /></Td>
+                <Td><Choice type="checkbox" id="check-8" /></Td>
                 <Td><a href="#">Everybody Wants to Rule the World</a></Td>
                 <Td>Friday, 23 November 2018</Td>
                 <Td>92</Td>
@@ -1840,7 +1840,7 @@ const checkboxTable = () => (
                 <Td>95.65%</Td>
             </tr>
             <tr>
-                <Td><Checkbox id="check-9" /></Td>
+                <Td><Choice type="checkbox" id="check-9" /></Td>
                 <Td><a href="#">I bless the rains down in Africa!</a></Td>
                 <Td>Wednesday, 21 November 2018</Td>
                 <Td>4</Td>
@@ -2007,7 +2007,7 @@ const densityComfortableTable = () => {
 }
 
 const tableWithActionsHidden = () => (
-    <Table>
+    <Table appearance="data-table">
         <Tr
             id="1"
             actions={[
@@ -2070,9 +2070,519 @@ const tableWithActionsHidden = () => (
             <td>We have hidden actions</td>
         </Tr>
     </Table>
-
 );
 
+const dataTableWithCheckboxes = () => (
+
+    <Table appearance="data-table">
+        <thead>
+            <tr>
+                <Th width="0"><span className="cmds-g-visuallyhidden">chkbx</span></Th>
+                <Th textAlign="left">Campaign</Th>
+                <Th width="19%" textAlign="right">Last edited</Th>
+                <Th width="72">
+                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                </Th>
+            </tr>
+        </thead>
+        <tbody>
+            <Tr
+                isSelectable={true}
+                id="1"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">Keep on Running</Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="2"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">Down to the Sea</Td>
+                <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="3"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">Mash Potato</Td>
+                <Td verticalAlign="middle" textAlign="right">1 hour ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="4"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">Beautiful Bad</Td>
+                <Td verticalAlign="middle" textAlign="right">1 day ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="5"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">I’ll Race You Home</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="6"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">She Knows</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="7"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">Layby Eyes</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="8"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">This Time Tomorrow</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="9"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">Something Sweet</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="10"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">Wedding March</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="11"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">Fly Away</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="12"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">Threw It Away</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="13"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">Why Are You Crying?</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="14"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="#"
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">Meaner Than The Sea</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                isSelectable={true}
+                id="15"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+            >
+                <Td><Choice type="checkbox" hideLabel={true} label="We have actions" id="one" /></Td>
+                <Td verticalAlign="middle">Vale</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+        </tbody>
+    </Table>
+);
 
 const tableWithIsSelected = () => (
     <Table appearance="data-table">
@@ -2140,7 +2650,6 @@ const tableWithIsSelected = () => (
     </Table>
 
 )
-
 
 
 const examples = [
@@ -2249,6 +2758,11 @@ const examples = [
         name: 'Selected',
         category: 'isSelected',
         component: tableWithIsSelected,
+    },
+    {
+        name: 'Checkboxes',
+        category: 'Data table with checkboxes',
+        component: dataTableWithCheckboxes,
     },
 ];
 
