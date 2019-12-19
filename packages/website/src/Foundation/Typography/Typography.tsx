@@ -51,7 +51,7 @@ class Typography extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <Spacing outsideSize="xx-large">
+                <Spacing outsideSize="x-large">
                     <Spacing childrenSize="base">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
@@ -61,18 +61,27 @@ class Typography extends PureComponent {
                                 <Feedback componentName="Typography" />
                             </div>
                         </div>
-                        <Banner
-                            appearance="info"
-                            heading="This page reflects the new Typography documentation"
-                        >
-                            <p>
-                                <Button
-                                    appearance="link"
-                                    href="/#/typography-legacy"
-                                >Visit legacy Typography documentation</Button>
-                            </p>
-                        </Banner>
+                        <Spacing topSize="large" bottomSize="base">
+                            <div style={{display: 'grid', gridGap: '1rem', gridTemplateColumns: '220px 220px 220px'}}>
+                                <div style={{border: '1px solid #d2d7df', borderRadius: '3px', background: '#fff', padding: '2rem', textAlign: 'center', width: '220px'}}>
+                                    <p style={{fontSize: '5rem'}}>Aa</p>
+                                    <p>Helvetica Neue Regular</p>
+                                </div>
+
+                                <div style={{border: '1px solid #d2d7df', borderRadius: '3px', background: '#fff', padding: '2rem', textAlign: 'center', width: '220px'}}>
+                                    <p style={{fontSize: '5rem', fontWeight: '500'}}>Aa</p>
+                                    <p>Helvetica Neue Semi-bold</p>
+                                </div>
+
+                                <div style={{border: '1px solid #d2d7df', borderRadius: '3px', background: '#fff', padding: '2rem', textAlign: 'center', width: '220px'}}>
+                                    <p style={{fontSize: '5rem', fontWeight: '700'}}>Aa</p>
+                                    <p>Helvetica Neue Bold</p>
+                                </div>
+                            </div>
+                        </Spacing>
+                        
                         <p className="doc-shortdesc">Typography consists of heading sizes, font sizes, and font weights. Where possible, an existing heading class should be used.</p>
+                        
                     </Spacing>
                 </Spacing>
                 <div className="doc-description">
@@ -94,6 +103,18 @@ class Typography extends PureComponent {
                             {`<h2 class="cmds-title-large">Coffee queue</h2>`}
                         </Codeblock>
                     </Spacing>
+
+                    <Banner
+                            appearance="info"
+                            heading="This page reflects the new Typography documentation"
+                        >
+                            <p>
+                                <Button
+                                    appearance="link"
+                                    href="/#/typography-legacy"
+                                >Visit legacy Typography documentation</Button>
+                            </p>
+                        </Banner>
                 </div>
 
                 <div className="doc-c-zebra">
