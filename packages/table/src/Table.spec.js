@@ -112,6 +112,32 @@ describe('Table', () => {
 
     });
 
+    it('should apply the density class to the table', () => {
+        const wrapper = render(<div>
+            <Table id="dense" density="compact">
+                <thead>
+                    <tr>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="#">Why Don’t We Do Something</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+                        <Td verticalAlign="middle" textAlign="right">blah</Td>
+                    </tr>
+                </tbody>
+            </Table>
+            </div>
+        );
+
+        expect(wrapper.find('.cmds-table.cmds-table--density-compact').length).toEqual(1);
+
+    });
+
+
     it('should render table row with 2 cells', () => {
         const wrapper = render(
             <Table id="row2">
@@ -173,27 +199,27 @@ describe('Table', () => {
                         id="2"
                         actions={[
                             {
-                                id: "duplicate",
-                                name: "Duplicate",
+                                id: 'duplicate',
+                                name: 'Duplicate',
                                 onClick: () => {
-                                    console.log("you clicked duplicate");
-                                }
+                                    console.log('you clicked duplicate');
+                                },
                             },
                             {
-                                id: "design-spam-test",
-                                name: "Run a design and spam test",
+                                id: 'design-spam-test',
+                                name: 'Run a design and spam test',
                                 onClick: () => {
-                                    console.log("you clicked run a design and spam test");
-                                }
+                                    console.log('you clicked run a design and spam test');
+                                },
                             },
                             {
-                                id: "delete-campaign",
-                                name: "Delete",
+                                id: 'delete-campaign',
+                                name: 'Delete',
                                 onClick: () => {
-                                    console.log("you clicked delete");
+                                    console.log('you clicked delete');
                                 },
                                 isDestructiveAction: true,
-                            }
+                            },
                         ]}
                         href="#"
                     >
@@ -222,27 +248,27 @@ describe('Table', () => {
                         id="2"
                         actions={[
                             {
-                                id: "duplicate",
-                                name: "Duplicate",
+                                id: 'duplicate',
+                                name: 'Duplicate',
                                 onClick: () => {
-                                    console.log("you clicked duplicate");
-                                }
+                                    console.log('you clicked duplicate');
+                                },
                             },
                             {
-                                id: "design-spam-test",
-                                name: "Run a design and spam test",
+                                id: 'design-spam-test',
+                                name: 'Run a design and spam test',
                                 onClick: () => {
-                                    console.log("you clicked run a design and spam test");
-                                }
+                                    console.log('you clicked run a design and spam test');
+                                },
                             },
                             {
-                                id: "delete-campaign",
-                                name: "Delete",
+                                id: 'delete-campaign',
+                                name: 'Delete',
                                 onClick: () => {
-                                    console.log("you clicked delete");
+                                    console.log('you clicked delete');
                                 },
                                 isDestructiveAction: true,
-                            }
+                            },
                         ]}
                         href="https://cmds.campmon.com/"
                     >

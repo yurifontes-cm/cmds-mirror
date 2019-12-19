@@ -9,11 +9,11 @@ class FadingTable extends Component<{}, { isActive: boolean}> {
     constructor(props) {
       super(props);
 
-      this.state = { isActive: false };
+      this.state = {isActive: false};
     }
 
     render() {
-      return <React.Fragment>
+      return (<React.Fragment>
         <div style={{paddingTop: '1.5rem'}}>
             <Table appearance="data-table">
                 <thead>
@@ -30,27 +30,27 @@ class FadingTable extends Component<{}, { isActive: boolean}> {
                         id="1"
                         actions={[
                             {
-                                id: "duplicate",
-                                name: "Duplicate",
+                                id: 'duplicate',
+                                name: 'Duplicate',
                                 onClick: () => {
-                                    console.log("you clicked duplicate");
-                                }
+                                    console.log('you clicked duplicate');
+                                },
                             },
                             {
-                                id: "design-spam-test",
-                                name: "Run a design and spam test",
+                                id: 'design-spam-test',
+                                name: 'Run a design and spam test',
                                 onClick: () => {
-                                    console.log("you clicked run a design and spam test");
-                                }
+                                    console.log('you clicked run a design and spam test');
+                                },
                             },
                             {
-                                id: "delete-campaign",
-                                name: "Delete",
+                                id: 'delete-campaign',
+                                name: 'Delete',
                                 onClick: () => {
-                                    console.log("you clicked delete");
+                                    console.log('you clicked delete');
                                 },
                                 isDestructiveAction: true,
-                            }
+                            },
                         ]}
                         href="https://cmds.campmon.com/"
                         isActive={this.state.isActive}
@@ -62,27 +62,27 @@ class FadingTable extends Component<{}, { isActive: boolean}> {
                         id="2"
                         actions={[
                             {
-                                id: "duplicate",
-                                name: "Duplicate",
+                                id: 'duplicate',
+                                name: 'Duplicate',
                                 onClick: () => {
-                                    console.log("you clicked duplicate");
-                                }
+                                    console.log('you clicked duplicate');
+                                },
                             },
                             {
-                                id: "design-spam-test",
-                                name: "Run a design and spam test",
+                                id: 'design-spam-test',
+                                name: 'Run a design and spam test',
                                 onClick: () => {
-                                    console.log("you clicked run a design and spam test");
-                                }
+                                    console.log('you clicked run a design and spam test');
+                                },
                             },
                             {
-                                id: "delete-campaign",
-                                name: "Delete",
+                                id: 'delete-campaign',
+                                name: 'Delete',
                                 onClick: () => {
-                                    console.log("you clicked delete");
+                                    console.log('you clicked delete');
                                 },
                                 isDestructiveAction: true,
-                            }
+                            },
                         ]}
                         href="https://cmds.campmon.com/"
                     >
@@ -93,27 +93,27 @@ class FadingTable extends Component<{}, { isActive: boolean}> {
                         id="3"
                         actions={[
                             {
-                                id: "duplicate",
-                                name: "Duplicate",
+                                id: 'duplicate',
+                                name: 'Duplicate',
                                 onClick: () => {
-                                    console.log("you clicked duplicate");
-                                }
+                                    console.log('you clicked duplicate');
+                                },
                             },
                             {
-                                id: "design-spam-test",
-                                name: "Run a design and spam test",
+                                id: 'design-spam-test',
+                                name: 'Run a design and spam test',
                                 onClick: () => {
-                                    console.log("you clicked run a design and spam test");
-                                }
+                                    console.log('you clicked run a design and spam test');
+                                },
                             },
                             {
-                                id: "delete-campaign",
-                                name: "Delete",
+                                id: 'delete-campaign',
+                                name: 'Delete',
                                 onClick: () => {
-                                    console.log("you clicked delete");
+                                    console.log('you clicked delete');
                                 },
                                 isDestructiveAction: true,
-                            }
+                            },
                         ]}
                         href="https://cmds.campmon.com/"
                     >
@@ -124,27 +124,27 @@ class FadingTable extends Component<{}, { isActive: boolean}> {
                         id="4"
                         actions={[
                             {
-                                id: "duplicate",
-                                name: "Duplicate",
+                                id: 'duplicate',
+                                name: 'Duplicate',
                                 onClick: () => {
-                                    console.log("you clicked duplicate");
-                                }
+                                    console.log('you clicked duplicate');
+                                },
                             },
                             {
-                                id: "design-spam-test",
-                                name: "Run a design and spam test",
+                                id: 'design-spam-test',
+                                name: 'Run a design and spam test',
                                 onClick: () => {
-                                    console.log("you clicked run a design and spam test");
-                                }
+                                    console.log('you clicked run a design and spam test');
+                                },
                             },
                             {
-                                id: "delete-campaign",
-                                name: "Delete",
+                                id: 'delete-campaign',
+                                name: 'Delete',
                                 onClick: () => {
-                                    console.log("you clicked delete");
+                                    console.log('you clicked delete');
                                 },
                                 isDestructiveAction: true,
-                            }
+                            },
                         ]}
                         href="https://cmds.campmon.com/"
                     >
@@ -155,27 +155,27 @@ class FadingTable extends Component<{}, { isActive: boolean}> {
                         id="5"
                         actions={[
                             {
-                                id: "duplicate",
-                                name: "Duplicate",
+                                id: 'duplicate',
+                                name: 'Duplicate',
                                 onClick: () => {
-                                    console.log("you clicked duplicate");
-                                }
+                                    console.log('you clicked duplicate');
+                                },
                             },
                             {
-                                id: "design-spam-test",
-                                name: "Run a design and spam test",
+                                id: 'design-spam-test',
+                                name: 'Run a design and spam test',
                                 onClick: () => {
-                                    console.log("you clicked run a design and spam test");
-                                }
+                                    console.log('you clicked run a design and spam test');
+                                },
                             },
                             {
-                                id: "delete-campaign",
-                                name: "Delete",
+                                id: 'delete-campaign',
+                                name: 'Delete',
                                 onClick: () => {
-                                    console.log("you clicked delete");
+                                    console.log('you clicked delete');
                                 },
                                 isDestructiveAction: true,
-                            }
+                            },
                         ]}
                         href="https://cmds.campmon.com/"
                     >
@@ -184,13 +184,14 @@ class FadingTable extends Component<{}, { isActive: boolean}> {
                     </Tr>
                 </tbody>
             </Table>
-            <Button id="isActiveToggler" onClick={() => this.setState((currentState) =>
-                    { return { isActive: !currentState.isActive};
+            <Button
+                id="isActiveToggler" onClick={() => this.setState((currentState) => {
+ return {isActive: !currentState.isActive};
                     }) }>
                         Toggle whether the first row is active or not
             </Button>
         </div>
-    </React.Fragment>;
+    </React.Fragment>);
     }
 }
 
@@ -842,27 +843,27 @@ const newCampaignDraftsTable = () => (
                 id="1"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -873,27 +874,27 @@ const newCampaignDraftsTable = () => (
                 id="2"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -904,27 +905,27 @@ const newCampaignDraftsTable = () => (
                 id="3"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -935,27 +936,27 @@ const newCampaignDraftsTable = () => (
                 id="4"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -966,27 +967,27 @@ const newCampaignDraftsTable = () => (
                 id="5"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -997,27 +998,27 @@ const newCampaignDraftsTable = () => (
                 id="6"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1028,27 +1029,27 @@ const newCampaignDraftsTable = () => (
                 id="7"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1059,27 +1060,27 @@ const newCampaignDraftsTable = () => (
                 id="8"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1090,27 +1091,27 @@ const newCampaignDraftsTable = () => (
                 id="9"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1121,27 +1122,27 @@ const newCampaignDraftsTable = () => (
                 id="10"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1152,27 +1153,27 @@ const newCampaignDraftsTable = () => (
                 id="11"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1183,27 +1184,27 @@ const newCampaignDraftsTable = () => (
                 id="12"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1214,27 +1215,27 @@ const newCampaignDraftsTable = () => (
                 id="13"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1245,27 +1246,27 @@ const newCampaignDraftsTable = () => (
                 id="14"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1276,27 +1277,27 @@ const newCampaignDraftsTable = () => (
                 id="15"
                 actions={[
                     {
-                        id: "duplicate",
-                        name: "Duplicate",
+                        id: 'duplicate',
+                        name: 'Duplicate',
                         onClick: () => {
-                            console.log("you clicked duplicate");
-                        }
+                            console.log('you clicked duplicate');
+                        },
                     },
                     {
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                         onClick: () => {
-                            console.log("you clicked run a design and spam test");
-                        }
+                            console.log('you clicked run a design and spam test');
+                        },
                     },
                     {
-                        id: "delete-campaign",
-                        name: "Delete",
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         onClick: () => {
-                            console.log("you clicked delete");
+                            console.log('you clicked delete');
                         },
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
             >
                 <Td>Vale</Td>
@@ -1322,21 +1323,21 @@ const newCampaignDraftsTableLinks = () => (
                 id="1"
                 actions={[
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "duplicate",
-                        name: "Duplicate",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'duplicate',
+                        name: 'Duplicate',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "delete-campaign",
-                        name: "Delete",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1347,21 +1348,21 @@ const newCampaignDraftsTableLinks = () => (
                 id="2"
                 actions={[
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "duplicate",
-                        name: "Duplicate",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'duplicate',
+                        name: 'Duplicate',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "delete-campaign",
-                        name: "Delete",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1372,21 +1373,21 @@ const newCampaignDraftsTableLinks = () => (
                 id="3"
                 actions={[
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "duplicate",
-                        name: "Duplicate",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'duplicate',
+                        name: 'Duplicate',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "delete-campaign",
-                        name: "Delete",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1397,21 +1398,21 @@ const newCampaignDraftsTableLinks = () => (
                 id="4"
                 actions={[
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "duplicate",
-                        name: "Duplicate",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'duplicate',
+                        name: 'Duplicate',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "delete-campaign",
-                        name: "Delete",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1438,21 +1439,21 @@ const newCampaignDraftsActiveTr = () => (
                 id="1"
                 actions={[
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "duplicate",
-                        name: "Duplicate",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'duplicate',
+                        name: 'Duplicate',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "delete-campaign",
-                        name: "Delete",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1464,21 +1465,21 @@ const newCampaignDraftsActiveTr = () => (
                 id="2"
                 actions={[
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "duplicate",
-                        name: "Duplicate",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'duplicate',
+                        name: 'Duplicate',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "delete-campaign",
-                        name: "Delete",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1489,21 +1490,21 @@ const newCampaignDraftsActiveTr = () => (
                 id="3"
                 actions={[
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "duplicate",
-                        name: "Duplicate",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'duplicate',
+                        name: 'Duplicate',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "delete-campaign",
-                        name: "Delete",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1514,21 +1515,21 @@ const newCampaignDraftsActiveTr = () => (
                 id="4"
                 actions={[
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "duplicate",
-                        name: "Duplicate",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'duplicate',
+                        name: 'Duplicate',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "design-spam-test",
-                        name: "Run a design and spam test",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
                     },
                     {
-                        href: "https://cmds.campmon.com/",
-                        id: "delete-campaign",
-                        name: "Delete",
+                        href: 'https://cmds.campmon.com/',
+                        id: 'delete-campaign',
+                        name: 'Delete',
                         isDestructiveAction: true,
-                    }
+                    },
                 ]}
                 href="#"
             >
@@ -1943,92 +1944,166 @@ const hasBorderBottom = () => (
     </Table>
 );
 
+const densityCompactTable = () => {
+    return (
+        <Table density="compact">
+        <thead>
+            <tr>
+                <Th>Table heading</Th>
+                <Th>Table heading</Th>
+                <Th>Table heading</Th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <Td>Table data cell</Td>
+                <Td>Table data cell</Td>
+                <Td>Table data cell</Td>
+            </tr>
+            <tr>
+                <Td>Table data cell</Td>
+                <Td>Table data cell</Td>
+                <Td>Table data cell</Td>
+            </tr>
+            <tr>
+                <Td>Table data cell</Td>
+                <Td>Table data cell</Td>
+                <Td>Table data cell</Td>
+            </tr>
+        </tbody>
+    </Table>
+    );
+}
+
+const densityComfortableTable = () => {
+    return (
+        <Table density="comfortable">
+        <thead>
+            <tr>
+                <Th>Table heading</Th>
+                <Th>Table heading</Th>
+                <Th>Table heading</Th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <Td>Table data cell</Td>
+                <Td>Table data cell</Td>
+                <Td>Table data cell</Td>
+            </tr>
+            <tr>
+                <Td>Table data cell</Td>
+                <Td>Table data cell</Td>
+                <Td>Table data cell</Td>
+            </tr>
+            <tr>
+                <Td>Table data cell</Td>
+                <Td>Table data cell</Td>
+                <Td>Table data cell</Td>
+            </tr>
+        </tbody>
+    </Table>
+    );
+}
+
+
+
 const examples = [
     {
         name: 'Default',
-        component: defaultTable
+        component: defaultTable,
     },
     {
         name: 'Fixed headers',
-        component: fixedHeaders
+        component: fixedHeaders,
     },
     {
         name: 'Left aligned headers',
-        component: leftAlignedHeaders
+        component: leftAlignedHeaders,
     },
     {
         name: 'All text centred',
-        component: textCentred
+        component: textCentred,
     },
     {
         name: 'Symmetrical appearance',
-        component: symmetricalAppearance
+        component: symmetricalAppearance,
     },
     {
         name: 'Large amount of text',
-        component: largeAmountText
+        component: largeAmountText,
     },
     {
         name: 'Vertical alignment middle',
-        component: verticalAlignmentMiddle
+        component: verticalAlignmentMiddle,
     },
     {
         name: 'Campaigns table',
-        component: campaignsTable
+        component: campaignsTable,
     },
     {
         name: 'Table with checkbox',
-        component: checkboxTable
+        component: checkboxTable,
     },
     {
         name: 'Standard version 4.1.0',
         category: 'Campaign drafts',
-        component: campaignDraftsTable
+        component: campaignDraftsTable,
     },
     {
         name: 'Data table appearance after 4.1.0',
         category: 'Campaign drafts',
-        component: newCampaignDraftsTableDataTable
+        component: newCampaignDraftsTableDataTable,
     },
     {
         name: 'Data table with Tr after 4.1.0',
         category: 'Campaign drafts',
-        component: newCampaignDraftsTable
+        component: newCampaignDraftsTable,
     },
     {
         name: 'Data table with Tr after 4.1.0 and links for Overflow menu',
         category: 'Campaign drafts',
-        component: newCampaignDraftsTableLinks
+        component: newCampaignDraftsTableLinks,
     },
     {
         name: 'Data table with active Tr',
         category: 'Campaign drafts',
-        component: newCampaignDraftsActiveTr
+        component: newCampaignDraftsActiveTr,
     },
     {
         name: 'Default table',
         category: 'Table row',
-        component: tableRow
+        component: tableRow,
     },
     {
         name: 'Text aligned left',
         category: 'Table row',
-        component: tableRowLeft
+        component: tableRowLeft,
     },
     {
         name: 'No spacing',
         category: 'Cell spacing',
-        component: cellSpacingNone
+        component: cellSpacingNone,
     },
     {
         name: 'Has border bottom',
         category: 'Border',
-        component: hasBorderBottom
+        component: hasBorderBottom,
     },
     {
         name: 'First entry fades in and out when active / inactive',
         category: 'IsActive Fading',
-        component: fadingTable
+        component: fadingTable,
+    },
+    {
+        name: 'Compact',
+        category: 'Density',
+        component: densityCompactTable,
+    },
+    {
+        name: 'Comfortable',
+        category: 'Density',
+        component: densityComfortableTable,
     },
 ];
 

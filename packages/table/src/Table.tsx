@@ -5,6 +5,7 @@ import './Table.scss';
 
 interface Props {
     appearance?: 'data-table';
+    density?: 'compact' | 'comfortable';
     cellSpacing?: 'none';
     children: React.ReactNode | React.ReactNode[];
     hasBorderBottom?: boolean;
@@ -26,6 +27,10 @@ class Table extends PureComponent<Props> {
          */
         children: PropTypes.node.isRequired,
         /**
+         * Sets the vertical spacing of the cells, defaults to comfortable.
+         */
+        density: PropTypes.oneOf(['compact', 'comfortable']),
+        /**
          * Signals if the last row of the table has a border. Turned off by default.
          */
         hasBorderBottom: PropTypes.bool,
@@ -37,6 +42,7 @@ class Table extends PureComponent<Props> {
 
     static defaultProps = {
         hasBorderBottom: false,
+        density: 'comfortable',
     }
 
     render() {
@@ -44,6 +50,7 @@ class Table extends PureComponent<Props> {
             appearance,
             cellSpacing,
             children,
+            density,
             hasBorderBottom,
             id,
         } = this.props;
@@ -51,6 +58,7 @@ class Table extends PureComponent<Props> {
         const classList = classNames(
             {
                 'cmds-table': true,
+                [`cmds-table--density-${density}`]: density,
                 [`cmds-table--${appearance}`]: appearance,
                 [`cmds-table--cellspacing-${cellSpacing}`]: cellSpacing,
                 [`cmds-table--has-border-bottom`]: hasBorderBottom,

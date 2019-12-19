@@ -1,3 +1,6 @@
+#### 7.4.0 (19 Dec 2019)
+* Add: density property to table, `comfortable` (default) and `compact` controls the vertical spacing of each cell
+
 #### 7.3.0 (13 Dec 2019)
 * Add: background transition for the data table `Tr`
 

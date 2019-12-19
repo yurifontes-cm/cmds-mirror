@@ -121,7 +121,6 @@
     vertical-align: top;
 }
 
-
 /**
  * Table: Td.
  */
@@ -146,6 +145,11 @@
     padding-top: rem($cmds-g-space-base);
     vertical-align: top;
     word-wrap: break-word; // [1]
+}
+
+.cmds-table--density-compact .cmds-td {
+    padding-bottom: rem($cmds-g-space-small);
+    padding-top: rem($cmds-g-space-small);
 }
 
 .cmds-td--left-padding:not(:first-child):not(.cmds-td--actions) {
