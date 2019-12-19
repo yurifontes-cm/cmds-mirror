@@ -1,3 +1,6 @@
+#### 7.6.0 (19 Dec 2019)
+* Add: isSelected prop to show the table row is active
+
 #### 7.5.0 (19 Dec 2019)
 * Add: isActionsHidden boolean - this hides the actions of the `Tr` component
 
