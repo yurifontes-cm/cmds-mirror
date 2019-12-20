@@ -207,7 +207,7 @@ class Modal extends PureComponent<Props> {
                                             <Button
                                                 {...actionProps}
                                                 appearance={buttonAppearance}
-                                                id="modal-button"
+                                                id={index === 0 ? `modal-button` : `modal-button-${id}`}
                                                 key={index}
                                                 onClick={onClick}>
                                                 {text}

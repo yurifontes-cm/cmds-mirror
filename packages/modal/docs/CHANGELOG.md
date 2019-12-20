@@ -1,3 +1,6 @@
+#### 13.0.1 (20 Dec 2019)
+- Fix: make sure button generates unique ids inside of `actions`
+
 #### 13.0.0 (13 Dec 2019)
 - Change: Make `actions` optional.
 - Fix: Don’t render empty footer when no `actions` are present.
