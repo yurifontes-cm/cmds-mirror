@@ -92,36 +92,48 @@
 
     /**
      * Checkboxes in selectable table rows.
-     * 1. Remove padding from checkbox cell so that cell takes up no space.
-     * 2. Adjust left padding on first row with content.
+     * 1. Adjust left padding on first cell with content.
      */
 
     .cmds-tr.is-selectable {
         position: relative;
+    }
 
-        .cmds-td:first-child {
-            padding-left: 0; // [1]
-        }
+    .cmds-tr.is-selectable .cmds-td:nth-child(2) {
+        padding-left: 0; // [1]
+    }
 
-        .cmds-td:nth-child(2) {
-            padding-left: 0; // [2]
-        }
-
-        .cmds-choice {
-            align-items: center;
-            bottom: 0;
-            display: flex;
-            opacity: 0;
-            position: absolute;
-            left: rem(-$cmds-g-space-medium);
-            top: 0;
-            transition: opacity 0.1s $cmds-g-transition-ease-out;
-        }
+    .cmds-tr.is-selectable .cmds-choice {
+        align-items: center;
+        bottom: 0;
+        display: flex;
+        position: absolute;
+        left: rem(-$cmds-g-space-medium);
+        opacity: 0;
+        top: 0;
+        transition: opacity 0.1s $cmds-g-transition-ease-out;
     }
 
     .cmds-tr.is-selectable:hover .cmds-choice,
     .cmds-tr.is-selectable:focus .cmds-choice {
         opacity: 1;
+    }
+
+    /**
+     * Checkboxes always visible.
+     */
+
+    .cmds-tr.is-selectable.is-selectable--visible .cmds-choice {
+        opacity: 1;
+    }
+
+    /**
+     * Checkboxes hidden.
+     */
+
+    .cmds-tr.is-selectable.is-selectable--hidden .cmds-choice {
+        opacity: 0;
+        pointer-events: none;
     }
 
     /**

@@ -44,7 +44,7 @@
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.8",
+    "@cm-utils/react-preview-app": "^3.3.9",
     "@cmds/icon": "^7.2.1",
     "@cmds/overflow-menu": "^3.3.10",
     "cross-env": "^6.0.3"

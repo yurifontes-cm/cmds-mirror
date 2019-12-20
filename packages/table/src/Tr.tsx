@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import React, {PureComponent} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
+import {Choice} from '@cmds/choice';
 
 interface RowActionsData {
     href?: string;
@@ -11,7 +12,11 @@ interface RowActionsData {
     isDestructiveAction?: boolean;
 }
 
-interface Props {
+interface TrState {
+    isRowSelected: boolean;
+}
+
+interface TrProps {
     actions?: RowActionsData[];
     children: React.ReactNode | React.ReactNode[];
     href?: string;
@@ -19,10 +24,33 @@ interface Props {
     isActive?: boolean;
     isActionsHidden?: boolean;
     isSelectable?: boolean;
+    isSelectableVisible?: boolean;
     isSelected?: boolean;
+    label?: string;
+    onSelect?: () => void;
 }
 
-class Tr extends PureComponent<Props> {
+class Tr extends PureComponent<TrProps, TrState> {
+    constructor(props: TrProps) {
+        super(props);
+
+        this.state = {
+            isRowSelected: false,
+        }
+    }
+
+    componentDidMount() {
+        const {
+            isRowSelected
+        } = this.state;
+
+        this.setState(() => {
+            return {
+                isRowSelected: false,
+            }
+        });
+    }
+
     static propTypes = {
         /**
          * Supplementary actions, which will automatically display in an Overflow menu on the table row.
@@ -62,17 +90,45 @@ class Tr extends PureComponent<Props> {
          */
         id: PropTypes.string.isRequired,
         /**
+         * Signals if the component’s actions are hidden. Will apply to `data-table` appearance only.
+         */
+        isActionsHidden: PropTypes.bool,
+        /**
          * Signals if the component is in an active state. Will apply to `data-table` appearance only.
          */
         isActive: PropTypes.bool,
         /**
+         * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover. Will apply to `data-table` appearance only.
+         */
+        isSelectable: PropTypes.bool,
+        /**
+         * Signals if the selectable checkboxes are visible. Will apply to `data-table` appearance only.
+         */
+        isSelectableVisible: PropTypes.bool,
+        /**
          * Signals if the component is selected. Controls the checkbox.
          */
         isSelected: PropTypes.bool,
+        /**
+         * Descriptive label for the component when `isSelectable` is applied.
+         */
+        label: PropTypes.string,
+        /**
+         * Function for selectable data table.
+         */
+        onSelect: PropTypes.func,
     }
 
     static defaultProps = {
         isSelectable: false,
+    }
+
+    toggleSelectRow = () => {
+        this.setState(() => {
+            return {
+                isRowSelected: !this.state.isRowSelected,
+            }
+        })
     }
 
     render() {
@@ -82,11 +138,16 @@ class Tr extends PureComponent<Props> {
             href,
             isActionsHidden,
             isSelectable,
+            isSelectableVisible,
             isSelected,
             id,
             isActive,
+            label,
+            onSelect,
             ...props
         } = this.props;
+
+        const {isRowSelected} = this.state;
 
         return (
             <tr
@@ -95,13 +156,29 @@ class Tr extends PureComponent<Props> {
                     'cmds-tr': true,
                     'is-active': isActive,
                     'is-selectable': isSelectable,
-                    'is-selected': isSelected,
+                    'is-selectable--visible': isSelectableVisible === true,
+                    'is-selectable--hidden': isSelectableVisible === false,
+                    'is-selected': isSelected || this.state.isRowSelected === true,
                 }
             )}>
+                {(isSelectable && onSelect) && (
+                    <td className="cmds-td">
+                        <Choice
+                            id={`tr-choice-${id}`}
+                            type="checkbox"
+                            checked={isSelected}
+                            hideLabel={true}
+                            name="selectable-table"
+                            label={label}
+                            onChange={this.toggleSelectRow}
+                        />
+                    </td>
+                )}
                 {React.Children.toArray(children).map((tableCell: any, index: number) => {
                     const {hasSubtleLink, textAlign, verticalAlign} = tableCell.props;
 
                     const cellContent = tableCell.props.children;
+                    const hasRowHref = href && index === 0;
 
                     const classList = classNames(
                         {
@@ -113,16 +190,7 @@ class Tr extends PureComponent<Props> {
                         }
                     );
 
-                    const isSelectableRow = (isSelectable: any) => {
-                        if (isSelectable) {
-                            return index === 1;
-                        }
-                        if (!isSelectable) {
-                            return index === 0;
-                        }
-                    }
-
-                    if (href && isSelectableRow(isSelectable)) {
+                    if (hasRowHref) {
                         return (
                             <td className={classList}>
                                 <a href={href}>{cellContent}</a>
