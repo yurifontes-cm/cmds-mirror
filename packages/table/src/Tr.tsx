@@ -41,7 +41,7 @@ class Tr extends PureComponent<TrProps, TrState> {
 
     componentDidMount() {
         const {
-            isRowSelected
+            isRowSelected,
         } = this.state;
 
         this.setState(() => {
@@ -106,15 +106,15 @@ class Tr extends PureComponent<TrProps, TrState> {
          */
         isSelectableVisible: PropTypes.bool,
         /**
-         * Signals if the component is selected. Controls the checkbox.
+         * Signals if the component is selected. Controls the checkbox. `isSelectable` should also be true.
          */
         isSelected: PropTypes.bool,
         /**
-         * Descriptive label for the component when `isSelectable` is applied.
+         * Descriptive label for the component. `isSelectable` should also be true.
          */
         label: PropTypes.string,
         /**
-         * Function for selectable data table.
+         * Function to pass to the component. `isSelectable` should also be true.
          */
         onSelect: PropTypes.func,
     }
@@ -123,12 +123,13 @@ class Tr extends PureComponent<TrProps, TrState> {
         isSelectable: false,
     }
 
-    toggleSelectRow = () => {
+    toggleSelectRow = (onSelect: any) => () => {
         this.setState(() => {
             return {
                 isRowSelected: !this.state.isRowSelected,
             }
-        })
+        });
+        onSelect();
     }
 
     render() {
@@ -156,7 +157,7 @@ class Tr extends PureComponent<TrProps, TrState> {
                     'cmds-tr': true,
                     'is-active': isActive,
                     'is-selectable': isSelectable,
-                    'is-selectable--visible': isSelectableVisible === true,
+                    'is-selectable--visible': isSelectableVisible === true || this.state.isRowSelected === true,
                     'is-selectable--hidden': isSelectableVisible === false,
                     'is-selected': isSelected || this.state.isRowSelected === true,
                 }
@@ -170,7 +171,7 @@ class Tr extends PureComponent<TrProps, TrState> {
                             hideLabel={true}
                             name="selectable-table"
                             label={label}
-                            onChange={this.toggleSelectRow}
+                            onChange={this.toggleSelectRow(onSelect)}
                         />
                     </td>
                 )}
@@ -207,26 +208,28 @@ class Tr extends PureComponent<TrProps, TrState> {
                 })}
                 {actions && (
                     <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle">
-                        {!isActionsHidden ? (
-                        <div className="cmds-td__overflow-actions-menu">
-                            <OverflowMenu
-                                id={`tr-${id}`}
-                                position="bottom-left"
-                            >
-                                {actions.map((actionItem, index) => (
-                                    <OverflowMenuItem
-                                        key={`${id}-menu-item-${index}`}
-                                        isDestructiveAction={actionItem.isDestructiveAction}
-                                        href={actionItem.href}
-                                        onClick={actionItem.onClick}
-                                        id={actionItem.id}
-                                    >
-                                        {actionItem.name}
-                                    </OverflowMenuItem>
-                                ))}
-                            </OverflowMenu>
-                        </div>) : (<React.Fragment>&nbsp;</React.Fragment>)
-                        }
+                        {(!isActionsHidden && !this.state.isRowSelected) ? (
+                            <div className="cmds-td__overflow-actions-menu">
+                                <OverflowMenu
+                                    id={`tr-${id}`}
+                                    position="bottom-left"
+                                >
+                                    {actions.map((actionItem, index) => (
+                                        <OverflowMenuItem
+                                            key={`${id}-menu-item-${index}`}
+                                            isDestructiveAction={actionItem.isDestructiveAction}
+                                            href={actionItem.href}
+                                            onClick={actionItem.onClick}
+                                            id={actionItem.id}
+                                        >
+                                            {actionItem.name}
+                                        </OverflowMenuItem>
+                                    ))}
+                                </OverflowMenu>
+                            </div>
+                        ) : (
+                            <div className="cmds-td__actions-hidden"></div>
+                        )}
                     </td>
                 )}
             </tr>

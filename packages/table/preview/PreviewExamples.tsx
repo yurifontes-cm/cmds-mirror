@@ -2069,6 +2069,68 @@ const tableWithActionsHidden = () => (
         >
             <td>We have hidden actions</td>
         </Tr>
+        <Tr
+            id="3"
+            actions={[
+                {
+                    id: 'duplicate',
+                    name: 'Duplicate',
+                    onClick: () => {
+                        console.log('you clicked duplicate');
+                    },
+                },
+                {
+                    id: 'design-spam-test',
+                    name: 'Run a design and spam test',
+                    onClick: () => {
+                        console.log('you clicked run a design and spam test');
+                    },
+                },
+                {
+                    id: 'delete-campaign',
+                    name: 'Delete',
+                    onClick: () => {
+                        console.log('you clicked delete');
+                    },
+                    isDestructiveAction: true,
+                },
+            ]}
+            isActionsHidden={true}
+            href="https://cmds.campmon.com"
+        >
+            <td>We also have hidden actions</td>
+        </Tr>
+        <Tr
+            id="4"
+            actions={[
+                {
+                    id: 'duplicate',
+                    name: 'Duplicate',
+                    onClick: () => {
+                        console.log('you clicked duplicate');
+                    },
+                },
+                {
+                    id: 'design-spam-test',
+                    name: 'Run a design and spam test',
+                    onClick: () => {
+                        console.log('you clicked run a design and spam test');
+                    },
+                },
+                {
+                    id: 'delete-campaign',
+                    name: 'Delete',
+                    onClick: () => {
+                        console.log('you clicked delete');
+                    },
+                    isDestructiveAction: true,
+                },
+            ]}
+            isActionsHidden={true}
+            href="https://cmds.campmon.com"
+        >
+            <td>We also also have hidden actions</td>
+        </Tr>
     </Table>
 );
 
@@ -3192,6 +3254,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="1"
                 actions={[
                     {
@@ -3226,6 +3289,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="2"
                 actions={[
                     {
@@ -3260,6 +3324,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="3"
                 actions={[
                     {
@@ -3294,6 +3359,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="4"
                 actions={[
                     {
@@ -3328,6 +3394,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="5"
                 actions={[
                     {
@@ -3362,6 +3429,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="6"
                 actions={[
                     {
@@ -3396,6 +3464,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="7"
                 actions={[
                     {
@@ -3431,6 +3500,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')} isSelected={true}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="8"
                 actions={[
                     {
@@ -3466,6 +3536,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')} isSelected={true}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="9"
                 actions={[
                     {
@@ -3501,6 +3572,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')} isSelected={true}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="10"
                 actions={[
                     {
@@ -3535,6 +3607,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="11"
                 actions={[
                     {
@@ -3569,6 +3642,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="12"
                 actions={[
                     {
@@ -3603,6 +3677,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="13"
                 actions={[
                     {
@@ -3637,6 +3712,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="14"
                 actions={[
                     {
@@ -3671,6 +3747,7 @@ const selectableDataTableSelected = () => (
                 onSelect={() => console.log('you clicked')}
                 isSelectable={true}
                 isSelectableVisible={true}
+                isActionsHidden={true}
                 id="15"
                 actions={[
                     {

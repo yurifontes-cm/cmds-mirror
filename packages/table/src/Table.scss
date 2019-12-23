@@ -26,6 +26,7 @@
  * 13/11/2019
  * Eventually the `tr` can be replaced with `.cmds-tr` when that child component comes into regular use.
  *
+ * 1. Minimum height needed so that row height is retained when Overflow menu becomes hidden `isActionsHidden={true}`.
  */
 
 .cmds-table.cmds-table--data-table {
@@ -65,6 +66,10 @@
     .cmds-td__overflow-actions-menu {
         align-items: center;
         display: flex;
+    }
+
+    .cmds-td__actions-hidden {
+        min-height: rem($cmds-g-space-medium); // [1]
     }
 
     /**
