@@ -149,7 +149,7 @@ class Tr extends PureComponent<TrProps, TrState> {
                         'cmds-tr': true,
                         'is-active': isActive,
                         'is-selectable': isSelectable,
-                        'is-selectable--visible': isSelectableVisible === true || this.state.isRowSelected === true,
+                        'is-selectable--visible': isSelectableVisible === true || this.state.isRowSelected,
                         'is-selectable--hidden': isSelectableVisible === false,
                         'is-selected': isSelected || this.state.isRowSelected,
                     }
