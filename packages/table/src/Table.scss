@@ -113,8 +113,8 @@
         align-items: center;
         bottom: 0;
         display: flex;
-        position: absolute;
         left: rem(-$cmds-g-space-medium);
+        position: absolute;
         top: 0;
         transition: opacity 0.1s $cmds-g-transition-ease-out;
     }
