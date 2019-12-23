@@ -155,6 +155,10 @@
         }
     }
 
+    .cmds-tr.is-selectable.is-selectable--hidden .cmds-choice-input:focus + .cmds-choice-styled {
+        opacity: 0;
+    }
+
     /**
      * Total annihilation of checkbox styles.
      */

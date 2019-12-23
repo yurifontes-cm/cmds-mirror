@@ -98,7 +98,7 @@ class Tr extends PureComponent<TrProps, TrState> {
          */
         isActive: PropTypes.bool,
         /**
-         * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover. Will apply to `data-table` appearance only.
+         * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover. `onSelect` must be applied. Will apply to `data-table` appearance only.
          */
         isSelectable: PropTypes.bool,
         /**
