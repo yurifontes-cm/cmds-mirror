@@ -40,10 +40,6 @@ class Tr extends PureComponent<TrProps, TrState> {
     }
 
     componentDidMount() {
-        const {
-            isRowSelected,
-        } = this.state;
-
         this.setState(() => {
             return {
                 isRowSelected: false,
@@ -119,10 +115,6 @@ class Tr extends PureComponent<TrProps, TrState> {
         onSelect: PropTypes.func,
     }
 
-    static defaultProps = {
-        isSelectable: false,
-    }
-
     toggleSelectRow = (onSelect: any) => () => {
         this.setState(() => {
             return {
@@ -159,7 +151,7 @@ class Tr extends PureComponent<TrProps, TrState> {
                         'is-selectable': isSelectable,
                         'is-selectable--visible': isSelectableVisible === true || this.state.isRowSelected === true,
                         'is-selectable--hidden': isSelectableVisible === false,
-                        'is-selected': isSelected || this.state.isRowSelected === true,
+                        'is-selected': isSelected || this.state.isRowSelected,
                     }
                 )}
             >
