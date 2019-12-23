@@ -99,6 +99,7 @@
      * Checkboxes in selectable table rows.
      *
      * 1. Adjust left padding on second cell with content.
+     * 2. Add height to fix intermittent Edge bug that does not vertically centre the checkbox.
      */
 
     .cmds-tr.is-selectable .cmds-td:first-child {
@@ -113,6 +114,7 @@
         align-items: center;
         bottom: 0;
         display: flex;
+        height: 100%; // [2]
         left: rem(-$cmds-g-space-medium);
         position: absolute;
         top: 0;
