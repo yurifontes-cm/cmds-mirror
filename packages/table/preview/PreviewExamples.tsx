@@ -3237,6 +3237,532 @@ const selectableDataTableVisible = () => (
     </Table>
 );
 
+const selectableDataTableHidden = () => (
+    <Table appearance="data-table">
+        <thead>
+            <tr>
+                <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                <Th textAlign="left" cellSpacing="none">Campaign</Th>
+                <Th width="19%" textAlign="right">Last edited</Th>
+                <Th width="72">
+                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                </Th>
+            </tr>
+        </thead>
+        <tbody>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="1"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">Keep on Running</Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="2"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">Down to the Sea</Td>
+                <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="3"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">Mash Potato</Td>
+                <Td verticalAlign="middle" textAlign="right">1 hour ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="4"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">Beautiful Bad</Td>
+                <Td verticalAlign="middle" textAlign="right">1 day ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="5"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">I’ll Race You Home</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="6"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">She Knows</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="7"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">Layby Eyes</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="8"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">This Time Tomorrow</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="9"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">Something Sweet</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="10"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">Wedding March</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="11"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">Fly Away</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="12"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">Threw It Away</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="13"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">Why Are You Crying?</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="14"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                href="https://cmds.campmon.com"
+            >
+                <Td verticalAlign="middle">Meaner Than The Sea</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+            <Tr
+                onSelect={() => console.log('you clicked')}
+                isSelectable={true}
+                isSelectableVisible={false}
+                id="15"
+                actions={[
+                    {
+                        id: 'duplicate',
+                        name: 'Duplicate',
+                        onClick: () => {
+                            console.log('you clicked duplicate');
+                        },
+                    },
+                    {
+                        id: 'design-spam-test',
+                        name: 'Run a design and spam test',
+                        onClick: () => {
+                            console.log('you clicked run a design and spam test');
+                        },
+                    },
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete');
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+            >
+                <Td verticalAlign="middle">Vale</Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+            </Tr>
+        </tbody>
+    </Table>
+);
+
 const selectableDataTableSelected = () => (
     <Table appearance="data-table">
         <thead>
@@ -4049,6 +4575,11 @@ const examples = [
         name: 'isSelectableVisible true',
         category: 'Selectable table',
         component: selectableDataTableVisible,
+    },
+    {
+        name: 'isSelectableVisible false',
+        category: 'Selectable table',
+        component: selectableDataTableHidden,
     },
     {
         name: 'Selected rows',
