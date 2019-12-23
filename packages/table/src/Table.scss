@@ -99,7 +99,9 @@
      * Checkboxes in selectable table rows.
      *
      * 1. Adjust left padding on second cell with content.
-     * 2. Add height to fix intermittent Edge bug that does not vertically centre the checkbox.
+     * 2. Add height for consistency in Edge and IE11. Can be changed to `100%` when IE11 support is dropped.
+     *    This value is specifically the height of the row.
+     * 3. This will appear in any modern browser that supports @supports, so this will not show in IE11.
      */
 
     .cmds-tr.is-selectable .cmds-td:first-child {
@@ -114,11 +116,15 @@
         align-items: center;
         bottom: 0;
         display: flex;
-        height: 100%; // [2]
+        height: rem(80); // [2]
         left: rem(-$cmds-g-space-medium);
         position: absolute;
         top: 0;
         transition: opacity 0.1s $cmds-g-transition-ease-out;
+    }
+
+    .cmds-tr.is-selectable .cmds-choice--none .cmds-choice-input {
+        top: initial;
     }
 
     .cmds-tr.is-selectable .cmds-choice-styled {
@@ -131,8 +137,13 @@
     }
 
     .cmds-tr.is-selectable .cmds-choice-input:focus + .cmds-choice-styled {
-        box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
         opacity: 1;
+    }
+
+    @supports (-webkit-appearance: none) { // [3]
+        .cmds-tr.is-selectable .cmds-choice-input:focus + .cmds-choice-styled {
+            box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
+        }
     }
 
     /**
