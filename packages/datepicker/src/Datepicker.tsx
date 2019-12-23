@@ -105,6 +105,9 @@ const getCalDetails = (
  * The selectedDate, selectedMonth, selectedYear is the value selected and updated with the keyboard keys.
  */
 const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
+    // declare const
+    const calId = `${date.year}${date.month}${date.day}`;
+
     // declare of refs
     const calendars = useRef<HTMLDivElement>(null);
     const currentCal = useRef<HTMLDivElement>(null);
@@ -119,8 +122,11 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
     const [showCal, setShowCal] = useState(false);
     const [curCalSize, setCurCalSize] = useState({});
     const [cal, setCal] = useState(dateObjectToState(initialCalendar, date));
-    const [dateValue, setDateValue] = useState(`${displayDate(date.day)} ${displayMonth(date.month)} ${date.year} `);
-
+    // const [dateValue, setDateValue] = useState(`${displayDate(date.day)} ${displayMonth(date.month)} ${date.year}`);
+    const [dateValue, setDateValue] = useState(
+        `${displayDate(date.year)}-${displayDate(date.month)}-${displayDate(date.day)}`
+    );
+    console.log(cal);
     const {calendar, selectedMonth, selectedYear, prevCalendar, nextCalendar} = cal;
 
     // current month
@@ -193,6 +199,7 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
 
     // Update the focus on the date in the calendar
     const onSelectDate = ({day, month, year}: {day: number; month: number; year: number}, initCal: boolean) => () => {
+        console.log(day);
         setCal({
             ...cal,
             ...(initCal && {
@@ -209,7 +216,8 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
             currentYear: year,
         });
 
-        setDateValue(`${displayDate(day)} ${displayMonth(month + 1)} ${year}`);
+        // setDateValue(`${displayDate(day)} ${displayMonth(month + 1)} ${year}`);
+        setDateValue(`${year}-${month + 1}-${displayDate(day)}`);
 
         onDateChange({day, month, year});
     };
@@ -336,7 +344,7 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
     }, [cal]);
 
     return (
-        <ReactClickOutside id="datepicker" callback={handleClickOutside}>
+        <ReactClickOutside id={`datepicker-${calId}`} callback={handleClickOutside}>
             <div className="c-datepicker">
                 <div className="c-datepicker__input-wrapper">
                     <DateInput

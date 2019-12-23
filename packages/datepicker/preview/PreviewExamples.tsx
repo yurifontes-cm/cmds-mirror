@@ -1,4 +1,5 @@
 import React, {Component} from 'react';
+import {DateRangePicker} from '../src/DateRangePicker';
 import {Datepicker} from '../src/Datepicker';
 
 const DatepickerApp = () => {
@@ -7,22 +8,52 @@ const DatepickerApp = () => {
     };
 
     return (
-        <Datepicker
-            date={{year: '2018', month: '12', day: '5'}}
-            label="Select Date"
-            id="date"
-            onDateChange={onDateChange}
-        />
+        <div className="cmds-g-layout-grouping">
+            <Datepicker
+                date={{year: '2018', month: '12', day: '5'}}
+                label="Select Date"
+                id="date"
+                onDateChange={onDateChange}
+            />
+        </div>
     );
 };
 
 const MyWorkingComponent = () => <DatepickerApp />;
+
+const SingleRangedCalendar = () => {
+    const onDateChange = (dateObj) => {
+        console.log('Date range: ', dateObj);
+    };
+
+    return (
+        <div className="cmds-g-layout-grouping">
+            <Datepicker
+                date={{year: '2018', month: '11', day: '5'}}
+                label="Start Date"
+                id="date"
+                onDateChange={onDateChange}
+            />
+            <Datepicker
+                date={{year: '2018', month: '12', day: '11'}}
+                label="End Date"
+                id="date"
+                onDateChange={onDateChange}
+            />
+        </div>
+    );
+};
 
 const examples = [
     {
         name: 'Single Calendar',
         category: 'Default',
         component: MyWorkingComponent,
+    },
+    {
+        name: 'Single Ranged Calendar',
+        category: 'Default',
+        component: SingleRangedCalendar,
     },
 ];
 

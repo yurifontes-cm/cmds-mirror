@@ -1,4 +1,4 @@
-import React, {FC, forwardRef} from 'react';
+import React from 'react';
 import classNames from 'classnames';
 import './Datepicker.scss';
 
@@ -13,7 +13,7 @@ interface CalendarTableProps {
 
 const daysList = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-const CalendarTable: FC<CalendarTableProps> = ({
+const CalendarTable = ({
     calendar,
     selectedMonth,
     selectedYear,
@@ -21,7 +21,7 @@ const CalendarTable: FC<CalendarTableProps> = ({
     isSetDate = () => {},
     onSelectDate = () => {},
     onButtonKeys = () => {},
-}) => {
+}: CalendarTableProps) => {
     return (
         <table className="c-datepicker__calendar-table" role="presentation">
             <thead>

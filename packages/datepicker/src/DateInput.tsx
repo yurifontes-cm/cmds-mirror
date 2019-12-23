@@ -1,5 +1,6 @@
-import React, {FC, useState, useEffect} from 'react';
+import React, {useState, useEffect} from 'react';
 import {format, parse} from 'date-fns';
+import {Input} from '@cmds/input';
 
 interface DateInputProps {
     onChangeDate: () => void;
@@ -11,6 +12,7 @@ interface DateInputProps {
 
 export const DateInput = ({onChangeDate, label, dateValue, id, onFocus}: DateInputProps) => {
     const [inputVal, setInputVal] = useState(dateValue);
+    // console.log(dateValue);
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
         const {key} = event;
@@ -62,19 +64,21 @@ export const DateInput = ({onChangeDate, label, dateValue, id, onFocus}: DateInp
 
     return (
         <div className="c-datepicker__input-wrapper">
-            <input
+            <Input
                 aria-label={label}
-                aria-describedby="datepicker-sr-msg"
-                className="c-datepicker__input"
-                type="text"
-                id={id}
                 name={id}
-                placeholder={label}
+                id={id}
+                label={label}
                 autoComplete="off"
                 value={inputVal}
                 onFocus={onFocus}
                 onKeyDown={onKeyDown}
                 onChange={handleChange}
+                errorBlock={false}
+                hideLabel={false}
+                required={false}
+                showRequiredStar={false}
+                type="text"
             />
             <p id="datepicker-sr-msg" className="cmds-g-visuallyhidden">
                 Press the down arrow key to select a date.
