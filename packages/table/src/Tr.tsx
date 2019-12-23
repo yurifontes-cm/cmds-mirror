@@ -169,6 +169,7 @@ class Tr extends PureComponent<TrProps, TrState> {
                             id={`tr-choice-${id}`}
                             type="checkbox"
                             checked={isSelected}
+                            disabled={isSelectableVisible === false} // disallow keyboard access to component
                             hideLabel={true}
                             name="selectable-table"
                             label={label}

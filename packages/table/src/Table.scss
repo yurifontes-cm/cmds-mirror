@@ -146,17 +146,14 @@
      */
 
     .cmds-tr.is-selectable.is-selectable--hidden {
-        .cmds-choice {
+        .cmds-choice-input {
             pointer-events: none;
         }
 
+        .cmds-choice-input:focus + .cmds-choice-styled,
         .cmds-choice-styled {
             opacity: 0;
         }
-    }
-
-    .cmds-tr.is-selectable.is-selectable--hidden .cmds-choice-input:focus + .cmds-choice-styled {
-        opacity: 0;
     }
 
     /**
