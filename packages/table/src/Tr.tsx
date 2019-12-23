@@ -153,15 +153,16 @@ class Tr extends PureComponent<TrProps, TrState> {
         return (
             <tr
                 className={classNames(
-                {
-                    'cmds-tr': true,
-                    'is-active': isActive,
-                    'is-selectable': isSelectable,
-                    'is-selectable--visible': isSelectableVisible === true || this.state.isRowSelected === true,
-                    'is-selectable--hidden': isSelectableVisible === false,
-                    'is-selected': isSelected || this.state.isRowSelected === true,
-                }
-            )}>
+                    {
+                        'cmds-tr': true,
+                        'is-active': isActive,
+                        'is-selectable': isSelectable,
+                        'is-selectable--visible': isSelectableVisible === true || this.state.isRowSelected === true,
+                        'is-selectable--hidden': isSelectableVisible === false,
+                        'is-selected': isSelected || this.state.isRowSelected === true,
+                    }
+                )}
+            >
                 {(isSelectable && onSelect) && (
                     <td className="cmds-td">
                         <Choice

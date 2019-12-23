@@ -2204,8 +2204,8 @@ const selectableDataTable = () => (
     <Table appearance="data-table">
         <thead>
             <tr>
-                <Th width="0"><span className="cmds-g-visuallyhidden">chkbx</span></Th>
-                <Th textAlign="left">Campaign</Th>
+                <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                <Th textAlign="left" cellSpacing="none">Campaign</Th>
                 <Th width="19%" textAlign="right">Last edited</Th>
                 <Th width="72">
                     <span className="cmds-g-visuallyhidden">Other actions</span>
@@ -2715,8 +2715,8 @@ const selectableDataTableVisible = () => (
     <Table appearance="data-table">
         <thead>
             <tr>
-                <Th width="0"><span className="cmds-g-visuallyhidden">chkbx</span></Th>
-                <Th textAlign="left">Campaign</Th>
+                <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                <Th textAlign="left" cellSpacing="none">Campaign</Th>
                 <Th width="19%" textAlign="right">Last edited</Th>
                 <Th width="72">
                     <span className="cmds-g-visuallyhidden">Other actions</span>
@@ -3241,8 +3241,8 @@ const selectableDataTableSelected = () => (
     <Table appearance="data-table">
         <thead>
             <tr>
-                <Th width="0"><span className="cmds-g-visuallyhidden">chkbx</span></Th>
-                <Th textAlign="left">Campaign</Th>
+                <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                <Th textAlign="left" cellSpacing="none">Campaign</Th>
                 <Th width="19%" textAlign="right">Last edited</Th>
                 <Th width="72">
                     <span className="cmds-g-visuallyhidden">Other actions</span>
@@ -3785,8 +3785,8 @@ const selectableDataTableSelectFunc = () => (
     <Table appearance="data-table">
         <thead>
             <tr>
-                <Th width="0"><span className="cmds-g-visuallyhidden">chkbx</span></Th>
-                <Th textAlign="left">Campaign</Th>
+                <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                <Th textAlign="left" cellSpacing="none">Campaign</Th>
                 <Th width="19%" textAlign="right">Last edited</Th>
                 <Th width="72">
                     <span className="cmds-g-visuallyhidden">Other actions</span>

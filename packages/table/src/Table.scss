@@ -97,10 +97,11 @@
 
     /**
      * Checkboxes in selectable table rows.
-     * 1. Adjust left padding on first cell with content.
+     *
+     * 1. Adjust left padding on second cell with content.
      */
 
-    .cmds-tr.is-selectable {
+    .cmds-tr.is-selectable .cmds-td:first-child {
         position: relative;
     }
 
@@ -114,13 +115,21 @@
         display: flex;
         position: absolute;
         left: rem(-$cmds-g-space-medium);
-        opacity: 0;
         top: 0;
         transition: opacity 0.1s $cmds-g-transition-ease-out;
     }
 
-    .cmds-tr.is-selectable:hover .cmds-choice,
-    .cmds-tr.is-selectable:focus .cmds-choice {
+    .cmds-tr.is-selectable .cmds-choice-styled {
+        opacity: 0;
+    }
+
+    .cmds-tr.is-selectable:hover .cmds-choice-styled,
+    .cmds-tr.is-selectable:focus .cmds-choice-styled {
+        opacity: 1;
+    }
+
+    .cmds-tr.is-selectable .cmds-choice-input:focus + .cmds-choice-styled {
+        box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
         opacity: 1;
     }
 
@@ -128,7 +137,7 @@
      * Checkboxes always visible.
      */
 
-    .cmds-tr.is-selectable.is-selectable--visible .cmds-choice {
+    .cmds-tr.is-selectable.is-selectable--visible .cmds-choice-styled {
         opacity: 1;
     }
 
@@ -136,9 +145,14 @@
      * Checkboxes hidden.
      */
 
-    .cmds-tr.is-selectable.is-selectable--hidden .cmds-choice {
-        opacity: 0;
-        pointer-events: none;
+    .cmds-tr.is-selectable.is-selectable--hidden {
+        .cmds-choice {
+            pointer-events: none;
+        }
+
+        .cmds-choice-styled {
+            opacity: 0;
+        }
     }
 
     /**
@@ -180,32 +194,36 @@
     vertical-align: top;
 }
 
-.cmds-th:not(:first-child) {
+.cmds-th.cmds-th:not(:first-child):not(.cmds-th--cellspacing-none) {
     padding-left: rem($cmds-g-spacing-2x-large);
 }
 
-.cmds-th--text-align-center {
+.cmds-th.cmds-th--cellspacing-none {
+    padding-left: 0;
+}
+
+.cmds-th.cmds-th--text-align-center {
     text-align: center;
 }
 
-.cmds-th--text-align-left {
+.cmds-th.cmds-th--text-align-left {
     text-align: left;
 }
 
-.cmds-th--text-align-right {
+.cmds-th.cmds-th--text-align-right {
     padding-left: 0;
     text-align: right;
 }
 
-.cmds-th--vertical-align-bottom {
+.cmds-th.cmds-th--vertical-align-bottom {
     vertical-align: bottom;
 }
 
-.cmds-th--vertical-align-middle {
+.cmds-th.cmds-th--vertical-align-middle {
     vertical-align: middle;
 }
 
-.cmds-th--vertical-align-top {
+.cmds-th.cmds-th--vertical-align-top {
     vertical-align: top;
 }
 
