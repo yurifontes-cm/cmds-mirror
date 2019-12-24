@@ -4,6 +4,7 @@ import React, {PureComponent} from 'react';
 
 interface Props {
     className?: string;
+    cellSpacing?: 'none';
     children?: React.ReactNode | React.ReactNode[];
     textAlign: string;
     verticalAlign: string;
@@ -16,6 +17,10 @@ interface Props {
 
 class Th extends PureComponent<Props> {
     static propTypes = {
+        /**
+         * Set cell spacing. The component has spacing by default; `none` will turn it off.
+         */
+        cellSpacing: PropTypes.oneOf(['none']),
         /**
          * Child elements.
          */
@@ -40,13 +45,14 @@ class Th extends PureComponent<Props> {
     };
 
     render() {
-        const {children, className, textAlign, verticalAlign, width, ...props} = this.props;
+        const {cellSpacing, children, className, textAlign, verticalAlign, width, ...props} = this.props;
 
         const classList = classNames(
             {
                 'cmds-th': true,
                 [`cmds-th--text-align-${textAlign}`]: true,
                 [`cmds-th--vertical-align-${verticalAlign}`]: true,
+                [`cmds-th--cellspacing-${cellSpacing}`]: cellSpacing,
             },
             className
         );

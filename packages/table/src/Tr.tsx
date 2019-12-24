@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import React, {PureComponent} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
+import {Choice} from '@cmds/choice';
 
 interface RowActionsData {
     href?: string;
@@ -11,17 +12,41 @@ interface RowActionsData {
     isDestructiveAction?: boolean;
 }
 
-interface Props {
+interface TrState {
+    isRowSelected: boolean;
+}
+
+interface TrProps {
     actions?: RowActionsData[];
     children: React.ReactNode | React.ReactNode[];
     href?: string;
     id: string;
     isActive?: boolean;
     isActionsHidden?: boolean;
+    isSelectable?: boolean;
+    isSelectableVisible?: boolean;
     isSelected?: boolean;
+    label?: string;
+    onSelect?: () => void;
 }
 
-class Tr extends PureComponent<Props> {
+class Tr extends PureComponent<TrProps, TrState> {
+    constructor(props: TrProps) {
+        super(props);
+
+        this.state = {
+            isRowSelected: false,
+        }
+    }
+
+    componentDidMount() {
+        this.setState(() => {
+            return {
+                isRowSelected: false,
+            }
+        });
+    }
+
     static propTypes = {
         /**
          * Supplementary actions, which will automatically display in an Overflow menu on the table row.
@@ -61,32 +86,94 @@ class Tr extends PureComponent<Props> {
          */
         id: PropTypes.string.isRequired,
         /**
+         * Signals if the component’s actions are hidden. Will apply to `data-table` appearance only.
+         */
+        isActionsHidden: PropTypes.bool,
+        /**
          * Signals if the component is in an active state. Will apply to `data-table` appearance only.
          */
         isActive: PropTypes.bool,
         /**
-         * Signals if the component is selected. Controls the checkbox.
+         * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover. `onSelect` must be applied. Will apply to `data-table` appearance only.
+         */
+        isSelectable: PropTypes.bool,
+        /**
+         * Signals if the selectable checkboxes are visible. Will apply to `data-table` appearance only.
+         */
+        isSelectableVisible: PropTypes.bool,
+        /**
+         * Signals if the component is selected. Controls the checkbox. `isSelectable` should also be true.
          */
         isSelected: PropTypes.bool,
+        /**
+         * Descriptive label for the component. `isSelectable` should also be true.
+         */
+        label: PropTypes.string,
+        /**
+         * Function to pass to the component. `isSelectable` should also be true.
+         */
+        onSelect: PropTypes.func,
+    }
+
+    toggleSelectRow = (onSelect: any) => () => {
+        this.setState(() => {
+            return {
+                isRowSelected: !this.state.isRowSelected,
+            }
+        });
+        onSelect();
     }
 
     render() {
-        const {actions, children, href, isActionsHidden, isSelected, id, isActive, ...props} = this.props;
+        const {
+            actions,
+            children,
+            href,
+            isActionsHidden,
+            isSelectable,
+            isSelectableVisible,
+            isSelected,
+            id,
+            isActive,
+            label,
+            onSelect,
+            ...props
+        } = this.props;
 
+        const {isRowSelected} = this.state;
 
         return (
             <tr
                 className={classNames(
-                {
-                    'cmds-tr': true,
-                    'is-active': isActive,
-                    'is-selected': isSelected,
-                }
-            )}>
+                    {
+                        'cmds-tr': true,
+                        'is-active': isActive,
+                        'is-selectable': isSelectable,
+                        'is-selectable--visible': isSelectableVisible === true || this.state.isRowSelected,
+                        'is-selectable--hidden': isSelectableVisible === false,
+                        'is-selected': isSelected || this.state.isRowSelected,
+                    }
+                )}
+            >
+                {(isSelectable && onSelect) && (
+                    <td className="cmds-td">
+                        <Choice
+                            id={`tr-choice-${id}`}
+                            type="checkbox"
+                            checked={isSelected}
+                            disabled={isSelectableVisible === false} // disallow keyboard access to component
+                            hideLabel={true}
+                            name="selectable-table"
+                            label={label}
+                            onChange={this.toggleSelectRow(onSelect)}
+                        />
+                    </td>
+                )}
                 {React.Children.toArray(children).map((tableCell: any, index: number) => {
                     const {hasSubtleLink, textAlign, verticalAlign} = tableCell.props;
 
                     const cellContent = tableCell.props.children;
+                    const hasRowHref = href && index === 0;
 
                     const classList = classNames(
                         {
@@ -98,7 +185,7 @@ class Tr extends PureComponent<Props> {
                         }
                     );
 
-                    if (href && index === 0) {
+                    if (hasRowHref) {
                         return (
                             <td className={classList}>
                                 <a href={href}>{cellContent}</a>
@@ -115,26 +202,28 @@ class Tr extends PureComponent<Props> {
                 })}
                 {actions && (
                     <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle">
-                        {!isActionsHidden ? (
-                        <div className="cmds-td__overflow-actions-menu">
-                            <OverflowMenu
-                                id={`tr-${id}`}
-                                position="bottom-left"
-                            >
-                                {actions.map((actionItem, index) => (
-                                    <OverflowMenuItem
-                                        key={`${id}-menu-item-${index}`}
-                                        isDestructiveAction={actionItem.isDestructiveAction}
-                                        href={actionItem.href}
-                                        onClick={actionItem.onClick}
-                                        id={actionItem.id}
-                                    >
-                                        {actionItem.name}
-                                    </OverflowMenuItem>
-                                ))}
-                            </OverflowMenu>
-                        </div>) : (<React.Fragment>&nbsp;</React.Fragment>)
-                        }
+                        {(!isActionsHidden && !this.state.isRowSelected) ? (
+                            <div className="cmds-td__overflow-actions-menu">
+                                <OverflowMenu
+                                    id={`tr-${id}`}
+                                    position="bottom-left"
+                                >
+                                    {actions.map((actionItem, index) => (
+                                        <OverflowMenuItem
+                                            key={`${id}-menu-item-${index}`}
+                                            isDestructiveAction={actionItem.isDestructiveAction}
+                                            href={actionItem.href}
+                                            onClick={actionItem.onClick}
+                                            id={actionItem.id}
+                                        >
+                                            {actionItem.name}
+                                        </OverflowMenuItem>
+                                    ))}
+                                </OverflowMenu>
+                            </div>
+                        ) : (
+                            <div className="cmds-td__actions-hidden"></div>
+                        )}
                     </td>
                 )}
             </tr>

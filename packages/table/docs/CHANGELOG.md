@@ -1,5 +1,13 @@
+#### 7.7.0 (23 Dec 2019)
+* Add: `isSelectable` to `Tr` component to add checkbox to beginning of component.
+* Add: `isSelectableVisible` to `Tr` component to visually hide checkbox.
+* Add: `label` prop to pass to checkbox.
+* Add: `onSelect` prop to pass function to checkbox.
+* Add: Minimum height for data table cell for when actions are hidden.
+* Add: `cellSpacing` prop to `Th` to allow ability to turn cell spacing off.
+
 #### 7.6.0 (19 Dec 2019)
-* Add: isSelected prop to show the table row is active
+* Add: `isSelected` prop to show the table row is active
 
 #### 7.5.0 (19 Dec 2019)
 * Add: isActionsHidden boolean - this hides the actions of the `Tr` component
