@@ -1,3 +1,6 @@
+#### 4.0.1 (30 Dec 2019)
+* Fix: Remove `aria-live` to stop screen reader constantly announcing button text.
+
 #### 4.0.0 (17 Dec 2019)
 * Add: `iconSlot` prop for the ability to add an icon to the left of the Overflow menu item’s text.
 * Change: Adjust padding to visually accommodate icon.

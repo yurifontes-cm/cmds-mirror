@@ -377,7 +377,6 @@ class OverflowMenu extends PureComponent<Props, State> {
                     aria-haspopup={true}
                     aria-controls={prependedId}
                     aria-expanded={isActive}
-                    aria-live="polite"
                     type="button"
                     onKeyUp={(event) => {
                         event.preventDefault();
@@ -395,7 +394,7 @@ class OverflowMenu extends PureComponent<Props, State> {
                     }, 'cmds-overflow-menu__trigger cmds-button cmds-button--none cmds-button--icon-only')}
                     id={triggerId}>
                         <span className="cmds-button__inner">
-                            <span className="cmds-button__svg-title">Trigger menu navigation</span>
+                            <span className="cmds-button__svg-title">Additional actions</span>
                             <span className="cmds-button__text-wrapper">
                                 <OverflowIcon size="16" />
                             </span>
