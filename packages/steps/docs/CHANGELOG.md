@@ -1,3 +1,9 @@
+## [1.2.1] – 2019-12-30
+
+### 🐛 Bug Fix
+
+- Add: Default value for `status`.
+
 ## [1.2.0] - 2019-11-28
 
 ### 💅 Enhancement

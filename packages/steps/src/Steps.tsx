@@ -57,4 +57,8 @@ const Steps = (props: StepsProps) => {
     );
 };
 
+Steps.defaultProps = {
+    status: 'inactive',
+}
+
 export {Steps};
