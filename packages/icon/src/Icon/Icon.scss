@@ -1,5 +1,9 @@
 @import '@cmds/css-internal/index.scss';
 
+/**
+ * 1. This is being used for StepsIcon only and the class is applied directly inside the component.
+ */
+
 .cmds-icon {
     pointer-events: none;
     max-height: 100%;
@@ -7,32 +11,37 @@
     line-height: 0;
 }
 
-.cmds-icon--size-8 {
+.cmds-icon--size-8,
+.cmds-icon--size-tiny {
     height: rem(8);
     width: rem(8);
 }
 
-.cmds-icon--size-16 {
+.cmds-icon--size-16,
+.cmds-icon--size-small {
     height: rem(16);
     width: rem(16);
 }
 
-.cmds-icon--size-24 {
+.cmds-icon--size-24,
+.cmds-icon--size-base {
     height: rem(24);
     width: rem(24);
 }
 
-.cmds-icon--size-28 {
+.cmds-icon--size-28 { // [1]
     height: rem(28);
     width: rem(28);
 }
 
-.cmds-icon--size-32 {
+.cmds-icon--size-32,
+.cmds-icon--size-medium {
     height: rem(32);
     width: rem(32);
 }
 
-.cmds-icon--size-64 {
+.cmds-icon--size-64,
+.cmds-icon--size-x-large {
     height: rem(64);
     width: rem(64);
 }

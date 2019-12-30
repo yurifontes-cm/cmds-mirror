@@ -1,3 +1,7 @@
+#### 8.0.0 (30 Dec 2019)
+* Change: Add non-numeric size props `tiny`, `small`, `base`, `medium`, `x-large` to correspond with existing spacing values.
+* Change: Remove size value `28`.
+
 #### 7.2.1 (6 Dec 2019)
 * Fix: Update CSS class for `HorizontalArrowIcon`.
 

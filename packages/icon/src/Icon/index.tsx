@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Icon.scss';
 
-export type IconSize = '8' | '16' | '24' | '28' | '32' | '64';
+export type IconSize = '8' | '16' | '24' | '32' | '64' | 'tiny' | 'small' | 'base' | 'medium' | 'x-large';
 export interface BaseIconProps {
     color?: string;
     label?: string;
@@ -21,15 +21,15 @@ class Icon extends PureComponent<IconProps> {
         color: PropTypes.string,
         /** String to describe the Icon */
         label: PropTypes.string,
-        /** Allows you to choose one of the sizes: 8, 16, 24, 32, 64 for the Icon. */
-        size: PropTypes.oneOf(['8', '16', '24', '28', '32', '64']),
+        /** Allows you to choose from a number of standard sizes. */
+        size: PropTypes.oneOf(['tiny', 'small', 'base', 'medium', 'x-large']),
         /** SVG viewbox */
         viewBox: PropTypes.string,
     };
 
     static defaultProps = {
         color: 'currentColor',
-        size: '16',
+        size: 'small',
     };
 
     render() {
