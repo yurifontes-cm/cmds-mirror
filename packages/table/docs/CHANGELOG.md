@@ -1,3 +1,6 @@
+#### 7.7.1 (30 Dec 2019)
+* Fix: Update Overflow menu dependency to fix screenreader issue.
+
 #### 7.7.0 (23 Dec 2019)
 * Add: `isSelectable` to `Tr` component to add checkbox to beginning of component.
 * Add: `isSelectableVisible` to `Tr` component to visually hide checkbox.
