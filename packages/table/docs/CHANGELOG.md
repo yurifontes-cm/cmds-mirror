@@ -1,3 +1,6 @@
+#### 7.7.2 (31 Dec 2019)
+* Fix: Pass `iconSlot` to internal Overflow menu via `Tr` component.
+
 #### 7.7.1 (30 Dec 2019)
 * Fix: Update Overflow menu dependency to fix screenreader issue.
 
