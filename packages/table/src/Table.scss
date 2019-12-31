@@ -102,6 +102,8 @@
      * 2. Add height for consistency in Edge and IE11. Can be changed to `100%` when IE11 support is dropped.
      *    This value is specifically the height of the row.
      * 3. This will appear in any modern browser that supports @supports, so this will not show in IE11.
+     * 4. Required for IE11.
+     * 5. Override IE11 styles in modern browsers – all can be removed when we stop supporting IE11.
      */
 
     .cmds-tr.is-selectable .cmds-td:first-child {
@@ -120,29 +122,45 @@
         left: rem(-$cmds-g-space-medium);
         position: absolute;
         top: 0;
-        transition: opacity 0.1s $cmds-g-transition-ease-out;
     }
 
     .cmds-tr.is-selectable .cmds-choice--none .cmds-choice-input {
         top: initial;
     }
 
-    .cmds-tr.is-selectable .cmds-choice-styled {
+    .cmds-tr.is-selectable .cmds-choice-input { // [4]
         opacity: 0;
+        transition: opacity 0.1s $cmds-g-transition-ease-out;
     }
 
-    .cmds-tr.is-selectable:hover .cmds-choice-styled,
-    .cmds-tr.is-selectable:focus .cmds-choice-styled {
-        opacity: 1;
-    }
-
-    .cmds-tr.is-selectable .cmds-choice-input:focus + .cmds-choice-styled {
-        opacity: 1;
+    .cmds-tr.is-selectable.is-selected .cmds-choice-input,
+    .cmds-tr.is-selectable:hover .cmds-choice-input,
+    .cmds-tr.is-selectable:focus .cmds-choice-input {
+        opacity: 1; // [4]
     }
 
     @supports (-webkit-appearance: none) { // [3]
+        .cmds-tr.is-selectable .cmds-choice-input,
+        .cmds-tr.is-selectable.is-selected .cmds-choice-input,
+        .cmds-tr.is-selectable:hover .cmds-choice-input,
+        .cmds-tr.is-selectable:focus .cmds-choice-input {
+            opacity: 0; // [5]
+        }
+
+        .cmds-tr.is-selectable .cmds-choice-styled {
+            opacity: 0;
+            transition: opacity 0.1s $cmds-g-transition-ease-out,
+                        box-shadow 0.1s $cmds-g-transition-ease-in-out;
+        }
+
         .cmds-tr.is-selectable .cmds-choice-input:focus + .cmds-choice-styled {
             box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
+            opacity: 1;
+        }
+
+        .cmds-tr.is-selectable:hover .cmds-choice-styled,
+        .cmds-tr.is-selectable:focus .cmds-choice-styled {
+            opacity: 1;
         }
     }
 
@@ -150,8 +168,15 @@
      * Checkboxes always visible.
      */
 
+    .cmds-tr.is-selectable.is-selectable--visible .cmds-choice-input,
     .cmds-tr.is-selectable.is-selectable--visible .cmds-choice-styled {
         opacity: 1;
+    }
+
+    @supports (-webkit-appearance: none) { // [3]
+        .cmds-tr.is-selectable.is-selectable--visible .cmds-choice-input {
+            opacity: 0; // [5]
+        }
     }
 
     /**
@@ -163,6 +188,7 @@
             pointer-events: none;
         }
 
+        .cmds-choice-input,
         .cmds-choice-input:focus + .cmds-choice-styled,
         .cmds-choice-styled {
             opacity: 0;

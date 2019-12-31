@@ -1,3 +1,6 @@
+#### 7.7.3 (31 Dec 2019)
+* Fix: Visibility of checkboxes in IE11.
+
 #### 7.7.2 (31 Dec 2019)
 * Fix: Pass `iconSlot` to internal Overflow menu via `Tr` component.
 
