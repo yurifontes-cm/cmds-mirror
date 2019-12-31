@@ -10,6 +10,7 @@ interface RowActionsData {
     name: string;
     onClick?: () => void;
     isDestructiveAction?: boolean;
+    iconSlot?: React.ReactNode | React.ReactNode[];
 }
 
 interface TrState {
@@ -215,6 +216,7 @@ class Tr extends PureComponent<TrProps, TrState> {
                                             href={actionItem.href}
                                             onClick={actionItem.onClick}
                                             id={actionItem.id}
+                                            iconSlot={actionItem.iconSlot}
                                         >
                                             {actionItem.name}
                                         </OverflowMenuItem>
