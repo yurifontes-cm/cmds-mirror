@@ -222,20 +222,18 @@
 
         .cmds-choice-styled {
             opacity: 0;
-            transition: opacity 0.1s $cmds-g-transition-ease-out;
+            transition: opacity 0.1s $cmds-g-transition-ease-out,
+                        box-shadow 0.1s $cmds-g-transition-ease-in-out;
+        }
+
+        .cmds-choice-input:focus + .cmds-choice-styled {
+            box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
+            opacity: 1;
         }
 
         &:hover .cmds-choice-styled,
         &:focus .cmds-choice-styled {
             opacity: 1;
-        }
-
-        .cmds-choice-input:focus + .cmds-choice-styled {
-            opacity: 1;
-        }
-
-        .cmds-choice-input:focus + .cmds-choice-styled {
-            box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
         }
     }
 
@@ -243,8 +241,15 @@
      * Checkboxes always visible.
      */
 
+    &.is-selectable--visible .cmds-choice-input,
     &.is-selectable--visible .cmds-choice-styled {
         opacity: 1;
+    }
+
+    @supports (-webkit-appearance: none) { // [3]
+        &.is-selectable--visible .cmds-choice-input {
+            opacity: 0;
+        }
     }
 
     /**
@@ -256,6 +261,7 @@
             pointer-events: none;
         }
 
+        .cmds-choice-input,
         .cmds-choice-input:focus + .cmds-choice-styled,
         .cmds-choice-styled {
             opacity: 0;

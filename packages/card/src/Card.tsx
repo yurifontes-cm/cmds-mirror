@@ -50,14 +50,6 @@ class Card extends PureComponent<CardProps, CardState> {
         }
     }
 
-    componentDidMount() {
-        this.setState(() => {
-            return {
-                isCardSelected: false,
-            }
-        });
-    }
-
     static propTypes = {
         /**
          * Supplementary actions, which will automatically display in an Overflow menu on the card.
