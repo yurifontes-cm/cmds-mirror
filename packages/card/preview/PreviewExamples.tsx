@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import {Card, CardThumbnailIcon} from '../src/index';
-import {StarIcon} from '../../icon/src/index';
+import {StarIcon, CloseIcon, DownloadIcon} from '../../icon/src/index';
 import './Preview.css';
 
 const CardCSSGrid = () => (
@@ -847,6 +847,173 @@ const CardTruncatedTitle = () => (
     </div>
 );
 
+const SelectableCard = () => (
+    <Card
+        isSelectable={true}
+        onSelect={() => {console.log('hello, you clicked')}}
+        id="first"
+        title="Living in Another World"
+        subtitle="Last edited 31 Dec 2019"
+        actions={[
+            {
+                id: "star",
+                name: "Favorite",
+                onClick: () => {
+                    console.log("you clicked favorite");
+                },
+                iconSlot: <StarIcon size="24" />
+            },
+            {
+                id: "download",
+                name: "Download images",
+                onClick: () => {
+                    console.log("you clicked download images");
+                },
+                iconSlot: <DownloadIcon size="24" />
+            },
+            {
+                id: "delete",
+                name: "Delete",
+                onClick: () => {
+                    console.log("you clicked delete");
+                },
+                isDestructiveAction: true,
+                iconSlot: <CloseIcon size="24" />
+            }
+        ]}
+        thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Ffirst-avenue.com%2Fsites%2Fdefault%2Ffiles%2Fimages%2Fevents%2FNeon-Trees-Pop-Psychology.jpg&f=1&nofb=1"
+        href="https://cmds.campmon.com/"
+    >
+        There’s a part in me that belongs, I’m feeling it coming, it’s gone. I’ll always know there’s a part that won’t let go, and you tell me that it’s wrong and I should be moving on
+    </Card>
+);
+
+
+const MultipleSelectableCards = () => (
+    <div className="c-grid">
+        <div className="c-grid__item">
+            <Card
+                isSelectable={true}
+                onSelect={() => {console.log('hello, you clicked')}}
+                id="first"
+                title="Living in Another World"
+                subtitle="Last edited 31 Dec 2019"
+                actions={[
+                    {
+                        id: "star",
+                        name: "Favorite",
+                        onClick: () => {
+                            console.log("you clicked favorite");
+                        },
+                        iconSlot: <StarIcon size="24" />
+                    },
+                    {
+                        id: "download",
+                        name: "Download images",
+                        onClick: () => {
+                            console.log("you clicked download images");
+                        },
+                        iconSlot: <DownloadIcon size="24" />
+                    },
+                    {
+                        id: "delete",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                        iconSlot: <CloseIcon size="24" />
+                    }
+                ]}
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Ffirst-avenue.com%2Fsites%2Fdefault%2Ffiles%2Fimages%2Fevents%2FNeon-Trees-Pop-Psychology.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            >
+                There’s a part in me that belongs, I’m feeling it coming, it’s gone. I’ll always know there’s a part that won’t let go, and you tell me that it’s wrong and I should be moving on
+            </Card>
+        </div>
+        <div className="c-grid__item">
+            <Card
+                isSelectable={true}
+                onSelect={() => {console.log('hello, you clicked')}}
+                id="second"
+                title="I Need A Woman"
+                subtitle="Last edited 30 Dec 2019"
+                actions={[
+                    {
+                        id: "star",
+                        name: "Favorite",
+                        onClick: () => {
+                            console.log("you clicked favorite");
+                        },
+                        iconSlot: <StarIcon size="24" />
+                    },
+                    {
+                        id: "download",
+                        name: "Download images",
+                        onClick: () => {
+                            console.log("you clicked download images");
+                        },
+                        iconSlot: <DownloadIcon size="24" />
+                    },
+                    {
+                        id: "delete",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                        iconSlot: <CloseIcon size="24" />
+                    }
+                ]}
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.Inj6WkK4RX0EoWAcDiLLlQHaE6%26pid%3DApi&f=1"
+                href="https://cmds.campmon.com/"
+            >
+                Paint it red and yellow, white, and don't forget the skull. Give it just some mellow vibes. Try not to make it dull. Give it time and she'll be all mine, just like Juliet
+            </Card>
+        </div>
+        <div className="c-grid__item">
+            <Card
+                isSelectable={true}
+                onSelect={() => {console.log('hello, you clicked')}}
+                id="third"
+                title="Juice"
+                subtitle="Last edited 29 Dec 2019"
+                actions={[
+                    {
+                        id: "star",
+                        name: "Favorite",
+                        onClick: () => {
+                            console.log("you clicked favorite");
+                        },
+                        iconSlot: <StarIcon size="24" />
+                    },
+                    {
+                        id: "download",
+                        name: "Download images",
+                        onClick: () => {
+                            console.log("you clicked download images");
+                        },
+                        iconSlot: <DownloadIcon size="24" />
+                    },
+                    {
+                        id: "delete",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        },
+                        isDestructiveAction: true,
+                        iconSlot: <CloseIcon size="24" />
+                    }
+                ]}
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            >
+                If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay, get better over time
+            </Card>
+        </div>
+    </div>
+);
+
 const examples = [
     {
         name: 'All options',
@@ -922,6 +1089,16 @@ const examples = [
         name: 'CSS grid',
         category: 'Card layout',
         component: CardCSSGrid
+    },
+    {
+        name: 'Default',
+        category: 'Selectable Card',
+        component: SelectableCard
+    },
+    {
+        name: 'Multiple',
+        category: 'Selectable Card',
+        component: MultipleSelectableCards
     }
 ];
 

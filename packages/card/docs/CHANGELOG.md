@@ -1,3 +1,12 @@
+#### 2.2.0 (31 Dec 2019)
+* Add: `isActionsHidden` to hide the actions of the component.
+* Add: `isSelected` prop to show the component is active.
+* Add: `isSelectable` to add checkbox to component.
+* Add: `isSelectableVisible` to visually hide checkbox.
+* Add: `label` prop to pass to checkbox.
+* Add: `onSelect` prop to pass function to checkbox.
+* Fix: Pass `iconSlot` to internal Overflow menu.
+
 #### 2.1.0 (4 Dec 2019)
 * Add: `isActive` prop to apply active state.
 

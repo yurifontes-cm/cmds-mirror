@@ -5,6 +5,7 @@ import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {OverflowIcon} from '@cmds/icon';
 import {Spinner} from '@cmds/spinner';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
+import {Choice} from '@cmds/choice';
 import './Card.scss';
 
 interface CardActionsData {
@@ -16,6 +17,10 @@ interface CardActionsData {
     iconSlot?: React.ReactNode | React.ReactNode[];
 }
 
+interface CardState {
+    isCardSelected: boolean;
+}
+
 interface CardProps {
     actions?: CardActionsData[];
     children?: React.ReactNode | React.ReactNode[];
@@ -23,14 +28,36 @@ interface CardProps {
     iconSlot?: React.ReactNode | React.ReactNode[];
     id: string;
     isActive?: boolean;
+    isActionsHidden?: boolean;
     isLoading?: boolean;
+    isSelectable?: boolean;
+    isSelectableVisible?: boolean;
+    isSelected?: boolean;
+    label?: string;
+    onSelect?: () => void;
     subtitle?: React.ReactNode | React.ReactNode[];
     thumbnailSlot?: React.ReactNode | React.ReactNode[];
     thumbnailUrl?: string;
     title: string;
 }
 
-class Card extends PureComponent<CardProps> {
+class Card extends PureComponent<CardProps, CardState> {
+    constructor(props: CardProps) {
+        super(props);
+
+        this.state = {
+            isCardSelected: false,
+        }
+    }
+
+    componentDidMount() {
+        this.setState(() => {
+            return {
+                isCardSelected: false,
+            }
+        });
+    }
+
     static propTypes = {
         /**
          * Supplementary actions, which will automatically display in an Overflow menu on the card.
@@ -82,6 +109,30 @@ class Card extends PureComponent<CardProps> {
          */
         isActive: PropTypes.bool,
         /**
+         * Signals if the component’s actions are hidden.
+         */
+        isActionsHidden: PropTypes.bool,
+        /**
+         * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover. `onSelect` must be applied.
+         */
+        isSelectable: PropTypes.bool,
+        /**
+         * Signals if the selectable checkboxes are visible.
+         */
+        isSelectableVisible: PropTypes.bool,
+        /**
+         * Signals if the component is selected. Controls the checkbox. `isSelectable` should also be true.
+         */
+        isSelected: PropTypes.bool,
+        /**
+         * Descriptive label for the component. `isSelectable` should also be true.
+         */
+        label: PropTypes.string,
+        /**
+         * Function to pass to the component. `isSelectable` should also be true.
+         */
+        onSelect: PropTypes.func,
+        /**
          * A subtitle that appears under the title.
          */
         subtitle: PropTypes.node,
@@ -99,6 +150,15 @@ class Card extends PureComponent<CardProps> {
         title: PropTypes.string.isRequired,
     };
 
+    toggleSelectCard = (onSelect: any) => () => {
+        this.setState(() => {
+            return {
+                isCardSelected: !this.state.isCardSelected,
+            }
+        });
+        onSelect();
+    }
+
     render() {
         const {
             actions,
@@ -106,13 +166,21 @@ class Card extends PureComponent<CardProps> {
             href,
             iconSlot,
             id,
+            isActionsHidden,
             isActive,
             isLoading,
+            isSelected,
+            isSelectable,
+            isSelectableVisible,
+            label,
+            onSelect,
             subtitle,
             thumbnailSlot,
             thumbnailUrl,
             title,
         } = this.props;
+
+        const {isCardSelected} = this.state;
 
         const hasThumbnailOrThumbnailUrl = thumbnailSlot || (thumbnailUrl !== undefined);
 
@@ -123,11 +191,27 @@ class Card extends PureComponent<CardProps> {
                 'cmds-card': true,
                 [`qa-card-${id}`]: true,
                 'is-active': isActive,
+                'is-selectable': isSelectable,
+                'is-selectable--visible': isSelectableVisible === true || this.state.isCardSelected,
+                'is-selectable--hidden': isSelectableVisible === false,
+                'is-selected': isSelected || this.state.isCardSelected,
             }
         );
 
         return (
             <div className={classList}>
+                {(isSelectable && onSelect) && (
+                    <Choice
+                        id={`card-choice-${id}`}
+                        type="checkbox"
+                        checked={isSelected}
+                        disabled={isSelectableVisible === false} // disallow keyboard access to component
+                        hideLabel={true}
+                        name="selectable-cards"
+                        label={label}
+                        onChange={this.toggleSelectCard(onSelect)}
+                    />
+                )}
                 {hasThumbnailOrThumbnailUrl && (
                     <div
                         className={classNames({
@@ -182,25 +266,29 @@ class Card extends PureComponent<CardProps> {
                             </div>
                         )}
                         {(actions && actions.length >= 2) && (
-                            <div className="cmds-card__overflow-actions-menu">
-                                <OverflowMenu
-                                    id={id}
-                                    position="bottom-left"
-                                >
-                                    {actions.map((actionItem, index) => (
-                                        <OverflowMenuItem
-                                            key={`${id}-menu-item-${index}`}
-                                            isDestructiveAction={actionItem.isDestructiveAction}
-                                            href={actionItem.href}
-                                            onClick={actionItem.onClick}
-                                            id={actionItem.id}
-                                            iconSlot={actionItem.iconSlot}
-                                        >
-                                            {actionItem.name}
-                                        </OverflowMenuItem>
-                                    ))}
-                                </OverflowMenu>
-                            </div>
+                            (!isActionsHidden && !this.state.isCardSelected) ? (
+                                <div className="cmds-card__overflow-actions-menu">
+                                    <OverflowMenu
+                                        id={id}
+                                        position="bottom-left"
+                                    >
+                                        {actions.map((actionItem, index) => (
+                                            <OverflowMenuItem
+                                                key={`${id}-menu-item-${index}`}
+                                                isDestructiveAction={actionItem.isDestructiveAction}
+                                                href={actionItem.href}
+                                                onClick={actionItem.onClick}
+                                                id={actionItem.id}
+                                                iconSlot={actionItem.iconSlot}
+                                            >
+                                                {actionItem.name}
+                                            </OverflowMenuItem>
+                                        ))}
+                                    </OverflowMenu>
+                                </div>
+                            ) : (
+                                <div className="cmds-card__actions-hidden"></div>
+                            )
                         )}
                     </div>
                 )}
