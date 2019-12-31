@@ -13,6 +13,7 @@ interface CardActionsData {
     href?: string;
     onClick?: () => void;
     isDestructiveAction?: boolean;
+    iconSlot?: React.ReactNode | React.ReactNode[];
 }
 
 interface CardProps {
@@ -193,6 +194,7 @@ class Card extends PureComponent<CardProps> {
                                             href={actionItem.href}
                                             onClick={actionItem.onClick}
                                             id={actionItem.id}
+                                            iconSlot={actionItem.iconSlot}
                                         >
                                             {actionItem.name}
                                         </OverflowMenuItem>
