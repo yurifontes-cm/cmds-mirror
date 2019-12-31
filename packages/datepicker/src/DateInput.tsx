@@ -26,28 +26,19 @@ export const DateInput = ({onChangeDate, label, dateValue, id, onFocus}: DateInp
 
     const handleChange = (e) => {
         const inputValue = e.target.value;
-        const [day, month, year] = inputValue.split(' ');
+        // const [day, month, year] = inputValue.split(' ');
+        const [year, month, day] = inputValue.split('-');
 
         setInputVal(inputValue);
 
-        // const monthIndex = months.findIndex((singleMonth) => {
-        //     return singleMonth.includes(month);
-        // });
-
-        // //console.log(new Date(parseInt(year), parseInt(month) + 1, parseInt(day)));
-        // console.log(new Date(2018, 12, 5));
-
-        // if (isValid(new Date(year, month + 1, day))) {
-        //     console.log('!!!');
-        // }
-
-        const parsed = parse(`${month}/${day}/${year}`, 'MM/dd/yyyy', new Date());
-        const formated = format(parsed, 'YYYY-MM-DD')
+        // const parsed = parse(`${month}/${day}/${year}`, 'MM/dd/yyyy', new Date());
+        const parsed = parse(`${year}-${month}-${day}`, 'MM/dd/yyyy', new Date());
+        const formatted = format(parsed, 'YYYY-MM-DD')
             .toLowerCase()
             .replace(' ', '');
 
-        if (formated !== 'invaliddate' && year.length === 4) {
-            const dateSplit = formated.split('-');
+        if (formatted !== 'invaliddate' && year.length === 4) {
+            const dateSplit = formatted.split('-');
             const sendDate = {
                 day: parseInt(dateSplit[2]),
                 month: parseInt(dateSplit[1]) - 1,
