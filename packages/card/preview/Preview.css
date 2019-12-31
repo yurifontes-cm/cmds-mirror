@@ -5,12 +5,13 @@
 @import '@cmds/spinner/dist/component.css';
 @import '@cmds/button/dist/component.css';
 @import '@cmds/overflow-menu/dist/component.css';
+@import '@cmds/choice/dist/component.css';
 
 .c-grid {
     display: flex;
     flex-wrap: wrap;
-    margin-left: -48px;
-    margin-top: -48px;
+    margin-left: -64px;
+    margin-top: -64px;
     max-width: 84rem;
 }
 
@@ -19,6 +20,6 @@
 }
 
 .c-grid > .c-grid__item {
-    padding-left: 48px;
-    padding-top: 48px;
+    padding-left: 64px;
+    padding-top: 64px;
 }

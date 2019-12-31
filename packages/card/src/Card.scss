@@ -31,6 +31,8 @@
     box-shadow: 0 2px 0 0 rgba(142, 154, 173, 0.1);
     display: flex;
     flex-direction: column;
+    transition: border $cmds-g-transition-instant $cmds-g-transition-ease-in-out,
+                box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
     width: rem(300);
 }
 
@@ -53,6 +55,11 @@
 
 .cmds-card.is-active {
     border-color: $cmds-g-color-blue-600;
+}
+
+.cmds-card.is-selected {
+    border-color: $cmds-g-color-blue-600;
+    box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
 }
 
 .cmds-card .cmds-title {
@@ -106,6 +113,7 @@
 
 /**
  * 1. Make the max-width the width of the container to fix IE11 flexbug.
+ * 2. Minimum height needed so that height is retained when Overflow menu becomes hidden `isActionsHidden={true}`.
  */
 
 .cmds-card__thumbnail img {
@@ -162,4 +170,128 @@
 
 .cmds-card__overflow-actions-menu {
     margin-left: auto;
+}
+
+.cmds-card__actions-hidden {
+    min-height: rem($cmds-g-space-medium); // [2]
+}
+
+/**
+ * Checkboxes in selectable Cards.
+ *
+ * These styles are isolated to selectable Cards only. They follow the same methods used in the Tr selectable data table.
+ *
+ * 1. Required for IE11.
+ * 2. This will appear in any modern browser that supports @supports, so this will not show in IE11.
+ * 3. Override IE11 styles in modern browsers – all can be removed when we stop supporting IE11.
+ */
+
+.cmds-card.is-selectable {
+    position: relative;
+
+    .cmds-choice {
+        bottom: 0;
+        display: flex;
+        left: rem(-$cmds-g-space-medium);
+        position: absolute;
+        top: 0;
+    }
+
+    .cmds-choice--none .cmds-choice-input {
+        top: initial;
+    }
+
+    .cmds-choice-input { // [1]
+        opacity: 0;
+        transition: opacity 0.1s $cmds-g-transition-ease-out;
+    }
+
+    &.is-selected .cmds-choice-input,
+    &:hover .cmds-choice-input,
+    &:focus .cmds-choice-input {
+        opacity: 1; // [1]
+    }
+
+    @supports (-webkit-appearance: none) { // [2]
+        .cmds-choice-input,
+        &.is-selected .cmds-choice-input,
+        &:hover .cmds-choice-input,
+        &:focus .cmds-choice-input {
+            opacity: 0; // [3]
+        }
+
+        .cmds-choice-styled {
+            opacity: 0;
+            transition: opacity 0.1s $cmds-g-transition-ease-out,
+                        box-shadow 0.1s $cmds-g-transition-ease-in-out;
+        }
+
+        .cmds-choice-input:focus + .cmds-choice-styled {
+            box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
+            opacity: 1;
+        }
+
+        &:hover .cmds-choice-styled,
+        &:focus .cmds-choice-styled {
+            opacity: 1;
+        }
+    }
+
+    /**
+     * Checkboxes always visible.
+     */
+
+    &.is-selectable--visible .cmds-choice-input,
+    &.is-selectable--visible .cmds-choice-styled {
+        opacity: 1;
+    }
+
+    @supports (-webkit-appearance: none) { // [3]
+        &.is-selectable--visible .cmds-choice-input {
+            opacity: 0;
+        }
+    }
+
+    /**
+     * Checkboxes hidden.
+     */
+
+    &.is-selectable--hidden {
+        .cmds-choice-input {
+            pointer-events: none;
+        }
+
+        .cmds-choice-input,
+        .cmds-choice-input:focus + .cmds-choice-styled,
+        .cmds-choice-styled {
+            opacity: 0;
+        }
+    }
+
+    /**
+     * Total annihilation of checkbox styles.
+     */
+
+    .cmds-choice--none .cmds-choice-styled--checkbox {
+        top: 0;
+    }
+
+    .cmds-choice-input.cmds-choice-input--checkbox {
+        height: rem($cmds-g-space-base);
+        width: rem($cmds-g-space-base);
+    }
+
+    .cmds-choice-styled.cmds-choice-styled--checkbox {
+        border-radius: rem($cmds-g-border-radius-small);
+        border-width: 2px;
+        height: rem($cmds-g-space-base);
+        width: rem($cmds-g-space-base);
+    }
+
+    .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
+        border-width: 3px;
+        height: rem($cmds-g-space-tiny);
+        top: rem(4);
+        width: rem($cmds-g-space-small);
+    }
 }
