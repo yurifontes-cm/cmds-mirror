@@ -25,7 +25,7 @@ interface CardProps {
     actions?: CardActionsData[];
     children?: React.ReactNode | React.ReactNode[];
     href: string;
-    iconSlot?: React.ReactNode | React.ReactNode[];
+    icon?: React.ReactNode | React.ReactNode[];
     id: string;
     isActive?: boolean;
     isActionsHidden?: boolean;
@@ -87,7 +87,7 @@ class Card extends PureComponent<CardProps, CardState> {
         /**
          * Allows you to add an icon to the bottom left of the component.
          */
-        iconSlot: PropTypes.node,
+        icon: PropTypes.node,
         /**
          * A unique identifier for the component.
          */
@@ -156,7 +156,7 @@ class Card extends PureComponent<CardProps, CardState> {
             actions,
             children,
             href,
-            iconSlot,
+            icon,
             id,
             isActionsHidden,
             isActive,
@@ -176,7 +176,7 @@ class Card extends PureComponent<CardProps, CardState> {
 
         const hasThumbnailOrThumbnailUrl = thumbnailSlot || (thumbnailUrl !== undefined);
 
-        const hasActionsOrIcons = actions || iconSlot;
+        const hasActionsOrIcons = actions || icon;
 
         const classList = classNames(
             {
@@ -252,9 +252,9 @@ class Card extends PureComponent<CardProps, CardState> {
                 </div>
                 {hasActionsOrIcons && (
                     <div className="cmds-card__overflow-actions">
-                        {iconSlot && (
+                        {icon && (
                             <div className="cmds-card__overflow-actions-trigger">
-                                {iconSlot}
+                                {icon}
                             </div>
                         )}
                         {(actions && actions.length >= 2) && (
