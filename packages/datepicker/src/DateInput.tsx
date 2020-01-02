@@ -8,14 +8,21 @@ interface DateInputProps {
     id: string;
     dateValue: string;
     onFocus: () => {};
+    closeCal();
 }
 
-export const DateInput = ({onChangeDate, label, dateValue, id, onFocus}: DateInputProps) => {
+export const DateInput = ({onChangeDate, label, dateValue, id, onFocus, closeCal}: DateInputProps) => {
     const [inputVal, setInputVal] = useState(dateValue);
     // console.log(dateValue);
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
         const {key} = event;
+
+        // close the calendar with esc
+        if (key === 'Escape') {
+            closeCal();
+            return;
+        }
 
         if (key === 'ArrowDown') {
             const focusableElement = document.querySelector('.is-selected.c-datepicker__day--btn');

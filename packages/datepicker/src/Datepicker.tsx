@@ -156,6 +156,11 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
         'next'
     );
 
+    // close the calendar
+    const closeCal = () => {
+        setShowCal(false);
+    };
+
     // Triggers when changing to a different month
     const onCalChange = (updatedDay: number, updatedMonth: number, updatedYear: number, direction: 'prev' | 'next') => {
         const changedMonth = direction === 'prev' ? prevSelectedMonth - 1 : nextSelectedMonth + 1;
@@ -227,7 +232,7 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
 
         onDateChange({day, month, year});
 
-        setShowCal(false);
+        closeCal();
     };
 
     // Change date in the input field
@@ -265,6 +270,12 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
             ArrowLeft: day - 1,
             ArrowRight: day + 1,
         };
+
+        // close the calendar with esc
+        if (key === 'Escape') {
+            closeCal();
+            return;
+        }
 
         if (!arrowControls.hasOwnProperty(key)) {
             return;
@@ -308,7 +319,7 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
     };
 
     const handleClickOutside = () => {
-        setShowCal(false);
+        closeCal();
     };
 
     /**
@@ -361,6 +372,7 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
                         id={id}
                         label={label}
                         dateValue={dateValue}
+                        closeCal={closeCal}
                     />
                 </div>
                 {showCal && (
