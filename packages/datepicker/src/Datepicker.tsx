@@ -200,7 +200,7 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
         });
     };
 
-    // Update the focus on the date in the calendar
+    // when choosing the date and update the focus on the date in the calendar
     const onSelectDate = ({day, month, year}: {day: number; month: number; year: number}, initCal: boolean) => () => {
         setCal({
             ...cal,
@@ -226,6 +226,8 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
         setDateValue(`${year}-${month + 1}-${displayDate(day)}`);
 
         onDateChange({day, month, year});
+
+        setShowCal(false);
     };
 
     // Change date in the input field
