@@ -1,3 +1,6 @@
+#### 2.2.1 (2 Jan 2020)
+* Fix: Rename icon prop for component to `icon`.
+
 #### 2.2.0 (31 Dec 2019)
 * Add: `isActionsHidden` to hide the actions of the component.
 * Add: `isSelected` prop to show the component is active.
