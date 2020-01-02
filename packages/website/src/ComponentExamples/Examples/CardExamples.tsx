@@ -153,6 +153,7 @@ const CardExamples = () => (
                                         href={card.href}
                                         isSelectable={card.isSelectable}
                                         onSelect={card.onSelect}
+                                        label={card.title}
                                     >
                                         {card.description}
                                     </Card>
@@ -238,6 +239,7 @@ const cards = [
                 href={card.href}
                 isSelectable={card.isSelectable}
                 onSelect={card.onSelect}
+                label={card.title}
             >
                 {card.description}
             </Card>
