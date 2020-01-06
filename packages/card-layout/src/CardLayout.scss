@@ -19,3 +19,18 @@
     padding-left: rem($cmds-g-space-large);
     padding-top: rem($cmds-g-space-large);
 }
+
+/**
+ * Selectable Card layout
+ * This layout has larger spacing.
+ */
+
+.cmds-l-card-layout.cmds-l-card-layout--selectable {
+    margin-left: rem(-$cmds-g-space-x-large);
+    margin-top: rem(-$cmds-g-space-x-large);
+}
+
+.cmds-l-card-layout.cmds-l-card-layout--selectable > .cmds-l-card-layout__item {
+    padding-left: rem($cmds-g-space-x-large);
+    padding-top: rem($cmds-g-space-x-large);
+}
