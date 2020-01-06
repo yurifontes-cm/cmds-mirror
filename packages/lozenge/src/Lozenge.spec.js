@@ -30,5 +30,25 @@ describe('Lozenge', () => {
 
         expect(wrapper.find('.cmds-lozenge--dark').length).toEqual(1);
     });
+
+    it('should render uppercase by default', () => {
+        const wrapper = shallow(
+            <Lozenge>
+                Yo
+            </Lozenge>
+        );
+
+        expect(wrapper.find('.cmds-lozenge--uppercase').length).toEqual(1);
+    });
+
+    it('should render lowercase', () => {
+        const wrapper = shallow(
+            <Lozenge isUppercase={false}>
+                Yo
+            </Lozenge>
+        );
+
+        expect(wrapper.find('.cmds-lozenge--uppercase').length).toEqual(0);
+    });
 });
 

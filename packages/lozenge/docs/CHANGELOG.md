@@ -1,3 +1,6 @@
+#### 3.1.0 (6 Jan 2020)
+* Add: `isUppercase` prop to make component text uppercase. Is `true` by default.
+
 #### 3.0.0 (18 Nov 2019)
 * Add: `appearance` prop and `dark` appearance type.
 * Change: Remove `className` prop.
