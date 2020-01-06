@@ -44,6 +44,12 @@ const examples = [
         )
     },
     {
+        name: 'Lozenge lowercase',
+        component: () => (
+            <Lozenge isUppercase={false}>I am not uppercase</Lozenge>
+        )
+    },
+    {
         name: 'Lozenges in a row',
         component: () => (
             <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-large">
