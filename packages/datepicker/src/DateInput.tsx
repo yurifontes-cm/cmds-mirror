@@ -1,9 +1,10 @@
 import React, {useState, useEffect} from 'react';
-import {format, parse} from 'date-fns';
+import {format, formatISO, parse} from 'date-fns';
 import {Input} from '@cmds/input';
 
 interface DateInputProps {
     onChangeDate: () => void;
+    validateErrorMessage: string;
     label: string;
     id: string;
     dateValue: string;
@@ -11,9 +12,18 @@ interface DateInputProps {
     closeCal();
 }
 
-export const DateInput = ({onChangeDate, label, dateValue, id, onFocus, closeCal}: DateInputProps) => {
+export const DateInput = ({
+    onChangeDate,
+    label,
+    dateValue,
+    id,
+    validateErrorMessage,
+    onFocus,
+    closeCal,
+}: DateInputProps) => {
     const [inputVal, setInputVal] = useState(dateValue);
-    // console.log(dateValue);
+    const [isError, setIsError] = useState(false);
+    const [errorMessage, setErrorMessage] = useState('');
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
         const {key} = event;
@@ -36,28 +46,77 @@ export const DateInput = ({onChangeDate, label, dateValue, id, onFocus, closeCal
         // const [day, month, year] = inputValue.split(' ');
         const [year, month, day] = inputValue.split('-');
 
-        setInputVal(inputValue);
-
         // const parsed = parse(`${month}/${day}/${year}`, 'MM/dd/yyyy', new Date());
-        const parsed = parse(`${year}-${month}-${day}`, 'MM/dd/yyyy', new Date());
-        const formatted = format(parsed, 'YYYY-MM-DD')
-            .toLowerCase()
-            .replace(' ', '');
+        // const parsed = parse(`${year}-${month}-${day}`, 'MM/dd/yyyy', new Date());
+        // const parsed = `${year}-${month}-${day}`;
+        const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
 
-        if (formatted !== 'invaliddate' && year.length === 4) {
-            const dateSplit = formatted.split('-');
+        // console.log('parsed', parsed);
+
+        // const formatted = format(parsed, 'YYYY-MM-dd')
+        //     .toLowerCase()
+        //     .replace(' ', '');
+
+        // const formatted = format(new Date(parseInt(year), parseInt(month), parseInt(day)), 'yyyy-MM-dd')
+        //     .toLowerCase()
+        //     .replace(' ', '');
+
+        try {
+            const [yearFormatted, monthFormatted, dayFormatted] = format(parsed, 'yyyy-MM-dd')
+                .toLowerCase()
+                .replace(' ', '')
+                .split('-');
+
             const sendDate = {
-                day: parseInt(dateSplit[2]),
-                month: parseInt(dateSplit[1]) - 1,
-                year: parseInt(dateSplit[0]),
+                day: parseInt(dayFormatted),
+                month: parseInt(monthFormatted) - 1,
+                year: parseInt(yearFormatted),
             };
 
+            setErrorMessage('');
+            setIsError(false);
+
             onChangeDate(sendDate);
+        } catch (error) {
+            setErrorMessage(validateErrorMessage);
+            setIsError(true);
         }
+
+        // if (formatted !== 'invaliddate' && year.length === 4) {
+        // if (formatted !== 'invaliddate' && year.length === 4) {
+        //     // const dateSplit = formatted.split('-');
+        //     // const sendDate = {
+        //     //     day: parseInt(dateSplit[2]),
+        //     //     month: parseInt(dateSplit[1]) - 1,
+        //     //     year: parseInt(dateSplit[0]),
+        //     // };
+
+        //     const sendDate = {
+        //         day: parseInt(day),
+        //         // month: parseInt(month) - 1,
+        //         month: parseInt(month),
+        //         year: parseInt(year),
+        //     };
+
+        //     setErrorMessage('');
+        //     setIsError(false);
+
+        //     onChangeDate(sendDate);
+        // } else {
+        //     // update input style
+        //     setErrorMessage(validateErrorMessage);
+        //     setIsError(true);
+        // }
     };
 
     useEffect(() => {
-        setInputVal(dateValue);
+        try {
+            const [year, month, day] = dateValue.split('-');
+            const dateFormatted = format(new Date(parseInt(year), parseInt(month) - 1, parseInt(day)), 'yyyy-MM-dd');
+            setInputVal(dateFormatted);
+        } catch (err) {
+            console.log(err);
+        }
     }, [dateValue]);
 
     return (
@@ -73,10 +132,13 @@ export const DateInput = ({onChangeDate, label, dateValue, id, onFocus, closeCal
                 onKeyDown={onKeyDown}
                 onChange={handleChange}
                 errorBlock={false}
+                errorMessage={errorMessage}
+                isInvalid={isError}
                 hideLabel={false}
                 required={false}
                 showRequiredStar={false}
                 type="text"
+                placeholder="yyyy-mm-dd"
             />
             <p id="datepicker-sr-msg" className="cmds-g-visuallyhidden">
                 Press the down arrow key to select a date.

@@ -1,5 +1,6 @@
 @import '@cmds/css-internal/index.scss';
 @import '@cmds/input/dist/component.css';
+@import '@cmds/form-hint/dist/component.css';
 
 $datepicker-width: rem(328);
 
@@ -43,6 +44,7 @@ $datepicker-width: rem(328);
     //transition: height 0.3s linear;
     // width: 376px;
     width: $datepicker-width;
+    z-index: $cmds-g-layer-context-menu;
 }
 
 .c-datepicker__calendars {

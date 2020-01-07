@@ -9,9 +9,11 @@ import {DateInput} from './DateInput';
 import {CalendarNav} from './CalendarNav';
 
 interface DatepickerProps {
-    date: DateTypes;
+    date?: DateTypes;
+    isDateBlank?: boolean;
     label: string;
     id: string;
+    validateErrorMessage?: string;
     onDateChange: () => void;
 }
 
@@ -104,7 +106,7 @@ const getCalDetails = (
  * The currentDate, currentMonth, currentYear is the value choosen and displayed in the input field.
  * The selectedDate, selectedMonth, selectedYear is the value selected and updated with the keyboard keys.
  */
-const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
+const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateChange}: DatepickerProps) => {
     // declare const
     const calId = `${date.year}${date.month}${date.day}`;
 
@@ -126,7 +128,7 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
     const [cal, setCal] = useState(dateObjectToState(initialCalendar, curCal));
     // const [dateValue, setDateValue] = useState(`${displayDate(date.day)} ${displayMonth(date.month)} ${date.year}`);
     const [dateValue, setDateValue] = useState(
-        `${displayDate(date.year)}-${displayDate(date.month)}-${displayDate(date.day)}`
+        isDateBlank ? '' : `${displayDate(date.year)}-${displayDate(date.month)}-${displayDate(date.day)}`
     );
 
     const {calendar, selectedMonth, selectedYear, prevCalendar, nextCalendar} = cal;
@@ -158,6 +160,8 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
 
     // close the calendar
     const closeCal = () => {
+        // NOTE: we cannot control the html so doing this way for now
+        document.querySelector('html').setAttribute('style', 'overflow: initial');
         setShowCal(false);
     };
 
@@ -197,6 +201,8 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
 
     const handleInputFocus = () => {
         setShowCal(true);
+        // NOTE: we cannot control the html so doing this way for now
+        document.querySelector('html').setAttribute('style', 'overflow: hidden');
     };
 
     const updateCalHeight = (ele: HTMLTableElement) => {
@@ -225,12 +231,15 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
 
         // update curCal
         // setCurCal({day: day.toString(), month: month.toString(), year: year.toString()});
-        setCurCal({day, month: month + 1, year});
+        // setCurCal({day, month: month + 1, year});
+        setCurCal({day, month, year});
 
         // setDateValue(`${displayDate(day)} ${displayMonth(month + 1)} ${year}`);
-        setDateValue(`${year}-${month + 1}-${displayDate(day)}`);
+        // setDateValue(`${year}-${month + 1}-${displayDate(day)}`);
+        setDateValue(`${year}-${month + 1}-${day}`);
+        // setDateValue(`${year}-${month}-${day}`);
 
-        onDateChange({day, month, year});
+        onDateChange({day, month: month + 1, year});
 
         closeCal();
     };
@@ -369,6 +378,7 @@ const Datepicker = ({date, label, id, onDateChange}: DatepickerProps) => {
                     <DateInput
                         onChangeDate={onChangeDate}
                         onFocus={handleInputFocus}
+                        validateErrorMessage={validateErrorMessage}
                         id={id}
                         label={label}
                         dateValue={dateValue}
