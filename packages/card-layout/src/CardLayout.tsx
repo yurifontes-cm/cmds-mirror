@@ -14,7 +14,8 @@ interface CardLayoutProps {
 }
 
 /**
- * The Card layout is used to lay out a number of [Cards](/#/card/). The layout controls the spacing. The maximum width needs to be specified in a parent element of the `<CardLayout>`.
+ * The Card layout is used to lay out a number of [Cards](/#/card/). The layout controls the spacing, and `isSelectable={true}` will
+ * adjust spacing to accommodate selectable Cards. The maximum width needs to be specified in a parent element of the `<CardLayout>`.
  */
 const CardLayout = ({children, isSelectable}: CardLayoutProps) => {
     const cardLayoutClassList = classNames({

@@ -31,6 +31,8 @@ const createCardActions = (id: number) => [
 
 const cards = [
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-1',
         title: 'Dango fan club – October 2019',
         subtitle: '2 minutes ago',
@@ -39,6 +41,8 @@ const cards = [
         actions: createCardActions(1),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-2',
         title: 'It’s taco time, peeps! 🌮',
         subtitle: '10 minutes ago',
@@ -47,6 +51,8 @@ const cards = [
         actions: createCardActions(2),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-3',
         title: 'Everything I Do Is Replaced By Two | OUT NOW',
         subtitle: '2 hours ago',
@@ -55,6 +61,8 @@ const cards = [
         actions: createCardActions(3),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-4',
         title: 'First impressions of the new 15” MacBook Pro',
         subtitle: 'yesterday',
@@ -63,6 +71,8 @@ const cards = [
         actions: createCardActions(4),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-5',
         title: 'Sharing our recipe for shoyu ramen',
         subtitle: '21 Oct 2019',
@@ -71,6 +81,8 @@ const cards = [
         actions: createCardActions(5),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-6',
         title: 'Bright handbags – wardrobe staple or wardrobe statement?',
         subtitle: '11 Sep 2019',
@@ -79,6 +91,8 @@ const cards = [
         actions: createCardActions(6),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-7',
         title: '10 Tips on Growing an Orange Tree',
         subtitle: '9 Sep 2019',
@@ -87,6 +101,8 @@ const cards = [
         actions: createCardActions(7),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-8',
         title: 'Is fine jewellery worth the cost?',
         subtitle: '4 Sep 2019',
@@ -95,6 +111,8 @@ const cards = [
         actions: createCardActions(8),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-9',
         title: '✨ EAR JACKETS 30% OFF | until Sunday!',
         subtitle: '1 Sep 2019',
@@ -103,6 +121,8 @@ const cards = [
         actions: createCardActions(9),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-10',
         title: 'Perfect that ring stack with 10% off 💍',
         subtitle: '1 Sep 2019',
@@ -111,6 +131,8 @@ const cards = [
         actions: createCardActions(10),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-11',
         title: 'Beginner’s Guide to Olympic Weightlifting',
         subtitle: '23 Aug 2019',
@@ -119,6 +141,8 @@ const cards = [
         actions: createCardActions(11),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-12',
         title: 'Need a pick-me-up? Stop by our new location in Alexandria!',
         subtitle: '20 Aug 2019',
@@ -127,6 +151,8 @@ const cards = [
         actions: createCardActions(12),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-13',
         title: 'Help your bonsai go the distance',
         subtitle: '19 Aug 2019',
@@ -135,6 +161,8 @@ const cards = [
         actions: createCardActions(13),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-14',
         title: 'Summer arrives, festivals arrive',
         subtitle: '13 Jul 2019',
@@ -143,6 +171,8 @@ const cards = [
         actions: createCardActions(14),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-15',
         title: 'How to prepare your garden for winter',
         subtitle: '21 Jun 2019',
@@ -151,6 +181,8 @@ const cards = [
         actions: createCardActions(15),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-16',
         title: '12-piece rock band from Brisbane set to soar',
         subtitle: '3 Jun 2019',
@@ -210,6 +242,8 @@ const createCardActions = (id: number) => [
 // Sample Card data
 const cards = [
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-1',
         title: 'Dango fan club – October 2019',
         subtitle: '2 minutes ago',
@@ -218,6 +252,8 @@ const cards = [
         actions: createCardActions(1),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-2',
         title: 'It’s taco time, peeps! 🌮',
         subtitle: '10 minutes ago',
@@ -226,6 +262,8 @@ const cards = [
         actions: createCardActions(2),
     },
     {
+        isSelectable: true,
+        onSelect: () => {console.log('you clicked')},
         id: 'card-3',
         title: 'Everything I Do Is Replaced By Two | OUT NOW',
         subtitle: '2 hours ago',
@@ -240,6 +278,24 @@ const cards = [
     {cards.map((card: any, index: number) => {
         return (
             <Card
+                id={card.id}
+                title={card.title}
+                subtitle={card.subtitle}
+                actions={card.actions}
+                thumbnailUrl={card.thumbnailUrl}
+                href={card.href}
+            />
+        );
+    })}
+</CardLayout>
+
+// Example for selectable Cards
+<CardLayout isSelectable={true}>
+    {cards.map((card: any, index: number) => {
+        return (
+            <Card
+                isSelectable={card.isSelectable}
+                onSelect={card.onSelect}
                 id={card.id}
                 title={card.title}
                 subtitle={card.subtitle}
