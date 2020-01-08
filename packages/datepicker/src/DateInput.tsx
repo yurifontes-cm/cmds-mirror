@@ -78,8 +78,10 @@ export const DateInput = ({
 
             onChangeDate(sendDate);
         } catch (error) {
-            setErrorMessage(validateErrorMessage);
-            setIsError(true);
+            if (inputValue !== '') {
+                setErrorMessage(validateErrorMessage);
+                setIsError(true);
+            }
         }
 
         setInputVal(inputValue);
