@@ -82,6 +82,8 @@ export const DateInput = ({
             setIsError(true);
         }
 
+        setInputVal(inputValue);
+
         // if (formatted !== 'invaliddate' && year.length === 4) {
         // if (formatted !== 'invaliddate' && year.length === 4) {
         //     // const dateSplit = formatted.split('-');
