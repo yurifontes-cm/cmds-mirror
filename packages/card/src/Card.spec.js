@@ -249,59 +249,6 @@ describe('Card', () => {
         expect(wrapper.find('.cmds-card.is-selectable .cmds-card__overflow-actions-menu .cmds-overflow-menu').length).toEqual(0);
     });
 
-    it('should show/hide overflow menu if checkbox clicked', () => {
-        const wrapper = mount(
-            <Card
-                isSelectable={true}
-                onSelect={() => {}}
-                id="second"
-                title="I Need A Woman"
-                subtitle="Last edited 30 Dec 2019"
-                actions={[
-                    {
-                        id: "star",
-                        name: "Favorite",
-                        onClick: () => {
-                            console.log("you clicked favorite");
-                        }
-                    },
-                    {
-                        id: "download",
-                        name: "Download images",
-                        onClick: () => {
-                            console.log("you clicked download images");
-                        }
-                    },
-                    {
-                        id: "delete",
-                        name: "Delete",
-                        onClick: () => {
-                            console.log("you clicked delete");
-                        },
-                        isDestructiveAction: true
-                    }
-                ]}
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.Inj6WkK4RX0EoWAcDiLLlQHaE6%26pid%3DApi&f=1"
-                href="https://cmds.campmon.com/"
-            >
-                Paint it red and yellow, white, and don't forget the skull. Give it just some mellow vibes. Try not to make it dull. Give it time and she'll be all mine, just like Juliet
-            </Card>
-        );
-
-        expect(wrapper.find('.cmds-choice-input').length).toEqual(1);
-
-        // Click checkbox
-        wrapper.find('.cmds-choice-input').simulate('change');
-        expect(wrapper.find('.cmds-card.is-selectable.is-selected').length).toEqual(1);
-        expect(wrapper.find('.cmds-card.is-selectable .cmds-card__overflow-actions-menu .cmds-overflow-menu').length).toEqual(0);
-
-        // Deselect checkbox
-        wrapper.find('.cmds-choice-input').simulate('change');
-        expect(wrapper.find('.cmds-card.is-selectable').length).toEqual(1);
-        expect(wrapper.find('.cmds-card.is-selectable.is-selected').length).toEqual(0);
-        expect(wrapper.find('.cmds-card.is-selectable .cmds-card__overflow-actions-menu .cmds-overflow-menu').length).toEqual(1);
-    });
-
     it('should show checkbox if isSelectableVisible is true', () => {
         const wrapper = mount(
             <Card

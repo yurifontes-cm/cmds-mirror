@@ -1,3 +1,6 @@
+#### 2.2.2 (8 Jan 2019)
+* Fix: Remove state from component to fix bug with persisting selected state. State to be entirely controlled by the parent app instead.
+
 #### 2.2.1 (2 Jan 2020)
 * Fix: Rename icon prop for component to `icon`.
 
