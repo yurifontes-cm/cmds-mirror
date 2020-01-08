@@ -1,5 +1,8 @@
-import React from 'react';
+import React, {Component} from 'react';
 import {Spacing} from '@cmds/spacing';
+import {Box} from '@cmds/box';
+import {Button} from '@cmds/button';
+import {Toggle} from '@cmds/toggle';
 import {Table, Tr, Th, Td} from '@cmds/table';
 import {Codeblock} from '@cmds/codeblock';
 import {TickIcon, CloseCircleIcon} from '@cmds/icon';
@@ -81,72 +84,134 @@ const dataTableData = [
     }
 ];
 
-const selectableTableData = [
-    {
-        id: "1",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 1')},
-        href: "https://cmds.campmon.com/",
-        campaignName: "Keep on Running",
-        lastEdited: "Just now",
-    },
-    {
-        id: "2",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 2')},
-        href: "https://cmds.campmon.com/",
-        campaignName: "Down to the Sea",
-        lastEdited: "3 minutes ago",
-    },
-    {
-        id: "3",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 3')},
-        href: "https://cmds.campmon.com/",
-        campaignName: "Mash Potato",
-        lastEdited: "1 hour ago",
-    },
-    {
-        id: "4",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 4')},
-        href: "https://cmds.campmon.com/",
-        campaignName: "Beautiful Bad",
-        lastEdited: "2 hours ago",
-    },
-    {
-        id: "5",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 5')},
-        href: "https://cmds.campmon.com/",
-        campaignName: "I’ll Race You Home",
-        lastEdited: "1 day ago",
-    },
-    {
-        id: "6",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 6')},
-        href: "https://cmds.campmon.com/",
-        campaignName: "She Knows",
-        lastEdited: "2 days ago",
-    },
-    {
-        id: "7",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 7')},
-        href: "https://cmds.campmon.com/",
-        campaignName: "Layby Eyes",
-        lastEdited: "2 days ago",
-    },
-    {
-        id: "8",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 8')},
-        href: "https://cmds.campmon.com/",
-        campaignName: "This Time Tomorrow",
-        lastEdited: "6 days ago",
+interface SelectableTableProps {
+    tableData: DataItem[];
+}
+
+interface SelectableTableState {
+    isSelectable: boolean;
+    selectedTableRows: string[];
+}
+
+interface DataItem {
+    id: string;
+    href: string;
+    campaignName: string;
+    lastEdited: string;
+}
+
+class SelectableTable extends Component<SelectableTableProps, SelectableTableState> {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            isSelectable: true,
+            selectedTableRows: [],
+        };
     }
-];
+
+    onSelectChange = (rowId: string) => {
+        const {selectedTableRows} = this.state;
+        const isSelected = selectedTableRows.includes(rowId);
+
+        this.setState({
+            selectedTableRows: isSelected
+                ? selectedTableRows.filter(id => id !== rowId)
+                : [rowId, ...selectedTableRows]
+        });
+    }
+
+    deselectAll = () => {
+        this.setState({selectedTableRows: []});
+    }
+
+    toggleSelected = () => {
+        const {selectedTableRows} = this.state;
+        const {tableData} = this.props;
+
+        if (selectedTableRows.length >= 2) {
+            this.deselectAll();
+        } else {
+            const allRows = tableData.map((item) => item.id);
+            this.setState({selectedTableRows: allRows});
+        }
+    }
+
+    toggleSelectableRows = () => {
+        const {isSelectable} = this.state;
+
+        this.setState({
+            isSelectable: !isSelectable
+        })
+    }
+
+    render() {
+        const {
+            isSelectable,
+            selectedTableRows
+        } = this.state;
+        const actionButtonText = selectedTableRows.length >= 2 ? 'Deselect all rows' : 'Select all rows';
+
+        return (
+            <React.Fragment>
+                <Spacing childrenSize="large">
+                    <Box appearance="dark">
+                        <Spacing insideSize="base">
+                            <div className="cmds-g-layout-pinned">
+                                <Button
+                                    appearance="secondary"
+                                    size="small"
+                                    isDisabled={!isSelectable ? true : false}
+                                    onClick={this.toggleSelected}
+                                >
+                                    {actionButtonText}
+                                </Button>
+                                <Toggle
+                                    checked={isSelectable}
+                                    id="toggle"
+                                    label="Selectable rows"
+                                    onChange={this.toggleSelectableRows}
+                                />
+                            </div>
+                        </Spacing>
+                    </Box>
+                    <Table appearance="data-table">
+                        <thead>
+                            <tr>
+                                {isSelectable && (
+                                    <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                                )}
+                                <Th textAlign="left" cellSpacing="none">Campaign</Th>
+                                <Th width="19%" textAlign="right">Last edited</Th>
+                                <Th width="72px">
+                                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                                </Th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {dataTableData.map((item, i) => (
+                                <Tr
+                                    onSelect={() => this.onSelectChange(item.id)}
+                                    isSelectable={isSelectable}
+                                    isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
+                                    isSelected={(isSelectable && selectedTableRows.includes(item.id)) ? true : false}
+                                    isActionsHidden={selectedTableRows.length > 0}
+                                    id={item.id}
+                                    actions={tableActionsData}
+                                    href={item.href}
+                                    label={item.campaignName}
+                                >
+                                    <Td verticalAlign="middle">{item.campaignName}</Td>
+                                    <Td verticalAlign="middle" textAlign="right">{item.lastEdited}</Td>
+                                </Tr>
+                            ))}
+                        </tbody>
+                    </Table>
+                </Spacing>
+            </React.Fragment>
+        )
+    }
+}
 
 /* eslint-disable max-len */
 const TableExamples = () => (
@@ -237,162 +302,8 @@ const TableExamples = () => (
     </tbody>
 </Table>`}
     </Codeblock>
-    <h3 className="doc-h3">Data table with <code>Tr</code> component</h3>
-    <Table appearance="data-table">
-        <thead>
-            <tr>
-                <Th textAlign="left">Campaign</Th>
-                <Th width="19%" textAlign="right">Last edited</Th>
-                <Th width="72px">
-                    <span className="cmds-g-visuallyhidden">Other actions</span>
-                </Th>
-            </tr>
-        </thead>
-        <tbody>
-            {dataTableData.map((item, i) => (
-                <Tr
-                    id={item.id}
-                    actions={tableActionsData}
-                    href={item.href}
-                >
-                    <Td verticalAlign="middle">{item.campaignName}</Td>
-                    <Td verticalAlign="middle" textAlign="right">{item.lastEdited}</Td>
-                </Tr>
-            ))}
-        </tbody>
-    </Table>
-    <Codeblock>
-{`// table actions data
-const tableActionsData = [
-    {
-        id: "duplicate",
-        name: "Duplicate",
-        onClick: () => {
-            console.log("you clicked duplicate");
-        }
-    },
-    {
-        id: "design-spam-test",
-        name: "Run a design and spam test",
-        onClick: () => {
-            console.log("you clicked run a design and spam test");
-        }
-    },
-    {
-        id: "delete-campaign",
-        name: "Delete",
-        onClick: () => {
-            console.log("you clicked delete");
-        },
-        isDestructiveAction: true,
-    }
-];
-
-// table row data
-const dataTableData = [
-    {
-        id: "1",
-        href: "https://cmds.campmon.com/",
-        campaignName: "This Time Tomorrow",
-        lastEdited: "Just now",
-    },
-    {
-        id: "2",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Something Sweet",
-        lastEdited: "3 minutes ago",
-    },
-    {
-        id: "3",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Wedding March",
-        lastEdited: "22 hours ago",
-    },
-    {
-        id: "4",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Fly Away",
-        lastEdited: "2 days ago",
-    },
-    {
-        id: "5",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Threw It Away",
-        lastEdited: "11 November 2019",
-    },
-    {
-        id: "6",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Why Are You Crying?",
-        lastEdited: "1 November 2019",
-    },
-    {
-        id: "7",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Meaner Than The Sea",
-        lastEdited: "17 October 2019",
-    },
-    {
-        id: "8",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Vale",
-        lastEdited: "16 October 2019",
-    }
-];
-
-// markup
-<Table appearance="data-table">
-    <thead>
-        <tr>
-            <Th textAlign="left">Campaign</Th>
-            <Th width="19%" textAlign="right">Last edited</Th>
-            <Th width="72px">
-                <span className="cmds-g-visuallyhidden">Other actions</span>
-            </Th>
-        </tr>
-    </thead>
-    <tbody>
-        {dataTableData.map((item, i) => (
-            <Tr
-                id={item.id}
-                actions={tableActionsData}
-                href={item.href}
-            >
-                <Td verticalAlign="middle">{item.campaignName}</Td>
-                <Td verticalAlign="middle" textAlign="right">{item.lastEdited}</Td>
-            </Tr>
-        ))}
-    </tbody>
-</Table>`}
-    </Codeblock>
-    <h3 className="doc-h3">Selectable data table</h3>
-    <Table appearance="data-table">
-        <thead>
-            <tr>
-                <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
-                <Th textAlign="left" cellSpacing="none">Campaign</Th>
-                <Th width="19%" textAlign="right">Last edited</Th>
-                <Th width="72px">
-                    <span className="cmds-g-visuallyhidden">Other actions</span>
-                </Th>
-            </tr>
-        </thead>
-        <tbody>
-            {selectableTableData.map((item, i) => (
-                <Tr
-                    onSelect={item.onSelect}
-                    isSelectable={item.isSelectable}
-                    id={item.id}
-                    actions={tableActionsData}
-                    href={item.href}
-                    label={item.campaignName}
-                >
-                    <Td verticalAlign="middle">{item.campaignName}</Td>
-                    <Td verticalAlign="middle" textAlign="right">{item.lastEdited}</Td>
-                </Tr>
-            ))}
-        </tbody>
-    </Table>
+    <h3 className="doc-h3">Data table</h3>
+    <SelectableTable tableData={dataTableData} />
     <Codeblock>
 {`// table actions data
 const tableActionsData = [
@@ -424,98 +335,113 @@ const tableActionsData = [
 const selectableTableData = [
     {
         id: "1",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 1')},
+        isSelectable: true, clicked row 1')},
         href: "https://cmds.campmon.com/",
         campaignName: "Keep on Running",
         lastEdited: "Just now",
     },
     {
         id: "2",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 2')},
         href: "https://cmds.campmon.com/",
         campaignName: "Down to the Sea",
         lastEdited: "3 minutes ago",
     },
     {
         id: "3",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 3')},
         href: "https://cmds.campmon.com/",
         campaignName: "Mash Potato",
         lastEdited: "1 hour ago",
     },
     {
         id: "4",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 4')},
         href: "https://cmds.campmon.com/",
         campaignName: "Beautiful Bad",
         lastEdited: "2 hours ago",
     },
     {
         id: "5",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 5')},
         href: "https://cmds.campmon.com/",
         campaignName: "I’ll Race You Home",
         lastEdited: "1 day ago",
     },
     {
         id: "6",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 6')},
         href: "https://cmds.campmon.com/",
         campaignName: "She Knows",
         lastEdited: "2 days ago",
     },
     {
         id: "7",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 7')},
         href: "https://cmds.campmon.com/",
         campaignName: "Layby Eyes",
         lastEdited: "2 days ago",
     },
     {
         id: "8",
-        isSelectable: true,
-        onSelect: () => {console.log('you clicked row 8')},
         href: "https://cmds.campmon.com/",
         campaignName: "This Time Tomorrow",
         lastEdited: "6 days ago",
     }
 ];
 
-// markup
-<Table appearance="data-table">
-    <thead>
-        <tr>
-            <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
-            <Th textAlign="left" cellSpacing="none">Campaign</Th>
-            <Th width="19%" textAlign="right">Last edited</Th>
-            <Th width="72px">
-                <span className="cmds-g-visuallyhidden">Other actions</span>
-            </Th>
-        </tr>
-    </thead>
-    <tbody>
-        {selectableTableData.map((item, i) => (
-            <Tr
-                onSelect={item.onSelect}
-                isSelectable={item.isSelectable}
-                id={item.id}
-                actions={tableActionsData}
-                href={item.href}
-                label={item.campaignName}
-            >
-                <Td verticalAlign="middle">{item.campaignName}</Td>
-                <Td verticalAlign="middle" textAlign="right">{item.lastEdited}</Td>
-            </Tr>
-        ))}
-    </tbody>
-</Table>`}
+// component
+class SelectableTable extends Component {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            selectedTableRows: [],
+        };
+    }
+
+    onSelectChange = (rowId: string) => {
+        const {selectedTableRows} = this.state;
+        const isSelected = selectedTableRows.includes(rowId);
+
+        this.setState({
+            selectedTableRows: isSelected
+                ? selectedTableRows.filter(id => id !== rowId)
+                : [rowId, ...selectedTableRows]
+        });
+    }
+
+    render() {
+        const {selectedTableRows} = this.state;
+
+        return (
+            <Table appearance="data-table">
+                <thead>
+                    <tr>
+                        <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                        <Th textAlign="left" cellSpacing="none">Campaign</Th>
+                        <Th width="19%" textAlign="right">Last edited</Th>
+                        <Th width="72px">
+                            <span className="cmds-g-visuallyhidden">Other actions</span>
+                        </Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {selectableTableData.map((item, i) => (
+                        <Tr
+                            onSelect={() => this.onSelectChange(item.id)}
+                            isSelectable={true}
+                            isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
+                            isSelected={selectedTableRows.includes(item.id)}
+                            isActionsHidden={selectedTableRows.length > 0}
+                            id={item.id}
+                            actions={tableActionsData}
+                            href={item.href}
+                            label={item.campaignName}
+                        >
+                            <Td verticalAlign="middle">{item.campaignName}</Td>
+                            <Td verticalAlign="middle" textAlign="right">{item.lastEdited}</Td>
+                        </Tr>
+                    ))}
+                </tbody>
+            </Table>
+        )
+    }
+}`}
     </Codeblock>
     </React.Fragment>
 );
