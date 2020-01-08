@@ -13,10 +13,6 @@ interface RowActionsData {
     iconSlot?: React.ReactNode | React.ReactNode[];
 }
 
-interface TrState {
-    isRowSelected: boolean;
-}
-
 interface TrProps {
     actions?: RowActionsData[];
     children: React.ReactNode | React.ReactNode[];
@@ -31,23 +27,7 @@ interface TrProps {
     onSelect?: () => void;
 }
 
-class Tr extends PureComponent<TrProps, TrState> {
-    constructor(props: TrProps) {
-        super(props);
-
-        this.state = {
-            isRowSelected: false,
-        }
-    }
-
-    componentDidMount() {
-        this.setState(() => {
-            return {
-                isRowSelected: false,
-            }
-        });
-    }
-
+class Tr extends PureComponent<TrProps> {
     static propTypes = {
         /**
          * Supplementary actions, which will automatically display in an Overflow menu on the table row.
@@ -116,15 +96,6 @@ class Tr extends PureComponent<TrProps, TrState> {
         onSelect: PropTypes.func,
     }
 
-    toggleSelectRow = (onSelect: any) => () => {
-        this.setState(() => {
-            return {
-                isRowSelected: !this.state.isRowSelected,
-            }
-        });
-        onSelect();
-    }
-
     render() {
         const {
             actions,
@@ -141,8 +112,6 @@ class Tr extends PureComponent<TrProps, TrState> {
             ...props
         } = this.props;
 
-        const {isRowSelected} = this.state;
-
         return (
             <tr
                 className={classNames(
@@ -150,9 +119,9 @@ class Tr extends PureComponent<TrProps, TrState> {
                         'cmds-tr': true,
                         'is-active': isActive,
                         'is-selectable': isSelectable,
-                        'is-selectable--visible': isSelectableVisible === true || this.state.isRowSelected,
+                        'is-selectable--visible': isSelectableVisible,
                         'is-selectable--hidden': isSelectableVisible === false,
-                        'is-selected': isSelected || this.state.isRowSelected,
+                        'is-selected': isSelected,
                     }
                 )}
             >
@@ -166,7 +135,7 @@ class Tr extends PureComponent<TrProps, TrState> {
                             hideLabel={true}
                             name="selectable-table"
                             label={label}
-                            onChange={this.toggleSelectRow(onSelect)}
+                            onChange={onSelect}
                         />
                     </td>
                 )}
@@ -203,7 +172,7 @@ class Tr extends PureComponent<TrProps, TrState> {
                 })}
                 {actions && (
                     <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle">
-                        {(!isActionsHidden && !this.state.isRowSelected) ? (
+                        {!isActionsHidden ? (
                             <div className="cmds-td__overflow-actions-menu">
                                 <OverflowMenu
                                     id={`tr-${id}`}

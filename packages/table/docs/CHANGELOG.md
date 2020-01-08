@@ -1,3 +1,6 @@
+#### 7.7.4 (8 Jan 2019)
+* Fix: Remove state from component to fix bug with persisting selected state. State to be entirely controlled by the parent app instead.
+
 #### 7.7.3 (31 Dec 2019)
 * Fix: Visibility of checkboxes in IE11.
 

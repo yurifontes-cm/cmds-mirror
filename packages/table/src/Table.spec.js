@@ -421,68 +421,6 @@ describe('Table', () => {
         expect(wrapper.find('.cmds-tr.is-selectable .cmds-td__overflow-actions-menu .cmds-overflow-menu').length).toEqual(0);
     });
 
-    it('should show/hide overflow menu if checkbox clicked', () => {
-        const wrapper = mount(
-            <Table id="selectable" appearance="data-table">
-                <thead>
-                    <tr>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                        <Th>Table heading</Th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <Tr
-                        isSelectable={true}
-                        onSelect={() => {}}
-                        id="1"
-                        actions={[
-                            {
-                                id: 'duplicate',
-                                name: 'Duplicate',
-                                onClick: () => {
-                                    console.log('you clicked duplicate');
-                                },
-                            },
-                            {
-                                id: 'design-spam-test',
-                                name: 'Run a design and spam test',
-                                onClick: () => {
-                                    console.log('you clicked run a design and spam test');
-                                },
-                            },
-                            {
-                                id: 'delete-campaign',
-                                name: 'Delete',
-                                onClick: () => {
-                                    console.log('you clicked delete');
-                                },
-                                isDestructiveAction: true,
-                            },
-                        ]}
-                        href="https://cmds.campmon.com/"
-                    >
-                        <Td verticalAlign="middle">Down to the Sea</Td>
-                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
-                    </Tr>
-                </tbody>
-            </Table>
-        );
-
-        expect(wrapper.find('.cmds-choice-input').length).toEqual(1);
-
-        // Click checkbox
-        wrapper.find('.cmds-choice-input').simulate('change');
-        expect(wrapper.find('.cmds-tr.is-selectable.is-selected').length).toEqual(1);
-        expect(wrapper.find('.cmds-tr.is-selectable .cmds-td__overflow-actions-menu .cmds-overflow-menu').length).toEqual(0);
-
-        // Deselect checkbox
-        wrapper.find('.cmds-choice-input').simulate('change');
-        expect(wrapper.find('.cmds-tr.is-selectable').length).toEqual(1);
-        expect(wrapper.find('.cmds-tr.is-selectable.is-selected').length).toEqual(0);
-        expect(wrapper.find('.cmds-tr.is-selectable .cmds-td__overflow-actions-menu .cmds-overflow-menu').length).toEqual(1);
-    });
-
     it('should show checkbox if isSelectableVisible is true', () => {
         const wrapper = mount(
             <Table id="selectable" appearance="data-table">
