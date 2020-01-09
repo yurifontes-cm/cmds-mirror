@@ -165,14 +165,14 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
         };
     }
 
-    onSelectChange = (rowId: string) => {
+    onSelectChange = (cardId: string) => {
         const {selectedCards} = this.state;
-        const isSelected = selectedCards.includes(rowId);
+        const isSelected = selectedCards.includes(cardId);
 
         this.setState({
             selectedCards: isSelected
-                ? selectedCards.filter(id => id !== rowId)
-                : [rowId, ...selectedCards]
+                ? selectedCards.filter(id => id !== cardId)
+                : [cardId, ...selectedCards]
         });
     }
 
@@ -187,8 +187,8 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
         if (selectedCards.length >= 2) {
             this.deselectAll();
         } else {
-            const allRows = data.map((item) => item.id);
-            this.setState({selectedCards: allRows});
+            const allCards = data.map((item) => item.id);
+            this.setState({selectedCards: allCards});
         }
     }
 
@@ -305,10 +305,11 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
 
 const CardExamples = () => (
     <React.Fragment>
-        <Spacing childrenSize="large">
+        <Spacing outsideSize="large">
             <SelectableCards data={cards} />
-            <h3 className="doc-h3">Code sample</h3>
-            <Codeblock>
+        </Spacing>
+        <h3 className="doc-h3">Code sample</h3>
+        <Codeblock>
 {`// Sample Overflow menu actions for Card
 const createCardActions = (id: number) => [
     {
@@ -340,60 +341,82 @@ const cards = [
     {
         id: 'card-1',
         title: 'Juice',
-        subtitle: 'Last edited 29 Dec 2019',
+        lastEdited: '9 Jan 2020',
         thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1',
         href: 'https://cmds.campmon.com/',
         actions: createCardActions(1),
-        isSelectable: true,
-        onSelect: () => {console.log('hello, you clicked')},
         description: 'If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay, get better over time',
     },
     {
         id: 'card-2',
         title: 'I Need A Woman',
-        subtitle: 'Last edited 28 Dec 2019',
+        lastEdited: '2 Jan 2020',
         thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.Inj6WkK4RX0EoWAcDiLLlQHaE6%26pid%3DApi&f=1',
         href: 'https://cmds.campmon.com/',
         actions: createCardActions(2),
-        isSelectable: true,
-        onSelect: () => {console.log('hello, you clicked')},
         description: 'Paint it red and yellow, white, and don’t forget the skull. Give it just some mellow vibes. Try not to make it dull. Give it time and she’ll be all mine, just like Juliet',
     },
     {
         id: 'card-3',
         title: 'Living in Another World',
-        subtitle: 'Last edited 26 Dec 2019',
+        lastEdited: '26 Dec 2019',
         thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Ffirst-avenue.com%2Fsites%2Fdefault%2Ffiles%2Fimages%2Fevents%2FNeon-Trees-Pop-Psychology.jpg&f=1&nofb=1',
         href: 'https://cmds.campmon.com/',
         actions: createCardActions(3),
-        isSelectable: true,
-        onSelect: () => {console.log('hello, you clicked')},
         description: 'There’s a part in me that belongs, I’m feeling it coming, it’s gone. I’ll always know there’s a part that won’t let go',
     },
 ];
 
-// Map over cards in CardLayout component
-<CardLayout>
-    {cards.map((card: any, index: number) => {
+// component
+class SelectableCards extends Component {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            selectedCards: [],
+        };
+    }
+
+    onSelectChange = (cardId: string) => {
+        const {selectedCards} = this.state;
+        const isSelected = selectedCards.includes(cardId);
+
+        this.setState({
+            selectedCards: isSelected
+                ? selectedCards.filter(id => id !== cardId)
+                : [cardId, ...selectedCards]
+        });
+    }
+
+    render() {
+        const {selectedCards} = this.state;
+
         return (
-            <Card
-                id={card.id}
-                title={card.title}
-                subtitle={card.subtitle}
-                actions={card.actions}
-                thumbnailUrl={card.thumbnailUrl}
-                href={card.href}
-                isSelectable={card.isSelectable}
-                onSelect={card.onSelect}
-                label={card.title}
-            >
-                {card.description}
-            </Card>
-        );
-    })}
-</CardLayout>`}
-            </Codeblock>
-        </Spacing>
+            <CardLayout>
+                {cards.map((card: any, index: number) => {
+                        <Card
+                            id={card.id}
+                            title={card.title}
+                            subtitle={card.lastEdited}
+                            actions={card.actions}
+                            thumbnailUrl={card.thumbnailUrl}
+                            href={card.href}
+                            isSelectable={true}
+                            isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
+                            isSelected={selectedCards.includes(card.id) ? true : false}
+                            isActionsHidden={selectedCards.length > 0}
+                            onSelect={() => this.onSelectChange(card.id)}
+                            label={card.title}
+                        >
+                            {card.description}
+                        </Card>
+                    );
+                })}
+            </CardLayout>
+        )
+    }
+}`}
+        </Codeblock>
     </React.Fragment>
 );
 
