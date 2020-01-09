@@ -143,6 +143,8 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
         this.setState({
             isSelectable: !isSelectable
         })
+
+        this.deselectAll();
     }
 
     render() {

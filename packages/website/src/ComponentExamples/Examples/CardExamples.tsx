@@ -148,7 +148,6 @@ enum SelectableKeys {
     hasDescription = 'hasDescription',
     hasActions = 'hasActions',
     isLoading = 'isLoading',
-    isSelectable = 'isSelectable',
 }
 
 class SelectableCards extends Component<SelectableCardProps, SelectableCardState> {
@@ -202,6 +201,16 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
         });
     }
 
+    toggleSelectable = () => {
+        const {isSelectable} = this.state;
+
+        this.setState({
+            isSelectable: !isSelectable
+        });
+
+        this.deselectAll();
+    }
+
     render() {
         const {
             hasActions,
@@ -240,6 +249,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                                     onChange={this.toggleConfigValue(SelectableKeys.hasDescription)}
                                 />
                                 <Choice
+                                    disabled={selectedCards.length > 0}
                                     checked={this.state.hasActions}
                                     type="checkbox"
                                     name="interactive-cards"
@@ -269,7 +279,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                                     checked={isSelectable}
                                     id="toggle"
                                     label="Selectable cards"
-                                    onChange={this.toggleConfigValue(SelectableKeys.isSelectable)}
+                                    onChange={this.toggleSelectable}
                                 />
                             </div>
                         </Spacing>
