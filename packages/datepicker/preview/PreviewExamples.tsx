@@ -34,19 +34,19 @@ const SingleRangedCalendar = () => {
                     isDateBlank={true}
                     validateErrorMessage="Formatting error"
                     label="Start Date"
-                    id="date"
+                    id="start-date"
                     onDateChange={onDateChange}
                 />
                 <Datepicker
                     date={{year: '2018', month: '12', day: '11'}}
                     validateErrorMessage="Formatting error"
                     label="End Date"
-                    id="date"
+                    id="end-date"
                     onDateChange={onDateChange}
                 />
             </div>
 
-            <p>
+            {/* <p>
                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
                 nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
                 Laborum, mollitia reiciendis.
@@ -595,7 +595,7 @@ const SingleRangedCalendar = () => {
                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
                 nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
                 Laborum, mollitia reiciendis.
-            </p>
+            </p> */}
         </div>
     );
 };

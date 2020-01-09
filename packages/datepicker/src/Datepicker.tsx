@@ -162,6 +162,10 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
     const closeCal = () => {
         // NOTE: we cannot control the html so doing this way for now
         document.querySelector('html').setAttribute('style', 'overflow: initial');
+
+        // NOTE: we cannot control the `<Input>` ref so doing this way for now
+        document.querySelector(`#${id}`).focus();
+
         setShowCal(false);
     };
 
