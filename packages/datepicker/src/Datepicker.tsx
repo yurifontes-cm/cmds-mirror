@@ -13,7 +13,7 @@ interface DatepickerProps {
     isDateBlank?: boolean;
     label: string;
     id: string;
-    validateErrorMessage?: string;
+    validateErrorMessage: string;
     onDateChange: () => void;
 }
 

@@ -30,7 +30,7 @@ const SingleRangedCalendar = () => {
         <div>
             <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
                 <Datepicker
-                    date={{year: '2018', month: '11', day: '5'}}
+                    date={{year: '2018', month: '11', day: '5'}} // date prop must be provided so give today's date at least
                     isDateBlank={true}
                     validateErrorMessage="Formatting error"
                     label="Start Date"
