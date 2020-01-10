@@ -9,6 +9,7 @@ interface DateInputProps {
     id: string;
     dateValue: string;
     onFocus: () => {};
+    onBlur: () => {};
     closeCal();
 }
 
@@ -19,6 +20,7 @@ export const DateInput = ({
     id,
     validateErrorMessage,
     onFocus,
+    onBlur,
     closeCal,
 }: DateInputProps) => {
     const [inputVal, setInputVal] = useState(dateValue);
@@ -36,8 +38,15 @@ export const DateInput = ({
 
         if (key === 'ArrowDown') {
             const focusableElement = document.querySelector('.is-selected.c-datepicker__day--btn');
-            if (focusableElement === null) return;
-            focusableElement.focus();
+
+            // if (focusableElement === null) return;
+            // focusableElement.focus();
+            console.log('DateInput:', id);
+            if (focusableElement === null) {
+                onFocus();
+            } else {
+                focusableElement.focus();
+            }
         }
     };
 
@@ -76,7 +85,7 @@ export const DateInput = ({
             setErrorMessage('');
             setIsError(false);
 
-            onChangeDate(sendDate);
+            // onChangeDate(sendDate);
         } catch (error) {
             if (inputValue !== '') {
                 setErrorMessage(validateErrorMessage);
@@ -133,6 +142,9 @@ export const DateInput = ({
                 autoComplete="off"
                 value={inputVal}
                 onFocus={onFocus}
+                onBlur={() => {
+                    onBlur(inputVal);
+                }}
                 onKeyDown={onKeyDown}
                 onChange={handleChange}
                 errorBlock={false}

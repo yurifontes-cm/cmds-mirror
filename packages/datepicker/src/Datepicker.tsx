@@ -109,7 +109,7 @@ const getCalDetails = (
 const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateChange}: DatepickerProps) => {
     // declare const
     const calId = `${date.year}${date.month}${date.day}`;
-
+    // console.log('iddddd:', id);
     // declare of refs
     const calendars = useRef<HTMLDivElement>(null);
     const currentCal = useRef<HTMLDivElement>(null);
@@ -121,6 +121,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
 
     // declare states
     // current cal value
+    const [isActive, setIsActive] = useState(false);
     const [curCal, setCurCal] = useState(date);
     const [focusFalg, setFocusFlat] = useState(true);
     const [showCal, setShowCal] = useState(false);
@@ -164,9 +165,11 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
         document.querySelector('html').setAttribute('style', 'overflow: initial');
 
         // NOTE: we cannot control the `<Input>` ref so doing this way for now
-        document.querySelector(`#${id}`).focus();
+        if (!isActive) return;
 
+        document.querySelector(`#${id}`).focus();
         setShowCal(false);
+        setIsActive(false);
     };
 
     // Triggers when changing to a different month
@@ -205,8 +208,36 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
 
     const handleInputFocus = () => {
         setShowCal(true);
+        setIsActive(true);
+
         // NOTE: we cannot control the html so doing this way for now
         document.querySelector('html').setAttribute('style', 'overflow: hidden');
+    };
+
+    const _checkNaN = (val) => {
+        return isNaN(parseInt(val)) ? 0 : parseInt(val);
+    };
+
+    const handleInputBlur = (inputVal) => {
+        setTimeout(() => {
+            const [year, month, day] = inputVal.split('-');
+
+            // console.log('----');
+
+            // if ((showCal || document.activeElement.id === id || isNaN(day)) && !isActive) return;
+            // if (showCal || document.activeElement.id !== '' || isNaN(day) || !isActive) return;
+
+            if (showCal || isActive) return;
+
+            onDateChange({
+                id,
+                day: _checkNaN(day),
+                month: _checkNaN(month),
+                year: _checkNaN(year),
+            });
+
+            setIsActive(false);
+        }, 100);
     };
 
     const updateCalHeight = (ele: HTMLTableElement) => {
@@ -229,21 +260,21 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
             selectedMonth: month,
             selectedYear: year,
             currentDate: day,
-            currentMonth: month,
+            currentMonth: month + 1,
             currentYear: year,
         });
 
         // update curCal
         // setCurCal({day: day.toString(), month: month.toString(), year: year.toString()});
         // setCurCal({day, month: month + 1, year});
-        setCurCal({day, month, year});
+        setCurCal({day, month: month + 1, year});
 
         // setDateValue(`${displayDate(day)} ${displayMonth(month + 1)} ${year}`);
         // setDateValue(`${year}-${month + 1}-${displayDate(day)}`);
         setDateValue(`${year}-${month + 1}-${day}`);
         // setDateValue(`${year}-${month}-${day}`);
 
-        onDateChange({day, month: month + 1, year});
+        onDateChange({id, day, month: month + 1, year});
 
         closeCal();
     };
@@ -262,7 +293,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
     // set either .is-selected or .is-current in the button
     const isSetDate = ({day, month, year}: {day: number; month: number; year: number}, isCurrent: boolean) => {
         const {currentDate, currentMonth, currentYear, selectedDate, selectedMonth, selectedYear} = cal;
-
+        // console.log(currentMonth);
         return isCurrent
             ? currentDate === day && currentMonth === month && currentYear === year
             : selectedDate === day && selectedMonth === month && selectedYear === year;
@@ -375,6 +406,11 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
         updateCalHeight(currentCal.current.querySelector<HTMLTableElement>('.c-datepicker__calendar-table') as any);
     }, [cal]);
 
+    // update the flag to only detect the current datepicker on blur
+    // useEffect(() => {
+    //     setIsActive(true);
+    // }, [isActive]);
+
     return (
         <ReactClickOutside id={`datepicker-${calId}`} callback={handleClickOutside}>
             <div className="c-datepicker">
@@ -382,6 +418,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
                     <DateInput
                         onChangeDate={onChangeDate}
                         onFocus={handleInputFocus}
+                        onBlur={handleInputBlur}
                         validateErrorMessage={validateErrorMessage}
                         id={id}
                         label={label}
