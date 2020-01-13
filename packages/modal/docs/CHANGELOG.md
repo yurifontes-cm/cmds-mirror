@@ -1,3 +1,6 @@
+#### 13.1.0 (13 Jan 2019)
+- Add: ability to override autofocus lock with the `autoFocusLock` property
+
 #### 13.0.1 (20 Dec 2019)
 - Fix: make sure button generates unique ids inside of `actions`
 

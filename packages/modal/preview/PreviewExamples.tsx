@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useState, useEffect} from 'react';
 import {Button} from '@cmds/button';
 import {Modal} from '../src';
 import {Input} from '@cmds/input';
@@ -1272,6 +1272,31 @@ const largeScrollableContentNoHeading = () => (
     </ModalContainer>
 );
 
+const AutoFocusOff = () => {
+
+    const [isModalActive, setModalActive] = useState(false);
+
+    return (
+        <div>
+            <Button
+                id="wat" onClick={() => {
+                setModalActive(!isModalActive);
+            }}>Launch</Button>
+            {isModalActive
+                ? <Modal
+                    scrollableContent={false}
+
+                    autoFocusLock={false}
+                    id="focus" heading="Options unavailable" onClose={() => {
+                    setModalActive(!isModalActive)
+                }} width={665}>
+                <p>The options you were looking for are unavailable.</p>
+            </Modal> : null
+            }
+        </div>
+    )
+}
+
 const examples = [
     {
         name: 'Default',
@@ -1328,6 +1353,10 @@ const examples = [
     {
         name: 'Focus lock test',
         component: focusLockTest,
+    },
+    {
+        name: 'Focus lock autoFocus off',
+        component: AutoFocusOff,
     },
 ];
 
