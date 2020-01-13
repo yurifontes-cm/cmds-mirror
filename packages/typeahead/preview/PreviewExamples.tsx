@@ -4,21 +4,19 @@ import {Button} from '@cmds/button';
 import {Input} from '@cmds/input';
 import {Select} from '@cmds/select';
 
-
 const associatedWords: {[key: string]: string} = {
     air: 'hawk',
     water: 'whale',
     land: 'wolf',
-}
+};
 
 const customFilterLocation = (candidate, input) => {
-
     if (input) {
         return candidate.value.includes(input) || associatedWords[input] === candidate.value;
     }
 
     return true;
-}
+};
 
 const customFilterTypeahead = () => (
     <Typeahead
@@ -29,19 +27,19 @@ const customFilterTypeahead = () => (
         }}
         customFilter={customFilterLocation}
         data={[
-    {
-        value: 'wolf',
-        label: 'Wolf',
-    },
-    {
-        value: 'hawk',
-        label: 'Hawk',
-    },
-    {
-        value: 'whale',
-        label: 'Whale',
-    },
-]}
+            {
+                value: 'wolf',
+                label: 'Wolf',
+            },
+            {
+                value: 'hawk',
+                label: 'Hawk',
+            },
+            {
+                value: 'whale',
+                label: 'Whale',
+            },
+        ]}
         placeholder="Select your name"
     />
 );
@@ -53,8 +51,29 @@ const typeahead = () => (
         onChange={(selected) => {
             console.log('you selected', selected);
         }}
-        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        data={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
         placeholder="Select your name"
+    />
+);
+
+const prefixTextTypeahead = () => (
+    <Typeahead
+        label="Default"
+        id="default"
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        data={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
+        placeholder="Select your name"
+        prefixText="@"
     />
 );
 
@@ -66,7 +85,11 @@ const multiTypeahead = () => (
             console.log('you selected', selected);
         }}
         isMulti={true}
-        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        data={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
         placeholder="Select your name"
     />
 );
@@ -79,7 +102,11 @@ const disabledTypeahead = () => (
             console.log('you selected', selected);
         }}
         isDisabled={true}
-        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        data={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
         placeholder="Select your name"
     />
 );
@@ -93,7 +120,11 @@ const errorTypeahead = () => (
         }}
         errorMessage="Oh no no this is an error message"
         isInvalid={true}
-        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        data={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
         placeholder="Select your name"
     />
 );
@@ -101,29 +132,37 @@ const errorTypeahead = () => (
 const typeaheadConnectRightButton = () => (
     <Typeahead
         connectRight={
-            <Button id="connect" onClick={() => {}}>Send</Button>
+            <Button id="connect" onClick={() => {}}>
+                Send
+            </Button>
         }
         label="Default"
         id="default"
         onChange={(selected) => {
             console.log('you selected', selected);
         }}
-        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        data={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
         placeholder="Select your name"
     />
 );
 
 const typeaheadConnectRightInput = () => (
     <Typeahead
-        connectRight={
-            <Input id="connect" hideLabel={true} />
-        }
+        connectRight={<Input id="connect" hideLabel={true} />}
         label="Default"
         id="default"
         onChange={(selected) => {
             console.log('you selected', selected);
         }}
-        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        data={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
         placeholder="Select your name"
     />
 );
@@ -131,12 +170,7 @@ const typeaheadConnectRightInput = () => (
 const typeaheadConnectRightSelect = () => (
     <Typeahead
         connectRight={
-            <Select
-                id="connect"
-                hideLabel={true}
-                label="Select a song"
-                name="select-song"
-            >
+            <Select id="connect" hideLabel={true} label="Select a song" name="select-song">
                 <option>The End of the World</option>
                 <option>Ruler of My Heart</option>
                 <option>This Would Make Me Happy</option>
@@ -147,7 +181,11 @@ const typeaheadConnectRightSelect = () => (
         onChange={(selected) => {
             console.log('you selected', selected);
         }}
-        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        data={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
         placeholder="Select your name"
     />
 );
@@ -155,7 +193,9 @@ const typeaheadConnectRightSelect = () => (
 const typeaheadWithErrorConnectRightButton = () => (
     <Typeahead
         connectRight={
-            <Button id="connect" onClick={() => {}}>Send</Button>
+            <Button id="connect" onClick={() => {}}>
+                Send
+            </Button>
         }
         label="Typeahead with error and button"
         id="error"
@@ -164,7 +204,11 @@ const typeaheadWithErrorConnectRightButton = () => (
         }}
         errorMessage="Oh no no this is an error message"
         isInvalid={true}
-        data={[{value: 'ryan', label: 'Ryan'}, {value: 'chris', label: 'Chris'}, {value: 'georgie', label: 'Georgie'}]}
+        data={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
         placeholder="Select your name"
     />
 );
@@ -247,6 +291,10 @@ const examples = [
         component: customFilterTypeahead,
     },
     {
+        name: 'Typeahead with prefix text',
+        component: prefixTextTypeahead,
+    },
+    {
         name: 'With Button',
         category: 'connectRight',
         component: typeaheadConnectRightButton,
@@ -265,7 +313,7 @@ const examples = [
         name: 'With error and Button',
         category: 'connectRight',
         component: typeaheadWithErrorConnectRightButton,
-    }
+    },
 ];
 
 export {examples};

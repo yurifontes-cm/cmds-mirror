@@ -20,7 +20,7 @@ type Candidate = {
     };
     label: string;
     value: string;
-}
+};
 
 interface Props {
     /**
@@ -32,7 +32,7 @@ interface Props {
     /** Id, adds a qa hook and attaches the label to the input */
     id: string;
     /** Sets the error message, dependant on isInvalid */
-    errorMessage: string,
+    errorMessage: string;
     /** Custom filter - predicate on what options to show  */
     customFilter?: (candidate: Candidate, input: string) => boolean;
     /** Visually hides the label. */
@@ -46,16 +46,17 @@ interface Props {
     /** Signals if the component is disabled. */
     isDisabled?: boolean;
     /** Signals that the component is in an invalid state */
-    isInvalid?: boolean,
+    isInvalid?: boolean;
     /** Allows the typeahead to have multiple options selected with tags */
     isMulti?: boolean;
+    /** Add prefix text in the input field */
+    prefixText?: string;
 }
 
 /**
  * A typeahead component that is used to filter a particular data set where multiple options can be selected.
  */
 class Typeahead extends PureComponent<Props> {
-
     render() {
         const {
             connectRight,
@@ -70,19 +71,33 @@ class Typeahead extends PureComponent<Props> {
             isInvalid,
             customFilter,
             isMulti = false,
+            prefixText,
         } = this.props;
 
-        const filterOptions = customFilter ? {
-            filterOption: customFilter,
-        } : {}
+        const filterOptions = customFilter
+            ? {
+                  filterOption: customFilter,
+              }
+            : {};
 
-        const formHint = (
-            <FormHint
-                errorMessage={errorMessage}
-                id={`${id}-hint`}
-                isInvalid={isInvalid}
-            />
-        );
+        const formHint = <FormHint errorMessage={errorMessage} id={`${id}-hint`} isInvalid={isInvalid} />;
+
+        const prefixTextStyles = (prefix) => ({
+            alignItems: 'center',
+            display: 'flex',
+
+            ':before': {
+                content: `"${prefix}"`,
+                display: 'block',
+                marginRight: 8,
+            },
+        });
+
+        const colourStyles = {
+            input: (styles) => ({...styles, ...prefixTextStyles(prefixText)}),
+            placeholder: (styles) => ({...styles, ...prefixTextStyles(prefixText)}),
+            singleValue: (styles, {data}) => ({...styles, ...prefixTextStyles(prefixText)}),
+        };
 
         return (
             <div className={`cmds-typeahead qa-typeahead-${id}`}>
@@ -109,6 +124,7 @@ class Typeahead extends PureComponent<Props> {
                         instanceId={id}
                         isMulti={isMulti}
                         placeholder={placeholder}
+                        styles={prefixText && colourStyles}
                         {...filterOptions}
                     />
                     {connectRight}
