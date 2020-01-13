@@ -1,8 +1,10 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Box} from '@cmds/box';
 import {Button} from '@cmds/button';
 import {Toggle} from '@cmds/toggle';
+import {Choice} from '@cmds/choice';
+import {Divider} from '@cmds/divider';
 import {Table, Tr, Th, Td} from '@cmds/table';
 import {Codeblock} from '@cmds/codeblock';
 import {TickIcon, CloseCircleIcon} from '@cmds/icon';
@@ -89,6 +91,7 @@ interface SelectableTableProps {
 }
 
 interface SelectableTableState {
+    density: string;
     isSelectable: boolean;
     selectedTableRows: string[];
 }
@@ -100,11 +103,17 @@ interface DataItem {
     lastEdited: string;
 }
 
+enum TableDensityKeys {
+    comfortable = 'comfortable',
+    compact = 'compact',
+}
+
 class SelectableTable extends Component<SelectableTableProps, SelectableTableState> {
     constructor(props) {
         super(props);
 
         this.state = {
+            density: TableDensityKeys.comfortable,
             isSelectable: true,
             selectedTableRows: [],
         };
@@ -147,70 +156,105 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
         this.deselectAll();
     }
 
+    setChoice = (choiceKey: string) => () => {
+        this.setState(() => {
+            const {density} = this.state;
+
+            return {
+                density: choiceKey
+            }
+        });
+    }
+
     render() {
         const {
+            density,
             isSelectable,
             selectedTableRows
         } = this.state;
         const actionButtonText = selectedTableRows.length >= 2 ? 'Deselect all rows' : 'Select all rows';
 
         return (
-            <React.Fragment>
-                <Spacing childrenSize="large">
-                    <Box appearance="dark">
-                        <Spacing insideSize="base">
-                            <div className="cmds-g-layout-pinned">
-                                <Button
-                                    appearance="secondary"
-                                    size="small"
-                                    isDisabled={!isSelectable ? true : false}
-                                    onClick={this.toggleSelected}
-                                >
-                                    {actionButtonText}
-                                </Button>
-                                <Toggle
-                                    checked={isSelectable}
-                                    id="toggle"
-                                    label="Selectable rows"
-                                    onChange={this.toggleSelectableRows}
-                                />
-                            </div>
+            <Spacing childrenSize="large">
+                <Box appearance="dark">
+                    <Spacing insideSize="base">
+                        <Spacing outsideSize="base">
+                            <h3 className="cmds-font-size--large">Component preview configuration</h3>
                         </Spacing>
-                    </Box>
-                    <Table appearance="data-table">
-                        <thead>
-                            <tr>
-                                {isSelectable && (
-                                    <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
-                                )}
-                                <Th textAlign="left" cellSpacing="none">Campaign</Th>
-                                <Th width="19%" textAlign="right">Last edited</Th>
-                                <Th width="72px">
-                                    <span className="cmds-g-visuallyhidden">Other actions</span>
-                                </Th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {dataTableData.map((item, i) => (
-                                <Tr
-                                    onSelect={() => this.onSelectChange(item.id)}
-                                    isSelectable={isSelectable}
-                                    isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
-                                    isSelected={(isSelectable && selectedTableRows.includes(item.id)) ? true : false}
-                                    isActionsHidden={selectedTableRows.length > 0}
-                                    id={item.id}
-                                    actions={tableActionsData}
-                                    href={item.href}
-                                    label={item.campaignName}
-                                >
-                                    <Td verticalAlign="middle">{item.campaignName}</Td>
-                                    <Td verticalAlign="middle" textAlign="right">{item.lastEdited}</Td>
-                                </Tr>
-                            ))}
-                        </tbody>
-                    </Table>
-                </Spacing>
-            </React.Fragment>
+                        <Spacing outsideSize="small">
+                            <h4 className="cmds-font-size--base">Density</h4>
+                        </Spacing>
+                        <Choice
+                            checked={density === TableDensityKeys.comfortable}
+                            type="radio"
+                            name="interactive-table"
+                            label="Comfortable"
+                            id="comfortable"
+                            onChange={this.setChoice(TableDensityKeys.comfortable)}
+                        />
+                        <Choice
+                            checked={density === TableDensityKeys.compact}
+                            type="radio"
+                            name="interactive-table"
+                            label="Compact"
+                            id="compact"
+                            onChange={this.setChoice(TableDensityKeys.compact)}
+                        />
+                        <Divider spacing="base" />
+                        <div className="cmds-g-layout-pinned">
+                            <Button
+                                appearance="secondary"
+                                size="small"
+                                isDisabled={!isSelectable ? true : false}
+                                onClick={this.toggleSelected}
+                            >
+                                {actionButtonText}
+                            </Button>
+                            <Toggle
+                                checked={isSelectable}
+                                id="toggle"
+                                label="Selectable rows"
+                                onChange={this.toggleSelectableRows}
+                            />
+                        </div>
+                    </Spacing>
+                </Box>
+                <Table
+                    appearance="data-table"
+                    density={this.state.density}
+                >
+                    <thead>
+                        <tr>
+                            {isSelectable && (
+                                <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                            )}
+                            <Th textAlign="left" cellSpacing="none">Campaign</Th>
+                            <Th width="19%" textAlign="right">Last edited</Th>
+                            <Th width="72px">
+                                <span className="cmds-g-visuallyhidden">Other actions</span>
+                            </Th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {dataTableData.map((item, i) => (
+                            <Tr
+                                onSelect={() => this.onSelectChange(item.id)}
+                                isSelectable={isSelectable}
+                                isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
+                                isSelected={(isSelectable && selectedTableRows.includes(item.id)) ? true : false}
+                                isActionsHidden={selectedTableRows.length > 0}
+                                id={item.id}
+                                actions={tableActionsData}
+                                href={item.href}
+                                label={item.campaignName}
+                            >
+                                <Td verticalAlign="middle">{item.campaignName}</Td>
+                                <Td verticalAlign="middle" textAlign="right">{item.lastEdited}</Td>
+                            </Tr>
+                        ))}
+                    </tbody>
+                </Table>
+            </Spacing>
         )
     }
 }

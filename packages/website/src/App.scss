@@ -346,6 +346,16 @@ dd + dt {
 }
 
 /**
+ * Interactive component preview
+ */
+
+.doc-example-config {
+    .cmds-choice-input:disabled + .cmds-choice-styled + .cmds-choice-label {
+        opacity: 0.6;
+    }
+}
+
+/**
  * Documentation styling
  */
 
@@ -390,6 +400,10 @@ dd + dt {
         margin-bottom: 0;
         top: 0;
     }
+}
+
+.doc-component-preview--no-border {
+    border: none;
 }
 
 .doc-component-preview__label {

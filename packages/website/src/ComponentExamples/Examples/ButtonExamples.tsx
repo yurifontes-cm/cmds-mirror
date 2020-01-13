@@ -1,97 +1,288 @@
 import React, {Component} from 'react';
+import {Box} from '@cmds/box';
+import {Lozenge} from '@cmds/lozenge';
 import {Button} from '@cmds/button';
+import {Toggle} from '@cmds/toggle';
+import {Choice} from '@cmds/choice';
+import {Divider} from '@cmds/divider';
 import {Spacing} from '@cmds/spacing';
 import {ArrowRightIcon, CloseCircleIcon} from '@cmds/icon';
 import {Codeblock} from '@cmds/codeblock';
 
-class StateContainer extends Component {
-    constructor() {
-        super();
+interface ButtonExampleConfigProps {}
+
+interface ButtonExampleConfigState {
+    appearance: string;
+    buttonText: string;
+    isDisabled: boolean;
+    isIconButton: boolean;
+    isLoading: boolean;
+    size: string;
+    [stateKey: string]: boolean | string;
+}
+
+enum ButtonStateKeys {
+    appearance = 'appearance',
+    buttonText = 'buttonText',
+    size = 'size',
+}
+
+enum ButtonAttributesKeys {
+    isDisabled = 'isDisabled',
+    isIconButton = 'isIconButton',
+    isLoading = 'isLoading',
+}
+
+enum ButtonAppearanceKeys {
+    primary = 'primary',
+    secondary = 'secondary',
+    danger = 'danger',
+    link = 'link',
+    linkSecondary = 'link-secondary',
+}
+
+enum ButtonSizeKeys {
+    small = 'small',
+    large = 'large',
+    full = 'full',
+}
+
+class ButtonExampleConfig extends Component<ButtonExampleConfigProps, ButtonExampleConfigState> {
+    constructor(props) {
+        super(props);
+
         this.state = {
-            isLoading: false
-        };
+            appearance: 'primary',
+            buttonText: 'Send a test campaign',
+            isDisabled: false,
+            isIconButton: false,
+            isLoading: false,
+            size: ButtonSizeKeys.large,
+        }
     }
 
-    onClick = () => {
-        this.setState(currentState => {
-            const {isLoading} = currentState;
+    buttonText = (appearance: string) => {
+        let buttonText = '';
+        switch (appearance) {
+            case 'primary':
+                buttonText = 'Send a test campaign';
+                break;
+            case 'secondary':
+                buttonText = 'Add new field';
+                break;
+            case 'danger':
+                buttonText = 'Delete this campaign';
+                break;
+            default:
+                buttonText = 'Send a test campaign';
+        }
+
+        return buttonText;
+    }
+
+    setAppearanceChoice = (choiceKey: string) => () => {
+        this.setState(() => {
+            const {appearance} = this.state;
 
             return {
-                isLoading: !isLoading
-            };
+                appearance: choiceKey
+            }
         });
-    };
+    }
+
+    setSizeChoice = (choiceKey: string) => () => {
+        this.setState(() => {
+            const {size} = this.state;
+
+            return {
+                size: choiceKey
+            }
+        });
+    }
+
+    toggleChoice = (stateKey: string) => () => {
+        this.setState((currentState) => {
+            const currentValue = currentState[stateKey];
+
+            return {
+                [stateKey]: !currentValue,
+            }
+        });
+    }
 
     render() {
-        const {children: render} = this.props;
-        const {isLoading} = this.state;
-
-        return render({
+        const {
+            appearance,
+            isDisabled,
+            isIconButton,
             isLoading,
-            onClick: this.onClick
-        });
+            size,
+        } = this.state;
+
+        const buttonIsLink = this.state.appearance === ButtonAppearanceKeys.link || this.state.appearance === ButtonAppearanceKeys.linkSecondary;
+        const buttonIsSmall = this.state.size === ButtonSizeKeys.small;
+
+        return (
+            <div className="doc-example-config">
+                <Spacing childrenSize="large">
+                    <Box appearance="dark">
+                        <Spacing insideSize="base">
+                            <Spacing outsideSize="base">
+                                <h3 className="cmds-font-size--large">Component preview configuration</h3>
+                            </Spacing>
+                            <div className="cmds-grid cmds-grid--gutter-h-5x-large">
+                                <div className="cmds-grid__item cmds-grid-2">
+                                    <Spacing outsideSize="small">
+                                        <h4 className="cmds-font-size--base">Appearance</h4>
+                                    </Spacing>
+                                    <Choice
+                                        disabled={isIconButton}
+                                        checked={appearance === ButtonAppearanceKeys.primary}
+                                        type="radio"
+                                        name="interactive-button-appearance"
+                                        label="Primary"
+                                        id="primary"
+                                        onChange={this.setAppearanceChoice(ButtonAppearanceKeys.primary)}
+                                    />
+                                    <Choice
+                                        disabled={isIconButton}
+                                        checked={appearance === ButtonAppearanceKeys.secondary}
+                                        type="radio"
+                                        name="interactive-button-appearance"
+                                        label="Secondary"
+                                        id="secondary"
+                                        onChange={this.setAppearanceChoice(ButtonAppearanceKeys.secondary)}
+                                    />
+                                    <Choice
+                                        disabled={isIconButton}
+                                        checked={appearance === ButtonAppearanceKeys.danger}
+                                        type="radio"
+                                        name="interactive-button-appearance"
+                                        label="Danger"
+                                        id="danger"
+                                        onChange={this.setAppearanceChoice(ButtonAppearanceKeys.danger)}
+                                    />
+                                    <Choice
+                                        disabled={isIconButton || this.state.size !== ButtonSizeKeys.large}
+                                        checked={appearance === ButtonAppearanceKeys.link}
+                                        type="radio"
+                                        name="interactive-button-appearance"
+                                        label="Link"
+                                        id="link"
+                                        onChange={this.setAppearanceChoice(ButtonAppearanceKeys.link)}
+                                    />
+                                    <Choice
+                                        disabled={isIconButton || this.state.size !== ButtonSizeKeys.large}
+                                        checked={appearance === ButtonAppearanceKeys.linkSecondary}
+                                        type="radio"
+                                        name="interactive-button-appearance"
+                                        label="Link secondary"
+                                        id="link-secondary"
+                                        onChange={this.setAppearanceChoice(ButtonAppearanceKeys.linkSecondary)}
+                                    />
+                                </div>
+                                <div className="cmds-grid__item cmds-grid-2">
+                                    <Spacing outsideSize="small">
+                                        <h4 className="cmds-font-size--base">Size</h4>
+                                    </Spacing>
+                                    <Choice
+                                        disabled={isIconButton || buttonIsLink}
+                                        checked={size === ButtonSizeKeys.small}
+                                        type="radio"
+                                        name="interactive-button-size"
+                                        label="Small"
+                                        id="small"
+                                        onChange={this.setSizeChoice(ButtonSizeKeys.small)}
+                                    />
+                                    <Choice
+                                        disabled={isIconButton}
+                                        checked={size === ButtonSizeKeys.large}
+                                        type="radio"
+                                        name="interactive-button-size"
+                                        label="Large"
+                                        id="large"
+                                        onChange={this.setSizeChoice(ButtonSizeKeys.large)}
+                                    />
+                                    <Choice
+                                        disabled={isIconButton || buttonIsLink}
+                                        checked={size === ButtonSizeKeys.full}
+                                        type="radio"
+                                        name="interactive-button-size"
+                                        label="Full"
+                                        id="full"
+                                        onChange={this.setSizeChoice(ButtonSizeKeys.full)}
+                                    />
+                                </div>
+                                <div className="cmds-grid__item cmds-grid-2">
+                                    <Spacing outsideSize="small">
+                                        <h4 className="cmds-font-size--base">Attributes</h4>
+                                    </Spacing>
+                                    <Choice
+                                        disabled={isIconButton || this.state.isLoading || buttonIsLink}
+                                        checked={(this.state.isDisabled || this.state.isLoading) && !buttonIsLink && !isIconButton}
+                                        type="checkbox"
+                                        name="interactive-button-attribute"
+                                        label="Disabled"
+                                        id="disabled"
+                                        onChange={this.toggleChoice(ButtonAttributesKeys.isDisabled)}
+                                    />
+                                    <Choice
+                                        disabled={isIconButton || buttonIsLink || buttonIsSmall}
+                                        checked={this.state.isLoading && !buttonIsLink && !buttonIsSmall && !isIconButton}
+                                        type="checkbox"
+                                        name="interactive-button-attribute"
+                                        label="Loading"
+                                        id="loading"
+                                        onChange={this.toggleChoice(ButtonAttributesKeys.isLoading)}
+                                    />
+                                    <Choice
+                                        checked={isIconButton}
+                                        type="checkbox"
+                                        name="interactive-button-attribute"
+                                        label="Icon button"
+                                        id="icon-button"
+                                        onChange={this.toggleChoice(ButtonAttributesKeys.isIconButton)}
+                                    />
+                                </div>
+                            </div>
+                            <Divider spacing="base" />
+                            <div className="doc-component-preview doc-component-preview--no-border">
+                                <div className="doc-component-preview__label">
+                                    <Lozenge>Preview</Lozenge>
+                                </div>
+                                <Button
+                                    appearance={!isIconButton && appearance}
+                                    isDisabled={isDisabled && !buttonIsLink && !isIconButton}
+                                    isIconOnly={isIconButton}
+                                    isLoading={isLoading && !buttonIsLink && !buttonIsSmall && !isIconButton}
+                                    size={size}
+                                >
+                                    {isIconButton ? <CloseCircleIcon size="32" /> : this.buttonText(appearance)}
+                                </Button>
+                            </div>
+                        </Spacing>
+                    </Box>
+                </Spacing>
+            </div>
+        )
     }
 }
 
 const ButtonExamples = () => (
     <React.Fragment>
-        <Spacing insideVerticalSize="small">
-            <Spacing childrenSize="large">
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="base">
-                            <Button id="send-campaign">Send campaign</Button>
-                            <p className="doc-small-text">Primary (default) button</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="base">
-                            <Button
-                                appearance="secondary"
-                                id="send-test-campaign"
-                            >
-                                Send a test campaign
-                            </Button>
-                            <p className="doc-small-text">Secondary button</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="base">
-                            <Button
-                                appearance="danger"
-                                id="delete-campaign"
-                            >
-                                Delete this campaign
-                            </Button>
-                            <p className="doc-small-text">Danger button</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="base">
-                            <Button
-                                appearance="primary"
-                                id="define-recipients"
-                            >
-                                Define recipients
-                                <ArrowRightIcon />
-                            </Button>
-                            <p className="doc-small-text">Button with icon</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <Button
-                                id="dismiss"
-                                isIconOnly={true}
-                            >
-                                <CloseCircleIcon size="32" />
-                            </Button>
-                            <p className="doc-small-text">Icon button</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <Codeblock>
+        <Spacing outsideSize="large">
+            <ButtonExampleConfig />
+        </Spacing>
+        <h3 className="doc-h3">Code sample</h3>
+        <Codeblock>
 {`<Button id="send-campaign">Send campaign</Button>
+
+<Button
+    id="send-campaign"
+    isLoading={true}
+>
+    Send campaign
+</Button>
 
 <Button
     appearance="secondary"
@@ -101,18 +292,18 @@ const ButtonExamples = () => (
 </Button>
 
 <Button
+    appearance="secondary"
+    size="small"
+    id="add-custom-field"
+>
+    Add custom field
+</Button>
+
+<Button
     appearance="danger"
     id="delete-campaign"
 >
     Delete this campaign
-</Button>
-
-<Button
-    appearance="primary"
-    id="define-recipients"
->
-    Define recipients
-    <ArrowRightIcon />
 </Button>
 
 <Button
@@ -121,197 +312,7 @@ const ButtonExamples = () => (
 >
     <CloseCircleIcon size="32" />
 </Button>`}
-                </Codeblock>
-                <h3 className="doc-h3">Sizes</h3>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="base">
-                            <Button
-                                id="send-campaign"
-                                size="small"
-                            >Send campaign</Button>
-                            <p className="doc-small-text">Small primary button</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="base">
-                            <Button
-                                appearance="secondary"
-                                id="send-test-campaign"
-                                size="small"
-                            >
-                                Send a test campaign
-                            </Button>
-                            <p className="doc-small-text">Small secondary button</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="base">
-                            <Button
-                                appearance="danger"
-                                id="delete-campaign"
-                                size="small"
-                            >
-                                Delete this campaign
-                            </Button>
-                            <p className="doc-small-text">Small danger button</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="base">
-                            <Button
-                                id="send-campaign-full"
-                                size="full"
-                            >Send campaign</Button>
-                            <p className="doc-small-text">Full size primary button</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <Codeblock>
-{`<Button
-    id="send-campaign"
-    size="small"
->
-    Send campaign
-</Button>
-
-<Button
-    appearance="secondary"
-    id="send-test-campaign"
-    size="small"
->
-    Send a test campaign
-</Button>
-
-<Button
-    appearance="danger"
-    id="delete-campaign"
-    size="small"
->
-    Delete this campaign
-</Button>
-
-<Button
-    id="send-campaign-full"
-    size="full"
->
-    Send campaign
-</Button>`}
-                </Codeblock>
-                <h3 className="doc-h3">Disabled</h3>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <Button
-                                href="http://campaignmonitor.com"
-                                id="duplicate-campaign"
-                                isDisabled={true}
-                            >
-                                Duplicate campaign
-                            </Button>
-                            <p className="doc-small-text">Disabled button</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <Button
-                                id="saving-card"
-                                isLoading={true}
-                            >
-                                Saving card
-                            </Button>
-                            <p className="doc-small-text">Loading state</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <StateContainer>
-                                {({isLoading, onClick}) => (
-                                    <Button
-                                        id="pay-now"
-                                        isLoading={isLoading}
-                                        onClick={onClick}
-                                    >
-                                        Pay now
-                                    </Button>
-                                )}
-                            </StateContainer>
-                            <p className="doc-small-text">With loading state on click</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <Codeblock>
-{`<Button
-    href="http://campaignmonitor.com"
-    id="duplicate-campaign"
-    isDisabled={true}
->
-    Duplicate campaign
-</Button>
-
-<Button
-    id="saving-card"
-    isLoading={true}
->
-    Saving card
-</Button>
-
-<StateContainer>
-    {({isLoading, onClick}) => (
-        <Button
-            id="pay-now"
-            isLoading={isLoading}
-            onClick={onClick}
-        >
-            Pay now
-        </Button>
-    )}
-</StateContainer>`}
-                </Codeblock>
-                <h3 className="doc-h3">As link</h3>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <Button
-                                appearance="link"
-                                id="watch-video"
-                            >
-                                Watch video
-                            </Button>
-                            <p className="doc-small-text">Link button</p>
-                        </Spacing>
-                    </div>
-                    <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
-                        <Spacing childrenSize="small">
-                            <Button
-                                appearance="link-secondary"
-                                id="skip-step"
-                            >
-                                Skip this step
-                            </Button>
-                            <p className="doc-small-text">Secondary link button</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <Codeblock>
-{`<Button
-    appearance="link"
-    id="watch-video"
->
-    Watch video
-</Button>
-
-<Button
-    appearance="link-secondary"
-    id="skip-step"
->
-    Skip this step
-</Button>`}
-                </Codeblock>
-            </Spacing>
-        </Spacing>
+        </Codeblock>
     </React.Fragment>
 );
 
