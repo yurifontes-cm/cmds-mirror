@@ -4,94 +4,30 @@ import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Feedback} from '~components/Feedback';
+import {variableColours} from '../Variables/variableColours';
 import './Color.scss';
 
-class ColorEnvelope extends PureComponent {
-    constructor(props) {
-        super(props);
+const envelopeColours = variableColours.filter(colourSet => {
+    return colourSet.category !== 'legacy';
+});
 
-        this.state = [
-            {
-                colors: [
-                    {
-                        hex: 'ffffff',
-                        name: 'white',
-                    },
-                    {
-                        hex: '5d5d65',
-                        name: 'dark-grey',
-                    },
-                    {
-                        hex: '8a8b93',
-                        name: 'grey',
-                    },
-                    {
-                        hex: 'bebec2',
-                        name: 'medium-grey',
-                    },
-                    {
-                        hex: 'ececed',
-                        name: 'light-grey',
-                    },
-                    {
-                        hex: '111324',
-                        name: 'black',
-                    },
-                    {
-                        hex: '2a2941',
-                        name: 'almost-black',
-                    },
-                    {
-                        hex: '7856ff',
-                        name: 'purple',
-                    },
-                    {
-                        hex: '51cfdb',
-                        name: 'teal',
-                    },
-                    {
-                        hex: '65b9ff',
-                        name: 'blue',
-                    },
-                    {
-                        hex: 'ff7055',
-                        name: 'coral',
-                    },
-                ],
-                name: 'Primary',
-            },
-            {
-                colors: [
-                    {
-                        hex: '5675dc',
-                        name: 'periwinkle',
-                    },
-                    {
-                        hex: '3cd7ab',
-                        name: 'aquamarine',
-                    },
-                    {
-                        hex: 'a6dc56',
-                        name: 'green',
-                    },
-                    {
-                        hex: 'dcbd56',
-                        name: 'yellow',
-                    },
-                    {
-                        hex: 'dc7e56',
-                        name: 'tangerine',
-                    },
-                    {
-                        hex: 'd63838',
-                        name: 'red',
-                    },
-                ],
-                name: 'Secondary',
-            },
-        ];
+const colours = envelopeColours.reduce((colourSet, colourMeta) => {
+
+    const {groupName: key} = colourMeta;
+
+    const keyExists = Boolean(colourSet[key]);
+
+    return {
+        ...colourSet,
+        [key]: [
+            ...(keyExists ? [...colourSet[key], colourMeta] : [colourMeta]),
+        ],
     }
+}, {});
 
+
+class ColorEnvelope extends PureComponent {
+    
     render() {
         return (
             <div className="c-content">
@@ -146,14 +82,22 @@ class ColorEnvelope extends PureComponent {
                 </div>
 
                 <Spacing outsideSize="large">
-                    {this.state.map(color => (
-                        <React.Fragment>
-                            <h2 className="doc-h2">{color.name}</h2>
+               
+                    {Object.keys(colours).map(colour => {
+                        return (<React.Fragment>
+                        <h2 className="doc-h2">{colour}</h2>
                             <ul className="c-color">
-                                {color.colors.map(colorVal => (<ColorPalette colorVal={colorVal} />))}
+                                
+                            {colours[colour].map(colorVal => {
+                                    return (<ColorPalette colorVal={{
+                                        hex: colorVal.value.slice(1),
+                                        name: colorVal.id,
+
+                                    }} />)
+                                })}
                             </ul>
-                        </React.Fragment>
-                    ))}
+                        </React.Fragment>)
+                    })}
                 </Spacing>
             </div>
         );
