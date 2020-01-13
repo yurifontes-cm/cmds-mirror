@@ -6,6 +6,7 @@ import classNames from 'classnames';
 
 interface Props {
     checked?: boolean;
+    disabled?: boolean;
     id: string;
     name: string;
     onClick: (event: React.FormEvent<HTMLInputElement>) => void;
@@ -23,6 +24,8 @@ class Toggle extends PureComponent<Props> {
     static propTypes = {
         /** Signals that the toggle is on or off. */
         checked: PropTypes.bool,
+        /** Signals that the component is disabled. **/
+        disabled: PropTypes.bool,
         /** Visually hides the label */
         hideLabel: PropTypes.bool,
         /** A unique identifier for the component. */
@@ -41,7 +44,7 @@ class Toggle extends PureComponent<Props> {
     };
 
     render() {
-        const {onClick, onChange, checked, id, label, hideLabel, ...props} = this.props;
+        const {onClick, onChange, checked, disabled, id, label, hideLabel, ...props} = this.props;
 
         const conditionalProps = {
             ...(!isNil(checked) ? {checked} : {}),
@@ -49,7 +52,12 @@ class Toggle extends PureComponent<Props> {
 
         return (
             <div
-                className="cmds-toggle">
+                className={classNames(
+                    {
+                        'cmds-toggle': true,
+                        'is-disabled': disabled,
+                    }
+                )}>
                 <fieldset>
                     <div className="cmds-toggle__inner">
                         <legend
@@ -69,6 +77,7 @@ class Toggle extends PureComponent<Props> {
                                     'cmds-toggle__checkbox': true,
                                     [`qa-input-${id}`]: true,
                                 })}
+                                disabled={disabled}
                                 id={id}
                                 name={id}
                                 onChange={onChange}

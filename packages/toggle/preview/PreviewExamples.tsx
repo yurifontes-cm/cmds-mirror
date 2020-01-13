@@ -1,4 +1,5 @@
 import React, {Component} from 'react';
+import {Spacing} from '@cmds/spacing';
 import {Toggle} from '../src/toggle';
 
 const isChecked = true;
@@ -66,6 +67,36 @@ const toggle = () => (
     </form>
 );
 
+const toggleDisabled = () => (
+    <React.Fragment>
+        <Spacing outsideSize="large">
+            <form>
+                <Toggle
+                    name="toggle-disabled"
+                    id="toggle-disabled"
+                    onChange={() => {
+                        console.log('woo');
+                    }}
+                    label="Disabled off"
+                    disabled={true}
+                />
+            </form>
+        </Spacing>
+        <form>
+            <Toggle
+                checked={true}
+                name="toggle-disabled-on"
+                id="toggle-disabled-on"
+                onChange={() => {
+                    console.log('woo');
+                }}
+                label="Disabled on"
+                disabled={true}
+            />
+        </form>
+    </React.Fragment>
+);
+
 const toggleDelay = () => (
     <form>
         <StateContainer>
@@ -92,6 +123,10 @@ const examples = [
     {
         name: 'Toggle with delay',
         component: toggleDelay,
+    },
+    {
+        name: 'Disabled toggle',
+        component: toggleDisabled,
     },
     {
         name: 'Toggle in smaller box',

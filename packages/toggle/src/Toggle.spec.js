@@ -3,7 +3,7 @@ import React from 'react';
 import {Toggle} from './Toggle';
 
 describe('Toggle', () => {
-    
+
 
     it('should render the correct qa hook', () => {
         const wrapper = shallow(<Toggle label="hokay" id="testymctest"
@@ -56,6 +56,14 @@ describe('Toggle', () => {
             name="bob" />);
 
         expect(wrapper.find('.hi').length).toEqual(1);
+    });
+
+    it('should apply disabled class', () => {
+        const wrapper = shallow(<Toggle disabled={true}
+            id="yep"
+            name="bob" />);
+
+        expect(wrapper.find('.cmds-toggle.is-disabled').length).toEqual(1);
     });
 
 });

@@ -4,6 +4,14 @@
  *  Toggle
  */
 
+.cmds-toggle.is-disabled .cmds-toggle__box {
+    opacity: $cmds-g-opacity-disabled;
+}
+
+.cmds-toggle.is-disabled .cmds-toggle__label {
+    cursor: auto;
+}
+
 .cmds-toggle__inner {
     align-items: center;
     display: flex;
