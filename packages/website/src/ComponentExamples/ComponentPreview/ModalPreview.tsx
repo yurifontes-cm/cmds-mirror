@@ -10,6 +10,7 @@ const ModalPreview = () => (
     <Modal
         id="extended"
         actions={actions}
+        autoFocusLock={false}
         heading="Are you sure you want to skip?"
         width="666">
         <p>
