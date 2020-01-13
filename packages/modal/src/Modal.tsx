@@ -27,6 +27,7 @@ interface Props {
     height?: number;
     id?: string;
     isContentCenter?: boolean,
+    isFocusLockDisabled?: boolean;
     onClose: () => void;
     onOpen: () => void;
     scrollableContent?: boolean;
@@ -139,6 +140,7 @@ class Modal extends PureComponent<Props> {
             scrollableContent,
             size,
             width,
+            isFocusLockDisabled,
             ...props
         } = this.props;
 
@@ -173,7 +175,7 @@ class Modal extends PureComponent<Props> {
         const isAutofocused = !scrollableContent && autoFocusLock;
 
         return (
-            <FocusLock autoFocus={isAutofocused}>
+            <FocusLock disabled={isFocusLockDisabled} autoFocus={isAutofocused}>
                 <div className={modalClassList}>
                     <div
                         {...props}
