@@ -24,7 +24,7 @@ class Toggle extends PureComponent<Props> {
     static propTypes = {
         /** Signals that the toggle is on or off. */
         checked: PropTypes.bool,
-        /** Signals that the component is disabled. **/
+        /** Signals that the component is disabled. */
         disabled: PropTypes.bool,
         /** Visually hides the label */
         hideLabel: PropTypes.bool,
