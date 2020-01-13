@@ -37,6 +37,8 @@ interface Props {
     customFilter?: (candidate: Candidate, input: string) => boolean;
     /** Visually hides the label. */
     hideLabel?: boolean;
+    /** Visually hides the `no options` in the dropdown */
+    hideNoOptions?: boolean;
     /** Provides a label for the component. Hide with `hideLabel`. */
     label: string;
     /** An optional placeholder */
@@ -64,6 +66,7 @@ class Typeahead extends PureComponent<Props> {
             errorMessage,
             id,
             hideLabel,
+            hideNoOptions,
             label,
             placeholder,
             onChange,
@@ -124,6 +127,7 @@ class Typeahead extends PureComponent<Props> {
                         instanceId={id}
                         isMulti={isMulti}
                         placeholder={placeholder}
+                        noOptionsMessage={() => hideNoOptions && null}
                         styles={prefixText && colourStyles}
                         {...filterOptions}
                     />
