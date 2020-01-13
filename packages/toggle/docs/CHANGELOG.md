@@ -1,3 +1,6 @@
+#### 6.1.0 (14 Jan 2020)
+* Add: Style for disabled state.
+
 #### 6.0.3 (12 Dec 2019)
 * Fix: Remove left margin when `hideLabel={true}`.
 
