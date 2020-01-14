@@ -9,8 +9,6 @@ import {Spacing} from '@cmds/spacing';
 import {ArrowRightIcon, CloseCircleIcon} from '@cmds/icon';
 import {Codeblock} from '@cmds/codeblock';
 
-interface ButtonExampleConfigProps {}
-
 interface ButtonExampleConfigState {
     appearance: string;
     buttonText: string;
@@ -19,12 +17,6 @@ interface ButtonExampleConfigState {
     isLoading: boolean;
     size: string;
     [stateKey: string]: boolean | string;
-}
-
-enum ButtonStateKeys {
-    appearance = 'appearance',
-    buttonText = 'buttonText',
-    size = 'size',
 }
 
 enum ButtonAttributesKeys {
@@ -47,7 +39,7 @@ enum ButtonSizeKeys {
     full = 'full',
 }
 
-class ButtonExampleConfig extends Component<ButtonExampleConfigProps, ButtonExampleConfigState> {
+class ButtonExampleConfig extends Component<{}, ButtonExampleConfigState> {
     constructor(props) {
         super(props);
 
@@ -251,6 +243,7 @@ class ButtonExampleConfig extends Component<ButtonExampleConfigProps, ButtonExam
                                     <Lozenge>Preview</Lozenge>
                                 </div>
                                 <Button
+                                    id="button-example-config-preview"
                                     appearance={!isIconButton && appearance}
                                     isDisabled={isDisabled && !buttonIsLink && !isIconButton}
                                     isIconOnly={isIconButton}

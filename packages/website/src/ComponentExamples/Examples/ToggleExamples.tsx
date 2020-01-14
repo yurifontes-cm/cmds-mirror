@@ -1,128 +1,149 @@
 import React, {Component} from 'react';
+import {Box} from '@cmds/box';
+import {Lozenge} from '@cmds/lozenge';
+import {Button} from '@cmds/button';
+import {Choice} from '@cmds/choice';
+import {Divider} from '@cmds/divider';
 import {Spacing} from '@cmds/spacing';
 import {Toggle} from '@cmds/toggle';
 import {Codeblock} from '@cmds/codeblock';
 
-class StateContainer extends Component {
-    constructor() {
-        super();
+interface ToggleExampleConfigState {
+    isActive: boolean;
+    isDelayed: boolean;
+    isDisabled: boolean;
+    [stateKey: string]: boolean | string;
+}
+
+enum ToggleAttributesKeys {
+    isActive = 'isActive',
+    isDelayed = 'isDelayed',
+    isDisabled = 'isDisabled',
+    isLabelHidden = 'isLabelHidden',
+}
+
+class ToggleExampleConfig extends Component<{}, ToggleExampleConfigState> {
+    constructor(props) {
+        super(props);
+
         this.state = {
             isActive: false,
-        };
+            isDelayed: false,
+            isDisabled: false,
+            isLabelHidden: false,
+        }
     }
 
-    toggleState = () => {
-        console.log('toggle state fired');
-        this.setState(currentState => {
-            const {isActive} = currentState;
+    toggleChoice = (stateKey: string) => () => {
+        this.setState((currentState) => {
+            const currentValue = currentState[stateKey];
 
             return {
-                isActive: !isActive,
-            };
+                [stateKey]: !currentValue,
+            }
         });
-    };
+    }
 
     handleClick = event => {
         event.preventDefault();
-        setTimeout(this.toggleState, 5000);
+        setTimeout(this.toggleChoice(ToggleAttributesKeys.isActive), 5000);
     };
 
     render() {
-        const {children: render} = this.props;
-        const {isActive} = this.state;
-
-        return render({
+        const {
             isActive,
-            handleClick: this.handleClick,
-        });
+            isDelayed,
+            isDisabled,
+            isLabelHidden,
+        } = this.state;
+
+        return (
+            <div className="doc-example-config">
+                <Spacing childrenSize="large">
+                    <Box appearance="dark">
+                        <Spacing insideSize="base">
+                            <Spacing outsideSize="base">
+                                <h3 className="cmds-font-size--large">Component preview configuration</h3>
+                            </Spacing>
+                            <Spacing outsideSize="small">
+                                <h4 className="cmds-font-size--base">Attributes</h4>
+                            </Spacing>
+                            <Choice
+                                checked={!this.state.isLabelHidden}
+                                type="checkbox"
+                                name="interactive-toggle-attribute"
+                                label="Toggle has label"
+                                id="label"
+                                onChange={this.toggleChoice(ToggleAttributesKeys.isLabelHidden)}
+                            />
+                            <Choice
+                                checked={this.state.isDisabled}
+                                type="checkbox"
+                                name="interactive-toggle-attribute"
+                                label="Disabled"
+                                id="disabled"
+                                onChange={this.toggleChoice(ToggleAttributesKeys.isDisabled)}
+                            />
+                            <Choice
+                                disabled={this.state.isDisabled}
+                                checked={this.state.isDelayed}
+                                type="checkbox"
+                                name="interactive-toggle-attribute"
+                                label="Five-second delay (Toggle will turn off first if it is currently on)"
+                                id="delay"
+                                onChange={this.toggleChoice(ToggleAttributesKeys.isDelayed)}
+                            />
+                            <Divider spacing="base" />
+                            <div className="doc-component-preview doc-component-preview--no-border">
+                                <div className="doc-component-preview__label">
+                                    <Lozenge>Preview</Lozenge>
+                                </div>
+                                <Toggle
+                                    checked={isDelayed ? this.state.isActive : null}
+                                    name="toggle"
+                                    id="toggle-example-config-preview"
+                                    label="Email notifications for updates"
+                                    hideLabel={isLabelHidden}
+                                    disabled={isDisabled}
+                                    onChange={() => {console.log('Toggle clicked')}}
+                                    onClick={isDelayed && this.handleClick}
+                                />
+                            </div>
+                        </Spacing>
+                    </Box>
+                </Spacing>
+            </div>
+        )
     }
 }
 
 const ToggleExamples = () => (
     <React.Fragment>
-        <Spacing childrenSize="large">
-            <p>The Toggle’s label is required. In the examples below, the label is hidden.</p>
-            <div className="cmds-grid" style={{textAlign: 'center'}}>
-                <div className="cmds-grid-3">
-                    <Spacing childrenSize="small">
-                        <form style={{display: 'flex', justifyContent: 'center'}}>
-                            <Toggle
-                                checked={false}
-                                hideLabel={true}
-                                id="toggle-off"
-                                label="Toggle off"
-                            />
-                        </form>
-                        <p className="doc-small-text">Default “off” state</p>
-                    </Spacing>
-                </div>
-                <div className="cmds-grid-3">
-                    <Spacing childrenSize="small">
-                        <form style={{display: 'flex', justifyContent: 'center'}}>
-                            <Toggle
-                                checked={true}
-                                hideLabel={true}
-                                id="toggle-on"
-                                label="Toggle on"
-                            />
-                        </form>
-                        <p className="doc-small-text">“On” state</p>
-                    </Spacing>
-                </div>
-                <div className="cmds-grid-3">
-                    <Spacing childrenSize="small">
-                        <form style={{display: 'flex', justifyContent: 'center'}}>
-                            <Toggle
-                                hideLabel={true}
-                                id="toggle"
-                                label="Working toggle"
-                                onChange={() => {
-                                    console.log('You clicked the Toggle!');
-                                }}
-                            />
-                        </form>
-                        <p className="doc-small-text">Working example</p>
-                    </Spacing>
-                </div>
-            </div>
-            <Codeblock>
-{`<Toggle
-    hideLabel={true}
-    id="toggle"
-    label="Working toggle"
-    onChange={() => {
-        console.log('You clicked the Toggle!');
-    }}
-/>`}
-            </Codeblock>
-            <h3 className="doc-h3">Using a click delay</h3>
-            <p>The following example has its label visible. The Toggle has a timeout on <code>handleClick</code> and will fire five seconds after clicking it.</p>
-            <form>
-                <StateContainer>
-                    {({handleClick, isActive}) => (
-                        <Toggle
-                            checked={isActive}
-                            id="toggle-timeout"
-                            label="Email notifications for updates"
-                            onChange={() => {}}
-                            onClick={handleClick}
-                        />
-                    )}
-                </StateContainer>
-            </form>
-            <Codeblock>
-{`<StateContainer>
+        <Spacing outsideSize="large">
+            <ToggleExampleConfig />
+        </Spacing>
+        <h3 className="doc-h3">Code sample</h3>
+        <Codeblock>
+{`// Standard Toggle
+<Toggle
+    id="toggle-email-notification"
+    label="Email notifications for updates"
+    onChange={() => {console.log('Toggle clicked')}}
+/>
+
+// Apply your own timeout
+<StateContainer>
     {({handleClick, isActive}) => (
         <Toggle
             checked={isActive}
             id="toggle-timeout"
             label="Email notifications for updates"
+            hideLabel={true} // hide label if required
             onClick={handleClick}
         />
     )}
 </StateContainer>`}
-            </Codeblock>
-        </Spacing>
+        </Codeblock>
     </React.Fragment>
 );
 
