@@ -71,7 +71,7 @@ class Typeahead extends PureComponent<Props> {
         };
     }
 
-    handleChange = (value) => {
+    handleChange = (value: {value: string; label: string}) => {
         this.setState({
             ...this.state,
             inputValue: value.label,
