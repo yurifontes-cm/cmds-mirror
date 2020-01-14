@@ -8,6 +8,7 @@ interface Props {
     autocomplete?: string;
     connectRight?: React.ReactNode | React.ReactNode[];
     description?: React.ReactNode;
+    disabled?: boolean;
     errorBlock: boolean;
     errorMessage?: React.ReactNode;
     hideLabel: boolean;
@@ -40,6 +41,10 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
          * Allows you to set a descriptive text below the input
          */
         description: PropTypes.string,
+        /**
+         * Signals that the component is disabled.
+        */
+        disabled: PropTypes.bool,
         /**
          * Sets the form hint to be a block or be positioned absolutely
          */
@@ -112,6 +117,7 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
         const {
             connectRight,
             description,
+            disabled,
             errorBlock,
             errorMessage,
             required,
@@ -174,6 +180,7 @@ class Input extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
                                     [`qa-input-${id}`]: true,
                                     'is-invalid': isInvalid,
                                 })}
+                                disabled={disabled}
                                 id={id}
                                 maxLength={maxLength}
                                 required={required}

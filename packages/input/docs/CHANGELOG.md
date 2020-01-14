@@ -1,3 +1,6 @@
+#### 9.1.2 (14 Dec 2019)
+* Fix: Add `disabled` prop to component for disabled state.
+
 #### 9.1.1 (4 Dec 2019)
 * Fix: Align `box-shadow` style with other form elements.
 * Fix: Code cleanup.
