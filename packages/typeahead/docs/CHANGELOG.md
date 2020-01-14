@@ -1,43 +1,70 @@
+## [6.1.1] - 2020-01-15
+
+### 🐛 Bug Fix
+
+-   Return the value on onBlur event
+-   Add the TypeScript
+
+## [6.1.0] - 2020-01-14
+
+### 💅 Enhancement
+
+-   Add a prefix text in the input field
+-   Hide the `No Options` in the dropdown option
+
 #### 6.0.0 (11 Nov 2019)
-* Add: `connectRight` prop to add a component or element to the right of the component.
-* Update: Adjust visual appearance of error state.
-* Change: Increase height to 46px.
+
+-   Add: `connectRight` prop to add a component or element to the right of the component.
+-   Update: Adjust visual appearance of error state.
+-   Change: Increase height to 46px.
 
 #### 5.4.0 (17 Oct 2019)
-* Add: Custom filtering options
+
+-   Add: Custom filtering options
 
 #### 5.3.0 (8 Oct 2019)
-* Change: Update background color of menu to be white.
+
+-   Change: Update background color of menu to be white.
 
 #### 5.2.0 (16 Sep 2019)
-* Add: Error state.
-* Add: Disabled state.
+
+-   Add: Error state.
+-   Add: Disabled state.
 
 #### 5.0.0 (6 Sep 2019)
-* Change: Update dependencies for improved functionality.
+
+-   Change: Update dependencies for improved functionality.
 
 #### 4.1.1 (5 Jun 2019)
-* Add: External dependency for `form-hint`.
+
+-   Add: External dependency for `form-hint`.
 
 #### 4.0.0 (18 Jan 2019)
-* Change: Rewrite component in Typescript with Type definitions.
+
+-   Change: Rewrite component in Typescript with Type definitions.
 
 #### 3.1.0 (12 Dec 2018)
-* Update: `id` property to be required.
+
+-   Update: `id` property to be required.
 
 #### 3.0.0
-* Change: extract CMDS dependency as peer dependency to prevent CSS overlap
+
+-   Change: extract CMDS dependency as peer dependency to prevent CSS overlap
 
 #### 2.2.0
-* Add: classname extension
-* Add: qa hook by default
-* Add: id to be passed to input
+
+-   Add: classname extension
+-   Add: qa hook by default
+-   Add: id to be passed to input
 
 #### 2.1.1
-* Typeahead now uses CMDS form hint and cmds input css
+
+-   Typeahead now uses CMDS form hint and cmds input css
 
 #### 2.0.0
-* Update typeahead to use CMDS input
+
+-   Update typeahead to use CMDS input
 
 #### 1.0.0
-* 🎉 Initial Release
+
+-   🎉 Initial Release
