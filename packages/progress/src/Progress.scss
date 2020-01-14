@@ -52,4 +52,8 @@
     .cmds-progress--green & {
         stroke: $cmds-g-legacy-color-green-600;
     }
+
+    .cmds-progress--yellow & {
+        stroke: $cmds-g-color-yellow;
+    }
 }

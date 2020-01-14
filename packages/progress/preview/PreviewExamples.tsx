@@ -112,6 +112,12 @@ const examples = [
         )
     },
     {
+        name: 'Yellow color',
+        component: () => (
+            <Progress percent={30} stepMax={10} stepNow={2} color="yellow" />
+        )
+    },
+    {
         name: 'Line top',
         component: () => (
             <ProgressContainer>
