@@ -134,14 +134,12 @@ class Typeahead extends PureComponent<Props> {
             singleValue: (styles, {data}) => ({...styles, ...prefixTextStyles(prefixText)}),
         };
 
-        const qaTypeaheadId = `qa-typeahead-${id}`;
-
         return (
             <div
                 className={classNames({
                     'cmds-typeahead--newtext': allowNewText,
                     'cmds-typeahead': true,
-                    qaTypeaheadId: true,
+                    [`qa-typeahead-${id}`]: true,
                 })}>
                 <label
                     className={classNames({
