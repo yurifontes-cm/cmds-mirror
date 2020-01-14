@@ -55,6 +55,8 @@ interface Props {
     prefixText?: string;
     /** Only allows to type from the dropdown options */
     usePreselectedOptions?: boolean;
+    /** Allows to add new text in the input field */
+    allowNewText?: boolean;
 }
 
 /**
@@ -69,7 +71,15 @@ class Typeahead extends PureComponent<Props> {
         };
     }
 
-    handleChange = (value: string, reason: {action: string}) => {
+    handleChange = (value) => {
+        this.setState({
+            ...this.state,
+            inputValue: value.label,
+        });
+        this.props.onChange(value);
+    };
+
+    handleInputChange = (value: string, reason: {action: string}) => {
         if (reason.action === 'set-value' || reason.action === 'input-blur' || reason.action === 'menu-close') {
             return;
         }
@@ -96,6 +106,7 @@ class Typeahead extends PureComponent<Props> {
             customFilter,
             isMulti = false,
             prefixText,
+            allowNewText,
         } = this.props;
 
         const filterOptions = customFilter
@@ -123,8 +134,15 @@ class Typeahead extends PureComponent<Props> {
             singleValue: (styles, {data}) => ({...styles, ...prefixTextStyles(prefixText)}),
         };
 
+        const qaTypeaheadId = `qa-typeahead-${id}`;
+
         return (
-            <div className={`cmds-typeahead qa-typeahead-${id}`}>
+            <div
+                className={classNames({
+                    'cmds-typeahead--newtext': allowNewText,
+                    'cmds-typeahead': true,
+                    qaTypeaheadId: true,
+                })}>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
@@ -142,7 +160,8 @@ class Typeahead extends PureComponent<Props> {
                         classNamePrefix="cmds-typeahead"
                         closeMenuOnSelect={true}
                         components={animatedComponents}
-                        onChange={onChange}
+                        // onChange={onChange}
+                        onChange={this.handleChange}
                         options={data}
                         isDisabled={isDisabled}
                         instanceId={id}
@@ -150,8 +169,8 @@ class Typeahead extends PureComponent<Props> {
                         placeholder={placeholder}
                         noOptionsMessage={() => hideNoOptions && null}
                         styles={prefixText && colourStyles}
-                        inputValue={this.state.inputValue}
-                        onInputChange={this.handleChange}
+                        inputValue={allowNewText && this.state.inputValue}
+                        onInputChange={allowNewText && this.handleInputChange}
                         onSelectResetsInput={false}
                         hideSelectedOptions={false}
                         {...filterOptions}
