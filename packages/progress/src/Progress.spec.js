@@ -64,6 +64,13 @@ describe('Progress', () => {
         expect(wrapper.find('.cmds-progress--green').length).toEqual(1);
     });
 
+    it('should render yellow color when specified', () => {
+        const wrapper = shallow(<Progress color="yellow" />);
+
+        expect(wrapper.find('.cmds-progress--line').length).toEqual(1);
+        expect(wrapper.find('.cmds-progress--yellow').length).toEqual(1);
+    });
+
     it('should have aria values and roles that reflect the progress bar', () => {
         const wrapper = shallow(<Progress />);
 

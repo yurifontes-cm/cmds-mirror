@@ -1,3 +1,6 @@
+#### 4.1.0 (15 Jan 2020)
+* Add: New `yellow` value to `color` prop.
+
 #### 4.0.0 (28 Oct 2018)
 
 * Change: remove className property
