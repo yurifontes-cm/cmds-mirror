@@ -30,19 +30,29 @@ const SearchVariables = () => {
         variableOpacity
     ].flat();
 
+    const normalizeString = str => str.toLowerCase().trim();
+
     const searchValues = (searchString) => {
         // i put in a string, and its the value
         // or I put in a value and its the id.
 
+        if (searchString === '') {
+            return [];
+        }
+
         const valuesMatching = allValues.filter((el) => {
-            return el.value.toLowerCase().includes(searchString.toLowerCase());
+
+            const {value, id} = el;
+
+
+            return normalizeString(value).includes(normalizeString(searchString)) || normalizeString(id).includes(normalizeString(searchString));
         });
 
-        const idsMatching = allValues.filter((el) => {
-            return el.value.toLowerCase().includes(searchString.toLowerCase());
-        });
+        // const idsMatching = allValues.filter((el) => {
+        //     return el.value.toLowerCase().includes(searchString.toLowerCase());
+        // });
 
-        const allMatching = valuesMatching.concat(idsMatching);
+        const allMatching = valuesMatching;
 
         return allMatching;
 
@@ -54,6 +64,7 @@ const SearchVariables = () => {
     const [inputValue, setInputValue] = useState('');
 
     const [outputValue, setOutputValue] = useState([]);
+
 
     return (
         <div className="c-content">
