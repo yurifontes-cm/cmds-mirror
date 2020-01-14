@@ -69,8 +69,7 @@ class Typeahead extends PureComponent<Props> {
         };
     }
 
-    handleChange = (value, reason) => {
-        console.log(value, reason);
+    handleChange = (value: string, reason: {action: string}) => {
         if (reason.action === 'set-value' || reason.action === 'input-blur' || reason.action === 'menu-close') {
             return;
         }
@@ -107,7 +106,7 @@ class Typeahead extends PureComponent<Props> {
 
         const formHint = <FormHint errorMessage={errorMessage} id={`${id}-hint`} isInvalid={isInvalid} />;
 
-        const prefixTextStyles = (prefix) => ({
+        const prefixTextStyles = (prefix: string) => ({
             alignItems: 'center',
             display: 'flex',
 
