@@ -90,6 +90,10 @@ class Typeahead extends PureComponent<Props> {
         });
     };
 
+    handleBlur = (e) => {
+        this.props.onChange({value: e.target.value});
+    };
+
     render() {
         const {
             connectRight,
@@ -131,7 +135,7 @@ class Typeahead extends PureComponent<Props> {
         const colourStyles = {
             input: (styles) => ({...styles, ...prefixTextStyles(prefixText)}),
             placeholder: (styles) => ({...styles, ...prefixTextStyles(prefixText)}),
-            singleValue: (styles, {data}) => ({...styles, ...prefixTextStyles(prefixText)}),
+            singleValue: (styles, {}) => ({...styles, ...prefixTextStyles(prefixText)}),
         };
 
         return (
@@ -170,6 +174,7 @@ class Typeahead extends PureComponent<Props> {
                         onInputChange={allowNewText && this.handleInputChange}
                         onSelectResetsInput={false}
                         hideSelectedOptions={false}
+                        onBlur={this.handleBlur}
                         {...filterOptions}
                     />
                     {connectRight}
