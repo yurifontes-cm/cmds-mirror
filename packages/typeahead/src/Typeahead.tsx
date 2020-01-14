@@ -160,7 +160,6 @@ class Typeahead extends PureComponent<Props> {
                         classNamePrefix="cmds-typeahead"
                         closeMenuOnSelect={true}
                         components={animatedComponents}
-                        // onChange={onChange}
                         onChange={this.handleChange}
                         options={data}
                         isDisabled={isDisabled}
