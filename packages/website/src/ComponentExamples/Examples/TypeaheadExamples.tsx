@@ -37,7 +37,7 @@ const TypeaheadExamples = () => (
                 placeholder="Select your name"
             />
             <Codeblock>
-{`<Typeahead
+                {`<Typeahead
     id="Default"
     label="Default typeahead"
     hideLabel={false}
@@ -55,10 +55,7 @@ const TypeaheadExamples = () => (
             <h3 className="doc-h3">With Button</h3>
             <Typeahead
                 connectRight={
-                    <Button
-                        id="save"
-                        onClick={() => {}}
-                    >
+                    <Button id="save" onClick={() => {}}>
                         Save
                     </Button>
                 }
@@ -76,7 +73,7 @@ const TypeaheadExamples = () => (
                 placeholder="Select your name"
             />
             <Codeblock>
-{`<Typeahead
+                {`<Typeahead
     connectRight={
         <Button
             id="save"
@@ -120,7 +117,7 @@ const TypeaheadExamples = () => (
                 placeholder="One of the seven colors of the rainbow"
             />
             <Codeblock>
-{`<Typeahead
+                {`<Typeahead
     id="Multi"
     label="Color of wallpaper"
     hideLabel={false}
@@ -157,7 +154,7 @@ const TypeaheadExamples = () => (
                 placeholder="Select your name"
             />
             <Codeblock>
-{`<Typeahead
+                {`<Typeahead
     id="Disabled"
     label="Name"
     hideLabel={false}
@@ -225,7 +222,7 @@ const TypeaheadExamples = () => (
                 placeholder="Select your favourite Beatles song"
             />
             <Codeblock>
-{`<Typeahead
+                {`<Typeahead
     id="Long"
     label="Long typeahead"
     hideLabel={true}
@@ -295,7 +292,7 @@ const TypeaheadExamples = () => (
                 placeholder="Choose a meal"
             />
             <Codeblock>
-{`<Typeahead
+                {`<Typeahead
     id="Error"
     label="Main meal"
     hideLabel={false}
@@ -338,7 +335,7 @@ const TypeaheadExamples = () => (
                 placeholder="Select your name"
             />
             <Codeblock>
-{`<Typeahead
+                {`<Typeahead
     label="Custom filter"
     id="Custom filter"
     onChange={(selected) => {
@@ -375,6 +372,23 @@ const TypeaheadExamples = () => (
     placeholder="Select an animal or land/water/air"
 />`}
             </Codeblock>
+
+            <h3 className="doc-h3">With prefix text and no options in the dropdown</h3>
+            <Typeahead
+                label="Default"
+                id="default"
+                onChange={(selected) => {
+                    console.log('you selected', selected);
+                }}
+                data={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                placeholder="Select your name"
+                prefixText="@"
+                hideNoOptions={true}
+            />
         </Spacing>
     </React.Fragment>
 );
