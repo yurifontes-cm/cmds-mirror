@@ -41,7 +41,7 @@ import {Templates} from '~layout/Templates';
 
 // foundation
 import {Color, ColorEnvelope} from '~foundation/Color';
-import {Variables} from '~foundation/Variables';
+import {Variables, SearchVariables} from '~foundation/Variables';
 import {Motion} from '~foundation/Motion';
 import {Typography} from '~foundation/Typography';
 import {TypographyLegacy} from '~foundation/TypographyLegacy';
@@ -93,9 +93,12 @@ const App = () => (
             <Route exact={true} path="/browse-components" render={() => <BrowseComponents docs={docs} />} />
             <Route exact={true} path="/" render={() => <HomeContent />} />
             <Route exact={true} path="/getting-started" render={() => <GettingStarted />} />
+            <Route exact={true} path="/status" render={() => <ComponentStatus />} />
             {/** End: Overview routes */}
 
             {/** Foundation routes  */}
+            <Route exact={true} path="/variables" render={() => <Variables />} />
+            <Route exact={true} path="/variables/search" render={() => <SearchVariables />} />
             <Route exact={true} path="/color" render={() => <Color />} />
             <Route exact={true} path="/color-envelope" render={() => <ColorEnvelope />} />
             <Route exact={true} path="/motion" render={() => <Motion />} />
@@ -104,8 +107,6 @@ const App = () => (
             {/** End: Foundation routes */}
 
             {/** Layout routes  */}
-            <Route exact={true} path="/variables" render={() => <Variables />} />
-            <Route exact={true} path="/status" render={() => <ComponentStatus />} />
             <Route exact={true} path="/visibility" render={() => <Visibility />} />
             <Route exact={true} path="/break-word" render={() => <BreakWord />} />
             <Route exact={true} path="/layering" render={() => <Layering />} />
