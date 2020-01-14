@@ -53,12 +53,34 @@ interface Props {
     isMulti?: boolean;
     /** Add prefix text in the input field */
     prefixText?: string;
+    /** Only allows to type from the dropdown options */
+    usePreselectedOptions?: boolean;
 }
 
 /**
  * A typeahead component that is used to filter a particular data set where multiple options can be selected.
  */
 class Typeahead extends PureComponent<Props> {
+    constructor(props: Props) {
+        super(props);
+
+        this.state = {
+            inputValue: '',
+        };
+    }
+
+    handleChange = (value, reason) => {
+        console.log(value, reason);
+        if (reason.action === 'set-value' || reason.action === 'input-blur' || reason.action === 'menu-close') {
+            return;
+        }
+
+        this.setState({
+            ...this.state,
+            inputValue: value,
+        });
+    };
+
     render() {
         const {
             connectRight,
@@ -129,6 +151,10 @@ class Typeahead extends PureComponent<Props> {
                         placeholder={placeholder}
                         noOptionsMessage={() => hideNoOptions && null}
                         styles={prefixText && colourStyles}
+                        inputValue={this.state.inputValue}
+                        onInputChange={this.handleChange}
+                        onSelectResetsInput={false}
+                        hideSelectedOptions={false}
                         {...filterOptions}
                     />
                     {connectRight}
