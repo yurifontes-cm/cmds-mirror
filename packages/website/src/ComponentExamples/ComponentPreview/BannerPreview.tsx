@@ -5,9 +5,9 @@ const BannerPreview = () => (
     <React.Fragment>
         <Banner
             appearance="info"
-            heading="Your card has been saved"
+            heading="Your engagement segments are being calculated"
         >
-            <p>Make sure you purchase a ticket for the lottery.</p>
+            <p>It can take up to 48 hours to set up your engagement segments for the first time, but it’s usually less.</p>
         </Banner>
     </React.Fragment>
 );

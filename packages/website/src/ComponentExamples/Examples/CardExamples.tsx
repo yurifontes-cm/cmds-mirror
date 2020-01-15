@@ -282,32 +282,33 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                                     onChange={this.toggleSelectable}
                                 />
                             </div>
+                            <Divider spacing="base" />
+                            <CardLayout isSelectable={isSelectable}>
+                                {cards.map((card: any, index: number) => {
+                                    return (
+                                        <Card
+                                            id={card.id}
+                                            title={card.title}
+                                            subtitle={`Last edited ${card.lastEdited}`}
+                                            actions={hasActions && card.actions}
+                                            thumbnailUrl={hasThumbnail ? card.thumbnailUrl : undefined}
+                                            href={card.href}
+                                            isLoading={isLoading}
+                                            isSelectable={isSelectable}
+                                            isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
+                                            isSelected={(isSelectable && selectedCards.includes(card.id)) ? true : false}
+                                            isActionsHidden={selectedCards.length > 0}
+                                            onSelect={() => this.onSelectChange(card.id)}
+                                            label={card.title}
+                                        >
+                                            {(hasDescription && card.description) && card.description}
+                                        </Card>
+                                    );
+                                })}
+                            </CardLayout>
                         </Spacing>
                     </Box>
                 </Spacing>
-                <CardLayout isSelectable={isSelectable}>
-                    {cards.map((card: any, index: number) => {
-                        return (
-                            <Card
-                                id={card.id}
-                                title={card.title}
-                                subtitle={`Last edited ${card.lastEdited}`}
-                                actions={hasActions && card.actions}
-                                thumbnailUrl={hasThumbnail ? card.thumbnailUrl : undefined}
-                                href={card.href}
-                                isLoading={isLoading}
-                                isSelectable={isSelectable}
-                                isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
-                                isSelected={(isSelectable && selectedCards.includes(card.id)) ? true : false}
-                                isActionsHidden={selectedCards.length > 0}
-                                onSelect={() => this.onSelectChange(card.id)}
-                                label={card.title}
-                            >
-                                {(hasDescription && card.description) && card.description}
-                            </Card>
-                        );
-                    })}
-                </CardLayout>
             </React.Fragment>
         );
     }
