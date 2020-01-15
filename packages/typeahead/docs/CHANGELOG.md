@@ -1,11 +1,4 @@
-## [6.1.1] - 2020-01-15
-
-### 🐛 Bug Fix
-
--   Return the value on onBlur event
--   Add the TypeScript
-
-## [6.1.0] - 2020-01-14
+## [6.1.0] - 2020-01-15
 
 ### 💅 Enhancement
 

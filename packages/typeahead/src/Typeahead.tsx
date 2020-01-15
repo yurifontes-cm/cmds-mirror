@@ -59,10 +59,14 @@ interface Props {
     allowNewText?: boolean;
 }
 
+interface State {
+    inputValue?: string;
+}
+
 /**
  * A typeahead component that is used to filter a particular data set where multiple options can be selected.
  */
-class Typeahead extends PureComponent<Props> {
+class Typeahead extends PureComponent<Props, State> {
     constructor(props: Props) {
         super(props);
 
@@ -90,7 +94,7 @@ class Typeahead extends PureComponent<Props> {
         });
     };
 
-    handleBlur = (e) => {
+    handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
         this.props.onChange({value: e.target.value});
     };
 
@@ -133,9 +137,9 @@ class Typeahead extends PureComponent<Props> {
         });
 
         const colourStyles = {
-            input: (styles) => ({...styles, ...prefixTextStyles(prefixText)}),
-            placeholder: (styles) => ({...styles, ...prefixTextStyles(prefixText)}),
-            singleValue: (styles, {}) => ({...styles, ...prefixTextStyles(prefixText)}),
+            input: (styles: any) => ({...styles, ...prefixTextStyles(prefixText as any)}),
+            placeholder: (styles: any) => ({...styles, ...prefixTextStyles(prefixText as any)}),
+            singleValue: (styles: any, {}) => ({...styles, ...prefixTextStyles(prefixText as any)}),
         };
 
         return (
@@ -162,19 +166,19 @@ class Typeahead extends PureComponent<Props> {
                         classNamePrefix="cmds-typeahead"
                         closeMenuOnSelect={true}
                         components={animatedComponents}
-                        onChange={this.handleChange}
+                        onChange={this.handleChange as any}
                         options={data}
                         isDisabled={isDisabled}
                         instanceId={id}
                         isMulti={isMulti}
                         placeholder={placeholder}
-                        noOptionsMessage={() => hideNoOptions && null}
-                        styles={prefixText && colourStyles}
-                        inputValue={allowNewText && this.state.inputValue}
-                        onInputChange={allowNewText && this.handleInputChange}
+                        noOptionsMessage={(inputObj) => (hideNoOptions ? null : '')}
+                        styles={prefixText && (colourStyles as any)}
+                        inputValue={allowNewText && (this.state.inputValue as any)}
+                        onInputChange={allowNewText && (this.handleInputChange as any)}
                         onSelectResetsInput={false}
                         hideSelectedOptions={false}
-                        onBlur={this.handleBlur}
+                        onBlur={this.handleBlur as any}
                         {...filterOptions}
                     />
                     {connectRight}
