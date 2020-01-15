@@ -10,7 +10,7 @@ const reversePercent = (percent: number): number => {
 interface Props {
     appearance: 'line' | 'line-top';
     children?: React.ReactNode | React.ReactNode[];
-    color: 'green';
+    color: 'green' | 'yellow';
     percent: number;
     stepMax: number;
     stepNow?: number;
@@ -30,7 +30,7 @@ class Progress extends PureComponent<Props> {
         /** Progress accepts children. */
         children: PropTypes.node,
         /** Adds a color to the progress bar */
-        color: PropTypes.oneOf(['green']),
+        color: PropTypes.oneOf(['green', 'yellow']),
         /** Update the percentage of the progress bar. It should be based on 100%. */
         percent: PropTypes.number.isRequired,
         /** Adds the max number of steps. */
@@ -58,6 +58,7 @@ class Progress extends PureComponent<Props> {
 
         const colorTypes = {
             green: 'green',
+            yellow: 'yellow',
         };
 
         const colorType = colorTypes[color];
