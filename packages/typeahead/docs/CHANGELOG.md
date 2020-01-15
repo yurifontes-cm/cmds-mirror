@@ -1,4 +1,10 @@
-## [6.1.0] - 2020-01-16
+## [6.1.1] - 2020-01-16
+
+### 🐛 Bug fix
+
+-   Fix the Typescript issues (temporarily for now with `any`)
+
+## [6.1.0] - 2020-01-15
 
 ### 💅 Enhancement
 
