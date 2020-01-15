@@ -3,7 +3,7 @@ import {variableColours} from './variableColours';
 import {variableAnimationEasing} from './variableAnimationEasing';
 import {variableAnimationTiming} from './variableAnimationTiming';
 import {variableFont} from './variableFont';
-import {variableFontSize} from './variableFontsize';
+import {variableFontSize} from './variableFontSize';
 import {variableFontWeight} from './variableFontWeight';
 import {variableLayering} from './variableLayering';
 import {variableLegacyFontSize} from './variableLegacyFontSize';
@@ -17,7 +17,7 @@ import {Input} from '@cmds/input';
 const SearchVariables = () => {
 
     const allValues = [
-        variableColours, 
+        variableColours,
         variableAnimationEasing,
         variableAnimationTiming,
         variableFont,
@@ -71,9 +71,9 @@ const SearchVariables = () => {
              <Input label="Search variables" type="text" id="variableSearch" value={inputValue} onChange={(event) => {
                  const {currentTarget} = event;
                  const {value} = currentTarget;
-            
+
                  setInputValue(value);
-                 
+
                  const valuesFound = searchValues(value);
 
                  setOutputValue(valuesFound);
