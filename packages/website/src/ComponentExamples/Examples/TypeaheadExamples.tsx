@@ -388,7 +388,26 @@ const TypeaheadExamples = () => (
                 placeholder="Select your name"
                 prefixText="@"
                 hideNoOptions={true}
+                allowNewText={true}
             />
+            <Codeblock>
+                {`<Typeahead
+    label="Default"
+    id="default"
+    onChange={(selected) => {
+        console.log('you selected', selected);
+    }}
+    data={[
+        {value: 'ryan', label: 'Ryan'},
+        {value: 'chris', label: 'Chris'},
+        {value: 'georgie', label: 'Georgie'},
+    ]}
+    placeholder="Select your name"
+    prefixText="@"
+    hideNoOptions={true}
+    allowNewText={true}
+/>`}
+            </Codeblock>
         </Spacing>
     </React.Fragment>
 );
