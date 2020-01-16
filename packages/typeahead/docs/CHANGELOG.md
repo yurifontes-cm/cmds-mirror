@@ -1,3 +1,9 @@
+## [6.1.3] - 2020-01-16
+
+### 🐛 Bug fix
+
+-   Fix publishing issue
+
 ## [6.1.2] - 2020-01-16
 
 ### 🐛 Bug fix
