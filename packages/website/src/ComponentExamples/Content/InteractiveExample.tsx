@@ -16,30 +16,65 @@ interface InteractiveExampleAttributes {
 }
 
 interface InteractiveExampleProps {
+    /**
+     * Unique identifier for the example – use the name of the component.
+     */
     id: string;
+    /**
+     * An object containing the component’s props and values.
+     */
     attributesData?: InteractiveExampleAttributes[] | object;
+    /**
+     * Sample code to be displayed in a Codeblock.
+     */
     code?: string;
+    /**
+     * An object containing default values for the component’s props.
+     */
+    defaultProps?: object;
+    /**
+     * Code for the component preview to be displayed.
+     */
+    component: React.ReactNode | React.ReactNode[];
 }
 
-interface InteractiveExampleState { // specific to Divider, extract all state from this file later
-    spacing: string;
+interface InteractiveExampleState {
+    componentProps: object;
 }
 
 class InteractiveExample extends Component<InteractiveExampleProps, InteractiveExampleState> {
     constructor(props) {
         super(props);
 
-        this.state = { // specific to Divider, extract all state from this file later
-            spacing: 'none'
+        const {defaultProps} = props;
+
+        this.state = {
+            componentProps: {
+                ...defaultProps,
+            }
         }
     }
 
-    toggleChoice = (stateKey: string) => () => {
+    // toggleChoice = (stateKey: string) => () => {
+    //     this.setState((currentState) => {
+    //         const currentValue = currentState[stateKey];
+
+    //         return {
+    //             [stateKey]: !currentValue,
+    //         }
+    //     });
+    // }
+
+    toggleComponentProp = (stateKey: string, stateValue: string) => () => {
         this.setState((currentState) => {
-            const currentValue = currentState[stateKey];
+            const {componentProps} = currentState;
+            const currentValue = componentProps[stateKey];
 
             return {
-                [stateKey]: !currentValue,
+                componentProps: {
+                    ...componentProps,
+                    [stateKey]: stateValue,
+                }
             }
         });
     }
@@ -49,12 +84,12 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
             children,
             id,
             attributesData,
-            component,
-            code
+            code,
+            component: ComponentPreview,
         } = this.props;
 
-        const { // specific to Divider, extract all state from this file later
-            spacing
+        const {
+            componentProps,
         } = this.state;
 
         return (
@@ -81,25 +116,14 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                                         const generateName = key.toLowerCase().replace(/\s+/g, '-');
                                                         const generateId = `${id}-${generateName}-${item.value}`;
                                                         const generateInputName = `interactive-${id}-${generateName}`;
-
                                                         return (
                                                             <Choice
-                                                                checked={this.state[generateName] === item.value}
+                                                                checked={componentProps[generateName] === item.value}
                                                                 type={item.type === 'choice' ? 'radio' : 'checkbox'}
                                                                 name={generateInputName}
                                                                 label={item.value}
                                                                 id={generateId}
-                                                                onChange={() => {
-                                                                    this.setState((currentState) => {
-                                                                        console.log('what is my current state 🌧 ', currentState);
-                                                                        console.log('what is my current key 🔑 ', currentState['spacing']);
-                                                                        console.log('my generated name 🔋', generateName)
-
-                                                                        return {
-                                                                            [generateName]: item.value
-                                                                        }
-                                                                    })
-                                                                }}
+                                                                onChange={this.toggleComponentProp(generateName, item.value)}
                                                             />
                                                         );
                                                     })}
@@ -112,9 +136,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                         <div className="doc-component-preview__label">
                                             <Lozenge>Preview</Lozenge>
                                         </div>
-                                        <div>A divider appears below this paragraph.</div>
-                                        <Divider spacing={spacing} />
-                                        <div>It is used to separate content.</div>
+                                       {ComponentPreview({componentProps})}
                                     </div>
                                 </Spacing>
                             </Box>
