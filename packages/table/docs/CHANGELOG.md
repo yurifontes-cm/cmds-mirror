@@ -1,3 +1,6 @@
+#### 7.8.0 (17 Jan 2019)
+* Add: Type for onSelect to allow for Chrome focus workaround
+
 #### 7.7.4 (8 Jan 2019)
 * Fix: Remove state from component to fix bug with persisting selected state. State to be entirely controlled by the parent app instead.
 
