@@ -24,7 +24,7 @@ interface TrProps {
     isSelectableVisible?: boolean;
     isSelected?: boolean;
     label?: string;
-    onSelect?: () => void;
+    onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
 }
 
 class Tr extends PureComponent<TrProps> {

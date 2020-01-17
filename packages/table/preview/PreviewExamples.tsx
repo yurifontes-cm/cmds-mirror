@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, SyntheticEvent} from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Banner} from '@cmds/banner';
 import {Table, Tr, Th, Td} from '../src';
@@ -2668,78 +2668,79 @@ interface DataItem {
 
 const selectableTableData = [
     {
-        id: "1",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Keep on Running",
-        lastEdited: "Just now",
+        id: '1',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Keep on Running',
+        lastEdited: 'Just now',
+
     },
     {
-        id: "2",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Down to the Sea",
-        lastEdited: "3 minutes ago",
+        id: '2',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Down to the Sea',
+        lastEdited: '3 minutes ago',
     },
     {
-        id: "3",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Mash Potato",
-        lastEdited: "1 hour ago",
+        id: '3',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Mash Potato',
+        lastEdited: '1 hour ago',
     },
     {
-        id: "4",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Beautiful Bad",
-        lastEdited: "2 hours ago",
+        id: '4',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Beautiful Bad',
+        lastEdited: '2 hours ago',
     },
     {
-        id: "5",
-        href: "https://cmds.campmon.com/",
-        campaignName: "I’ll Race You Home",
-        lastEdited: "1 day ago",
+        id: '5',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'I’ll Race You Home',
+        lastEdited: '1 day ago',
     },
     {
-        id: "6",
-        href: "https://cmds.campmon.com/",
-        campaignName: "She Knows",
-        lastEdited: "2 days ago",
+        id: '6',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'She Knows',
+        lastEdited: '2 days ago',
     },
     {
-        id: "7",
-        href: "https://cmds.campmon.com/",
-        campaignName: "Layby Eyes",
-        lastEdited: "2 days ago",
+        id: '7',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Layby Eyes',
+        lastEdited: '2 days ago',
     },
     {
-        id: "8",
-        href: "https://cmds.campmon.com/",
-        campaignName: "This Time Tomorrow",
-        lastEdited: "6 days ago",
-    }
+        id: '8',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'This Time Tomorrow',
+        lastEdited: '6 days ago',
+    },
 ];
 
 const tableActionsData = [
     {
-        id: "duplicate",
-        name: "Duplicate",
+        id: 'duplicate',
+        name: 'Duplicate',
         onClick: () => {
-            console.log("you clicked duplicate");
-        }
+            console.log('you clicked duplicate');
+        },
     },
     {
-        id: "design-spam-test",
-        name: "Run a design and spam test",
+        id: 'design-spam-test',
+        name: 'Run a design and spam test',
         onClick: () => {
-            console.log("you clicked run a design and spam test");
-        }
+            console.log('you clicked run a design and spam test');
+        },
     },
     {
-        id: "delete-campaign",
-        name: "Delete",
+        id: 'delete-campaign',
+        name: 'Delete',
         onClick: () => {
-            console.log("you clicked delete");
+            console.log('you clicked delete');
         },
         isDestructiveAction: true,
-    }
+    },
 ];
 
 class SelectableTable extends Component<SelectableTableProps, SelectableTableState> {
@@ -2758,7 +2759,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
         this.setState({
             selectedRows: isSelected
                 ? selectedRows.filter(id => id !== rowId)
-                : [rowId, ...selectedRows]
+                : [rowId, ...selectedRows],
         });
     }
 
@@ -2774,6 +2775,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
             this.deselectAll();
         } else {
             const allRows = tableData.map((item) => item.id);
+
             this.setState({selectedRows: allRows});
         }
     }
@@ -2820,7 +2822,21 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                         <tbody>
                             {selectableTableData.map((item, i) => (
                                 <Tr
-                                    onSelect={() => this.onSelectChange(item.id)}
+                                    onSelect={(event) => {
+
+                                        const isUnchecked = !(event as React.FormEvent<HTMLInputElement>).currentTarget.checked;
+
+                                        const isMouseEvent = (event as React.MouseEvent).nativeEvent.offsetX;
+
+                                        this.onSelectChange(item.id);
+                                        if (event && isMouseEvent && isUnchecked) {
+                                            const element = (document.activeElement as HTMLElement);
+
+                                            if (element) {
+                                                element.blur();
+                                            }
+                                        }
+                                    }}
                                     isSelectable={true}
                                     isSelectableVisible={selectedRows.length >= 1 ? true : undefined}
                                     isSelected={selectedRows.includes(item.id)}
