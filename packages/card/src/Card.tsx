@@ -30,7 +30,7 @@ interface CardProps {
     isSelectableVisible?: boolean;
     isSelected?: boolean;
     label?: string;
-    onSelect?: () => void;
+    onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     subtitle?: React.ReactNode | React.ReactNode[];
     thumbnailSlot?: React.ReactNode | React.ReactNode[];
     thumbnailUrl?: string;
