@@ -3,6 +3,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-white',
+        type: 'color',
         category: 'primary',
         groupName: 'Primary',
         value: '#fff',
@@ -11,6 +12,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-dark-grey',
+        type: 'color',
         value: '#5d5d65',
         category: 'primary',
         groupName: 'Primary',
@@ -19,6 +21,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-grey',
+        type: 'color',
         value: '#8a8b93',
         category: 'primary',
         groupName: 'Primary',
@@ -27,6 +30,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-medium-grey',
+        type: 'color',
         value: '#bebec2',
         category: 'primary',
         groupName: 'Primary',
@@ -35,6 +39,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-light-grey',
+        type: 'color',
         value: '#ececed',
         category: 'primary',
         groupName: 'Primary',
@@ -43,6 +48,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-black',
+        type: 'color',
         value: '#111324',
         category: 'primary',
         groupName: 'Primary',
@@ -51,6 +57,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-almost-black',
+        type: 'color',
         value: '#2a2941',
         category: 'primary',
         groupName: 'Primary',
@@ -59,6 +66,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-purple',
+        type: 'color',
         value: '#7856ff',
         category: 'primary',
         groupName: 'Primary',
@@ -67,6 +75,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-teal',
+        type: 'color',
         value: '#51cfdb',
         category: 'primary',
         groupName: 'Primary',
@@ -75,6 +84,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-blue',
+        type: 'color',
         value: '#65b9ff',
         category: 'primary',
         groupName: 'Primary',
@@ -83,6 +93,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-coral',
+        type: 'color',
         value: '#ff7055',
         category: 'primary',
         groupName: 'Primary',
@@ -93,6 +104,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-periwinkle',
+        type: 'color',
         value: '#5675dc',
         category: 'secondary',
         groupName: 'Secondary',
@@ -101,6 +113,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-aquamarine',
+        type: 'color',
         value: '#3cd7ab',
         category: 'secondary',
         groupName: 'Secondary',
@@ -117,6 +130,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-yellow',
+        type: 'color',
         value: '#dcbd56',
         category: 'secondary',
         groupName: 'Secondary',
@@ -133,6 +147,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-red',
+        type: 'color',
         value: '#d63838',
         category: 'secondary',
         groupName: 'Secondary',
@@ -143,6 +158,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-black',
+        type: 'color',
         value: '#000',
         groupName: 'Black',
         category: 'legacy',
@@ -153,6 +169,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-white',
+        type: 'color',
         value: '#fff',
         groupName: 'White',
         category: 'legacy',
@@ -163,6 +180,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-grey-50',
+        type: 'color',
         value: '#fafafb',
         groupName: 'Greys',
         category: 'legacy',
@@ -171,6 +189,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-grey-100',
+        type: 'color',
         value: '#f5f6f8',
         groupName: 'Greys',
         category: 'legacy',
@@ -180,6 +199,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-grey-200',
+        type: 'color',
         value: '#e9ebef',
         groupName: 'Greys',
         category: 'legacy',
@@ -189,6 +209,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-grey-300',
+        type: 'color',
         value: '#d2d7df',
         groupName: 'Greys',
         category: 'legacy',
@@ -197,6 +218,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-grey-400',
+        type: 'color',
         value: '#c7cdd6',
         groupName: 'Greys',
         category: 'legacy',
@@ -205,6 +227,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-grey-500',
+        type: 'color',
         value: '#bcc3ce',
         groupName: 'Greys',
         category: 'legacy',
@@ -214,6 +237,7 @@ export const variableColours = [
         aliasId: undefined,
         id: '$cmds-g-color-grey-600',
         value: '#a5afbe',
+        type: 'color',
         groupName: 'Greys',
         category: 'legacy',
         keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
@@ -221,6 +245,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-grey-700',
+        type: 'color',
         value: '#8e9aad',
         groupName: 'Greys',
         category: 'legacy',
@@ -229,6 +254,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-grey-800',
+        type: 'color',
         value: '#717a8a',
         groupName: 'Greys',
         category: 'legacy',
@@ -237,6 +263,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-grey-900',
+        type: 'color',
         value: '#434d5d',
         groupName: 'Greys',
         category: 'legacy',
@@ -247,6 +274,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-green-50',
+        type: 'color',
         value: '#f3fbf7',
         groupName: 'Greens',
         category: 'legacy',
@@ -255,6 +283,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-green-100',
+        type: 'color',
         value: '#bae8cf',
         groupName: 'Greens',
         category: 'legacy',
@@ -264,6 +293,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-green-200',
+        type: 'color',
         value: '#98ddb8',
         groupName: 'Greens',
         category: 'legacy',
@@ -272,6 +302,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-green-300',
+        type: 'color',
         value: '#76d1a1',
         groupName: 'Greens',
         category: 'legacy',
@@ -280,6 +311,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-green-400',
+        type: 'color',
         value: '#23c576',
         groupName: 'Greens',
         category: 'legacy',
@@ -288,6 +320,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-green-500',
+        type: 'color',
         value: '#1bb362',
         groupName: 'Greens',
         category: 'legacy',
@@ -296,6 +329,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-green-600',
+        type: 'color',
         value: '#14a553',
         groupName: 'Greens',
         category: 'legacy',
@@ -304,6 +338,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-green-700',
+        type: 'color',
         value: '#0e9843',
         groupName: 'Greens',
         category: 'legacy',
@@ -312,6 +347,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-green-800',
+        type: 'color',
         value: '#088a35',
         groupName: 'Greens',
         category: 'legacy',
@@ -320,6 +356,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-green-900',
+        type: 'color',
         value: '#016a19',
         groupName: 'Greens',
         category: 'legacy',
@@ -330,6 +367,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-blue-50',
+        type: 'color',
         value: '#eef5ff',
         groupName: 'Blues',
         category: 'legacy',
@@ -338,6 +376,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-blue-100',
+        type: 'color',
         value: '#cae1fc',
         groupName: 'Blues',
         category: 'legacy',
@@ -347,6 +386,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-blue-200',
+        type: 'color',
         value: '#b0d2fb',
         groupName: 'Blues',
         category: 'legacy',
@@ -355,6 +395,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-blue-300',
+        type: 'color',
         value: '#96c4fa',
         groupName: 'Blues',
         category: 'legacy',
@@ -363,6 +404,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-blue-400',
+        type: 'color',
         value: '#63b1f9',
         groupName: 'Blues',
         category: 'legacy',
@@ -371,6 +413,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-blue-500',
+        type: 'color',
         value: '#509cf6',
         groupName: 'Blues',
         category: 'legacy',
@@ -379,6 +422,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-blue-600',
+        type: 'color',
         value: '#428cf4',
         groupName: 'Blues',
         category: 'legacy',
@@ -387,6 +431,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-blue-700',
+        type: 'color',
         value: '#347df1',
         groupName: 'Blues',
         category: 'legacy',
@@ -395,6 +440,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-blue-800',
+        type: 'color',
         value: '#266ef0',
         groupName: 'Blues',
         category: 'legacy',
@@ -403,6 +449,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-blue-900',
+        type: 'color',
         value: '#104ce8',
         groupName: 'Blues',
         category: 'legacy',
@@ -412,6 +459,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-sky-blue-500',
+        type: 'color',
         value: '#19a9e5',
         groupName: 'Sky blues',
         category: 'legacy',
@@ -422,6 +470,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-red-50',
+        type: 'color',
         value: '#fef7f6',
         groupName: 'Reds',
         category: 'legacy',
@@ -430,6 +479,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-red-100',
+        type: 'color',
         value: '#f9cbc7',
         groupName: 'Reds',
         category: 'legacy',
@@ -439,6 +489,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-red-200',
+        type: 'color',
         value: '#f5b1ab',
         groupName: 'Reds',
         category: 'legacy',
@@ -447,6 +498,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-red-300',
+        type: 'color',
         value: '#f2988f',
         groupName: 'Reds',
         category: 'legacy',
@@ -455,6 +507,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-red-400',
+        type: 'color',
         value: '#f26d5c',
         groupName: 'Reds',
         category: 'legacy',
@@ -463,6 +516,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-red-500',
+        type: 'color',
         value: '#e85244',
         groupName: 'Reds',
         category: 'legacy',
@@ -471,6 +525,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-red-600',
+        type: 'color',
         value: '#e24437',
         groupName: 'Reds',
         category: 'legacy',
@@ -479,6 +534,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-red-700',
+        type: 'color',
         value: '#dd362a',
         groupName: 'Reds',
         category: 'legacy',
@@ -487,6 +543,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-red-800',
+        type: 'color',
         value: '#d8281e',
         groupName: 'Reds',
         category: 'legacy',
@@ -495,6 +552,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-red-900',
+        type: 'color',
         value: '#ad0201',
         groupName: 'Reds',
         category: 'legacy',
@@ -504,6 +562,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-orange-500',
+        type: 'color',
         value: '#fb911b',
         groupName: 'Oranges',
         category: 'legacy',

@@ -11,8 +11,16 @@ import {variableLegacyFontWeight} from './variableLegacyFontWeight';
 import {variableOpacity} from './variableOpacity';
 import {variableSpacing} from './variableSpacing';
 
+
+
+
+import {Table, Th} from '@cmds/table';
+import {Spacing} from '@cmds/spacing';
 import {Typeahead} from '@cmds/typeahead';
 import {Input} from '@cmds/input';
+import { VariableRow } from './VariableRow';
+import { VariableRowColor } from './VariableRowColor';
+import { VariableHeading } from './VariableHeading';
 
 const SearchVariables = () => {
 
@@ -63,7 +71,69 @@ const SearchVariables = () => {
 
     return (
         <div className="c-content">
-             <Input label="Search variables" type="text" id="variableSearch" value={inputValue} onChange={(event) => {
+            <Spacing topSize="small">
+                <Spacing childrenSize="base">
+                    <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
+                        <div className="cmds-grid__item">
+                            <h1 className="doc-h1">Variables</h1>
+                        </div>
+                    </div>
+                    <p className="doc-shortdesc">The following table contains all of the variables in CMDS along with their corresponding value.</p>
+                    <Input
+                        label="Search variables"
+                        type="text"
+                        id="variableSearch"
+                        value={inputValue}
+                        onChange={(event) => {
+                            const {currentTarget} = event;
+                            const {value} = currentTarget;
+
+                            setInputValue(value);
+
+                            const valuesFound = searchValues(value);
+
+                            setOutputValue(valuesFound);
+                        }} />
+
+                </Spacing>
+            </Spacing>
+            <div className="c-section">
+                <Spacing insideVerticalSize="large">
+                    <div className="c-props-table">
+                        <Table id="variables" hasBorderBottom={true}>
+                            <thead>
+                                <Th width="70%" textAlign="left">Variable</Th>
+                                <Th textAlign="left">Value</Th>
+                            </thead>
+                            <tbody>
+                                {outputValue.length > 0 && (
+                                    <React.Fragment>
+                                        {outputValue.map(({id, type, value, aliasId}) => {
+                                            return type === 'color' ? (<VariableRowColor key={id} variableId={id} value={value} />) :(
+                                                <VariableRow key={id} variableId={id} aliasId={aliasId} value={value} />
+                                            )
+                                        })}
+                                    </React.Fragment>
+                                )}
+                            </tbody>
+                        </Table>
+                    </div>
+                </Spacing>
+            </div>
+        </div>
+    )
+}
+
+export {SearchVariables};
+
+/**
+ * <div className="c-content">
+             <Input
+                label="Search variables"
+                type="text"
+                id="variableSearch"
+                value={inputValue}
+                onChange={(event) => {
                  const {currentTarget} = event;
                  const {value} = currentTarget;
 
@@ -75,11 +145,18 @@ const SearchVariables = () => {
              }} />
 
              <div>
-                 <h2>Output</h2>
+                <div className="c-section">
+                    <Spacing insideVerticalSize="large">
+                        <div className="c-props-table">
+                            <Table id="variables" hasBorderBottom={true}>
+                        </Table>
+                        </div>
+                    </Spacing>
+                </div>
                  {outputValue.length > 0 && (
                      <React.Fragment>
                          {outputValue.map(output => (
-                             <div>
+                             <div className="c-props-table__row">
                                  <span><strong>{output.id}</strong></span>
                                  {' '}<span>{output.value}</span>
                              </div>
@@ -88,7 +165,4 @@ const SearchVariables = () => {
                  )}
              </div>
         </div>
-    )
-}
-
-export {SearchVariables};
+ */
