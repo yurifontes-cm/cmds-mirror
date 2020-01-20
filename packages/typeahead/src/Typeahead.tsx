@@ -71,8 +71,15 @@ class Typeahead extends PureComponent<Props, State> {
         super(props);
 
         this.state = {
-            inputValue: '',
+            inputValue: props.defaultValue,
         };
+    }
+
+    componentDidUpdate() {
+        console.log(this.props.isInvalid);
+        if (this.props.isInvalid) {
+            this.setState({...this.state, inputValue: this.props.defaultValue});
+        }
     }
 
     handleChange = (value: {value: string; label: string}) => {
@@ -179,6 +186,7 @@ class Typeahead extends PureComponent<Props, State> {
                         onSelectResetsInput={false}
                         hideSelectedOptions={false}
                         onBlur={this.handleBlur as any}
+                        isClearable={true}
                         {...filterOptions}
                     />
                     {connectRight}

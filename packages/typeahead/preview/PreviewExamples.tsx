@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {Typeahead} from '../src/Typeahead';
 import {Button} from '@cmds/button';
 import {Input} from '@cmds/input';
@@ -60,24 +60,32 @@ const typeahead = () => (
     />
 );
 
-const prefixTextTypeahead = () => (
-    <Typeahead
-        label="Default"
-        id="default"
-        onChange={(selected) => {
-            console.log('you selected', selected);
-        }}
-        data={[
-            {value: 'ryan', label: 'Ryan'},
-            {value: 'chris', label: 'Chris'},
-            {value: 'georgie', label: 'Georgie'},
-        ]}
-        placeholder="Select your name"
-        prefixText="@"
-        hideNoOptions={true}
-        allowNewText={true}
-    />
-);
+const prefixTextTypeahead = () => {
+    const [value, setValue] = useState('initial value');
+    const [isInvalid, setIsInvalid] = useState(false);
+
+    return (
+        <Typeahead
+            label="Default"
+            id="default"
+            onChange={(selected) => {
+                console.log('you selected', selected);
+                setIsInvalid(selected.value === 'invalid' ? true : false);
+            }}
+            data={[
+                {value: 'ryan', label: 'Ryan'},
+                {value: 'chris', label: 'Chris'},
+                {value: 'georgie', label: 'Georgie'},
+            ]}
+            placeholder="Select your name"
+            prefixText="@"
+            hideNoOptions={true}
+            allowNewText={true}
+            defaultValue={value}
+            isInvalid={isInvalid}
+        />
+    );
+};
 
 const multiTypeahead = () => (
     <Typeahead
