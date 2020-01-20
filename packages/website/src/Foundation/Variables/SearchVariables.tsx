@@ -17,7 +17,7 @@ import {VariableRow} from './VariableRow';
 import {VariableRowColor} from './VariableRowColor';
 import {SearchIcon} from '@cmds/icon';
 import {Feedback} from '~components/Feedback';
-import copy from 'clipboard-copy';
+import {pluralize} from '@cm-utils/pluralize';
 
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
 
@@ -27,7 +27,6 @@ configure({
 
 /**
  * Feature additions:
- * click to copy variable/value
  * add in category information / icons
  */
 
@@ -105,7 +104,6 @@ const SearchVariables = () => {
 
     const outputLength = outputValue.length;
 
-
     return (
         <div className="c-content">
             <Spacing topSize="small">
@@ -120,30 +118,29 @@ const SearchVariables = () => {
                     </div>
                     <p className="doc-shortdesc">The following table contains all of the variables in CMDS along with their corresponding value.</p>
                     <HotKeys keyMap={keyMap} handlers={handlers}>
-                        
-                    <Input
-                        label="Search variables"
-                        type="text"
-                        id="variableSearch"
-                        value={inputValue}
-                        icon={<SearchIcon size="16" />}
-                        onChange={(event) => {
-                            const {currentTarget} = event;
-                            const {value} = currentTarget;
+                        <Input
+                            label="Search variables"
+                            type="text"
+                            id="variableSearch"
+                            value={inputValue}
+                            icon={<SearchIcon size="16" />}
+                            onChange={(event) => {
+                                const {currentTarget} = event;
+                                const {value} = currentTarget;
 
-                            setInputValue(value);
+                                setInputValue(value);
 
-                            const valuesFound = searchValues(value);
+                                const valuesFound = searchValues(value);
 
-                            setOutputValue(valuesFound);
-                        }} />
+                                setOutputValue(valuesFound);
+                            }} />
                     </HotKeys>
 
                 </Spacing>
                
             </Spacing>
             <Spacing topSize="small">
-                <p>{outputLength} variables found.</p>
+                <p>{outputLength} {pluralize('variable', outputLength)} found.</p>
             </Spacing>
            
             <div className="c-section">
