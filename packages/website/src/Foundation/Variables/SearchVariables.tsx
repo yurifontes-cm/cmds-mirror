@@ -25,7 +25,13 @@ import { VariableHeading } from './VariableHeading';
 const SearchVariables = () => {
 
     const allValues = [
-        variableColours,
+        variableColours.reduce((acc, curr) => {
+
+            // check if current id is in the existing objects
+            return acc.some(existing => {
+                return existing.id === curr.id;
+            }) ? acc : [...acc, curr];
+        }, []),
         variableAnimationEasing,
         variableAnimationTiming,
         variableFont,
