@@ -17,6 +17,7 @@ import {VariableRow} from './VariableRow';
 import {VariableRowColor} from './VariableRowColor';
 import {SearchIcon} from '@cmds/icon';
 import {Feedback} from '~components/Feedback';
+import copy from 'clipboard-copy';
 
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
 
@@ -26,7 +27,6 @@ configure({
 
 /**
  * Feature additions:
- * search keywords
  * click to copy variable/value
  * add in category information / icons
  */
@@ -70,7 +70,7 @@ const SearchVariables = () => {
 
             const {value, id, aliasId, keywords} = el;
 
-
+            // todo: optimize search so all of this organisation isn't done on every keypress
             return (
                 normalizeString(value).includes(normalizeString(searchString)) ||
                 normalizeString(id).includes(normalizeString(searchString)) ||
@@ -88,8 +88,6 @@ const SearchVariables = () => {
 
     }
 
-    // a list of label and value
-
     const [inputValue, setInputValue] = useState('');
 
     const [outputValue, setOutputValue] = useState([]);
@@ -104,6 +102,8 @@ const SearchVariables = () => {
             setInputValue('');
         }
     };
+
+    const outputLength = outputValue.length;
 
 
     return (
@@ -140,7 +140,12 @@ const SearchVariables = () => {
                     </HotKeys>
 
                 </Spacing>
+               
             </Spacing>
+            <Spacing topSize="small">
+                <p>{outputLength} variables found.</p>
+            </Spacing>
+           
             <div className="c-section">
                 <Spacing insideVerticalSize="large">
                     <div className="c-props-table">
