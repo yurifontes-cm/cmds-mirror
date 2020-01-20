@@ -12,12 +12,11 @@ import {variableOpacity} from './variableOpacity';
 import {variableSpacing} from './variableSpacing';
 import {Table, Th} from '@cmds/table';
 import {Spacing} from '@cmds/spacing';
-import {Typeahead} from '@cmds/typeahead';
 import {Input} from '@cmds/input';
 import {VariableRow} from './VariableRow';
 import {VariableRowColor} from './VariableRowColor';
-import {VariableHeading} from './VariableHeading';
 import {SearchIcon} from '@cmds/icon';
+import {Feedback} from '~components/Feedback';
 
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
 
@@ -109,6 +108,9 @@ const SearchVariables = () => {
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Variables</h1>
                         </div>
+                        <div className="cmds-grid__item cmds-grid--split">
+                            <Feedback componentName="Variables" />
+                        </div>
                     </div>
                     <p className="doc-shortdesc">The following table contains all of the variables in CMDS along with their corresponding value.</p>
                     <HotKeys keyMap={keyMap} handlers={handlers}>
@@ -136,7 +138,7 @@ const SearchVariables = () => {
             <div className="c-section">
                 <Spacing insideVerticalSize="large">
                     <div className="c-props-table">
-                        <Table id="variables" hasBorderBottom={true}>
+                        <Table id="variables" hasBorderBottom={true} style={{minHeight: '100vh'}}>
                             <thead>
                                 <Th width="70%" textAlign="left">Variable</Th>
                                 <Th textAlign="left">Value</Th>
