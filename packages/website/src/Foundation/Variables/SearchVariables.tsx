@@ -17,6 +17,8 @@ import {Input} from '@cmds/input';
 import {VariableRow} from './VariableRow';
 import {VariableRowColor} from './VariableRowColor';
 import {VariableHeading} from './VariableHeading';
+import {SearchIcon} from '@cmds/icon';
+
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
 
 configure({
@@ -110,11 +112,13 @@ const SearchVariables = () => {
                     </div>
                     <p className="doc-shortdesc">The following table contains all of the variables in CMDS along with their corresponding value.</p>
                     <HotKeys keyMap={keyMap} handlers={handlers}>
+                        
                     <Input
                         label="Search variables"
                         type="text"
                         id="variableSearch"
                         value={inputValue}
+                        icon={<SearchIcon size="16" />}
                         onChange={(event) => {
                             const {currentTarget} = event;
                             const {value} = currentTarget;
