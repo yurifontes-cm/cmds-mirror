@@ -1,123 +1,124 @@
 import React from 'react';
+import {InteractiveExample} from '../Content/InteractiveExample';
+
 import {Tabs, Tab} from '@cmds/tabs';
 import {Spacing} from '@cmds/spacing';
 import {Codeblock} from '@cmds/codeblock';
 
-const TabsExamples = () => (
-    <React.Fragment>
-        <Spacing insideVerticalSize="base">
-            <Spacing childrenSize="large">
-                <Tabs label="UI Services">
+interface ComponentProps {
+    [key: string]: any;
+}
+
+const TabsExamplePreview = ({componentProps}: ComponentProps) => {
+    const {supplementaryText, appearance} = componentProps;
+
+    return (
+        <React.Fragment>
+            {appearance === 'dark' ? (
+                <Tabs {...componentProps}>
                     <Tab
-                        id="ryan"
+                        id="preview-ryan"
                         title="Ryan Yu"
+                        supplementaryText={supplementaryText && '2017'}
                     >
                         Ryan likes basketball
                     </Tab>
                     <Tab
-                        id="chris"
+                        id="preview-chris"
                         title="Chris Wright"
+                        supplementaryText={supplementaryText && '2015'}
                     >
                         Chris likes avocado
                     </Tab>
                     <Tab
-                        id="georgie"
+                        id="preview-georgie"
                         title="Georgie Cooke"
+                        supplementaryText={supplementaryText && '2015'}
                     >
                         Georgie likes orange
                     </Tab>
                 </Tabs>
-                <Codeblock>
-{`<Tabs label="Label for tab group">
-    <Tab
-        id="tab-id-1"
-        title="Tab text"
-    >
-        Tab content
-    </Tab>
-    <Tab
-        id="tab-id-2"
-        title="Tab text"
-    >
-        Tab content
-    </Tab>
-    <Tab
-        id="tab-id-3"
-        title="Tab text"
-    >
-        Tab content
-    </Tab>
-</Tabs>`}
-                </Codeblock>
-                <h3 className="doc-h3">Tabs with supplementary text</h3>
-                <Tabs label="UI Services">
-                    <Tab id="ryan" supplementaryText="2017" title="Ryan Yu">
-                        Ryan likes basketball
-                    </Tab>
-                    <Tab id="chris" supplementaryText="2015" title="Chris Wright">
-                        Chris likes avocado
-                    </Tab>
-                    <Tab id="georgie" supplementaryText="2015" title="Georgie Cooke">
-                        Georgie likes orange
-                    </Tab>
-                </Tabs>
-                <Codeblock>
-{`<Tabs label="Label for tab group">
-    <Tab
-        id="tab-id-1"
-        supplementaryText="Supplementary text"
-        title="Tab text"
-    >
-        Tab content
-    </Tab>
-    <Tab
-        id="tab-id-2"
-        supplementaryText="Supplementary text"
-        title="Tab text"
-    >
-        Tab content
-    </Tab>
-    <Tab
-        id="tab-id-3"
-        supplementaryText="Supplementary text"
-        title="Tab text"
-    >
-        Tab content
-    </Tab>
-</Tabs>`}
-                </Codeblock>
-                <h3 className="doc-h3">Bright appearance</h3>
-                <Tabs appearance="bright" label="Design">
+            ) : (
+                <Tabs {...componentProps}>
                     <Tab
-                        id="krystalyn"
+                        id="preview-krystalyn"
                         title="Krystalyn De Mesa"
+                        supplementaryText={supplementaryText && '2016'}
                     >
                         Hi Krystalyn!
                     </Tab>
                     <Tab
-                        id="pat"
+                        id="preview-pat"
                         title="Pat Koong"
+                        supplementaryText={supplementaryText && '2016–2019'}
                     >
-                        Yo Pat!
+                        Bye Pat <span role="img">😢</span> Come back
                     </Tab>
                     <Tab
-                        id="dan"
+                        id="preview-dan"
                         title="Daniel Salom"
+                        supplementaryText={supplementaryText && '2016'}
                     >
                         Hello Dan!
                     </Tab>
                     <Tab
-                        id="elle"
+                        id="preview-elle"
                         title="Elle Hennessy"
+                        supplementaryText={supplementaryText && '2018'}
                     >
                         Hey Elle!
                     </Tab>
+                    <Tab
+                        id="preview-gemma"
+                        title="Gemma Wong"
+                        supplementaryText={supplementaryText && '2019'}
+                    >
+                        Howdy Gemma!
+                    </Tab>
                 </Tabs>
-                <Codeblock>
-{`<Tabs
-    appearance="bright"
-    label="Label for tab group"
->
+            )}
+        </React.Fragment>
+    );
+}
+
+const TabsExamples = () => (
+    <React.Fragment>
+        <InteractiveExample
+            id="tabs"
+            defaultProps={
+                {
+                    appearance: 'dark',
+                }
+            }
+            attributesData={
+                {
+                    'Appearance': [
+                        {
+                            type: 'choice',
+                            propName: 'appearance',
+                            value: 'dark',
+                            displayName: 'Dark',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'appearance',
+                            value: 'bright',
+                            displayName: 'Bright',
+                        },
+                    ],
+                    'Attributes': [
+                        {
+                            type: 'boolean',
+                            propName: 'supplementaryText',
+                            value: true,
+                            displayName: 'Supplementary text',
+                        },
+                    ]
+                }
+            }
+            component={(componentProps) => <TabsExamplePreview {...componentProps} />}
+            code={
+`<Tabs label="Label for tab group">
     <Tab
         id="tab-id-1"
         title="Tab text"
@@ -136,10 +137,9 @@ const TabsExamples = () => (
     >
         Tab content
     </Tab>
-</Tabs>`}
-                </Codeblock>
-            </Spacing>
-        </Spacing>
+</Tabs>`
+            }
+        />
     </React.Fragment>
 );
 
