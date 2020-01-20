@@ -56,9 +56,13 @@ const SearchVariables = () => {
 
         const valuesMatching = allValues.filter((el) => {
 
-            const {value, id} = el;
+            const {value, id, aliasId} = el;
 
-            return normalizeString(value).includes(normalizeString(searchString)) || normalizeString(id).includes(normalizeString(searchString));
+            return (
+                normalizeString(value).includes(normalizeString(searchString)) ||
+                normalizeString(id).includes(normalizeString(searchString)) ||
+                aliasId && normalizeString(aliasId).includes(normalizeString(searchString))
+            );
         });
 
         const allMatching = valuesMatching;
