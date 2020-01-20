@@ -27,7 +27,7 @@ const SearchVariables = () => {
         variableLegacyFontSize,
         variableLegacyFontWeight,
         variableSpacing,
-        variableOpacity
+        variableOpacity,
     ].flat();
 
     const normalizeString = str => str.toLowerCase().trim();
@@ -37,20 +37,15 @@ const SearchVariables = () => {
         // or I put in a value and its the id.
 
         if (searchString === '') {
-            return [];
+            return allValues;
         }
 
         const valuesMatching = allValues.filter((el) => {
 
             const {value, id} = el;
 
-
             return normalizeString(value).includes(normalizeString(searchString)) || normalizeString(id).includes(normalizeString(searchString));
         });
-
-        // const idsMatching = allValues.filter((el) => {
-        //     return el.value.toLowerCase().includes(searchString.toLowerCase());
-        // });
 
         const allMatching = valuesMatching;
 
