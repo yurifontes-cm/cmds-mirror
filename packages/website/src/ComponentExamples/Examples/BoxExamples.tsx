@@ -9,15 +9,11 @@ interface ComponentProps {
     [key: string]: any;
 }
 
-interface ComponentState {
-    isActive: boolean;
-}
-
 const BoxExamplePreview = ({componentProps}: ComponentProps) => {
 
     const [isActive, setActive] = useState(true);
 
-    const {onClose, isDisabled} = componentProps;
+    const {appearance, onClose} = componentProps;
 
     const onCloseFunction = onClose ? () => {
         setActive(!isActive);
@@ -32,11 +28,19 @@ const BoxExamplePreview = ({componentProps}: ComponentProps) => {
                         insideHorizontalSize="medium"
                         insideVerticalSize="medium"
                     >
-                        <h2 className="cmds-heading-sub-title">Send your first email</h2>
-                        <div>
-                            <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
-                        </div>
-                        <Button appearance="primary">Create campaign</Button>
+                        <h2 className="cmds-heading-sub-title">{appearance === 'dark' ? `Verify your email address sydney@campaignmonitor.com` : `Send your first email`}</h2>
+                        {appearance === 'dark' ? (
+                            <div>
+                                <p>To complete the sign-up process, click the link in the email we sent you.</p>
+                            </div>
+                        ) : (
+                            <React.Fragment>
+                                <div>
+                                    <p>Try our {appearance} drag-and-drop email builder, and send an email up to 5 people for free.</p>
+                                </div>
+                                <Button appearance="primary">Create campaign</Button>
+                            </React.Fragment>
+                        )}
                     </Spacing>
                 </Box>
                : <React.Fragment>
