@@ -60,7 +60,6 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
     toggleChoice = (stateKey: string) => () => {
         this.setState((currentState) => {
             const {componentProps} = currentState;
-
             const currentValue = componentProps[stateKey];
 
             return {
@@ -142,7 +141,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                                             return (
                                                                 <Choice
                                                                     disabled={item.isDisabled}
-                                                                    checked={componentProps[item.value]}
+                                                                    checked={componentProps[item.propName] === item.value}
                                                                     type="checkbox"
                                                                     name={generateInputName}
                                                                     label={item.displayName}
