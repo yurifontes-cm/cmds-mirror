@@ -10,23 +10,29 @@ import {variableLegacyFontSize} from './variableLegacyFontSize';
 import {variableLegacyFontWeight} from './variableLegacyFontWeight';
 import {variableOpacity} from './variableOpacity';
 import {variableSpacing} from './variableSpacing';
-
-
-
-
 import {Table, Th} from '@cmds/table';
 import {Spacing} from '@cmds/spacing';
 import {Typeahead} from '@cmds/typeahead';
 import {Input} from '@cmds/input';
-import { VariableRow } from './VariableRow';
-import { VariableRowColor } from './VariableRowColor';
-import { VariableHeading } from './VariableHeading';
+import {VariableRow} from './VariableRow';
+import {VariableRowColor} from './VariableRowColor';
+import {VariableHeading} from './VariableHeading';
+import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
+
+configure({
+    ignoreTags: [],
+});
+
+/**
+ * Feature additions:
+ * Escape should clear search
+ * Label should say 'filter variables
+ */
 
 const SearchVariables = () => {
 
     const allValues = [
         variableColours.reduce((acc, curr) => {
-
             // check if current id is in the existing objects
             return acc.some(existing => {
                 return existing.id === curr.id;
@@ -45,6 +51,10 @@ const SearchVariables = () => {
     ].flat();
 
     const normalizeString = str => str.toLowerCase().trim();
+
+    useEffect(() => {
+        setOutputValue(allValues);
+    }, []);
 
     const searchValues = (searchString) => {
         // i put in a string, and its the value
@@ -69,7 +79,6 @@ const SearchVariables = () => {
 
         return allMatching;
 
-
     }
 
     // a list of label and value
@@ -77,6 +86,17 @@ const SearchVariables = () => {
     const [inputValue, setInputValue] = useState('');
 
     const [outputValue, setOutputValue] = useState([]);
+
+    const keyMap = {
+        CANCEL: "escape",
+    };
+
+    const handlers = {
+        CANCEL: () => {
+            setOutputValue(allValues);
+            setInputValue('');
+        }
+    };
 
 
     return (
@@ -89,6 +109,7 @@ const SearchVariables = () => {
                         </div>
                     </div>
                     <p className="doc-shortdesc">The following table contains all of the variables in CMDS along with their corresponding value.</p>
+                    <HotKeys keyMap={keyMap} handlers={handlers}>
                     <Input
                         label="Search variables"
                         type="text"
@@ -104,6 +125,7 @@ const SearchVariables = () => {
 
                             setOutputValue(valuesFound);
                         }} />
+                    </HotKeys>
 
                 </Spacing>
             </Spacing>
