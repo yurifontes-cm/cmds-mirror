@@ -123,6 +123,7 @@ export const variableColours = [
         aliasId: undefined,
         id: '$cmds-g-color-green',
         value: '#a6dc56',
+        type: 'color',
         category: 'secondary',
         groupName: 'Secondary',
         keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
@@ -139,6 +140,7 @@ export const variableColours = [
     {
         aliasId: undefined,
         id: '$cmds-g-color-tangerine',
+        type: 'color',
         value: '#dc7e56',
         category: 'secondary',
         groupName: 'Secondary',
