@@ -27,7 +27,6 @@ configure({
 
 /**
  * Feature additions:
- * add in category information / icons
  */
 
 const SearchVariables = () => {
@@ -116,7 +115,9 @@ const SearchVariables = () => {
                             <Feedback componentName="Variables" />
                         </div>
                     </div>
-                    <p className="doc-shortdesc">The following table contains all of the variables in CMDS along with their corresponding value.</p>
+                    <p className="doc-shortdesc">
+                        The following table contains all of the variables in CMDS along with their corresponding value.
+                    </p>
                     <HotKeys keyMap={keyMap} handlers={handlers}>
                         <Input
                             label="Search variables"
@@ -133,31 +134,37 @@ const SearchVariables = () => {
                                 const valuesFound = searchValues(value);
 
                                 setOutputValue(valuesFound);
-                            }} />
+                            }}
+                        />
                     </HotKeys>
-
                 </Spacing>
-               
             </Spacing>
             <Spacing topSize="small">
-                <p>{outputLength} {pluralize('variable', outputLength)} found.</p>
+                <p>
+                    {outputLength} {pluralize('variable', outputLength)} found.
+                </p>
             </Spacing>
-           
+
             <div className="c-section">
                 <Spacing insideVerticalSize="large">
                     <div className="c-props-table">
                         <Table id="variables" density="compact" hasBorderBottom={true} style={{minHeight: '100vh'}}>
                             <thead>
-                                <Th width="70%" textAlign="left">Variable</Th>
-                                <Th textAlign="left">Value</Th>
+                                <Th width="40%" textAlign="left">
+                                    Variable
+                                </Th>
+                                <Th textAlign="left" width="40%">Value</Th>
+                                <Th textAlign="left" width="20%">Type</Th>
                             </thead>
                             <tbody>
                                 {outputValue.length > 0 && (
                                     <React.Fragment>
                                         {outputValue.map(({id, type, value, aliasId}) => {
-                                            return type === 'color' ? (<VariableRowColor key={id} variableId={id} value={value} />) :(
-                                                <VariableRow key={id} variableId={id} aliasId={aliasId} value={value} />
-                                            )
+                                            return type === 'color' ? (
+                                                <VariableRowColor type={type} key={id} variableId={id} value={value} />
+                                            ) : (
+                                                <VariableRow type={type} key={id} variableId={id} aliasId={aliasId} value={value} />
+                                            );
                                         })}
                                     </React.Fragment>
                                 )}
@@ -167,7 +174,7 @@ const SearchVariables = () => {
                 </Spacing>
             </div>
         </div>
-    )
+    );
 }
 
 export {SearchVariables};

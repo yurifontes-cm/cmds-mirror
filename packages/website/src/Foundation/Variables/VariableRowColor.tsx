@@ -3,7 +3,7 @@ import {Td} from '@cmds/table';
 import copy from 'clipboard-copy';
 
 
-const VariableRowColor = ({variableId, value}) => {
+const VariableRowColor = ({variableId, value, type}) => {
 
     const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
 
@@ -28,6 +28,9 @@ const VariableRowColor = ({variableId, value}) => {
                     <div className="cmds-grid__item">
                         <button onClick={copyCode}>{value}</button></div>
                 </div>
+            </Td>
+            <Td>
+                {type}
             </Td>
         </tr>
     );

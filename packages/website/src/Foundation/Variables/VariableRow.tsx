@@ -2,7 +2,7 @@ import React, {useRef} from 'react';
 import {Td} from '@cmds/table';
 import copy from 'clipboard-copy';
 
-const VariableRow = ({variableId, aliasId, value}) => {
+const VariableRow = ({variableId, aliasId, value, type}) => {
 
     const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
 
@@ -17,22 +17,28 @@ const VariableRow = ({variableId, aliasId, value}) => {
     return (
         <tr>
             <th scope="row" className="c-props-table__row-heading">
-                {aliasId ? 
-                <p>
-                <button onClick={copyCode}>
-                    <code>{variableId}</code>
-                </button><br />
+                {aliasId ? (
+                    <p>
                         <button onClick={copyCode}>
-                    <code>{aliasId}</code>
-                </button>
-                    </p> : <button onClick={copyCode}>
+                            <code>{variableId}</code>
+                        </button>
+                        <br />
+                        <button onClick={copyCode}>
+                            <code>{aliasId}</code>
+                        </button>
+                    </p>
+                ) : (
+                    <button onClick={copyCode}>
                         <code>{variableId}</code>
-                        </button>}
-                
+                    </button>
+                )}
             </th>
-            <Td><button onClick={copyCode}>{value}</button></Td>
+            <Td>
+                <button onClick={copyCode}>{value}</button>
+            </Td>
+            <Td>{type}</Td>
         </tr>
-    )
+    );
 }
 
 export {VariableRow};
