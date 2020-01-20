@@ -26,8 +26,9 @@ configure({
 
 /**
  * Feature additions:
- * Escape should clear search
- * Label should say 'filter variables
+ * search keywords
+ * click to copy variable/value
+ * add in category information / icons
  */
 
 const SearchVariables = () => {
@@ -67,12 +68,17 @@ const SearchVariables = () => {
 
         const valuesMatching = allValues.filter((el) => {
 
-            const {value, id, aliasId} = el;
+            const {value, id, aliasId, keywords} = el;
+
 
             return (
                 normalizeString(value).includes(normalizeString(searchString)) ||
                 normalizeString(id).includes(normalizeString(searchString)) ||
-                aliasId && normalizeString(aliasId).includes(normalizeString(searchString))
+                aliasId && normalizeString(aliasId).includes(normalizeString(searchString)) ||
+                keywords && keywords.some(keyword => {
+
+                    return keyword.includes(searchString) || searchString.includes(keyword);
+                })
             );
         });
 
