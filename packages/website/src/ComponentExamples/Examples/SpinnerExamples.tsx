@@ -1,61 +1,75 @@
-import React, {PureComponent} from 'react';
-import {Button} from '@cmds/button';
+import React from 'react';
+import {InteractiveExample} from '../Content/InteractiveExample';
 import {Spinner} from '@cmds/spinner';
-import {Spacing} from '@cmds/spacing';
-import {Codeblock} from '@cmds/codeblock';
 
-class SpinnerExamples extends PureComponent {
-    constructor() {
-        super();
-        this.state = {
-            isActive: true,
-        };
-    }
+interface ComponentProps {
+    [key: string]: any;
+}
 
-    toggleSpinner = () => {
-        this.setState(state => ({isActive: !state.isActive}));
-    };
+const SpinnerExamplePreview = ({componentProps}: ComponentProps) => {
+    const {size} = componentProps;
 
-    render() {
-        return (
-            <React.Fragment>
-                <Spacing childrenSize="large">
-                    <div className="cmds-grid">
-                        <div className="cmds-grid-3">
-                            <div style={{minHeight: '5rem'}}>
-                                <Spinner />
-                            </div>
-                            <p className="doc-small-text">Small size (default)</p>
-                        </div>
-                        <div className="cmds-grid-3">
-                            <div style={{minHeight: '5rem'}}>
-                                <Spinner size="large" />
-                            </div>
-                            <p className="doc-small-text">Large size</p>
-                        </div>
-                    </div>
-                    <div>
-                        <Spacing outsideSize="small">
-                            <div style={{backgroundColor: '#cae1fc', height: '20rem', width: '100%', position: 'relative'}}>
-                                <Spinner size="full" />
-                            </div>
-                        </Spacing>
-                        <p className="doc-small-text">Full size (apply height, width and positioning to parent)</p>
-                    </div>
-                    <Codeblock>
-{`<Spinner />
+    return (
+        <React.Fragment>
+            {size === 'full' ? (
+                <div style={{height: '30rem', width: '100%', position: 'relative'}}>
+                    <Spinner {...componentProps} />
+                </div>
+            ) : (
+                <Spinner {...componentProps} />
+            )}
+        </React.Fragment>
+    );
+}
+
+const SpinnerExamples = () => {
+    return (
+        <React.Fragment>
+            <InteractiveExample
+                id="spinner"
+                defaultProps={
+                    {
+                        size: 'small',
+                    }
+                }
+                attributesData={
+                    {
+                        'Size': [
+                            {
+                                type: 'choice',
+                                propName: 'size',
+                                value: 'small',
+                                displayName: 'Small',
+                            },
+                            {
+                                type: 'choice',
+                                propName: 'size',
+                                value: 'large',
+                                displayName: 'Large',
+                            },
+                            {
+                                type: 'choice',
+                                propName: 'size',
+                                value: 'full',
+                                displayName: 'Full',
+                            },
+                        ]
+                    }
+                }
+                component={(componentProps) => <SpinnerExamplePreview {...componentProps} />}
+                code={
+`<Spinner />
 
 <Spinner size="large" />
 
-/** Use a CSS class; inline style only for this example */
-<div style={{backgroundColor: '#cae1fc', height: '20rem', width: '100%', position: 'relative'}}>
+/** Use a CSS class; inline style and background for demonstration only */
+<div style={{backgroundColor: '#cae1fc', height: '30rem', width: '100%', position: 'relative'}}>
     <Spinner size="full" />
-</div>`}
-                    </Codeblock>
-                </Spacing>
-            </React.Fragment>
-        );
-    }
+</div>`
+                }
+            />
+        </React.Fragment>
+    );
 }
 
 export {SpinnerExamples};
