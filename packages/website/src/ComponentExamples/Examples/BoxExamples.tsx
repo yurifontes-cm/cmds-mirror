@@ -1,108 +1,99 @@
-import React, {PureComponent} from 'react';
+import React, {useState, useEffect} from 'react';
+import {InteractiveExample} from '../Content/InteractiveExample';
 import {Box} from '@cmds/box';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Codeblock} from '@cmds/codeblock';
 
-class BoxWrapper extends PureComponent {
-    constructor(props) {
-        super(props);
-        this.state = {
-            isActive: true,
-        };
-    }
+interface ComponentProps {
+    [key: string]: any;
+}
 
-    onClose = () => {
-        this.setState((state, props) => ({isActive: !state.isActive}));
-    };
+interface ComponentState {
+    isActive: boolean;
+}
 
-    render() {
-        const {children: render} = this.props;
+const BoxExamplePreview = ({componentProps}: ComponentProps) => {
 
-        return render({
-            isActive: this.state.isActive,
-            onClose: this.onClose
-        });
-    }
+    const [isActive, setActive] = useState(true);
+
+    const {onClose, isDisabled} = componentProps;
+
+    const onCloseFunction = onClose ? () => {
+        setActive(!isActive);
+    } : undefined;
+
+    return (
+        <React.Fragment>
+            {isActive ?
+                <Box {...componentProps} onClose={onCloseFunction}>
+                    <Spacing
+                        childrenSize="base"
+                        insideHorizontalSize="medium"
+                        insideVerticalSize="medium"
+                    >
+                        <h2 className="cmds-heading-sub-title">Send your first email</h2>
+                        <div>
+                            <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+                        </div>
+                        <Button appearance="primary">Create campaign</Button>
+                    </Spacing>
+                </Box>
+               : <React.Fragment>
+                    <Button
+                        appearance="secondary"
+                        size="small"
+                        onClick={() => {
+                            setActive(!isActive);
+                        }}
+                    >
+                        Reset example
+                    </Button>
+                </React.Fragment>
+            }
+        </React.Fragment>
+    );
 }
 
 const BoxExamples = () => (
     <React.Fragment>
-        <Spacing insideVerticalSize="small">
-            <Spacing childrenSize="small">
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="small">
-                            <Box>
-                                <Spacing
-                                    childrenSize="base"
-                                    insideHorizontalSize="medium"
-                                    insideVerticalSize="medium"
-                                >
-                                    <h2 className="cmds-heading-sub-title">Verify your email address sydney@campaignmonitor.com</h2>
-                                    <p>To complete the sign-up process, click the link in the email we sent you.</p>
-                                </Spacing>
-                            </Box>
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Light (default)</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="small">
-                            <Box appearance="dark">
-                                <Spacing
-                                    childrenSize="base"
-                                    insideHorizontalSize="medium"
-                                    insideVerticalSize="medium"
-                                >
-                                    <h2 className="cmds-heading-sub-title">Send your first email</h2>
-                                    <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
-                                    <Button appearance="primary">Create campaign</Button>
-                                </Spacing>
-                            </Box>
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Dark</p>
-                        </Spacing>
-                    </div>
-                </div>
-                <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
-                    <div className="cmds-grid-12 cmds-grid__item">
-                        <Spacing childrenSize="small">
-                            <BoxWrapper>
-                                {({isActive, onClose}) => (
-                                    <div>
-                                        {isActive && (
-                                            <Box onClose={onClose}>
-                                                <Spacing
-                                                    childrenSize="base"
-                                                    insideHorizontalSize="medium"
-                                                    insideVerticalSize="medium"
-                                                >
-                                                    <h2 className="cmds-heading-sub-title">Verify your email address sydney@campaignmonitor.com</h2>
-                                                    <p>To complete the sign-up process, click the link in the email we sent you.</p>
-                                                </Spacing>
-                                            </Box>
-                                        )}
-                                    </div>
-                                )}
-                            </BoxWrapper>
-                            <p className="doc-small-text" style={{textAlign: 'center'}}>Dismissible</p>
-                        </Spacing>
-                    </div>
-                </div>
-            <Codeblock>
-{`<Box>
-    <Spacing
-        childrenSize="base"
-        insideHorizontalSize="medium"
-        insideVerticalSize="medium"
-    >
-        <h2 className="cmds-heading-sub-title">Verify your email address sydney@campaignmonitor.com</h2>
-        <p>To complete the sign-up process, click the link in the email we sent you.</p>
-    </Spacing>
-</Box>
-
-<Box appearance="dark">
+        <InteractiveExample
+            id="box"
+            defaultProps={
+                {
+                    appearance: 'light',
+                    onClose: false,
+                }
+            }
+            attributesData={
+                {
+                    'Appearance': [
+                        {
+                            type: 'choice',
+                            propName: 'appearance',
+                            value: 'light',
+                            displayName: 'Light',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'appearance',
+                            value: 'dark',
+                            displayName: 'Dark',
+                        },
+                    ],
+                    'Attributes': [
+                        {
+                            type: 'boolean',
+                            propName: 'onClose',
+                            value: true,
+                            displayName: 'Dismissible',
+                        }
+                    ]
+                }
+            }
+            component={(componentProps) => <BoxExamplePreview {...componentProps} />}
+            code={
+`<Box appearance="dark">
     <Spacing
         childrenSize="base"
         insideHorizontalSize="medium"
@@ -114,6 +105,7 @@ const BoxExamples = () => (
     </Spacing>
 </Box>
 
+// Create your own wrapper to control state
 <BoxWrapper>
     {({isActive, onClose}) => (
         <div>
@@ -131,10 +123,9 @@ const BoxExamples = () => (
             )}
         </div>
     )}
-</BoxWrapper>`}
-                </Codeblock>
-            </Spacing>
-        </Spacing>
+</BoxWrapper>`
+            }
+        />
     </React.Fragment>
 );
 

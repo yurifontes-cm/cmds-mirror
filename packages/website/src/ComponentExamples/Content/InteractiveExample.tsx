@@ -12,7 +12,9 @@ import {InteractiveExamplePreview} from './InteractiveExamplePreview';
 
 interface InteractiveExampleAttributes {
     type: 'choice' | 'boolean';
+    propName: string;
     value: string;
+    displayName: string;
 }
 
 interface InteractiveExampleProps {
@@ -51,19 +53,26 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
         this.state = {
             componentProps: {
                 ...defaultProps,
-            }
+            },
         }
     }
 
-    // toggleChoice = (stateKey: string) => () => {
-    //     this.setState((currentState) => {
-    //         const currentValue = currentState[stateKey];
+    toggleChoice = (stateKey: string) => () => {
+        this.setState((currentState) => {
+            const {componentProps} = currentState;
 
-    //         return {
-    //             [stateKey]: !currentValue,
-    //         }
-    //     });
-    // }
+            const currentValue = componentProps[stateKey];
+
+            return {
+                ...currentState,
+
+                componentProps: {
+                    ...componentProps,
+                    [stateKey]: !currentValue,
+                },
+            }
+        });
+    }
 
     toggleComponentProp = (stateKey: string, stateValue: string) => () => {
         this.setState((currentState) => {
@@ -105,27 +114,43 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                     <div className="cmds-grid cmds-grid--gutter-h-5x-large">
                                         {Object.keys(attributesData).map((key, index) => {
                                             const attributeObject = attributesData[key];
-                                            const generateKey = key.charAt(0).toUpperCase() + key.slice(1);
 
                                             return (
                                                 <div className="cmds-grid__item cmds-grid-2">
                                                     <Spacing outsideSize="small">
-                                                        <h4 className="cmds-font-size--base">{generateKey}</h4>
+                                                        <h4 className="cmds-font-size--base">{key}</h4>
                                                     </Spacing>
                                                     {attributeObject.map((item) => {
                                                         const generateName = key.toLowerCase().replace(/\s+/g, '-');
                                                         const generateId = `${id}-${generateName}-${item.value}`;
                                                         const generateInputName = `interactive-${id}-${generateName}`;
-                                                        return (
-                                                            <Choice
-                                                                checked={componentProps[generateName] === item.value}
-                                                                type={item.type === 'choice' ? 'radio' : 'checkbox'}
-                                                                name={generateInputName}
-                                                                label={item.value}
-                                                                id={generateId}
-                                                                onChange={this.toggleComponentProp(generateName, item.value)}
-                                                            />
-                                                        );
+
+                                                        if (item.type === 'choice') {
+                                                            return (
+                                                                <Choice
+                                                                    checked={componentProps[item.propName] === item.value}
+                                                                    type="radio"
+                                                                    name={generateInputName}
+                                                                    label={item.displayName}
+                                                                    id={generateId}
+                                                                    onChange={this.toggleComponentProp(item.propName, item.value)}
+                                                                />
+                                                            );
+                                                        }
+
+                                                        if (item.type === 'boolean') {
+                                                            return (
+                                                                <Choice
+                                                                    disabled={item.isDisabled}
+                                                                    checked={componentProps[item.value]}
+                                                                    type="checkbox"
+                                                                    name={generateInputName}
+                                                                    label={item.displayName}
+                                                                    id={generateId}
+                                                                    onChange={this.toggleChoice(item.propName)}
+                                                                />
+                                                            );
+                                                        }
                                                     })}
                                                 </div>
                                             );
