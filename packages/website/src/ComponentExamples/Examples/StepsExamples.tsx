@@ -31,10 +31,7 @@ const StepsExamples = () => (
                 </Tabs>
             </Steps>
             <Steps step={3} status="inactive" title="Confirmation" />
-            <Steps step={4} status="inactive">
-                <p>It has no title</p>
-            </Steps>
-            <Steps step={5} status="inactive" title="I am a title">
+            <Steps step={4} status="inactive" title="I am a title">
                 <p>
                     Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
                     Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi leo risus, porta ac
@@ -67,10 +64,7 @@ const StepsExamples = () => (
     </Tabs>
 </Steps>
 <Steps step={3} status="inactive" title="Confirmation" />
-<Steps step={4} status="inactive">
-    <p>It has no title</p>
-</Steps>
-<Steps step={5} status="inactive" title="I am a title">
+<Steps step={4} status="inactive" title="I am a title">
     <p>
         Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
         Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi leo risus, porta ac
