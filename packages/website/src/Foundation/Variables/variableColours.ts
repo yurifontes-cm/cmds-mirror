@@ -568,6 +568,6 @@ export const variableColours = [
         value: '#fb911b',
         groupName: 'Oranges',
         category: 'legacy',
-        keywords: ['colour', 'color', 'colors', 'colours', 'legacy', 'orange', 'oranges'],
+        keywords: ['colors', 'colours', 'legacy', 'orange', 'oranges'],
     },
 ];
