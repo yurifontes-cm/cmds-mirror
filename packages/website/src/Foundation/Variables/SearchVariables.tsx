@@ -146,7 +146,7 @@ const SearchVariables = () => {
             <div className="c-section">
                 <Spacing insideVerticalSize="large">
                     <div className="c-props-table">
-                        <Table id="variables" hasBorderBottom={true} style={{minHeight: '100vh'}}>
+                        <Table id="variables" density="compact" hasBorderBottom={true} style={{minHeight: '100vh'}}>
                             <thead>
                                 <Th width="70%" textAlign="left">Variable</Th>
                                 <Th textAlign="left">Value</Th>
