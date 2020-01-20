@@ -25,38 +25,54 @@ const DividerExamples = () => (
             }
             attributesData={
                 {
-                    'spacing': [
+                    'Spacing': [
                         {
                             type: 'choice',
+                            propName: 'spacing',
                             value: 'none',
+                            displayName: 'None',
                         },
                         {
                             type: 'choice',
+                            propName: 'spacing',
                             value: 'tiny',
+                            displayName: 'Tiny',
                         },
                         {
                             type: 'choice',
+                            propName: 'spacing',
                             value: 'small',
+                            displayName: 'Small',
                         },
                         {
                             type: 'choice',
+                            propName: 'spacing',
                             value: 'base',
+                            displayName: 'Base',
                         },
                         {
                             type: 'choice',
+                            propName: 'spacing',
                             value: 'medium',
+                            displayName: 'Medium',
                         },
                         {
                             type: 'choice',
+                            propName: 'spacing',
                             value: 'large',
+                            displayName: 'Large',
                         },
                         {
                             type: 'choice',
+                            propName: 'spacing',
                             value: 'x-large',
+                            displayName: 'X-Large',
                         },
                         {
                             type: 'choice',
+                            propName: 'spacing',
                             value: 'xx-large',
+                            displayName: 'XX-Large',
                         },
                     ],
                 }
