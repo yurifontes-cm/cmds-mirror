@@ -121,15 +121,16 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                                     </Spacing>
                                                     {attributeObject.map((item) => {
                                                         const generateName = key.toLowerCase().replace(/\s+/g, '-');
-                                                        const generateId = `${id}-${generateName}-${item.value}`;
-                                                        const generateInputName = `interactive-${id}-${generateName}`;
+                                                        const generateDisplayName = item.displayName.toLowerCase();
+                                                        const generateId = `${id}-${generateName}-${generateDisplayName}`;
+                                                        const generateGroupName = `interactive-${id}-${item.propName}`;
 
                                                         if (item.type === 'choice') {
                                                             return (
                                                                 <Choice
                                                                     checked={componentProps[item.propName] === item.value}
                                                                     type="radio"
-                                                                    name={generateInputName}
+                                                                    name={generateGroupName}
                                                                     label={item.displayName}
                                                                     id={generateId}
                                                                     onChange={this.toggleComponentProp(item.propName, item.value)}
@@ -140,10 +141,10 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                                         if (item.type === 'boolean') {
                                                             return (
                                                                 <Choice
-                                                                    disabled={item.isDisabled}
-                                                                    checked={componentProps[item.propName] === item.value}
+                                                                    // disabled={item.isDisabled}
+                                                                    checked={componentProps[item.propName] === true}
                                                                     type="checkbox"
-                                                                    name={generateInputName}
+                                                                    name={generateGroupName}
                                                                     label={item.displayName}
                                                                     id={generateId}
                                                                     onChange={this.toggleChoice(item.propName)}
