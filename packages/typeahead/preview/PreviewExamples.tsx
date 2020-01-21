@@ -60,32 +60,24 @@ const typeahead = () => (
     />
 );
 
-const prefixTextTypeahead = () => {
-    const [value, setValue] = useState('initial value');
-    const [isInvalid, setIsInvalid] = useState(false);
-
-    return (
-        <Typeahead
-            label="Default"
-            id="default"
-            onChange={(selected) => {
-                console.log('you selected', selected);
-                setIsInvalid(selected.value === 'invalid' ? true : false);
-            }}
-            data={[
-                {value: 'ryan', label: 'Ryan'},
-                {value: 'chris', label: 'Chris'},
-                {value: 'georgie', label: 'Georgie'},
-            ]}
-            placeholder="Select your name"
-            prefixText="@"
-            hideNoOptions={true}
-            allowNewText={true}
-            defaultValue={value}
-            isInvalid={isInvalid}
-        />
-    );
-};
+const prefixTextTypeahead = () => (
+    <Typeahead
+        label="Default"
+        id="default"
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        data={[
+            {value: 'ryan', label: 'Ryan'},
+            {value: 'chris', label: 'Chris'},
+            {value: 'georgie', label: 'Georgie'},
+        ]}
+        placeholder="Select your name"
+        prefixText="@"
+        hideNoOptions={true}
+        allowNewText={true}
+    />
+);
 
 const multiTypeahead = () => (
     <Typeahead
@@ -275,6 +267,41 @@ const longTypeahead = () => (
     />
 );
 
+const defaultValueTypeaheadWithResetOnInvalidInput = () => {
+    const [value, setValue] = useState('initial value');
+    const [isInvalid, setIsInvalid] = useState(false);
+
+    return (
+        <div>
+            <p>Enter 'invalid' to test invalid input</p>
+            <Typeahead
+                label="Default"
+                id="default"
+                onChange={(selected) => {
+                    console.log('you selected', selected);
+                    const isValueInvalid = selected.value === 'invalid';
+                    setIsInvalid(isValueInvalid);
+                    isValueInvalid ? '' : setValue(selected.value);
+                }}
+                onInputChange={(value) => {
+                    console.log('you typed', value);
+                }}
+                data={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                placeholder="Select your name"
+                prefixText="@"
+                hideNoOptions={true}
+                allowNewText={true}
+                isInvalid={isInvalid}
+                defaultValue={value}
+            />
+        </div>
+    );
+};
+
 const examples = [
     {
         name: 'Default typeahead',
@@ -323,6 +350,10 @@ const examples = [
         name: 'With error and Button',
         category: 'connectRight',
         component: typeaheadWithErrorConnectRightButton,
+    },
+    {
+        name: 'Default value typeahead with reset on invalid',
+        component: defaultValueTypeaheadWithResetOnInvalidInput,
     },
 ];
 
