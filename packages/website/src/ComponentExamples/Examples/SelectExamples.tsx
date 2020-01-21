@@ -1,141 +1,204 @@
 import React, {useState} from 'react';
+import {InteractiveExample} from '../Content/InteractiveExample';
 import {Select} from '@cmds/select';
-import {Spacing} from '@cmds/spacing';
-import {Codeblock} from '@cmds/codeblock';
+
 import {Button} from '@cmds/button';
 
-const SelectExamples = () => {
+interface ComponentProps {
+    [key: string]: any;
+}
 
+const SelectExamplePreview = ({componentProps}: ComponentProps) => {
     const [selectedValue, setSelectedValue] = useState('');
 
-    return (
-        <Spacing childrenSize="large">
-            <Spacing childrenSize="base">
-                <h3 className="doc-h3">Default</h3>
-                <Select
-                    id="select-fave-fruit"
-                    label="What is your preferred fruit?"
-                    name="q-fruit"
-                    onChange={(event) => {
-                        setSelectedValue(event.currentTarget.value);
-                    }}
-                    value={selectedValue}>
-                    <option>Apples</option>
-                    <option>Bananas</option>
-                    <option>Oranges</option>
-                </Select>
-                <Codeblock>
-{`const [selectedValue, setSelectedValue] = useState('');
+    const {
+        connectRight,
+        hasPlaceholder,
+        hasLabel,
+        hasOptionGroups,
+        hasPreSelectedOption,
+        hasDisabledOptions,
+        placeholderText,
+        required
+    } = componentProps;
 
-return (<Select
-    id="select-fave-fruit"
-    label="What is your preferred fruit?"
-    name="q-fruit"
-    onChange={(event) => { setSelectedValue(event.currentTarget.value)}}
-    value={selectedValue}>
-    <option>Apples</option>
-    <option>Bananas</option>
-    <option>Oranges</option>
-</Select>);`}
-                </Codeblock>
-            </Spacing>
-            <Spacing childrenSize="base">
-                <h3 className="doc-h3">With placeholder</h3>
-                <Select
-                    id="select-fruit"
-                    label="What is your preferred fruit?"
-                    name="q-fruit"
-                    placeholderText="Choose a fruit">
-                    <option>Apples</option>
-                    <option>Bananas</option>
-                    <option>Oranges</option>
-                </Select>
-                <Codeblock>
-{`<Select
-    id="select-fruit"
-    label="What is your preferred fruit?"
-    name="q-fruit"
-    placeholderText="Choose a fruit"
->
-    <option>Apples</option>
-    <option>Bananas</option>
-    <option>Oranges</option>
-</Select>`}
-                </Codeblock>
-            </Spacing>
-            <Spacing childrenSize="base">
-                <h3 className="doc-h3">With Button</h3>
-                <Select
-                    id="select-fave-food"
-                    label="What is your preferred food?"
-                    name="q-food"
-                    connectRight={<Button>Choose</Button>}>
-                    <option>Ramen</option>
-                    <option>Mie Goreng</option>
-                    <option>Beef Pho</option>
-                </Select>
-                <Codeblock>
-{`<Select
-    id="select-fave-food"
-    label="What is your preferred food?"
-    name="q-food"
-    connectRight={
-        <Button>Choose</Button>
-    }
->
-    <option>Ramen</option>
-    <option>Mie Goreng</option>
-    <option>Beef Pho</option>
-</Select>`}
-                </Codeblock>
-            </Spacing>
-            <Spacing childrenSize="base">
-                <h3 className="doc-h3">With error</h3>
-                <Select
-                    errorMessage="Please select an option"
-                    id="select-vegetable"
-                    isInvalid={true}
-                    label="What is your preferred vegetable?"
-                    name="q-vegetable">
-                    <option>Carrot</option>
-                    <option>Kale</option>
-                    <option>Spinach</option>
-                </Select>
-                <Codeblock>
-{`<Select
-    errorMessage="Please select an option"
-    id="select-vegetable"
-    isInvalid={true}
-    label="What is your preferred vegetable?"
-    name="q-vegetable"
->
-    <option>Carrot</option>
-    <option>Kale</option>
-    <option>Spinach</option>
-</Select>`}
-                </Codeblock>
-            </Spacing>
-            <Spacing childrenSize="base">
-                <h3 className="doc-h3">Option groups</h3>
-                <Select id="select-version" label="What is your preferred version?" name="q-version">
-                    <optgroup label="Group 1">
-                        <option>Option 1.1</option>
+    return (
+        <Select {...componentProps}
+            onChange={(event) => {
+                setSelectedValue(event.currentTarget.value);
+            }}
+            hideLabel={!hasLabel}
+            placeholderText={hasPlaceholder && placeholderText}
+            showRequiredStar={required && true}
+            connectRight={
+                connectRight === 'button' && (
+                    <Button>Order</Button>
+                )
+            }
+        >
+            {hasOptionGroups ? (
+                <React.Fragment>
+                    <optgroup label="Hot beverages">
+                        <option>Green tea</option>
+                        <option>Filter coffee</option>
                     </optgroup>
-                    <optgroup label="Group 2">
-                        <option selected={true}>Option 2.1</option>
-                        <option>Option 2.2</option>
+                    <optgroup label="Cold beverages">
+                        <option>Full cream milk</option>
+                        <option>Chocolate milk</option>
+                        <option>Berry fruit juice</option>
+                        <option>Vegetable juice</option>
+                        <option selected={hasPreSelectedOption && true}>Vegan protein shake</option>
                     </optgroup>
-                    <optgroup disabled={true} label="Group 3">
-                        <option>Option 3.1</option>
-                        <option>Option 3.2</option>
-                        <option>Option 3.3</option>
+                    <optgroup label="Soft drinks" disabled={hasDisabledOptions && true}>
+                        <option>Coca Cola</option>
+                        <option>Coke No Sugar</option>
+                        <option>Sprite</option>
                     </optgroup>
-                </Select>
-                <Codeblock>
-{`<Select
+                    <optgroup label="Other">
+                        <option>Tap water</option>
+                        <option>Sparkling water</option>
+                    </optgroup>
+                </React.Fragment>
+            ) : (
+                <React.Fragment>
+                    <option>Green tea</option>
+                    <option>Filter coffee</option>
+                    <option>Full cream milk</option>
+                    <option>Chocolate milk</option>
+                    <option>Berry fruit juice</option>
+                    <option>Vegetable juice</option>
+                    <option selected={hasPreSelectedOption && true}>Vegan protein shake</option>
+                    <option disabled={hasDisabledOptions && true}>Coca Cola</option>
+                    <option disabled={hasDisabledOptions && true}>Coke No Sugar</option>
+                    <option disabled={hasDisabledOptions && true}>Sprite</option>
+                    <option>Tap water</option>
+                    <option>Sparkling water</option>
+                </React.Fragment>
+            )}
+        </Select>
+    );
+}
+
+
+const SelectExamples = () => {
+    return (
+        <InteractiveExample
+            id="select"
+            hasHiddenConfiguration={true}
+            defaultProps={
+                {
+                    errorMessage: 'Please select an option',
+                    label: 'What beverage would you like to order?',
+                    placeholderText: 'Choose a beverage',
+                    connectRight: 'none',
+                    hasLabel: true,
+                    hasPlaceholder: true,
+                    hasDescription: true,
+                    required: false,
+                    isInvalid: false,
+                    disabled: false,
+                }
+            }
+            attributesData={
+                {
+                    'Attributes': [
+                        {
+                            type: 'boolean',
+                            propName: 'required',
+                            value: false,
+                            displayName: 'Required',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'hasLabel',
+                            value: true,
+                            displayName: 'Label',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'hasPlaceholder',
+                            value: true,
+                            displayName: 'Placeholder *',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'isInvalid',
+                            value: false,
+                            displayName: 'Error state',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'disabled',
+                            value: false,
+                            displayName: 'Disabled',
+                        },
+                    ],
+                    'Menu options': [
+                        {
+                            type: 'boolean',
+                            propName: 'hasOptionGroups',
+                            value: false,
+                            displayName: 'Option groups *',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'hasPreSelectedOption',
+                            value: false,
+                            displayName: 'Pre-selected option *',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'hasDisabledOptions',
+                            value: false,
+                            displayName: 'Has disabled options *',
+                        },
+                    ],
+                    'Connect right': [
+                        {
+                            type: 'choice',
+                            propName: 'connectRight',
+                            value: 'none',
+                            displayName: 'None',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'connectRight',
+                            value: 'button',
+                            displayName: 'Button',
+                        },
+                    ],
+                }
+            }
+            component={(componentProps) => <SelectExamplePreview {...componentProps} />}
+            code={
+`const [selectedValue, setSelectedValue] = useState('');
+
+return (
+    <Select
+        id="select-beverage"
+        label="What beverage would you like to order?"
+        placeholderText="Choose a beverage"
+        onChange={(event) => {setSelectedValue(event.currentTarget.value)}}
+    >
+        <option>Green tea</option>
+        <option>Filter coffee</option>
+        <option>Full cream milk</option>
+        <option>Chocolate milk</option>
+        <option>Berry fruit juice</option>
+        <option>Vegetable juice</option>
+        <option>Vegan protein shake</option>
+        <option>Coca Cola</option>
+        <option>Coke No Sugar</option>
+        <option>Sprite</option>
+        <option>Tap water</option>
+        <option>Sparkling water</option>
+    </Select>
+);
+
+// Select with groups, pre-selected and disabled options
+<Select
     id="select-version"
     label="What is your preferred version?"
-    name="q-version"
 >
     <optgroup label="Group 1">
         <option>Option 1.1</option>
@@ -151,37 +214,9 @@ return (<Select
         <option>Option 3.2</option>
         <option>Option 3.3</option>
     </optgroup>
-</Select>`}
-                </Codeblock>
-            </Spacing>
-            <Spacing childrenSize="base">
-                <h3 className="doc-h3">Pre-selected option</h3>
-                <Select id="select-beverage" label="What is your preferred beverage?" name="q-beverage">
-                    <option>Tea</option>
-                    <option selected={true}>Coffee</option>
-                    <option>Milk</option>
-                    <option>Fruit juice</option>
-                    <option>Vegetable juice</option>
-                    <option>Protein shake</option>
-                    <option>Cola</option>
-                </Select>
-                <Codeblock>
-{`<Select
-    id="select-beverage"
-    label="What is your preferred beverage?"
-    name="q-beverage"
->
-    <option>Tea</option>
-    <option selected={true}>Coffee</option>
-    <option>Milk</option>
-    <option>Fruit juice</option>
-    <option>Vegetable juice</option>
-    <option>Protein shake</option>
-    <option>Cola</option>
-</Select>`}
-                </Codeblock>
-            </Spacing>
-        </Spacing>
+</Select>`
+            }
+        />
     );
 };
 

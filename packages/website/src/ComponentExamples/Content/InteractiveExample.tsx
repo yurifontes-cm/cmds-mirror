@@ -38,6 +38,10 @@ interface InteractiveExampleProps {
      * Code for the component preview to be displayed.
      */
     component: React.ReactNode | React.ReactNode[];
+    /**
+     * Indicates that the component preview options have changes that can only be seen once the component is interacted with.
+     */
+    hasHiddenConfiguration?: boolean;
 }
 
 interface InteractiveExampleState {
@@ -94,6 +98,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
             attributesData,
             code,
             component: ComponentPreview,
+            hasHiddenConfiguration,
         } = this.props;
 
         const {
@@ -110,52 +115,55 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                     <Spacing outsideSize="base">
                                         <h3 className="cmds-font-size--large">Component preview configuration</h3>
                                     </Spacing>
-                                    <div className="cmds-grid cmds-grid--gutter-h-5x-large">
-                                        {Object.keys(attributesData).map((key, index) => {
-                                            const attributeObject = attributesData[key];
+                                    <Spacing outsideSize="base">
+                                        <div className="cmds-grid cmds-grid--gutter-h-5x-large">
+                                            {Object.keys(attributesData).map((key, index) => {
+                                                const attributeObject = attributesData[key];
 
-                                            return (
-                                                <div className="cmds-grid__item cmds-grid-2">
-                                                    <Spacing outsideSize="small">
-                                                        <h4 className="cmds-font-size--base">{key}</h4>
-                                                    </Spacing>
-                                                    {attributeObject.map((item) => {
-                                                        const generateName = key.toLowerCase().replace(/\s+/g, '-');
-                                                        const generateDisplayName = item.displayName.toLowerCase();
-                                                        const generateId = `${id}-${generateName}-${generateDisplayName}`;
-                                                        const generateGroupName = `interactive-${id}-${item.propName}`;
+                                                return (
+                                                    <div className="cmds-grid__item cmds-grid-2">
+                                                        <Spacing outsideSize="small">
+                                                            <h4 className="cmds-font-size--base">{key}</h4>
+                                                        </Spacing>
+                                                        {attributeObject.map((item) => {
+                                                            const generateName = key.toLowerCase().replace(/\s+/g, '-');
+                                                            const generateDisplayName = item.displayName.toLowerCase();
+                                                            const generateId = `${id}-${generateName}-${generateDisplayName}`;
+                                                            const generateGroupName = `interactive-${id}-${item.propName}`;
 
-                                                        if (item.type === 'choice') {
-                                                            return (
-                                                                <Choice
-                                                                    checked={componentProps[item.propName] === item.value}
-                                                                    type="radio"
-                                                                    name={generateGroupName}
-                                                                    label={item.displayName}
-                                                                    id={generateId}
-                                                                    onChange={this.toggleComponentProp(item.propName, item.value)}
-                                                                />
-                                                            );
-                                                        }
+                                                            if (item.type === 'choice') {
+                                                                return (
+                                                                    <Choice
+                                                                        checked={componentProps[item.propName] === item.value}
+                                                                        type="radio"
+                                                                        name={generateGroupName}
+                                                                        label={item.displayName}
+                                                                        id={generateId}
+                                                                        onChange={this.toggleComponentProp(item.propName, item.value)}
+                                                                    />
+                                                                );
+                                                            }
 
-                                                        if (item.type === 'boolean') {
-                                                            return (
-                                                                <Choice
-                                                                    // disabled={item.isDisabled}
-                                                                    checked={componentProps[item.propName] === true}
-                                                                    type="checkbox"
-                                                                    name={generateGroupName}
-                                                                    label={item.displayName}
-                                                                    id={generateId}
-                                                                    onChange={this.toggleChoice(item.propName)}
-                                                                />
-                                                            );
-                                                        }
-                                                    })}
-                                                </div>
-                                            );
-                                        })}
-                                    </div>
+                                                            if (item.type === 'boolean') {
+                                                                return (
+                                                                    <Choice
+                                                                        // disabled={item.isDisabled}
+                                                                        checked={componentProps[item.propName] === true}
+                                                                        type="checkbox"
+                                                                        name={generateGroupName}
+                                                                        label={item.displayName}
+                                                                        id={generateId}
+                                                                        onChange={this.toggleChoice(item.propName)}
+                                                                    />
+                                                                );
+                                                            }
+                                                        })}
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </Spacing>
+                                    {hasHiddenConfiguration && <p className="cmds-font-size--x-small">* You may need to interact with the component to see this change.</p>}
                                     <Divider spacing="base" />
                                     <div className="doc-component-preview doc-component-preview--no-border">
                                         <div className="doc-component-preview__label">
