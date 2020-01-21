@@ -2,7 +2,6 @@ import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
-import {OverflowIcon} from '@cmds/icon';
 import {Spinner} from '@cmds/spinner';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
 import {Choice} from '@cmds/choice';
@@ -234,7 +233,7 @@ class Card extends PureComponent<CardProps> {
                                 {icon}
                             </div>
                         )}
-                        {(actions && actions.length >= 2) && (
+                        {(actions && actions.length >= 0) && (
                             !isActionsHidden ? (
                                 <div className="cmds-card__overflow-actions-menu">
                                     <OverflowMenu
