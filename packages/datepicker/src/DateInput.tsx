@@ -145,6 +145,7 @@ export const DateInput = ({
                 onBlur={() => {
                     onBlur(inputVal);
                 }}
+                maxLength={10}
                 onKeyDown={onKeyDown}
                 onChange={handleChange}
                 errorBlock={false}
