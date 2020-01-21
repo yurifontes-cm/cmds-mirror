@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {format, formatISO, parse} from 'date-fns';
 import {Input} from '@cmds/input';
+import {displayDate} from './Datepicker';
 
 interface DateInputProps {
     onChangeDate: () => void;
@@ -32,6 +33,12 @@ export const DateInput = ({
 
         // close the calendar with esc
         if (key === 'Escape') {
+            closeCal();
+            return;
+        }
+
+        if (key === 'Enter') {
+            handleBlur();
             closeCal();
             return;
         }
@@ -69,12 +76,14 @@ export const DateInput = ({
         // const formatted = format(new Date(parseInt(year), parseInt(month), parseInt(day)), 'yyyy-MM-dd')
         //     .toLowerCase()
         //     .replace(' ', '');
-
         try {
             const [yearFormatted, monthFormatted, dayFormatted] = format(parsed, 'yyyy-MM-dd')
+                // const [yearFormatted, monthFormatted, dayFormatted] = format(new Date(year, month, day), 'yyyy-MM-dd')
                 .toLowerCase()
                 .replace(' ', '')
                 .split('-');
+
+            // if (monthFormatted.length !== 2 || dayFormatted.length !== 2) return;
 
             const sendDate = {
                 day: parseInt(dayFormatted),
@@ -85,13 +94,15 @@ export const DateInput = ({
             setErrorMessage('');
             setIsError(false);
 
-            // onChangeDate(sendDate);
+            onChangeDate(sendDate, true);
         } catch (error) {
             if (inputValue !== '') {
                 setErrorMessage(validateErrorMessage);
                 setIsError(true);
             }
         }
+
+        // console.log('handleChange', inputValue);
 
         setInputVal(inputValue);
 
@@ -122,11 +133,27 @@ export const DateInput = ({
         // }
     };
 
+    const handleBlur = () => {
+        const [year, month, day] = inputVal.split('-');
+        const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
+        setInputVal(newDateValue);
+        onBlur(inputVal);
+    };
+
     useEffect(() => {
         try {
-            const [year, month, day] = dateValue.split('-');
-            const dateFormatted = format(new Date(parseInt(year), parseInt(month) - 1, parseInt(day)), 'yyyy-MM-dd');
-            setInputVal(dateFormatted);
+            // const [year, month, day] = dateValue.split('-');
+            // const dateFormatted = format(new Date(parseInt(year), parseInt(month) - 1, parseInt(day)), 'yyyy-MM-dd');
+            // setInputVal(dateFormatted);
+
+            // console.log(dateFormatted);
+
+            // format checking: the month and the day should be 2 digits (e.g., 02, 13)
+            // if (month.length !== 2 || day.length !== 2) return;
+
+            // const newDateValue = `${year}-${month}-${day}`;
+            // console.log('useEffect', dateValue);
+            setInputVal(dateValue);
         } catch (err) {
             console.log(err);
         }
@@ -142,9 +169,7 @@ export const DateInput = ({
                 autoComplete="off"
                 value={inputVal}
                 onFocus={onFocus}
-                onBlur={() => {
-                    onBlur(inputVal);
-                }}
+                onBlur={handleBlur}
                 onKeyDown={onKeyDown}
                 onChange={handleChange}
                 errorBlock={false}
@@ -153,6 +178,7 @@ export const DateInput = ({
                 hideLabel={false}
                 required={false}
                 showRequiredStar={false}
+                onMouseDown={onFocus}
                 type="text"
                 placeholder="yyyy-mm-dd"
             />

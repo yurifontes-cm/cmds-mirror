@@ -42,7 +42,7 @@ const displayMonth = (month: number) => {
     return months[month - 1].substr(0, 3);
 };
 
-const displayDate = (date: number) => {
+export const displayDate = (date: number) => {
     // IE 11 polyfill for padStart
     if (!String.prototype.padStart) {
         String.prototype.padStart = function padStart(targetLength, padString) {
@@ -128,9 +128,10 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
     const [curCalSize, setCurCalSize] = useState({});
     const [cal, setCal] = useState(dateObjectToState(initialCalendar, curCal));
     // const [dateValue, setDateValue] = useState(`${displayDate(date.day)} ${displayMonth(date.month)} ${date.year}`);
-    const [dateValue, setDateValue] = useState(
-        isDateBlank ? '' : `${displayDate(date.year)}-${displayDate(date.month)}-${displayDate(date.day)}`
-    );
+    // const [dateValue, setDateValue] = useState(
+    //     isDateBlank ? '' : `${displayDate(date.year)}-${displayDate(date.month)}-${displayDate(date.day)}`
+    // );
+    const [dateValue, setDateValue] = useState(isDateBlank ? '' : `${date.year}-${date.month}-${date.day}`);
 
     const {calendar, selectedMonth, selectedYear, prevCalendar, nextCalendar} = cal;
 
@@ -207,6 +208,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
     };
 
     const handleInputFocus = () => {
+        // console.log('!!');
         setShowCal(true);
         setIsActive(true);
 
@@ -229,11 +231,18 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
 
             if (showCal || isActive) return;
 
+            // onDateChange({
+            //     id,
+            //     day: displayDate(day).toString(),
+            //     month: displayDate(month + 1).toString(),
+            //     year: year.toString(),
+            // });
+
             onDateChange({
                 id,
-                day: _checkNaN(day),
-                month: _checkNaN(month),
-                year: _checkNaN(year),
+                day: displayDate(_checkNaN(day)).toString(),
+                month: displayDate(_checkNaN(month)).toString(),
+                year: _checkNaN(year).toString(),
             });
 
             setIsActive(false);
@@ -247,7 +256,11 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
     };
 
     // when choosing the date and update the focus on the date in the calendar
-    const onSelectDate = ({day, month, year}: {day: number; month: number; year: number}, initCal: boolean) => () => {
+    const onSelectDate = (
+        {day, month, year}: {day: number; month: number; year: number},
+        initCal: boolean,
+        inputChange: boolean
+    ) => () => {
         setCal({
             ...cal,
             ...(initCal && {
@@ -271,23 +284,40 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
 
         // setDateValue(`${displayDate(day)} ${displayMonth(month + 1)} ${year}`);
         // setDateValue(`${year}-${month + 1}-${displayDate(day)}`);
-        setDateValue(`${year}-${month + 1}-${day}`);
+        // setDateValue(`${year}-${month + 1}-${day}`);
+        if (inputChange) {
+            setDateValue(`${year.toString()}-${(month + 1).toString()}-${day.toString()}`);
+        } else {
+            setDateValue(`${year.toString()}-${displayDate(month + 1).toString()}-${displayDate(day).toString()}`);
+        }
         // setDateValue(`${year}-${month}-${day}`);
 
-        onDateChange({id, day, month: month + 1, year});
+        // onDateChange({id, day, month: month + 1, year});
+        onDateChange({
+            id,
+            day: displayDate(day).toString(),
+            month: displayDate(month + 1).toString(),
+            year: year.toString(),
+        });
 
-        closeCal();
+        if (!inputChange) closeCal();
     };
 
     // Change date in the input field
-    const onChangeDate = ({day, month, year}: {day: number; month: number; year: number}): void => {
+    const onChangeDate = (
+        {day, month, year}: {day: number; month: number; year: number},
+        inputChange: boolean
+    ): void => {
+        // setShowCal(true);
+        // setIsActive(true);
+        handleInputFocus();
         // update the focusFlag first
         setFocusFlat(true);
 
         const prevCalMonth = monthMinMax(month - 1);
         const prevCalYear = prevCalMonth === 11 ? year - 1 : year;
 
-        onSelectDate({day, month, year}, true)();
+        onSelectDate({day, month, year}, true, inputChange)();
     };
 
     // set either .is-selected or .is-current in the button
@@ -410,6 +440,27 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
     // useEffect(() => {
     //     setIsActive(true);
     // }, [isActive]);
+
+    const formatDateValue = () => {
+        // const [year, month, day] = dateValue.split('-');
+
+        // // if the input field is blank
+        // if (dateValue === '') return dateValue;
+
+        // console.log('day', day.length);
+
+        // if (month.length === 2 && day.length === 2) {
+        //     // console.log('two');
+        //     const newDateValue = `${year}-${displayDate(parseInt(month))}-${displayDate(parseInt(day))}`;
+
+        //     return newDateValue;
+        // } else {
+        //     // console.log('one');
+        //     return dateValue;
+        // }
+        // console.log(dateValue);
+        return dateValue;
+    };
 
     return (
         <ReactClickOutside id={`datepicker-${calId}`} callback={handleClickOutside}>
