@@ -56,11 +56,8 @@ const InputExamplePreview = ({componentProps}: ComponentProps) => {
     );
 }
 
-
 const InputExamples = () => (
     <React.Fragment>
-
-
         <InteractiveExample
             id="input"
             defaultProps={
