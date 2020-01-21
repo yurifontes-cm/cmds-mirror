@@ -287,6 +287,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
         // setDateValue(`${year}-${month + 1}-${day}`);
         if (inputChange) {
             setDateValue(`${year.toString()}-${(month + 1).toString()}-${day.toString()}`);
+            // setDateValue(`${year.toString()}-${displayDate(month + 1).toString()}-${displayDate(day).toString()}`);
         } else {
             setDateValue(`${year.toString()}-${displayDate(month + 1).toString()}-${displayDate(day).toString()}`);
         }
@@ -458,7 +459,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
         //     // console.log('one');
         //     return dateValue;
         // }
-        // console.log(dateValue);
+        // console.log('formatDateValue', dateValue);
         return dateValue;
     };
 
@@ -474,6 +475,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
                         id={id}
                         label={label}
                         dateValue={dateValue}
+                        // dateValue={formatDateValue()}
                         closeCal={closeCal}
                     />
                 </div>

@@ -151,13 +151,36 @@ export const DateInput = ({
             // format checking: the month and the day should be 2 digits (e.g., 02, 13)
             // if (month.length !== 2 || day.length !== 2) return;
 
-            // const newDateValue = `${year}-${month}-${day}`;
-            // console.log('useEffect', dateValue);
+            // const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
+            console.log('useEffect', dateValue);
             setInputVal(dateValue);
         } catch (err) {
             console.log(err);
         }
     }, [dateValue]);
+
+    const handleInputVal = () => {
+        console.log('handleInputVal', inputVal);
+        const [year, month, day] = inputVal.split('-');
+        if (month == null || day == null) {
+            return dateValue;
+        } else {
+            const monthSplit = month.split('');
+            const daySplit = day.split('');
+
+            // if (monthSplit[0] === '0' || daySplit[0] === '0') {
+            console.log('split', daySplit[0]);
+            console.log('length', daySplit.length);
+            if (monthSplit.length < 2 || daySplit.length < 2 || monthSplit[0] === '0' || daySplit[0] === '0') {
+                console.log('keep');
+                return inputVal;
+            } else {
+                const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
+                console.log('change');
+                return newDateValue;
+            }
+        }
+    };
 
     return (
         <div className="c-datepicker__input-wrapper">
@@ -167,7 +190,8 @@ export const DateInput = ({
                 id={id}
                 label={label}
                 autoComplete="off"
-                value={inputVal}
+                // value={inputVal}
+                value={handleInputVal()}
                 onFocus={onFocus}
                 onBlur={handleBlur}
                 onKeyDown={onKeyDown}
