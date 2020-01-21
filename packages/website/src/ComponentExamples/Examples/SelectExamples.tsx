@@ -79,7 +79,6 @@ const SelectExamplePreview = ({componentProps}: ComponentProps) => {
     );
 }
 
-
 const SelectExamples = () => {
     return (
         <InteractiveExample

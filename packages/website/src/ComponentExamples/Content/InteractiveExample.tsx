@@ -115,7 +115,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                     <Spacing outsideSize="base">
                                         <h3 className="cmds-font-size--large">Component preview configuration</h3>
                                     </Spacing>
-                                    <Spacing outsideSize="base">
+                                    <Spacing childrenSize="base">
                                         <div className="cmds-grid cmds-grid--gutter-h-5x-large">
                                             {Object.keys(attributesData).map((key, index) => {
                                                 const attributeObject = attributesData[key];
@@ -162,8 +162,8 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                                 );
                                             })}
                                         </div>
+                                        {hasHiddenConfiguration && <p className="cmds-font-size--x-small">* You may need to interact with the component to see this change.</p>}
                                     </Spacing>
-                                    {hasHiddenConfiguration && <p className="cmds-font-size--x-small">* You may need to interact with the component to see this change.</p>}
                                     <Divider spacing="base" />
                                     <div className="doc-component-preview doc-component-preview--no-border">
                                         <div className="doc-component-preview__label">
