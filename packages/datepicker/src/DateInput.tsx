@@ -153,6 +153,32 @@ export const DateInput = ({
         onBlur(inputVal);
     };
 
+    const handleInputVal = () => {
+        // console.log('handleInputVal', inputVal);
+        const [year, month, day] = inputVal.split('-');
+        if (month == null || day == null) {
+            return inputVal;
+        } else {
+            const monthSplit = month.split('');
+            const daySplit = day.split('');
+
+            return inputVal;
+
+            // if (monthSplit[0] === '0' || daySplit[0] === '0') {
+            // console.log('split', daySplit[0]);
+            // console.log('length', daySplit.length);
+            console.log(inputVal);
+            if (monthSplit.length < 2 || daySplit.length < 2 || monthSplit[0] === '0' || daySplit[0] === '0') {
+                console.log('keep');
+                return inputVal;
+            } else {
+                const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
+                console.log('change');
+                return newDateValue;
+            }
+        }
+    };
+
     useEffect(() => {
         try {
             // const [year, month, day] = dateValue.split('-');
@@ -169,29 +195,6 @@ export const DateInput = ({
             console.log(err);
         }
     }, [dateValue]);
-
-    const handleInputVal = () => {
-        // console.log('handleInputVal', inputVal);
-        const [year, month, day] = inputVal.split('-');
-        if (month == null || day == null) {
-            return dateValue;
-        } else {
-            const monthSplit = month.split('');
-            const daySplit = day.split('');
-
-            // if (monthSplit[0] === '0' || daySplit[0] === '0') {
-            // console.log('split', daySplit[0]);
-            // console.log('length', daySplit.length);
-            if (monthSplit.length < 2 || daySplit.length < 2 || monthSplit[0] === '0' || daySplit[0] === '0') {
-                // console.log('keep');
-                return inputVal;
-            } else {
-                const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
-                // console.log('change');
-                return newDateValue;
-            }
-        }
-    };
 
     return (
         <div className="c-datepicker__input-wrapper">
