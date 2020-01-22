@@ -12,6 +12,7 @@ import {OverflowMenuGuidelines} from './OverflowMenuGuidelines';
 import {ProgressGuidelines} from './ProgressGuidelines';
 import {SelectGuidelines} from './SelectGuidelines';
 import {SkeletonLoaderGuidelines} from './SkeletonLoaderGuidelines';
+import {SpacingGuidelines} from './SpacingGuidelines';
 import {SpinnerGuidelines} from './SpinnerGuidelines';
 import {StepsGuidelines} from './StepsGuidelines';
 import {TableGuidelines} from './TableGuidelines';
@@ -36,6 +37,7 @@ export const guidelinesRegister = {
     Progress: ProgressGuidelines,
     Select: SelectGuidelines,
     SkeletonLoader: SkeletonLoaderGuidelines,
+    Spacing: SpacingGuidelines,
     Spinner: SpinnerGuidelines,
     Steps: StepsGuidelines,
     Table: TableGuidelines,
