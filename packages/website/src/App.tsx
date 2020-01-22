@@ -97,8 +97,8 @@ const App = () => (
             {/** End: Overview routes */}
 
             {/** Foundation routes  */}
-            <Route exact={true} path="/variables" render={() => <Variables />} />
-            <Route exact={true} path="/variables/search" render={() => <SearchVariables />} />
+            {/*<Route exact={true} path="/variables" render={() => <Variables />} /> */}
+            <Route exact={true} path="/variables" render={() => <SearchVariables />} />
             <Route exact={true} path="/color" render={() => <Color />} />
             <Route exact={true} path="/color-envelope" render={() => <ColorEnvelope />} />
             <Route exact={true} path="/motion" render={() => <Motion />} />

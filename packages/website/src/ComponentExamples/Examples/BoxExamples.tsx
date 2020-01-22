@@ -3,7 +3,6 @@ import {InteractiveExample} from '../Content/InteractiveExample';
 import {Box} from '@cmds/box';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
-import {Codeblock} from '@cmds/codeblock';
 
 interface ComponentProps {
     [key: string]: any;

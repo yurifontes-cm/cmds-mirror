@@ -193,6 +193,7 @@ export const DateInput = ({
                 value={handleInputVal()}
                 onFocus={onFocus}
                 onBlur={handleBlur}
+                maxLength={10}
                 onKeyDown={onKeyDown}
                 onChange={handleChange}
                 errorBlock={false}

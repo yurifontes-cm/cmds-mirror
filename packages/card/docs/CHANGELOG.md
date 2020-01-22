@@ -1,3 +1,6 @@
+#### 3.0.0 (21 Jan 2019)
+* Change: minimum for actions to display to 0
+
 #### 2.3.0 (17 Jan 2019)
 * Add: Type for onSelect to allow for Chrome focus workaround
 

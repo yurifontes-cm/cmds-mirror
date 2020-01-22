@@ -80,6 +80,14 @@ $datepicker-width: rem(328);
     height: rem(40);
     width: rem(40);
 
+    &:hover,
+    &:focus,
+    &:active {
+        color: $cmds-g-color-grey;
+        background: $cmds-g-color-grey-100;
+
+    }
+
     &.is-current {
         background: rgba($cmds-g-color-blue, 0.6);
         border-radius: rem(4);

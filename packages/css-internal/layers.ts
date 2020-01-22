@@ -1,0 +1,58 @@
+export const layers = [
+    {
+        aliasId: undefined,
+        id: '$cmds-g-layer-underneath',
+        value: '-1',
+        type: 'layers',
+        keywords: ['layers', 'zindex', 'z-index', 'z index'],
+    },
+    {
+        aliasId: undefined,
+        id: '$cmds-g-layer-loader',
+        value: '2',
+        type: 'layers',
+        keywords: ['layers', 'zindex', 'z-index', 'z index'],
+    },
+    {
+        aliasId: undefined,
+        id: '$cmds-g-layer-sticky',
+        value: '3',
+        type: 'layers',
+        keywords: ['layers', 'zindex', 'z-index', 'z index'],
+    },
+    {
+        aliasId: undefined,
+        id: '$cmds-g-layer-popover',
+        value: '4',
+        type: 'layers',
+        keywords: ['layers', 'zindex', 'z-index', 'z index'],
+    },
+    {
+        aliasId: undefined,
+        id: '$cmds-g-layer-context-menu',
+        value: '5',
+        type: 'layers',
+        keywords: ['layers', 'zindex', 'z-index', 'z index'],
+    },
+    {
+        aliasId: undefined,
+        id: '$cmds-g-layer-page-progress',
+        value: '7',
+        type: 'layers',
+        keywords: ['layers', 'zindex', 'z-index', 'z index'],
+    },
+    {
+        aliasId: undefined,
+        id: '$cmds-g-layer-overlay',
+        value: '8',
+        type: 'layers',
+        keywords: ['layers', 'zindex', 'z-index', 'z index'],
+    },
+    {
+        aliasId: undefined,
+        id: '$cmds-g-layer-notification',
+        value: '9',
+        type: 'layers',
+        keywords: ['layers', 'zindex', 'z-index', 'z index'],
+    },
+];
