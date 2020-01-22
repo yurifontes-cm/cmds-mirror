@@ -122,6 +122,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
     // declare states
     // current cal value
     const [isActive, setIsActive] = useState(false);
+    const [inputFlag, setInputFlag] = useState(false);
     const [curCal, setCurCal] = useState(date);
     const [focusFalg, setFocusFlat] = useState(true);
     const [showCal, setShowCal] = useState(false);
@@ -288,8 +289,15 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
         if (inputChange) {
             setDateValue(`${year.toString()}-${(month + 1).toString()}-${day.toString()}`);
             // setDateValue(`${year.toString()}-${displayDate(month + 1).toString()}-${displayDate(day).toString()}`);
+
+            // tell the input field not to update the target value, the target valu will be controlled by its own state (controlled)
+            setInputFlag(false);
         } else {
             setDateValue(`${year.toString()}-${displayDate(month + 1).toString()}-${displayDate(day).toString()}`);
+
+            // tell the input field to update the target value
+            // console.log('send', year);
+            setInputFlag(true);
         }
         // setDateValue(`${year}-${month}-${day}`);
 
@@ -301,6 +309,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
             year: year.toString(),
         });
 
+        // close the calendar
         if (!inputChange) closeCal();
     };
 
@@ -477,6 +486,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
                         dateValue={dateValue}
                         // dateValue={formatDateValue()}
                         closeCal={closeCal}
+                        inputFlag={inputFlag}
                     />
                 </div>
                 {showCal && (
