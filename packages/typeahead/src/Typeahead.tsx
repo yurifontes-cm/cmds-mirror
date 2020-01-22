@@ -45,6 +45,8 @@ interface Props {
     placeholder?: string;
     /** On change event to tell you what you selected */
     onChange: (selectedOption: any) => void;
+    /** On change event when the input in the component changes */
+    onInputChange?: (value: string) => void;
     /** Signals if the component is disabled. */
     isDisabled?: boolean;
     /** Signals that the component is in an invalid state */
@@ -57,10 +59,13 @@ interface Props {
     usePreselectedOptions?: boolean;
     /** Allows to add new text in the input field */
     allowNewText?: boolean;
+    /** Default value for the input field */
+    defaultValue?: string;
 }
 
 interface State {
     inputValue?: string;
+    wasInvalid: boolean;
 }
 
 /**
@@ -71,8 +76,21 @@ class Typeahead extends PureComponent<Props, State> {
         super(props);
 
         this.state = {
-            inputValue: '',
+            inputValue: props.defaultValue,
+            wasInvalid: false,
         };
+    }
+
+    componentDidUpdate() {
+        // we want to reset the state to the default value when isInvalid is true only once
+        if (this.props.defaultValue && this.props.isInvalid && !this.state.wasInvalid) {
+            this.setState({...this.state, inputValue: this.props.defaultValue, wasInvalid: true});
+        }
+
+        // resets the default value isInvalid reset condition
+        if (!this.props.isInvalid && this.state.wasInvalid) {
+            this.setState({...this.state, wasInvalid: false});
+        }
     }
 
     handleChange = (value: {value: string; label: string}) => {
@@ -92,6 +110,10 @@ class Typeahead extends PureComponent<Props, State> {
             ...this.state,
             inputValue: value,
         });
+
+        if (this.props.onInputChange) {
+            this.props.onInputChange(value);
+        }
     };
 
     handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {

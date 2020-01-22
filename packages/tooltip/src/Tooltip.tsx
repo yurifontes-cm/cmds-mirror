@@ -3,7 +3,15 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Tooltip.scss';
 
-type Position = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'left-middle' | 'right-middle' | 'top-center' | 'top-left' | 'top-right';
+type Position =
+    | 'bottom-center'
+    | 'bottom-left'
+    | 'bottom-right'
+    | 'left-middle'
+    | 'right-middle'
+    | 'top-center'
+    | 'top-left'
+    | 'top-right';
 
 interface ToolTipVisibilityStyle {
     cssControlled: boolean;
@@ -73,8 +81,7 @@ const getTooltipArrowOffset = ({offsetArrow, position}: TooltipArrowOffset) => {
     };
 
     return directions[position] || {};
-}
-
+};
 
 interface Props {
     /**
@@ -133,18 +140,18 @@ class Tooltip extends PureComponent<Props> {
 
         const childrenArray = React.Children.toArray(this.props.children);
 
-        const classList = classNames(
-            {
-                'cmds-tooltip': true,
-                [`cmds-tooltip--${position}`]: position,
-                'cmds-tooltip--block': !isInline,
-                [`qa-tooltip-${id}`]: true,
-            }
-        );
+        const classList = classNames({
+            'cmds-tooltip': true,
+            [`cmds-tooltip--${position}`]: position,
+            'cmds-tooltip--block': !isInline,
+            [`qa-tooltip-${id}`]: true,
+        });
 
-        const tooltipStyle = width ? {
-            width: this.convertPxToRem(width),
-        } : {};
+        const tooltipStyle = width
+            ? {
+                  width: this.convertPxToRem(width),
+              }
+            : {};
 
         const Tag = isInline ? 'span' : 'div';
 
@@ -166,8 +173,7 @@ class Tooltip extends PureComponent<Props> {
                             <Tag
                                 aria-describedby={id}
                                 className="cmds-tooltip__trigger"
-                                tabIndex={(cssControlled && !isActive) ? 0 : undefined}
-                            >
+                                tabIndex={cssControlled && !isActive ? 0 : undefined}>
                                 {child}
                             </Tag>
                         );
@@ -176,7 +182,11 @@ class Tooltip extends PureComponent<Props> {
                         return (
                             <Tag className="cmds-tooltip__inner" style={toolTipStyle}>
                                 <Tag className="cmds-tooltip__box" id={id} role="tooltip" style={tooltipStyle}>
-                                    <span aria-hidden={true} className="cmds-tooltip__arrow" style={tooltipArrowOffset} />
+                                    <span
+                                        aria-hidden={true}
+                                        className="cmds-tooltip__arrow"
+                                        style={tooltipArrowOffset}
+                                    />
                                     {child}
                                 </Tag>
                             </Tag>
