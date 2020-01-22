@@ -20,6 +20,7 @@
   "dependencies": {
     "@babel/parser": "^7.2.3",
     "@babel/types": "^7.2.2",
+    "@cm-utils/pluralize": "^1.2.0",
     "@cm-utils/polyfills": "^3.1.2",
     "@cm-utils/react-toggle-active": "^2.1.0",
     "@cmds/activity-gauge": "^3.0.3",

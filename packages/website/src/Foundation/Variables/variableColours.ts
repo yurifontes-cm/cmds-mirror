@@ -6,8 +6,8 @@ export const variableColours = [
         type: 'color',
         category: 'primary',
         groupName: 'Primary',
-        value: '#fff',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        value: '#ffffff',
+        keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
     {
         aliasId: undefined,
@@ -16,7 +16,7 @@ export const variableColours = [
         value: '#5d5d65',
         category: 'primary',
         groupName: 'Primary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
     {
         aliasId: undefined,
@@ -25,7 +25,7 @@ export const variableColours = [
         value: '#8a8b93',
         category: 'primary',
         groupName: 'Primary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
     {
         aliasId: undefined,
@@ -34,7 +34,7 @@ export const variableColours = [
         value: '#bebec2',
         category: 'primary',
         groupName: 'Primary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
     {
         aliasId: undefined,
@@ -43,7 +43,7 @@ export const variableColours = [
         value: '#ececed',
         category: 'primary',
         groupName: 'Primary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
     {
         aliasId: undefined,
@@ -52,7 +52,7 @@ export const variableColours = [
         value: '#111324',
         category: 'primary',
         groupName: 'Primary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
     {
         aliasId: undefined,
@@ -61,7 +61,7 @@ export const variableColours = [
         value: '#2a2941',
         category: 'primary',
         groupName: 'Primary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
     {
         aliasId: undefined,
@@ -70,7 +70,7 @@ export const variableColours = [
         value: '#7856ff',
         category: 'primary',
         groupName: 'Primary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
     {
         aliasId: undefined,
@@ -79,7 +79,7 @@ export const variableColours = [
         value: '#51cfdb',
         category: 'primary',
         groupName: 'Primary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
     {
         aliasId: undefined,
@@ -88,7 +88,7 @@ export const variableColours = [
         value: '#65b9ff',
         category: 'primary',
         groupName: 'Primary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
     {
         aliasId: undefined,
@@ -97,7 +97,7 @@ export const variableColours = [
         value: '#ff7055',
         category: 'primary',
         groupName: 'Primary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope', 'colors', 'colours', 'primary'],
     },
 
     // secondary
@@ -108,7 +108,7 @@ export const variableColours = [
         value: '#5675dc',
         category: 'secondary',
         groupName: 'Secondary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope',  'colors', 'colours', 'secondary'],
     },
     {
         aliasId: undefined,
@@ -117,15 +117,16 @@ export const variableColours = [
         value: '#3cd7ab',
         category: 'secondary',
         groupName: 'Secondary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope',  'colors', 'colours', 'secondary'],
     },
     {
         aliasId: undefined,
         id: '$cmds-g-color-green',
         value: '#a6dc56',
+        type: 'color',
         category: 'secondary',
         groupName: 'Secondary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope',  'colors', 'colours', 'secondary'],
     },
     {
         aliasId: undefined,
@@ -134,15 +135,16 @@ export const variableColours = [
         value: '#dcbd56',
         category: 'secondary',
         groupName: 'Secondary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope',  'colors', 'colours', 'secondary'],
     },
     {
         aliasId: undefined,
         id: '$cmds-g-color-tangerine',
+        type: 'color',
         value: '#dc7e56',
         category: 'secondary',
         groupName: 'Secondary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope',  'colors', 'colours', 'secondary'],
     },
     {
         aliasId: undefined,
@@ -151,7 +153,7 @@ export const variableColours = [
         value: '#d63838',
         category: 'secondary',
         groupName: 'Secondary',
-        keywords: ['envelope', 'cmds', 'colour', 'color', 'colors', 'colours', 'primary'],
+        keywords: ['envelope',  'colors', 'colours', 'secondary'],
     },
 
     // legacy - black
@@ -162,7 +164,7 @@ export const variableColours = [
         value: '#000',
         groupName: 'Black',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours'],
+        keywords: ['colors', 'colours'],
     },
 
     // legacy - white
@@ -173,7 +175,7 @@ export const variableColours = [
         value: '#fff',
         groupName: 'White',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'white', 'whites'],
+        keywords: ['colors', 'colours', 'legacy', 'white', 'whites'],
     },
 
     // legacy - grey
@@ -184,7 +186,7 @@ export const variableColours = [
         value: '#fafafb',
         groupName: 'Greys',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
+        keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
     {
         aliasId: undefined,
@@ -193,7 +195,7 @@ export const variableColours = [
         value: '#f5f6f8',
         groupName: 'Greys',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
+        keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
 
     {
@@ -203,7 +205,7 @@ export const variableColours = [
         value: '#e9ebef',
         groupName: 'Greys',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
+        keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
 
     {
@@ -213,7 +215,7 @@ export const variableColours = [
         value: '#d2d7df',
         groupName: 'Greys',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
+        keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
     {
         aliasId: undefined,
@@ -222,7 +224,7 @@ export const variableColours = [
         value: '#c7cdd6',
         groupName: 'Greys',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
+        keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
     {
         aliasId: undefined,
@@ -231,7 +233,7 @@ export const variableColours = [
         value: '#bcc3ce',
         groupName: 'Greys',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
+        keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
     {
         aliasId: undefined,
@@ -240,7 +242,7 @@ export const variableColours = [
         type: 'color',
         groupName: 'Greys',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
+        keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
     {
         aliasId: undefined,
@@ -249,7 +251,7 @@ export const variableColours = [
         value: '#8e9aad',
         groupName: 'Greys',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
+        keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
     {
         aliasId: undefined,
@@ -258,7 +260,7 @@ export const variableColours = [
         value: '#717a8a',
         groupName: 'Greys',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
+        keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
     {
         aliasId: undefined,
@@ -267,7 +269,7 @@ export const variableColours = [
         value: '#434d5d',
         groupName: 'Greys',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
+        keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
     },
 
     // legacy - green
@@ -278,7 +280,7 @@ export const variableColours = [
         value: '#f3fbf7',
         groupName: 'Greens',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'green', 'greens'],
+        keywords: ['colors', 'colours', 'legacy', 'green', 'greens'],
     },
     {
         aliasId: undefined,
@@ -287,7 +289,7 @@ export const variableColours = [
         value: '#bae8cf',
         groupName: 'Greens',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'green', 'greens'],
+        keywords: ['colors', 'colours', 'legacy', 'green', 'greens'],
     },
 
     {
@@ -297,7 +299,7 @@ export const variableColours = [
         value: '#98ddb8',
         groupName: 'Greens',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'green', 'greens'],
+        keywords: ['colors', 'colours', 'legacy', 'green', 'greens'],
     },
     {
         aliasId: undefined,
@@ -306,7 +308,7 @@ export const variableColours = [
         value: '#76d1a1',
         groupName: 'Greens',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'green', 'greens'],
+        keywords: ['colors', 'colours', 'legacy', 'green', 'greens'],
     },
     {
         aliasId: undefined,
@@ -315,7 +317,7 @@ export const variableColours = [
         value: '#23c576',
         groupName: 'Greens',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'green', 'greens'],
+        keywords: ['colors', 'colours', 'legacy', 'green', 'greens'],
     },
     {
         aliasId: undefined,
@@ -324,7 +326,7 @@ export const variableColours = [
         value: '#1bb362',
         groupName: 'Greens',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'green', 'greens'],
+        keywords: ['colors', 'colours', 'legacy', 'green', 'greens'],
     },
     {
         aliasId: undefined,
@@ -333,7 +335,7 @@ export const variableColours = [
         value: '#14a553',
         groupName: 'Greens',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'green', 'greens'],
+        keywords: ['colors', 'colours', 'legacy', 'green', 'greens'],
     },
     {
         aliasId: undefined,
@@ -342,7 +344,7 @@ export const variableColours = [
         value: '#0e9843',
         groupName: 'Greens',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'green', 'greens'],
+        keywords: ['colors', 'colours', 'legacy', 'green', 'greens'],
     },
     {
         aliasId: undefined,
@@ -351,7 +353,7 @@ export const variableColours = [
         value: '#088a35',
         groupName: 'Greens',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'green', 'greens'],
+        keywords: ['colors', 'colours', 'legacy', 'green', 'greens'],
     },
     {
         aliasId: undefined,
@@ -360,7 +362,7 @@ export const variableColours = [
         value: '#016a19',
         groupName: 'Greens',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'green', 'greens'],
+        keywords: ['colors', 'colours', 'legacy', 'green', 'greens'],
     },
 
     // legacy - blue
@@ -371,7 +373,7 @@ export const variableColours = [
         value: '#eef5ff',
         groupName: 'Blues',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'blue', 'blues'],
+        keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
         aliasId: undefined,
@@ -380,7 +382,7 @@ export const variableColours = [
         value: '#cae1fc',
         groupName: 'Blues',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'blue', 'blues'],
+        keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
 
     {
@@ -390,7 +392,7 @@ export const variableColours = [
         value: '#b0d2fb',
         groupName: 'Blues',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'blue', 'blues'],
+        keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
         aliasId: undefined,
@@ -399,7 +401,7 @@ export const variableColours = [
         value: '#96c4fa',
         groupName: 'Blues',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'blue', 'blues'],
+        keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
         aliasId: undefined,
@@ -408,7 +410,7 @@ export const variableColours = [
         value: '#63b1f9',
         groupName: 'Blues',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'blue', 'blues'],
+        keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
         aliasId: undefined,
@@ -417,7 +419,7 @@ export const variableColours = [
         value: '#509cf6',
         groupName: 'Blues',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'blue', 'blues'],
+        keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
         aliasId: undefined,
@@ -426,7 +428,7 @@ export const variableColours = [
         value: '#428cf4',
         groupName: 'Blues',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'blue', 'blues'],
+        keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
         aliasId: undefined,
@@ -435,7 +437,7 @@ export const variableColours = [
         value: '#347df1',
         groupName: 'Blues',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'blue', 'blues'],
+        keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
         aliasId: undefined,
@@ -444,7 +446,7 @@ export const variableColours = [
         value: '#266ef0',
         groupName: 'Blues',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'blue', 'blues'],
+        keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
         aliasId: undefined,
@@ -453,7 +455,7 @@ export const variableColours = [
         value: '#104ce8',
         groupName: 'Blues',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'blue', 'blues'],
+        keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
 
     {
@@ -463,7 +465,7 @@ export const variableColours = [
         value: '#19a9e5',
         groupName: 'Sky blues',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'blue', 'blues'],
+        keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
 
     // legacy - red
@@ -474,7 +476,7 @@ export const variableColours = [
         value: '#fef7f6',
         groupName: 'Reds',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'red', 'reds'],
+        keywords: ['colors', 'colours', 'legacy', 'red', 'reds'],
     },
     {
         aliasId: undefined,
@@ -483,7 +485,7 @@ export const variableColours = [
         value: '#f9cbc7',
         groupName: 'Reds',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'red', 'reds'],
+        keywords: ['colors', 'colours', 'legacy', 'red', 'reds'],
     },
 
     {
@@ -493,7 +495,7 @@ export const variableColours = [
         value: '#f5b1ab',
         groupName: 'Reds',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'red', 'reds'],
+        keywords: ['colors', 'colours', 'legacy', 'red', 'reds'],
     },
     {
         aliasId: undefined,
@@ -502,7 +504,7 @@ export const variableColours = [
         value: '#f2988f',
         groupName: 'Reds',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'red', 'reds'],
+        keywords: ['colors', 'colours', 'legacy', 'red', 'reds'],
     },
     {
         aliasId: undefined,
@@ -511,7 +513,7 @@ export const variableColours = [
         value: '#f26d5c',
         groupName: 'Reds',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'red', 'reds'],
+        keywords: ['colors', 'colours', 'legacy', 'red', 'reds'],
     },
     {
         aliasId: undefined,
@@ -520,7 +522,7 @@ export const variableColours = [
         value: '#e85244',
         groupName: 'Reds',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'red', 'reds'],
+        keywords: ['colors', 'colours', 'legacy', 'red', 'reds'],
     },
     {
         aliasId: undefined,
@@ -529,7 +531,7 @@ export const variableColours = [
         value: '#e24437',
         groupName: 'Reds',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'red', 'reds'],
+        keywords: ['colors', 'colours', 'legacy', 'red', 'reds'],
     },
     {
         aliasId: undefined,
@@ -538,7 +540,7 @@ export const variableColours = [
         value: '#dd362a',
         groupName: 'Reds',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'red', 'reds'],
+        keywords: ['colors', 'colours', 'legacy', 'red', 'reds'],
     },
     {
         aliasId: undefined,
@@ -547,7 +549,7 @@ export const variableColours = [
         value: '#d8281e',
         groupName: 'Reds',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'red', 'reds'],
+        keywords: ['colors', 'colours', 'legacy', 'red', 'reds'],
     },
     {
         aliasId: undefined,
@@ -556,7 +558,7 @@ export const variableColours = [
         value: '#ad0201',
         groupName: 'Reds',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'red', 'reds'],
+        keywords: ['colors', 'colours', 'legacy', 'red', 'reds'],
     },
 
     {
@@ -566,6 +568,6 @@ export const variableColours = [
         value: '#fb911b',
         groupName: 'Oranges',
         category: 'legacy',
-        keywords: ['cmds', 'colour', 'color', 'colors', 'colours', 'legacy', 'orange', 'oranges'],
+        keywords: ['colors', 'colours', 'legacy', 'orange', 'oranges'],
     },
 ];

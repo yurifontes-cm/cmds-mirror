@@ -1,10 +1,5 @@
 import React, {useState, useEffect} from 'react';
 import {InteractiveExample} from '../Content/InteractiveExample';
-import {Box} from '@cmds/box';
-import {Button} from '@cmds/button';
-import {Spacing} from '@cmds/spacing';
-import {Codeblock} from '@cmds/codeblock';
-
 import {Lozenge} from '@cmds/lozenge';
 
 interface ComponentProps {
@@ -13,7 +8,6 @@ interface ComponentProps {
 
 const LozengeExamplePreview = ({componentProps}: ComponentProps) => {
     const {appearance, isUppercase} = componentProps;
-    console.log(isUppercase);
 
     return (
         <Lozenge {...componentProps}>
