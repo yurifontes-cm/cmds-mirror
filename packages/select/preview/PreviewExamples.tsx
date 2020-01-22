@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {Select} from '../src';
 import {Button} from '@cmds/button';
 import {Input} from '@cmds/input';
@@ -261,7 +261,36 @@ const examples = [
                     <option>Gemma Wong</option>
                 </Select>
             </div>
-        )
+        ),
+    },
+    {
+        name: 'Controlled',
+        category: 'Default',
+        component: () => {
+            const [selectedValue, setSelectedValue] = useState('1');
+
+            console.log('selected value: ', selectedValue);
+
+            return (
+                <Select
+                    id="abc"
+                    label="coffee!!!"
+                    onChange={(event) => {
+                        const {currentTarget} = event;
+                        const {value} = currentTarget;
+
+
+                        setSelectedValue(value);
+                    }}
+                    value={selectedValue}
+                >
+                    <option value="1">wat</option>
+                    <option value="2">hokay</option>
+                    <option value="3">yeaaay</option>
+                </Select>
+            )
+        }
+            
     },
 ];
 
