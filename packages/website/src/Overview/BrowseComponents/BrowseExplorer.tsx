@@ -3,6 +3,7 @@ import {Spacing} from '@cmds/spacing';
 
 import {SearchIcon} from '@cmds/icon';
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
+import {ComponentThumbnail} from './ComponentThumbnail';
 
 // forms
 import {Input} from '@cmds/input';
@@ -39,6 +40,7 @@ import {Tooltip} from '@cmds/tooltip';
 // icon
 import {Lozenge} from '@cmds/lozenge';
 
+import './browse-explorer.scss';
 
 
 
@@ -53,24 +55,8 @@ configure({
  * 2. Add keywords to component meta data so we can search by those
  */
 
-const ComponentThumbnail = ({children, scale = '0.9', overflow = 'visible'}) => {
-    return (
-        <div
-            style={{
-                color: 'rgba(0, 0, 0, 0.5)',
-                display: 'flex',
-                overflow: `${overflow}`,
-                alignItems: 'center',
-                // filter: 'saturate(50%)',
-                'justify-content': 'center',
-                'pointer-events': 'none',
-                width: '100%',
-                'padding': '16px',
-                'z-index': '0',
-                transform: `scale(${scale})`,
-            }}>{children}</div>
-    );
-} 
+
+// {componentThumbnails[cmdsComponent.label]}
 
 const categoryNameMap = {
     'data-visualization': {
@@ -151,6 +137,28 @@ const componentThumbnails = {
         </ComponentThumbnail>
     ),
     ColorPicker: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Codeblock: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Divider: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Steps: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Table: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Banner: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Progress: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    SkeletonLoader: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Spinner: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Toast: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Modal: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    OverflowMenu: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Tooltip: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Icon: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Lozenge: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    ActivityGauge: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    BarChart: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    ChartLegend: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Statistic: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    StatusBadge: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    Spacing: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    CmHeader: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    CardLayout: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
     EditInline: (
         <ComponentThumbnail scale="0.9">
             <EditInline
@@ -170,7 +178,7 @@ const componentThumbnails = {
         </ComponentThumbnail>
     ),
     Card: (
-        <ComponentThumbnail scale="0.75">
+        <ComponentThumbnail scale="0.4">
             <Card
                 actions={[
                     {
@@ -193,7 +201,7 @@ const componentThumbnails = {
         </ComponentThumbnail>
     ),
     Box: (
-        <ComponentThumbnail scale="0.8">
+        <ComponentThumbnail scale="0.5">
             <Box appearance="light">
                 <Spacing childrenSize="base" insideHorizontalSize="medium" insideVerticalSize="medium">
                     <h2 className="cmds-heading-sub-title">Send your first email</h2>
@@ -252,6 +260,11 @@ const componentThumbnails = {
             />
         </ComponentThumbnail>
     ),
+};
+
+
+const ComponentThumbnailWrapper = ({id}) => {
+    return <React.Fragment>{componentThumbnails[id]}</React.Fragment>;
 };
 
 const groupBy = (key: string) => (arr) => {
@@ -380,17 +393,9 @@ const BrowseExplorer = ({docs}) => {
                                                 })
                                                 .map((cmdsComponent) => {
                                                     return (
-                                                        <div>
-                                                                   <a style={{display: 'flex', 'text-decoration': 'none',
-                                                                width: '100%',
-                                                                'align-items': 'center',
-                                                                'justify-content': 'center',
-                                                                    height: 'auto',
-                                                                    'min-height': '200px',
-                                                                    border: '1px solid rgba(0, 0, 0, 0.1)',
-                                                                    background: '#fff',}} href="#">
-                                                                        {componentThumbnails[cmdsComponent.label]}
-                                                                   </a>
+                                                        <div style={{width: '100%'}}>
+                                                            <ComponentThumbnailWrapper
+                                                                id={cmdsComponent.label} />
                                                             <Spacing topSize="tiny">
                                                                 <p style={{'font-size': '14px'}}>
                                                                     {cmdsComponent.label}
