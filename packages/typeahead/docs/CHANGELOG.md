@@ -1,3 +1,9 @@
+## [6.2.0] - 2020-01-22
+
+### 💅 Enhancement
+
+-   Add default value that resets on isInvalid
+
 ## [6.1.3] - 2020-01-16
 
 ### 🐛 Bug fix
