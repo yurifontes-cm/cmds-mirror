@@ -127,16 +127,22 @@ class Tr extends PureComponent<TrProps> {
             >
                 {(isSelectable && onSelect) && (
                     <td className="cmds-td">
-                        <Choice
-                            id={`tr-choice-${id}`}
-                            type="checkbox"
-                            checked={isSelected}
-                            disabled={isSelectableVisible === false} // disallow keyboard access to component
-                            hideLabel={true}
-                            name="selectable-table"
-                            label={label}
-                            onChange={onSelect}
-                        />
+                        <div className="cmds-td__variable-height-wrapper">
+                            <div className="cmds-td__choice-wrapper">
+                                <div className="cmds-td-choice__inner">
+                                    <Choice
+                                        id={`tr-choice-${id}`}
+                                        type="checkbox"
+                                        checked={isSelected}
+                                        disabled={isSelectableVisible === false} // disallow keyboard access to component
+                                        hideLabel={true}
+                                        name="selectable-table"
+                                        label={label}
+                                        onChange={onSelect}
+                                    />
+                                </div>
+                            </div>
+                        </div>
                     </td>
                 )}
                 {React.Children.toArray(children).map((tableCell: any, index: number) => {
