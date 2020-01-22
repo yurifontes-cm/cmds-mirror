@@ -309,6 +309,11 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
             year: year.toString(),
         });
 
+        // if choosing the date from the cal, we are use the date is valid so remove the validation error
+        // if (inputChange == null) {
+        //     setIsValidationError(false);
+        // }
+
         // close the calendar
         if (!inputChange) closeCal();
     };

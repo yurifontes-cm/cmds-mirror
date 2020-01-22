@@ -180,20 +180,22 @@ export const DateInput = ({
     };
 
     useEffect(() => {
-        try {
-            // const [year, month, day] = dateValue.split('-');
-            // const dateFormatted = format(new Date(parseInt(year), parseInt(month) - 1, parseInt(day)), 'yyyy-MM-dd');
-            // setInputVal(dateFormatted);
-            // console.log(dateFormatted);
-            // format checking: the month and the day should be 2 digits (e.g., 02, 13)
-            // if (month.length !== 2 || day.length !== 2) return;
-            // const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
-            // console.log('useEffect', dateValue);
-            if (inputFlag) setInputVal(dateValue);
-            // setInputVal(dateValue);
-        } catch (err) {
-            console.log(err);
-        }
+        // try {
+        //     // const [year, month, day] = dateValue.split('-');
+        //     // const dateFormatted = format(new Date(parseInt(year), parseInt(month) - 1, parseInt(day)), 'yyyy-MM-dd');
+        //     // setInputVal(dateFormatted);
+        //     // console.log(dateFormatted);
+        //     // format checking: the month and the day should be 2 digits (e.g., 02, 13)
+        //     // if (month.length !== 2 || day.length !== 2) return;
+        //     // const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
+        //     // console.log('useEffect', dateValue);
+        //     if (inputFlag) setInputVal(dateValue);
+        //     // setInputVal(dateValue);
+        // } catch (err) {
+        //     console.log(err);
+        // }
+
+        if (inputFlag) setInputVal(dateValue);
     }, [dateValue]);
 
     return (
