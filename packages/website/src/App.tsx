@@ -31,7 +31,7 @@ import {Content} from '~examples/Content';
 // overview
 import {HomeContent} from '~overview/HomeContent';
 import {GettingStarted} from '~overview/GettingStarted';
-import {BrowseComponents} from '~overview/BrowseComponents';
+import {BrowseComponents, BrowseExplorer} from '~overview/BrowseComponents';
 import {ComponentStatus} from '~overview/ComponentStatus';
 
 // layout
@@ -91,6 +91,7 @@ const App = () => (
 
             {/** Overview routes  */}
             <Route exact={true} path="/browse-components" render={() => <BrowseComponents docs={docs} />} />
+            <Route exact={true} path="/browse" render={() => <BrowseExplorer docs={docs} />} />
             <Route exact={true} path="/" render={() => <HomeContent />} />
             <Route exact={true} path="/getting-started" render={() => <GettingStarted />} />
             <Route exact={true} path="/status" render={() => <ComponentStatus />} />

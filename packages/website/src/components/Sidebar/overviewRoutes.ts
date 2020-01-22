@@ -11,7 +11,11 @@ const overviewRoutes = [
     {
         name: 'Browse components',
         folderName: '/browse-components',
-    }
+    },
+    // {
+    //     name: 'Browse explorer',
+    //     folderName: '/browse',
+    // },
 ];
 
 

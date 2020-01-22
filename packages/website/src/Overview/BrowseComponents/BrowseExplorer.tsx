@@ -1,0 +1,447 @@
+import React, {useState, useEffect} from 'react';
+import {Spacing} from '@cmds/spacing';
+
+import {SearchIcon} from '@cmds/icon';
+import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
+
+// forms
+import {Input} from '@cmds/input';
+import {Button} from '@cmds/button';
+import {Choice} from '@cmds/choice';
+import {EditInline} from '@cmds/edit-inline';
+import {Select} from '@cmds/select';
+import {Textarea} from '@cmds/textarea';
+import {Toggle} from '@cmds/toggle';
+import {Typeahead} from '@cmds/typeahead';
+
+// structure
+import {Box} from '@cmds/box';
+import {Card} from '@cmds/card';
+import {Steps} from '@cmds/steps';
+import {Table, Tr, Td} from '@cmds/table';
+import {Codeblock} from '@cmds/codeblock';
+import {Divider} from '@cmds/divider';
+import {Tabs} from '@cmds/tabs';
+
+// feedback
+import {Banner} from '@cmds/banner';
+import {Progress} from '@cmds/progress';
+import {SkeletonLoader} from '@cmds/skeleton-loader';
+import {Spinner} from '@cmds/spinner';
+import {Toast} from '@cmds/toast';
+
+// overlays
+import {Modal} from '@cmds/modal';
+import {OverflowMenu} from '@cmds/overflow-menu';
+import {Tooltip} from '@cmds/tooltip';
+
+// icons and labels
+// icon
+import {Lozenge} from '@cmds/lozenge';
+
+
+
+
+
+configure({
+    ignoreTags: [],
+});
+/**
+ * Todo:
+
+ * 1. Add component previews
+ * 2. Add keywords to component meta data so we can search by those
+ */
+
+const ComponentThumbnail = ({children, scale = '0.9', overflow = 'visible'}) => {
+    return (
+        <div
+            style={{
+                color: 'rgba(0, 0, 0, 0.5)',
+                display: 'flex',
+                overflow: `${overflow}`,
+                alignItems: 'center',
+                // filter: 'saturate(50%)',
+                'justify-content': 'center',
+                'pointer-events': 'none',
+                width: '100%',
+                'padding': '16px',
+                'z-index': '0',
+                transform: `scale(${scale})`,
+            }}>{children}</div>
+    );
+} 
+
+const categoryNameMap = {
+    'data-visualization': {
+        label: 'Data visualization',
+        description: 'Stuff',
+        order: 7,
+    },
+    'icons-labels': {
+        label: 'Icons & labels',
+        description: 'Icons and shit',
+        order: 6,
+    },
+    'overlays': {
+        label: 'Overlays',
+        description: 'overlays and stuff',
+        order: 5,
+    },
+    'layout': {
+        label: 'Layout',
+        description: 'Laying out the page',
+        order: 8,
+    },
+    'navigation': {
+        label: 'Navigation',
+        description: 'Navigating and shit',
+        order: 9,
+    },
+    'templates': {
+        label: 'Templates',
+        description: 'Structural templates',
+        order: 10,
+    },
+    'forms': {
+        label: 'Forms',
+        description: 'Form elements',
+        order: 1,
+    },
+    'structure': {
+        label: 'Structure',
+        description: 'Components that frame other components',
+        order: 3,
+    },
+    'feedback-indicators': {
+        label: 'Feedback indicators',
+        description: 'Components which give the user feedback',
+        order: 4,
+    }
+}
+
+const componentThumbnails = {
+    Input: (
+        <ComponentThumbnail scale="0.9">
+            <Input label="Your name" id="preview" />
+        </ComponentThumbnail>
+    ),
+    Button: (
+        <ComponentThumbnail scale="0.8">
+            <div className="cmds-g-layout-grouping">
+                <Button appearance="primary">Button</Button>
+
+                <Button appearance="link">Cancel</Button>
+            </div>
+        </ComponentThumbnail>
+    ),
+    Choice: (
+        <ComponentThumbnail scale="0.9">
+            <div>
+                <Choice checked={true} onChange={() => {}} id="songs-pre-selected_1" label="Radio" name="choices" />
+                <Choice
+                    type="checkbox"
+                    checked={true}
+                    onChange={() => {}}
+                    id="songs-pre-selected_1"
+                    label="Checkbox"
+                    name="choices"
+                />
+            </div>
+        </ComponentThumbnail>
+    ),
+    ColorPicker: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
+    EditInline: (
+        <ComponentThumbnail scale="0.9">
+            <EditInline
+                editButtonText="Rename"
+                id="default"
+                isEditable={true}
+                onCancelEditable={() => {}}
+                onChange={() => {}}
+                onEnterEditable={() => {}}
+                value={'Campaign name'}
+            />
+        </ComponentThumbnail>
+    ),
+    Input: (
+        <ComponentThumbnail scale="0.9">
+            <Input label="Your name" id="preview" />
+        </ComponentThumbnail>
+    ),
+    Card: (
+        <ComponentThumbnail scale="0.75">
+            <Card
+                actions={[
+                    {
+                        id: 'delete-campaign',
+                        name: 'Delete',
+                        onClick: () => {
+                            console.log('you clicked delete:', id);
+                        },
+                        isDestructiveAction: true,
+                    },
+                ]}
+                id="card"
+                href="#"
+                title="Living in Another World"
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Ffirst-avenue.com%2Fsites%2Fdefault%2Ffiles%2Fimages%2Fevents%2FNeon-Trees-Pop-Psychology.jpg&f=1&nofb=1"
+                label="Living in Another World">
+                There’s a part in me that belongs, I’m feeling it coming, it’s gone. I’ll always know there’s a part
+                that won’t let go
+            </Card>
+        </ComponentThumbnail>
+    ),
+    Box: (
+        <ComponentThumbnail scale="0.8">
+            <Box appearance="light">
+                <Spacing childrenSize="base" insideHorizontalSize="medium" insideVerticalSize="medium">
+                    <h2 className="cmds-heading-sub-title">Send your first email</h2>
+                    <p>Try our drag-and-drop email builder</p>
+                    <Button appearance="primary">Create</Button>
+                </Spacing>
+            </Box>
+        </ComponentThumbnail>
+    ),
+    Select: (
+        <ComponentThumbnail scale="0.9">
+            <Select id="select-beverage" label="Pick a tea" placeholderText="Choose a beverage" onChange={() => {}}>
+                <option>Green tea</option>
+                <option>Filter coffee</option>
+                <option>Full cream milk</option>
+                <option>Chocolate milk</option>
+                <option>Berry fruit juice</option>
+                <option>Vegetable juice</option>
+                <option>Vegan protein shake</option>
+                <option>Coca Cola</option>
+                <option>Coke No Sugar</option>
+                <option>Sprite</option>
+                <option>Tap water</option>
+                <option>Sparkling water</option>
+            </Select>
+        </ComponentThumbnail>
+    ),
+    Textarea: (
+        <ComponentThumbnail scale="0.8">
+            <Textarea id="textarea-description" label="Paste HTML" />
+        </ComponentThumbnail>
+    ),
+    Toggle: (
+        <ComponentThumbnail scale="0.9">
+            <Toggle
+                id="toggle-email-notification"
+                hideLabel={true}
+                label="Email notifications for updates"
+                onChange={() => {}}
+            />
+        </ComponentThumbnail>
+    ),
+    Typeahead: (
+        <ComponentThumbnail scale="0.9">
+            <Typeahead
+                id="Default"
+                label="Default typeahead"
+                hideLabel={false}
+                onChange={() => {}}
+                data={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                placeholder="Select your name"
+            />
+        </ComponentThumbnail>
+    ),
+};
+
+const groupBy = (key: string) => (arr) => {
+    return arr.reduce((acc, curr) => {
+
+        const keyVal = curr[key];
+
+        const existsInObject = Boolean(acc[keyVal]);
+
+
+        const result = {
+            ...acc,
+            [keyVal]: existsInObject ? [...acc[keyVal], curr] : [curr],
+
+        }
+
+        return result;
+    }, {});
+}
+
+const BrowseExplorer = ({docs}) => {
+
+    const [searchText, setSearchText] = useState('');
+
+    // filter out child components, re map objects to label/value
+    const filteredComponents = docs.filter(doc => !doc.isChildComponent).map(item => {
+        const {displayName, folderName, category} = item;
+
+        return {
+            category,
+            label: displayName,
+            value: folderName,
+        }
+    });
+
+    const groupByCategory = groupBy('category');
+
+    const componentsGroupedByCategory = groupByCategory(filteredComponents);
+
+    const componentsSearched = filteredComponents.filter(cmdsComponent => {
+        const { label } = cmdsComponent;
+
+        return label.toLowerCase().includes(searchText.toLowerCase());
+
+    });
+
+    const categoriesWithContent = componentsSearched.map(item => item.category);
+
+    const keyMap = {
+        CANCEL: 'escape',
+    };
+
+    const handlers = {
+        CANCEL: () => {
+            setSearchText('');
+        },
+    };
+
+
+    return (
+        <div className="c-content">
+            <Spacing bottomSize="small">
+                <h1 className="doc-h1">Browse components</h1>
+            </Spacing>
+            <div
+                style={{
+                    position: 'sticky',
+                    top: '-130px',
+                    left: 0,
+                    'z-index': '5',
+                    background: 'rgb(250, 250, 250)',
+                    'border-bottom': '1px solid #ddd',
+                }}>
+                <Spacing bottomSize="large" topSize="x-large">
+                    <HotKeys keyMap={keyMap} handlers={handlers}>
+                        <Input
+                            id="browse"
+                            label="Browse components"
+                            placeholder="Search components..."
+                            icon={<SearchIcon size="16" />}
+                            hideLabel={true}
+                            value={searchText}
+                            onChange={(event) => {
+                                const {currentTarget} = event;
+                                const {value} = currentTarget;
+
+                                setSearchText(value);
+                            }}
+                        />
+                    </HotKeys>
+                </Spacing>
+            </div>
+            <div>
+                <Spacing insideVerticalSize="large">
+                    {Object.keys(componentsGroupedByCategory)
+                        .sort((a, b) => {
+                            const orderA = categoryNameMap[a].order;
+                            const orderB = categoryNameMap[b].order;
+                            return orderA > orderB ? 1 : -1;
+                        })
+                        .filter((item) => {
+                            return categoriesWithContent.includes(item);
+                        })
+                        .map((categoryName) => {
+                            return (
+                                <React.Fragment>
+                                    <div style={{width: '100%'}}>
+                                        <Spacing bottomSize="base">
+                                            <h2 style={{'font-size': '24px'}}>{categoryNameMap[categoryName].label}</h2>
+                                            <p>{categoryNameMap[categoryName].description}</p>
+                                        </Spacing>
+                                    </div>
+                                    <Spacing bottomSize="large">
+                                        <div
+                                            style={{
+                                                display: 'grid',
+                                                'grid-template-columns': '1fr 1fr 1fr 1fr',
+                                                'grid-gap': '1rem',
+                                            }}>
+                                            {filteredComponents
+                                                .filter((cmdsComponent) => cmdsComponent.category === categoryName)
+                                                .filter((cmdsComponent) => {
+                                                    const {label} = cmdsComponent;
+
+                                                    return label.toLowerCase().includes(searchText.toLowerCase());
+                                                })
+                                                .map((cmdsComponent) => {
+                                                    return (
+                                                        <div>
+                                                                   <a style={{display: 'flex', 'text-decoration': 'none',
+                                                                width: '100%',
+                                                                'align-items': 'center',
+                                                                'justify-content': 'center',
+                                                                    height: 'auto',
+                                                                    'min-height': '200px',
+                                                                    border: '1px solid rgba(0, 0, 0, 0.1)',
+                                                                    background: '#fff',}} href="#">
+                                                                        {componentThumbnails[cmdsComponent.label]}
+                                                                   </a>
+                                                            <Spacing topSize="tiny">
+                                                                <p style={{'font-size': '14px'}}>
+                                                                    {cmdsComponent.label}
+                                                                </p>
+                                                            </Spacing>
+                                                        </div>
+                                                    );
+                                                })}
+                                        </div>
+                                    </Spacing>
+                                </React.Fragment>
+                            );
+                        })}
+                </Spacing>
+            </div>
+        </div>
+    );
+}
+
+export {BrowseExplorer};
+
+/**
+ * {filteredComponents.map(cmdsComponent => {
+                    return (
+                        <div>
+                            <div style={{width: '250px', height: '200px', border: '1px solid #ddd', background: '#fff'}}>
+
+                            </div>
+                            <Spacing topSize="tiny">
+                                <p style={{ 'font-size': '14px' }}>
+                                    {cmdsComponent.label}
+                                </p>
+                            </Spacing>
+
+                        </div>
+                    )
+                })}
+ */
+
+/**
+ * <Typeahead
+                    id="Long"
+                    label="Long typeahead"
+                    hideLabel={true}
+                    onChange={(selected) => {
+                        const {value} = selected;
+
+                        // navigate too the folder name
+                        window.location.assign(`/#/${value}`);
+                    }}
+                    data={filteredComponents}
+                    placeholder="Search components..."
+                />
+ */
