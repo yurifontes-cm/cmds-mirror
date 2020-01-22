@@ -44,12 +44,24 @@ export const DateInput = ({
             return;
         }
 
+        // setTimeout(() => {
+        //     // if (document.activeElement.id !== id && key === 'Tab') {
+        //     if (event.shiftKey && key === 'Tab') {
+        //         console.log('!!');
+        //         closeCal(true);
+        //     }
+        // }, 100);
+
+        if (event.shiftKey && key === 'Tab') {
+            closeCal();
+        }
+
         if (key === 'ArrowDown') {
             const focusableElement = document.querySelector('.is-selected.c-datepicker__day--btn');
 
             // if (focusableElement === null) return;
             // focusableElement.focus();
-            console.log('DateInput:', id);
+            // console.log('DateInput:', id);
             if (focusableElement === null) {
                 onFocus();
             } else {
@@ -150,7 +162,7 @@ export const DateInput = ({
             // format checking: the month and the day should be 2 digits (e.g., 02, 13)
             // if (month.length !== 2 || day.length !== 2) return;
             // const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
-            console.log('useEffect', dateValue);
+            // console.log('useEffect', dateValue);
             if (inputFlag) setInputVal(dateValue);
             // setInputVal(dateValue);
         } catch (err) {
@@ -159,7 +171,7 @@ export const DateInput = ({
     }, [dateValue]);
 
     const handleInputVal = () => {
-        console.log('handleInputVal', inputVal);
+        // console.log('handleInputVal', inputVal);
         const [year, month, day] = inputVal.split('-');
         if (month == null || day == null) {
             return dateValue;
@@ -168,14 +180,14 @@ export const DateInput = ({
             const daySplit = day.split('');
 
             // if (monthSplit[0] === '0' || daySplit[0] === '0') {
-            console.log('split', daySplit[0]);
-            console.log('length', daySplit.length);
+            // console.log('split', daySplit[0]);
+            // console.log('length', daySplit.length);
             if (monthSplit.length < 2 || daySplit.length < 2 || monthSplit[0] === '0' || daySplit[0] === '0') {
-                console.log('keep');
+                // console.log('keep');
                 return inputVal;
             } else {
                 const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
-                console.log('change');
+                // console.log('change');
                 return newDateValue;
             }
         }
