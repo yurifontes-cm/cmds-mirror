@@ -360,7 +360,7 @@ const componentThumbnails = {
     ),
     Box: (href) => (
         <ComponentThumbnail href={href} scale="0.5">
-            <div style={{width: '100%'}}>
+            <div style={{width: '400px', transform: 'translateX(-75px)'}}>
                 <Box appearance="light">
                     <Spacing childrenSize="base" insideHorizontalSize="medium" insideVerticalSize="medium">
                         <h2 className="cmds-heading-sub-title">Send your first email</h2>
