@@ -51,6 +51,7 @@ const packages = fs.readdirSync('..').map(key => {
     const menuName = packageFile['cmds:menuname'] || name;
     const qaHook = packageFile['cmds:qahook'] || '';
     const shortdesc = packageFile['cmds:shortdesc'];
+    const keywords = packageFile['keywords'] || [];
     const {category} = packageFile;
     const imports = packageFile['cmds:imports'] ? (packageFile['cmds:imports'] || imports) : null;
     const childComponents = packageFile['cmds:childcomponents'] || null;
@@ -96,7 +97,8 @@ const packages = fs.readdirSync('..').map(key => {
             changelogData,
             status,
             version,
-            qaHook
+            qaHook,
+            keywords
         });
     });
 
