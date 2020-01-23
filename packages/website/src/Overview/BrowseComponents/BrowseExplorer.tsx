@@ -215,7 +215,7 @@ const componentThumbnails = {
     ),
     Progress: (href) => (
         <ComponentThumbnail href={href} scale="0.75">
-            <div style={{width: '300px', 'transform': 'translateX(-28px)'}}>
+            <div style={{width: '300px', transform: 'translateX(-28px)'}}>
                 <Progress percent={(3 / 5) * 100}>You have completed 3 of 5 actions</Progress>
             </div>
         </ComponentThumbnail>
@@ -231,8 +231,11 @@ const componentThumbnails = {
         </ComponentThumbnail>
     ),
     Toast: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            No thumbnail yet.
+        <ComponentThumbnail href={href} scale="0.8">
+            <Toast id="toastymctoast">
+                <h3 className="cmds-toast__heading">Campaign copied</h3>
+                <p>Success!</p>
+            </Toast>
         </ComponentThumbnail>
     ),
     Modal: (href) => (
@@ -257,7 +260,9 @@ const componentThumbnails = {
     ),
     Lozenge: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
-            No thumbnail yet.
+            <div style={{display: 'flex', 'justify-content': 'center'}}>
+                <Lozenge appearance="light">Advanced</Lozenge>
+            </div>
         </ComponentThumbnail>
     ),
     ActivityGauge: (href) => (
