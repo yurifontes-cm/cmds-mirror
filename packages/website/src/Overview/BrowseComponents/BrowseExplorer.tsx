@@ -22,7 +22,7 @@ import {Steps} from '@cmds/steps';
 import {Table, Tr, Td} from '@cmds/table';
 import {Codeblock} from '@cmds/codeblock';
 import {Divider} from '@cmds/divider';
-import {Tabs} from '@cmds/tabs';
+import {Tabs, Tab} from '@cmds/tabs';
 
 // feedback
 import {Banner} from '@cmds/banner';
@@ -50,9 +50,9 @@ configure({
 });
 /**
  * Todo:
- * 1. Add keywords to component meta data so we can search by those
- * 2. Add component previews for easy components
- * 3. Export contents of hard to get to components (modal/colorpicker/overflowmenu)
+ * 1. Add component previews for easy components
+ * 2. Export contents of hard to get to components (modal/colorpicker/overflowmenu)
+ * 3. Refine component previews
  */
 
 
@@ -114,7 +114,7 @@ const componentThumbnails = {
     ),
     Button: (href) => (
         <ComponentThumbnail href={href} scale="0.8">
-            <div className="cmds-g-layout-grouping">
+            <div className="cmds-g-layout-grouping" style={{'justify-content': 'center'}}>
                 <Button appearance="primary">Button</Button>
 
                 <Button appearance="link">Cancel</Button>
@@ -123,7 +123,7 @@ const componentThumbnails = {
     ),
     Choice: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
-            <div>
+            <div style={{'margin-left': '5rem'}}>
                 <Choice checked={true} onChange={() => {}} id="songs-pre-selected_1" label="Radio" name="choices" />
                 <Choice
                     type="checkbox"
@@ -142,13 +142,24 @@ const componentThumbnails = {
         </ComponentThumbnail>
     ),
     Codeblock: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            No thumbnail yet.
+        <ComponentThumbnail href={href} scale="0.75">
+            <Codeblock language="html">
+                {`<Spacing outsideSize="xx-large">
+    <Spacing childrenSize="base">
+        <h1 className="doc-h1">Layering</h1>
+        <p className="doc-shortdesc">
+            The layering values are used to update stacking order if elements need to be visible on top of other elements.
+        </p>
+    </Spacing>
+</Spacing>`}
+            </Codeblock>
         </ComponentThumbnail>
     ),
     Divider: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
-            No thumbnail yet.
+            <p>A divider appears below this paragraph.</p>
+            <Divider spacing="base" />
+            <p>A divider appears above this paragraph.</p>
         </ComponentThumbnail>
     ),
     Steps: (href) => (
@@ -253,15 +264,17 @@ const componentThumbnails = {
     ),
     EditInline: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
-            <EditInline
-                editButtonText="Rename"
-                id="default"
-                isEditable={true}
-                onCancelEditable={() => {}}
-                onChange={() => {}}
-                onEnterEditable={() => {}}
-                value={'Campaign name'}
-            />
+            <div style={{'margin-left': '2rem'}}>
+                <EditInline
+                    editButtonText="Rename"
+                    id="default"
+                    isEditable={true}
+                    onCancelEditable={() => {}}
+                    onChange={() => {}}
+                    onEnterEditable={() => {}}
+                    value={'Campaign name'}
+                />
+            </div>
         </ComponentThumbnail>
     ),
     Input: (href) => (
@@ -270,8 +283,18 @@ const componentThumbnails = {
         </ComponentThumbnail>
     ),
     Tabs: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            <Input label="Your name" id="preview" />
+        <ComponentThumbnail href={href} scale="0.75">
+            <Tabs label="Label for tab group">
+                <Tab id="tab-id-1" title="One">
+                    Tab content
+                </Tab>
+                <Tab id="tab-id-2" title="Two">
+                    Tab content
+                </Tab>
+                <Tab id="tab-id-3" title="Three">
+                    Tab content
+                </Tab>
+            </Tabs>
         </ComponentThumbnail>
     ),
     Card: (href) => (
@@ -299,13 +322,15 @@ const componentThumbnails = {
     ),
     Box: (href) => (
         <ComponentThumbnail href={href} scale="0.5">
-            <Box appearance="light">
-                <Spacing childrenSize="base" insideHorizontalSize="medium" insideVerticalSize="medium">
-                    <h2 className="cmds-heading-sub-title">Send your first email</h2>
-                    <p>Try our drag-and-drop email builder</p>
-                    <Button appearance="primary">Create</Button>
-                </Spacing>
-            </Box>
+            <div style={{width: '100%'}}>
+                <Box appearance="light">
+                    <Spacing childrenSize="base" insideHorizontalSize="medium" insideVerticalSize="medium">
+                        <h2 className="cmds-heading-sub-title">Send your first email</h2>
+                        <p>Try our drag-and-drop email builder</p>
+                        <Button appearance="primary">Create</Button>
+                    </Spacing>
+                </Box>
+            </div>
         </ComponentThumbnail>
     ),
     Select: (href) => (
@@ -333,12 +358,21 @@ const componentThumbnails = {
     ),
     Toggle: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
-            <Toggle
-                id="toggle-email-notification"
-                hideLabel={true}
-                label="Email notifications for updates"
-                onChange={() => {}}
-            />
+            <div className="cmds-g-layout-grouping" style={{'justify-content': 'center'}}>
+                <Toggle
+                    id="toggle-email-notification"
+                    hideLabel={true}
+                    label="Email notifications for updates"
+                    onChange={() => {}}
+                />
+                <Toggle
+                    id="toggle-email-notification"
+                    hideLabel={true}
+                    label="Email notifications for updates"
+                    onChange={() => {}}
+                    checked={true}
+                />
+            </div>
         </ComponentThumbnail>
     ),
     Typeahead: (href) => (
