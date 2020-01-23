@@ -18,6 +18,12 @@
   "files": [
     "dist"
   ],
+  "keywords": [
+    "data",
+    "visualization",
+    "visualisation",
+    "reporting"
+  ],
   "category": "data-visualization",
   "cmds:status": "stable",
   "cmds:component": "status-badge",
