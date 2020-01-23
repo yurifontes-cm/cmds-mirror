@@ -15,6 +15,14 @@
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
+  "keywords": [
+    "labels",
+    "icons",
+    "arrow",
+    "cross",
+    "x",
+    "star"
+  ],
   "files": [
     "dist"
   ],

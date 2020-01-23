@@ -15,6 +15,15 @@
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
+  "keywords": [
+    "structure",
+    "organise",
+    "organize",
+    "content",
+    "accordion",
+    "accordian",
+    "panels"
+  ],
   "files": [
     "dist"
   ],

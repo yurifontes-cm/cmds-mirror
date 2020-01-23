@@ -15,6 +15,11 @@
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
+  "keywords": [
+    "dropdown",
+    "forms",
+    "options"
+  ],
   "files": [
     "dist"
   ],

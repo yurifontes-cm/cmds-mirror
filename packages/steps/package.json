@@ -15,6 +15,12 @@
     "preview": "cd ../.. && npm run preview @cmds/steps react",
     "start": "npm run preview"
   },
+  "keywords": [
+    "feedback",
+    "bar",
+    "wizard",
+    "numbers"
+  ],
   "files": [
     "dist"
   ],
