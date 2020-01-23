@@ -24,9 +24,11 @@ export const DateInput = ({
     onBlur,
     closeCal,
     inputFlag,
+    isError,
+    setIsError,
 }: DateInputProps) => {
     const [inputVal, setInputVal] = useState(dateValue);
-    const [isError, setIsError] = useState(false);
+    // const [isError, setIsError] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {

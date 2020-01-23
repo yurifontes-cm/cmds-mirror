@@ -122,6 +122,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
     // declare states
     // current cal value
     const [isActive, setIsActive] = useState(false);
+    const [isError, setIsError] = useState(false);
     const [inputFlag, setInputFlag] = useState(false);
     const [curCal, setCurCal] = useState(date);
     const [focusFalg, setFocusFlat] = useState(true);
@@ -492,6 +493,8 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
                         // dateValue={formatDateValue()}
                         closeCal={closeCal}
                         inputFlag={inputFlag}
+                        isError={isError}
+                        setIsError={setIsError}
                     />
                 </div>
                 {showCal && (
