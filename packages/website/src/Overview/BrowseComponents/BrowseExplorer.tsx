@@ -250,7 +250,10 @@ const componentThumbnails = {
     ),
     Tooltip: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
-            No thumbnail yet.
+            <Tooltip isActive={true} id="fourth-tooltip-example" isInline={false} position="bottom-center">
+                <p>Tooltip trigger text</p>
+                <span>Tooltip text</span>
+            </Tooltip>
         </ComponentThumbnail>
     ),
     Icon: (href) => (
