@@ -50,11 +50,10 @@ configure({
 });
 /**
  * Todo:
-
  * 1. Add component previews
  * 2. Add keywords to component meta data so we can search by those
- * 3. Export contents of hard to get to components (modal/colorpicker/overflowmenu)
- * 4. Fix Category descriptions
+ * 4. Export contents of hard to get to components (modal/colorpicker/overflowmenu)
+ * 5. Fix Category descriptions
  */
 
 
@@ -109,13 +108,13 @@ const categoryNameMap = {
 }
 
 const componentThumbnails = {
-    Input: (
-        <ComponentThumbnail scale="0.9">
+    Input: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
             <Input label="Your name" id="preview" />
         </ComponentThumbnail>
     ),
-    Button: (
-        <ComponentThumbnail scale="0.8">
+    Button: (href) => (
+        <ComponentThumbnail href={href} scale="0.8">
             <div className="cmds-g-layout-grouping">
                 <Button appearance="primary">Button</Button>
 
@@ -123,8 +122,8 @@ const componentThumbnails = {
             </div>
         </ComponentThumbnail>
     ),
-    Choice: (
-        <ComponentThumbnail scale="0.9">
+    Choice: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
             <div>
                 <Choice checked={true} onChange={() => {}} id="songs-pre-selected_1" label="Radio" name="choices" />
                 <Choice
@@ -138,31 +137,123 @@ const componentThumbnails = {
             </div>
         </ComponentThumbnail>
     ),
-    ColorPicker: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Codeblock: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Divider: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Steps: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Table: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Banner: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Progress: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    SkeletonLoader: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Spinner: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Toast: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Modal: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    OverflowMenu: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Tooltip: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Icon: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Lozenge: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    ActivityGauge: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    BarChart: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    ChartLegend: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Statistic: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    StatusBadge: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    Spacing: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    CmHeader: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    CardLayout: <ComponentThumbnail scale="0.9">No thumbnail yet.</ComponentThumbnail>,
-    EditInline: (
-        <ComponentThumbnail scale="0.9">
+    ColorPicker: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Codeblock: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Divider: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Steps: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Table: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Banner: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Progress: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    SkeletonLoader: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Spinner: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Toast: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Modal: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    OverflowMenu: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Tooltip: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Icon: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Lozenge: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    ActivityGauge: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    BarChart: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    ChartLegend: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Statistic: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    StatusBadge: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    Spacing: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    CmHeader: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    CardLayout: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            No thumbnail yet.
+        </ComponentThumbnail>
+    ),
+    EditInline: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
             <EditInline
                 editButtonText="Rename"
                 id="default"
@@ -174,13 +265,18 @@ const componentThumbnails = {
             />
         </ComponentThumbnail>
     ),
-    Input: (
-        <ComponentThumbnail scale="0.9">
+    Input: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
             <Input label="Your name" id="preview" />
         </ComponentThumbnail>
     ),
-    Card: (
-        <ComponentThumbnail scale="0.4">
+    Tabs: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
+            <Input label="Your name" id="preview" />
+        </ComponentThumbnail>
+    ),
+    Card: (href) => (
+        <ComponentThumbnail href={href} scale="0.4">
             <Card
                 actions={[
                     {
@@ -202,8 +298,8 @@ const componentThumbnails = {
             </Card>
         </ComponentThumbnail>
     ),
-    Box: (
-        <ComponentThumbnail scale="0.5">
+    Box: (href) => (
+        <ComponentThumbnail href={href} scale="0.5">
             <Box appearance="light">
                 <Spacing childrenSize="base" insideHorizontalSize="medium" insideVerticalSize="medium">
                     <h2 className="cmds-heading-sub-title">Send your first email</h2>
@@ -213,8 +309,8 @@ const componentThumbnails = {
             </Box>
         </ComponentThumbnail>
     ),
-    Select: (
-        <ComponentThumbnail scale="0.9">
+    Select: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
             <Select id="select-beverage" label="Pick a tea" placeholderText="Choose a beverage" onChange={() => {}}>
                 <option>Green tea</option>
                 <option>Filter coffee</option>
@@ -231,13 +327,13 @@ const componentThumbnails = {
             </Select>
         </ComponentThumbnail>
     ),
-    Textarea: (
-        <ComponentThumbnail scale="0.8">
+    Textarea: (href) => (
+        <ComponentThumbnail href={href} scale="0.8">
             <Textarea id="textarea-description" label="Paste HTML" />
         </ComponentThumbnail>
     ),
-    Toggle: (
-        <ComponentThumbnail scale="0.9">
+    Toggle: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
             <Toggle
                 id="toggle-email-notification"
                 hideLabel={true}
@@ -246,8 +342,8 @@ const componentThumbnails = {
             />
         </ComponentThumbnail>
     ),
-    Typeahead: (
-        <ComponentThumbnail scale="0.9">
+    Typeahead: (href) => (
+        <ComponentThumbnail href={href} scale="0.9">
             <Typeahead
                 id="Default"
                 label="Default typeahead"
@@ -265,8 +361,8 @@ const componentThumbnails = {
 };
 
 
-const ComponentThumbnailWrapper = ({id}) => {
-    return <React.Fragment>{componentThumbnails[id]}</React.Fragment>;
+const ComponentThumbnailWrapper = ({id, href}) => {
+    return <React.Fragment>{componentThumbnails[id] && componentThumbnails[id](href)}</React.Fragment>;
 };
 
 const groupBy = (key: string) => (arr) => {
@@ -396,7 +492,7 @@ const BrowseExplorer = ({docs}) => {
                                                 .map((cmdsComponent) => {
                                                     return (
                                                         <div style={{width: '100%'}}>
-                                                            <ComponentThumbnailWrapper
+                                                            <ComponentThumbnailWrapper href={cmdsComponent.value}
                                                                 id={cmdsComponent.label} />
                                                             <Spacing topSize="tiny">
                                                                 <p style={{'font-size': '14px'}}>

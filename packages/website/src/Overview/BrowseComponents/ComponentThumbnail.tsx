@@ -1,9 +1,10 @@
 import React from 'react';
 import './component-thumbnail.scss';
+import {Link} from 'react-router-dom';
 
 const ComponentThumbnail = ({children, href="#", scale = '0.9', overflow = 'visible'}) => {
     return (
-        <a className="c-component-thumbnail" href={href}>
+        <Link to={href} className="c-component-thumbnail">
             <div
                 tabIndex={-1}
                 className="c-component-thumbnail__frame"
@@ -15,7 +16,7 @@ const ComponentThumbnail = ({children, href="#", scale = '0.9', overflow = 'visi
                     <fieldset disabled={true}>{children}</fieldset>
                 </form>
             </div>
-        </a>
+        </Link>
     );
 };
 
