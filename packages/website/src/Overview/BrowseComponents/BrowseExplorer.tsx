@@ -50,10 +50,9 @@ configure({
 });
 /**
  * Todo:
- * 1. Add component previews
- * 2. Add keywords to component meta data so we can search by those
- * 4. Export contents of hard to get to components (modal/colorpicker/overflowmenu)
- * 5. Fix Category descriptions
+ * 1. Add keywords to component meta data so we can search by those
+ * 2. Add component previews for easy components
+ * 3. Export contents of hard to get to components (modal/colorpicker/overflowmenu)
  */
 
 
@@ -62,22 +61,22 @@ configure({
 const categoryNameMap = {
     'data-visualization': {
         label: 'Data visualization',
-        description: 'Stuff',
+        description: 'Compoennts that are for displaying data visually',
         order: 7,
     },
     'icons-labels': {
         label: 'Icons & labels',
-        description: 'Icons and shit',
+        description: 'Components that are of a presentational nature',
         order: 6,
     },
     'overlays': {
         label: 'Overlays',
-        description: 'overlays and stuff',
+        description: 'Components that allow you to interact outside your existing context',
         order: 5,
     },
     'layout': {
         label: 'Layout',
-        description: 'Laying out the page',
+        description: 'Managing page layout',
         order: 8,
     },
     'navigation': {
@@ -92,7 +91,7 @@ const categoryNameMap = {
     },
     'forms': {
         label: 'Forms',
-        description: 'Form elements',
+        description: 'Interactive elements for user interaction',
         order: 1,
     },
     'structure': {
