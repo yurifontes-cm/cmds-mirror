@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {Spacing} from '@cmds/spacing';
 
-import {SearchIcon} from '@cmds/icon';
+import {SearchIcon, TickIcon, CautionIcon, CloseCircleIcon, InfoIcon} from '@cmds/icon';
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
 import {ComponentThumbnail} from './ComponentThumbnail';
 
@@ -257,8 +257,20 @@ const componentThumbnails = {
         </ComponentThumbnail>
     ),
     Icon: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            No thumbnail yet.
+        <ComponentThumbnail href={href} scale="1">
+            <div style={{display: 'flex', 'align-items': 'center', 'justify-content': 'center'}}>
+                <div className="cmds-g-layout-grouping">
+                    <div style={{color: '#000'}}>
+                        <CloseCircleIcon size="32" />
+                    </div>
+                    <div style={{color: 'orange'}}>
+                        <CautionIcon size="32" />
+                    </div>
+                    <div style={{color: 'blue'}}>
+                        <InfoIcon size="32" />
+                    </div>
+                </div>
+            </div>
         </ComponentThumbnail>
     ),
     Lozenge: (href) => (
