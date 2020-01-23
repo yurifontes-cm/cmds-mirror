@@ -19,7 +19,7 @@ import {Typeahead} from '@cmds/typeahead';
 import {Box} from '@cmds/box';
 import {Card} from '@cmds/card';
 import {Steps} from '@cmds/steps';
-import {Table, Tr, Td} from '@cmds/table';
+import {Table, Tr, Td, Th} from '@cmds/table';
 import {Codeblock} from '@cmds/codeblock';
 import {Divider} from '@cmds/divider';
 import {Tabs, Tab} from '@cmds/tabs';
@@ -168,18 +168,56 @@ const componentThumbnails = {
         </ComponentThumbnail>
     ),
     Table: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            No thumbnail yet.
+        <ComponentThumbnail href={href} scale="0.5">
+            <Table>
+                <thead>
+                    <tr>
+                        <Th textAlign="left">Campaign</Th>
+                        <Th width="19%" textAlign="right">
+                            Order
+                        </Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <Td verticalAlign="middle">One</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            1
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle">Two</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            2
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle">Three</Td>
+                        <Td verticalAlign="middle" textAlign="right">
+                            3
+                        </Td>
+                    </tr>
+                </tbody>
+            </Table>
         </ComponentThumbnail>
     ),
     Banner: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            No thumbnail yet.
+        <ComponentThumbnail href={href} scale="0.4">
+            <div style={{width: '500px', transform: 'translateX(-25%)'}}>
+                <Banner appearance="info" heading="Your engagement segments are being calculated">
+                    <p>
+                        It can take up to 48 hours to set up your engagement segments for the first time, but it’s
+                        usually less.
+                    </p>
+                </Banner>
+            </div>
         </ComponentThumbnail>
     ),
     Progress: (href) => (
-        <ComponentThumbnail href={href} scale="0.9">
-            No thumbnail yet.
+        <ComponentThumbnail href={href} scale="0.75">
+            <div style={{width: '300px', 'transform': 'translateX(-28px)'}}>
+                <Progress percent={(3 / 5) * 100}>You have completed 3 of 5 actions</Progress>
+            </div>
         </ComponentThumbnail>
     ),
     SkeletonLoader: (href) => (
