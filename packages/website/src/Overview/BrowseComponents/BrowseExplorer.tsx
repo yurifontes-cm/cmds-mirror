@@ -53,6 +53,8 @@ configure({
 
  * 1. Add component previews
  * 2. Add keywords to component meta data so we can search by those
+ * 3. Export contents of hard to get to components (modal/colorpicker/overflowmenu)
+ * 4. Fix Category descriptions
  */
 
 
