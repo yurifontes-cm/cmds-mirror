@@ -15,6 +15,15 @@
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
+  "keywords": [
+    "frame",
+    "framing",
+    "square",
+    "border",
+    "structure",
+    "notification",
+    "feedback"
+  ],
   "files": [
     "dist"
   ],

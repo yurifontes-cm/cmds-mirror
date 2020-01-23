@@ -16,6 +16,15 @@
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
+  "keywords": [
+    "structure",
+    "menu",
+    "thumbnail",
+    "image",
+    "grid",
+    "overflow menu",
+    "layout"
+  ],
   "files": [
     "dist"
   ],

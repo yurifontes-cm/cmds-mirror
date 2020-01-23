@@ -18,6 +18,9 @@
     "proxydirect": "proxyrep --id direct",
     "tagreset": "node ../../build/tagreset.js --tagversion"
   },
+  "keywords": [
+    "navigation", "header", "main nav", "avatar"
+  ],
   "files": [
     "dist"
   ],
