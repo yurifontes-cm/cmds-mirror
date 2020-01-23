@@ -11,7 +11,7 @@ const ComponentThumbnail = ({children, href="#", scale = '0.9', overflow = 'visi
                     overflow: `${overflow}`,
                     transform: `scale(${scale})`,
                 }}>
-                <form>
+                <form style={{width: '100%'}}>
                     <fieldset disabled={true}>{children}</fieldset>
                 </form>
             </div>
