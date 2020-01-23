@@ -388,9 +388,10 @@ const BrowseExplorer = ({docs}) => {
 
     // filter out child components, re map objects to label/value
     const filteredComponents = docs.filter(doc => !doc.isChildComponent).map(item => {
-        const {displayName, folderName, category} = item;
+        const {displayName, folderName, category, keywords} = item;
 
         return {
+            keywords,
             category,
             label: displayName,
             value: folderName,
@@ -402,9 +403,21 @@ const BrowseExplorer = ({docs}) => {
     const componentsGroupedByCategory = groupByCategory(filteredComponents);
 
     const componentsSearched = filteredComponents.filter(cmdsComponent => {
-        const { label } = cmdsComponent;
+        const {label, keywords} = cmdsComponent;
 
-        return label.toLowerCase().includes(searchText.toLowerCase());
+        const lowercaseSearchTest = searchText.toLowerCase();
+
+        const hasLabelMatch = label.toLowerCase().includes(lowercaseSearchTest);
+
+        return (
+            hasLabelMatch ||
+            keywords.some((keyword) => {
+
+                const lowercaseKeyword = keyword.toLowerCase();
+
+                return lowercaseKeyword.includes(lowercaseSearchTest);
+            })
+        );
 
     });
 
@@ -484,15 +497,30 @@ const BrowseExplorer = ({docs}) => {
                                             {filteredComponents
                                                 .filter((cmdsComponent) => cmdsComponent.category === categoryName)
                                                 .filter((cmdsComponent) => {
-                                                    const {label} = cmdsComponent;
+                                                    const {label, keywords} = cmdsComponent;
 
-                                                    return label.toLowerCase().includes(searchText.toLowerCase());
+                                                    const lowercaseSearchTest = searchText.toLowerCase();
+
+                                                    const hasLabelMatch = label
+                                                        .toLowerCase()
+                                                        .includes(lowercaseSearchTest);
+
+                                                    return (
+                                                        hasLabelMatch ||
+                                                        keywords.some((keyword) => {
+                                                            const lowercaseKeyword = keyword.toLowerCase();
+
+                                                            return lowercaseKeyword.includes(lowercaseSearchTest);
+                                                        })
+                                                    );
                                                 })
                                                 .map((cmdsComponent) => {
                                                     return (
                                                         <div style={{width: '100%'}}>
-                                                            <ComponentThumbnailWrapper href={cmdsComponent.value}
-                                                                id={cmdsComponent.label} />
+                                                            <ComponentThumbnailWrapper
+                                                                href={cmdsComponent.value}
+                                                                id={cmdsComponent.label}
+                                                            />
                                                             <Spacing topSize="tiny">
                                                                 <p style={{'font-size': '14px'}}>
                                                                     {cmdsComponent.label}
