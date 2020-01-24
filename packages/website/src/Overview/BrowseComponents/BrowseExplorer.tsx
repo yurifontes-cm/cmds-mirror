@@ -109,7 +109,7 @@ const BrowseExplorer = ({docs}) => {
                 <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny" style={{'align-items': 'center'}}>
                     <h1 className="doc-h1">Browse components</h1>
 
-                    <Spacing topSize="tiny">
+                    <Spacing topSize="small">
                         <Lozenge>Beta</Lozenge>
                     </Spacing>
                         
