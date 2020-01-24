@@ -60,6 +60,9 @@ export const displayDate = (date: number) => {
         };
     }
 
+    // when date is undefined
+    if (date == null) return;
+
     return date.toString().padStart(2, '0');
 };
 
@@ -210,7 +213,6 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
     };
 
     const handleInputFocus = () => {
-        // console.log('!!');
         setShowCal(true);
         setIsActive(true);
 
@@ -303,6 +305,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
         // setDateValue(`${year}-${month}-${day}`);
 
         // onDateChange({id, day, month: month + 1, year});
+
         onDateChange({
             id,
             day: displayDate(day).toString(),
