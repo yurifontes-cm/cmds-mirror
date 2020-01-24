@@ -22,7 +22,7 @@ import {Tabs, Tab} from '@cmds/tabs';
 // feedback
 import {Banner} from '@cmds/banner';
 import {Progress} from '@cmds/progress';
-import {SkeletonLoader} from '@cmds/skeleton-loader';
+import {SkeletonLoader, SkeletonLoaderItem, SkeletonLoaderRow} from '@cmds/skeleton-loader';
 import {Spinner} from '@cmds/spinner';
 import {Toast} from '@cmds/toast';
 
@@ -171,12 +171,29 @@ export const componentThumbnails: ComponentThumbnailMap = {
            ),
            SkeletonLoader: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+                   <div style={{width: '500px'}}>
+                   <SkeletonLoader>
+                       <SkeletonLoaderItem width="50%" />
+                       <SkeletonLoaderItem width="20%" />
+                       <SkeletonLoaderRow>
+                           <SkeletonLoaderItem width="25%" />
+                           <SkeletonLoaderItem width="25%" />
+                           <SkeletonLoaderItem width="25%" />
+                           <SkeletonLoaderItem width="25%" />
+                       </SkeletonLoaderRow>
+                       <SkeletonLoaderRow>
+                           <SkeletonLoaderItem width="30%" />
+                           <SkeletonLoaderItem width="30%" />
+                           <SkeletonLoaderItem width="20%" />
+                           <SkeletonLoaderItem width="20%" />
+                       </SkeletonLoaderRow>
+                   </SkeletonLoader>
+                   </div>
                </ComponentThumbnail>
            ),
            Spinner: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+                   <Spinner size="large" />
                </ComponentThumbnail>
            ),
            Toast: (href) => (

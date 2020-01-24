@@ -38,3 +38,12 @@
     box-shadow: initial;
     color: currentColor;
 }
+
+.c-component-thumbnail .cmds-spinner__indicator {
+    animation: none;
+    transform: rotate(180deg);
+}
+
+.c-component-thumbnail .cmds-skeleton-loader__row-item::after {
+    animation: none;
+}
