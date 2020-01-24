@@ -107,8 +107,13 @@ export const componentThumbnails: ComponentThumbnailMap = {
                </ComponentThumbnail>
            ),
            Steps: (href) => (
-               <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+               <ComponentThumbnail href={href} scale="0.7">
+                   <Steps step={1} status="completed" title="Your domain">
+                       <div>@ripcurl.com.au</div>
+                   </Steps>
+                   <Steps step={2} status="active" title="DNS settings">
+                       <div>@ripcurl.com.au</div>
+                   </Steps>
                </ComponentThumbnail>
            ),
            Table: (href) => (
@@ -190,16 +195,16 @@ export const componentThumbnails: ComponentThumbnailMap = {
            OverflowMenu: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
                    <div style={{display: 'flex', 'justify-content': 'center'}}>
-                   <OverflowMenu id="campaigns" position="bottom-right">
-                       <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
-                       <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>
-                           Run a design and spam test
-                       </OverflowMenuItem>
-                       <OverflowMenuItem isDestructiveAction={true} onClick={() => console.log('Delete!')}>
-                           Delete
-                       </OverflowMenuItem>
-                   </OverflowMenu>
-                    </div>
+                       <OverflowMenu id="campaigns" position="bottom-right">
+                           <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                           <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>
+                               Run a design and spam test
+                           </OverflowMenuItem>
+                           <OverflowMenuItem isDestructiveAction={true} onClick={() => console.log('Delete!')}>
+                               Delete
+                           </OverflowMenuItem>
+                       </OverflowMenu>
+                   </div>
                </ComponentThumbnail>
            ),
            Tooltip: (href) => (
