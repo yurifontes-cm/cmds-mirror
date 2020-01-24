@@ -32,3 +32,9 @@
     padding: 16px;
     z-index: 0;
 }
+
+.c-component-thumbnail .cmds-button:disabled {
+    background: initial;
+    box-shadow: initial;
+    color: currentColor;
+}

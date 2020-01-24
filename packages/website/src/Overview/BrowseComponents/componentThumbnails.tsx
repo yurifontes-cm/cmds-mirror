@@ -28,7 +28,7 @@ import {Toast} from '@cmds/toast';
 
 // overlays
 import {Modal} from '@cmds/modal';
-import {OverflowMenu} from '@cmds/overflow-menu';
+import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Tooltip} from '@cmds/tooltip';
 
 // icons and labels
@@ -189,7 +189,17 @@ export const componentThumbnails: ComponentThumbnailMap = {
            ),
            OverflowMenu: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+                   <div style={{display: 'flex', 'justify-content': 'center'}}>
+                   <OverflowMenu id="campaigns" position="bottom-right">
+                       <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                       <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>
+                           Run a design and spam test
+                       </OverflowMenuItem>
+                       <OverflowMenuItem isDestructiveAction={true} onClick={() => console.log('Delete!')}>
+                           Delete
+                       </OverflowMenuItem>
+                   </OverflowMenu>
+                    </div>
                </ComponentThumbnail>
            ),
            Tooltip: (href) => (
