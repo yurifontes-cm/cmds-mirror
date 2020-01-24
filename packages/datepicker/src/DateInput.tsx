@@ -108,6 +108,11 @@ export const DateInput = ({
         if (inputFlag) setInputVal(dateValue);
     }, [dateValue]);
 
+    useEffect(() => {
+        // safe guard when keypressdown on date (button)
+        if (inputVal === '-undefined-undefined') setInputVal('');
+    });
+
     return (
         <div className="c-datepicker__input-wrapper">
             <Input

@@ -393,7 +393,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
      * https://reactjs.org/docs/hooks-effect.html#tip-use-multiple-effects-to-separate-concerns
      */
 
-    // requies this when press keys and updated the state, it will do the focus.
+    // requires this when press keys and updated the state, it will do the focus.
     useEffect(() => {
         if (focusFalg) return;
 
