@@ -21,7 +21,7 @@ export const categoryNameMap = {
     },
     navigation: {
         label: 'Navigation',
-        description: 'Navigating and shit',
+        description: 'Navigating our app',
         order: 9,
     },
     templates: {
