@@ -3,6 +3,7 @@ import {Spacing} from '@cmds/spacing';
 
 import {SearchIcon} from '@cmds/icon';
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
+import {Lozenge} from '@cmds/lozenge';
 
 import {componentThumbnails} from './componentThumbnails';
 
@@ -105,7 +106,14 @@ const BrowseExplorer = ({docs}) => {
     return (
         <div className="c-content">
             <Spacing bottomSize="small">
-                <h1 className="doc-h1">Browse components</h1>
+                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny" style={{'align-items': 'center'}}>
+                    <h1 className="doc-h1">Browse components</h1>
+
+                    <Spacing topSize="tiny">
+                        <Lozenge>Beta</Lozenge>
+                    </Spacing>
+                        
+                </div>
             </Spacing>
             <div
                 style={{
