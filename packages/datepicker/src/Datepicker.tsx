@@ -210,7 +210,6 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
     };
 
     const handleInputFocus = () => {
-        // console.log('!!');
         setShowCal(true);
         setIsActive(true);
 
