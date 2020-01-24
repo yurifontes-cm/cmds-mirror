@@ -1,9 +1,8 @@
-## 0.2.0 (2019-11-07)
+## 0.2.0 (2020-01-24)
 
 🏠 Internal
 
--   Refactor functions, making more compositioning
--   Add Typescript
+-   Fix all the issues
 
 ## 0.0.1 (2019-11-07)
 
