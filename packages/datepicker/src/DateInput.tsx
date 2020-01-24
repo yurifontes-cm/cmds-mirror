@@ -24,9 +24,11 @@ export const DateInput = ({
     onBlur,
     closeCal,
     inputFlag,
+    isError,
+    setIsError,
 }: DateInputProps) => {
     const [inputVal, setInputVal] = useState(dateValue);
-    const [isError, setIsError] = useState(false);
+    // const [isError, setIsError] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -89,6 +91,12 @@ export const DateInput = ({
         // const formatted = format(new Date(parseInt(year), parseInt(month), parseInt(day)), 'yyyy-MM-dd')
         //     .toLowerCase()
         //     .replace(' ', '');
+
+        if (inputValue.length !== 10) {
+            setInputVal(inputValue);
+            return;
+        }
+
         try {
             const [yearFormatted, monthFormatted, dayFormatted] = format(parsed, 'yyyy-MM-dd')
                 // const [yearFormatted, monthFormatted, dayFormatted] = format(new Date(year, month, day), 'yyyy-MM-dd')
