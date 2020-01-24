@@ -146,8 +146,8 @@ export const componentThumbnails: ComponentThumbnailMap = {
                </ComponentThumbnail>
            ),
            Banner: (href) => (
-               <ComponentThumbnail href={href} scale="0.4">
-                   <div style={{width: '500px', transform: 'translateX(-25%)'}}>
+               <ComponentThumbnail href={href} scale="0.9">
+                   <div style={{width: '500px', transform: 'translateX(0)'}}>
                        <Banner appearance="info" heading="Your engagement segments are being calculated">
                            <p>
                                It can take up to 48 hours to set up your engagement segments for the first time, but
