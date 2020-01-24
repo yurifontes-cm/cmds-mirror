@@ -2672,12 +2672,13 @@ const selectableTableData = [
         href: 'https://cmds.campmon.com/',
         campaignName: 'Keep on Running',
         lastEdited: 'Just now',
+        extra: 'more stuff,'
 
     },
     {
         id: '2',
         href: 'https://cmds.campmon.com/',
-        campaignName: 'Down to the Sea',
+        campaignName: 'Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea Down to the Sea',
         lastEdited: '3 minutes ago',
     },
     {
@@ -2685,6 +2686,8 @@ const selectableTableData = [
         href: 'https://cmds.campmon.com/',
         campaignName: 'Mash Potato',
         lastEdited: '1 hour ago',
+        extra: 'second line',
+        additional: 'third line'
     },
     {
         id: '4',
@@ -2847,7 +2850,16 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                     label={item.campaignName}
                                 >
                                     <Td verticalAlign="middle">{item.campaignName}</Td>
-                                    <Td verticalAlign="middle" textAlign="right">{item.lastEdited}</Td>
+                                    <Td verticalAlign="middle" textAlign="right">
+                                        <div>
+                                        <div>{item.lastEdited}</div>
+                                        {item.extra ? 
+                                        <div>{item.extra}</div> : null}
+                                        {item.additional ?
+                                                <div>{item.additional}</div> : null
+                                        }
+                                        </div>
+                                    </Td>
                                 </Tr>
                             ))}
                         </tbody>

@@ -101,27 +101,38 @@
      * 1. Adjust left padding on second cell with content.
      * 2. Add height for consistency in Edge and IE11. Can be changed to `100%` when IE11 support is dropped.
      *    This value is specifically the height of the row.
+     *    In all browsers, a fixed height acts a min-height in tds, we give a basic padding for the data table
+     *    We are making the assumption that all rows of a table will have similar repeated content rules.
      * 3. This will appear in any modern browser that supports @supports, so this will not show in IE11.
      * 4. Required for IE11.
      * 5. Override IE11 styles in modern browsers – all can be removed when we stop supporting IE11.
+     * 6. IE11 can not get the height to center position without this extra layer due to how it handles Tds
+     * 7. Absolute position translate vertical center solution for IE11+
      */
 
     .cmds-tr.is-selectable .cmds-td:first-child {
         position: relative;
     }
 
+    .cmds-tr.is-selectable .cmds-td {
+        height: rem(80); // [2]
+        padding-bottom: rem(13);
+        padding-top: rem(13);
+    }
+
+    .cmds-td__variable-height-wrapper {
+        height: 100%; // [6]
+    }
+
     .cmds-tr.is-selectable .cmds-td:nth-child(2) {
         padding-left: 0; // [1]
     }
 
-    .cmds-tr.is-selectable .cmds-choice {
-        align-items: center;
-        bottom: 0;
-        display: flex;
-        height: rem(80); // [2]
-        left: rem(-$cmds-g-space-medium);
-        position: absolute;
-        top: 0;
+    .cmds-tr.is-selectable .cmds-td__choice-wrapper {
+         left: rem(-$cmds-g-space-medium);
+         position: absolute; // [7]
+         top: 50%;
+         transform: translateY(-50%);
     }
 
     .cmds-tr.is-selectable .cmds-choice--none .cmds-choice-input {

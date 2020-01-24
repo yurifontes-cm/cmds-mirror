@@ -15,6 +15,9 @@
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
+  "keywords": [
+    "form", "panel", "box", "radio", "checkbox", "radio", "interactive"
+  ],
   "files": [
     "dist"
   ],

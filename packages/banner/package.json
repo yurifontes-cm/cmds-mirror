@@ -16,6 +16,12 @@
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
+  "keywords": [
+    "box",
+    "structure",
+    "notification",
+    "feedback"
+  ],
   "files": [
     "dist"
   ],

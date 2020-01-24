@@ -408,6 +408,50 @@ const TypeaheadExamples = () => (
     allowNewText={true}
 />`}
             </Codeblock>
+
+            <h3 className="doc-h3">With default value</h3>
+            <Typeahead
+                label="Default"
+                id="default"
+                onChange={(selected) => {
+                    console.log('you selected', selected);
+                }}
+                onInputChange={(value) => {
+                    console.log('you typed', value);
+                }}
+                data={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                placeholder="Select your name"
+                prefixText="@"
+                hideNoOptions={true}
+                allowNewText={true}
+                defaultValue="Ryan"
+            />
+            <Codeblock>
+                {`<Typeahead
+    label="Default"
+    id="default"
+    onChange={(selected) => {
+        console.log('you selected', selected);
+    }}
+    onInputChange={(value) => {
+        console.log('you typed', value);
+    }}
+    data={[
+        {value: 'ryan', label: 'Ryan'},
+        {value: 'chris', label: 'Chris'},
+        {value: 'georgie', label: 'Georgie'},
+    ]}
+    placeholder="Select your name"
+    prefixText="@"
+    hideNoOptions={true}
+    allowNewText={true}
+    defaultValue="Ryan"
+/>`}
+            </Codeblock>
         </Spacing>
     </React.Fragment>
 );

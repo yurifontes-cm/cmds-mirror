@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {Typeahead} from '../src/Typeahead';
 import {Button} from '@cmds/button';
 import {Input} from '@cmds/input';
@@ -267,6 +267,41 @@ const longTypeahead = () => (
     />
 );
 
+const defaultValueTypeaheadWithResetOnInvalidInput = () => {
+    const [value, setValue] = useState('initial value');
+    const [isInvalid, setIsInvalid] = useState(false);
+
+    return (
+        <div>
+            <p>Enter 'invalid' to test invalid input</p>
+            <Typeahead
+                label="Default"
+                id="default"
+                onChange={(selected) => {
+                    console.log('you selected', selected);
+                    const isValueInvalid = selected.value === 'invalid';
+                    setIsInvalid(isValueInvalid);
+                    isValueInvalid ? '' : setValue(selected.value);
+                }}
+                onInputChange={(value) => {
+                    console.log('you typed', value);
+                }}
+                data={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                placeholder="Select your name"
+                prefixText="@"
+                hideNoOptions={true}
+                allowNewText={true}
+                isInvalid={isInvalid}
+                defaultValue={value}
+            />
+        </div>
+    );
+};
+
 const examples = [
     {
         name: 'Default typeahead',
@@ -315,6 +350,10 @@ const examples = [
         name: 'With error and Button',
         category: 'connectRight',
         component: typeaheadWithErrorConnectRightButton,
+    },
+    {
+        name: 'Default value typeahead with reset on invalid',
+        component: defaultValueTypeaheadWithResetOnInvalidInput,
     },
 ];
 

@@ -16,6 +16,9 @@
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
+  "keywords": [
+    "form", "button", "link", "interactive"
+  ],
   "files": [
     "dist"
   ],

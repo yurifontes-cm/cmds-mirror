@@ -496,8 +496,21 @@ dd + dt {
     border: none;
 }
 
+.doc-c-bg.doc-c-bg--none [class*="doc-c-bg"] {
+    background-color: initial;
+    border: none;
+}
+
 .doc-c-bg-white {
     background-color: hsla(0, 0%, 100%, 1);
+}
+
+.doc-c-bg-medium {
+    background-color: lemonchiffon;
+}
+
+.doc-c-bg-medium > [class*="cmds-spacing--children"] > *:not(button) {
+    background-color: $cmds-g-color-white;
 }
 
 .c-example-title {

@@ -18,7 +18,7 @@ class TooltipContainer extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            isActive: false
+            isActive: false,
         };
     }
 
@@ -32,7 +32,7 @@ class TooltipContainer extends Component {
 
         return render({
             isActive,
-            onClick: this.onClick
+            onClick: this.onClick,
         });
     }
 }
@@ -47,9 +47,16 @@ const TooltipExamples = () => (
                     <TooltipContainer>
                         {({isActive, onClick}) => (
                             <Spacing childrenSize="small">
-                                <Tooltip cssControlled={false} id="toggle-bottom-center" isActive={isActive} isInline={false}>
+                                <Tooltip
+                                    cssControlled={false}
+                                    id="toggle-bottom-center"
+                                    isActive={isActive}
+                                    isInline={false}>
                                     <Button onClick={onClick}>Click me</Button>
-                                    <span>Tooltip content should only be about one line in length. It should only contain text.</span>
+                                    <span>
+                                        Tooltip content should only be about one line in length. It should only contain
+                                        text.
+                                    </span>
                                 </Tooltip>
                                 <p className="doc-small-text">bottom-center (default) tooltip</p>
                             </Spacing>
@@ -60,9 +67,17 @@ const TooltipExamples = () => (
                     <TooltipContainer>
                         {({isActive, onClick}) => (
                             <Spacing childrenSize="small">
-                                <Tooltip cssControlled={false} id="toggle-top-left" isActive={isActive} isInline={false} position="top-left">
+                                <Tooltip
+                                    cssControlled={false}
+                                    id="toggle-top-left"
+                                    isActive={isActive}
+                                    isInline={false}
+                                    position="top-left">
                                     <Button onClick={onClick}>Click me</Button>
-                                    <span>Tooltip content should only be about one line in length. It should only contain text.</span>
+                                    <span>
+                                        Tooltip content should only be about one line in length. It should only contain
+                                        text.
+                                    </span>
                                 </Tooltip>
                                 <p className="doc-small-text">top-left tooltip</p>
                             </Spacing>
@@ -73,9 +88,17 @@ const TooltipExamples = () => (
                     <TooltipContainer>
                         {({isActive, onClick}) => (
                             <Spacing childrenSize="small">
-                                <Tooltip cssControlled={false} id="toggle-left-middle" isActive={isActive} isInline={false} position="left-middle">
+                                <Tooltip
+                                    cssControlled={false}
+                                    id="toggle-left-middle"
+                                    isActive={isActive}
+                                    isInline={false}
+                                    position="left-middle">
                                     <Button onClick={onClick}>Click me</Button>
-                                    <span>Tooltip content should only be about one line in length. It should only contain text.</span>
+                                    <span>
+                                        Tooltip content should only be about one line in length. It should only contain
+                                        text.
+                                    </span>
                                 </Tooltip>
                                 <p className="doc-small-text">left-middle tooltip</p>
                             </Spacing>
@@ -86,9 +109,17 @@ const TooltipExamples = () => (
                     <TooltipContainer>
                         {({isActive, onClick}) => (
                             <Spacing childrenSize="small">
-                                <Tooltip cssControlled={false} id="toggle-right-middle" isActive={isActive} isInline={false} position="right-middle">
+                                <Tooltip
+                                    cssControlled={false}
+                                    id="toggle-right-middle"
+                                    isActive={isActive}
+                                    isInline={false}
+                                    position="right-middle">
                                     <Button onClick={onClick}>Click me</Button>
-                                    <span>Tooltip content should only be about one line in length. It should only contain text.</span>
+                                    <span>
+                                        Tooltip content should only be about one line in length. It should only contain
+                                        text.
+                                    </span>
                                 </Tooltip>
                                 <p className="doc-small-text">right-middle tooltip</p>
                             </Spacing>
@@ -97,7 +128,7 @@ const TooltipExamples = () => (
                 </div>
             </div>
             <Codeblock>
-{`<Tooltip id="first-tooltip-example" isInline={false}>
+                {`<Tooltip id="first-tooltip-example" isInline={false}>
     <p>Tooltip trigger text</p>
     <span>Tooltip text</span>
 </Tooltip>
@@ -126,13 +157,17 @@ const TooltipInline = () => (
         <h3 class="doc-h3">Inline (default)</h3>
         <Spacing childrenSize="base">
             <div className="cmds-grid">
-                <p>Hello, why not <Tooltip id="inline-tip">
-                    <strong>hover over this text</strong>
-                    <div>💡 Tip: Don’t use a new line when inserting a tooltip you want to display inline.</div>
-                </Tooltip>?</p>
+                <p>
+                    Hello, why not{' '}
+                    <Tooltip id="inline-tip">
+                        <strong>hover over this text</strong>
+                        <div>💡 Tip: Don’t use a new line when inserting a tooltip you want to display inline.</div>
+                    </Tooltip>
+                    ?
+                </p>
             </div>
             <Codeblock>
-{`<p>Hello, why not <Tooltip id="inline-tip">
+                {`<p>Hello, why not <Tooltip id="inline-tip">
     <strong>hover over this text</strong>
     <div>💡 Tip: Don’t use a new line when inserting a tooltip you want to display inline.</div>
 </Tooltip>?</p>`}
@@ -146,16 +181,13 @@ const TooltipVisible = () => (
         <h3 class="doc-h3">Always visible</h3>
         <Spacing childrenSize="base">
             <div className="cmds-grid">
-                <Tooltip id="default-tip"
-                    cssControlled={false}
-                    isActive={true}
-                    position="right-middle">
+                <Tooltip id="default-tip" cssControlled={false} isActive={true} position="right-middle">
                     <strong>Island in the Sun</strong>
                     <div>🏝 Tooltips should only contain text (and maybe emoji). 🏝</div>
                 </Tooltip>
             </div>
             <Codeblock>
-{`<Tooltip
+                {`<Tooltip
     id="default-tip"
     cssControlled={false}
     isActive={true}

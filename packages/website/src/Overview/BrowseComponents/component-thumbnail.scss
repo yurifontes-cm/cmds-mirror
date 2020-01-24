@@ -1,0 +1,40 @@
+
+.c-component-thumbnail {
+    display: flex;
+    text-decoration: none;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    overflow: hidden;
+    max-width: 277px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: #fff;
+    transition: background 0.3s linear;
+
+    &:hover,
+    &:focus {
+        background: #f5f5fb;
+    }
+
+    &:active {
+        background: #d2d2d2;
+    }
+}
+
+.c-component-thumbnail__frame {
+    color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    width: 100%;
+    padding: 16px;
+    z-index: 0;
+}
+
+.c-component-thumbnail .cmds-button:disabled {
+    background: initial;
+    box-shadow: initial;
+    color: currentColor;
+}

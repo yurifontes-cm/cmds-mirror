@@ -15,6 +15,9 @@
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview"
   },
+  "keywords": [
+    "input", "line", "editable text", "textbox", "text box", "forms"
+  ],
   "files": [
     "dist"
   ],
