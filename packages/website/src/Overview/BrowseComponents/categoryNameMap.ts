@@ -1,7 +1,7 @@
 export const categoryNameMap = {
     'data-visualization': {
         label: 'Data visualization',
-        description: 'Compoennts that are for displaying data visually',
+        description: 'Components that are for displaying data visually',
         order: 7,
     },
     'icons-labels': {
@@ -11,7 +11,7 @@ export const categoryNameMap = {
     },
     overlays: {
         label: 'Overlays',
-        description: 'Components that allow you to interact outside your existing context',
+        description: 'Components that extend the capability of a page and create new contexts',
         order: 5,
     },
     layout: {
@@ -36,7 +36,7 @@ export const categoryNameMap = {
     },
     structure: {
         label: 'Structure',
-        description: 'Components that frame other components',
+        description: 'Components which allow us to organise content',
         order: 3,
     },
     'feedback-indicators': {

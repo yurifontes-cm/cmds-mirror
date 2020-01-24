@@ -128,36 +128,38 @@ export const componentThumbnails: ComponentThumbnailMap = {
            ),
            Table: (href) => (
                <ComponentThumbnail href={href} scale="0.5">
-                   <Table>
-                       <thead>
-                           <tr>
-                               <Th textAlign="left">Campaign</Th>
-                               <Th width="19%" textAlign="right">
-                                   Order
-                               </Th>
-                           </tr>
-                       </thead>
-                       <tbody>
-                           <tr>
-                               <Td verticalAlign="middle">One</Td>
-                               <Td verticalAlign="middle" textAlign="right">
-                                   1
-                               </Td>
-                           </tr>
-                           <tr>
-                               <Td verticalAlign="middle">Two</Td>
-                               <Td verticalAlign="middle" textAlign="right">
-                                   2
-                               </Td>
-                           </tr>
-                           <tr>
-                               <Td verticalAlign="middle">Three</Td>
-                               <Td verticalAlign="middle" textAlign="right">
-                                   3
-                               </Td>
-                           </tr>
-                       </tbody>
-                   </Table>
+                   <div style={{width: '400px', transform: 'translateX(-90px)'}}>
+                       <Table>
+                           <thead>
+                               <tr>
+                                   <Th textAlign="left">Campaign</Th>
+                                   <Th width="19%" textAlign="right">
+                                       Order
+                                   </Th>
+                               </tr>
+                           </thead>
+                           <tbody>
+                               <tr>
+                                   <Td verticalAlign="middle">One</Td>
+                                   <Td verticalAlign="middle" textAlign="right">
+                                       1
+                                   </Td>
+                               </tr>
+                               <tr>
+                                   <Td verticalAlign="middle">Two</Td>
+                                   <Td verticalAlign="middle" textAlign="right">
+                                       2
+                                   </Td>
+                               </tr>
+                               <tr>
+                                   <Td verticalAlign="middle">Three</Td>
+                                   <Td verticalAlign="middle" textAlign="right">
+                                       3
+                                   </Td>
+                               </tr>
+                           </tbody>
+                       </Table>
+                   </div>
                </ComponentThumbnail>
            ),
            Banner: (href) => (
@@ -274,19 +276,21 @@ export const componentThumbnails: ComponentThumbnailMap = {
                </ComponentThumbnail>
            ),
            ActivityGauge: (href) => (
-               <ComponentThumbnail href={href} scale="0.9">
-                   <ActivityGauge
-                       comparisonPercentage={40}
-                       comparisonValue={160009}
-                       heading="New subscribers"
-                       id="new-subscribers"
-                       periodOfTime="30 days"
-                       statusBadgeResult="reduction"
-                       statusBadgeStatus="positive"
-                       statusBadgeValue={4.99}
-                       value={156608}
-                       valuePercentage={50}
-                   />
+               <ComponentThumbnail href={href} scale="0.6">
+                   <div style={{display: 'flex', justifyContent: 'center'}}>
+                       <ActivityGauge
+                           comparisonPercentage={40}
+                           comparisonValue={160009}
+                           heading="New subscribers"
+                           id="new-subscribers"
+                           periodOfTime="30 days"
+                           statusBadgeResult="reduction"
+                           statusBadgeStatus="positive"
+                           statusBadgeValue={4.99}
+                           value={156608}
+                           valuePercentage={50}
+                       />
+                   </div>
                </ComponentThumbnail>
            ),
            BarChart: (href) => (
@@ -318,51 +322,55 @@ export const componentThumbnails: ComponentThumbnailMap = {
                </ComponentThumbnail>
            ),
            ChartLegend: (href) => (
-               <ComponentThumbnail href={href} scale="0.9">
-                   <ChartLegend
-                       data={[
-                           {
-                               displayValue: 'Item 1',
-                               id: 'a',
-                               shade: '100',
-                           },
-                           {
-                               displayValue: 'Item 2',
-                               id: 'b',
-                               shade: '300',
-                           },
-                           {
-                               displayValue: 'Item 3',
-                               id: 'c',
-                               shade: '500',
-                           },
-                           {
-                               displayValue: 'Item 4',
-                               id: 'd',
-                               shade: '700',
-                           },
-                           {
-                               displayValue: 'Item 5',
-                               id: 'e',
-                               shade: '900',
-                           },
-                       ]}
-                   />
+               <ComponentThumbnail href={href} scale="0.7">
+                   <div style={{width: '400px'}}>
+                       <ChartLegend
+                           data={[
+                               {
+                                   displayValue: 'Item 1',
+                                   id: 'a',
+                                   shade: '100',
+                               },
+                               {
+                                   displayValue: 'Item 2',
+                                   id: 'b',
+                                   shade: '300',
+                               },
+                               {
+                                   displayValue: 'Item 3',
+                                   id: 'c',
+                                   shade: '500',
+                               },
+                               {
+                                   displayValue: 'Item 4',
+                                   id: 'd',
+                                   shade: '700',
+                               },
+                               {
+                                   displayValue: 'Item 5',
+                                   id: 'e',
+                                   shade: '900',
+                               },
+                           ]}
+                       />
+                   </div>
                </ComponentThumbnail>
            ),
            Statistic: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   <Statistic
-                       id="whole-number-value"
-                       isValuePercentage={false}
-                       label="Emails sent"
-                       value={354855.9999}
-                   />
+                   <div style={{display: 'flex', 'justify-content': 'center'}}>
+                       <Statistic
+                           id="whole-number-value"
+                           isValuePercentage={false}
+                           label="Emails sent"
+                           value={354855.9999}
+                       />
+                   </div>
                </ComponentThumbnail>
            ),
            StatusBadge: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   <div style={{display: 'flex'}}>
+                   <div style={{display: 'flex', justifyContent: 'center'}}>
                        <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
                            <StatusBadge id="positive-growth" result="growth" status="positive" />
 
@@ -419,8 +427,33 @@ export const componentThumbnails: ComponentThumbnailMap = {
                </ComponentThumbnail>
            ),
            CardLayout: (href) => (
-               <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+               <ComponentThumbnail href={href} scale="0.75">
+                   <div style={{display: 'grid', 'grid-template-columns': '1fr 1fr 1fr', 'grid-gap': '1rem'}}>
+                       <div className="doc-c-bg-grey-box" style={{textAlign: 'center'}}>
+                           A
+                       </div>
+                       <div className="doc-c-bg-grey-box" style={{textAlign: 'center'}}>
+                           B
+                       </div>
+                       <div className="doc-c-bg-grey-box" style={{textAlign: 'center'}}>
+                           C
+                       </div>
+                       <div className="doc-c-bg-grey-box" style={{textAlign: 'center'}}>
+                           D
+                       </div>
+                       <div className="doc-c-bg-grey-box" style={{textAlign: 'center'}}>
+                           E
+                       </div>
+                       <div className="doc-c-bg-grey-box" style={{textAlign: 'center'}}>
+                           F
+                       </div>
+                       <div className="doc-c-bg-grey-box" style={{textAlign: 'center'}}>
+                           G
+                       </div>
+                       <div className="doc-c-bg-grey-box" style={{textAlign: 'center'}}>
+                           H
+                       </div>
+                   </div>
                </ComponentThumbnail>
            ),
            EditInline: (href) => (
@@ -445,17 +478,19 @@ export const componentThumbnails: ComponentThumbnailMap = {
            ),
            Tabs: (href) => (
                <ComponentThumbnail href={href} scale="0.75">
-                   <Tabs label="Label for tab group">
-                       <Tab id="tab-id-1" title="One">
-                           Tab content
-                       </Tab>
-                       <Tab id="tab-id-2" title="Two">
-                           Tab content
-                       </Tab>
-                       <Tab id="tab-id-3" title="Three">
-                           Tab content
-                       </Tab>
-                   </Tabs>
+                   <div style={{width: '400px'}}>
+                       <Tabs label="Label for tab group">
+                           <Tab id="tab-id-1" title="Settings">
+                               Tab content
+                           </Tab>
+                           <Tab id="tab-id-2" title="Component">
+                               Tab content
+                           </Tab>
+                           <Tab id="tab-id-3" title="API">
+                               Tab content
+                           </Tab>
+                       </Tabs>
+                   </div>
                </ComponentThumbnail>
            ),
            Card: (href) => (
