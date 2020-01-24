@@ -19,6 +19,13 @@ import {Codeblock} from '@cmds/codeblock';
 import {Divider} from '@cmds/divider';
 import {Tabs, Tab} from '@cmds/tabs';
 
+// data 
+import {ActivityGauge} from '@cmds/activity-gauge';
+import {BarChart} from '@cmds/bar-chart';
+import {ChartLegend} from '@cmds/chart-legend';
+import {Statistic} from '@cmds/statistic';
+import {StatusBadge} from '@cmds/status-badge';
+
 // feedback
 import {Banner} from '@cmds/banner';
 import {Progress} from '@cmds/progress';
@@ -30,6 +37,9 @@ import {Toast} from '@cmds/toast';
 import {Modal} from '@cmds/modal';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Tooltip} from '@cmds/tooltip';
+
+// navigation
+import {CmHeader} from '@cmds/cm-header';
 
 // icons and labels
 // icon
@@ -172,22 +182,22 @@ export const componentThumbnails: ComponentThumbnailMap = {
            SkeletonLoader: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
                    <div style={{width: '500px'}}>
-                   <SkeletonLoader>
-                       <SkeletonLoaderItem width="50%" />
-                       <SkeletonLoaderItem width="20%" />
-                       <SkeletonLoaderRow>
-                           <SkeletonLoaderItem width="25%" />
-                           <SkeletonLoaderItem width="25%" />
-                           <SkeletonLoaderItem width="25%" />
-                           <SkeletonLoaderItem width="25%" />
-                       </SkeletonLoaderRow>
-                       <SkeletonLoaderRow>
-                           <SkeletonLoaderItem width="30%" />
-                           <SkeletonLoaderItem width="30%" />
+                       <SkeletonLoader>
+                           <SkeletonLoaderItem width="50%" />
                            <SkeletonLoaderItem width="20%" />
-                           <SkeletonLoaderItem width="20%" />
-                       </SkeletonLoaderRow>
-                   </SkeletonLoader>
+                           <SkeletonLoaderRow>
+                               <SkeletonLoaderItem width="25%" />
+                               <SkeletonLoaderItem width="25%" />
+                               <SkeletonLoaderItem width="25%" />
+                               <SkeletonLoaderItem width="25%" />
+                           </SkeletonLoaderRow>
+                           <SkeletonLoaderRow>
+                               <SkeletonLoaderItem width="30%" />
+                               <SkeletonLoaderItem width="30%" />
+                               <SkeletonLoaderItem width="20%" />
+                               <SkeletonLoaderItem width="20%" />
+                           </SkeletonLoaderRow>
+                       </SkeletonLoader>
                    </div>
                </ComponentThumbnail>
            ),
@@ -265,37 +275,147 @@ export const componentThumbnails: ComponentThumbnailMap = {
            ),
            ActivityGauge: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+                   <ActivityGauge
+                       comparisonPercentage={40}
+                       comparisonValue={160009}
+                       heading="New subscribers"
+                       id="new-subscribers"
+                       periodOfTime="30 days"
+                       statusBadgeResult="reduction"
+                       statusBadgeStatus="positive"
+                       statusBadgeValue={4.99}
+                       value={156608}
+                       valuePercentage={50}
+                   />
                </ComponentThumbnail>
            ),
            BarChart: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+                   <BarChart
+                       data={[
+                           {
+                               id: 'a',
+                               maxValue: 100,
+                               value: 90,
+                           },
+                           {
+                               id: 'b',
+                               maxValue: 1000,
+                               value: 800,
+                           },
+                           {
+                               id: 'c',
+                               maxValue: 100,
+                               value: 5,
+                           },
+                           {
+                               id: 'd',
+                               maxValue: 100,
+                               value: 23,
+                           },
+                       ]}
+                   />
                </ComponentThumbnail>
            ),
            ChartLegend: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+                   <ChartLegend
+                       data={[
+                           {
+                               displayValue: 'Item 1',
+                               id: 'a',
+                               shade: '100',
+                           },
+                           {
+                               displayValue: 'Item 2',
+                               id: 'b',
+                               shade: '300',
+                           },
+                           {
+                               displayValue: 'Item 3',
+                               id: 'c',
+                               shade: '500',
+                           },
+                           {
+                               displayValue: 'Item 4',
+                               id: 'd',
+                               shade: '700',
+                           },
+                           {
+                               displayValue: 'Item 5',
+                               id: 'e',
+                               shade: '900',
+                           },
+                       ]}
+                   />
                </ComponentThumbnail>
            ),
            Statistic: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+                   <Statistic
+                       id="whole-number-value"
+                       isValuePercentage={false}
+                       label="Emails sent"
+                       value={354855.9999}
+                   />
                </ComponentThumbnail>
            ),
            StatusBadge: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+                   <div style={{display: 'flex'}}>
+                       <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+                           <StatusBadge id="positive-growth" result="growth" status="positive" />
+
+                           <StatusBadge id="positive-reduction" result="reduction" status="positive" />
+
+                           <StatusBadge
+                               badgeValue={8.6}
+                               id="negative-reduction-value"
+                               result="reduction"
+                               status="negative"
+                           />
+                       </div>
+                   </div>
                </ComponentThumbnail>
            ),
            Spacing: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+                   <div className="doc-c-bg-grey-box">
+                       <Spacing insideSize="small" childrenSize="small">
+                           <div className="doc-c-bg-medium">Spacing.</div>
+                           <div className="doc-c-bg-medium">Spacing.</div>
+                       </Spacing>
+                   </div>
                </ComponentThumbnail>
            ),
            CmHeader: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+                   <div style={{width: '1100px'}}>
+                       <CmHeader
+                           {...{
+                               active: 'automation',
+                               accountType: 'Direct',
+                               backgroundColor: 'ffffff',
+                               billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+                               billingPlanSelected: true,
+                               clientName: 'chrisw',
+                               clientId: '7A9C2FC7378FE3A5',
+                               email: 'chrisw@campaignmonitor.com',
+                               logoUrl: '',
+                               name: 'Chris',
+                               permissions: {
+                                   automation: true,
+                                   campaigns: true,
+                                   insights: true,
+                                   integrations: true,
+                                   overview: true,
+                                   subscribers: true,
+                                   transactional: true,
+                               },
+                               siteName: 'Campaign Monitor',
+                           }}
+                       />
+                   </div>
                </ComponentThumbnail>
            ),
            CardLayout: (href) => (
