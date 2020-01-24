@@ -90,7 +90,7 @@ const App = () => (
             <Sidebar docs={docs} componentCategories={componentsByCategory} />
 
             {/** Overview routes  */}
-            <Route exact={true} path="/browse-components" render={() => <BrowseComponents docs={docs} />} />
+            {/* <Route exact={true} path="/browse-components" render={() => <BrowseComponents docs={docs} />} /> */}
             <Route exact={true} path="/browse" render={() => <BrowseExplorer docs={docs} />} />
             <Route exact={true} path="/" render={() => <HomeContent />} />
             <Route exact={true} path="/getting-started" render={() => <GettingStarted />} />

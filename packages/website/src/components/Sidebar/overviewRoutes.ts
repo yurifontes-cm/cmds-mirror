@@ -8,14 +8,14 @@ const overviewRoutes = [
         name: 'Getting started',
         folderName: '/getting-started',
     },
-    {
-        name: 'Browse components',
-        folderName: '/browse-components',
-    },
     // {
-    //     name: 'Browse explorer',
-    //     folderName: '/browse',
+    //     name: 'Browse',
+    //     folderName: '/browse-components',
     // },
+    {
+        name: 'Browse',
+        folderName: '/browse',
+    },
 ];
 
 
