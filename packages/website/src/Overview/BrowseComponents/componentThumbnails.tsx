@@ -36,7 +36,7 @@ import {Spinner} from '@cmds/spinner';
 import {Toast} from '@cmds/toast';
 
 // overlays
-import {Modal} from '@cmds/modal';
+import {Modal, ModalDemo} from '@cmds/modal';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Tooltip} from '@cmds/tooltip';
 
@@ -222,8 +222,12 @@ export const componentThumbnails: ComponentThumbnailMap = {
                </ComponentThumbnail>
            ),
            Modal: (href) => (
-               <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+               <ComponentThumbnail href={href} scale="0.5">
+                   <div>
+                       <ModalDemo>
+                           <p>Nope</p>
+                        </ModalDemo>
+                   </div>
                </ComponentThumbnail>
            ),
            OverflowMenu: (href) => (

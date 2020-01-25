@@ -47,3 +47,15 @@
 .c-component-thumbnail .cmds-skeleton-loader__row-item::after {
     animation: none;
 }
+
+.c-component-thumbnail .cmds-modal {
+    position: absolute;
+    overflow-y: initial;
+    bottom: initial;
+    right: initial;
+}
+
+.c-component-thumbnail .cmds-modal__inner {
+    left: 40%;
+    top: -90px;
+}
