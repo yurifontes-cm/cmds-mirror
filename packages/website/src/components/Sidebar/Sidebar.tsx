@@ -10,6 +10,7 @@ import {navigationRoutes} from './navigationRoutes';
 
 import {copyRoutes} from './copyRoutes';
 import {Logo} from './Logo';
+import {Spacing} from '@cmds/spacing';
 
 const toggleSidebar = () => {
     const docsApp = document.querySelector('.c-docs-app');
@@ -144,7 +145,38 @@ class SidebarApp extends React.Component {
 
                     <div className="c-sidebar__menus cmds-spacing--auto-large">
                         <h3 className="c-sidebar__heading-components">Cmds</h3>
-                        <div>
+                        <div style={{'border-bottom': '1px solid #ddd', 'padding-bottom': '1rem'}}>
+                            <ul>
+                                <li>
+                                        <NavLink
+                                            activeClassName="is-active"
+                                            style={{marginLeft: '0px'}}
+                                            className="c-sidebar__link"
+                                            to="/browse">
+                                            Browse
+                                        </NavLink>
+                                </li>
+                                <li>
+                                        <NavLink
+                                            activeClassName="is-active"
+                                            style={{marginLeft: '0px'}}
+                                            className="c-sidebar__link"
+                                            to="/getting-started">
+                                            Getting started
+                                        </NavLink>
+                                </li>
+                                <li>
+                                        <NavLink
+                                            activeClassName="is-active"
+                                            style={{marginLeft: '0px'}}
+                                            className="c-sidebar__link"
+                                            to="/status">
+                                            Component status
+                                        </NavLink>
+                                </li>
+                            </ul>
+                        </div>
+                        {/* <div>
                             <CategoryHeading
                                 activeKey={activeKeys.overview}
                                 ariaControls="list-overview"
@@ -166,7 +198,7 @@ class SidebarApp extends React.Component {
                                     ))}
                                 </ul>
                             )}
-                        </div>
+                        </div> */}
                         <div>
                             <CategoryHeading
                                 activeKey={activeKeys.foundation}
