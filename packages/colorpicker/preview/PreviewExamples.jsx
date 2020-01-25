@@ -1,5 +1,6 @@
 import React, {useState, Component} from 'react';
 import {ColorPicker} from '../src';
+import {ColorPickerDemo} from '../src';
 
 class ColorSelectorApp extends Component {
     constructor(props) {
@@ -57,6 +58,10 @@ const examples = [
         name: 'Colorpicker Label',
         component: ColorpickerLabel,
     },
+    {
+        name: 'Demo box',
+        component: ColorPickerDemo,
+    }
 ];
 
 export {examples};
