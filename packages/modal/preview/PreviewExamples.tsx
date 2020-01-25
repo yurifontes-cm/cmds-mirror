@@ -3,6 +3,7 @@ import {Button} from '@cmds/button';
 import {Modal} from '../src';
 import {Input} from '@cmds/input';
 import {Tooltip} from '@cmds/tooltip';
+import {ModalDemo} from '../src';
 
 type State = {
     isActive: boolean;
@@ -1297,10 +1298,23 @@ const AutoFocusOff = () => {
     )
 }
 
+const ModalDemoExample = () => {
+    return (
+        <ModalDemo>
+            Contents
+        </ModalDemo>
+    )
+}
+
+
 const examples = [
     {
         name: 'Default',
         component: defaultComponent,
+    },
+    {
+        name: 'Modal contents',
+        component: ModalDemoExample,
     },
     {
         name: 'Input focus',
