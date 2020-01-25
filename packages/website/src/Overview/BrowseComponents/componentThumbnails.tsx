@@ -9,6 +9,8 @@ import {Select} from '@cmds/select';
 import {Textarea} from '@cmds/textarea';
 import {Toggle} from '@cmds/toggle';
 import {Typeahead} from '@cmds/typeahead';
+import {ColorPicker, ColorPickerDemo} from '@cmds/colorpicker';
+
 
 // structure
 import {Box} from '@cmds/box';
@@ -92,7 +94,10 @@ export const componentThumbnails: ComponentThumbnailMap = {
            ),
            ColorPicker: (href) => (
                <ComponentThumbnail href={href} scale="0.9">
-                   No thumbnail yet.
+                   <div style={{display: 'flex', 'justifyContent': 'center'}}>
+                       <ColorPicker defaultColor="#7856ff" />
+                       {/* <ColorPickerDemo /> */}
+                   </div>
                </ComponentThumbnail>
            ),
            Codeblock: (href) => (
