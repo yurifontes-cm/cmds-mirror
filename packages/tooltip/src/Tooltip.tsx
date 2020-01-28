@@ -49,12 +49,17 @@ const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, positi
     };
 
     const getJavaScriptTooltipStyle = () => {
-        if (cssControlled) {
-            return {};
+        if (isActive) {
+            return {
+                display: 'block',
+            }
         }
-        return {
-            display: isActive ? 'block' : 'none',
-        };
+        if (!isActive && !cssControlled) {
+            return {
+                display: 'none',
+            }
+        }
+        return {};
     };
 
     const offsetStyleMap = getPositionDirection();
@@ -89,8 +94,7 @@ interface Props {
      */
     children: React.ReactNode | React.ReactNode[];
     /**
-     * Determines if the tooltip is controlled by CSS on hover. Set to `{false}` and use the `isActive` prop to make the tooltip either
-     * always visible, or always hidden.
+     * Determines if the tooltip is controlled by CSS on hover.
      */
     cssControlled: boolean;
     /**

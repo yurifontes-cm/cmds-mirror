@@ -1,3 +1,6 @@
+#### 4.0.1 (28 Jan 2020)
+* Fix: Assume `cssControlled={false}` when `isActive={true}`.
+
 #### 4.0.0 (19 Nov 2019)
 * Change: Remove `className` prop.
 

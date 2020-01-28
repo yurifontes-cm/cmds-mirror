@@ -154,7 +154,7 @@ const TooltipExamples = () => (
 
 const TooltipInline = () => (
     <Spacing outsideSize="large">
-        <h3 class="doc-h3">Inline (default)</h3>
+        <h3 className="doc-h3">Inline (default)</h3>
         <Spacing childrenSize="base">
             <div className="cmds-grid">
                 <p>
@@ -178,7 +178,7 @@ const TooltipInline = () => (
 
 const TooltipVisible = () => (
     <React.Fragment>
-        <h3 class="doc-h3">Always visible</h3>
+        <h3 className="doc-h3">Always visible</h3>
         <Spacing childrenSize="base">
             <div className="cmds-grid">
                 <Tooltip id="default-tip" cssControlled={false} isActive={true} position="right-middle">
