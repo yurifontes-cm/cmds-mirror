@@ -90,7 +90,7 @@ const tooltipAlwaysVisible = () => (
             width: '350px'
         }}
     >
-        <Tooltip cssControlled={false} id="visible-tip" isActive={true} isInline={false}>
+        <Tooltip id="visible-tip" isActive={true} isInline={true}>
             <p>The Maine</p>
             <span>Lovely Little Lonely</span>
         </Tooltip>
@@ -110,7 +110,7 @@ const tooltipAlwaysVisibleToggle = () => (
                         width: '350px'
                     }}
                 >
-                    <Tooltip cssControlled={false} id="visible-tip-toggle" isActive={isActive} isInline={false}>
+                    <Tooltip cssControlled={false} id="visible-tip-toggle" isActive={isActive} isInline={true}>
                         <p>The Maine</p>
                         <span>Lovely Little Lonely</span>
                     </Tooltip>
@@ -419,7 +419,7 @@ const tooltipTriggerBottomLeft = () => (
             width: '350px'
         }}
     >
-        <Tooltip isActive={true} cssControlled={false} width={150} id="frown-tip" isInline={true} offset={-9} position="bottom-left">
+        <Tooltip isActive={true} width={150} id="frown-tip" isInline={true} offset={-9} position="bottom-left">
             <p>
                 <strong>☹️</strong>
             </p>
@@ -438,7 +438,7 @@ const tooltipTriggerBottomRight = () => (
             width: '350px'
         }}
     >
-        <Tooltip isActive={true} cssControlled={false} width={150} id="star-tip" isInline={true} offset={-12} position="bottom-right">
+        <Tooltip isActive={true} width={150} id="star-tip" isInline={true} offset={-12} position="bottom-right">
             <p style={{fontSize: '10px'}}>
                 <strong>🤩</strong>
             </p>
@@ -457,7 +457,7 @@ const tooltipTriggerTopLeft = () => (
             width: '350px'
         }}
     >
-        <Tooltip isActive={true} cssControlled={false} width={150} id="star-tip" isInline={false} offset={-12} position="top-left">
+        <Tooltip isActive={true} width={150} id="star-tip" isInline={false} offset={-12} position="top-left">
             <p style={{fontSize: '10px'}}>
                 <strong>🤩</strong>
             </p>
@@ -477,7 +477,7 @@ const tooltipTriggerLeftMiddle = () => (
         }}
     >
         <h2 style={{color: 'white'}}>Hover over the text below</h2>
-        <Tooltip isActive={true} cssControlled={false} width={150} id="hi-tip" offset={20} position="right-middle">
+        <Tooltip isActive={true} width={150} id="hi-tip" offset={20} position="right-middle">
             <p style={{fontSize: '120px'}}>
                 <strong>🤩</strong>
             </p>

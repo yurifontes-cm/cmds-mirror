@@ -49,12 +49,17 @@ const generateTooltipVisibilityStyle = ({cssControlled, isActive, offset, positi
     };
 
     const getJavaScriptTooltipStyle = () => {
-        if (cssControlled) {
-            return {};
+        if (isActive) {
+            return {
+                display: 'block',
+            }
         }
-        return {
-            display: isActive ? 'block' : 'none',
-        };
+        if (!isActive && !cssControlled) {
+            return {
+                display: 'none',
+            }
+        }
+        return {};
     };
 
     const offsetStyleMap = getPositionDirection();
