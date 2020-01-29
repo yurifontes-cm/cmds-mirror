@@ -1,7 +1,7 @@
 import React from 'react';
 import {PureSlider} from './PureSlider';
 import {MapSquare} from './MapSquare';
-import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue } from './colorHelpers';
+import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './colorHelpers';
 
 const defaultColor = 'rgba(0,0,0,1)';
 const hsvColor = parseToHsv(defaultColor)
