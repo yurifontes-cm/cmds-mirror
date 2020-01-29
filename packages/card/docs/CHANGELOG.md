@@ -1,3 +1,6 @@
+#### 3.1.0 (29 Jan 2019)
+* Add: border bottom to the image thumbnail
+
 #### 3.0.0 (21 Jan 2019)
 * Change: minimum for actions to display to 0
 
