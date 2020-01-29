@@ -135,6 +135,17 @@
          transform: translateY(-50%);
     }
 
+    @supports (-webkit-appearance: none) {
+         .cmds-tr.is-selectable .cmds-td__choice-wrapper {
+            align-items: center;
+            bottom: 0;
+            display: flex;
+            left: -rem($cmds-g-space-medium);
+            top: 0;
+            transform: none;
+         }
+    }
+
     .cmds-tr.is-selectable .cmds-choice--none .cmds-choice-input {
         top: initial;
     }
