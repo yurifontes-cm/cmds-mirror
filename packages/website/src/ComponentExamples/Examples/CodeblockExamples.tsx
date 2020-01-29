@@ -1,7 +1,6 @@
 import React from 'react';
 import {InteractiveExample} from '../Content/InteractiveExample';
 import {Codeblock} from '@cmds/codeblock';
-import {Spacing} from '@cmds/spacing';
 
 const jsExampleCode = `import {Button} from '../Button';
 
