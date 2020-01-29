@@ -4,7 +4,7 @@ import {MapSquare} from './MapSquare';
 import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './colorHelpers';
 
 const defaultColor = 'rgba(0,0,0,1)';
-const hsvColor = parseToHsv(defaultColor)
+const hsvColor = parseToHsv(defaultColor);
 
 const ColorPickerDemo = () => {
     const [hue, saturation, value] = hsvColor;
@@ -16,9 +16,7 @@ const ColorPickerDemo = () => {
                     vertical={true}
                     value={hue}
                     max={360}
-                    onChange={() => {
-
-                    }}
+                    onChange={() => {}}
                 />
             </div>
             <MapSquare
