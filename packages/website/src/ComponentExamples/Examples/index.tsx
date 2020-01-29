@@ -25,7 +25,7 @@ import {TabsExamples} from './TabsExamples';
 import {TextareaExamples} from './TextareaExamples';
 import {ToastExamples} from './ToastExamples';
 import {ToggleExamples} from './ToggleExamples';
-import {ToolTipExamples} from './ToolTipExamples';
+import {TooltipExamples} from './TooltipExamples';
 import {TypeaheadExamples} from './TypeaheadExamples';
 import {FormHintExamples} from './FormHintExamples';
 import {DropMenuExamples} from './DropMenuExamples';
@@ -72,6 +72,6 @@ export const exampleRegister = {
     Textarea: TextareaExamples,
     Toast: ToastExamples,
     Toggle: ToggleExamples,
-    Tooltip: ToolTipExamples,
+    Tooltip: TooltipExamples,
     Typeahead: TypeaheadExamples,
 };
