@@ -1,3 +1,6 @@
+#### 8.0.1 (30 Jan 2019)
+Fix: Edge 18 issue with checkbox vertical alignment pushing to bottom.
+
 #### 8.0.0 (22 Jan 2019)
 * Change: Tables using the data appearance now have a fixed height on their table row of 80px, this acts as a minimum height. Update and fix to the centering of the checkbox when height is variable.
 
