@@ -48,7 +48,7 @@ const TooltipExamples = () => (
                         type: 'choice',
                         propName: 'position',
                         value: 'bottom-center',
-                        displayName: 'Bottom center',
+                        displayName: 'Bottom center (default)',
                     },
                     {
                         type: 'choice',

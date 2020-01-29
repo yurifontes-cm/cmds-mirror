@@ -44,9 +44,14 @@ interface InteractiveExampleProps {
      */
     component: React.ReactNode | React.ReactNode[];
     /**
-     * Indicates that the component preview options have changes that can only be seen once the component is interacted with.
+     * Indicates that the component preview options has some sort of disclaimer, e.g. changes that can only be seen
+     * once the component is interacted with.
      */
-    hasHiddenConfiguration?: boolean;
+    hasDisclaimer?: boolean;
+    /**
+     * Disclaimer text.
+     */
+    disclaimerText?: string;
 }
 
 interface InteractiveExampleState {
@@ -104,7 +109,8 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
             controlsData,
             code,
             component: ComponentPreview,
-            hasHiddenConfiguration,
+            hasDisclaimer,
+            disclaimerText,
         } = this.props;
 
         const {
@@ -293,9 +299,9 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                             })}
                                         </div>
                                     )}
-                                    {hasHiddenConfiguration &&
+                                    {hasDisclaimer &&
                                         <Spacing topSize="base">
-                                            <p className="cmds-font-size--x-small">* You may need to interact with the component to see this change.</p>
+                                            <p className="cmds-font-size--x-small">{disclaimerText}</p>
                                         </Spacing>
                                     }
                                     <Divider spacing="base" />

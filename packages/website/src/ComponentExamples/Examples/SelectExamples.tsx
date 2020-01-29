@@ -83,7 +83,8 @@ const SelectExamples = () => {
     return (
         <InteractiveExample
             id="select"
-            hasHiddenConfiguration={true}
+            hasDisclaimer={true}
+            disclaimerText="* You may need to interact with the component to see this change."
             defaultProps={
                 {
                     errorMessage: 'Please select an option',
