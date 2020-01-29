@@ -47,7 +47,6 @@ class ChoiceExamplePreviewWrapper extends Component<ChoiceExamplePreviewWrapperP
     }
 }
 
-
 interface ComponentProps {
     [key: string]: any;
 }
@@ -188,67 +187,66 @@ const ChoiceExamplePreview = ({componentProps}: ComponentProps) => {
 
 const ChoiceExamples = () => {
     return (
-        <React.Fragment>
-            <InteractiveExample
-                id="codeblock"
-                defaultProps={
-                    {
-                        appearance: 'none',
-                        type: 'radio',
-                    }
+        <InteractiveExample
+            id="choice"
+            defaultProps={
+                {
+                    appearance: 'none',
+                    type: 'radio',
                 }
-                attributesData={
-                    {
-                        'Appearance': [
-                            {
-                                type: 'choice',
-                                propName: 'appearance',
-                                value: 'none',
-                                displayName: 'None',
-                            },
-                            {
-                                type: 'choice',
-                                propName: 'appearance',
-                                value: 'list',
-                                displayName: 'List (Checkbox type only)',
-                            },
-                            {
-                                type: 'choice',
-                                propName: 'appearance',
-                                value: 'panel',
-                                displayName: 'Panel',
-                            },
-                            {
-                                type: 'choice',
-                                propName: 'appearance',
-                                value: 'compact-panel',
-                                displayName: 'Compact panel',
-                            },
-                        ],
-                        'Type': [
-                            {
-                                type: 'choice',
-                                propName: 'type',
-                                value: 'radio',
-                                displayName: 'Radio',
-                            },
-                            {
-                                type: 'choice',
-                                propName: 'type',
-                                value: 'checkbox',
-                                displayName: 'Checkbox',
-                            },
-                            {
-                                type: 'choice',
-                                propName: 'type',
-                                value: 'checkbox-group',
-                                displayName: 'Checkbox group (one appearance only)',
-                            },
-                        ],
-                    }
+            }
+            attributesData={
+                {
+                    'Appearance': [
+                        {
+                            type: 'choice',
+                            propName: 'appearance',
+                            value: 'none',
+                            displayName: 'None',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'appearance',
+                            value: 'list',
+                            displayName: 'List (Checkbox type only)',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'appearance',
+                            value: 'panel',
+                            displayName: 'Panel',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'appearance',
+                            value: 'compact-panel',
+                            displayName: 'Compact panel',
+                        },
+                    ],
+                    'Type': [
+                        {
+                            type: 'choice',
+                            propName: 'type',
+                            value: 'radio',
+                            displayName: 'Radio',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'type',
+                            value: 'checkbox',
+                            displayName: 'Checkbox',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'type',
+                            value: 'checkbox-group',
+                            displayName: 'Checkbox group (one appearance only)',
+                        },
+                    ],
                 }
-                component={(componentProps) => <ChoiceExamplePreview {...componentProps} />}
-                code={`// Radio group
+            }
+            component={(componentProps) => <ChoiceExamplePreview {...componentProps} />}
+            code={`// Radio group
 const [currentChoice, setChoice] = useState('');
 return (
     <form>
@@ -347,8 +345,7 @@ return (
     <Choice type="checkbox" id="child12" label="Coca Cola" />
     <Choice type="checkbox" id="child13" label="Boba" defaultChecked={true} />
 </ChoiceGroup>`}
-            />
-        </React.Fragment>
+        />
     );
 }
 
