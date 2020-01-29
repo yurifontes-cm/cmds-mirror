@@ -1,4 +1,5 @@
-import React from 'react';
+import React, {PureComponent} from 'react';
+import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {Spacing} from '@cmds/spacing';
 import {TickIcon, StepsIcon} from '@cmds/icon';
@@ -30,35 +31,45 @@ const stepIcon = (status: string, step: number) => {
     return <StepsIcon step={step} />;
 };
 
-const Steps = (props: StepsProps) => {
-    const {step, status, title, children} = props;
+class Steps extends PureComponent<StepsProps, {}> {
+    static propTypes = {
+        status: PropTypes.oneOf([
+            'completed',
+            'active',
+            'inactive',
+        ]),
+    };
 
-    const stepsClassList = classNames({
-        'cmds-steps': true,
-        'cmds-steps--inactive': status === 'inactive' && true,
-    });
+    static defaultProps = {
+        status: 'inactive',
+    };
 
-    return (
-        <section className={stepsClassList}>
-            <div className="cmds-steps__step">{stepIcon(status, step)}</div>
-            <div className="cmds-steps__inner">
-                {title && (
-                    <Spacing outsideSize="medium">
-                        <h1 className="cmds-steps__title">{title}</h1>
-                    </Spacing>
-                )}
-                {status === 'inactive' || (
-                    <Spacing outsideSize="x-large">
-                        <div className="cmds-steps__content">{children}</div>
-                    </Spacing>
-                )}
-            </div>
-        </section>
-    );
+    render() {
+        const {step, status, title, children} = this.props;
+
+        const stepsClassList = classNames({
+            'cmds-steps': true,
+            'cmds-steps--inactive': status === 'inactive' && true,
+        });
+
+        return (
+            <section className={stepsClassList}>
+                <div className="cmds-steps__step">{stepIcon(status, step)}</div>
+                <div className="cmds-steps__inner">
+                    {title && (
+                        <Spacing outsideSize="medium">
+                            <h1 className="cmds-steps__title">{title}</h1>
+                        </Spacing>
+                    )}
+                    {status === 'inactive' || (
+                        <Spacing outsideSize="x-large">
+                            <div className="cmds-steps__content">{children}</div>
+                        </Spacing>
+                    )}
+                </div>
+            </section>
+        );
+    }
 };
-
-Steps.defaultProps = {
-    status: 'inactive',
-}
 
 export {Steps};
