@@ -1,4 +1,4 @@
-#### 8.0.1 (30 Jan 2019)
+#### 8.0.4 (30 Jan 2019)
 Fix: Edge 18 issue with checkbox vertical alignment pushing to bottom.
 
 #### 8.0.0 (22 Jan 2019)
