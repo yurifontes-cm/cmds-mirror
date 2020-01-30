@@ -1,7 +1,9 @@
 @import '@cmds/css-internal/index';
 
 /**
- *  NumberedSteps
+ * Steps component.
+ *
+ * 1. Prevents icons from shrinking.
  */
 
 $step-height: 28;
@@ -30,6 +32,7 @@ $step-height: 28;
 
 .cmds-steps__step {
     color: #70a438;
+    flex-shrink: 0; // [1]
 }
 
 .cmds-steps__inner {
@@ -39,8 +42,13 @@ $step-height: 28;
 .cmds-steps__title {
     font-size: rem($cmds-g-font-size--large);
     font-weight: $cmds-g-font-weight--medium;
+    margin-bottom: rem($cmds-g-space-medium);
 
     .cmds-steps--inactive & {
         color: $cmds-g-color-grey-700;
     }
+}
+
+.cmds-steps__content {
+    margin-bottom: rem($cmds-g-space-x-large);
 }

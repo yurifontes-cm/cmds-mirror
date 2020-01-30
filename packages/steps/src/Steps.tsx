@@ -1,7 +1,6 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {Spacing} from '@cmds/spacing';
 import {TickIcon, StepsIcon} from '@cmds/icon';
 import './Steps.scss';
 
@@ -57,14 +56,10 @@ class Steps extends PureComponent<StepsProps, {}> {
                 <div className="cmds-steps__step">{stepIcon(status, step)}</div>
                 <div className="cmds-steps__inner">
                     {title && (
-                        <Spacing outsideSize="medium">
-                            <h1 className="cmds-steps__title">{title}</h1>
-                        </Spacing>
+                        <h1 className="cmds-steps__title">{title}</h1>
                     )}
                     {status === 'inactive' || (
-                        <Spacing outsideSize="x-large">
-                            <div className="cmds-steps__content">{children}</div>
-                        </Spacing>
+                        <div className="cmds-steps__content">{children}</div>
                     )}
                 </div>
             </section>

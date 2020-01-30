@@ -8,7 +8,7 @@ const StepsComponent = () => (
         <Steps step={1} status="completed" title="Your domain">
             <div>@ripcurl.com.au</div>
         </Steps>
-        <Steps step={2} status="active" title="DNS settings">
+        <Steps step={2} status="completed" title="DNS settings">
             <Spacing outsideSize="large">
                 <p>You (or someone else) will need access to your domain's DNS host to complete this.</p>
             </Spacing>
@@ -28,11 +28,26 @@ const StepsComponent = () => (
                 </Tab>
             </Tabs>
         </Steps>
-        <Steps step={3} status="inactive" title="Confirmation" />
-        <Steps step={4} status="inactive" title="This is title">
-            <p>It has no title</p>
+        <Steps step={3} status="completed" title="Confirmation" />
+        <Steps step={4} status="completed" title="This is title">
+            <p>
+                Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Vivamus
+                sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi leo risus, porta ac consectetur ac,
+                vestibulum at eros. Nullam quis risus eget urna mollis ornare vel eu leo. Integer posuere erat a ante
+                venenatis dapibus posuere velit aliquet.
+            </p>
         </Steps>
-        <Steps step={5} status="inactive" title="I am a title">
+        <Steps step={5} status="active" title="I am a title">
+        </Steps>
+        <Steps step={6} status="inactive" title="I am a title">
+            <p>
+                Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Vivamus
+                sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi leo risus, porta ac consectetur ac,
+                vestibulum at eros. Nullam quis risus eget urna mollis ornare vel eu leo. Integer posuere erat a ante
+                venenatis dapibus posuere velit aliquet.
+            </p>
+        </Steps>
+        <Steps step={7} status="inactive" title="I am a title">
             <p>
                 Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Vivamus
                 sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi leo risus, porta ac consectetur ac,
