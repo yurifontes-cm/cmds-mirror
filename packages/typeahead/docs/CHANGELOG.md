@@ -1,3 +1,11 @@
+## [6.3.0] - 2020-01-30
+
+### 💅 Enhancement
+
+-   Allows new options to be created in the Typeahead menu
+-   Add new prop, isMenuOpen, to always open the dropdown menu
+-   Exposes onBlur and onFocus (e.g., for displaying a tooltip)
+
 ## [6.2.0] - 2020-01-22
 
 ### 💅 Enhancement
