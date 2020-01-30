@@ -234,10 +234,9 @@ class Typeahead extends PureComponent<Props, State> {
         const renderCreatableSelect = () => {
             return (
                 <CreatableSelect
-                    // onChange={this.handleChange}
                     className={classNames({
                         'cmds-typeahead__select': true,
-                        'is-invalid': isInvalid,
+                        'cmds-typeahead--creatable': true,
                     })}
                     classNamePrefix="cmds-typeahead"
                     styles={prefixText && (colourStyles as any)}
