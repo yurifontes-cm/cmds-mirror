@@ -23,6 +23,10 @@
     display: block;
 }
 
+.cmds-tooltip__trigger > .cmds-icon {
+    pointer-events: auto;
+}
+
 .cmds-tooltip__box {
     background-color: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-grey-300;

@@ -1,3 +1,6 @@
+#### 4.0.2 (30 Jan 2020)
+* Fix: `pointer-events` for icons used as tooltip trigger, where the hover state didn’t work in Safari and IE11.
+
 #### 4.0.1 (28 Jan 2020)
 * Fix: Assume `cssControlled={false}` when `isActive={true}`.
 
