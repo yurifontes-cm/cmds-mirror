@@ -62,7 +62,7 @@ interface Props {
     allowNewText?: boolean;
     /** Default value for the input field */
     defaultValue?: string;
-    /** Use CreatableSelect instead of Select */
+    /** Allows new options to be created in the Typeahead menu */
     isCreatable?: boolean;
     /** Whether the menu is open */
     isMenuOpen: boolean;
