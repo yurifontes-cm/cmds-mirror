@@ -92,6 +92,13 @@ class Typeahead extends PureComponent<Props, State> {
         };
     }
 
+    componentDidUpdate(prevProps: Props) {
+        // for the blank value updated asynchronously
+        if (prevProps.defaultValue !== this.props.defaultValue) {
+            this.setState({...this.state, inputValue: this.props.defaultValue});
+        }
+    }
+
     handleChange = (value: {value: string; label: string}) => {
         this.setState({
             ...this.state,
@@ -131,19 +138,38 @@ class Typeahead extends PureComponent<Props, State> {
         }
     };
 
-    creatableHandleInputChange = (inputValue: any) => {
+    creatableHandleInputChange = (inputValue: any, actionMeta: any) => {
+        if (
+            actionMeta.action === 'set-value' ||
+            actionMeta.action === 'menu-close' ||
+            actionMeta.action === 'input-blur'
+        ) {
+            return;
+        }
+
+        this.setState({
+            ...this.state,
+            inputValue,
+        });
+
         if (this.props.onInputChange) {
             this.props.onInputChange(inputValue);
         }
     };
 
     creatableHandleChange = (newValue: any) => {
+        this.setState({
+            ...this.state,
+            inputValue: newValue.value,
+        });
+
         if (this.props.onChange) {
             this.props.onChange(newValue);
         }
     };
 
     render() {
+        console.log('!!!', this.state.inputValue);
         const {
             connectRight,
             data,
@@ -220,6 +246,7 @@ class Typeahead extends PureComponent<Props, State> {
         };
 
         const renderCreatableSelect = () => {
+            console.log('!!!', this.state.inputValue);
             return (
                 <CreatableSelect
                     className={classNames({
@@ -230,8 +257,8 @@ class Typeahead extends PureComponent<Props, State> {
                     styles={prefixText && (colourStyles as any)}
                     options={data}
                     formatCreateLabel={(value) => `Use ${value}`}
-                    defaultValue={{value: defaultValue, label}}
-                    menuIsOpen={menuIsOpen}
+                    defaultValue={{value: defaultValue, label: defaultValue}}
+                    value={{value: this.state.inputValue, label: this.state.inputValue}}
                     createOptionPosition="first"
                     isValidNewOption={isValidNewOption}
                     onBlur={this.creatableHandleBlur as any}
@@ -239,6 +266,8 @@ class Typeahead extends PureComponent<Props, State> {
                     onInputChange={this.creatableHandleInputChange as any}
                     onChange={this.creatableHandleChange as any}
                     blurInputOnSelect={true}
+                    menuIsOpen={menuIsOpen}
+                    customFilter={() => true}
                     {...filterOptions}
                 />
             );

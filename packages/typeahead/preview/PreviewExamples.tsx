@@ -1,4 +1,4 @@
-import React, {Component, useState} from 'react';
+import React, {Component, useState, useEffect} from 'react';
 import {Typeahead} from '../src/Typeahead';
 import {Button} from '@cmds/button';
 import {Input} from '@cmds/input';
@@ -303,9 +303,19 @@ const defaultValueTypeaheadWithResetOnInvalidInput = () => {
 };
 
 const creatableSelect = () => {
+    const [value, setValue] = useState('');
+
     const validateValue = (val) => {
         return val === 'invalid' ? false : true;
     };
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setValue('re-rendered value');
+        }, 1000);
+
+        return () => clearTimeout(timer);
+    }, []);
 
     return (
         <div>
@@ -317,8 +327,8 @@ const creatableSelect = () => {
                     {value: 'chris', label: 'Chris'},
                     {value: 'georgie', label: 'Georgie'},
                 ]}
-                label="Default Value"
-                defaultValue="Default Value"
+                label="Default label"
+                defaultValue={value}
                 customFilter={() => true}
                 isValidNewOption={validateValue}
                 prefixText="@"
