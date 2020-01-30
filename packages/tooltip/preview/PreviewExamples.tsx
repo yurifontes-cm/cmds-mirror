@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {Tooltip} from '../src/tooltip';
 import {Button} from '@cmds/button';
+import {InfoIcon} from '@cmds/icon';
 
 interface RenderProps {
     isActive: boolean;
@@ -56,6 +57,25 @@ const tooltip = () => (
             <strong>The Maine</strong>
             <span>Hey I’m just a little tooltip! 👋</span>
         </Tooltip>
+    </div>
+);
+
+const tooltipIcon = () => (
+    <div
+        style={{
+            backgroundColor: 'teal',
+            color: 'white',
+            margin: '5rem 18rem',
+            padding: '1rem',
+            width: '350px'
+        }}
+    >
+        <h2 style={{color: 'white'}}>
+            <Tooltip id="inline-tip">
+                <InfoIcon size="16" />
+                <span>Hey I’m just a little tooltip! 👋</span>
+            </Tooltip>
+        </h2>
     </div>
 );
 
@@ -538,8 +558,12 @@ const tooltipOffsetArrowLeftMiddle = () => (
 
 const examples = [
     {
-        name: 'Tooltip, CSS controlled',
+        name: 'Tooltip',
         component: tooltip
+    },
+    {
+        name: 'Tooltip with icon',
+        component: tooltipIcon
     },
     {
         name: 'Inline tooltip',

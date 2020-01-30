@@ -170,7 +170,7 @@ class Tooltip extends PureComponent<Props> {
         const tooltipArrowOffset = getTooltipArrowOffset({offsetArrow, position});
 
         return (
-            <dfn className={classList}>
+            <div className={classList}>
                 {React.Children.map(children, (child, i) => {
                     if (i === 0) {
                         return (
@@ -198,7 +198,7 @@ class Tooltip extends PureComponent<Props> {
                     }
                     return child;
                 })}
-            </dfn>
+            </div>
         );
     }
 }
