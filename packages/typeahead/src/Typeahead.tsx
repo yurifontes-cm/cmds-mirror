@@ -242,7 +242,7 @@ class Typeahead extends PureComponent<Props, State> {
                     styles={prefixText && (colourStyles as any)}
                     options={data}
                     formatCreateLabel={(value) => `Use ${value}`}
-                    defaultInputValue={defaultValue}
+                    defaultValue={{value: defaultValue, label}}
                     menuIsOpen={menuIsOpen}
                     createOptionPosition="first"
                     isValidNewOption={isValidNewOption}
@@ -250,6 +250,7 @@ class Typeahead extends PureComponent<Props, State> {
                     onFocus={this.creatableHandleFocus as any}
                     onInputChange={this.creatableHandleInputChange as any}
                     onChange={this.creatableHandleChange as any}
+                    blurInputOnSelect={true}
                     {...filterOptions}
                 />
             );

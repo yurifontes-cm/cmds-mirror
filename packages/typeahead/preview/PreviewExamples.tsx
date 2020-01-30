@@ -320,7 +320,7 @@ const creatableSelect = () => {
                     {value: 'chris', label: 'Chris'},
                     {value: 'georgie', label: 'Georgie'},
                 ]}
-                label="Default"
+                label="Default Value"
                 defaultValue="Default Value"
                 customFilter={() => true}
                 isValidNewOption={validateValue}
