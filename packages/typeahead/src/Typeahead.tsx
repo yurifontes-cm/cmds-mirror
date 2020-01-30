@@ -93,16 +93,6 @@ class Typeahead extends PureComponent<Props, State> {
     }
 
     componentDidUpdate(prevProps: Props) {
-        // we want to reset the state to the default value when isInvalid is true only once
-        if (this.props.defaultValue && this.props.isInvalid && !this.state.wasInvalid) {
-            this.setState({...this.state, inputValue: this.props.defaultValue, wasInvalid: true});
-        }
-
-        // resets the default value isInvalid reset condition
-        if (!this.props.isInvalid && this.state.wasInvalid) {
-            this.setState({...this.state, wasInvalid: false});
-        }
-
         // for the blank value updated asynchronously
         if (prevProps.defaultValue !== this.props.defaultValue) {
             this.setState({...this.state, inputValue: this.props.defaultValue});
@@ -148,7 +138,15 @@ class Typeahead extends PureComponent<Props, State> {
         }
     };
 
-    creatableHandleInputChange = (inputValue: any) => {
+    creatableHandleInputChange = (inputValue: any, actionMeta: any) => {
+        if (
+            actionMeta.action === 'set-value' ||
+            actionMeta.action === 'menu-close' ||
+            actionMeta.action === 'input-blur'
+        ) {
+            return;
+        }
+
         if (this.props.onInputChange) {
             this.props.onInputChange(inputValue);
         }
