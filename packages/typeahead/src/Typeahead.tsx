@@ -1,6 +1,7 @@
 import React, {PureComponent} from 'react';
 import classNames from 'classnames';
 import Select from 'react-select';
+import CreatableSelect from 'react-select/creatable';
 import makeAnimated from 'react-select/animated';
 
 const animatedComponents = makeAnimated();
@@ -61,6 +62,16 @@ interface Props {
     allowNewText?: boolean;
     /** Default value for the input field */
     defaultValue?: string;
+    /** Allows new options to be created in the Typeahead menu */
+    isCreatable?: boolean;
+    /** Whether the menu is open */
+    isMenuOpen: boolean;
+    /** Determines whether the "create new ..." option should be displayed based on the current input value, select value and options array. */
+    isValidNewOption: (value: string) => boolean;
+    /** (isCreatable) Exposes the onBlur */
+    onBlur?: () => void;
+    /** (isCreatable) Exposes the onFocus */
+    onFocus?: () => void;
 }
 
 interface State {
@@ -81,15 +92,10 @@ class Typeahead extends PureComponent<Props, State> {
         };
     }
 
-    componentDidUpdate() {
-        // we want to reset the state to the default value when isInvalid is true only once
-        if (this.props.defaultValue && this.props.isInvalid && !this.state.wasInvalid) {
-            this.setState({...this.state, inputValue: this.props.defaultValue, wasInvalid: true});
-        }
-
-        // resets the default value isInvalid reset condition
-        if (!this.props.isInvalid && this.state.wasInvalid) {
-            this.setState({...this.state, wasInvalid: false});
+    componentDidUpdate(prevProps: Props) {
+        // for the blank value updated asynchronously
+        if (prevProps.defaultValue !== this.props.defaultValue) {
+            this.setState({...this.state, inputValue: this.props.defaultValue});
         }
     }
 
@@ -120,6 +126,48 @@ class Typeahead extends PureComponent<Props, State> {
         this.props.onChange({value: e.target.value});
     };
 
+    creatableHandleBlur = () => {
+        if (this.props.onBlur) {
+            this.props.onBlur();
+        }
+    };
+
+    creatableHandleFocus = () => {
+        if (this.props.onFocus) {
+            this.props.onFocus();
+        }
+    };
+
+    creatableHandleInputChange = (inputValue: any, actionMeta: any) => {
+        if (
+            actionMeta.action === 'set-value' ||
+            actionMeta.action === 'menu-close' ||
+            actionMeta.action === 'input-blur'
+        ) {
+            return;
+        }
+
+        this.setState({
+            ...this.state,
+            inputValue,
+        });
+
+        if (this.props.onInputChange) {
+            this.props.onInputChange(inputValue);
+        }
+    };
+
+    creatableHandleChange = (newValue: any) => {
+        this.setState({
+            ...this.state,
+            inputValue: newValue.value,
+        });
+
+        if (this.props.onChange) {
+            this.props.onChange(newValue);
+        }
+    };
+
     render() {
         const {
             connectRight,
@@ -137,6 +185,10 @@ class Typeahead extends PureComponent<Props, State> {
             isMulti = false,
             prefixText,
             allowNewText,
+            isCreatable,
+            defaultValue,
+            isMenuOpen,
+            isValidNewOption,
         } = this.props;
 
         const filterOptions = customFilter
@@ -164,6 +216,61 @@ class Typeahead extends PureComponent<Props, State> {
             singleValue: (styles: any, {}) => ({...styles, ...prefixTextStyles(prefixText as any)}),
         };
 
+        const renderSelect = () => {
+            return (
+                <Select
+                    className={classNames({
+                        'cmds-typeahead__select': true,
+                        'is-invalid': isInvalid,
+                    })}
+                    classNamePrefix="cmds-typeahead"
+                    closeMenuOnSelect={true}
+                    components={animatedComponents}
+                    onChange={this.handleChange as any}
+                    options={data}
+                    isDisabled={isDisabled}
+                    instanceId={id}
+                    isMulti={isMulti}
+                    placeholder={placeholder}
+                    noOptionsMessage={(inputObj) => (hideNoOptions ? null : 'No options')}
+                    styles={prefixText && (colourStyles as any)}
+                    inputValue={allowNewText && (this.state.inputValue as any)}
+                    onInputChange={allowNewText && (this.handleInputChange as any)}
+                    onSelectResetsInput={false}
+                    hideSelectedOptions={false}
+                    onBlur={this.handleBlur as any}
+                    {...filterOptions}
+                />
+            );
+        };
+
+        const renderCreatableSelect = () => {
+            return (
+                <CreatableSelect
+                    className={classNames({
+                        'cmds-typeahead__select': true,
+                        'cmds-typeahead--creatable': true,
+                    })}
+                    classNamePrefix="cmds-typeahead"
+                    styles={prefixText && (colourStyles as any)}
+                    options={data}
+                    formatCreateLabel={(value) => `Use ${value}`}
+                    defaultValue={{value: defaultValue, label: defaultValue}}
+                    value={{value: this.state.inputValue, label: this.state.inputValue}}
+                    createOptionPosition="first"
+                    isValidNewOption={isValidNewOption}
+                    onBlur={this.creatableHandleBlur as any}
+                    onFocus={this.creatableHandleFocus as any}
+                    onInputChange={this.creatableHandleInputChange as any}
+                    onChange={this.creatableHandleChange as any}
+                    blurInputOnSelect={true}
+                    menuIsOpen={isMenuOpen}
+                    customFilter={() => true}
+                    {...filterOptions}
+                />
+            );
+        };
+
         return (
             <div
                 className={classNames({
@@ -180,29 +287,7 @@ class Typeahead extends PureComponent<Props, State> {
                     {label}
                 </label>
                 <div className={classNames({'cmds-typeahead__connect-right': connectRight})}>
-                    <Select
-                        className={classNames({
-                            'cmds-typeahead__select': true,
-                            'is-invalid': isInvalid,
-                        })}
-                        classNamePrefix="cmds-typeahead"
-                        closeMenuOnSelect={true}
-                        components={animatedComponents}
-                        onChange={this.handleChange as any}
-                        options={data}
-                        isDisabled={isDisabled}
-                        instanceId={id}
-                        isMulti={isMulti}
-                        placeholder={placeholder}
-                        noOptionsMessage={(inputObj) => (hideNoOptions ? null : '')}
-                        styles={prefixText && (colourStyles as any)}
-                        inputValue={allowNewText && (this.state.inputValue as any)}
-                        onInputChange={allowNewText && (this.handleInputChange as any)}
-                        onSelectResetsInput={false}
-                        hideSelectedOptions={false}
-                        onBlur={this.handleBlur as any}
-                        {...filterOptions}
-                    />
+                    {isCreatable ? renderCreatableSelect() : renderSelect()}
                     {connectRight}
                 </div>
                 {Boolean(isInvalid) && formHint}

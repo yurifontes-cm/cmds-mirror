@@ -1,4 +1,4 @@
-import React, {Component, useState} from 'react';
+import React, {Component, useState, useEffect} from 'react';
 import {Typeahead} from '../src/Typeahead';
 import {Button} from '@cmds/button';
 import {Input} from '@cmds/input';
@@ -302,6 +302,49 @@ const defaultValueTypeaheadWithResetOnInvalidInput = () => {
     );
 };
 
+const creatableSelect = () => {
+    const [value, setValue] = useState('');
+
+    const validateValue = (val) => {
+        return val === 'invalid' ? false : true;
+    };
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setValue('re-rendered value');
+        }, 1000);
+
+        return () => clearTimeout(timer);
+    }, []);
+
+    return (
+        <div>
+            <p>Enter 'invalid' to test invalid input</p>
+            <Typeahead
+                isCreatable={true}
+                data={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                label="Default label"
+                defaultValue={value}
+                customFilter={() => true}
+                isValidNewOption={validateValue}
+                prefixText="@"
+                onBlur={() => console.log('onBlur triggered')}
+                onFocus={() => console.log('onFocus triggered')}
+                onInputChange={(value) => {
+                    console.log('you typed', value);
+                }}
+                onChange={(value) => {
+                    console.log('you selected', value);
+                }}
+            />
+        </div>
+    );
+};
+
 const examples = [
     {
         name: 'Default typeahead',
@@ -351,9 +394,13 @@ const examples = [
         category: 'connectRight',
         component: typeaheadWithErrorConnectRightButton,
     },
+    // {
+    //     name: 'Default value typeahead with reset on invalid',
+    //     component: defaultValueTypeaheadWithResetOnInvalidInput,
+    // },
     {
-        name: 'Default value typeahead with reset on invalid',
-        component: defaultValueTypeaheadWithResetOnInvalidInput,
+        name: 'CreatableSelect',
+        component: creatableSelect,
     },
 ];
 
