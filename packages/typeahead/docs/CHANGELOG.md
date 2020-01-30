@@ -1,3 +1,9 @@
+## [6.3.1] - 2020-01-30
+
+### 🐛 Bug fix
+
+-   Remove updating state in creatableHandleInputChange
+
 ## [6.3.0] - 2020-01-30
 
 ### 💅 Enhancement
