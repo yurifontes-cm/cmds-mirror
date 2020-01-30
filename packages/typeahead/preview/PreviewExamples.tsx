@@ -303,9 +303,6 @@ const defaultValueTypeaheadWithResetOnInvalidInput = () => {
 };
 
 const creatableSelect = () => {
-    // const [value, setValue] = useState('initial value');
-    // const [isInvalid, setIsInvalid] = useState(false);
-
     const validateValue = (val) => {
         return val === 'invalid' ? false : true;
     };

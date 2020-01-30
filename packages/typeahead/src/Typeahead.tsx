@@ -92,18 +92,6 @@ class Typeahead extends PureComponent<Props, State> {
         };
     }
 
-    componentDidUpdate() {
-        // we want to reset the state to the default value when isInvalid is true only once
-        if (this.props.defaultValue && this.props.isInvalid && !this.state.wasInvalid) {
-            this.setState({...this.state, inputValue: this.props.defaultValue, wasInvalid: true});
-        }
-
-        // resets the default value isInvalid reset condition
-        if (!this.props.isInvalid && this.state.wasInvalid) {
-            this.setState({...this.state, wasInvalid: false});
-        }
-    }
-
     handleChange = (value: {value: string; label: string}) => {
         this.setState({
             ...this.state,
