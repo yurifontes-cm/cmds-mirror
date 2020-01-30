@@ -302,6 +302,42 @@ const defaultValueTypeaheadWithResetOnInvalidInput = () => {
     );
 };
 
+const creatableSelect = () => {
+    // const [value, setValue] = useState('initial value');
+    // const [isInvalid, setIsInvalid] = useState(false);
+
+    const validateValue = (val) => {
+        return val === 'invalid' ? false : true;
+    };
+
+    return (
+        <div>
+            <p>Enter 'invalid' to test invalid input</p>
+            <Typeahead
+                isCreatable={true}
+                data={[
+                    {value: 'ryan', label: 'Ryan'},
+                    {value: 'chris', label: 'Chris'},
+                    {value: 'georgie', label: 'Georgie'},
+                ]}
+                label="Default"
+                defaultValue="Default Value"
+                customFilter={() => true}
+                isValidNewOption={validateValue}
+                prefixText="@"
+                onBlur={() => console.log('onBlur triggered')}
+                onFocus={() => console.log('onFocus triggered')}
+                onInputChange={(value) => {
+                    console.log('you typed', value);
+                }}
+                onChange={(value) => {
+                    console.log('you selected', value);
+                }}
+            />
+        </div>
+    );
+};
+
 const examples = [
     {
         name: 'Default typeahead',
@@ -351,9 +387,13 @@ const examples = [
         category: 'connectRight',
         component: typeaheadWithErrorConnectRightButton,
     },
+    // {
+    //     name: 'Default value typeahead with reset on invalid',
+    //     component: defaultValueTypeaheadWithResetOnInvalidInput,
+    // },
     {
-        name: 'Default value typeahead with reset on invalid',
-        component: defaultValueTypeaheadWithResetOnInvalidInput,
+        name: 'CreatableSelect',
+        component: creatableSelect,
     },
 ];
 
