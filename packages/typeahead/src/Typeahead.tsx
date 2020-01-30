@@ -65,7 +65,7 @@ interface Props {
     /** Use CreatableSelect instead of Select */
     isCreatable?: boolean;
     /** Whether the menu is open */
-    menuIsOpen: boolean;
+    isMenuOpen: boolean;
     /** Determines whether the "create new ..." option should be displayed based on the current input value, select value and options array. */
     isValidNewOption: (value: string) => boolean;
     /** (isCreatable) Exposes the onBlur */
@@ -187,7 +187,7 @@ class Typeahead extends PureComponent<Props, State> {
             allowNewText,
             isCreatable,
             defaultValue,
-            menuIsOpen,
+            isMenuOpen,
             isValidNewOption,
         } = this.props;
 
@@ -264,7 +264,7 @@ class Typeahead extends PureComponent<Props, State> {
                     onInputChange={this.creatableHandleInputChange as any}
                     onChange={this.creatableHandleChange as any}
                     blurInputOnSelect={true}
-                    menuIsOpen={menuIsOpen}
+                    menuIsOpen={isMenuOpen}
                     customFilter={() => true}
                     {...filterOptions}
                 />
