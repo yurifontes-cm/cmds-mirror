@@ -138,20 +138,7 @@ class Typeahead extends PureComponent<Props, State> {
         }
     };
 
-    creatableHandleInputChange = (inputValue: any, actionMeta: any) => {
-        if (
-            actionMeta.action === 'set-value' ||
-            actionMeta.action === 'menu-close' ||
-            actionMeta.action === 'input-blur'
-        ) {
-            return;
-        }
-
-        this.setState({
-            ...this.state,
-            inputValue,
-        });
-
+    creatableHandleInputChange = (inputValue: any) => {
         if (this.props.onInputChange) {
             this.props.onInputChange(inputValue);
         }
