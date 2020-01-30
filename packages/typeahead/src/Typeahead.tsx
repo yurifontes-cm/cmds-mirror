@@ -169,7 +169,6 @@ class Typeahead extends PureComponent<Props, State> {
     };
 
     render() {
-        console.log('!!!', this.state.inputValue);
         const {
             connectRight,
             data,
@@ -246,7 +245,6 @@ class Typeahead extends PureComponent<Props, State> {
         };
 
         const renderCreatableSelect = () => {
-            console.log('!!!', this.state.inputValue);
             return (
                 <CreatableSelect
                     className={classNames({
