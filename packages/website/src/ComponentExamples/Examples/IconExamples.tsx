@@ -1,4 +1,5 @@
 import React, {PureComponent} from 'react';
+import {InteractiveExample} from '../Content/InteractiveExample';
 import {Codeblock} from '@cmds/codeblock';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
@@ -28,25 +29,23 @@ import {
 class StepsIconDoc extends PureComponent {
     render() {
         return (
-            <React.Fragment>
-                <Spacing insideVerticalSize="base">
-                    <Spacing childrenSize="base">
-                        <h3 className="doc-h3">Steps icon</h3>
-                        <p>Indicates the step number with inactive status.</p>
-                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h cmds-grid--v-center">
-                            <div className="cmds-grid__item">
-                                <div style={{color: '#70a438', display: 'flex'}}>
-                                    <StepsIcon step={1} isActive={true} />
-                                </div>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div style={{color: '#70a438', display: 'flex'}}>
-                                    <StepsIcon step={2} />
-                                </div>
-                            </div>
+            <Spacing childrenSize="base">
+                <h3 className="doc-h3">Steps icon</h3>
+                <p>Indicates the step number with inactive status.</p>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h cmds-grid--v-center">
+                    <div className="cmds-grid__item">
+                        <div style={{color: '#70a438', display: 'flex'}}>
+                            <StepsIcon step={1} isActive={true} />
                         </div>
-                        <Codeblock>
-                            {`import React from 'react';
+                    </div>
+                    <div className="cmds-grid__item">
+                        <div style={{color: '#70a438', display: 'flex'}}>
+                            <StepsIcon step={2} />
+                        </div>
+                    </div>
+                </div>
+                <Codeblock>
+                    {`import React from 'react';
 import {StepsIcon} from '@cmds/icon';
 
 <div>
@@ -57,10 +56,8 @@ import {StepsIcon} from '@cmds/icon';
         </div>
     </div>
 </div>`}
-                        </Codeblock>
-                    </Spacing>
-                </Spacing>
-            </React.Fragment>
+                </Codeblock>
+            </Spacing>
         );
     }
 }
@@ -79,23 +76,21 @@ class TickIconDoc extends PureComponent {
 
     render() {
         return (
-            <React.Fragment>
-                <Spacing insideVerticalSize="base">
-                    <Spacing childrenSize="base">
-                        <h3 className="doc-h3">Animated tick icon</h3>
-                        <p>Click the “Toggle” button to toggle the animated tick icon next to the Button.</p>
-                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h cmds-grid--v-center">
-                            <div className="cmds-grid__item">
-                                <Button onClick={this.toggleActive}>Toggle</Button>
-                            </div>
-                            <div className="cmds-grid__item">
-                                <div style={{color: '#70a438', display: 'flex'}}>
-                                    <TickIcon isActive={this.state.isActive} size="32" />
-                                </div>
-                            </div>
+            <Spacing childrenSize="base">
+                <h3 className="doc-h3">Animated tick icon</h3>
+                <p>Click the “Toggle” button to toggle the animated tick icon next to the Button.</p>
+                <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h cmds-grid--v-center">
+                    <div className="cmds-grid__item">
+                        <Button onClick={this.toggleActive}>Toggle</Button>
+                    </div>
+                    <div className="cmds-grid__item">
+                        <div style={{color: '#70a438', display: 'flex'}}>
+                            <TickIcon isActive={this.state.isActive} size="32" />
                         </div>
-                        <Codeblock>
-                            {`import React from 'react';
+                    </div>
+                </div>
+                <Codeblock>
+                    {`import React from 'react';
 import {Button} from '@cmds/button';
 import {TickIcon} from '@cmds/icon';
 
@@ -107,10 +102,8 @@ import {TickIcon} from '@cmds/icon';
         </div>
     </div>
 </div>`}
-                        </Codeblock>
-                    </Spacing>
-                </Spacing>
-            </React.Fragment>
+                </Codeblock>
+            </Spacing>
         );
     }
 }
@@ -118,6 +111,7 @@ import {TickIcon} from '@cmds/icon';
 const IconVarieties = () => (
     <React.Fragment>
         <Spacing childrenSize="medium">
+            <h3 className="doc-h3">Icon purposes</h3>
             <div className="c-props-table">
                 <Table>
                     <thead>
@@ -341,8 +335,206 @@ const IconVarieties = () => (
                     </tbody>
                 </Table>
             </div>
-            <Codeblock>
-                {`import React from 'react';
+        </Spacing>
+    </React.Fragment>
+);
+
+interface ComponentProps {
+    [key: string]: any;
+}
+
+const IconExamplePreview = ({componentProps}: ComponentProps) => {
+    const {iconName} = componentProps;
+
+    const icons = {
+        AddIcon,
+        ArrowDownIcon,
+        CaretIcon,
+        CautionIcon,
+        CheckIcon,
+        CloseCircleIcon,
+        CloseIcon,
+        DownloadIcon,
+        HorizontalArrowIcon,
+        InfoIcon,
+        ListIcon,
+        OverflowIcon,
+        RemoveIcon,
+        ResetIcon,
+        SearchIcon,
+        StarIcon,
+        StepsIcon,
+        TickIcon,
+        ThumbnailIcon,
+    }
+
+    return (
+        <React.Fragment>
+            {React.createElement(icons[iconName], {
+                ...componentProps
+            })}
+        </React.Fragment>
+    );
+}
+
+const IconExamples = () => (
+    <React.Fragment>
+        <InteractiveExample
+            id="icon"
+            defaultProps={
+                {
+                    size: 'base',
+                    iconName: 'InfoIcon'
+                }
+            }
+            attributesData={
+                {
+                    'Icon': [
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'CaretIcon',
+                            displayName: 'CaretIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'CloseIcon',
+                            displayName: 'CloseIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'DownloadIcon',
+                            displayName: 'DownloadIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'OverflowIcon',
+                            displayName: 'OverflowIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'SearchIcon',
+                            displayName: 'SearchIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'StarIcon',
+                            displayName: 'StarIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'ArrowDownIcon',
+                            displayName: 'ArrowDownIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'HorizontalArrowIcon',
+                            displayName: 'HorizontalArrowIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'CheckIcon',
+                            displayName: 'CheckIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'CautionIcon',
+                            displayName: 'CautionIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'CloseCircleIcon',
+                            displayName: 'CloseCircleIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'InfoIcon',
+                            displayName: 'InfoIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'TickIcon',
+                            displayName: 'TickIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'ListIcon',
+                            displayName: 'ListIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'ThumbnailIcon',
+                            displayName: 'ThumbnailIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'AddIcon',
+                            displayName: 'AddIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'ResetIcon',
+                            displayName: 'ResetIcon',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'iconName',
+                            value: 'RemoveIcon',
+                            displayName: 'RemoveIcon',
+                        },
+                    ],
+                    'Size': [
+                        {
+                            type: 'select',
+                            propName: 'size',
+                            value: 'tiny',
+                            displayName: 'Tiny',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'size',
+                            value: 'small',
+                            displayName: 'Small',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'size',
+                            value: 'base',
+                            displayName: 'Base ',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'size',
+                            value: 'medium',
+                            displayName: 'Medium',
+                        },
+                        {
+                            type: 'select',
+                            propName: 'size',
+                            value: 'x-large',
+                            displayName: 'X-Large',
+                        },
+                    ],
+                }
+            }
+            component={(componentProps) => <IconExamplePreview {...componentProps} />}
+            code={`import React from 'react';
 import {
     AddIcon,
     ArrowRightIcon,
@@ -382,62 +574,10 @@ import {
 <StepsIcon step={2} status={true} />
 <TickIcon isActive={true} size="32" />
 <ThumbnailIcon size="32" />`}
-            </Codeblock>
-        </Spacing>
-    </React.Fragment>
-);
-
-const IconSizing = () => (
-    <React.Fragment>
-        <h3 className="doc-h3">Icon size</h3>
-        <div className="cmds-grid">
-            <div className="cmds-grid-3" style={{textAlign: 'center'}}>
-                <div style={{alignItems: 'center', display: 'flex', justifyContent: 'center', minHeight: '5rem'}}>
-                    <CloseCircleIcon size="8" />
-                </div>
-                <p className="doc-small-text">8</p>
-            </div>
-            <div className="cmds-grid-3" style={{textAlign: 'center'}}>
-                <div style={{alignItems: 'center', display: 'flex', justifyContent: 'center', minHeight: '5rem'}}>
-                    <CloseCircleIcon size="16" />
-                </div>
-                <p className="doc-small-text">16</p>
-            </div>
-            <div className="cmds-grid-3" style={{textAlign: 'center'}}>
-                <div style={{alignItems: 'center', display: 'flex', justifyContent: 'center', minHeight: '5rem'}}>
-                    <CloseCircleIcon size="24" />
-                </div>
-                <p className="doc-small-text">24</p>
-            </div>
-            <div className="cmds-grid-3" style={{textAlign: 'center'}}>
-                <div style={{alignItems: 'center', display: 'flex', justifyContent: 'center', minHeight: '5rem'}}>
-                    <CloseCircleIcon size="32" />
-                </div>
-                <p className="doc-small-text">32</p>
-            </div>
-            <div className="cmds-grid-3" style={{textAlign: 'center'}}>
-                <div style={{alignItems: 'center', display: 'flex', justifyContent: 'center', minHeight: '5rem'}}>
-                    <CloseCircleIcon size="64" />
-                </div>
-                <p className="doc-small-text">64</p>
-            </div>
-        </div>
-        <Codeblock>
-            {`<CloseCircleIcon size="8" />
-<CloseCircleIcon size="16" />
-<CloseCircleIcon size="24" />
-<CloseCircleIcon size="32" />
-<CloseCircleIcon size="64" />`}
-        </Codeblock>
-    </React.Fragment>
-);
-
-const IconExamples = () => (
-    <React.Fragment>
-        <IconVarieties />
-        <IconSizing />
-        <TickIconDoc />
-        <StepsIconDoc />
+        />
+            <IconVarieties />
+            <TickIconDoc />
+            <StepsIconDoc />
     </React.Fragment>
 );
 

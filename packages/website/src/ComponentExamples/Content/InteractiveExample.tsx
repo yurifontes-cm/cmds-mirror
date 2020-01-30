@@ -261,39 +261,59 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                                         <Spacing outsideSize="small">
                                                             <h4 className="cmds-font-size--base">{key}</h4>
                                                         </Spacing>
-                                                        {attributeObject.map((item) => {
-                                                            const generateName = key.toLowerCase().replace(/\s+/g, '-');
-                                                            const generateDisplayName = item.displayName.toLowerCase();
-                                                            const generateId = `${id}-${generateName}-${generateDisplayName}`;
-                                                            const generateGroupName = `interactive-${id}-${item.propName}`;
+                                                        {attributesData[key][0].type === 'select' ? (
+                                                            <Select
+                                                                id={`${id}-${generateName}`}
+                                                                value={componentProps[attributeObject[index].propName]}
+                                                                onChange={(event) => {
+                                                                    const propToUpdate = attributeObject[index].propName;
+                                                                    const valueToUpdate = event.currentTarget.value;
+                                                                    this.toggleComponentProp(propToUpdate, valueToUpdate)();
+                                                                }}
+                                                            >
+                                                                {attributeObject.map((item) => {
+                                                                    return (
+                                                                        <option value={item.value}>
+                                                                            {item.displayName}
+                                                                        </option>
+                                                                    )
+                                                                })}
+                                                            </Select>
+                                                        ) : (
+                                                            attributeObject.map((item) => {
+                                                                const generateName = key.toLowerCase().replace(/\s+/g, '-');
+                                                                const generateDisplayName = item.displayName.toLowerCase();
+                                                                const generateId = `${id}-${generateName}-${generateDisplayName}`;
+                                                                const generateGroupName = `interactive-${id}-${item.propName}`;
 
-                                                            if (item.type === 'choice') {
-                                                                return (
-                                                                    <Choice
-                                                                        checked={componentProps[item.propName] === item.value}
-                                                                        type="radio"
-                                                                        name={generateGroupName}
-                                                                        label={item.displayName}
-                                                                        id={generateId}
-                                                                        onChange={this.toggleComponentProp(item.propName, item.value)}
-                                                                    />
-                                                                );
-                                                            }
+                                                                if (item.type === 'choice') {
+                                                                    return (
+                                                                        <Choice
+                                                                            checked={componentProps[item.propName] === item.value}
+                                                                            type="radio"
+                                                                            name={generateGroupName}
+                                                                            label={item.displayName}
+                                                                            id={generateId}
+                                                                            onChange={this.toggleComponentProp(item.propName, item.value)}
+                                                                        />
+                                                                    );
+                                                                }
 
-                                                            if (item.type === 'boolean') {
-                                                                return (
-                                                                    <Choice
-                                                                        // disabled={item.isDisabled}
-                                                                        checked={componentProps[item.propName] === true}
-                                                                        type="checkbox"
-                                                                        name={generateGroupName}
-                                                                        label={item.displayName}
-                                                                        id={generateId}
-                                                                        onChange={this.toggleChoice(item.propName)}
-                                                                    />
-                                                                );
-                                                            }
-                                                        })}
+                                                                if (item.type === 'boolean') {
+                                                                    return (
+                                                                        <Choice
+                                                                            // disabled={item.isDisabled}
+                                                                            checked={componentProps[item.propName] === true}
+                                                                            type="checkbox"
+                                                                            name={generateGroupName}
+                                                                            label={item.displayName}
+                                                                            id={generateId}
+                                                                            onChange={this.toggleChoice(item.propName)}
+                                                                        />
+                                                                    );
+                                                                }
+                                                            })
+                                                        )}
                                                     </div>
                                                 );
                                             })}
@@ -340,8 +360,12 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                         </Spacing>
                     </div>
                 </Spacing>
-                <h3 className="doc-h3">Code sample</h3>
-                <Codeblock>{code}</Codeblock>
+                {code && (
+                    <React.Fragment>
+                        <h3 className="doc-h3">Code sample</h3>
+                        <Codeblock>{code}</Codeblock>
+                    </React.Fragment>
+                )}
             </React.Fragment>
         )
     }
