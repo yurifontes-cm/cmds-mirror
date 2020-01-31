@@ -332,7 +332,7 @@ const creatableSelect = () => {
                 customFilter={() => true}
                 isValidNewOption={validateValue}
                 prefixText="@"
-                onBlur={(e) => console.log('onBlur triggered', e.target)}
+                onBlur={(e) => console.log('onBlur triggered', e)}
                 onFocus={() => console.log('onFocus triggered')}
                 onInputChange={(value) => {
                     console.log('you typed', value);
