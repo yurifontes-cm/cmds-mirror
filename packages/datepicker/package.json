@@ -10,7 +10,7 @@
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
-    "noprepublish": "cd ../.. && npm run prepub @cmds/datepicker",
+    "prepublish": "cd ../.. && npm run prepub @cmds/datepicker",
     "preview": "cd ../.. && npm run preview @cmds/datepicker react",
     "start": "npm run preview"
   },
