@@ -314,7 +314,7 @@ dd + dt {
 .doc-install p,
 .doc-description p,
 .doc-longdesc p {
-    margin: rem($cmds-g-spacing) 0;
+    margin: rem(16) 0;
 }
 
 .doc-props-heading {
@@ -577,7 +577,8 @@ dd + dt {
 }
 
 .c-props-table .c-props-table__group-heading {
-    font-weight: $cmds-g-font-weight-semi-bold;
+    // font-weight: $cmds-g-font-weight-semi-bold;
+    font-weight: 500;
     padding-top: 1.5rem;
 }
 

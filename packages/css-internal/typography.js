@@ -1,13 +1,28 @@
 export const fontFamily = [
-    {
-        category: 'Font stacks',
-        aliasId: undefined,
-        type: 'font',
-        id: '$cmds-g-font-family',
-        value: `'Helvetica Neue', sans-serif`,
-        keywords: ['font', 'fonts', 'font family'],
-    },
-];
+           {
+               category: 'Font stacks',
+               aliasId: undefined,
+               type: 'font',
+               id: '$cmds-g-font-family',
+               value: `'Helvetica Neue', sans-serif`,
+               keywords: ['font', 'fonts', 'font family'],
+           },
+           {
+               category: 'Font stacks',
+               aliasId: undefined,
+               type: 'font',
+               id: '$cmds-g-font-family-monospace',
+               value: `monospace, monospace`,
+               keywords: ['font', 'fonts', 'font family'],
+           },
+           {
+               aliasId: undefined,
+               type: 'font',
+               id: '$cmds-g-line-height',
+               value: `1.5`,
+               keywords: ['font', 'fonts', 'line-height', 'line height'],
+           },
+       ];
 
 export const fontSize = [
            {
@@ -25,7 +40,7 @@ export const fontSize = [
                keywords: ['font', 'fonts', 'font size'],
            },
            {
-               aliasId: undefined,
+               aliasId: ['$cmds-g-font-size--base', '$cmds-g-heading-sub-title'],
                id: '$cmds-g-font-size',
                value: '16px',
                type: 'font',
@@ -83,21 +98,21 @@ export const fontSize = [
                keywords: ['font', 'fonts', 'font size', 'legacy'],
            },
            {
-               aliasId: undefined,
+               aliasId: '$cmds-g-heading-title',
                id: '$cmds-g-font-size-large',
                value: '18px',
                type: 'font',
                keywords: ['font', 'fonts', 'font size', 'legacy', '2rem'],
            },
            {
-               aliasId: undefined,
+               aliasId: '$cmds-g-heading-headline-size',
                id: '$cmds-g-font-size-x-large',
                value: '24px',
                type: 'font',
                keywords: ['font', 'fonts', 'font size', 'legacy', '2rem'],
            },
            {
-               aliasId: undefined,
+               aliasId: '$cmds-g-heading-headline-large-size',
                id: '$cmds-g-font-size-2x-large',
                value: '28px',
                type: 'font',
@@ -141,34 +156,35 @@ export const fontSize = [
        ];
 
 export const fontWeight = [
-    {
-        aliasId: undefined,
-        id: '$cmds-g-font-weight--normal',
-        value: '400',
-        type: 'font',
-        keywords: ['font', 'fonts', 'font weight'],
-    },
-    {
-        aliasId: undefined,
-        id: '$cmds-g-font-weight--medium',
-        value: '500',
-        type: 'font',
-        keywords: ['font', 'fonts', 'font weight'],
-    },
+           {
+               aliasId: '$cmds-g-font-weight-normal',
+               id: '$cmds-g-font-weight--normal',
+               value: '400',
+               type: 'font',
+               keywords: ['font', 'fonts', 'font weight'],
+           },
+           {
+               aliasId: '$cmds-g-font-weight-semi-bold',
+               id: '$cmds-g-font-weight--medium',
+               value: '500',
+               type: 'font',
+               keywords: ['font', 'fonts', 'font weight'],
+           },
 
-    // legacy
-    {
-        aliasId: undefined,
-        id: '$cmds-g-font-weight-light',
-        value: '300',
-        type: 'font',
-        keywords: ['font', 'fonts', 'font weight', 'legacy'],
-    },
-    {
-        aliasId: undefined,
-        id: '$cmds-g-font-weight-bold',
-        value: '700',
-        type: 'font',
-        keywords: ['font', 'fonts', 'font weight', 'legacy'],
-    },
-];
+           // legacy
+           {
+               aliasId: undefined,
+               id: '$cmds-g-font-weight-light',
+               value: '300',
+               type: 'font',
+               keywords: ['font', 'fonts', 'font weight', 'legacy'],
+           },
+           {
+               aliasId: undefined,
+               id: '$cmds-g-font-weight-bold',
+               value: '700',
+               type: 'font',
+               keywords: ['font', 'fonts', 'font weight', 'legacy'],
+           },
+
+       ];
