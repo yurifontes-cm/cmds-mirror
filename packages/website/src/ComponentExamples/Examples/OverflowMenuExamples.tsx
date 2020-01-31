@@ -9,18 +9,20 @@ interface ComponentProps {
 const OverflowMenuExamplePreview = ({componentProps}: ComponentProps) => {
     return (
         <React.Fragment>
-            <OverflowMenu
-                id="overflow-menu-example"
-                {...componentProps}>
-                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
-                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
-                <OverflowMenuItem
-                    isDestructiveAction={true}
-                    onClick={() => console.log('Delete!')}
-                >
-                    Delete
-                </OverflowMenuItem>
-            </OverflowMenu>
+            <div style={{display: 'flex', justifyContent: 'center'}}>
+                <OverflowMenu
+                    id="overflow-menu-example"
+                    {...componentProps}>
+                    <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                    <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                    <OverflowMenuItem
+                        isDestructiveAction={true}
+                        onClick={() => console.log('Delete!')}
+                    >
+                        Delete
+                    </OverflowMenuItem>
+                </OverflowMenu>
+            </div>
         </React.Fragment>
     );
 }

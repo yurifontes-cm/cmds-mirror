@@ -13,20 +13,22 @@ const TooltipExamplePreview = ({ componentProps }: ComponentProps) => {
 
     return (
         <React.Fragment>
-            {trigger === 'text' && (
-                <div>If you want to{' '}
+            <div style={{display: 'flex', justifyContent: 'center'}}>
+                {trigger === 'text' && (
+                    <div>If you want to{' '}
+                        <Tooltip id="tooltip-example" {...componentProps}>
+                            <strong>add a tooltip</strong>
+                            <div>💡 Tip: Don’t use a new line when inserting a tooltip you want to display inline.</div>
+                        </Tooltip>
+                        {' '}to your page</div>
+                )}
+                {trigger === 'icon' && (
                     <Tooltip id="tooltip-example" {...componentProps}>
-                        <strong>add a tooltip</strong>
-                        <div>💡 Tip: Don’t use a new line when inserting a tooltip you want to display inline.</div>
+                        <InfoIcon size="24" />
+                        <div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>
                     </Tooltip>
-                    {' '}to your page</div>
-            )}
-            {trigger === 'icon' && (
-                <Tooltip id="tooltip-example" {...componentProps}>
-                    <InfoIcon size="24" />
-                    <div>We’ll analyse your subject based on length and words used. We’ll then suggest if you should review it or if it’s good to go.</div>
-                </Tooltip>
-            )}
+                )}
+            </div>
         </React.Fragment>
     );
 }
