@@ -70,6 +70,20 @@ export const fontSize = [
            },
            {
                aliasId: undefined,
+               id: '$cmds-g-font-size-small',
+               value: '14px',
+               type: 'font',
+               keywords: ['font', 'fonts', 'font size', 'legacy'],
+           },
+           {
+               aliasId: undefined,
+               id: '$cmds-g-font-size-2x-small',
+               value: '12px',
+               type: 'font',
+               keywords: ['font', 'fonts', 'font size', 'legacy'],
+           },
+           {
+               aliasId: undefined,
                id: '$cmds-g-font-size-large',
                value: '18px',
                type: 'font',
