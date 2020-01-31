@@ -1,3 +1,11 @@
+## [6.4.0] - 2020-01-31
+
+### 💅 Enhancement
+
+-   Add `hideNoOptions` prop to the Creatable Typeahead
+-   Pass the blur FocusEvent parameter into the onBlur handler & prop when using a Creatable Typeahead
+-   Make `isMenuOpen` prop optional
+
 ## [6.3.1] - 2020-01-30
 
 ### 🐛 Bug fix
