@@ -9,6 +9,7 @@ import {ChoicePreview} from './ChoicePreview';
 import {CmHeaderPreview} from './CmHeaderPreview';
 import {CodeblockPreview} from './CodeblockPreview';
 import {ColorpickerPreview} from './ColorpickerPreview';
+import {DatepickerPreview} from './DatepickerPreview';
 import {DividerPreview} from './DividerPreview';
 import {ModalPreview} from './ModalPreview';
 import {OverflowMenuPreview} from './OverflowMenuPreview';
@@ -43,6 +44,7 @@ export const componentPreviewRegister = {
     CmHeader: CmHeaderPreview,
     Codeblock: CodeblockPreview,
     Colorpicker: ColorpickerPreview,
+    Datepicker: DatepickerPreview,
     EditInline: EditInlinePreview,
     Divider: DividerPreview,
     Input: InputPreview,

@@ -56,41 +56,34 @@ interface ComponentProps {
 }
 
 const ColorpickerExamplePreview = ({componentProps}: ComponentProps) => {
-    return (
-        <ColorpickerExampleWrapper {...componentProps} />
-    );
-}
+    return <ColorpickerExampleWrapper {...componentProps} />;
+};
 
 const ColorpickerExamples = () => (
     <InteractiveExample
         id="colorpicker"
-        defaultProps={
-            {
-                hasLabel: true,
-                label: 'Background color',
-            }
-        }
-        attributesData={
-            {
-                'Attributes': [
-                    {
-                        type: 'boolean',
-                        propName: 'hasLabel',
-                        value: true,
-                        displayName: 'Label',
-                    },
-                    {
-                        type: 'boolean',
-                        propName: 'showTargetArea',
-                        value: false,
-                        displayName: 'Show target area',
-                    }
-                ]
-            }
-        }
+        defaultProps={{
+            hasLabel: true,
+            label: 'Background color',
+        }}
+        attributesData={{
+            Attributes: [
+                {
+                    type: 'boolean',
+                    propName: 'hasLabel',
+                    value: true,
+                    displayName: 'Label',
+                },
+                {
+                    type: 'boolean',
+                    propName: 'showTargetArea',
+                    value: false,
+                    displayName: 'Show target area',
+                },
+            ],
+        }}
         component={(componentProps) => <ColorpickerExamplePreview {...componentProps} />}
-        code={
-`// Pass a defaultColor and use your own onChange function to set the color
+        code={`// Pass a defaultColor and use your own onChange function to set the color
 class ColorSelectorApp extends Component {
     constructor(props) {
         super(props);
@@ -114,8 +107,7 @@ class ColorSelectorApp extends Component {
             </div>
         );
     }
-}`
-        }
+}`}
     />
 );
 

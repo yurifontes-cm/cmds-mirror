@@ -2,28 +2,29 @@ import React, {Component} from 'react';
 import {Datepicker} from '@cmds/datepicker';
 
 class DatepickerExample extends Component {
-    constructor(props) {
-        super(props);
-
-        this.state = {
-            color: '#bada55',
-        };
-    }
-
-    handleColorChange = (color) => {
-        this.setState({color: color});
+    onDateChange = (dateObj) => {
+        console.log('Date returned: ', dateObj);
     };
 
     render() {
-        const {color} = this.state;
-
         return (
-            <Datepicker
-                defaultColor={color}
-                onChange={this.handleColorChange}
-                label="Datepicker preview"
-                id="preview"
-            />
+            <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
+                <Datepicker
+                    date={{year: '2018', month: '11', day: '5'}} // date prop must be provided so give today's date at least
+                    isDateBlank={true}
+                    validateErrorMessage="Formatting error"
+                    label="Start Date"
+                    id="start-date-preview"
+                    onDateChange={this.onDateChange}
+                />
+                <Datepicker
+                    date={{year: '2018', month: '12', day: '11'}}
+                    validateErrorMessage="Formatting error"
+                    label="End Date"
+                    id="end-date-preview"
+                    onDateChange={this.onDateChange}
+                />
+            </div>
         );
     }
 }
