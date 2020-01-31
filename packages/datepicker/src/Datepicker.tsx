@@ -9,11 +9,17 @@ import {DateInput} from './DateInput';
 import {CalendarNav} from './CalendarNav';
 
 interface DatepickerProps {
+    /** Objects with year, month and day (e.g., `{ year: number; month: number; day: number; }`) */
     date?: DateTypes;
+    /** Add a blank date by default. It will ignore the date prop. */
     isDateBlank?: boolean;
-    label: string;
+    /** Provides a label for the component. To hide it, do not supply it. */
+    label?: string;
+    /** A unique identifier for the component. */
     id: string;
+    /** The message when the component gets invalid. */
     validateErrorMessage: string;
+    /** Callback function to receive the date selected. */
     onDateChange: () => void;
 }
 
