@@ -209,7 +209,7 @@ export const color = [
            },
 
            {
-               aliasId: undefined,
+               aliasId: '$cmds-g-color-disabled',
                id: '$cmds-g-color-grey-300',
                type: 'color',
                value: '#d2d7df',
@@ -227,7 +227,7 @@ export const color = [
                keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
            },
            {
-               aliasId: undefined,
+               aliasId: '$cmds-g-color-text-input-placeholder',
                id: '$cmds-g-color-grey-500',
                type: 'color',
                value: '#bcc3ce',
@@ -245,7 +245,7 @@ export const color = [
                keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
            },
            {
-               aliasId: undefined,
+               aliasId: '$cmds-g-color-text-supplementary',
                id: '$cmds-g-color-grey-700',
                type: 'color',
                value: '#8e9aad',
@@ -254,7 +254,7 @@ export const color = [
                keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
            },
            {
-               aliasId: undefined,
+               aliasId: '$cmds-g-color-link-secondary',
                id: '$cmds-g-color-grey-800',
                type: 'color',
                value: '#717a8a',
@@ -263,7 +263,7 @@ export const color = [
                keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
            },
            {
-               aliasId: undefined,
+               aliasId: '$cmds-g-color-text',
                id: '$cmds-g-color-grey-900',
                type: 'color',
                value: '#434d5d',
@@ -329,7 +329,7 @@ export const color = [
                keywords: ['colors', 'colours', 'legacy', 'green', 'greens'],
            },
            {
-               aliasId: undefined,
+               aliasId: '$cmds-g-color-status-success',
                id: '$cmds-g-color-green-600',
                type: 'color',
                value: '#14a553',
@@ -413,7 +413,7 @@ export const color = [
                keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
            },
            {
-               aliasId: undefined,
+               aliasId: '$cmds-g-color-status-information',
                id: '$cmds-g-color-blue-500',
                type: 'color',
                value: '#509cf6',
@@ -459,7 +459,7 @@ export const color = [
            },
 
            {
-               aliasId: undefined,
+               aliasId: ['$cmds-g-color-brand', '$cmds-g-color-link', '$cmds-g-color-link-hover'],
                id: '$cmds-g-color-sky-blue-500',
                type: 'color',
                value: '#19a9e5',
@@ -534,7 +534,7 @@ export const color = [
                keywords: ['colors', 'colours', 'legacy', 'red', 'reds'],
            },
            {
-               aliasId: undefined,
+               aliasId: ['$cmds-g-color-status-error', '$cmds-g-color-form-validation-error'],
                id: '$cmds-g-color-red-700',
                type: 'color',
                value: '#dd362a',
@@ -562,7 +562,7 @@ export const color = [
            },
 
            {
-               aliasId: undefined,
+               aliasId: '$cmds-g-color-status-warning',
                id: '$cmds-g-color-orange-400',
                type: 'color',
                value: '#fb911b',
