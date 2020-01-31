@@ -144,7 +144,7 @@ Some pointers on merge and review.
 
 ### Publishing
 Prerequisite
- * Install [np](https://github.com/sindresorhus/np) version 2.17.0 - We use this version due to later versions not working with nexus/our network.
+ * Install [np](https://github.com/sindresorhus/np) version 3.0.4 - We use this version due to later versions not working with nexus/our network.
 * Have setup with the correct permissions in `npmconfig` - look on secret server.
 
 ### Performing the publish
