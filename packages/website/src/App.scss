@@ -33,6 +33,7 @@
 @import '@cmds/codeblock/dist/component.css';
 @import '@cmds/colorpicker/dist/component.css';
 @import '@cmds/card-layout/dist/component.css';
+@import '@cmds/datepicker/dist/component.css';
 /* autoprefixer: off */
 @import '@cmds/card/dist/component.css';
 /* autoprefixer: on */
@@ -496,7 +497,7 @@ dd + dt {
     border: none;
 }
 
-.doc-c-bg.doc-c-bg--none [class*="doc-c-bg"] {
+.doc-c-bg.doc-c-bg--none [class*='doc-c-bg'] {
     background-color: initial;
     border: none;
 }
@@ -509,7 +510,7 @@ dd + dt {
     background-color: lemonchiffon;
 }
 
-.doc-c-bg-medium > [class*="cmds-spacing--children"] > *:not(button) {
+.doc-c-bg-medium > [class*='cmds-spacing--children'] > *:not(button) {
     background-color: $cmds-g-color-white;
 }
 
@@ -599,7 +600,7 @@ dd + dt {
 }
 
 .c-props-table__swatch {
-    border: 1px solid rgba(0,0,0,0.2);
+    border: 1px solid rgba(0, 0, 0, 0.2);
     border-radius: 3px;
     display: block;
     height: 1rem;

@@ -24,9 +24,13 @@
   "files": [
     "dist"
   ],
-  "status": "stable",
-  "component": "datepicker",
-  "menuname": "Datepicker",
+  "category": "forms",
+  "cmds:qahook": "qa-datepicker-${id}",
+  "cmds:status": "stable",
+  "cmds:component": "datepicker",
+  "cmds:menuname": "Datepicker",
+  "cmds:shortdesc": "A Datepicker is used to allow users to select a date in the calendar.",
+  "cmds:imports": "Datepicker",
   "webpack:entry": "src/index.ts",
   "publishConfig": {
     "access": "public",

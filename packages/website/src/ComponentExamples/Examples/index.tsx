@@ -35,6 +35,7 @@ import {ColorpickerExamples} from './ColorpickerExamples';
 import {CardExamples} from './CardExamples';
 import {CmHeaderExamples} from './CmHeaderExamples';
 import {CardLayoutExamples} from './CardLayoutExamples';
+import {DatepickerExamples} from './DatepickerExamples';
 
 export const exampleRegister = {
     ActivityGauge: ActivityGaugeExamples,
@@ -50,6 +51,7 @@ export const exampleRegister = {
     Codeblock: CodeblockExamples,
     CmHeader: CmHeaderExamples,
     Colorpicker: ColorpickerExamples,
+    Datepicker: DatepickerExamples,
     Divider: DividerExamples,
     DropMenu: DropMenuExamples,
     EditInline: EditInlineExamples,
