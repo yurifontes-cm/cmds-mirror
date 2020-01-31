@@ -30,7 +30,9 @@ const mixinsFunctionSuffix = `
 @import 'imports/utilities/placeholders.scss';
 `;
 
-const getTokenValue = (token) => `${token.id}: ${token.value};`;
+const stripUnit = value => (value.endsWith('px') ? value.slice(0, -2) : value);
+
+const getTokenValue = (token) => `${token.id}: ${stripUnit(token.value)};`;
 
 const getTokens = (tokenArray) =>
     tokenArray.reduce((tokenString, tokenObject) => `${tokenString} \n${getTokenValue(tokenObject)}`, '');
