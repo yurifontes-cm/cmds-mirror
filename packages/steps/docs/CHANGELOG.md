@@ -1,3 +1,10 @@
+## [1.2.2] – 2020-01-30
+
+### 🐛 Bug Fix
+
+- Fix: Step icon shrinking alongside long paragraph text.
+- Fix: Apply spacing internally to component.
+
 ## [1.2.1] – 2019-12-30
 
 ### 🐛 Bug Fix
