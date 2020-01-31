@@ -22,3 +22,4 @@ coverage
 packages/**/preview/
 proxyrep.config.js
 lib/
+generatetokens.js

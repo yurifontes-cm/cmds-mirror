@@ -4,3 +4,9 @@ export {fontFamily, fontWeight, fontSize} from './typography';
 export {layers} from './layers';
 export {easing, timing} from './motion';
 export {opacity} from './opacity';
+export {border} from './border';
+
+// not intended for variable search
+export {base} from './base';
+export {form} from './form';
+export {grid} from './grid';

@@ -1,3 +1,6 @@
+#### 5.0.0 (31 Jan 2020)
+* Change: the underlying way in which we organise our variables, this change makes the Javascript files the source of truth. `npm run tokens` will generate a new `index.scss` file which can be used by css. Each of the javascript files are exported so the same values can be used in JS - such as in our documentation
+
 #### 4.1.0 (13 Nov 2019)
 * Add: Border radius variables.
 

@@ -2,10 +2,11 @@
     "name": "@cmds/css-internal",
     "version": "4.2.0",
     "description": "",
-    "main": "index.ts",
+    "main": "index.js",
     "scripts": {
         "preview": "cd ../.. && npm run preview @cmds/css-internal react",
         "start": "npm run preview",
+        "tokens": "node -r esm generatetokens.js",
         "tagreset": "node ../../build/tagreset.js --tagversion",
         "release": "cross-env-shell ../../node_modules/.bin/release-it"
     },
@@ -22,5 +23,8 @@
     "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd",
     "devDependencies": {
         "cross-env": "^6.0.3"
+    },
+    "dependencies": {
+        "esm": "^3.2.25"
     }
 }
