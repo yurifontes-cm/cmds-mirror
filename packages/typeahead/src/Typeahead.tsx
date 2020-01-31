@@ -65,11 +65,11 @@ interface Props {
     /** Allows new options to be created in the Typeahead menu */
     isCreatable?: boolean;
     /** Whether the menu is open */
-    isMenuOpen: boolean;
+    isMenuOpen?: boolean;
     /** Determines whether the "create new ..." option should be displayed based on the current input value, select value and options array. */
     isValidNewOption: (value: string) => boolean;
     /** (isCreatable) Exposes the onBlur */
-    onBlur?: () => void;
+    onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void;
     /** (isCreatable) Exposes the onFocus */
     onFocus?: () => void;
 }
@@ -126,9 +126,9 @@ class Typeahead extends PureComponent<Props, State> {
         this.props.onChange({value: e.target.value});
     };
 
-    creatableHandleBlur = () => {
+    creatableHandleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
         if (this.props.onBlur) {
-            this.props.onBlur();
+            this.props.onBlur(e);
         }
     };
 
@@ -261,6 +261,7 @@ class Typeahead extends PureComponent<Props, State> {
                     blurInputOnSelect={true}
                     menuIsOpen={isMenuOpen}
                     customFilter={() => true}
+                    noOptionsMessage={(inputObj) => (hideNoOptions ? null : 'No options')}
                     {...filterOptions}
                 />
             );
