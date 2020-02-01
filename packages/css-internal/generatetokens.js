@@ -4,13 +4,28 @@ import {color} from './color';
 import {border} from './border';
 import {fontFamily, fontWeight, fontSize} from './typography';
 import {layers} from './layers';
-import {easing, timing} from './motion';
+import {easing, timing, animation} from './motion';
 import {opacity} from './opacity';
 import {base} from './base';
 import {form} from './form';
 import {grid} from './grid';
 
-const allTokens = [spacing, color, border, fontFamily, fontWeight, fontSize, layers, easing, timing, opacity, base, form, grid].flat();
+const allTokens = [
+    spacing,
+    color,
+    border,
+    fontFamily,
+    fontWeight,
+    fontSize,
+    layers,
+    easing,
+    animation,
+    timing,
+    opacity,
+    base,
+    form,
+    grid,
+].flat();
 
 const introPrefix = `
 @charset 'UTF-8';
