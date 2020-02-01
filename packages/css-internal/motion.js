@@ -1,12 +1,4 @@
-export const animation = [
-    {
-        aliasId: undefined,
-        id: '$cmds-g-animation-slight-fade',
-        type: 'motion',
-        value: 'cmds-slightfade $cmds-g-transition-instant forwards',
-        keywords: ['animation', 'motion', 'easing'],
-    },
-];
+
 
 export const easing = [
     {
@@ -74,5 +66,15 @@ export const timing = [
         type: 'motion',
         value: '0.6s',
         keywords: ['animation', 'motion', 'easing', 'timing'],
+    },
+];
+
+export const animation = [
+    {
+        aliasId: undefined,
+        id: '$cmds-g-animation-slight-fade',
+        type: 'motion',
+        value: 'cmds-slightfade $cmds-g-transition-instant forwards',
+        keywords: ['animation', 'motion', 'easing'],
     },
 ];
