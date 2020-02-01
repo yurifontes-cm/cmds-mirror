@@ -32,10 +32,26 @@ const mixinsFunctionSuffix = `
 
 const stripUnit = value => (value.endsWith('px') ? value.slice(0, -2) : value);
 
-const getTokenValue = (token) => `${token.id}: ${stripUnit(token.value)};`;
+const getTokenKeyValue = (token) => `${token.id}: ${stripUnit(token.value)};`;
 
 const getTokens = (tokenArray) =>
-    tokenArray.reduce((tokenString, tokenObject) => `${tokenString} \n${getTokenValue(tokenObject)}`, '');
+    tokenArray.reduce((tokenString, tokenObject) => {
+
+        const cssVariable = getTokenKeyValue(tokenObject);
+
+        const {aliasId} = tokenObject;
+
+        // construct aliases
+        const aliasVariables = Array.isArray(aliasId)
+            ? aliasId.map((alias) => {
+                  return getTokenKeyValue({id: alias, value: tokenObject.id});
+              }).join(' \n')
+            : getTokenKeyValue({id: aliasId, value: tokenObject.id});
+
+        const appendedTokenString = `${tokenString} \n${cssVariable}`;
+
+        return aliasId !== undefined ? `${appendedTokenString} \n${aliasVariables}` : appendedTokenString;
+    }, '');
 
 const variables = getTokens(allTokens);
 
