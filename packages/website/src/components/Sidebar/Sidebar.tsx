@@ -148,31 +148,40 @@ class SidebarApp extends React.Component {
                         <div style={{'border-bottom': '1px solid #ddd', 'padding-bottom': '1rem'}}>
                             <ul>
                                 <li>
-                                        <NavLink
-                                            activeClassName="is-active"
-                                            style={{marginLeft: '0px'}}
-                                            className="c-sidebar__link"
-                                            to="/browse">
-                                            Browse
-                                        </NavLink>
+                                    <NavLink
+                                        activeClassName="is-active"
+                                        style={{marginLeft: '0px'}}
+                                        className="c-sidebar__link"
+                                        to="/browse">
+                                        Browse
+                                    </NavLink>
                                 </li>
                                 <li>
-                                        <NavLink
-                                            activeClassName="is-active"
-                                            style={{marginLeft: '0px'}}
-                                            className="c-sidebar__link"
-                                            to="/getting-started">
-                                            Getting started
-                                        </NavLink>
+                                    <NavLink
+                                        activeClassName="is-active"
+                                        style={{marginLeft: '0px'}}
+                                        className="c-sidebar__link"
+                                        to="/getting-started">
+                                        Getting started
+                                    </NavLink>
                                 </li>
                                 <li>
-                                        <NavLink
-                                            activeClassName="is-active"
-                                            style={{marginLeft: '0px'}}
-                                            className="c-sidebar__link"
-                                            to="/status">
-                                            Component status
-                                        </NavLink>
+                                    <NavLink
+                                        activeClassName="is-active"
+                                        style={{marginLeft: '0px'}}
+                                        className="c-sidebar__link"
+                                        to="/status">
+                                        Component status
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <NavLink
+                                        activeClassName="is-active"
+                                        style={{marginLeft: '0px'}}
+                                        className="c-sidebar__link"
+                                        to="/variables">
+                                        Variables
+                                    </NavLink>
                                 </li>
                             </ul>
                         </div>
