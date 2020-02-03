@@ -51,6 +51,8 @@ const groupBy = (key: string) => (arr) => {
     }, {});
 }
 
+const createContainsString = (arr) => (arr && arr.length > 0 ? arr.join(' ') : undefined);
+
 const BrowseExplorer = ({docs}) => {
 
     const [searchText, setSearchText] = useState('');
@@ -78,14 +80,10 @@ const BrowseExplorer = ({docs}) => {
 
         const hasLabelMatch = label.toLowerCase().includes(lowercaseSearchTest);
 
+        const keywordsString = createContainsString(keywords)
+
         return (
-            hasLabelMatch ||
-            keywords.some((keyword) => {
-
-                const lowercaseKeyword = keyword.toLowerCase();
-
-                return lowercaseKeyword.includes(lowercaseSearchTest);
-            })
+            hasLabelMatch || keywordsString && keywordsString.toLowerCase().includes(lowercaseSearchTest)
         );
 
     });
