@@ -20,7 +20,7 @@ const VariableRow = ({variableId, aliasId, aliasIds, value, type}) => {
             <React.Fragment>
                 <th scope="row" className="c-props-table__row-heading">
                     <Spacing insideVerticalSize="small">
-                        <p>
+                        <div>
                             <button onClick={copyCode}>
                                 <code>{variableId}</code>
                             </button>
@@ -32,7 +32,7 @@ const VariableRow = ({variableId, aliasId, aliasIds, value, type}) => {
                                     </button>
                                 </div>
                             ))}
-                        </p>
+                        </div>
                     </Spacing>
                 </th>
                 {type === 'color' ? (
