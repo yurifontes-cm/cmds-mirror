@@ -100,9 +100,25 @@ export const DateInput = ({
 
     const handleBlur = () => {
         const [year, month, day] = inputVal.replace(/\//g, '-').split('-');
-        const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
-        setInputVal(newDateValue);
-        onBlur(inputVal);
+
+        const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
+
+        try {
+            const [yearFormatted, monthFormatted, dayFormatted] = format(parsed, 'yyyy-MM-dd')
+                .toLowerCase()
+                .replace(' ', '')
+                .split('-');
+
+            const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
+
+            setInputVal(newDateValue);
+            onBlur(inputVal);
+        } catch (error) {
+            if (inputVal !== '') {
+                setErrorMessage(validateErrorMessage);
+                setIsError(true);
+            }
+        }
     };
 
     useEffect(() => {
