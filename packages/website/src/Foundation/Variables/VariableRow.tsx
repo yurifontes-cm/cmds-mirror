@@ -3,7 +3,7 @@ import {Td} from '@cmds/table';
 import copy from 'clipboard-copy';
 import {Spacing} from '@cmds/spacing';
 
-const VariableRow = ({variableId, aliasId, aliasIds, value, type}) => {
+const VariableRow = ({variableId, aliasIds, value, type}) => {
 
     const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
 

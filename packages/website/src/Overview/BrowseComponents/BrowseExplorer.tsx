@@ -17,17 +17,6 @@ import {categoryNameMap} from './categoryNameMap';
 configure({
     ignoreTags: [],
 });
-/**
- * Todo:
- * 1. Add component previews for easy components
- * 2. Export contents of hard to get to components (modal/colorpicker/overflowmenu)
- * 3. Refine component previews
- */
-
-
-// {componentThumbnails[cmdsComponent.label]}
-
-
 
 const ComponentThumbnailWrapper = ({id, href}) => {
     return <React.Fragment>{componentThumbnails[id] && componentThumbnails[id](href)}</React.Fragment>;
@@ -73,20 +62,19 @@ const BrowseExplorer = ({docs}) => {
 
     const componentsGroupedByCategory = groupByCategory(filteredComponents);
 
-    const componentsSearched = filteredComponents.filter(cmdsComponent => {
+    const filterComponentsBySearchString = (cmdsComponent) => {
         const {label, keywords} = cmdsComponent;
 
         const lowercaseSearchTest = searchText.toLowerCase();
 
         const hasLabelMatch = label.toLowerCase().includes(lowercaseSearchTest);
 
-        const keywordsString = createContainsString(keywords)
+        const keywordsString = createContainsString(keywords);
 
-        return (
-            hasLabelMatch || keywordsString && keywordsString.toLowerCase().includes(lowercaseSearchTest)
-        );
+        return hasLabelMatch || (keywordsString && keywordsString.toLowerCase().includes(lowercaseSearchTest));
+    }
 
-    });
+    const componentsSearched = filteredComponents.filter(filterComponentsBySearchString);
 
     const categoriesWithContent = componentsSearched.map(item => item.category);
 
@@ -170,24 +158,7 @@ const BrowseExplorer = ({docs}) => {
                                             }}>
                                             {filteredComponents
                                                 .filter((cmdsComponent) => cmdsComponent.category === categoryName)
-                                                .filter((cmdsComponent) => {
-                                                    const {label, keywords} = cmdsComponent;
-
-                                                    const lowercaseSearchTest = searchText.toLowerCase();
-
-                                                    const hasLabelMatch = label
-                                                        .toLowerCase()
-                                                        .includes(lowercaseSearchTest);
-
-                                                    return (
-                                                        hasLabelMatch ||
-                                                        keywords.some((keyword) => {
-                                                            const lowercaseKeyword = keyword.toLowerCase();
-
-                                                            return lowercaseKeyword.includes(lowercaseSearchTest);
-                                                        })
-                                                    );
-                                                })
+                                                .filter(filterComponentsBySearchString)
                                                 .map((cmdsComponent) => {
                                                     return (
                                                         <div style={{width: '100%'}}>
