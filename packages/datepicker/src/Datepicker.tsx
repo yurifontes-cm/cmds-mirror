@@ -239,6 +239,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
                 day: displayDate(_checkNaN(day)).toString(),
                 month: displayDate(_checkNaN(month)).toString(),
                 year: _checkNaN(year).toString(),
+                jsDate: new Date(`${parseInt(year)}-${parseInt(month)}-${parseInt(day)}`),
             });
 
             setIsActive(false);
@@ -293,6 +294,7 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
             day: displayDate(day).toString(),
             month: displayDate(month + 1).toString(),
             year: year.toString(),
+            jsDate: new Date(`${year}-${month + 1}-${day}`),
         });
 
         // if choosing the date from the cal, we are use the date is valid so remove the validation error
