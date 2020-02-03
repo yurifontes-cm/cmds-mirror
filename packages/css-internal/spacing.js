@@ -7,7 +7,6 @@ export const spacing = [
     },
     {
         id: '$cmds-g-space-tiny',
-        aliasId: '$cmds-g-spacing-x-small',
         value: '8px',
         type: 'spacing',
         keywords: ['spacing', 'space', 'padding', '0.5rem'],
