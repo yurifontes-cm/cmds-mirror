@@ -54,18 +54,21 @@ const getTokens = (tokenArray) =>
 
         const cssVariable = getTokenKeyValue(tokenObject);
 
-        const {aliasId} = tokenObject;
-
-        // construct aliases
-        const aliasVariables = Array.isArray(aliasId)
-            ? aliasId.map((alias) => {
-                  return getTokenKeyValue({id: alias, value: tokenObject.id});
-              }).join(' \n')
-            : getTokenKeyValue({id: aliasId, value: tokenObject.id});
+        const {aliasIds} = tokenObject;
 
         const appendedTokenString = `${tokenString} \n${cssVariable}`;
 
-        return aliasId !== undefined ? `${appendedTokenString} \n${aliasVariables}` : appendedTokenString;
+        // there are no aliases
+        if (aliasIds === undefined) {
+            return appendedTokenString;
+        }
+
+        // construct aliases
+        const aliasVariables = aliasIds.map((alias) => {
+                return getTokenKeyValue({id: alias, value: tokenObject.id});
+            }).join(' \n');
+
+        return `${appendedTokenString} \n${aliasVariables}`;
     }, '');
 
 const variables = getTokens(allTokens);
