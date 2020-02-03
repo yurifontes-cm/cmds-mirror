@@ -1,8 +1,9 @@
 import React, {useRef} from 'react';
 import {Td} from '@cmds/table';
 import copy from 'clipboard-copy';
+import {Spacing} from '@cmds/spacing';
 
-const VariableRow = ({variableId, aliasId, value, type}) => {
+const VariableRow = ({variableId, aliasId, aliasIds, value, type}) => {
 
     const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
 
@@ -16,50 +17,42 @@ const VariableRow = ({variableId, aliasId, value, type}) => {
 
     return (
         <tr>
-            {type === 'color' ? (
-                <React.Fragment>
-                        <th scope="row" className="c-props-table__row-heading">
+            <React.Fragment>
+                <th scope="row" className="c-props-table__row-heading">
+                    <Spacing insideVerticalSize="small">
+                        <p>
                             <button onClick={copyCode}>
                                 <code>{variableId}</code>
                             </button>
-                        </th>
-                        <Td>
-                            <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
-                                <div className="cmds-grid__item">
-                                    <div className="c-props-table__swatch" style={{backgroundColor: value}} />
+                            <br />
+                            {aliasIds.map((alias) => (
+                                <div>
+                                    <button onClick={copyCode}>
+                                        <code>{alias}</code>
+                                    </button>
                                 </div>
-                                <div className="cmds-grid__item">
-                                    <button onClick={copyCode}>{value}</button>
-                                </div>
+                            ))}
+                        </p>
+                    </Spacing>
+                </th>
+                {type === 'color' ? (
+                    <Td verticalAlign="middle">
+                        <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-x-small cmds-grid--v-center">
+                            <div className="cmds-grid__item">
+                                <div className="c-props-table__swatch" style={{backgroundColor: value}} />
                             </div>
-                        </Td>
-                        <Td>{type}</Td>
-                </React.Fragment>
-            ) : (
-                <React.Fragment>
-                    <th scope="row" className="c-props-table__row-heading">
-                        {aliasId ? (
-                            <p>
-                                <button onClick={copyCode}>
-                                    <code>{variableId}</code>
-                                </button>
-                                <br />
-                                <button onClick={copyCode}>
-                                    <code>{aliasId}</code>
-                                </button>
-                            </p>
-                        ) : (
-                            <button onClick={copyCode}>
-                                <code>{variableId}</code>
-                            </button>
-                        )}
-                    </th>
-                    <Td>
+                            <div className="cmds-grid__item">
+                                <button onClick={copyCode}>{value}</button>
+                            </div>
+                        </div>
+                    </Td>
+                ) : (
+                    <Td verticalAlign="middle">
                         <button onClick={copyCode}>{value}</button>
                     </Td>
-                    <Td>{type}</Td>
-                </React.Fragment>
-            )}
+                )}
+                <Td verticalAlign="middle">{type}</Td>
+            </React.Fragment>
         </tr>
     );
 }

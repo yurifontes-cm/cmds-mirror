@@ -165,9 +165,9 @@ const SearchVariables = () => {
                             <tbody>
                                 {outputValue.length > 0 && (
                                     <React.Fragment>
-                                        {outputValue.map(({id, type, value, aliasId}) => {
+                                        {outputValue.map(({id, type, value, aliasId, aliasIds}) => {
                                             return (
-                                                <VariableRow type={type} key={id} variableId={id} aliasId={aliasId} value={value} />
+                                                <VariableRow type={type} key={id} variableId={id} aliasId={aliasId} aliasIds={aliasIds} value={value} />
                                             );
                                         })}
                                     </React.Fragment>
