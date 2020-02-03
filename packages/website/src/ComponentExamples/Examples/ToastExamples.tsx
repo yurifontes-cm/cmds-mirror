@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import {InteractiveExample} from '../Content/InteractiveExample';
 import {Toast, Toaster} from '@cmds/toast';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
@@ -117,46 +118,114 @@ const MultipleToastsExample = () => {
     );
 }
 
-const ToastExamples = () => (
-    <React.Fragment>
-        <Spacing childrenSize="large">
-            <Spacing childrenSize="small">
-                <h3 className="doc-h3">Caution (default)</h3>
-                <Toast>
+interface ComponentProps {
+    [key: string]: any;
+}
+
+const ToastExamplePreview = ({componentProps}: ComponentProps) => {
+    const {appearance} = componentProps;
+
+    return (
+        <Toast {...componentProps}>
+            {appearance === 'caution' && (
+                <React.Fragment>
                     <h3 className="cmds-toast__heading">Journey off</h3>
                     <p>No new subscribers will enter the journey.</p>
                     <p>Existing subscribers will continue to move through the journey steps but no emails will be sent.</p>
-                </Toast>
-            </Spacing>
-            <Spacing childrenSize="small">
-                <h3 className="doc-h3">Success</h3>
-                <Toast appearance="success">
+                </React.Fragment>
+            )}
+            {appearance === 'success' && (
+                <React.Fragment>
                     <h3 className="cmds-toast__heading">Signup forms</h3>
                     <p>Make it easy for <a href="#">people to join your list</a> from your site, Facebook, or your iPad.</p>
-                </Toast>
-            </Spacing>
-            <Spacing childrenSize="small">
-                <h3 className="doc-h3">Error</h3>
-                <Toast appearance="error">
+                </React.Fragment>
+            )}
+            {appearance === 'error' && (
+                <React.Fragment>
                     <p>Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a></p>
-                </Toast>
-            </Spacing>
-            <Codeblock>
-{`<Toast>
-    <h3 className="cmds-toast__heading">Toast heading</h3>
-    <p>Toast text</p>
-</Toast>
+                </React.Fragment>
+            )}
+        </Toast>
+    );
+}
 
-<Toast appearance="success">
-    <h3 className="cmds-toast__heading">Toast heading</h3>
-    <p>Toast text</p>
-</Toast>
-
-<Toast appearance="error">
-    <h3 className="cmds-toast__heading">Toast heading</h3>
-    <p>Toast text</p>
-</Toast>`}
-            </Codeblock>
+const ToastExamples = () => (
+    <React.Fragment>
+        <InteractiveExample
+            id="typeahead"
+            defaultProps={
+                {
+                    appearance: 'caution',
+                }
+            }
+            attributesData={
+                {
+                    'Appearance': [
+                        {
+                            type: 'choice',
+                            propName: 'appearance',
+                            value: 'caution',
+                            displayName: 'Caution (default)',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'appearance',
+                            value: 'success',
+                            displayName: 'Success',
+                        },
+                        {
+                            type: 'choice',
+                            propName: 'appearance',
+                            value: 'error',
+                            displayName: 'Error',
+                        },
+                    ],
+                    // 'Attributes': [
+                    //     {
+                    //         type: 'boolean',
+                    //         propName: 'hasLabel',
+                    //         value: true,
+                    //         displayName: 'Label',
+                    //     },
+                    //     {
+                    //         type: 'boolean',
+                    //         propName: 'hasPlaceholder',
+                    //         value: true,
+                    //         displayName: 'Placeholder',
+                    //     },
+                    //     {
+                    //         type: 'boolean',
+                    //         propName: 'defaultValue',
+                    //         value: false,
+                    //         displayName: 'Set default value',
+                    //     },
+                    //     {
+                    //         type: 'boolean',
+                    //         propName: 'hideNoOptions',
+                    //         value: false,
+                    //         displayName: 'Hide “No options” *',
+                    //     },
+                    //     {
+                    //         type: 'boolean',
+                    //         propName: 'isInvalid',
+                    //         value: false,
+                    //         displayName: 'Error state',
+                    //     },
+                    //     {
+                    //         type: 'boolean',
+                    //         propName: 'isDisabled',
+                    //         value: false,
+                    //         displayName: 'Disabled',
+                    //     },
+                    // ],
+                }
+            }
+            component={(componentProps) => <ToastExamplePreview {...componentProps} />}
+            code={
+``
+            }
+        />
+        <Spacing childrenSize="large">
             <Spacing childrenSize="small">
                 <h3 className="doc-h3">Positioning a group of Toasts</h3>
                 <p>Click the button below to view an example of multiple instances of Toast using the <code>Toaster</code> for positioning. You will need to apply <code>position: relative</code> to the parent element.</p>

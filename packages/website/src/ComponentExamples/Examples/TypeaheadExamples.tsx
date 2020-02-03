@@ -1,10 +1,8 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {InteractiveExample} from '../Content/InteractiveExample';
 
 import {Typeahead} from '@cmds/typeahead';
 import {Button} from '@cmds/button';
-import {Spacing} from '@cmds/spacing';
-import {Codeblock} from '@cmds/codeblock';
 
 const largeDataset = [
     {value: '1', label: 'Across The Universe'},
@@ -82,13 +80,8 @@ interface ComponentProps {
 }
 
 const TypeaheadExamplePreview = ({componentProps}: ComponentProps) => {
-    const [value, setValue] = useState('');
 
     const {componentStyle, defaultValue, connectRight, hasLabel, hasPlaceholder} = componentProps;
-
-    const setInputValue = () => {
-        return setValue('');
-    }
 
     return (
         <React.Fragment>
