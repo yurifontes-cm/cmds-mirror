@@ -41,7 +41,7 @@ import {Templates} from '~layout/Templates';
 
 // foundation
 import {Color, ColorEnvelope} from '~foundation/Color';
-import {Variables, SearchVariables} from '~foundation/Variables';
+import {SearchVariables} from '~foundation/Variables';
 import {Motion} from '~foundation/Motion';
 import {Typography} from '~foundation/Typography';
 import {TypographyLegacy} from '~foundation/TypographyLegacy';

@@ -1,25 +1,27 @@
 import React, {useState, useEffect} from 'react';
-import {variableColours} from './variableColours';
-import {variableAnimationEasing} from './variableAnimationEasing';
-import {variableAnimationTiming} from './variableAnimationTiming';
-import {variableFont} from './variableFont';
-import {variableFontSize} from './variableFontSize';
-import {variableFontWeight} from './variableFontWeight';
-import {variableLayering} from './variableLayering';
-import {variableLegacyFontSize} from './variableLegacyFontSize';
-import {variableLegacyFontWeight} from './variableLegacyFontWeight';
-import {variableOpacity} from './variableOpacity';
-import {variableSpacing} from './variableSpacing';
 import {Table, Th} from '@cmds/table';
 import {Spacing} from '@cmds/spacing';
 import {Input} from '@cmds/input';
 import {VariableRow} from './VariableRow';
-import {VariableRowColor} from './VariableRowColor';
 import {SearchIcon} from '@cmds/icon';
 import {Feedback} from '~components/Feedback';
 import {pluralize} from '@cm-utils/pluralize';
 
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
+
+import {
+    color as variableColours, 
+    animation as variableAnimation,
+    easing as variableAnimationEasing,
+    timing as variableAnimationTiming,
+    spacing as variableSpacing,
+    layers as variableLayering,
+    opacity as variableOpacity,
+    border as variableBorder,
+    fontFamily as variableFont,
+    fontWeight as variableFontWeight,
+    fontSize as variableFontSize
+} from '@cmds/css-internal';
 
 configure({
     ignoreTags: [],
@@ -28,6 +30,9 @@ configure({
 /**
  * Feature additions:
  */
+
+ // in order to simplify the search for keywords we concat them into a massive string since we're searching within each string anyway.
+const createContainsString = arr => arr && arr.length > 0 ? arr.join(' ') : undefined;
 
 const SearchVariables = () => {
 
@@ -41,11 +46,10 @@ const SearchVariables = () => {
         variableAnimationEasing,
         variableAnimationTiming,
         variableFont,
+        variableBorder,
         variableFontSize,
         variableFontWeight,
         variableLayering,
-        variableLegacyFontSize,
-        variableLegacyFontWeight,
         variableSpacing,
         variableOpacity,
     ].flat();
@@ -66,17 +70,19 @@ const SearchVariables = () => {
 
         const valuesMatching = allValues.filter((el) => {
 
-            const {value, id, aliasId, keywords} = el;
+            const {value, id, aliasIds, keywords} = el;
 
-            // todo: optimize search so all of this organisation isn't done on every keypress
+            const aliasIdAggregate = createContainsString(aliasIds);
+
+            const keywordAggregate = createContainsString(keywords);
+
+            const normalizedSearchString = normalizeString(searchString);
+
             return (
-                normalizeString(value).includes(normalizeString(searchString)) ||
-                normalizeString(id).includes(normalizeString(searchString)) ||
-                aliasId && normalizeString(aliasId).includes(normalizeString(searchString)) ||
-                keywords && keywords.some(keyword => {
-
-                    return keyword.includes(searchString) || searchString.includes(keyword);
-                })
+                normalizeString(value).includes(normalizedSearchString) ||
+                normalizeString(id).includes(normalizedSearchString) ||
+                (aliasIdAggregate && normalizeString(aliasIdAggregate).includes(normalizedSearchString)) ||
+                (keywords && keywordAggregate.includes(normalizedSearchString))
             );
         });
 
@@ -160,9 +166,7 @@ const SearchVariables = () => {
                                 {outputValue.length > 0 && (
                                     <React.Fragment>
                                         {outputValue.map(({id, type, value, aliasId}) => {
-                                            return type === 'color' ? (
-                                                <VariableRowColor type={type} key={id} variableId={id} value={value} />
-                                            ) : (
+                                            return (
                                                 <VariableRow type={type} key={id} variableId={id} aliasId={aliasId} value={value} />
                                             );
                                         })}
