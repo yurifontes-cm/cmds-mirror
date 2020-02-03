@@ -4,8 +4,9 @@ import {Banner} from '@cmds/banner';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
 import {Feedback} from '~components/Feedback';
-import {variableColours} from '../Variables/variableColours';
 import './Color.scss';
+
+import {color as variableColours} from '@cmds/css-internal';
 
 const envelopeColours = variableColours.filter(colourSet => {
     return colourSet.category !== 'legacy';
