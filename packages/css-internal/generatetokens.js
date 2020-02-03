@@ -59,7 +59,7 @@ const getTokens = (tokenArray) =>
         const appendedTokenString = `${tokenString} \n${cssVariable}`;
 
         // there are no aliases
-        if (aliasIds === undefined) {
+        if (!Array.isArray(aliasIds) || aliasIds.length === 0) {
             return appendedTokenString;
         }
 

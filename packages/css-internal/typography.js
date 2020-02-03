@@ -103,7 +103,7 @@ export const fontSize = [
                 keywords: ['font', 'fonts', 'font size', 'legacy', '1.5rem'],
             },
             {
-                aliasIds: '$cmds-g-heading-headline-large-size',
+                aliasIds: ['$cmds-g-heading-headline-large-size'],
                 id: '$cmds-g-font-size-2x-large',
                 value: '28px',
                 type: 'font',

@@ -245,7 +245,7 @@ export const color = [
                keywords: ['colors', 'colours', 'legacy', 'grey', 'greys', 'gray', 'grays'],
            },
            {
-               aliasIds: '$cmds-g-color-text-supplementary',
+               aliasIds: ['$cmds-g-color-text-supplementary'],
                id: '$cmds-g-color-grey-700',
                type: 'color',
                value: '#8e9aad',
@@ -562,7 +562,7 @@ export const color = [
            },
 
            {
-               aliasIds: '$cmds-g-color-status-warning',
+               aliasIds: ['$cmds-g-color-status-warning'],
                id: '$cmds-g-color-orange-400',
                type: 'color',
                value: '#fb911b',
