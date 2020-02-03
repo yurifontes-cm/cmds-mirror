@@ -50,7 +50,7 @@ export const layers = [
            },
            {
                aliasIds: [],
-               id: ['$cmds-g-layer-6'],
+               id: '$cmds-g-layer-6',
                value: '6',
                type: 'layers',
                keywords: ['layers', 'zindex', 'z-index', 'z index'],
