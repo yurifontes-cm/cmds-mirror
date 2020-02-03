@@ -12,10 +12,6 @@ const foundationRoutes = [
         name: 'Motion',
         folderName: '/motion',
     },
-    // {
-    //     name: 'Variables',
-    //     folderName: '/variables',
-    // },
 ];
 
 export {foundationRoutes};
