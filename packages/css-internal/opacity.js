@@ -1,6 +1,6 @@
 export const opacity = [
     {
-        aliasId: undefined,
+        aliasIds: [],
         id: '$cmds-g-opacity-disabled',
         value: '0.6',
         type: 'opacity',
