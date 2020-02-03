@@ -167,12 +167,12 @@ export const fontWeight = [
                 type: 'font',
                 keywords: ['font', 'fonts', 'font weight', 'legacy'],
             },
-           {
-               id: '$cmds-g-font-weight-normal',
-               value: '400',
-               type: 'font',
-               keywords: ['font', 'fonts', 'font weight', 'legacy'],
-           },
+            {
+                id: '$cmds-g-font-weight-normal',
+                value: '400',
+                type: 'font',
+                keywords: ['font', 'fonts', 'font weight', 'legacy'],
+            },
             {
                 id: '$cmds-g-font-weight--normal',
                 value: '400',
