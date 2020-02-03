@@ -117,7 +117,13 @@ const getCalDetails = (
  * The currentDate, currentMonth, currentYear is the value choosen and displayed in the input field.
  * The selectedDate, selectedMonth, selectedYear is the value selected and updated with the keyboard keys.
  */
-const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateChange}: DatepickerProps) => {
+const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id, onDateChange}: DatepickerProps) => {
+    const date = {
+        year: rawDate.year,
+        month: displayDate(parseInt(rawDate.month)),
+        day: displayDate(parseInt(rawDate.day)),
+    };
+
     // declare const
     const calId = `${date.year}${date.month}${date.day}`;
 
