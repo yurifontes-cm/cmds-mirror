@@ -111,7 +111,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
 
                 if (key !== 'Explicit') {
                     return (
-                        <div className="cmds-grid__item cmds-grid-2">
+                        <div className="cmds-grid__item cmds-grid-3">
                             <Spacing outsideSize="small">
                                 <h4 className="cmds-font-size--base">{key}</h4>
                             </Spacing>
