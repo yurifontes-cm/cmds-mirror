@@ -1,9 +1,9 @@
 
 export const form = [
     {
-        aliasId: undefined,
+        aliasIds: [],
         id: '$cmds-g-input-min-height',
         type: 'form',
-        value: '46',
+        value: '46px',
     },
 ];

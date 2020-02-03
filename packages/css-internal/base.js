@@ -2,7 +2,7 @@
 
 export const base = [
     {
-        aliasId: undefined,
+        aliasIds: [],
         id: '$cmds-g-base-number',
         type: 'base',
         value: '16',

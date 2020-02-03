@@ -1,12 +1,12 @@
 export const border = [
     {
-        aliasId: undefined,
+        aliasIds: [],
         id: '$cmds-g-border-radius-small',
         type: 'border',
         value: '3',
     },
     {
-        aliasId: undefined,
+        aliasIds: [],
         id: '$cmds-g-border-radius-large',
         type: 'border',
         value: '6',
