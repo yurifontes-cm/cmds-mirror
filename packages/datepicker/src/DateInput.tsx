@@ -4,15 +4,24 @@ import {Input} from '@cmds/input';
 import {displayDate} from './Datepicker';
 
 interface DateInputProps {
-    onChangeDate: () => void;
+    onChangeDate: (ChangeDateTypes, inputChange: boolean) => void;
     validateErrorMessage: string;
     label: string;
     id: string;
     dateValue: string;
-    onFocus: () => {};
-    onBlur: () => {};
+    inputFlag: boolean;
+    isError: boolean;
+    setIsError: (error: boolean) => void;
+    onFocus: () => void;
+    onBlur: (inputVal: any) => void;
     closeCal();
 }
+
+type ChangeDateTypes = {
+    year: number;
+    month: number;
+    day: number;
+};
 
 export const DateInput = ({
     onChangeDate,
@@ -50,7 +59,7 @@ export const DateInput = ({
         }
 
         if (key === 'ArrowDown') {
-            const focusableElement = document.querySelector('.is-selected.c-datepicker__day--btn');
+            const focusableElement = document.querySelector<HTMLDivElement>('.is-selected.c-datepicker__day--btn');
 
             if (focusableElement === null) {
                 onFocus();
@@ -109,7 +118,7 @@ export const DateInput = ({
                 .replace(' ', '')
                 .split('-');
 
-            const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
+            const newDateValue = `${year}-${displayDate(parseInt(month))}-${displayDate(parseInt(day))}`;
 
             setInputVal(newDateValue);
             onBlur(inputVal);
@@ -153,7 +162,7 @@ export const DateInput = ({
                 type="text"
                 placeholder="yyyy-mm-dd"
             />
-            <p id="datepicker-sr-msg" className="cmds-g-visuallyhidden">
+            <p id={`datepicker-sr-msg-${id}`} className="cmds-g-visuallyhidden">
                 Press the down arrow key to select a date.
             </p>
         </div>

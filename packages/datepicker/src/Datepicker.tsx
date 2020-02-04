@@ -9,8 +9,8 @@ import {DateInput} from './DateInput';
 import {CalendarNav} from './CalendarNav';
 
 interface DatepickerProps {
-    /** Objects with year, month and day (e.g., `{ year: number; month: number; day: number; }`) */
-    date?: DateTypes;
+    /** Objects with year, month and day */
+    date: DateTypes;
     /** Add a blank date by default. It will ignore the date prop. */
     isDateBlank?: boolean;
     /** Provides a label for the component. To hide it, do not supply it. */
@@ -20,13 +20,22 @@ interface DatepickerProps {
     /** The message when the component gets invalid. */
     validateErrorMessage: string;
     /** Callback function to receive the date selected. */
-    onDateChange: () => void;
+    onDateChange: (CallbackTypes) => void;
 }
 
 type DateTypes = {
-    year: number;
-    month: number;
-    day: number;
+    year: string;
+    month: string;
+    day: string;
+};
+
+type CallbackTypes = {
+    id: string;
+    year: string;
+    month: string;
+    day: string;
+    jsDate: Date;
+    isDateValid: boolean;
 };
 
 const months = [
@@ -183,7 +192,7 @@ const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id
         // NOTE: we cannot control the `<Input>` ref so doing this way for now
         if (!isActive) return;
 
-        document.querySelector(`#${id}`).focus();
+        document.querySelector<HTMLDivElement>(`#${id}`).focus();
         setShowCal(false);
         setIsActive(false);
     };
@@ -248,7 +257,7 @@ const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id
                 month: displayDate(_checkNaN(month)).toString(),
                 year: _checkNaN(year).toString(),
                 jsDate,
-                isDateValid: !isNaN(jsDate) && true,
+                isDateValid: !isNaN(jsDate as any) && true,
             });
 
             setIsActive(false);
@@ -284,7 +293,7 @@ const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id
         });
 
         // update curCal
-        setCurCal({day, month: month + 1, year});
+        setCurCal({day, month: month + 1, year} as any);
 
         if (inputChange) {
             setDateValue(`${year.toString()}-${(month + 1).toString()}-${day.toString()}`);
@@ -306,7 +315,7 @@ const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id
             month: displayDate(month + 1).toString(),
             year: year.toString(),
             jsDate,
-            isDateValid: !isNaN(jsDate) && true,
+            isDateValid: !isNaN(jsDate as any) && true,
         });
 
         // if choosing the date from the cal, we are use the date is valid so remove the validation error
@@ -319,10 +328,7 @@ const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id
     };
 
     // Change date in the input field
-    const onChangeDate = (
-        {day, month, year}: {day: number; month: number; year: number},
-        inputChange: boolean
-    ): void => {
+    const onChangeDate = ({day, month, year}: {day: number; month: number; year: number}, inputChange: boolean) => {
         handleInputFocus();
         // update the focusFlag first
         setFocusFlat(true);
@@ -460,7 +466,6 @@ const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id
                         id={id}
                         label={label}
                         dateValue={dateValue}
-                        // dateValue={formatDateValue()}
                         closeCal={closeCal}
                         inputFlag={inputFlag}
                         isError={isError}
@@ -477,18 +482,18 @@ const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id
                                     <CalendarTable
                                         selectedMonth={prevSelectedMonth}
                                         selectedYear={prevSelectedYear}
-                                        calendar={prevCalendarTable}
+                                        calendar={prevCalendarTable as any}
                                         focusable={false}
                                     />
                                 </div>
                                 <div ref={currentCal} className="c-datepicker__calendar">
                                     <CalendarHeader monthTitle={`${selectedDisplayMonth} ${selectedYear}`} />
                                     <CalendarTable
-                                        calendar={selectedCalendarTable}
+                                        calendar={selectedCalendarTable as any}
                                         selectedMonth={selectedMonth}
                                         selectedYear={selectedYear}
-                                        isSetDate={isSetDate}
-                                        onSelectDate={onSelectDate}
+                                        isSetDate={isSetDate as any}
+                                        onSelectDate={onSelectDate as any}
                                         onButtonKeys={onButtonKeys}
                                     />
                                 </div>
@@ -497,7 +502,7 @@ const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id
                                     <CalendarTable
                                         selectedMonth={nextSelectedMonth}
                                         selectedYear={nextSelectedYear}
-                                        calendar={nextCalendarTable}
+                                        calendar={nextCalendarTable as any}
                                         focusable={false}
                                     />
                                 </div>

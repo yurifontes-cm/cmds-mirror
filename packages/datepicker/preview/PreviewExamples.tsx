@@ -24,6 +24,7 @@ const MyWorkingComponent = () => <DatepickerApp />;
 const SingleRangedCalendar = () => {
     const onDateChange = (dateObj) => {
         console.log('Date range: ', dateObj);
+        console.log('Day from jsDate:', dateObj.jsDate.getDate());
     };
 
     return (

@@ -4,10 +4,6 @@
 
 $datepicker-width: rem(328);
 
-.c-datepicker {
-    // width: $datepicker-width;
-}
-
 .c-datepicker__nav-wrapper {
     // position: relative;
     position: absolute;
@@ -39,10 +35,7 @@ $datepicker-width: rem(328);
     min-height: rem(276);
     overflow: hidden;
     padding: rem(20) rem(20);
-    // position: relative;
     position: absolute;
-    //transition: height 0.3s linear;
-    // width: 376px;
     width: $datepicker-width;
     z-index: $cmds-g-layer-context-menu;
 }
@@ -57,7 +50,6 @@ $datepicker-width: rem(328);
 }
 
 .c-datepicker__calendar {
-    //padding: 0 10px;
     padding: rem(20) rem(20);
 }
 
@@ -85,7 +77,6 @@ $datepicker-width: rem(328);
     &:active {
         color: $cmds-g-color-grey;
         background: $cmds-g-color-grey-100;
-
     }
 
     &.is-current {
