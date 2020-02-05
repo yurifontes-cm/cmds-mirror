@@ -13,7 +13,7 @@ interface DateInputProps {
     isError: boolean;
     setIsError: (error: boolean) => void;
     onFocus: () => void;
-    onBlur: (inputVal: any) => void;
+    onBlur: (inputVal: string) => void;
     closeCal();
 }
 
