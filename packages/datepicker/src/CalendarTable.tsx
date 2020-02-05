@@ -8,8 +8,16 @@ interface CalendarTableProps {
     selectedYear: number;
     focusable?: boolean;
     isSelectedDate?: () => boolean;
-    onButtonKeys?: () => boolean;
+    onButtonKeys?: (DateType) => void;
+    isSetDate?: (DateType, isCurrent?: boolean) => void;
+    onSelectDate?: (DateType) => void;
 }
+
+type DateType = {
+    year: number;
+    month: number;
+    day: number;
+};
 
 const daysList = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -34,15 +42,15 @@ const CalendarTable = ({
                 </tr>
             </thead>
             <tbody>
-                {calendar.map((row, index) => (
+                {calendar.map((row: any, index) => (
                     <tr key={index}>
                         {row.map(({day, siblingMonth}, index) =>
                             siblingMonth ? (
-                                <td />
+                                <td key={index} />
                             ) : (
                                 <td key={index}>
                                     <button
-                                        tabIndex={!focusable ? '-1' : 0}
+                                        tabIndex={!focusable ? -1 : 0}
                                         className={classNames(
                                             {
                                                 'is-selected': isSetDate({
@@ -63,16 +71,20 @@ const CalendarTable = ({
                                             },
                                             'c-datepicker__day--btn'
                                         )}
-                                        onClick={onSelectDate({
-                                            day,
-                                            month: selectedMonth,
-                                            year: selectedYear,
-                                        })}
-                                        onKeyDown={onButtonKeys({
-                                            day,
-                                            month: selectedMonth,
-                                            year: selectedYear,
-                                        })}>
+                                        onClick={
+                                            onSelectDate({
+                                                day,
+                                                month: selectedMonth,
+                                                year: selectedYear,
+                                            }) as any
+                                        }
+                                        onKeyDown={
+                                            onButtonKeys({
+                                                day,
+                                                month: selectedMonth,
+                                                year: selectedYear,
+                                            }) as any
+                                        }>
                                         {day}
                                     </button>
                                 </td>
