@@ -117,7 +117,13 @@ const getCalDetails = (
  * The currentDate, currentMonth, currentYear is the value choosen and displayed in the input field.
  * The selectedDate, selectedMonth, selectedYear is the value selected and updated with the keyboard keys.
  */
-const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateChange}: DatepickerProps) => {
+const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id, onDateChange}: DatepickerProps) => {
+    const date = {
+        year: rawDate.year,
+        month: displayDate(parseInt(rawDate.month)),
+        day: displayDate(parseInt(rawDate.day)),
+    };
+
     // declare const
     const calId = `${date.year}${date.month}${date.day}`;
 
@@ -234,11 +240,15 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
 
             if (showCal || isActive) return;
 
+            const jsDate = new Date(`${parseInt(year)}-${parseInt(month)}-${parseInt(day)}`);
+
             onDateChange({
                 id,
                 day: displayDate(_checkNaN(day)).toString(),
                 month: displayDate(_checkNaN(month)).toString(),
                 year: _checkNaN(year).toString(),
+                jsDate,
+                isDateValid: !isNaN(jsDate) && true,
             });
 
             setIsActive(false);
@@ -288,11 +298,15 @@ const Datepicker = ({date, isDateBlank, validateErrorMessage, label, id, onDateC
             setInputFlag(true);
         }
 
+        const jsDate = new Date(`${year}-${month + 1}-${day}`);
+
         onDateChange({
             id,
             day: displayDate(day).toString(),
             month: displayDate(month + 1).toString(),
             year: year.toString(),
+            jsDate,
+            isDateValid: !isNaN(jsDate) && true,
         });
 
         // if choosing the date from the cal, we are use the date is valid so remove the validation error

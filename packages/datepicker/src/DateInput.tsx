@@ -62,14 +62,15 @@ export const DateInput = ({
 
     const handleChange = (e) => {
         const inputValue = e.target.value;
-        const [year, month, day] = inputValue.split('-');
-
-        const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
 
         if (inputValue.length !== 10) {
             setInputVal(inputValue);
             return;
         }
+
+        const [year, month, day] = inputValue.split(/-|\//g);
+
+        const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
 
         try {
             const [yearFormatted, monthFormatted, dayFormatted] = format(parsed, 'yyyy-MM-dd')
@@ -98,10 +99,26 @@ export const DateInput = ({
     };
 
     const handleBlur = () => {
-        const [year, month, day] = inputVal.split('-');
-        const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
-        setInputVal(newDateValue);
-        onBlur(inputVal);
+        const [year, month, day] = inputVal.replace(/\//g, '-').split('-');
+
+        const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
+
+        try {
+            const [yearFormatted, monthFormatted, dayFormatted] = format(parsed, 'yyyy-MM-dd')
+                .toLowerCase()
+                .replace(' ', '')
+                .split('-');
+
+            const newDateValue = `${year}-${displayDate(month)}-${displayDate(day)}`;
+
+            setInputVal(newDateValue);
+            onBlur(inputVal);
+        } catch (error) {
+            if (inputVal !== '') {
+                setErrorMessage(validateErrorMessage);
+                setIsError(true);
+            }
+        }
     };
 
     useEffect(() => {

@@ -38,7 +38,7 @@ const SingleRangedCalendar = () => {
                     onDateChange={onDateChange}
                 />
                 <Datepicker
-                    date={{year: '2018', month: '12', day: '11'}}
+                    date={{year: '2018', month: '12', day: '8'}}
                     validateErrorMessage="Formatting error"
                     label="End Date"
                     id="end-date"
