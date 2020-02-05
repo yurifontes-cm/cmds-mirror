@@ -4,7 +4,7 @@
 
 ### 💅 Enhancement
 
--   #985 Add new values (isDateValid, jsDate) to returned obj (@ryany)
+-   https://git.campmon.com/CMDS/cmds/issues/985 Add new values (isDateValid, jsDate) to returned obj (@ryany)
 -   #988 Allow `/` along with `-` for the date separator (@ryany)
 
 ### 🐛 Bug fix
