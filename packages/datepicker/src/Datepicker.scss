@@ -26,6 +26,16 @@ $datepicker-width: rem(328);
     right: rem(42);
 }
 
+.c-datepicker__input-wrapper {
+    position: relative;
+}
+
+.c-datepicker__clear {
+    position: absolute;
+    right: 12px;
+    top: calc(50% + 7px);
+}
+
 .c-datepicker__calendars-view {
     background: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-medium-grey;

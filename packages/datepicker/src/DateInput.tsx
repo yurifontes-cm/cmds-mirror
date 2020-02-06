@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, Fragment} from 'react';
 import {format, formatISO, parse} from 'date-fns';
 import {Input} from '@cmds/input';
 import {displayDate} from './Datepicker';
@@ -126,6 +126,8 @@ export const DateInput = ({
             if (inputVal !== '') {
                 setErrorMessage(validateErrorMessage);
                 setIsError(true);
+            } else {
+                console.log('blank');
             }
         }
     };
@@ -140,7 +142,7 @@ export const DateInput = ({
     });
 
     return (
-        <div className="c-datepicker__input-wrapper">
+        <Fragment>
             <Input
                 aria-label={label}
                 name={id}
@@ -165,6 +167,6 @@ export const DateInput = ({
             <p id={`datepicker-sr-msg-${id}`} className="cmds-g-visuallyhidden">
                 Press the down arrow key to select a date.
             </p>
-        </div>
+        </Fragment>
     );
 };
