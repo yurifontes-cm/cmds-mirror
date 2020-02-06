@@ -4,7 +4,7 @@ import {Input} from '@cmds/input';
 import {displayDate} from './Datepicker';
 
 interface DateInputProps {
-    onChangeDate: (ChangeDateTypes, inputChange: boolean) => void;
+    onChangeDate: (ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
     validateErrorMessage: string;
     label: string;
     id: string;
@@ -95,7 +95,6 @@ export const DateInput = ({
 
             setErrorMessage('');
             setIsError(false);
-
             onChangeDate(sendDate, true);
         } catch (error) {
             if (inputValue !== '') {
@@ -127,7 +126,7 @@ export const DateInput = ({
                 setErrorMessage(validateErrorMessage);
                 setIsError(true);
             } else {
-                console.log('blank');
+                onBlur(inputVal);
             }
         }
     };
