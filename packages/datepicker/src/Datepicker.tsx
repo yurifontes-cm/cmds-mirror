@@ -354,7 +354,7 @@ const Datepicker = ({
         handleInputFocus();
         // update the focusFlag first
         setFocusFlat(true);
-        console.log('!!');
+
         const prevCalMonth = monthMinMax(month - 1);
 
         // when the blank date is provided
@@ -369,7 +369,6 @@ const Datepicker = ({
             });
             setIsError(false);
             closeCal(true);
-            // setInputFlag(false);
         } else {
             onSelectDate({day, month, year}, true, inputChange)();
         }
@@ -455,6 +454,7 @@ const Datepicker = ({
         setIsClearActive(true);
         setInputFlag(true);
         setDateValue('');
+        handleInputBlur('');
     };
 
     /**
