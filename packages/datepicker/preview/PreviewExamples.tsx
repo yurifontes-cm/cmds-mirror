@@ -601,6 +601,30 @@ const SingleRangedCalendar = () => {
     );
 };
 
+const DisableDates = () => {
+    const onDateChange = (dateObj) => {
+        console.log('Date returned: ', dateObj);
+    };
+
+    return (
+        <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
+            <Datepicker
+                date={{year: '2018', month: '11', day: '30'}}
+                label="Select Start Date"
+                id="start-date"
+                disableDates={{past: {year: '2018', month: '11', day: '30'}}}
+                onDateChange={onDateChange}
+            />
+            <Datepicker
+                date={{year: '2018', month: '12', day: '5'}}
+                label="Select End Date"
+                id="end-date"
+                onDateChange={onDateChange}
+            />
+        </div>
+    );
+};
+
 const examples = [
     {
         name: 'Single Calendar',
@@ -611,6 +635,11 @@ const examples = [
         name: 'Single Ranged Calendar',
         category: 'Default',
         component: SingleRangedCalendar,
+    },
+    {
+        name: 'Disable past/future dates',
+        category: 'Default',
+        component: DisableDates,
     },
 ];
 

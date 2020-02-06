@@ -19,6 +19,8 @@ interface DatepickerProps {
     id: string;
     /** The message when the component gets invalid. */
     validateErrorMessage: string;
+    /** Disable the dates before the date provided. */
+    disableDates?: DisableDateTypes;
     /** Callback function to receive the date selected. */
     onDateChange: (CallbackTypes) => void;
 }
@@ -27,6 +29,19 @@ type DateTypes = {
     year: string;
     month: string;
     day: string;
+};
+
+export type DisableDateTypes = {
+    past?: {
+        year: string;
+        month: string;
+        day: string;
+    };
+    future?: {
+        year: string;
+        month: string;
+        day: string;
+    };
 };
 
 type CallbackTypes = {
@@ -126,7 +141,15 @@ const getCalDetails = (
  * The currentDate, currentMonth, currentYear is the value choosen and displayed in the input field.
  * The selectedDate, selectedMonth, selectedYear is the value selected and updated with the keyboard keys.
  */
-const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id, onDateChange}: DatepickerProps) => {
+const Datepicker = ({
+    date: rawDate,
+    isDateBlank,
+    validateErrorMessage,
+    label,
+    id,
+    disableDates,
+    onDateChange,
+}: DatepickerProps) => {
     const date = {
         year: rawDate.year,
         month: displayDate(parseInt(rawDate.month)),
@@ -484,6 +507,7 @@ const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id
                                         selectedYear={prevSelectedYear}
                                         calendar={prevCalendarTable as any}
                                         focusable={false}
+                                        disableDates={disableDates}
                                     />
                                 </div>
                                 <div ref={currentCal} className="c-datepicker__calendar">
@@ -495,6 +519,7 @@ const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id
                                         isSetDate={isSetDate as any}
                                         onSelectDate={onSelectDate as any}
                                         onButtonKeys={onButtonKeys}
+                                        disableDates={disableDates}
                                     />
                                 </div>
                                 <div ref={nextCal} className="c-datepicker__calendar">
@@ -504,6 +529,7 @@ const Datepicker = ({date: rawDate, isDateBlank, validateErrorMessage, label, id
                                         selectedYear={nextSelectedYear}
                                         calendar={nextCalendarTable as any}
                                         focusable={false}
+                                        disableDates={disableDates}
                                     />
                                 </div>
                             </div>
