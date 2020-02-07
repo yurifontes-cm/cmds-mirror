@@ -35,7 +35,10 @@ $datepicker-width: rem(328);
     right: 12px;
     top: calc(50% + 7px);
 
+    // Required until changing to Envlope icons
     svg {
+        fill: #434d5d;
+        height: rem(14);
         width: rem(14);
     }
 }
