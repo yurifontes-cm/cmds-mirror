@@ -1,9 +1,17 @@
+## 🚀 1.1.0 (2020-02-07)
+
+### 💅 Enhancement
+
+-   [#987](https://git.campmon.com/CMDS/cmds/issues/987) Add clear button and return blank date data ([@ryany](https://git.campmon.com/ryany))
+
+-   [#987](https://git.campmon.com/CMDS/cmds/issues/987) Return blank date data on blur or press Enter key after manually removing the date in the input field ([@ryany](https://git.campmon.com/ryany))
+
 ## 🚀 1.0.0 (2020-02-05)
 
 ### 💅 Enhancement
 
-- [#985](https://git.campmon.com/CMDS/cmds/issues/985) Add new values (isDateValid, jsDate) to returned obj ([@ryany](https://git.campmon.com/ryany))
-- [#988](https://git.campmon.com/CMDS/cmds/issues/988) Allow `/` along with `-` for the date separator ([@ryany](https://git.campmon.com/ryany))
+-   [#985](https://git.campmon.com/CMDS/cmds/issues/985) Add new values (isDateValid, jsDate) to returned obj ([@ryany](https://git.campmon.com/ryany))
+-   [#988](https://git.campmon.com/CMDS/cmds/issues/988) Allow `/` along with `-` for the date separator ([@ryany](https://git.campmon.com/ryany))
 
 ### 🐛 Bug fix
 
