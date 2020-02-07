@@ -612,7 +612,10 @@ const DisableDates = () => {
                 date={{year: '2018', month: '11', day: '30'}}
                 label="Select Start Date"
                 id="start-date"
-                disableDates={{past: {year: '2018', month: '11', day: '30'}}}
+                disableDates={{
+                    past: {year: '2018', month: '11', day: '26'},
+                    future: {year: '2018', month: '12', day: '10'},
+                }}
                 onDateChange={onDateChange}
             />
             <Datepicker

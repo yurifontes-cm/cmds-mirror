@@ -36,12 +36,22 @@ const CalendarTable = ({
     const checkDisabled = ({day, selectedMonth: month, selectedYear: year}) => {
         if (disableDates != null) {
             const {past, future} = disableDates;
-            const currentDate = new Date(`${year}-${month}-${day}`);
-            console.log(currentDate);
+            const currentDate = new Date(`${year}-${parseInt(month) + 1}-${day}`);
+
             // disable past dates
             if (past) {
                 const pastDate = new Date(`${past.year}-${past.month}-${past.day}`);
+
                 if (currentDate < pastDate) {
+                    return true;
+                }
+            }
+
+            // disable future dates
+            if (future) {
+                const futureDate = new Date(`${future.year}-${future.month}-${future.day}`);
+
+                if (currentDate > futureDate) {
                     return true;
                 }
             }
