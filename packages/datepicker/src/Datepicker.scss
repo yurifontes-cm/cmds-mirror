@@ -34,6 +34,10 @@ $datepicker-width: rem(328);
     position: absolute;
     right: 12px;
     top: calc(50% + 7px);
+
+    svg {
+        width: rem(14);
+    }
 }
 
 .c-datepicker__calendars-view {
