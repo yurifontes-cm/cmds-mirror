@@ -130,6 +130,10 @@ class Typeahead extends PureComponent<Props, State> {
     creatableHandleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
         this.setState({inputValue: ''});
 
+        if (this.props.defaultValue && !this.state.value) {
+            this.setState({value: this.props.defaultValue});
+        }
+
         if (this.props.onBlur) {
             this.props.onBlur(e);
         }
@@ -156,6 +160,12 @@ class Typeahead extends PureComponent<Props, State> {
         this.setState({
             inputValue,
         });
+
+        if (!inputValue) {
+            this.setState({
+                value: '',
+            });
+        }
 
         if (this.props.onInputChange) {
             this.props.onInputChange(inputValue);
