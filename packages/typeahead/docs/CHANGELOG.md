@@ -1,3 +1,9 @@
+## 6.4.1 (2020-02-07)
+
+### 🐛 Bug fix
+
+-   [#1004](https://git.campmon.com/CMDS/cmds/issues/1004) Allow to highlight and select the text in the input field ([@yzein](https://git.campmon.com/yzein))
+
 ## [6.4.0] - 2020-01-31
 
 ### 💅 Enhancement
