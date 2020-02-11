@@ -1,0 +1,5 @@
+## 1.0.0 (2020-02-11)
+
+### 🚀 Initial Release
+
+-   [#999](https://git.campmon.com/CMDS/cmds/issues/999) Release the StatusBar as a CMDS component from DnA project ([@ryany](https://git.campmon.com/ryany))
