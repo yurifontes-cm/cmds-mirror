@@ -1,6 +1,6 @@
 {
     "name": "@cmds/status-bar",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -16,8 +16,10 @@
         "tagreset": "node ../../build/tagreset.js --tagversion",
         "start": "npm run preview"
     },
-    "files": ["dist"],
-    "cmds:status": "stable", 
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "stable",
     "category": "structure",
     "cmds:component": "status-bar",
     "cmds:menuname": "StatusBar",
