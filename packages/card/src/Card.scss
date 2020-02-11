@@ -1,5 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 
+$cmds-card-title-font-size: 20; // font size specific to card; is not from Envelope/CMDS
+
 /**
  * Line clamp utility
  *
@@ -62,14 +64,17 @@
     box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
 }
 
-.cmds-card .cmds-title {
+.cmds-card__title {
+    font-size: rem($cmds-card-title-font-size);
+    line-height: 1.4; // design has 28px line height
+    margin-bottom: rem($cmds-g-space-tiny); // same margin as .cmds-title
     margin-top: 0;
-    max-height: calc(1.42 * 2em); // 1.42 is the line-height of .cmds-title
+    max-height: calc(1.4 * 2em);
     overflow: hidden;
     position: relative;
 }
 
-.cmds-card .cmds-title:only-child {
+.cmds-card__title:only-child {
     margin-bottom: 0; // [1]
 }
 
