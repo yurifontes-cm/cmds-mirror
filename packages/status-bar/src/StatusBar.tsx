@@ -6,6 +6,7 @@ interface StatusBarProps {
     /** Indicates the status ranged between 1 and 3. */
     level: number;
 }
+
 /**
  * StatusBar shows the status level by filling up the color of 3 leveled bar.
  */
