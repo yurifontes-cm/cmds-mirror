@@ -272,7 +272,7 @@ class Typeahead extends PureComponent<Props, State> {
                     classNamePrefix="cmds-typeahead"
                     styles={prefixText && (colourStyles as any)}
                     options={data}
-                    formatCreateLabel={(value) => `Use ${value}`}
+                    formatCreateLabel={(labelValue) => `Use ${labelValue}`}
                     defaultValue={{value: defaultValue as string, label: defaultValue as string}}
                     value={{value: value as string, label: value as string}}
                     inputValue={inputValue}
