@@ -1,13 +1,16 @@
-#### 3.1.0 (29 Jan 2019)
+#### 4.1.0 (11 Feb 2020)
+* Change: Update font size of card title to 20px.
+
+#### 3.1.0 (29 Jan 2020)
 * Add: border bottom to the image thumbnail
 
-#### 3.0.0 (21 Jan 2019)
+#### 3.0.0 (21 Jan 2020)
 * Change: minimum for actions to display to 0
 
-#### 2.3.0 (17 Jan 2019)
+#### 2.3.0 (17 Jan 2020)
 * Add: Type for onSelect to allow for Chrome focus workaround
 
-#### 2.2.2 (8 Jan 2019)
+#### 2.2.2 (8 Jan 2020)
 * Fix: Remove state from component to fix bug with persisting selected state. State to be entirely controlled by the parent app instead.
 
 #### 2.2.1 (2 Jan 2020)
