@@ -85,6 +85,8 @@ In `App.scss` located [here](https://git.campmon.com/CMDS/cmds/blob/master/packa
 
 The Component Preview lives in `website/src/ComponentExamples/ComponentPreview`. Following a similar process to creating the Component Example, copy and paste the code from an existing component and save it as `[YourNewComponent]Preview.tsx`.
 
+This preview only has to show one example. It is a good idea to show the most commonly used one, and to have it fully functioning if possible.
+
 ## Run Website
 
 Now let's run the website. In the website root directory (`cmds/packages/website/`), run `yarn start`. Go to the menu you specified in the `package.json` above and you should be able to see your component there. Click the menu and you should see the content; for now it will be `Datepicker`.
