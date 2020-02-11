@@ -64,3 +64,7 @@ In `InteractiveExample`, you will see:
 ## What About Other Details?
 
 All other details will be automatically filled in for you so you don't have to worry about that. If you think there is anything missing and cannot figure out how to make it working, please contact one of UI services team members.
+
+## Any questions?
+
+Please contact one of UI services team members (#ui-cm).
