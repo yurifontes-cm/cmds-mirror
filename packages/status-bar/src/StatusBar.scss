@@ -9,7 +9,7 @@
     margin-top: rem($cmds-g-space-tiny);
     overflow: hidden;
     position: relative;
-    transition: background-color 0.8s cubic-bezier(0.86, 0, 0.07, 1);
+    transition: background-color $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     width: 100%;
 
     &::before,
@@ -59,7 +59,7 @@
         position: absolute;
         right: 0;
         top: 0;
-        transition: transform 0.8s cubic-bezier(0.86, 0, 0.07, 1);
+        transition: transform $cmds-g-transition-base $cmds-g-transition-ease-in-out;
         width: 100%;
 
         .c-status-bar--1 & {

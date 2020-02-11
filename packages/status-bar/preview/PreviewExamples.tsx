@@ -13,7 +13,7 @@ const MyWorkingComponent = () => {
                     <option>3</option>
                 </Select>
             </div>
-            <StatusBar status={parseInt(statusVal)} />
+            <StatusBar level={parseInt(statusVal)} />
         </Fragment>
     );
 };

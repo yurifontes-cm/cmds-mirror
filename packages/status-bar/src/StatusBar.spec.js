@@ -4,7 +4,7 @@ import {StatusBar} from './index';
 
 describe('StatusBar', () => {
     it('should render the status bar', () => {
-        const wrapper = shallow(<StatusBar status={2} />);
+        const wrapper = shallow(<StatusBar level={2} />);
 
         expect(wrapper.find('.c-status-bar--2').length).toEqual(1);
     });
