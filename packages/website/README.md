@@ -11,7 +11,13 @@ To make a component appear in the menu, some configurations should be added in t
 
 ## Before Beginning
 
-The component must be released because the doc page will make a use of the CMDS library published in NPM. If you need any help, please ask one of UI Services team member.
+The component MUST BE released because the doc page will make a use of the CMDS library published in NPM. And make sure to install the latest version of the component in the [website root directory](https://git.campmon.com/CMDS/cmds/tree/master/packages/website).
+
+```
+yarn add @cmds/your-component@latest
+```
+
+If you need any help, please ask one of UI Services team member.
 
 ## Configure the Component Package
 
