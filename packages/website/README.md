@@ -29,23 +29,61 @@ Each component contains its own `package.json`. Open up and make sure those belo
 
 From the above example, the Datepicker component will sit under the `forms` menu as specified in the `category`.
 
-## Add the Component Path
+### Note: Components with child components
 
-The path of the component needs to be added in the Example index file located in [cmds/packages/website/src/ComponentExamples/Examples/index.tsx](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/ComponentExamples/Examples/index.tsx).
+Some components have child components that also need to be documented. The [Table](https://git.campmon.com/CMDS/cmds/blob/master/packages/table/package.json#L33) component is an example. The child components should be included in both `cmds:imports` and `cmds:childcomponents` as an array:
+
+```
+"cmds:imports": "Table, Tr, Th, Td",
+"cmds:childcomponents": [
+    "tr",
+    "th",
+    "td"
+  ],
+```
+
+The `cmds:imports` is vital for the correct imports to be shown to the user in the website.
+
+For the website examples to appear properly and not cause an error, you will also need to update `docs/sources.js` to import the child components. The `id` should match what appears in `cmds:childcomponents` in the `package.json`.
+
+```
+module.exports = [
+    { name: 'Table', file: path.join(__dirname, '../src/Table.tsx') },
+    { name: 'Tr', file: path.join(__dirname, '../src/Tr.tsx'), child: true, id: 'tr' },
+    { name: 'Th', file: path.join(__dirname, '../src/Th.tsx'), child: true, id: 'th' },
+    { name: 'Td', file: path.join(__dirname, '../src/Td.tsx'), child: true, id: 'td' },
+];
+```
+
+## Create the Component Example and Component Preview
+
+The component example lives in `website/src/ComponentExamples/Examples`. These appear in the Examples tab on the website.
+
+The component preview lives in `website/src/ComponentExamples/ComponentPreview`. This appears in the preview box at the top of each component page.
+
+### Add the Component Path
+
+The path of the component needs to be added in two places:
+* the Example index file located in [cmds/packages/website/src/ComponentExamples/Examples/index.tsx](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/ComponentExamples/Examples/index.tsx)
+* the Component Preview index file located in [cmds/packages/website/src/ComponentExamples/ComponentPreview/index.tsx](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/ComponentExamples/ComponentPreview/index.tsx).
 
 Add both `import` and `export` expressions.
 
-## Create the Component Example
+### a) Create the Component Example
 
-It's time to create the example file. In the same directory as `index.tsx`, create a file (e.g., `DatepickerExample`) and copy and paste the code from the existing component for the boilerplate. A good example is [Datepicker](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/ComponentExamples/Examples/DatepickerExamples.tsx)
+It's time to create the example file in `website/src/ComponentExamples/Examples`. Create a file (e.g., `DatepickerExample`) and copy and paste the code from an existing component for the boilerplate. A good example is [Datepicker](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/ComponentExamples/Examples/DatepickerExamples.tsx)
 
-## Update the Boilerplate
+#### Update the Boilerplate
 
 If you copied the code from `Datepicker`, replace all of `DatepickerExamples` to your own component example name (e.g., `StatusBarExamples`).
 
-## Add the CSS Path
+#### Add the CSS Path
 
 In `App.scss` located [here](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/App.scss), import your component CSS path.
+
+### b) Create the Component Preview
+
+The Component Preview lives in `website/src/ComponentExamples/ComponentPreview`. Following a similar process to creating the Component Example, copy and paste the code from an existing component and save it as `[YourNewComponent]Preview.tsx`.
 
 ## Run Website
 
