@@ -1,0 +1,77 @@
+@import '@cmds/css-internal/index.scss';
+
+/**
+ *  StatusBar
+ */
+
+.c-status-bar {
+    height: rem(4);
+    margin-top: rem($cmds-g-space-tiny);
+    overflow: hidden;
+    position: relative;
+    transition: background-color $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+    width: 100%;
+
+    &::before,
+    &::after {
+        background-color: $cmds-g-color-white;
+        content: '';
+        height: 100%;
+        position: absolute;
+        top: 0;
+        transform: translate(-50%);
+        width: rem(4);
+        z-index: 1;
+    }
+
+    &::before {
+        left: 33.333%;
+    }
+
+    &::after {
+        left: 66.666%;
+    }
+}
+
+.c-status-bar--1 {
+    background-color: $cmds-g-color-red-700;
+}
+
+.c-status-bar--2 {
+    background-color: $cmds-g-color-orange-400;
+}
+
+.c-status-bar--3 {
+    background-color: $cmds-g-color-green-400;
+}
+
+.c-status-bar__inner {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+
+    &::after {
+        background-color: $cmds-g-color-grey-200;
+        content: '';
+        height: 100%;
+        position: absolute;
+        right: 0;
+        top: 0;
+        transition: transform $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+        width: 100%;
+
+        .c-status-bar--1 & {
+            transform: translateX(33.333%);
+        }
+
+        .c-status-bar--2 & {
+            transform: translateX(66.666%);
+        }
+
+        .c-status-bar--3 & {
+            transform: translateX(100%);
+        }
+    }
+}

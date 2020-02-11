@@ -61,6 +61,7 @@
     "@cmds/spinner": "^5.0.1",
     "@cmds/statistic": "^4.0.0",
     "@cmds/status-badge": "^4.0.1",
+    "@cmds/status-bar": "^1.0.0",
     "@cmds/steps": "^1.2.2",
     "@cmds/table": "^8.0.2",
     "@cmds/tabs": "^4.0.0",

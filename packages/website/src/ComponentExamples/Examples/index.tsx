@@ -36,6 +36,7 @@ import {CardExamples} from './CardExamples';
 import {CmHeaderExamples} from './CmHeaderExamples';
 import {CardLayoutExamples} from './CardLayoutExamples';
 import {DatepickerExamples} from './DatepickerExamples';
+import {StatusBarExamples} from './StatusBarExamples';
 
 export const exampleRegister = {
     ActivityGauge: ActivityGaugeExamples,
@@ -68,6 +69,7 @@ export const exampleRegister = {
     Spinner: SpinnerExamples,
     Statistic: StatisticExamples,
     StatusBadge: StatusBadgeExamples,
+    StatusBar: StatusBarExamples,
     Steps: StepsExamples,
     Table: TableExamples,
     Tabs: TabsExamples,
