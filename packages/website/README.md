@@ -83,15 +83,15 @@ It's time to create the example file in `website/src/ComponentExamples/Examples`
 
 If you copied the code from `Datepicker`, replace all of `DatepickerExamples` to your own component example name (e.g., `StatusBarExamples`).
 
-#### Add the CSS Path
-
-In `App.scss` located [here](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/App.scss), import your component CSS path.
-
 ### b) Create the Component Preview
 
 The Component Preview lives in `website/src/ComponentExamples/ComponentPreview`. Following a similar process to creating the Component Example, copy and paste the code from an existing component and save it as `[YourNewComponent]Preview.tsx`.
 
 This preview only has to show one example. It is a good idea to show the most commonly used one, and to have it fully functioning if possible.
+
+## Add the CSS Path
+
+In `App.scss` located [here](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/App.scss), import your component CSS path.
 
 ## Run Website
 
