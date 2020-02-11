@@ -1,9 +1,3 @@
-## [6.4.1] - 2020-02-07
-
-### 🐛 Bug fix
-
--   Highlight text on focusing the creatable typeahead
-
 ## [6.4.0] - 2020-01-31
 
 ### 💅 Enhancement
