@@ -11,7 +11,13 @@ To make a component appear in the menu, some configurations should be added in t
 
 ## Before Beginning
 
-The component must be released because the doc page will make a use of the CMDS library published in NPM. If you need any help, please ask one of UI Services team member.
+The component MUST BE released because the doc page will make a use of the CMDS library published in NPM. And make sure to install the latest version of the component in the [website root directory](https://git.campmon.com/CMDS/cmds/tree/master/packages/website).
+
+```
+yarn add @cmds/your-component@latest
+```
+
+If you need any help, please ask one of UI Services team member.
 
 ## Configure the Component Package
 
@@ -77,15 +83,15 @@ It's time to create the example file in `website/src/ComponentExamples/Examples`
 
 If you copied the code from `Datepicker`, replace all of `DatepickerExamples` to your own component example name (e.g., `StatusBarExamples`).
 
-#### Add the CSS Path
-
-In `App.scss` located [here](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/App.scss), import your component CSS path.
-
 ### b) Create the Component Preview
 
 The Component Preview lives in `website/src/ComponentExamples/ComponentPreview`. Following a similar process to creating the Component Example, copy and paste the code from an existing component and save it as `[YourNewComponent]Preview.tsx`.
 
 This preview only has to show one example. It is a good idea to show the most commonly used one, and to have it fully functioning if possible.
+
+## Add the CSS Path
+
+In `App.scss` located [here](https://git.campmon.com/CMDS/cmds/blob/master/packages/website/src/App.scss), import your component CSS path.
 
 ## Run Website
 
