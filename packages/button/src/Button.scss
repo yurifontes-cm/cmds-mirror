@@ -250,18 +250,21 @@ $cmds-button-transition: 0.1s;
  * Link.
  */
 
-.cmds-button--link {
+.cmds-button.cmds-button--link {
     color: $cmds-button-link-foreground-color;
     font-weight: $cmds-g-font-weight-normal;
     padding: 0;
-    text-decoration: underline;
+
+    .cmds-button__text {
+        text-decoration: underline;
+    }
 
     &:active {
         transform: translateY(0);
     }
 
-    &:focus,
-    &:hover {
+    &:focus .cmds-button__text,
+    &:hover .cmds-button__text {
         text-decoration: none;
     }
 }
@@ -270,14 +273,17 @@ $cmds-button-transition: 0.1s;
     color: $cmds-g-color-grey-700;
     font-weight: $cmds-g-font-weight-normal;
     padding: 0;
-    text-decoration: underline;
+
+    .cmds-button__text {
+        text-decoration: underline;
+    }
 
     &:active {
         transform: translateY(0);
     }
 
-    &:focus,
-    &:hover {
+    &:focus .cmds-button__text,
+    &:hover .cmds-button__text {
         text-decoration: none;
     }
 }
