@@ -36,7 +36,7 @@
     "@cmds/bar-chart": "^4.0.0",
     "@cmds/box": "^3.0.0",
     "@cmds/breadcrumbs": "^2.0.1",
-    "@cmds/button": "^9.2.1",
+    "@cmds/button": "^9.2.2",
     "@cmds/card": "^4.0.0",
     "@cmds/card-layout": "^0.3.0",
     "@cmds/chart-legend": "^3.0.1",
