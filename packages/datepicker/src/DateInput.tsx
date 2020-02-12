@@ -1,7 +1,7 @@
 import React, {useState, useEffect, Fragment} from 'react';
 import {format, formatISO, parse} from 'date-fns';
 import {Input} from '@cmds/input';
-import {displayDate} from './Datepicker';
+import {displayDate, DisableDateTypes} from './Datepicker';
 
 interface DateInputProps {
     onChangeDate: (ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
@@ -9,6 +9,7 @@ interface DateInputProps {
     label: string;
     id: string;
     dateValue: string;
+    disableDates: DisableDateTypes;
     inputFlag: boolean;
     isError: boolean;
     setIsError: (error: boolean) => void;
@@ -27,6 +28,7 @@ export const DateInput = ({
     onChangeDate,
     label,
     dateValue,
+    disableDates,
     id,
     validateErrorMessage,
     onFocus,
@@ -80,6 +82,36 @@ export const DateInput = ({
         const [year, month, day] = inputValue.split(/-|\//g);
 
         const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
+
+        // check disabled dates
+        if (disableDates) {
+            const {past, future} = disableDates;
+            const currentDate = new Date(`${year}-${month}-${day}`);
+
+            // disable future dates
+            if (future) {
+                const futureDate = new Date(`${future.year}-${future.month}-${future.day}`);
+
+                if (currentDate > futureDate) {
+                    setInputVal(inputValue);
+                    setErrorMessage(validateErrorMessage);
+                    setIsError(true);
+                    return;
+                }
+            }
+
+            // disable past dates
+            if (past) {
+                const pastDate = new Date(`${past.year}-${past.month}-${past.day}`);
+
+                if (currentDate < pastDate) {
+                    setInputVal(inputValue);
+                    setErrorMessage(validateErrorMessage);
+                    setIsError(true);
+                    return;
+                }
+            }
+        }
 
         try {
             const [yearFormatted, monthFormatted, dayFormatted] = format(parsed, 'yyyy-MM-dd')

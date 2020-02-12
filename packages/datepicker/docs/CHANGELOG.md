@@ -1,3 +1,9 @@
+## 1.2.0 (2020-02-12)
+
+### 💅 Enhancement
+
+-   [#936](https://git.campmon.com/CMDS/cmds/issues/936) Add new prop, `disableDates`, to disable dates for selection ([@ryany](https://git.campmon.com/ryany))
+
 ## 1.1.0 (2020-02-07)
 
 ### 💅 Enhancement

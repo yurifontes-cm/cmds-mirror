@@ -1,5 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
+import {DisableDateTypes, displayDate} from './Datepicker';
 import './Datepicker.scss';
 
 interface CalendarTableProps {
@@ -7,6 +8,7 @@ interface CalendarTableProps {
     selectedMonth: number;
     selectedYear: number;
     focusable?: boolean;
+    disableDates?: DisableDateTypes;
     isSelectedDate?: () => boolean;
     onButtonKeys?: (DateType) => void;
     isSetDate?: (DateType, isCurrent?: boolean) => void;
@@ -26,10 +28,38 @@ const CalendarTable = ({
     selectedMonth,
     selectedYear,
     focusable = true,
+    disableDates,
     isSetDate = () => {},
     onSelectDate = () => {},
     onButtonKeys = () => {},
 }: CalendarTableProps) => {
+    const checkDisabled = ({day, selectedMonth: month, selectedYear: year}) => {
+        if (disableDates != null) {
+            const {past, future} = disableDates;
+            const currentDate = new Date(`${year}-${parseInt(month) + 1}-${displayDate(day)}`);
+
+            // disable past dates
+            if (past) {
+                const pastDate = new Date(`${past.year}-${past.month}-${past.day}`);
+
+                if (currentDate < pastDate) {
+                    return true;
+                }
+            }
+
+            // disable future dates
+            if (future) {
+                const futureDate = new Date(`${future.year}-${future.month}-${future.day}`);
+
+                if (currentDate > futureDate) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    };
+
     return (
         <table className="c-datepicker__calendar-table" role="presentation">
             <thead>
@@ -50,6 +80,7 @@ const CalendarTable = ({
                             ) : (
                                 <td key={index}>
                                     <button
+                                        disabled={checkDisabled({day, selectedMonth, selectedYear})}
                                         tabIndex={!focusable ? -1 : 0}
                                         className={classNames(
                                             {
