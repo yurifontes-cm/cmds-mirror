@@ -74,6 +74,11 @@ $cmds-card-title-font-size: 20; // font size specific to card; is not from Envel
     position: relative;
 }
 
+.cmds-card__title-icon {
+    display: inline-block;
+    margin-right: rem($cmds-g-space-tiny);
+}
+
 .cmds-card__title:only-child {
     margin-bottom: 0; // [1]
 }

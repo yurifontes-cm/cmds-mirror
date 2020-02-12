@@ -1,4 +1,5 @@
 
+@import '@cmds/css-internal/index.scss';
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/box/dist/component.css';
@@ -22,4 +23,47 @@
 .c-grid > .c-grid__item {
     padding-left: 64px;
     padding-top: 64px;
+}
+
+/**
+ * ABTestIcon specific css
+ */
+
+
+.c-ab-test-icon__inner {
+    display: flex;
+}
+
+.c-ab-test-icon__inner span {
+    min-height: rem($cmds-g-base-number);
+    min-width: rem($cmds-g-base-number);
+    position: relative;
+}
+
+.c-ab-test-icon__inner span::after {
+    align-items: center;
+    display: flex;
+    font-size: rem(10);
+    font-weight: $cmds-g-font-weight-bold;
+    justify-content: center;
+    min-height: rem($cmds-g-base-number);
+    min-width: rem($cmds-g-base-number);
+    position: absolute;
+    text-transform: uppercase;
+}
+
+.c-ab-test-icon__inner span:first-child::after {
+    background-color: $cmds-g-color-blue-100;
+    border-bottom-left-radius: rem($cmds-g-border-radius-small);
+    border-top-left-radius: rem($cmds-g-border-radius-small);
+    color: $cmds-g-color-blue-800;
+    content: 'a';
+}
+
+.c-ab-test-icon__inner span:last-child::after {
+    background-color: $cmds-g-color-red-100;
+    border-bottom-right-radius: rem($cmds-g-border-radius-small);
+    border-top-right-radius: rem($cmds-g-border-radius-small);
+    color: $cmds-g-color-red-800;
+    content: 'b';
 }
