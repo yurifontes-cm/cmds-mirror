@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import {DisableDateTypes} from './Datepicker';
+import {DisableDateTypes, displayDate} from './Datepicker';
 import './Datepicker.scss';
 
 interface CalendarTableProps {
@@ -36,7 +36,7 @@ const CalendarTable = ({
     const checkDisabled = ({day, selectedMonth: month, selectedYear: year}) => {
         if (disableDates != null) {
             const {past, future} = disableDates;
-            const currentDate = new Date(`${year}-${parseInt(month) + 1}-${day}`);
+            const currentDate = new Date(`${year}-${parseInt(month) + 1}-${displayDate(day)}`);
 
             // disable past dates
             if (past) {
