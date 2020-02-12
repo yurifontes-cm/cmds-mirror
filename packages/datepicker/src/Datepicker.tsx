@@ -286,20 +286,24 @@ const Datepicker = ({
             const jsDate = new Date(`${parseInt(year)}-${parseInt(month)}-${parseInt(day)}`);
 
             // check if date out of range
-            const {past, future} = disableDates;
-            const futureDate = new Date(`${parseInt(future.year)}-${parseInt(future.month)}-${parseInt(future.day)}`);
-            const pastDate = new Date(`${parseInt(past.year)}-${parseInt(past.month)}-${parseInt(past.day)}`);
-            let isOutOfRange = false;
+            if (disableDates) {
+                const {past, future} = disableDates;
 
-            // disable future dates
-            if (future && jsDate > futureDate) {
-                return;
-            }
+                // disable future dates
+                if (future) {
+                    const futureDate = new Date(
+                        `${parseInt(future.year)}-${parseInt(future.month)}-${parseInt(future.day)}`
+                    );
 
-            // disable past dates
-            // if the future date is already out of range, skip this
-            if (past && jsDate < pastDate) {
-                return;
+                    if (jsDate > futureDate) return;
+                }
+
+                // disable past dates
+                if (past) {
+                    const pastDate = new Date(`${parseInt(past.year)}-${parseInt(past.month)}-${parseInt(past.day)}`);
+
+                    if (jsDate < pastDate) return;
+                }
             }
 
             onDateChange({
