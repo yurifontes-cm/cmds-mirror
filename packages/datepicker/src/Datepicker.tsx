@@ -1,4 +1,6 @@
 import React, {useState, useEffect, useRef, Fragment} from 'react';
+import {Button} from '@cmds/button';
+import {CloseIcon} from '@cmds/icon';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {createCalendarBase, generateCalendarTableArray, getLastDayIndex} from './utils/calendarUtils';
 import {dateObjectToState} from './utils/dateObjectToState';
@@ -13,6 +15,8 @@ interface DatepickerProps {
     date: DateTypes;
     /** Add a blank date by default. It will ignore the date prop. */
     isDateBlank?: boolean;
+    /** Add a clear icon in the input field. */
+    isClearable?: boolean;
     /** Provides a label for the component. To hide it, do not supply it. */
     label?: string;
     /** A unique identifier for the component. */
@@ -148,6 +152,7 @@ const Datepicker = ({
     label,
     id,
     disableDates,
+    isClearable,
     onDateChange,
 }: DatepickerProps) => {
     const date = {
@@ -172,6 +177,7 @@ const Datepicker = ({
     // current cal value
     const [isActive, setIsActive] = useState(false);
     const [isError, setIsError] = useState(false);
+    const [isClearActive, setIsClearActive] = useState(false);
     const [inputFlag, setInputFlag] = useState(false);
     const [curCal, setCurCal] = useState(date);
     const [focusFalg, setFocusFlat] = useState(true);
@@ -208,12 +214,12 @@ const Datepicker = ({
     );
 
     // close the calendar
-    const closeCal = () => {
+    const closeCal = (alwaysClose?: boolean) => {
         // NOTE: we cannot control the html so doing this way for now
         document.querySelector('html').setAttribute('style', 'overflow: initial');
 
         // NOTE: we cannot control the `<Input>` ref so doing this way for now
-        if (!isActive) return;
+        if (!isActive && !alwaysClose) return;
 
         document.querySelector<HTMLDivElement>(`#${id}`).focus();
         setShowCal(false);
@@ -267,6 +273,11 @@ const Datepicker = ({
     };
 
     const handleInputBlur = (inputVal) => {
+        if (isClearActive) {
+            setIsClearActive(false);
+            return;
+        }
+
         setTimeout(() => {
             const [year, month, day] = inputVal.split('-');
 
@@ -338,7 +349,7 @@ const Datepicker = ({
         if (inputChange) {
             setDateValue(`${year.toString()}-${(month + 1).toString()}-${day.toString()}`);
 
-            // tell the input field not to update the target value, the target valu will be controlled by its own state (controlled)
+            // tell the input field not to update the target value, the target value will be controlled by its own state (controlled)
             setInputFlag(false);
         } else {
             setDateValue(`${year.toString()}-${displayDate(month + 1).toString()}-${displayDate(day).toString()}`);
@@ -358,7 +369,7 @@ const Datepicker = ({
             isDateValid: !isNaN(jsDate as any) && true,
         });
 
-        // if choosing the date from the cal, we are use the date is valid so remove the validation error
+        // if choosing the date from the cal and when the date is valid, remove the validation error
         if (inputChange == null) {
             setIsError(false);
         }
@@ -368,14 +379,32 @@ const Datepicker = ({
     };
 
     // Change date in the input field
-    const onChangeDate = ({day, month, year}: {day: number; month: number; year: number}, inputChange: boolean) => {
+    const onChangeDate = (
+        {day, month, year}: {day: number; month: number; year: number},
+        inputChange: boolean,
+        isBlank: boolean
+    ) => {
         handleInputFocus();
         // update the focusFlag first
         setFocusFlat(true);
 
         const prevCalMonth = monthMinMax(month - 1);
 
-        onSelectDate({day, month, year}, true, inputChange)();
+        // when the blank date is provided
+        if (isBlank) {
+            onDateChange({
+                id,
+                day: '00',
+                month: '00',
+                year: '0000',
+                jsDate: '',
+                isDateValid: true,
+            });
+            setIsError(false);
+            closeCal(true);
+        } else {
+            onSelectDate({day, month, year}, true, inputChange)();
+        }
     };
 
     // set either .is-selected or .is-current in the button
@@ -454,6 +483,13 @@ const Datepicker = ({
         closeCal();
     };
 
+    const handleClearClick = () => {
+        setIsClearActive(true);
+        setInputFlag(true);
+        setDateValue('');
+        handleInputBlur('');
+    };
+
     /**
      * Use miltiple useEffect for seperating its own logic
      * https://reactjs.org/docs/hooks-effect.html#tip-use-multiple-effects-to-separate-concerns
@@ -512,6 +548,13 @@ const Datepicker = ({
                         setIsError={setIsError}
                         disableDates={disableDates}
                     />
+                    {isClearable && (
+                        <div className="c-datepicker__clear">
+                            <Button id="clear" isIconOnly={true} onClick={handleClearClick}>
+                                <CloseIcon size="small" />
+                            </Button>
+                        </div>
+                    )}
                 </div>
                 {showCal && (
                     <Fragment>

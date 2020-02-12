@@ -605,7 +605,7 @@ const DisableDates = () => {
     const onDateChange = (dateObj) => {
         console.log('Date returned: ', dateObj);
     };
-
+    
     return (
         <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
             <Datepicker
@@ -630,6 +630,24 @@ const DisableDates = () => {
     );
 };
 
+const ClearInputField = () => {
+    const onDateChange = (dateObj) => {
+        console.log('Date returned: ', dateObj);
+    };
+
+    return (
+        <div className="cmds-g-layout-grouping">
+            <Datepicker
+                date={{year: '2018', month: '12', day: '5'}}
+                label="Select Date"
+                id="date"
+                isClearable={true}
+                onDateChange={onDateChange}
+            />
+        </div>
+    );
+};
+
 const examples = [
     {
         name: 'Single Calendar',
@@ -645,6 +663,10 @@ const examples = [
         name: 'Disable past/future dates',
         category: 'Default',
         component: DisableDates,
+    },
+        name: 'Clear input field',
+        category: 'Default',
+        component: ClearInputField,
     },
 ];
 

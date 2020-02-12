@@ -23,6 +23,7 @@ import {SpacingPreview} from './SpacingPreview';
 import {SpinnerPreview} from './SpinnerPreview';
 import {StatisticPreview} from './StatisticPreview';
 import {StatusBadgePreview} from './StatusBadgePreview';
+import {StatusBarPreview} from './StatusBarPreview';
 import {StepsPreview} from './StepsPreview';
 import {TablePreview} from './TablePreview';
 import {TabsPreview} from './TabsPreview';
@@ -58,6 +59,7 @@ export const componentPreviewRegister = {
     Spinner: SpinnerPreview,
     Statistic: StatisticPreview,
     StatusBadge: StatusBadgePreview,
+    StatusBar: StatusBarPreview,
     Steps: StepsPreview,
     Table: TablePreview,
     Tabs: TabsPreview,

@@ -4,6 +4,14 @@
 
 -   [#936](https://git.campmon.com/CMDS/cmds/issues/936) Add new prop, `disableDates`, to disable dates for selection ([@ryany](https://git.campmon.com/ryany))
 
+## 1.1.0 (2020-02-07)
+
+### 💅 Enhancement
+
+-   [#987](https://git.campmon.com/CMDS/cmds/issues/987) Add clear button and return blank date data ([@ryany](https://git.campmon.com/ryany))
+
+-   [#987](https://git.campmon.com/CMDS/cmds/issues/987) Return blank date data on blur or press Enter key after manually removing the date in the input field ([@ryany](https://git.campmon.com/ryany))
+
 ## 🚀 1.0.0 (2020-02-05)
 
 ### 💅 Enhancement

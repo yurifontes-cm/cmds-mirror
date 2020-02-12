@@ -76,7 +76,7 @@ interface Props {
 
 interface State {
     inputValue?: string;
-    wasInvalid: boolean;
+    value?: string;
 }
 
 /**
@@ -87,23 +87,24 @@ class Typeahead extends PureComponent<Props, State> {
         super(props);
 
         this.state = {
-            inputValue: props.defaultValue,
-            wasInvalid: false,
+            inputValue: '',
+            value: props.defaultValue,
         };
     }
 
     componentDidUpdate(prevProps: Props) {
         // for the blank value updated asynchronously
         if (prevProps.defaultValue !== this.props.defaultValue) {
-            this.setState({...this.state, inputValue: this.props.defaultValue});
+            this.setState({...this.state, value: this.props.defaultValue});
         }
     }
 
     handleChange = (value: {value: string; label: string}) => {
         this.setState({
             ...this.state,
-            inputValue: value.label,
+            value: value.label,
         });
+
         this.props.onChange(value);
     };
 
@@ -127,12 +128,21 @@ class Typeahead extends PureComponent<Props, State> {
     };
 
     creatableHandleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+        this.setState({inputValue: ''});
+
+        if (this.props.defaultValue && !this.state.value) {
+            this.setState({value: this.props.defaultValue});
+        }
+
         if (this.props.onBlur) {
             this.props.onBlur(e);
         }
     };
 
-    creatableHandleFocus = () => {
+    creatableHandleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
+        e.persist();
+        this.setState({inputValue: this.state.value}, () => e.target.select());
+
         if (this.props.onFocus) {
             this.props.onFocus();
         }
@@ -147,6 +157,16 @@ class Typeahead extends PureComponent<Props, State> {
             return;
         }
 
+        this.setState({
+            inputValue,
+        });
+
+        if (!inputValue) {
+            this.setState({
+                value: '',
+            });
+        }
+
         if (this.props.onInputChange) {
             this.props.onInputChange(inputValue);
         }
@@ -155,7 +175,8 @@ class Typeahead extends PureComponent<Props, State> {
     creatableHandleChange = (newValue: any) => {
         this.setState({
             ...this.state,
-            inputValue: newValue.value,
+            value: newValue.label,
+            inputValue: '',
         });
 
         if (this.props.onChange) {
@@ -185,6 +206,8 @@ class Typeahead extends PureComponent<Props, State> {
             isMenuOpen,
             isValidNewOption,
         } = this.props;
+
+        const {inputValue, value} = this.state;
 
         const filterOptions = customFilter
             ? {
@@ -229,7 +252,7 @@ class Typeahead extends PureComponent<Props, State> {
                     placeholder={placeholder}
                     noOptionsMessage={(inputObj) => (hideNoOptions ? null : 'No options')}
                     styles={prefixText && (colourStyles as any)}
-                    inputValue={allowNewText && (this.state.inputValue as any)}
+                    inputValue={allowNewText && (inputValue as any)}
                     onInputChange={allowNewText && (this.handleInputChange as any)}
                     onSelectResetsInput={false}
                     hideSelectedOptions={false}
@@ -249,9 +272,10 @@ class Typeahead extends PureComponent<Props, State> {
                     classNamePrefix="cmds-typeahead"
                     styles={prefixText && (colourStyles as any)}
                     options={data}
-                    formatCreateLabel={(value) => `Use ${value}`}
-                    defaultValue={{value: defaultValue, label: defaultValue}}
-                    value={{value: this.state.inputValue, label: this.state.inputValue}}
+                    formatCreateLabel={(labelValue) => `Use ${labelValue}`}
+                    defaultValue={{value: defaultValue as string, label: defaultValue as string}}
+                    value={{value: value as string, label: value as string}}
+                    inputValue={inputValue}
                     createOptionPosition="first"
                     isValidNewOption={isValidNewOption}
                     onBlur={this.creatableHandleBlur as any}

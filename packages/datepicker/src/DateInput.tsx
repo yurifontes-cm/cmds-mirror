@@ -1,10 +1,10 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, Fragment} from 'react';
 import {format, formatISO, parse} from 'date-fns';
 import {Input} from '@cmds/input';
 import {displayDate, DisableDateTypes} from './Datepicker';
 
 interface DateInputProps {
-    onChangeDate: (ChangeDateTypes, inputChange: boolean) => void;
+    onChangeDate: (ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
     validateErrorMessage: string;
     label: string;
     id: string;
@@ -125,7 +125,6 @@ export const DateInput = ({
 
             setErrorMessage('');
             setIsError(false);
-
             onChangeDate(sendDate, true);
         } catch (error) {
             if (inputValue !== '') {
@@ -156,6 +155,8 @@ export const DateInput = ({
             if (inputVal !== '') {
                 setErrorMessage(validateErrorMessage);
                 setIsError(true);
+            } else {
+                onBlur(inputVal);
             }
         }
     };
@@ -170,7 +171,7 @@ export const DateInput = ({
     });
 
     return (
-        <div className="c-datepicker__input-wrapper">
+        <Fragment>
             <Input
                 aria-label={label}
                 name={id}
@@ -195,6 +196,6 @@ export const DateInput = ({
             <p id={`datepicker-sr-msg-${id}`} className="cmds-g-visuallyhidden">
                 Press the down arrow key to select a date.
             </p>
-        </div>
+        </Fragment>
     );
 };
