@@ -1092,7 +1092,11 @@ const DesignSpamTest = () => (
             title="iPhone 11"
             subtitle="iOS 12"
             href="https://cmds.campmon.com"
-            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Freallygoodemails.com%2Fwp-content%2Fuploads%2F2014%2F04%2FEmail-Newsletter-Design-from-Campaign-Monitor_Mobile.jpg&f=1&nofb=1"
+            thumbnailSlot={
+                <div >
+                    Could not load results
+                </div>
+            }
             icon={
                 <div>
                     <StarIcon color="#bcc3ce" />
