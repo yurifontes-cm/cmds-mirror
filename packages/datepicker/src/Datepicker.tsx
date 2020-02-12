@@ -286,7 +286,8 @@ const Datepicker = ({
             }
 
             // disable past dates
-            if (future) {
+            // if the future date is already out of range, skip this
+            if (past && !isOutOfRange) {
                 isOutOfRange = jsDate < pastDate && true;
             }
 
