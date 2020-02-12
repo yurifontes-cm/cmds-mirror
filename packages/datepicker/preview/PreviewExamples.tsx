@@ -605,7 +605,7 @@ const DisableDates = () => {
     const onDateChange = (dateObj) => {
         console.log('Date returned: ', dateObj);
     };
-    
+
     return (
         <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
             <Datepicker
@@ -664,6 +664,7 @@ const examples = [
         category: 'Default',
         component: DisableDates,
     },
+    {
         name: 'Clear input field',
         category: 'Default',
         component: ClearInputField,
