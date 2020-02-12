@@ -1,3 +1,6 @@
+#### 4.1.1 (13 Feb 2020)
+* Fix: Vertically align `titleIcon`.
+
 #### 4.1.0 (12 Feb 2020)
 * Add: `titleIcon` to provide an icon that appears inline before the card’s title.
 

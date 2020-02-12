@@ -222,10 +222,12 @@ class Card extends PureComponent<CardProps> {
                         >
                             {titleIcon && (
                                 <div className="cmds-card__title-icon">
-                                    {titleIcon}
+                                    <div className="cmds-card__title-icon-inner">
+                                        {titleIcon}
+                                    </div>
                                 </div>
                             )}
-                            {title}
+                            <span>{title}</span>
                         </a>
                     </h2>
                     {subtitle && (

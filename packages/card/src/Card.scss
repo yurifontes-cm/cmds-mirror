@@ -79,6 +79,16 @@ $cmds-card-title-font-size: 20; // font size specific to card; is not from Envel
     margin-right: rem($cmds-g-space-tiny);
 }
 
+/**
+ * Use flexbox to align icons vertically.
+ */
+
+.cmds-card__title-icon-inner {
+    align-items: center;
+    display: flex;
+    height: calc(1.4 * 1em); // design has 28px line height
+}
+
 .cmds-card__title:only-child {
     margin-bottom: 0; // [1]
 }
