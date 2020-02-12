@@ -1,4 +1,7 @@
-#### 4.1.0 (11 Feb 2020)
+#### 4.1.0 (12 Feb 2020)
+* Add: `titleIcon` to provide an icon that appears inline before the card’s title.
+
+#### 4.0.0 (11 Feb 2020)
 * Change: Update font size of card title to 20px.
 
 #### 3.1.0 (29 Jan 2020)

@@ -34,6 +34,7 @@ interface CardProps {
     thumbnailSlot?: React.ReactNode | React.ReactNode[];
     thumbnailUrl?: string;
     title: string;
+    titleIcon?: React.ReactNode | React.ReactNode[];
 }
 
 class Card extends PureComponent<CardProps> {
@@ -127,6 +128,10 @@ class Card extends PureComponent<CardProps> {
          * A title for the component. Required so that a full title is supplied to the anchor tag.
          */
         title: PropTypes.string.isRequired,
+        /**
+         * An optional icon that appears inline before the component’s title.
+         */
+        titleIcon: PropTypes.node,
     };
 
     render() {
@@ -148,6 +153,7 @@ class Card extends PureComponent<CardProps> {
             thumbnailSlot,
             thumbnailUrl,
             title,
+            titleIcon,
         } = this.props;
 
         const hasThumbnailOrThumbnailUrl = thumbnailSlot || (thumbnailUrl !== undefined);
@@ -214,6 +220,11 @@ class Card extends PureComponent<CardProps> {
                             href={href}
                             title={`${title}`}
                         >
+                            {titleIcon && (
+                                <div className="cmds-card__title-icon">
+                                    {titleIcon}
+                                </div>
+                            )}
                             {title}
                         </a>
                     </h2>

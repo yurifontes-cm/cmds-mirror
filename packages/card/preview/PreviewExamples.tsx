@@ -1,7 +1,18 @@
 import React, { Component } from 'react';
 import {Card, CardThumbnailIcon} from '../src/index';
 import {StarIcon, CloseIcon, DownloadIcon} from '../../icon/src/index';
+import {CardLayout} from '../../card-layout/src/index';
 import './Preview.css';
+
+const ABTestIcon = () => (
+    <div className="c-ab-test-icon">
+        <span className="cmds-g-visuallyhidden">A/B test campaign</span>
+        <div aria-hidden="true" className="c-ab-test-icon__inner">
+            <span />
+            <span />
+        </div>
+    </div>
+);
 
 const CardCSSGrid = () => (
     <div className="c-grid">
@@ -290,9 +301,9 @@ const CardCSSGrid = () => (
                 title="starry starry night"
                 subtitle="Last edited 11 Sep 2019"
                 thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
-                iconSlot={
+                icon={
                     <div>
-                        <StarIcon />
+                        <StarIcon color="#bcc3ce" />
                     </div>
                 }
                 href="https://cmds.campmon.com/"
@@ -304,9 +315,9 @@ const CardCSSGrid = () => (
                 title="Paint your palette blue and gray. Look out on a summer’s day. With eyes that know the darkness in my soul"
                 subtitle="Last edited 11 Sep 2019"
                 thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
-                iconSlot={
+                icon={
                     <div>
-                        <StarIcon />
+                        <StarIcon color="#bcc3ce" />
                     </div>
                 }
                 href="https://cmds.campmon.com/"
@@ -318,7 +329,8 @@ const CardCSSGrid = () => (
 const CardAllOptions = () => (
     <Card
         id="first"
-        title="This is a Box in disguise"
+        title="This is very much a Box in disguise with a dog thumbnail"
+        titleIcon={<ABTestIcon />}
         subtitle="Last edited 21 Oct 2019"
         actions={[
             {
@@ -345,9 +357,9 @@ const CardAllOptions = () => (
             }
         ]}
         thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
-        iconSlot={
+        icon={
             <div>
-                <StarIcon />
+                <StarIcon color="#bcc3ce" />
             </div>
         }
         href="https://cmds.campmon.com/"
@@ -576,9 +588,9 @@ const CardIcons = () => (
         title="starry starry night"
         subtitle="Last edited 11 Sep 2019"
         thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
-        iconSlot={
+        icon={
             <div>
-                <StarIcon />
+                <StarIcon color="#bcc3ce" />
             </div>
         }
         href="https://cmds.campmon.com/"
@@ -1014,6 +1026,95 @@ const MultipleSelectableCards = () => (
     </div>
 );
 
+const DesignSpamTest = () => (
+    <CardLayout>
+        <Card
+            id="one"
+            title="Outlook 2016"
+            subtitle="Windows 7"
+            href="https://cmds.campmon.com/"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.emailonacid.com%2Fimages%2Fblog_images%2Findustrynews%2F2015%2Foutlookmigration%2Foutlookmigration1.jpg&f=1&nofb=1"
+            icon={
+                <div>
+                    <svg width="16" height="16">
+                      <g fill="none" fillRule="evenodd">
+                        <mask id="b" fill="#fff">
+                            <path d="M12.442 15.999a.807.807 0 01-.383-.099l-4.03-2.22-4.064 2.22a.785.785 0 01-.865-.066.878.878 0 01-.327-.843l.77-4.7a.039.039 0 01-.034 0L.25 6.963a.884.884 0 01-.209-.882.83.83 0 01.664-.585L5.21 4.81c.011-.002.021-.009.025-.021L7.25.513C7.413.183 7.694 0 8.011 0s.598.183.738.48l2.015 4.276c.006.01.016.019.026.02l4.506.687a.825.825 0 01.663.585.88.88 0 01-.209.882l-3.256 3.33a.039.039 0 01.033 0l.726 4.733a.88.88 0 01-.327.843.808.808 0 01-.484.163z" id="a" />
+                        </mask>
+                        <g mask="url(#b)" fill="#FB911B">
+                          <path d="M0 0h16v16H0z"/>
+                        </g>
+                      </g>
+                    </svg>
+                </div>
+            }
+        />
+        <Card
+            isLoading={true}
+            id="two"
+            title="Outlook.com"
+            subtitle="Windows 7"
+            href="https://cmds.campmon.com/"
+            thumbnailUrl=""
+            icon={
+                <div>
+                    <StarIcon color="#bcc3ce" />
+                </div>
+            }
+        />
+        <Card
+            isLoading={true}
+            id="three"
+            title="Gmail"
+            subtitle="Windows 7"
+            href="https://cmds.campmon.com/"
+            thumbnailUrl=""
+            icon={
+                <div>
+                    <StarIcon color="#bcc3ce" />
+                </div>
+            }
+        />
+        <Card
+            id="four"
+            title="iPhone X"
+            subtitle="iOS 12"
+            href="https://cmds.campmon.com/"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Freallygoodemails.com%2Fwp-content%2Fuploads%2F2014%2F04%2FEmail-Newsletter-Design-from-Campaign-Monitor_Mobile.jpg&f=1&nofb=1"
+            icon={
+                <div>
+                    <StarIcon color="#bcc3ce" />
+                </div>
+            }
+        />
+        <Card
+            id="five"
+            title="iPhone 11"
+            subtitle="iOS 12"
+            href="https://cmds.campmon.com"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Freallygoodemails.com%2Fwp-content%2Fuploads%2F2014%2F04%2FEmail-Newsletter-Design-from-Campaign-Monitor_Mobile.jpg&f=1&nofb=1"
+            icon={
+                <div>
+                    <StarIcon color="#bcc3ce" />
+                </div>
+            }
+        />
+        <Card
+            isLoading={true}
+            id="six"
+            title="Pixel Gmail"
+            subtitle="Android 8"
+            href="https://cmds.campmon.com/"
+            thumbnailUrl=""
+            icon={
+                <div>
+                    <StarIcon color="#bcc3ce" />
+                </div>
+            }
+        />
+    </CardLayout>
+);
+
 const examples = [
     {
         name: 'All options',
@@ -1099,6 +1200,11 @@ const examples = [
         name: 'Multiple',
         category: 'Selectable Card',
         component: MultipleSelectableCards
+    },
+    {
+        name: 'Default',
+        category: 'Design spam test',
+        component: DesignSpamTest
     }
 ];
 
