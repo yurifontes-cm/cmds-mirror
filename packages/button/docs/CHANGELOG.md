@@ -1,3 +1,6 @@
+#### 9.2.1 (12 Feb 2020)
+* Fix: Apply underline to appearances `link` and `link-secondary` to emulate the same behaviour as anchor links.
+
 #### 9.2.0 (21 Nov 2019)
 * Change: remove aria label.
 
