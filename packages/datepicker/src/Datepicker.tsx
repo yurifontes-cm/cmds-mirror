@@ -281,14 +281,14 @@ const Datepicker = ({
             let isOutOfRange = false;
 
             // disable future dates
-            if (future) {
-                isOutOfRange = jsDate > futureDate && true;
+            if (future && jsDate > futureDate) {
+                return;
             }
 
             // disable past dates
             // if the future date is already out of range, skip this
-            if (past && !isOutOfRange) {
-                isOutOfRange = jsDate < pastDate && true;
+            if (past && jsDate < pastDate) {
+                return;
             }
 
             onDateChange({
@@ -298,7 +298,6 @@ const Datepicker = ({
                 year: _checkNaN(year).toString(),
                 jsDate,
                 isDateValid: !isNaN(jsDate as any) && true,
-                isOutOfRange,
             });
 
             setIsActive(false);
@@ -357,7 +356,6 @@ const Datepicker = ({
             year: year.toString(),
             jsDate,
             isDateValid: !isNaN(jsDate as any) && true,
-            isOutOfRange: false,
         });
 
         // if choosing the date from the cal, we are use the date is valid so remove the validation error
