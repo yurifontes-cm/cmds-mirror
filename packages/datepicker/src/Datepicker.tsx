@@ -274,6 +274,22 @@ const Datepicker = ({
 
             const jsDate = new Date(`${parseInt(year)}-${parseInt(month)}-${parseInt(day)}`);
 
+            // check if date out of range
+            const {past, future} = disableDates;
+            const futureDate = new Date(`${parseInt(future.year)}-${parseInt(future.month)}-${parseInt(future.day)}`);
+            const pastDate = new Date(`${parseInt(past.year)}-${parseInt(past.month)}-${parseInt(past.day)}`);
+            let isOutOfRange = false;
+
+            // disable future dates
+            if (future) {
+                isOutOfRange = jsDate > futureDate && true;
+            }
+
+            // disable past dates
+            if (future) {
+                isOutOfRange = jsDate < pastDate && true;
+            }
+
             onDateChange({
                 id,
                 day: displayDate(_checkNaN(day)).toString(),
@@ -281,6 +297,7 @@ const Datepicker = ({
                 year: _checkNaN(year).toString(),
                 jsDate,
                 isDateValid: !isNaN(jsDate as any) && true,
+                isOutOfRange,
             });
 
             setIsActive(false);
@@ -339,6 +356,7 @@ const Datepicker = ({
             year: year.toString(),
             jsDate,
             isDateValid: !isNaN(jsDate as any) && true,
+            isOutOfRange: false,
         });
 
         // if choosing the date from the cal, we are use the date is valid so remove the validation error
@@ -493,6 +511,7 @@ const Datepicker = ({
                         inputFlag={inputFlag}
                         isError={isError}
                         setIsError={setIsError}
+                        disableDates={disableDates}
                     />
                 </div>
                 {showCal && (

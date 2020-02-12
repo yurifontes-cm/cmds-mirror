@@ -617,12 +617,14 @@ const DisableDates = () => {
                     future: {year: '2018', month: '12', day: '10'},
                 }}
                 onDateChange={onDateChange}
+                validateErrorMessage="Formatting error"
             />
             <Datepicker
                 date={{year: '2018', month: '12', day: '5'}}
                 label="Select End Date"
                 id="end-date"
                 onDateChange={onDateChange}
+                validateErrorMessage="Formatting error"
             />
         </div>
     );
