@@ -84,30 +84,32 @@ export const DateInput = ({
         const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
 
         // check disabled dates
-        const {past, future} = disableDates;
-        const currentDate = new Date(`${year}-${month}-${day}`);
+        if (disableDates) {
+            const {past, future} = disableDates;
+            const currentDate = new Date(`${year}-${month}-${day}`);
 
-        // disable future dates
-        if (future) {
-            const futureDate = new Date(`${future.year}-${future.month}-${future.day}`);
+            // disable future dates
+            if (future) {
+                const futureDate = new Date(`${future.year}-${future.month}-${future.day}`);
 
-            if (currentDate > futureDate) {
-                setInputVal(inputValue);
-                setErrorMessage(validateErrorMessage);
-                setIsError(true);
-                return;
+                if (currentDate > futureDate) {
+                    setInputVal(inputValue);
+                    setErrorMessage(validateErrorMessage);
+                    setIsError(true);
+                    return;
+                }
             }
-        }
 
-        // disable past dates
-        if (past) {
-            const pastDate = new Date(`${past.year}-${past.month}-${past.day}`);
+            // disable past dates
+            if (past) {
+                const pastDate = new Date(`${past.year}-${past.month}-${past.day}`);
 
-            if (currentDate < pastDate) {
-                setInputVal(inputValue);
-                setErrorMessage(validateErrorMessage);
-                setIsError(true);
-                return;
+                if (currentDate < pastDate) {
+                    setInputVal(inputValue);
+                    setErrorMessage(validateErrorMessage);
+                    setIsError(true);
+                    return;
+                }
             }
         }
 
