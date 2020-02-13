@@ -41,7 +41,7 @@ interface Props {
     children: (args: RenderProps) => JSX.Element;
 }
 
-class TickContainer extends React.PureComponent<Props, State> {
+class IconContainer extends React.PureComponent<Props, State> {
     constructor(props) {
         super(props);
         this.state = {
@@ -71,7 +71,7 @@ const examples = [
     {
         name: 'Tick Icon interactive',
         component: () => (
-            <TickContainer>
+            <IconContainer>
                 {({isActive, toggleActive}) => (
                     <div style={iconContainerStyle}>
                         <div>
@@ -85,7 +85,7 @@ const examples = [
                         </div>
                     </div>
                 )}
-            </TickContainer>
+            </IconContainer>
         ),
     },
     {
@@ -604,6 +604,60 @@ const examples = [
                     </div>
                 </div>
             </div>
+        ),
+    },
+    {
+        name: 'Star icon filled',
+        component: () => (
+            <div style={iconContainerStyle}>
+                <div>
+                    <div style={sizeStyle}>8</div>
+                    <div>
+                        <StarIcon isActive={true} size="tiny" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>16</div>
+                    <div>
+                        <StarIcon isActive={true} size="small" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>24</div>
+                    <div>
+                        <StarIcon isActive={true} size="base" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>32</div>
+                    <div>
+                        <StarIcon isActive={true} size="medium" />
+                    </div>
+                </div>
+                <div>
+                    <div style={sizeStyle}>64</div>
+                    <div>
+                        <StarIcon isActive={true} size="x-large" />
+                    </div>
+                </div>
+            </div>
+        ),
+    },
+    {
+        name: 'Star Icon interactive',
+        component: () => (
+            <IconContainer>
+                {({isActive, toggleActive}) => (
+                    <div style={iconContainerStyle}>
+                        <div>
+                            <StarIcon isActive={isActive} size="medium" />
+                            <div style={{marginTop: '2rem'}}>
+                                <Button onClick={toggleActive}>{!isActive ? 'Activate' : 'Deactivate'}</Button>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </IconContainer>
         ),
     },
     {
