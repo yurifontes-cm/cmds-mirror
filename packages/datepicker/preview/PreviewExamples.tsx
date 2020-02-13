@@ -620,7 +620,7 @@ const DisableDates = () => {
                 validateErrorMessage="Formatting error"
             />
             <Datepicker
-                date={{year: '2018', month: '12', day: '5'}}
+                date={{year: '2018', month: '11', day: '30'}}
                 label="Select End Date"
                 id="end-date"
                 onDateChange={onDateChange}

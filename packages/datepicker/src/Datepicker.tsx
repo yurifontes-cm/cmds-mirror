@@ -162,7 +162,7 @@ const Datepicker = ({
     };
 
     // declare const
-    const calId = `${date.year}${date.month}${date.day}`;
+    const calId = `${date.year}${date.month}${date.day}-${id}`;
 
     // declare of refs
     const calendars = useRef<HTMLDivElement>(null);
