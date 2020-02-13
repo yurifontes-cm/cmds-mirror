@@ -1,6 +1,7 @@
 import {monthMinMax} from './monthMinMax';
+import {DateObject} from './calendarUtils';
 
-export const dateObjectToState = (calendar, dateObject) => {
+export const dateObjectToState = (calendar: any, dateObject: DateObject) => {
     const today = new Date();
     const {year, month, day} = dateObject || {};
 

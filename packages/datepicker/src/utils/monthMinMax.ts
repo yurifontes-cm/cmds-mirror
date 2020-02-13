@@ -1,4 +1,4 @@
-const minMax = (min, max) => (value) => {
+const minMax = (min: number, max: number) => (value: number) => {
     if (value > max) {
         return min;
     }

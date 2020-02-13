@@ -4,18 +4,18 @@ import {Input} from '@cmds/input';
 import {displayDate, DisableDateTypes} from './Datepicker';
 
 interface DateInputProps {
-    onChangeDate: (ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
+    onChangeDate: ({year, month, day}: ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
     validateErrorMessage: string;
-    label: string;
+    label?: string;
     id: string;
     dateValue: string;
-    disableDates: DisableDateTypes;
+    disableDates?: DisableDateTypes;
     inputFlag: boolean;
     isError: boolean;
     setIsError: (error: boolean) => void;
     onFocus: () => void;
     onBlur: (inputVal: string) => void;
-    closeCal();
+    closeCal: () => void;
 }
 
 type ChangeDateTypes = {
@@ -71,7 +71,7 @@ export const DateInput = ({
         }
     };
 
-    const handleChange = (e) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const inputValue = e.target.value;
 
         if (inputValue.length !== 10) {

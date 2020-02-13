@@ -10,14 +10,20 @@ interface CalendarTableProps {
     focusable?: boolean;
     disableDates?: DisableDateTypes;
     isSelectedDate?: () => boolean;
-    onButtonKeys?: (DateType) => void;
-    isSetDate?: (DateType, isCurrent?: boolean) => void;
-    onSelectDate?: (DateType) => void;
+    onButtonKeys?: ({year, month, day}: DateType) => void;
+    isSetDate?: ({year, month, day}: DateType, isCurrent?: boolean) => void;
+    onSelectDate?: ({year, month, day}: DateType) => void;
 }
 
 type DateType = {
     year: number;
     month: number;
+    day: number;
+};
+
+type SelectedDateType = {
+    selectedYear: number;
+    selectedMonth: number;
     day: number;
 };
 
@@ -33,10 +39,10 @@ const CalendarTable = ({
     onSelectDate = () => {},
     onButtonKeys = () => {},
 }: CalendarTableProps) => {
-    const checkDisabled = ({day, selectedMonth: month, selectedYear: year}) => {
+    const checkDisabled = ({day, selectedMonth: month, selectedYear: year}: SelectedDateType) => {
         if (disableDates != null) {
             const {past, future} = disableDates;
-            const currentDate = new Date(`${year}-${parseInt(month) + 1}-${displayDate(day)}`);
+            const currentDate = new Date(`${year}-${month + 1}-${displayDate(day)}`);
 
             // disable past dates
             if (past) {
@@ -74,7 +80,7 @@ const CalendarTable = ({
             <tbody>
                 {calendar.map((row: any, index) => (
                     <tr key={index}>
-                        {row.map(({day, siblingMonth}, index) =>
+                        {row.map(({day, siblingMonth}: {day: number; siblingMonth: number}, index: number) =>
                             siblingMonth ? (
                                 <td key={index} />
                             ) : (
