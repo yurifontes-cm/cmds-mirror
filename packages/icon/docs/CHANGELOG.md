@@ -1,3 +1,6 @@
+#### 8.1.0 (13 Feb 2020)
+* Add: `isActive` property to `StarIcon`.
+
 #### 8.0.0 (30 Dec 2019)
 * Change: Add non-numeric size props `tiny`, `small`, `base`, `medium`, `x-large` to correspond with existing spacing values.
 * Change: Remove size value `28`.
