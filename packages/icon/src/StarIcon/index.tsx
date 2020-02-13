@@ -27,6 +27,8 @@ class StarIcon extends PureComponent<Props, {}> {
 
         const classList = classNames(
             {
+                'cmds-icon-wrapper': true,
+                'cmds-icon-wrapper--star': true,
                 'is-active': isActive,
             }
         );
