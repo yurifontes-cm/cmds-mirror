@@ -4,6 +4,7 @@ Nov 25, 2019
 
 ## Upcoming
 
+
 ### General
 - Detaching the brand, making it easier to move the visual style forward in the future, and potentially re-use in other brands.
 - Preparations for the next iteration of CMDS.
