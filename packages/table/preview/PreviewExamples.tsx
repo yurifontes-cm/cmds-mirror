@@ -1,4 +1,4 @@
-import React, {Component, SyntheticEvent} from 'react';
+import React, {Component, useState, SyntheticEvent} from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Banner} from '@cmds/banner';
 import {Table, Tr, Th, Td} from '../src';
@@ -2853,7 +2853,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                     <Td verticalAlign="middle" textAlign="right">
                                         <div>
                                         <div>{item.lastEdited}</div>
-                                        {item.extra ? 
+                                        {item.extra ?
                                         <div>{item.extra}</div> : null}
                                         {item.additional ?
                                                 <div>{item.additional}</div> : null
@@ -2874,6 +2874,103 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
 const selectableDataTable = () => (
     <SelectableTable tableData={selectableTableData} />
 );
+
+const favoriteTable = () => {
+    const [isSelected, setSelected] = useState(false);
+
+    return (
+        <React.Fragment>
+            <Spacing outsideSize="large">
+                <Banner>
+                    <p>Unfilled stars should be visible at all times</p>
+                </Banner>
+            </Spacing>
+            <Table appearance="data-table">
+                <thead>
+                    <tr>
+                        <Th width="24px"><span className="cmds-g-visuallyhidden">Favorite</span></Th>
+                        <Th textAlign="left" cellSpacing="none">Client</Th>
+                        <Th textAlign="left">Operating system</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <Tr
+                        onSelect={() => setSelected(!isSelected)}
+
+                        isSelectable={true}
+                        isSelectableVisible={true}
+                        selectableType="star"
+                        id="1"
+                        href="https://cmds.campmon.com"
+                    >
+                        <Td verticalAlign="middle">AOL</Td>
+                        <Td verticalAlign="middle">Windows 7</Td>
+                    </Tr>
+                    <Tr
+                        onSelect={() => setSelected(!isSelected)}
+
+                        isSelectable={true}
+                        isSelectableVisible={true}
+                        selectableType="star"
+                        id="2"
+                        href="https://cmds.campmon.com"
+                    >
+                        <Td verticalAlign="middle">Gmail</Td>
+                        <Td verticalAlign="middle">Windows 7</Td>
+                    </Tr>
+                    <Tr
+                        onSelect={() => setSelected(!isSelected)}
+
+                        isSelectable={true}
+                        isSelectableVisible={true}
+                        selectableType="star"
+                        id="3"
+                        href="https://cmds.campmon.com"
+                    >
+                        <Td verticalAlign="middle">Google Apps</Td>
+                        <Td verticalAlign="middle">Windows 7</Td>
+                    </Tr>
+                    <Tr
+                        onSelect={() => setSelected(!isSelected)}
+
+                        isSelectable={true}
+                        isSelectableVisible={true}
+                        selectableType="star"
+                        id="4"
+                        href="https://cmds.campmon.com"
+                    >
+                        <Td verticalAlign="middle">Office 365</Td>
+                        <Td verticalAlign="middle">Windows 7</Td>
+                    </Tr>
+                    <Tr
+                        onSelect={() => setSelected(!isSelected)}
+
+                        isSelectable={true}
+                        isSelectableVisible={true}
+                        selectableType="star"
+                        id="5"
+                        href="https://cmds.campmon.com"
+                    >
+                        <Td verticalAlign="middle">Outlook.com</Td>
+                        <Td verticalAlign="middle">Windows 7</Td>
+                    </Tr>
+                    <Tr
+                        onSelect={() => setSelected(!isSelected)}
+
+                        isSelectable={true}
+                        isSelectableVisible={true}
+                        selectableType="star"
+                        id="6"
+                        href="https://cmds.campmon.com"
+                    >
+                        <Td verticalAlign="middle">Yahoo</Td>
+                        <Td verticalAlign="middle">Windows 7</Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        </React.Fragment>
+    )
+}
 
 const examples = [
     {
@@ -2996,6 +3093,11 @@ const examples = [
         name: 'isSelectableVisible false',
         category: 'Selectable table',
         component: selectableDataTableHidden,
+    },
+    {
+        name: 'Favorite stars',
+        category: 'Favorite stars',
+        component: favoriteTable,
     },
 ];
 

@@ -216,7 +216,7 @@ class Card extends PureComponent<CardProps> {
                 <div className="cmds-card__content">
                     <h2 className="cmds-card__title cmds-g-break-word">
                         <a
-                            className="cmds-card__title-link cmds-g-line-clamp"
+                            className="cmds-card__title-link"
                             href={href}
                             title={`${title}`}
                         >
@@ -227,7 +227,9 @@ class Card extends PureComponent<CardProps> {
                                     </div>
                                 </div>
                             )}
-                            <span>{title}</span>
+                            <div>
+                                <span className="cmds-g-line-clamp">{title}</span>
+                            </div>
                         </a>
                     </h2>
                     {subtitle && (

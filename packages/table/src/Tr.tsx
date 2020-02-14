@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import React, {PureComponent} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Choice} from '@cmds/choice';
+import {StarIcon} from '@cmds/icon';
 
 interface RowActionsData {
     href?: string;
@@ -15,6 +16,7 @@ interface RowActionsData {
 
 interface TrProps {
     actions?: RowActionsData[];
+    selectableType?: 'checkbox' | 'star';
     children: React.ReactNode | React.ReactNode[];
     href?: string;
     id: string;
@@ -94,11 +96,20 @@ class Tr extends PureComponent<TrProps> {
          * Function to pass to the component. `isSelectable` should also be true.
          */
         onSelect: PropTypes.func,
+        /**
+         * Selectable type. Will apply to `data-table` and only when `isSelectable={true}`.
+         */
+        selectableType: PropTypes.oneOf(['checkbox', 'star']),
+    }
+
+    static defaultProps = {
+        selectableType: 'checkbox',
     }
 
     render() {
         const {
             actions,
+            selectableType,
             children,
             href,
             isActionsHidden,
@@ -130,16 +141,38 @@ class Tr extends PureComponent<TrProps> {
                         <div className="cmds-td__variable-height-wrapper">
                             <div className="cmds-td__choice-wrapper">
                                 <div className="cmds-td-choice__inner">
-                                    <Choice
-                                        id={`tr-choice-${id}`}
-                                        type="checkbox"
-                                        checked={isSelected}
-                                        disabled={isSelectableVisible === false} // disallow keyboard access to component
-                                        hideLabel={true}
-                                        name="selectable-table"
-                                        label={label}
-                                        onChange={onSelect}
-                                    />
+                                    {selectableType === 'checkbox' && (
+                                        <Choice
+                                            id={`tr-choice-${id}`}
+                                            type="checkbox"
+                                            checked={isSelected}
+                                            disabled={isSelectableVisible === false} // disallow keyboard access to component
+                                            hideLabel={true}
+                                            name="selectable-table"
+                                            label={label}
+                                            onChange={onSelect}
+                                        />
+                                    )}
+                                    {selectableType === 'star' && (
+                                        <div className="cmds-tr-choice-star-wrapper">
+                                            <input
+                                                id={`tr-star-${id}`}
+                                                className="cmds-tr-choice-star-input"
+                                                type="checkbox"
+                                                checked={isSelected}
+                                                onChange={onSelect}
+                                            />
+                                            <div className="cmds-tr-choice-star-inner">
+                                                <StarIcon size="16" isActive={isSelected} />
+                                            </div>
+                                            <label
+                                                className="cmds-g-visuallyhidden"
+                                                htmlFor={`tr-star-${id}`}
+                                            >
+                                                Favorite {label}
+                                            </label>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </div>
