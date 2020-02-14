@@ -11,7 +11,7 @@ import {DateInput} from './DateInput';
 import {CalendarNav} from './CalendarNav';
 
 interface DatepickerProps {
-    /** Objects with year, month and day */
+    /** Objects with year, month and day. */
     date: DateTypes;
     /** Add a blank date by default. It will ignore the date prop. */
     isDateBlank?: boolean;
