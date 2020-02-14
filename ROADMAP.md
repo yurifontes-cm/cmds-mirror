@@ -1,7 +1,6 @@
 # CMDS roadmap
 Nov 25, 2019
 
-
 ## Upcoming
 
 ### General
