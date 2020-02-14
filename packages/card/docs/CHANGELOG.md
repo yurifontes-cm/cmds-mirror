@@ -1,3 +1,6 @@
+#### 4.2.0 (14 Feb 2020)
+* Add: Styling for text inside of `thumbnailSlot`.
+
 #### 4.1.1 (13 Feb 2020)
 * Fix: Vertically align `titleIcon`.
 
