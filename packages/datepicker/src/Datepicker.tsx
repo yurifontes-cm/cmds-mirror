@@ -26,7 +26,7 @@ interface DatepickerProps {
     /** Disable the dates before the date provided. */
     disableDates?: DisableDateTypes;
     /** Callback function to receive the date selected. */
-    onDateChange: (CallbackTypes) => void;
+    onDateChange: (dateObj: CallbackTypes) => void;
 }
 
 type DateTypes = {
@@ -53,7 +53,7 @@ type CallbackTypes = {
     year: string;
     month: string;
     day: string;
-    jsDate: Date;
+    jsDate: Date | string;
     isDateValid: boolean;
 };
 
@@ -162,7 +162,7 @@ const Datepicker = ({
     };
 
     // declare const
-    const calId = `${date.year}${date.month}${date.day}`;
+    const calId = `${date.year}${date.month}${date.day}-${id}`;
 
     // declare of refs
     const calendars = useRef<HTMLDivElement>(null);
@@ -171,7 +171,7 @@ const Datepicker = ({
     const nextCal = useRef<HTMLDivElement>(null);
 
     // init declaration of the calendar
-    const initialCalendar = createCalendarBase({weekNumbers: true});
+    const initialCalendar = createCalendarBase({weekNumbers: true} as any);
 
     // declare states
     // current cal value
@@ -183,7 +183,7 @@ const Datepicker = ({
     const [focusFalg, setFocusFlat] = useState(true);
     const [showCal, setShowCal] = useState(false);
     const [curCalSize, setCurCalSize] = useState({});
-    const [cal, setCal] = useState(dateObjectToState(initialCalendar, curCal));
+    const [cal, setCal] = useState(dateObjectToState(initialCalendar, curCal as any));
     const [dateValue, setDateValue] = useState(isDateBlank ? '' : `${date.year}-${date.month}-${date.day}`);
 
     const {calendar, selectedMonth, selectedYear, prevCalendar, nextCalendar} = cal;
@@ -216,12 +216,12 @@ const Datepicker = ({
     // close the calendar
     const closeCal = (alwaysClose?: boolean) => {
         // NOTE: we cannot control the html so doing this way for now
-        document.querySelector('html').setAttribute('style', 'overflow: initial');
+        document.querySelector<HTMLDivElement>('html')!.setAttribute('style', 'overflow: initial');
 
         // NOTE: we cannot control the `<Input>` ref so doing this way for now
         if (!isActive && !alwaysClose) return;
 
-        document.querySelector<HTMLDivElement>(`#${id}`).focus();
+        document.querySelector<HTMLDivElement>(`#${id}`)!.focus();
         setShowCal(false);
         setIsActive(false);
     };
@@ -265,14 +265,14 @@ const Datepicker = ({
         setIsActive(true);
 
         // NOTE: we cannot control the html so doing this way for now
-        document.querySelector('html').setAttribute('style', 'overflow: hidden');
+        document.querySelector<HTMLDivElement>('html')!.setAttribute('style', 'overflow: hidden');
     };
 
-    const _checkNaN = (val) => {
+    const _checkNaN = (val: string) => {
         return isNaN(parseInt(val)) ? 0 : parseInt(val);
     };
 
-    const handleInputBlur = (inputVal) => {
+    const handleInputBlur = (inputVal: string) => {
         if (isClearActive) {
             setIsClearActive(false);
             return;
@@ -308,8 +308,8 @@ const Datepicker = ({
 
             onDateChange({
                 id,
-                day: displayDate(_checkNaN(day)).toString(),
-                month: displayDate(_checkNaN(month)).toString(),
+                day: displayDate(_checkNaN(day))!.toString(),
+                month: displayDate(_checkNaN(month))!.toString(),
                 year: _checkNaN(year).toString(),
                 jsDate,
                 isDateValid: !isNaN(jsDate as any) && true,
@@ -356,7 +356,7 @@ const Datepicker = ({
             // tell the input field not to update the target value, the target value will be controlled by its own state (controlled)
             setInputFlag(false);
         } else {
-            setDateValue(`${year.toString()}-${displayDate(month + 1).toString()}-${displayDate(day).toString()}`);
+            setDateValue(`${year.toString()}-${displayDate(month + 1)!.toString()}-${displayDate(day)!.toString()}`);
 
             // tell the input field to update the target value
             setInputFlag(true);
@@ -366,8 +366,8 @@ const Datepicker = ({
 
         onDateChange({
             id,
-            day: displayDate(day).toString(),
-            month: displayDate(month + 1).toString(),
+            day: displayDate(day)!.toString(),
+            month: displayDate(month + 1)!.toString(),
             year: year.toString(),
             jsDate,
             isDateValid: !isNaN(jsDate as any) && true,
@@ -386,7 +386,7 @@ const Datepicker = ({
     const onChangeDate = (
         {day, month, year}: {day: number; month: number; year: number},
         inputChange: boolean,
-        isBlank: boolean
+        isBlank?: boolean
     ) => {
         handleInputFocus();
         // update the focusFlag first

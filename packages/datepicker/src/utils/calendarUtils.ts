@@ -7,10 +7,12 @@
  */
 export const getDaysInMonth = (year: number, month: number): number => new Date(year, month + 1, 0).getDate();
 
-interface DateObject {
+export interface DateObject {
     year: number;
     month: number;
     day: number;
+    weekDay?: number;
+    siblingMonth?: boolean;
 }
 
 /**
@@ -58,7 +60,9 @@ export const calculateWeekNumber = (date: DateObject): number => {
  * @param  {Object}  date Date object
  * @return {Boolean}      Selected status of the date
  */
-export const isDateSelected = (date: DateObject): boolean => {
+
+// export const isDateSelected = (date: DateObject): boolean => {
+export function isDateSelected(this: any, date: DateObject): boolean {
     if (date.year === this.startDate.year && date.month === this.startDate.month && date.day === this.startDate.day) {
         return true;
     } else if (this.endDate) {
@@ -82,10 +86,9 @@ export const isDateSelected = (date: DateObject): boolean => {
         return true;
     }
     return false;
-};
+}
 
-export const generateCalendarTableArray = (calendar) => {
-    // console.log('calendar', calendar);
+export const generateCalendarTableArray = (calendar: []) => {
     const rowArray = Array.from({length: calendar.length / 7}).map((row, rowIndex) => {
         const start = rowIndex * 7;
         const end = start + 7;
@@ -96,22 +99,22 @@ export const generateCalendarTableArray = (calendar) => {
     return rowArray;
 };
 
-export const getLastDayIndex = (dayArray) => {
-    //const foundLastDayIndex = dayArray.findIndex((item, index) => (item.day === 1 ? index - 1 : false));
-    const foundLastDayIndex = dayArray.findIndex((item, index) => item.day === 1);
-
-    // console.log(what, dayArray);
-    // console.log(what, foundLastDayIndex);
+export const getLastDayIndex = (dayArray: any) => {
+    const foundLastDayIndex = dayArray.findIndex((item: any) => item.day === 1);
 
     const lastDayIndex = foundLastDayIndex === -1 ? dayArray.length - 1 : foundLastDayIndex - 1;
-
-    // console.log('====last day - ' + what, dayArray[lastDayIndex].day);
 
     return dayArray[lastDayIndex].day;
 };
 
 interface Calendar {}
-const createCalendarBase = ({startDate = 0, weekNumbers, weekStart = 0}) => ({year, month}) => {
+const createCalendarBase = ({startDate = 0, weekNumbers = 0, weekStart = 0}) => ({
+    year,
+    month,
+}: {
+    year: number;
+    month: number;
+}) => {
     var date = new Date(Date.UTC(year, month, 1, 0, 0, 0, 0));
 
     year = date.getUTCFullYear();
@@ -177,17 +180,17 @@ const createCalendarBase = ({startDate = 0, weekNumbers, weekStart = 0}) => ({ye
 
         if (currentDateObject && weekNumbers) {
             if (currentWeekNumber === null) {
-                currentWeekNumber = calculateWeekNumber(currentDateObject);
+                currentWeekNumber = calculateWeekNumber(currentDateObject as any);
             } else if (currentDay === 1 && currentWeekNumber === 52) {
                 currentWeekNumber = 1;
             } else if (currentDay === 1) {
                 currentWeekNumber++;
             }
-            currentDateObject.weekNumber = currentWeekNumber;
+            (currentDateObject as any).weekNumber = currentWeekNumber;
         }
 
         if (currentDateObject && startDate) {
-            currentDateObject.selected = isDateSelected(currentDateObject);
+            (currentDateObject as any).selected = isDateSelected(currentDateObject as any);
         }
 
         calendar.push(currentDateObject);

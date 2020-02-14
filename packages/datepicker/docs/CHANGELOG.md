@@ -1,3 +1,10 @@
+## 1.2.1 (2020-02-13)
+
+### 🐛 Bug fix
+
+-   [#1024](https://git.campmon.com/CMDS/cmds/issues/1024) Enable TS and fix TS issues ([@ryany](https://git.campmon.com/ryany))
+-   [#1027](https://git.campmon.com/CMDS/cmds/issues/1027) Set different id for ReactClickOutside to properly close the calendar when given same date for the single ranged calednar ([@ryany](https://git.campmon.com/ryany))
+
 ## 1.2.0 (2020-02-12)
 
 ### 💅 Enhancement
