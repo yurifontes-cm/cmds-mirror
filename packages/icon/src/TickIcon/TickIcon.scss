@@ -4,10 +4,10 @@
     stroke: currentColor;
     stroke-width: 3;
     transition: stroke-dashoffset $cmds-g-transition-base $cmds-g-transition-ease-in-out;
+}
 
-    .is-active & {
-      stroke-dashoffset: 0;
-    }
+.cmds-icon-wrapper.cmds-icon-wrapper--tick.is-active .cmds-icon-tick__path {
+    stroke-dashoffset: 0;
 }
 
 .cmds-icon-tick__circle {
