@@ -1093,9 +1093,7 @@ const DesignSpamTest = () => (
             subtitle="iOS 12"
             href="https://cmds.campmon.com"
             thumbnailSlot={
-                <div >
-                    Could not load results
-                </div>
+                <p>Could not load results</p>
             }
             icon={
                 <div>
