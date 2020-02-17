@@ -31,9 +31,15 @@ $datepicker-width: rem(328);
 }
 
 .c-datepicker__clear {
+    font-size: 0;
     position: absolute;
     right: 12px;
     top: calc(50% + 7px);
+
+    .c-datepicker.has-no-label & {
+        top: 50%;
+        transform: translateY(-50%);
+    }
 
     // Required until changing to Envlope icons
     svg {
