@@ -1,4 +1,5 @@
 import React, {useState, useEffect, useRef, Fragment} from 'react';
+import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {CloseIcon} from '@cmds/icon';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
@@ -534,9 +535,15 @@ const Datepicker = ({
         updateCalHeight(currentCal.current.querySelector<HTMLTableElement>('.c-datepicker__calendar-table') as any);
     }, [cal]);
 
+    // classNames
+    const datepickerClassNames = classNames({
+        'c-datepicker': true,
+        'has-no-label': !label,
+    });
+
     return (
         <ReactClickOutside id={`datepicker-${calId}`} callback={handleClickOutside}>
-            <div className="c-datepicker">
+            <div className={datepickerClassNames}>
                 <div className="c-datepicker__input-wrapper">
                     <DateInput
                         onChangeDate={onChangeDate}
