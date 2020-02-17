@@ -657,6 +657,8 @@ const ClearNoLabel = () => {
         <div className="cmds-g-layout-grouping">
             <Datepicker
                 date={{year: '2018', month: '12', day: '5'}}
+                label="Select Date"
+                hideLabel={true}
                 id="date"
                 isClearable={true}
                 onDateChange={onDateChange}
