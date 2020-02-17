@@ -14,18 +14,20 @@ import {CalendarNav} from './CalendarNav';
 interface DatepickerProps {
     /** Objects with year, month and day. */
     date: DateTypes;
+    /** Disable the dates before the date provided. */
+    disableDates?: DisableDateTypes;
+    /** Visually hides the label. */
+    hideLabel?: boolean;
     /** Add a blank date by default. It will ignore the date prop. */
     isDateBlank?: boolean;
     /** Add a clear icon in the input field. */
     isClearable?: boolean;
-    /** Provides a label for the component. To hide it, do not supply it. */
-    label?: string;
     /** A unique identifier for the component. */
     id: string;
+    /** Provides a label for the component. Hide with `hideLabel`. */
+    label: string;
     /** The message when the component gets invalid. */
     validateErrorMessage: string;
-    /** Disable the dates before the date provided. */
-    disableDates?: DisableDateTypes;
     /** Callback function to receive the date selected. */
     onDateChange: (dateObj: CallbackTypes) => void;
 }
@@ -149,6 +151,7 @@ const getCalDetails = (
 const Datepicker = ({
     date: rawDate,
     isDateBlank,
+    hideLabel,
     validateErrorMessage,
     label,
     id,
@@ -538,7 +541,7 @@ const Datepicker = ({
     // classNames
     const datepickerClassNames = classNames({
         'c-datepicker': true,
-        'has-no-label': !label,
+        'has-no-label': hideLabel,
     });
 
     return (
@@ -552,6 +555,7 @@ const Datepicker = ({
                         validateErrorMessage={validateErrorMessage}
                         id={id}
                         label={label}
+                        hideLabel={hideLabel || false}
                         dateValue={dateValue}
                         closeCal={closeCal}
                         inputFlag={inputFlag}

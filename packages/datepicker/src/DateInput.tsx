@@ -6,7 +6,8 @@ import {displayDate, DisableDateTypes} from './Datepicker';
 interface DateInputProps {
     onChangeDate: ({year, month, day}: ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
     validateErrorMessage: string;
-    label?: string;
+    label: string;
+    hideLabel?: boolean;
     id: string;
     dateValue: string;
     disableDates?: DisableDateTypes;
@@ -27,6 +28,7 @@ type ChangeDateTypes = {
 export const DateInput = ({
     onChangeDate,
     label,
+    hideLabel,
     dateValue,
     disableDates,
     id,
@@ -188,7 +190,7 @@ export const DateInput = ({
                 errorBlock={false}
                 errorMessage={errorMessage}
                 isInvalid={isError}
-                hideLabel={false}
+                hideLabel={hideLabel}
                 required={false}
                 showRequiredStar={false}
                 onMouseDown={onFocus}
