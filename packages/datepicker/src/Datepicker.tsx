@@ -500,6 +500,7 @@ const Datepicker = ({
     const handleClearClick = () => {
         setIsClearActive(true);
         setInputFlag(true);
+        setIsError(false);
         setDateValue('');
         handleInputBlur('');
     };
