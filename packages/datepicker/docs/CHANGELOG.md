@@ -1,3 +1,9 @@
+## 2.0.0 (2020-02-17)
+
+### 💅 Enhancement
+
+-   [#1034](https://git.campmon.com/CMDS/cmds/issues/1034) Add a new optional prop, `hideLabel`, to hide the label which is following the patter of `<Input>` ([@ryany](https://git.campmon.com/ryany))
+
 ## 1.2.2 (2020-02-17)
 
 ### 🐛 Bug fix
