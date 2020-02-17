@@ -643,6 +643,7 @@ const ClearInputField = () => {
                 id="date"
                 isClearable={true}
                 onDateChange={onDateChange}
+                validateErrorMessage="Formatting error"
             />
         </div>
     );

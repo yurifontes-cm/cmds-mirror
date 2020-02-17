@@ -310,13 +310,19 @@ const Datepicker = ({
                 }
             }
 
+            const dayConverted = displayDate(_checkNaN(day))!.toString();
+            const monthConverted = displayDate(_checkNaN(month))!.toString();
+            const yearConverted = _checkNaN(year).toString();
+
+            const isBlankDate = dayConverted === '00' && monthConverted === '00' && yearConverted === '0' && true;
+
             onDateChange({
                 id,
-                day: displayDate(_checkNaN(day))!.toString(),
-                month: displayDate(_checkNaN(month))!.toString(),
-                year: _checkNaN(year).toString(),
+                day: dayConverted,
+                month: monthConverted,
+                year: yearConverted,
                 jsDate,
-                isDateValid: !isNaN(jsDate as any) && true,
+                isDateValid: !isNaN(jsDate as any) || (isBlankDate && true),
             });
 
             setIsActive(false);
