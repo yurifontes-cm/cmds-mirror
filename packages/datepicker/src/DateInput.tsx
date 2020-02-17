@@ -7,7 +7,7 @@ interface DateInputProps {
     onChangeDate: ({year, month, day}: ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
     validateErrorMessage: string;
     label: string;
-    hideLabel: boolean;
+    hideLabel?: boolean;
     id: string;
     dateValue: string;
     disableDates?: DisableDateTypes;
