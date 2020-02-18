@@ -1,3 +1,6 @@
+#### 4.3.0 (18 Feb 2020)
+* Add: `titleContent` - a property for providing text based dom nodes to the title (wbr, em, span, strong)
+
 #### 4.2.0 (14 Feb 2020)
 * Add: Styling for text inside of `thumbnailSlot`.
 
