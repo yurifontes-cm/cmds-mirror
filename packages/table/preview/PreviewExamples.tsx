@@ -2875,102 +2875,244 @@ const selectableDataTable = () => (
     <SelectableTable tableData={selectableTableData} />
 );
 
-const favoriteTable = () => {
-    const [isSelected, setSelected] = useState(false);
+interface FavoriteTableProps {
 
-    return (
-        <React.Fragment>
-            <Spacing outsideSize="large">
-                <Banner>
-                    <p>Unfilled stars should be visible at all times</p>
-                </Banner>
-            </Spacing>
-            <Table appearance="data-table">
-                <thead>
-                    <tr>
-                        <Th width="24px"><span className="cmds-g-visuallyhidden">Favorite</span></Th>
-                        <Th textAlign="left" cellSpacing="none">Client</Th>
-                        <Th textAlign="left">Operating system</Th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <Tr
-                        onSelect={() => setSelected(!isSelected)}
-
-                        isSelectable={true}
-                        isSelectableVisible={true}
-                        selectableType="star"
-                        id="1"
-                        href="https://cmds.campmon.com"
-                    >
-                        <Td verticalAlign="middle">AOL</Td>
-                        <Td verticalAlign="middle">Windows 7</Td>
-                    </Tr>
-                    <Tr
-                        onSelect={() => setSelected(!isSelected)}
-
-                        isSelectable={true}
-                        isSelectableVisible={true}
-                        selectableType="star"
-                        id="2"
-                        href="https://cmds.campmon.com"
-                    >
-                        <Td verticalAlign="middle">Gmail</Td>
-                        <Td verticalAlign="middle">Windows 7</Td>
-                    </Tr>
-                    <Tr
-                        onSelect={() => setSelected(!isSelected)}
-
-                        isSelectable={true}
-                        isSelectableVisible={true}
-                        selectableType="star"
-                        id="3"
-                        href="https://cmds.campmon.com"
-                    >
-                        <Td verticalAlign="middle">Google Apps</Td>
-                        <Td verticalAlign="middle">Windows 7</Td>
-                    </Tr>
-                    <Tr
-                        onSelect={() => setSelected(!isSelected)}
-
-                        isSelectable={true}
-                        isSelectableVisible={true}
-                        selectableType="star"
-                        id="4"
-                        href="https://cmds.campmon.com"
-                    >
-                        <Td verticalAlign="middle">Office 365</Td>
-                        <Td verticalAlign="middle">Windows 7</Td>
-                    </Tr>
-                    <Tr
-                        onSelect={() => setSelected(!isSelected)}
-
-                        isSelectable={true}
-                        isSelectableVisible={true}
-                        selectableType="star"
-                        id="5"
-                        href="https://cmds.campmon.com"
-                    >
-                        <Td verticalAlign="middle">Outlook.com</Td>
-                        <Td verticalAlign="middle">Windows 7</Td>
-                    </Tr>
-                    <Tr
-                        onSelect={() => setSelected(!isSelected)}
-
-                        isSelectable={true}
-                        isSelectableVisible={true}
-                        selectableType="star"
-                        id="6"
-                        href="https://cmds.campmon.com"
-                    >
-                        <Td verticalAlign="middle">Yahoo</Td>
-                        <Td verticalAlign="middle">Windows 7</Td>
-                    </Tr>
-                </tbody>
-            </Table>
-        </React.Fragment>
-    )
 }
+
+interface FavoriteTableState {
+    favoritedRows: string[];
+}
+
+class FavoriteTable extends Component<FavoriteTableProps, FavoriteTableState> {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            favoritedRows: [],
+        };
+    }
+
+    onFavoriteChange = (rowId: string) => {
+        const {favoritedRows} = this.state;
+        const isFavorited = favoritedRows.includes(rowId);
+
+        this.setState({
+            favoritedRows: isFavorited
+                ? favoritedRows.filter(id => id !== rowId)
+                : [rowId, ...favoritedRows]
+        });
+    }
+
+    render() {
+        const {favoritedRows} = this.state;
+
+        return (
+            <React.Fragment>
+                <Spacing outsideSize="large">
+                    <Banner>
+                        <p>Unfilled stars should be visible at all times</p>
+                    </Banner>
+                </Spacing>
+                <Table appearance="data-table">
+                    <thead>
+                        <tr>
+                            <Th textAlign="left" cellSpacing="none">Client</Th>
+                            <Th textAlign="left">Operating system</Th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <Tr
+                            onSelect={() => console.log('clicked')}
+                            onFavorite={() => this.onFavoriteChange('1')}
+                            isFavorite={true}
+                            id="1"
+                            href="https://cmds.campmon.com"
+                        >
+                            <Td verticalAlign="middle">AOL</Td>
+                            <Td verticalAlign="middle">Windows 7</Td>
+                        </Tr>
+                        <Tr
+                            onSelect={() => console.log('clicked')}
+                            onFavorite={() => this.onFavoriteChange('2')}
+                            isFavorite={true}
+                            id="2"
+                            href="https://cmds.campmon.com"
+                        >
+                            <Td verticalAlign="middle">Gmail</Td>
+                            <Td verticalAlign="middle">Windows 7</Td>
+                        </Tr>
+                        <Tr
+                            onSelect={() => console.log('clicked')}
+                            onFavorite={() => this.onFavoriteChange('3')}
+                            isFavorite={true}
+                            id="3"
+                            href="https://cmds.campmon.com"
+                        >
+                            <Td verticalAlign="middle">Google Apps</Td>
+                            <Td verticalAlign="middle">Windows 7</Td>
+                        </Tr>
+                        <Tr
+                            onSelect={() => console.log('clicked')}
+                            onFavorite={() => this.onFavoriteChange('4')}
+                            isFavorite={true}
+                            id="4"
+                            href="https://cmds.campmon.com"
+                        >
+                            <Td verticalAlign="middle">Office 365</Td>
+                            <Td verticalAlign="middle">Windows 7</Td>
+                        </Tr>
+                        <Tr
+                            onSelect={() => console.log('clicked')}
+                            onFavorite={() => this.onFavoriteChange('5')}
+                            isFavorite={true}
+                            id="5"
+                            href="https://cmds.campmon.com"
+                        >
+                            <Td verticalAlign="middle">Outlook.com</Td>
+                            <Td verticalAlign="middle">Windows 7</Td>
+                        </Tr>
+                        <Tr
+                            onSelect={() => console.log('clicked')}
+                            onFavorite={() => this.onFavoriteChange('6')}
+                            isFavorite={true}
+                            id="6"
+                            href="https://cmds.campmon.com"
+                        >
+                            <Td verticalAlign="middle">Yahoo</Td>
+                            <Td verticalAlign="middle">Windows 7</Td>
+                        </Tr>
+                    </tbody>
+                </Table>
+            </React.Fragment>
+        );
+    }
+}
+
+const favoriteTable = () => (
+    <FavoriteTable />
+);
+
+class FavoriteSelectableTable extends Component<FavoriteTableProps, FavoriteTableState> {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            favoritedRows: [],
+        };
+    }
+
+    onFavoriteChange = (rowId: string) => {
+        const {favoritedRows} = this.state;
+        const isFavorited = favoritedRows.includes(rowId);
+
+        this.setState({
+            favoritedRows: isFavorited
+                ? favoritedRows.filter(id => id !== rowId)
+                : [rowId, ...favoritedRows]
+        });
+    }
+
+    render() {
+        const {favoritedRows} = this.state;
+
+        return (
+            <React.Fragment>
+                <Spacing outsideSize="large">
+                    <Banner>
+                        <p>Unfilled stars should be visible at all times</p>
+                    </Banner>
+                </Spacing>
+                <Table appearance="data-table">
+                    <thead>
+                        <tr>
+                            <Th width="0" cellSpacing="none"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                            <Th textAlign="left" cellSpacing="none">Client</Th>
+                            <Th textAlign="left">Operating system</Th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <Tr
+                            onSelect={() => console.log('clicked')}
+                            onFavorite={() => this.onFavoriteChange('1')}
+                            isFavorite={true}
+                            isSelectable={true}
+                            isSelectableVisible={true}
+                            id="1"
+                            href="https://cmds.campmon.com"
+                        >
+                            <Td verticalAlign="middle">AOL</Td>
+                            <Td verticalAlign="middle">Windows 7</Td>
+                        </Tr>
+                        <Tr
+                            onSelect={() => console.log('clicked')}
+                            onFavorite={() => this.onFavoriteChange('2')}
+                            isFavorite={true}
+                            isSelectable={true}
+                            isSelectableVisible={true}
+                            id="2"
+                            href="https://cmds.campmon.com"
+                        >
+                            <Td verticalAlign="middle">Gmail</Td>
+                            <Td verticalAlign="middle">Windows 7</Td>
+                        </Tr>
+                        <Tr
+                            onSelect={() => console.log('clicked')}
+                            onFavorite={() => this.onFavoriteChange('3')}
+                            isFavorite={true}
+                            isSelectable={true}
+                            isSelectableVisible={true}
+                            id="3"
+                            href="https://cmds.campmon.com"
+                        >
+                            <Td verticalAlign="middle">Google Apps</Td>
+                            <Td verticalAlign="middle">Windows 7</Td>
+                        </Tr>
+                        <Tr
+                            onSelect={() => console.log('clicked')}
+                            onFavorite={() => this.onFavoriteChange('4')}
+                            isFavorite={true}
+                            isSelectable={true}
+                            isSelectableVisible={true}
+                            id="4"
+                            href="https://cmds.campmon.com"
+                        >
+                            <Td verticalAlign="middle">Office 365</Td>
+                            <Td verticalAlign="middle">Windows 7</Td>
+                        </Tr>
+                        <Tr
+                            onSelect={() => console.log('clicked')}
+                            onFavorite={() => this.onFavoriteChange('5')}
+                            isFavorite={true}
+                            isSelectable={true}
+                            isSelectableVisible={true}
+                            id="5"
+                            href="https://cmds.campmon.com"
+                        >
+                            <Td verticalAlign="middle">Outlook.com</Td>
+                            <Td verticalAlign="middle">Windows 7</Td>
+                        </Tr>
+                        <Tr
+                            onSelect={() => console.log('clicked')}
+                            onFavorite={() => this.onFavoriteChange('6')}
+                            isFavorite={true}
+                            isSelectable={true}
+                            isSelectableVisible={true}
+                            id="6"
+                            href="https://cmds.campmon.com"
+                        >
+                            <Td verticalAlign="middle">Yahoo</Td>
+                            <Td verticalAlign="middle">Windows 7</Td>
+                        </Tr>
+                    </tbody>
+                </Table>
+            </React.Fragment>
+        );
+    }
+}
+
+const favoriteSelectableTable = () => (
+    <FavoriteSelectableTable />
+);
 
 const examples = [
     {
@@ -3095,9 +3237,14 @@ const examples = [
         component: selectableDataTableHidden,
     },
     {
-        name: 'Favorite stars',
-        category: 'Favorite stars',
+        name: 'Default',
+        category: 'Favorite',
         component: favoriteTable,
+    },
+    {
+        name: 'Favorite and isSelectable',
+        category: 'Favorite',
+        component: favoriteSelectableTable,
     },
 ];
 

@@ -527,4 +527,36 @@ describe('Table', () => {
         expect(wrapper.find('.cmds-tr.is-selectable.is-selectable--hidden').length).toEqual(1);
     });
 
+    it('should show favorite star and it should trigger onFavorite func', () => {
+        const testFn = jest.fn();
+        const wrapper = mount(
+            <Table id="selectable" appearance="data-table">
+                <thead>
+                    <tr>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                        <Th>Table heading</Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <Tr
+                        isFavorite={true}
+                        onFavorite={testFn}
+                        id="1"
+                    >
+                        <Td verticalAlign="middle">Down to the Sea</Td>
+                        <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                    </Tr>
+                </tbody>
+            </Table>
+        );
+
+        expect(wrapper.find('.cmds-tr__favorite-input').length).toEqual(1);
+        expect(wrapper.find('.cmds-tr__favorite-styled').length).toEqual(1);
+
+        wrapper.find('.cmds-tr__favorite-input').simulate('change', {});
+
+        expect(testFn).toHaveBeenCalled();
+    });
+
 });
