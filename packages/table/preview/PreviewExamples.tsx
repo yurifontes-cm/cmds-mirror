@@ -1,4 +1,4 @@
-import React, {Component, useState, SyntheticEvent} from 'react';
+import React, {Component, SyntheticEvent} from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Banner} from '@cmds/banner';
 import {Table, Tr, Th, Td} from '../src';
@@ -2875,15 +2875,11 @@ const selectableDataTable = () => (
     <SelectableTable tableData={selectableTableData} />
 );
 
-interface FavoriteTableProps {
-
-}
-
 interface FavoriteTableState {
     favoritedRows: string[];
 }
 
-class FavoriteTable extends Component<FavoriteTableProps, FavoriteTableState> {
+class FavoriteTable extends Component<{}, FavoriteTableState> {
     constructor(props) {
         super(props);
 
@@ -2992,7 +2988,7 @@ const favoriteTable = () => (
     <FavoriteTable />
 );
 
-class FavoriteSelectableTable extends Component<FavoriteTableProps, FavoriteTableState> {
+class FavoriteSelectableTable extends Component<{}, FavoriteTableState> {
     constructor(props) {
         super(props);
 
