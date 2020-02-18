@@ -10,6 +10,7 @@ import {CalendarTable} from './CalendarTable';
 import {CalendarHeader} from './CalendarHeader';
 import {DateInput} from './DateInput';
 import {CalendarNav} from './CalendarNav';
+import {setDate} from 'date-fns';
 
 interface DatepickerProps {
     /** Objects with year, month and day. */
@@ -277,7 +278,7 @@ const Datepicker = ({
     };
 
     // Triggers onClick in the input field
-    const handleInputBlur = (inputVal: string, event = null) => {
+    const handleInputBlur = (inputVal: string, event?: string | null) => {
         if (isClearActive) {
             setIsClearActive(false);
             return;
@@ -322,6 +323,10 @@ const Datepicker = ({
 
             const isBlankDate = dayConverted === '00' && monthConverted === '00' && yearConverted === '0' && true;
 
+            if (!isBlankDate) {
+                setDateValue(`${yearConverted}-${monthConverted}-${dayConverted}`);
+            }
+
             onDateChange({
                 id,
                 day: dayConverted,
@@ -331,7 +336,10 @@ const Datepicker = ({
                 isDateValid: !isNaN(jsDate as any) || (isBlankDate && true),
             });
 
+            setIsClearActive(false);
+            setInputFlag(false);
             setIsActive(false);
+            setIsError(false);
         }, 100);
     };
 
@@ -420,6 +428,7 @@ const Datepicker = ({
                 jsDate: '',
                 isDateValid: true,
             });
+
             setIsError(false);
             closeCal(true);
         } else {
@@ -506,11 +515,14 @@ const Datepicker = ({
     };
 
     const handleClearClick = () => {
-        setIsClearActive(true);
-        setInputFlag(true);
-        setIsError(false);
-        setDateValue('');
-        handleInputBlur('');
+        // Had to delay to async this last in the queue
+        setTimeout(() => {
+            setIsClearActive(true);
+            setInputFlag(true);
+            setIsError(false);
+            setDateValue('');
+            handleInputBlur('');
+        }, 100);
     };
 
     /**

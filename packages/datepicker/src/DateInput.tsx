@@ -15,7 +15,7 @@ interface DateInputProps {
     isError: boolean;
     setIsError: (error: boolean) => void;
     onFocus: () => void;
-    onBlur: (inputVal: string) => void;
+    onBlur: (inputVal: string, event?: string | null) => void;
     closeCal: () => void;
 }
 
@@ -140,7 +140,7 @@ export const DateInput = ({
         setInputVal(inputValue);
     };
 
-    const handleBlur = (event = null) => {
+    const handleBlur = (event?: string | null) => {
         const [year, month, day] = inputVal.replace(/\//g, '-').split('-');
 
         const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
