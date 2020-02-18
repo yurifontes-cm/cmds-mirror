@@ -80,6 +80,12 @@ $cmds-card-title-font-size: 20; // font size specific to card; is not from Envel
 }
 
 /**
+ * Whitelist for elements we are okay with being in the title display
+ */
+.cmds-card__title-display *:not(span):not(wbr):not(em):not(strong) {
+    display: none !important;
+}
+/**
  * Use flexbox to align icons vertically.
  */
 

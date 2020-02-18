@@ -34,6 +34,7 @@ interface CardProps {
     thumbnailSlot?: React.ReactNode | React.ReactNode[];
     thumbnailUrl?: string;
     title: string;
+    titleContent?: React.ReactNode | React.ReactNode[];
     titleIcon?: React.ReactNode | React.ReactNode[];
 }
 
@@ -129,6 +130,10 @@ class Card extends PureComponent<CardProps> {
          */
         title: PropTypes.string.isRequired,
         /**
+         * Title content allows us to pass elements into the title rendering. Allows (wbr, em, span, strong).
+         */
+        titleContent: PropTypes.string,
+        /**
          * An optional icon that appears inline before the component’s title.
          */
         titleIcon: PropTypes.node,
@@ -153,28 +158,27 @@ class Card extends PureComponent<CardProps> {
             thumbnailSlot,
             thumbnailUrl,
             title,
+            titleContent,
             titleIcon,
         } = this.props;
 
-        const hasThumbnailOrThumbnailUrl = thumbnailSlot || (thumbnailUrl !== undefined);
+        const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
 
         const hasActionsOrIcons = actions || icon;
 
-        const classList = classNames(
-            {
-                'cmds-card': true,
-                [`qa-card-${id}`]: true,
-                'is-active': isActive,
-                'is-selectable': isSelectable,
-                'is-selectable--visible': isSelectableVisible === true,
-                'is-selectable--hidden': isSelectableVisible === false,
-                'is-selected': isSelected,
-            }
-        );
+        const classList = classNames({
+            'cmds-card': true,
+            [`qa-card-${id}`]: true,
+            'is-active': isActive,
+            'is-selectable': isSelectable,
+            'is-selectable--visible': isSelectableVisible === true,
+            'is-selectable--hidden': isSelectableVisible === false,
+            'is-selected': isSelected,
+        });
 
         return (
             <div className={classList}>
-                {(isSelectable && onSelect) && (
+                {isSelectable && onSelect && (
                     <Choice
                         id={`card-choice-${id}`}
                         type="checkbox"
@@ -189,13 +193,10 @@ class Card extends PureComponent<CardProps> {
                 {hasThumbnailOrThumbnailUrl && (
                     <div
                         className={classNames({
-                        'cmds-card__thumbnail': true,
-                        'is-loading': isLoading,
-                    })}>
-                        <a
-                            className="cmds-card__thumbnail-link"
-                            href={href}
-                        >
+                            'cmds-card__thumbnail': true,
+                            'is-loading': isLoading,
+                        })}>
+                        <a className="cmds-card__thumbnail-link" href={href}>
                             {isLoading ? (
                                 <CardThumbnailIcon>
                                     <Spinner />
@@ -203,14 +204,9 @@ class Card extends PureComponent<CardProps> {
                             ) : (
                                 <React.Fragment>
                                     {thumbnailSlot ? (
-                                        <div className="cmds-card__thumbnail-slot">
-                                            {thumbnailSlot}
-                                        </div>
+                                        <div className="cmds-card__thumbnail-slot">{thumbnailSlot}</div>
                                     ) : (
-                                        <img
-                                            alt={`Thumbnail preview for ${title}`}
-                                            src={thumbnailUrl}
-                                        />
+                                        <img alt={`Thumbnail preview for ${title}`} src={thumbnailUrl} />
                                     )}
                                 </React.Fragment>
                             )}
@@ -219,44 +215,26 @@ class Card extends PureComponent<CardProps> {
                 )}
                 <div className="cmds-card__content">
                     <h2 className="cmds-card__title cmds-g-break-word">
-                        <a
-                            className="cmds-card__title-link cmds-g-line-clamp"
-                            href={href}
-                            title={`${title}`}
-                        >
+                        <a className="cmds-card__title-link cmds-g-line-clamp" href={href} title={`${title}`}>
                             {titleIcon && (
                                 <div className="cmds-card__title-icon">
-                                    <div className="cmds-card__title-icon-inner">
-                                        {titleIcon}
-                                    </div>
+                                    <div className="cmds-card__title-icon-inner">{titleIcon}</div>
                                 </div>
                             )}
-                            <span>{title}</span>
+                            <span className="cmds-card__title-display">{titleContent || title}</span>
                         </a>
                     </h2>
-                    {subtitle && (
-                        <div className="cmds-card__subtitle">{subtitle}</div>
-                    )}
-                    {children && (
-                        <div className="cmds-card__supporting-text">
-                            {children}
-                        </div>
-                    )}
+                    {subtitle && <div className="cmds-card__subtitle">{subtitle}</div>}
+                    {children && <div className="cmds-card__supporting-text">{children}</div>}
                 </div>
                 {hasActionsOrIcons && (
                     <div className="cmds-card__overflow-actions">
-                        {icon && (
-                            <div className="cmds-card__overflow-actions-trigger">
-                                {icon}
-                            </div>
-                        )}
-                        {(actions && actions.length >= 0) && (
-                            !isActionsHidden ? (
+                        {icon && <div className="cmds-card__overflow-actions-trigger">{icon}</div>}
+                        {actions &&
+                            actions.length >= 0 &&
+                            (!isActionsHidden ? (
                                 <div className="cmds-card__overflow-actions-menu">
-                                    <OverflowMenu
-                                        id={id}
-                                        position="bottom-left"
-                                    >
+                                    <OverflowMenu id={id} position="bottom-left">
                                         {actions.map((actionItem, index) => (
                                             <OverflowMenuItem
                                                 key={`${id}-menu-item-${index}`}
@@ -264,8 +242,7 @@ class Card extends PureComponent<CardProps> {
                                                 href={actionItem.href}
                                                 onClick={actionItem.onClick}
                                                 id={actionItem.id}
-                                                iconSlot={actionItem.iconSlot}
-                                            >
+                                                iconSlot={actionItem.iconSlot}>
                                                 {actionItem.name}
                                             </OverflowMenuItem>
                                         ))}
@@ -273,12 +250,11 @@ class Card extends PureComponent<CardProps> {
                                 </div>
                             ) : (
                                 <div className="cmds-card__actions-hidden"></div>
-                            )
-                        )}
+                            ))}
                     </div>
                 )}
             </div>
-        )
+        );
     }
 };
 
