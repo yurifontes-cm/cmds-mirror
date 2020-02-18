@@ -1,4 +1,5 @@
 import React, {useState, useEffect, useRef, Fragment} from 'react';
+import classNames from 'classnames';
 import {Button} from '@cmds/button';
 import {CloseIcon} from '@cmds/icon';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
@@ -13,18 +14,20 @@ import {CalendarNav} from './CalendarNav';
 interface DatepickerProps {
     /** Objects with year, month and day. */
     date: DateTypes;
+    /** Disable the dates before the date provided. */
+    disableDates?: DisableDateTypes;
+    /** Visually hides the label. */
+    hideLabel?: boolean;
     /** Add a blank date by default. It will ignore the date prop. */
     isDateBlank?: boolean;
     /** Add a clear icon in the input field. */
     isClearable?: boolean;
-    /** Provides a label for the component. To hide it, do not supply it. */
-    label?: string;
     /** A unique identifier for the component. */
     id: string;
+    /** Provides a label for the component. Hide with `hideLabel`. */
+    label: string;
     /** The message when the component gets invalid. */
     validateErrorMessage: string;
-    /** Disable the dates before the date provided. */
-    disableDates?: DisableDateTypes;
     /** Callback function to receive the date selected. */
     onDateChange: (dateObj: CallbackTypes) => void;
 }
@@ -148,6 +151,7 @@ const getCalDetails = (
 const Datepicker = ({
     date: rawDate,
     isDateBlank,
+    hideLabel,
     validateErrorMessage,
     label,
     id,
@@ -534,9 +538,15 @@ const Datepicker = ({
         updateCalHeight(currentCal.current.querySelector<HTMLTableElement>('.c-datepicker__calendar-table') as any);
     }, [cal]);
 
+    // classNames
+    const datepickerClassNames = classNames({
+        'c-datepicker': true,
+        'has-no-label': hideLabel,
+    });
+
     return (
         <ReactClickOutside id={`datepicker-${calId}`} callback={handleClickOutside}>
-            <div className="c-datepicker">
+            <div className={datepickerClassNames}>
                 <div className="c-datepicker__input-wrapper">
                     <DateInput
                         onChangeDate={onChangeDate}
@@ -545,6 +555,7 @@ const Datepicker = ({
                         validateErrorMessage={validateErrorMessage}
                         id={id}
                         label={label}
+                        hideLabel={hideLabel || false}
                         dateValue={dateValue}
                         closeCal={closeCal}
                         inputFlag={inputFlag}

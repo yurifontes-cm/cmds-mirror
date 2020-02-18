@@ -80,6 +80,12 @@ $cmds-card-title-font-size: 20; // font size specific to card; is not from Envel
 }
 
 /**
+ * Whitelist for elements we are okay with being in the title display
+ */
+.cmds-card__title-display *:not(span):not(wbr):not(em):not(strong) {
+    display: none !important;
+}
+/**
  * Use flexbox to align icons vertically.
  */
 
@@ -111,7 +117,15 @@ $cmds-card-title-font-size: 20; // font size specific to card; is not from Envel
     display: flex;
     height: rem(200);
     justify-content: center;
+    text-decoration: none;
     width: 100%;
+}
+
+.cmds-card__thumbnail-slot {
+    color: $cmds-g-color-grey-700;
+    display: flex;
+    font-size: rem($cmds-g-font-size--small);
+    align-self: center;
 }
 
 .cmds-card__thumbnail-link:focus {

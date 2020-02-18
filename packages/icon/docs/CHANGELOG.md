@@ -1,3 +1,7 @@
+#### 8.1.1 (17 Feb 2020)
+* Fix: Apply more defensive styling to `TickIcon`.
+* Fix: Remove unused CSS.
+
 #### 8.1.0 (13 Feb 2020)
 * Add: `isActive` property to `StarIcon`.
 

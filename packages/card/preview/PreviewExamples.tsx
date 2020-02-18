@@ -1093,9 +1093,7 @@ const DesignSpamTest = () => (
             subtitle="iOS 12"
             href="https://cmds.campmon.com"
             thumbnailSlot={
-                <div >
-                    Could not load results
-                </div>
+                <p>Could not load results</p>
             }
             icon={
                 <div>
@@ -1116,128 +1114,6 @@ const DesignSpamTest = () => (
                 </div>
             }
         />
-    </CardLayout>
-);
-
-const CardABTestIcon = () => (
-    <CardLayout>
-        <Card
-            id="first"
-            title="This is very much a Box in disguise with a dog thumbnail"
-            titleIcon={<ABTestIcon />}
-            subtitle="Last edited 21 Oct 2019"
-            actions={[
-                {
-                    id: "duplicate",
-                    name: "Duplicate",
-                    onClick: () => {
-                        console.log("you clicked edit draft");
-                    }
-                },
-                {
-                    id: "duplicate-campaign",
-                    name: "Duplicate again?",
-                    onClick: () => {
-                        console.log("you clicked duplicate campaign");
-                    }
-                },
-                {
-                    id: "delete-campaign",
-                    name: "Delete",
-                    onClick: () => {
-                        console.log("you clicked delete");
-                    },
-                    isDestructiveAction: true,
-                }
-            ]}
-            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
-            icon={
-                <div>
-                    <StarIcon color="#bcc3ce" />
-                </div>
-            }
-            href="https://cmds.campmon.com/"
-        >
-            Supporting text woop dee doo dddoooon’t sit down ’cause I’ve moved your chair
-        </Card>
-        <Card
-            id="second"
-            title="wonderful_world_1294_dfkgj_monkeys_monkeys_monkeys_again"
-            titleIcon={<ABTestIcon />}
-            subtitle="Last edited 21 Oct 2019"
-            actions={[
-                {
-                    id: "duplicate",
-                    name: "Duplicate",
-                    onClick: () => {
-                        console.log("you clicked edit draft");
-                    }
-                },
-                {
-                    id: "duplicate-campaign",
-                    name: "Duplicate again?",
-                    onClick: () => {
-                        console.log("you clicked duplicate campaign");
-                    }
-                },
-                {
-                    id: "delete-campaign",
-                    name: "Delete",
-                    onClick: () => {
-                        console.log("you clicked delete");
-                    },
-                    isDestructiveAction: true,
-                }
-            ]}
-            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
-            icon={
-                <div>
-                    <StarIcon color="#bcc3ce" />
-                </div>
-            }
-            href="https://cmds.campmon.com/"
-        >
-            Supporting text woop dee doo dddoooon’t sit down ’cause I’ve moved your chair
-        </Card>
-        <Card
-            id="third"
-            title="impotyimpotpoatstd_lsfgj_2984_numbers_impotyimpotpoatstd_lsfgj_2984_numbers"
-            titleIcon={<ABTestIcon />}
-            subtitle="Last edited 21 Oct 2019"
-            actions={[
-                {
-                    id: "duplicate",
-                    name: "Duplicate",
-                    onClick: () => {
-                        console.log("you clicked edit draft");
-                    }
-                },
-                {
-                    id: "duplicate-campaign",
-                    name: "Duplicate again?",
-                    onClick: () => {
-                        console.log("you clicked duplicate campaign");
-                    }
-                },
-                {
-                    id: "delete-campaign",
-                    name: "Delete",
-                    onClick: () => {
-                        console.log("you clicked delete");
-                    },
-                    isDestructiveAction: true,
-                }
-            ]}
-            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
-            icon={
-                <div>
-                    <StarIcon color="#bcc3ce" />
-                </div>
-            }
-            href="https://cmds.campmon.com/"
-        >
-            Supporting text woop dee doo dddoooon’t sit down ’cause I’ve moved your chair
-        </Card>
     </CardLayout>
 );
 
@@ -1331,11 +1207,6 @@ const examples = [
         name: 'Default',
         category: 'Design spam test',
         component: DesignSpamTest
-    },
-    {
-        name: 'Default',
-        category: 'Title icon',
-        component: CardABTestIcon
     }
 ];
 

@@ -26,6 +26,8 @@ class TickIcon extends PureComponent<Props> {
 
         const classList = classNames(
             {
+                'cmds-icon-wrapper': true,
+                'cmds-icon-wrapper--tick': true,
                 'is-active': isActive,
             }
         );

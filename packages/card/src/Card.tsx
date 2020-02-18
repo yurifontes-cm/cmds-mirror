@@ -117,7 +117,7 @@ class Card extends PureComponent<CardProps> {
          */
         subtitle: PropTypes.node,
         /**
-         * A thumbnail image for the component, e.g. as an `img` tag or a component importing an SVG. Will override `thumbnailUrl`.
+         * A thumbnail image or substitute message for the component, e.g. as an `img` tag, a component importing an SVG, or a message in a `p`. Will override `thumbnailUrl`.
          */
         thumbnailSlot: PropTypes.node,
         /**
@@ -202,7 +202,11 @@ class Card extends PureComponent<CardProps> {
                                 </CardThumbnailIcon>
                             ) : (
                                 <React.Fragment>
-                                    {thumbnailSlot ? thumbnailSlot : (
+                                    {thumbnailSlot ? (
+                                        <div className="cmds-card__thumbnail-slot">
+                                            {thumbnailSlot}
+                                        </div>
+                                    ) : (
                                         <img
                                             alt={`Thumbnail preview for ${title}`}
                                             src={thumbnailUrl}
@@ -216,7 +220,7 @@ class Card extends PureComponent<CardProps> {
                 <div className="cmds-card__content">
                     <h2 className="cmds-card__title cmds-g-break-word">
                         <a
-                            className="cmds-card__title-link"
+                            className="cmds-card__title-link cmds-g-line-clamp"
                             href={href}
                             title={`${title}`}
                         >
@@ -227,9 +231,7 @@ class Card extends PureComponent<CardProps> {
                                     </div>
                                 </div>
                             )}
-                            <div>
-                                <span className="cmds-g-line-clamp">{title}</span>
-                            </div>
+                            <span>{title}</span>
                         </a>
                     </h2>
                     {subtitle && (

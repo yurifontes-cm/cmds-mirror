@@ -616,7 +616,7 @@ exports[`Icon should render TickIcon 1`] = `
   size="16"
 >
   <span
-    className=""
+    className="cmds-icon-wrapper cmds-icon-wrapper--tick"
   >
     <Icon
       color="red"

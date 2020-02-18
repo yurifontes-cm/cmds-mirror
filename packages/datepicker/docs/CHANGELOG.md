@@ -1,3 +1,16 @@
+## 2.0.0 (2020-02-17)
+
+### 💅 Enhancement
+
+-   [#1034](https://git.campmon.com/CMDS/cmds/issues/1034) Add a new optional prop, `hideLabel`, to hide the label which is following the patter of `<Input>` ([@ryany](https://git.campmon.com/ryany))
+
+## 1.2.2 (2020-02-17)
+
+### 🐛 Bug fix
+
+-   [#1032](https://git.campmon.com/CMDS/cmds/issues/1032) Fix the incorrect clear button position when there is no label ([@ryany](https://git.campmon.com/ryany))
+-   [#1028](https://git.campmon.com/CMDS/cmds/issues/1028) Remove the spacing inside the clear icon ([@ryany](https://git.campmon.com/ryany))
+
 ## 1.2.1 (2020-02-13)
 
 ### 🐛 Bug fix
