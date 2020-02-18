@@ -107,10 +107,6 @@ class Tr extends PureComponent<TrProps> {
         onSelect: PropTypes.func,
     }
 
-    static defaultProps = {
-        selectableType: 'checkbox',
-    }
-
     render() {
         const {
             actions,
