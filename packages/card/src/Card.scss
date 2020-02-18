@@ -69,7 +69,7 @@ $cmds-card-title-font-size: 20; // font size specific to card; is not from Envel
     line-height: 1.4; // design has 28px line height
     margin-bottom: rem($cmds-g-space-tiny); // same margin as .cmds-title
     margin-top: 0;
-    // max-height: calc(1.4 * 2em);
+    max-height: calc(1.4 * 2em);
     overflow: hidden;
     position: relative;
 }
@@ -79,12 +79,6 @@ $cmds-card-title-font-size: 20; // font size specific to card; is not from Envel
     margin-right: rem($cmds-g-space-tiny);
 }
 
-/**
- * Whitelist for elements we are okay with being in the title display
- */
-.cmds-card__title-display *:not(span):not(wbr):not(em):not(strong) {
-    display: none !important;
-}
 /**
  * Use flexbox to align icons vertically.
  */
