@@ -53,7 +53,7 @@ export const DateInput = ({
         }
 
         if (key === 'Enter') {
-            handleBlur();
+            handleBlur('click');
             closeCal();
             return;
         }
@@ -140,7 +140,7 @@ export const DateInput = ({
         setInputVal(inputValue);
     };
 
-    const handleBlur = () => {
+    const handleBlur = (event = null) => {
         const [year, month, day] = inputVal.replace(/\//g, '-').split('-');
 
         const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
@@ -154,7 +154,7 @@ export const DateInput = ({
             const newDateValue = `${year}-${displayDate(parseInt(month))}-${displayDate(parseInt(day))}`;
 
             setInputVal(newDateValue);
-            onBlur(inputVal);
+            onBlur(inputVal, event);
         } catch (error) {
             if (inputVal !== '') {
                 setErrorMessage(validateErrorMessage);

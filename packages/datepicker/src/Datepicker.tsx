@@ -276,7 +276,8 @@ const Datepicker = ({
         return isNaN(parseInt(val)) ? 0 : parseInt(val);
     };
 
-    const handleInputBlur = (inputVal: string) => {
+    // Triggers onClick in the input field
+    const handleInputBlur = (inputVal: string, event = null) => {
         if (isClearActive) {
             setIsClearActive(false);
             return;
@@ -285,7 +286,12 @@ const Datepicker = ({
         setTimeout(() => {
             const [year, month, day] = inputVal.split('-');
 
-            if (showCal || isActive) return;
+            // Only return the callback when
+            if (showCal || isActive) {
+                if (event !== 'click') {
+                    return;
+                }
+            }
 
             const jsDate = new Date(`${parseInt(year)}-${parseInt(month)}-${parseInt(day)}`);
 
@@ -410,14 +416,16 @@ const Datepicker = ({
                 id,
                 day: '00',
                 month: '00',
-                year: '0000',
+                year: '0',
                 jsDate: '',
                 isDateValid: true,
             });
             setIsError(false);
             closeCal(true);
         } else {
-            onSelectDate({day, month, year}, true, inputChange)();
+            // Leave this link below as it may need later.
+            // Return the callbank when the date is constructed in the format of `yyy-mm-dd`
+            // onSelectDate({day, month, year}, true, inputChange)();
         }
     };
 
