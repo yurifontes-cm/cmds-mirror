@@ -1,6 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 
 $cmds-tr-favorite-icon-dimensions: 40;
+$cmds-td-height: 80;
 
 /**
  *  Table
@@ -117,7 +118,7 @@ $cmds-tr-favorite-icon-dimensions: 40;
     }
 
     .cmds-tr.is-selectable .cmds-td {
-        height: rem(80); // [2]
+        height: rem($cmds-td-height); // [2]
         padding-bottom: rem(13);
         padding-top: rem(13);
     }
@@ -251,10 +252,11 @@ $cmds-tr-favorite-icon-dimensions: 40;
      *
      * 1. Remove left padding in first cell regardless of table row selectability or not; the first cell should be
      *    flush with the left edge of the Table.
-     * 2. Custom padding on favoriteable non-selectable rows to ensure height consistency is maintained.
+     * 2. Custom padding and height on favoriteable non-selectable rows to ensure height consistency is maintained.
      * 3. Set specific height and `z-index` so input is clickable.
      * 4. Set specific height for wrapper for Chrome only (🐛 it kills two pixels from height when rendered).
      * 5. Position the star in the same place as the clickable input.
+     * 6. Removes vertical whitespace around the icon in an icon button.
      */
 
     .cmds-tr.is-favorite .cmds-td:first-child {
@@ -262,8 +264,9 @@ $cmds-tr-favorite-icon-dimensions: 40;
     }
 
     .cmds-tr.is-favorite .cmds-td { // [2]
-        padding-bottom: rem(20);
-        padding-top: rem(20);
+        height: rem($cmds-td-height);
+        padding-bottom: rem($cmds-g-space-small);
+        padding-top: rem($cmds-g-space-small);
     }
 
     .cmds-tr__favorite-wrapper {
@@ -299,6 +302,10 @@ $cmds-tr-favorite-icon-dimensions: 40;
         position: absolute;
         top: 0; // [5]
         width: rem($cmds-tr-favorite-icon-dimensions);
+    }
+
+    .cmds-tr__favorite-styled .cmds-icon {
+        display: block; // [6]
     }
 }
 

@@ -95,6 +95,8 @@ interface SelectableTableState {
     density: string;
     isSelectable: boolean;
     selectedTableRows: string[];
+    favoritedTableRows: string[];
+    [stateKey: string]: boolean | string | string[];
 }
 
 interface DataItem {
@@ -109,6 +111,10 @@ enum TableDensityKeys {
     compact = 'compact',
 }
 
+enum ToggleAttributesKeys {
+    isFavoriteEnabled = 'isFavoriteEnabled',
+}
+
 class SelectableTable extends Component<SelectableTableProps, SelectableTableState> {
     constructor(props) {
         super(props);
@@ -117,6 +123,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
             density: TableDensityKeys.comfortable,
             isSelectable: true,
             selectedTableRows: [],
+            favoritedTableRows: [],
         };
     }
 
@@ -128,6 +135,17 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
             selectedTableRows: isSelected
                 ? selectedTableRows.filter(id => id !== rowId)
                 : [rowId, ...selectedTableRows]
+        });
+    }
+
+    onFavoriteChange = (rowId: string) => {
+        const {favoritedTableRows} = this.state;
+        const isFavorited = favoritedTableRows.includes(rowId);
+
+        this.setState({
+            favoritedTableRows: isFavorited
+                ? favoritedTableRows.filter(id => id !== rowId)
+                : [rowId, ...favoritedTableRows]
         });
     }
 
@@ -167,10 +185,22 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
         });
     }
 
+    toggleChoice = (stateKey: string) => () => {
+        this.setState((currentState) => {
+            const currentValue = currentState[stateKey];
+
+            return {
+                [stateKey]: !currentValue,
+            }
+        });
+    }
+
     render() {
         const {
             density,
+            isFavoriteEnabled,
             isSelectable,
+            favoritedTableRows,
             selectedTableRows
         } = this.state;
         const actionButtonText = selectedTableRows.length >= 2 ? 'Deselect all rows' : 'Select all rows';
@@ -195,7 +225,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                 onChange={this.setChoice(TableDensityKeys.comfortable)}
                             />
                             <Choice
-                                disabled={isSelectable}
+                                disabled={isSelectable || isFavoriteEnabled}
                                 checked={density === TableDensityKeys.compact}
                                 type="radio"
                                 name="interactive-table"
@@ -216,9 +246,16 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                 <Toggle
                                     disabled={density === TableDensityKeys.compact}
                                     checked={isSelectable}
-                                    id="toggle"
+                                    id="toggle-selectable"
                                     label="Selectable rows"
                                     onChange={this.toggleSelectableRows}
+                                />
+                                <Toggle
+                                    disabled={density === TableDensityKeys.compact}
+                                    checked={isFavoriteEnabled}
+                                    id="toggle-favorite"
+                                    label="Favorite enabled"
+                                    onChange={this.toggleChoice(ToggleAttributesKeys.isFavoriteEnabled)}
                                 />
                             </div>
                             <Divider spacing="base" />
@@ -233,9 +270,14 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                     <thead>
                                         <tr>
                                             {isSelectable && (
-                                                <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                                                <Th
+                                                    cellSpacing={isFavoriteEnabled ? 'none' : null}
+                                                    width="0"
+                                                >
+                                                    <span className="cmds-g-visuallyhidden">Select</span>
+                                                </Th>
                                             )}
-                                            <Th textAlign="left" cellSpacing="none">Campaign</Th>
+                                            <Th textAlign="left" cellSpacing={isSelectable || isFavoriteEnabled ? 'none' : null}>Campaign</Th>
                                             <Th width="19%" textAlign="right">Last edited</Th>
                                             <Th width="72px">
                                                 <span className="cmds-g-visuallyhidden">Other actions</span>
@@ -245,6 +287,9 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
                                     <tbody>
                                         {dataTableData.map((item, i) => (
                                             <Tr
+                                                isFavoriteEnabled={isFavoriteEnabled}
+                                                onFavorite={() => this.onFavoriteChange(item.id)}
+                                                isFavorited={favoritedTableRows.includes(item.id)}
                                                 onSelect={() => this.onSelectChange(item.id)}
                                                 isSelectable={isSelectable}
                                                 isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}
@@ -448,6 +493,7 @@ class SelectableTable extends Component {
 
         this.state = {
             selectedTableRows: [],
+            favoritedTableRows: [],
         };
     }
 
@@ -462,8 +508,22 @@ class SelectableTable extends Component {
         });
     }
 
+    onFavoriteChange = (rowId: string) => {
+        const {favoritedTableRows} = this.state;
+        const isFavorited = favoritedTableRows.includes(rowId);
+
+        this.setState({
+            favoritedTableRows: isFavorited
+                ? favoritedTableRows.filter(id => id !== rowId)
+                : [rowId, ...favoritedTableRows]
+        });
+    }
+
     render() {
-        const {selectedTableRows} = this.state;
+        const {
+            selectedTableRows,
+            favoritedTableRows
+        } = this.state;
 
         return (
             <Table appearance="data-table">
@@ -480,6 +540,9 @@ class SelectableTable extends Component {
                 <tbody>
                     {selectableTableData.map((item, i) => (
                         <Tr
+                            isFavoriteEnabled={isFavoriteEnabled}
+                            onFavorite={() => this.onFavoriteChange(item.id)}
+                            isFavorited={favoritedTableRows.includes(item.id)}
                             onSelect={() => this.onSelectChange(item.id)}
                             isSelectable={true}
                             isSelectableVisible={selectedTableRows.length >= 1 ? true : undefined}

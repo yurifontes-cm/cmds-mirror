@@ -1,3 +1,7 @@
+#### 8.1.1 (19 Feb 2020)
+* Fix: Apply fixed height for cells in rows with `isFavoriteEnabled` turned on.
+* Fix: Remove whitespace around icon when used in a Button.
+
 #### 8.1.0 (19 Feb 2020)
 * Add: `isFavoriteEnabled` property to allow a row to be favorited.
 * Fix: Allow `cellSpacing="none"` to work in first child of `Th` component in data tables.
