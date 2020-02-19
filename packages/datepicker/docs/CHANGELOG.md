@@ -1,4 +1,10 @@
-## 2.0.1 (2020-02-18)
+## 2.1.0 (2020-02-20)
+
+### 💅 Enhancement
+
+-   [#1045](https://git.campmon.com/CMDS/cmds/issues/1045) Hide the clear button when the input field is empty ([@ryany](https://git.campmon.com/ryany))
+
+-   [#1036](https://git.campmon.com/CMDS/cmds/issues/1036) Change the color of the clear button ([@ryany](https://git.campmon.com/ryany))
 
 ### 🐛 Bug fix
 

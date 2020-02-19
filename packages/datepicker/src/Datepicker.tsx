@@ -598,7 +598,7 @@ const Datepicker = ({
                     {isClearable && dateValue !== '' && (
                         <div className="c-datepicker__clear">
                             <Button id="clear" isIconOnly={true} onClick={handleClearClick}>
-                                <CloseIcon size="small" />
+                                <CloseIcon color="#717A8A" size="small" />
                             </Button>
                         </div>
                     )}
