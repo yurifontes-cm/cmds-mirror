@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import React, {PureComponent} from 'react';
 import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Choice} from '@cmds/choice';
+import {StarIcon} from '@cmds/icon';
 
 interface RowActionsData {
     href?: string;
@@ -20,10 +21,13 @@ interface TrProps {
     id: string;
     isActive?: boolean;
     isActionsHidden?: boolean;
+    isFavoriteEnabled?: boolean;
+    isFavorited?: boolean;
     isSelectable?: boolean;
     isSelectableVisible?: boolean;
     isSelected?: boolean;
     label?: string;
+    onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
 }
 
@@ -75,6 +79,14 @@ class Tr extends PureComponent<TrProps> {
          */
         isActive: PropTypes.bool,
         /**
+         * Signals if the component has the ability to be favorited.
+         */
+        isFavoriteEnabled: PropTypes.bool,
+        /**
+         * Signals if the component favorite state (star) is on. `isFavoriteEnabled` should also be true.
+         */
+        isFavorited: PropTypes.bool,
+        /**
          * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover. `onSelect` must be applied. Will apply to `data-table` appearance only.
          */
         isSelectable: PropTypes.bool,
@@ -91,7 +103,11 @@ class Tr extends PureComponent<TrProps> {
          */
         label: PropTypes.string,
         /**
-         * Function to pass to the component. `isSelectable` should also be true.
+         * Function to pass to the component for `isFavoriteEnabled`, which should also be true.
+         */
+        onFavorite: PropTypes.func,
+        /**
+         * Function to pass to the component for `isSelectable`, which should also be true.
          */
         onSelect: PropTypes.func,
     }
@@ -102,12 +118,15 @@ class Tr extends PureComponent<TrProps> {
             children,
             href,
             isActionsHidden,
+            isFavoriteEnabled,
+            isFavorited,
             isSelectable,
             isSelectableVisible,
             isSelected,
             id,
             isActive,
             label,
+            onFavorite,
             onSelect,
             ...props
         } = this.props;
@@ -122,6 +141,7 @@ class Tr extends PureComponent<TrProps> {
                         'is-selectable--visible': isSelectableVisible,
                         'is-selectable--hidden': isSelectableVisible === false,
                         'is-selected': isSelected,
+                        'is-favorite': isFavoriteEnabled,
                     }
                 )}
             >
@@ -150,6 +170,7 @@ class Tr extends PureComponent<TrProps> {
 
                     const cellContent = tableCell.props.children;
                     const hasRowHref = href && index === 0;
+                    const isRowFavorite = isFavoriteEnabled && index === 0;
 
                     const classList = classNames(
                         {
@@ -161,20 +182,47 @@ class Tr extends PureComponent<TrProps> {
                         }
                     );
 
-                    if (hasRowHref) {
+                    if (isRowFavorite) {
                         return (
                             <td className={classList}>
-                                <a href={href}>{cellContent}</a>
+                                <div className="cmds-g-layout-vertical-center">
+                                    <div className="cmds-tr__favorite-wrapper">
+                                        <input
+                                            id={`tr-favorite-${id}`}
+                                            className="cmds-tr__favorite-input"
+                                            type="checkbox"
+                                            checked={isFavorited}
+                                            onChange={onFavorite}
+                                        />
+                                        <div className="cmds-tr__favorite-styled">
+                                            <StarIcon size="16" isActive={isFavorited} />
+                                        </div>
+                                        <label
+                                            className="cmds-g-visuallyhidden"
+                                            htmlFor={`tr-favorite-${id}`}
+                                        >
+                                            Favorite {label}
+                                        </label>
+                                    </div>
+                                    {hasRowHref ? (
+                                        <a href={href}>{cellContent}</a>
+                                    ) : (
+                                        cellContent
+                                    )}
+                                </div>
                             </td>
                         )
                     }
 
                     return (
                         <td className={classList}>
-                            {cellContent}
+                            {hasRowHref ? (
+                                <a href={href}>{cellContent}</a>
+                            ) : (
+                                cellContent
+                            )}
                         </td>
                     )
-
                 })}
                 {actions && (
                     <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle">

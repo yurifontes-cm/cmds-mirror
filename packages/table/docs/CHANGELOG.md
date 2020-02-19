@@ -1,13 +1,17 @@
-#### 8.0.4 (30 Jan 2019)
-Fix: Edge 18 issue with checkbox vertical alignment pushing to bottom.
+#### 8.1.0 (19 Feb 2020)
+* Add: `isFavoriteEnabled` property to allow a row to be favorited.
+* Fix: Allow `cellSpacing="none"` to work in first child of `Th` component in data tables.
 
-#### 8.0.0 (22 Jan 2019)
+#### 8.0.4 (30 Jan 2020)
+* Fix: Edge 18 issue with checkbox vertical alignment pushing to bottom.
+
+#### 8.0.0 (22 Jan 2020)
 * Change: Tables using the data appearance now have a fixed height on their table row of 80px, this acts as a minimum height. Update and fix to the centering of the checkbox when height is variable.
 
-#### 7.8.0 (17 Jan 2019)
+#### 7.8.0 (17 Jan 2020)
 * Add: Type for onSelect to allow for Chrome focus workaround
 
-#### 7.7.4 (8 Jan 2019)
+#### 7.7.4 (8 Jan 2020)
 * Fix: Remove state from component to fix bug with persisting selected state. State to be entirely controlled by the parent app instead.
 
 #### 7.7.3 (31 Dec 2019)
