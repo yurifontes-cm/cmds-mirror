@@ -29,7 +29,53 @@ const SingleRangedCalendar = () => {
 
     return (
         <div>
-            <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
+                nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
+                Laborum, mollitia reiciendis.
+            </p>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
+                nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
+                Laborum, mollitia reiciendis.
+            </p>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
+                nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
+                Laborum, mollitia reiciendis.
+            </p>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
+                nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
+                Laborum, mollitia reiciendis.
+            </p>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
+                nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
+                Laborum, mollitia reiciendis.
+            </p>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
+                nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
+                Laborum, mollitia reiciendis.
+            </p>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
+                nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
+                Laborum, mollitia reiciendis.
+            </p>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
+                nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
+                Laborum, mollitia reiciendis.
+            </p>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
+                nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
+                Laborum, mollitia reiciendis.
+            </p>
+
+            <div className="cmds-g-layout-grouping" style={{alignItems: 'start', margin: '30px 0'}}>
                 <Datepicker
                     date={{year: '2018', month: '11', day: '5'}} // date prop must be provided so give today's date at least
                     isDateBlank={true}
@@ -47,7 +93,7 @@ const SingleRangedCalendar = () => {
                 />
             </div>
 
-            {/* <p>
+            <p>
                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
                 nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
                 Laborum, mollitia reiciendis.
@@ -596,7 +642,7 @@ const SingleRangedCalendar = () => {
                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
                 nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
                 Laborum, mollitia reiciendis.
-            </p> */}
+            </p>
         </div>
     );
 };

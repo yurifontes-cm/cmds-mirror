@@ -1,3 +1,13 @@
+## 2.0.1 (2020-02-18)
+
+### 🐛 Bug fix
+
+-   [#1043](https://git.campmon.com/CMDS/cmds/issues/1043) Fix the entire screen scrolling when interacting with keyboard arrow keys inside the calendar ([@ryany](https://git.campmon.com/ryany))
+
+-   [#1036](https://git.campmon.com/CMDS/cmds/issues/1036) Fix issues with the clear button in the input field ([@ryany](https://git.campmon.com/ryany))
+
+-   [#1036](https://git.campmon.com/CMDS/cmds/issues/1036) Return the callbank when entering the value with keyboard ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.0.0 (2020-02-17)
 
 ### 💅 Enhancement

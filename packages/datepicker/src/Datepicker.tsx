@@ -269,8 +269,11 @@ const Datepicker = ({
         setShowCal(true);
         setIsActive(true);
 
-        // NOTE: we cannot control the html so doing this way for now
-        document.querySelector<HTMLDivElement>('html')!.setAttribute('style', 'overflow: hidden');
+        // setTimeout needed to set the overflow: hidden later than other events
+        setTimeout(() => {
+            // NOTE: we cannot control the html so doing this way for now
+            document.querySelector<HTMLDivElement>('html')!.setAttribute('style', 'overflow: hidden');
+        }, 0);
     };
 
     const _checkNaN = (val: string) => {
