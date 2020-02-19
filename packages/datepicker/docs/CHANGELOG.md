@@ -2,7 +2,7 @@
 
 ### 🐛 Bug fix
 
--   [#1043](https://git.campmon.com/CMDS/cmds/issues/1043) Fix the entire screen scrolling when interacting with keyboard arrow keys inside the calendar ([@ryany](https://git.campmon.com/ryany))
+-   [#1043](https://git.campmon.com/CMDS/cmds/issues/1043) Fix the issue with the entire screen scrolling when interacting with keyboard arrow keys inside the calendar ([@ryany](https://git.campmon.com/ryany))
 
 -   [#1036](https://git.campmon.com/CMDS/cmds/issues/1036) Fix issues with the clear button in the input field ([@ryany](https://git.campmon.com/ryany))
 
