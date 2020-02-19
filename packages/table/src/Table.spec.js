@@ -540,7 +540,7 @@ describe('Table', () => {
                 </thead>
                 <tbody>
                     <Tr
-                        isFavorite={true}
+                        isFavoriteEnabled={true}
                         onFavorite={testFn}
                         id="1"
                     >

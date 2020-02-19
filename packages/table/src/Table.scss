@@ -289,21 +289,6 @@ $cmds-tr-favorite-icon-dimensions: 40;
         background-color: rgba($cmds-g-color-blue-500, 0.16);
     }
 
-    .cmds-tr__favorite-styled-star,
-    .cmds-tr__favorite-styled-star-active {
-        position: absolute;
-    }
-
-    .cmds-tr__favorite-styled-star,
-    .cmds-tr__favorite-input:checked + .cmds-tr__favorite-styled .cmds-tr__favorite-styled-star-active {
-        opacity: 1;
-    }
-
-    .cmds-tr__favorite-styled-star-active,
-    .cmds-tr__favorite-input:checked + .cmds-tr__favorite-styled .cmds-tr__favorite-styled-star {
-        opacity: 0;
-    }
-
     .cmds-tr__favorite-styled {
         align-items: center;
         border-radius: rem($cmds-g-border-radius-small);

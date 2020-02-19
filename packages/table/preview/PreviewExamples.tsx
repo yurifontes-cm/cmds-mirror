@@ -2890,10 +2890,10 @@ class FavoriteTable extends Component<{}, FavoriteTableState> {
 
     onFavoriteChange = (rowId: string) => {
         const {favoritedRows} = this.state;
-        const isFavorited = favoritedRows.includes(rowId);
+        const isRowFavorited = favoritedRows.includes(rowId);
 
         this.setState({
-            favoritedRows: isFavorited
+            favoritedRows: isRowFavorited
                 ? favoritedRows.filter(id => id !== rowId)
                 : [rowId, ...favoritedRows]
         });
@@ -2920,7 +2920,8 @@ class FavoriteTable extends Component<{}, FavoriteTableState> {
                         <Tr
                             onSelect={() => console.log('clicked')}
                             onFavorite={() => this.onFavoriteChange('1')}
-                            isFavorite={true}
+                            isFavoriteEnabled={true}
+                            isFavorited={favoritedRows.includes('1')}
                             id="1"
                             href="https://cmds.campmon.com"
                         >
@@ -2930,7 +2931,8 @@ class FavoriteTable extends Component<{}, FavoriteTableState> {
                         <Tr
                             onSelect={() => console.log('clicked')}
                             onFavorite={() => this.onFavoriteChange('2')}
-                            isFavorite={true}
+                            isFavoriteEnabled={true}
+                            isFavorited={favoritedRows.includes('2')}
                             id="2"
                             href="https://cmds.campmon.com"
                         >
@@ -2940,7 +2942,8 @@ class FavoriteTable extends Component<{}, FavoriteTableState> {
                         <Tr
                             onSelect={() => console.log('clicked')}
                             onFavorite={() => this.onFavoriteChange('3')}
-                            isFavorite={true}
+                            isFavoriteEnabled={true}
+                            isFavorited={favoritedRows.includes('3')}
                             id="3"
                             href="https://cmds.campmon.com"
                         >
@@ -2950,7 +2953,8 @@ class FavoriteTable extends Component<{}, FavoriteTableState> {
                         <Tr
                             onSelect={() => console.log('clicked')}
                             onFavorite={() => this.onFavoriteChange('4')}
-                            isFavorite={true}
+                            isFavoriteEnabled={true}
+                            isFavorited={favoritedRows.includes('4')}
                             id="4"
                             href="https://cmds.campmon.com"
                         >
@@ -2960,7 +2964,8 @@ class FavoriteTable extends Component<{}, FavoriteTableState> {
                         <Tr
                             onSelect={() => console.log('clicked')}
                             onFavorite={() => this.onFavoriteChange('5')}
-                            isFavorite={true}
+                            isFavoriteEnabled={true}
+                            isFavorited={favoritedRows.includes('5')}
                             id="5"
                             href="https://cmds.campmon.com"
                         >
@@ -2970,7 +2975,8 @@ class FavoriteTable extends Component<{}, FavoriteTableState> {
                         <Tr
                             onSelect={() => console.log('clicked')}
                             onFavorite={() => this.onFavoriteChange('6')}
-                            isFavorite={true}
+                            isFavoriteEnabled={true}
+                            isFavorited={favoritedRows.includes('6')}
                             id="6"
                             href="https://cmds.campmon.com"
                         >
@@ -2999,10 +3005,10 @@ class FavoriteSelectableTable extends Component<{}, FavoriteTableState> {
 
     onFavoriteChange = (rowId: string) => {
         const {favoritedRows} = this.state;
-        const isFavorited = favoritedRows.includes(rowId);
+        const isRowFavorited = favoritedRows.includes(rowId);
 
         this.setState({
-            favoritedRows: isFavorited
+            favoritedRows: isRowFavorited
                 ? favoritedRows.filter(id => id !== rowId)
                 : [rowId, ...favoritedRows]
         });
@@ -3030,7 +3036,8 @@ class FavoriteSelectableTable extends Component<{}, FavoriteTableState> {
                         <Tr
                             onSelect={() => console.log('clicked')}
                             onFavorite={() => this.onFavoriteChange('1')}
-                            isFavorite={true}
+                            isFavoriteEnabled={true}
+                            isFavorited={favoritedRows.includes('1')}
                             isSelectable={true}
                             isSelectableVisible={true}
                             id="1"
@@ -3042,7 +3049,8 @@ class FavoriteSelectableTable extends Component<{}, FavoriteTableState> {
                         <Tr
                             onSelect={() => console.log('clicked')}
                             onFavorite={() => this.onFavoriteChange('2')}
-                            isFavorite={true}
+                            isFavoriteEnabled={true}
+                            isFavorited={favoritedRows.includes('2')}
                             isSelectable={true}
                             isSelectableVisible={true}
                             id="2"
@@ -3054,7 +3062,8 @@ class FavoriteSelectableTable extends Component<{}, FavoriteTableState> {
                         <Tr
                             onSelect={() => console.log('clicked')}
                             onFavorite={() => this.onFavoriteChange('3')}
-                            isFavorite={true}
+                            isFavoriteEnabled={true}
+                            isFavorited={favoritedRows.includes('3')}
                             isSelectable={true}
                             isSelectableVisible={true}
                             id="3"
@@ -3066,7 +3075,8 @@ class FavoriteSelectableTable extends Component<{}, FavoriteTableState> {
                         <Tr
                             onSelect={() => console.log('clicked')}
                             onFavorite={() => this.onFavoriteChange('4')}
-                            isFavorite={true}
+                            isFavoriteEnabled={true}
+                            isFavorited={favoritedRows.includes('4')}
                             isSelectable={true}
                             isSelectableVisible={true}
                             id="4"
@@ -3078,7 +3088,8 @@ class FavoriteSelectableTable extends Component<{}, FavoriteTableState> {
                         <Tr
                             onSelect={() => console.log('clicked')}
                             onFavorite={() => this.onFavoriteChange('5')}
-                            isFavorite={true}
+                            isFavoriteEnabled={true}
+                            isFavorited={favoritedRows.includes('5')}
                             isSelectable={true}
                             isSelectableVisible={true}
                             id="5"
@@ -3090,7 +3101,8 @@ class FavoriteSelectableTable extends Component<{}, FavoriteTableState> {
                         <Tr
                             onSelect={() => console.log('clicked')}
                             onFavorite={() => this.onFavoriteChange('6')}
-                            isFavorite={true}
+                            isFavoriteEnabled={true}
+                            isFavorited={favoritedRows.includes('6')}
                             isSelectable={true}
                             isSelectableVisible={true}
                             id="6"

@@ -21,7 +21,8 @@ interface TrProps {
     id: string;
     isActive?: boolean;
     isActionsHidden?: boolean;
-    isFavorite?: boolean;
+    isFavoriteEnabled?: boolean;
+    isFavorited?: boolean;
     isSelectable?: boolean;
     isSelectableVisible?: boolean;
     isSelected?: boolean;
@@ -80,7 +81,11 @@ class Tr extends PureComponent<TrProps> {
         /**
          * Signals if the component has the ability to be favorited.
          */
-        isFavorite: PropTypes.bool,
+        isFavoriteEnabled: PropTypes.bool,
+        /**
+         * Signals if the component favorite state (star) is on. `isFavoriteEnabled` should also be true.
+         */
+        isFavorited: PropTypes.bool,
         /**
          * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover. `onSelect` must be applied. Will apply to `data-table` appearance only.
          */
@@ -98,7 +103,7 @@ class Tr extends PureComponent<TrProps> {
          */
         label: PropTypes.string,
         /**
-         * Function to pass to the component for `isFavorite`, which should also be true.
+         * Function to pass to the component for `isFavoriteEnabled`, which should also be true.
          */
         onFavorite: PropTypes.func,
         /**
@@ -113,7 +118,8 @@ class Tr extends PureComponent<TrProps> {
             children,
             href,
             isActionsHidden,
-            isFavorite,
+            isFavoriteEnabled,
+            isFavorited,
             isSelectable,
             isSelectableVisible,
             isSelected,
@@ -135,7 +141,7 @@ class Tr extends PureComponent<TrProps> {
                         'is-selectable--visible': isSelectableVisible,
                         'is-selectable--hidden': isSelectableVisible === false,
                         'is-selected': isSelected,
-                        'is-favorite': isFavorite,
+                        'is-favorite': isFavoriteEnabled,
                     }
                 )}
             >
@@ -164,7 +170,7 @@ class Tr extends PureComponent<TrProps> {
 
                     const cellContent = tableCell.props.children;
                     const hasRowHref = href && index === 0;
-                    const isRowFavorite = isFavorite && index === 0;
+                    const isRowFavorite = isFavoriteEnabled && index === 0;
 
                     const classList = classNames(
                         {
@@ -185,16 +191,11 @@ class Tr extends PureComponent<TrProps> {
                                             id={`tr-favorite-${id}`}
                                             className="cmds-tr__favorite-input"
                                             type="checkbox"
-                                            checked={isSelected}
+                                            checked={isFavorited}
                                             onChange={onFavorite}
                                         />
                                         <div className="cmds-tr__favorite-styled">
-                                            <div className="cmds-tr__favorite-styled-star">
-                                                <StarIcon size="16" />
-                                            </div>
-                                            <div className="cmds-tr__favorite-styled-star-active">
-                                                <StarIcon size="16" isActive={true} />
-                                            </div>
+                                            <StarIcon size="16" isActive={isFavorited} />
                                         </div>
                                         <label
                                             className="cmds-g-visuallyhidden"
