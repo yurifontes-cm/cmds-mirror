@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 
 const CategoryHeading = ({children, ariaControls, activeKey, onClick}) => (
-    <h4>
+    <h4 className="c-category-heading">
         <button
             aria-controls={ariaControls}
             aria-expanded={activeKey}

@@ -175,8 +175,9 @@ dd + dt {
     margin-bottom: 2rem;
 }
 
+
 .c-sidebar__category-button-caret {
-    color: rgb(93, 93, 101);
+    color: $cmds-g-color-almost-black;
     display: inline-block;
     height: 0.5rem;
     margin-bottom: 0.15rem;
@@ -191,7 +192,7 @@ dd + dt {
 }
 
 .c-sidebar__link {
-    color: rgb(66, 94, 120);
+    color: $cmds-g-color-almost-black;
     display: block;
     font-size: 0.9rem;
     margin-left: 0.5rem;
@@ -206,6 +207,11 @@ dd + dt {
 
 .c-sidebar__category-list {
     margin-top: 0.5rem;
+    
+}
+
+.c-category-heading {
+    color: $cmds-g-color-almost-black;
 }
 
 @supports (display: grid) {
@@ -263,6 +269,7 @@ dd + dt {
  */
 
 .doc-h1 {
+    color: $cmds-g-color-almost-black;
     font-size: 5rem;
     line-height: 1.05;
     font-weight: 700;

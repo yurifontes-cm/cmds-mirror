@@ -3,6 +3,7 @@ import 'es7-object-polyfill';
 import {HashRouter as Router, Route} from 'react-router-dom';
 import {docs} from './docs';
 
+import {ScrollToTop} from '~components/ScrollToTop';
 import {Sidebar} from '~components/Sidebar';
 import {ContentErrorBoundary} from '~components/ContentErrorBoundary';
 
@@ -30,6 +31,7 @@ import {Content} from '~examples/Content';
 
 // overview
 import {HomeContent} from '~overview/HomeContent';
+import {Walkthrough} from '~overview/Walkthrough';
 import {GettingStarted} from '~overview/GettingStarted';
 import {BrowseComponents, BrowseExplorer} from '~overview/BrowseComponents';
 import {ComponentStatus} from '~overview/ComponentStatus';
@@ -86,6 +88,7 @@ const ContentRoute = ({routeProps, docComponent}) => {
 
 const App = () => (
     <Router>
+        <ScrollToTop />
         <div className="l-docs-app c-docs-app">
             <Sidebar docs={docs} componentCategories={componentsByCategory} />
 
@@ -94,6 +97,7 @@ const App = () => (
             <Route exact={true} path="/" render={() => <HomeContent />} />
             <Route exact={true} path="/getting-started" render={() => <GettingStarted />} />
             <Route exact={true} path="/status" render={() => <ComponentStatus />} />
+            <Route exact={true} path="/walkthrough/:type?/:environment?" render={(routeProps) => <Walkthrough routeProps={routeProps} />} />
             {/** End: Overview routes */}
 
             {/** Foundation routes  */}
