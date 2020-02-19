@@ -290,9 +290,9 @@ const Datepicker = ({
         setTimeout(() => {
             const [year, month, day] = inputVal.split('-');
 
-            // Only return the callback when
+            // Only return the callback when calendar isn't open except if the event is either click or blur from the input field
             if (showCal || isActive) {
-                if (event !== 'click') {
+                if (event !== 'click' && event !== 'blur') {
                     return;
                 }
             }
@@ -345,6 +345,9 @@ const Datepicker = ({
             setInputFlag(false);
             setIsActive(false);
             setIsError(false);
+
+            // For blur event, we need to force to close the calendar
+            if (event === 'blur') closeCal(true);
         }, 100);
     };
 
@@ -526,7 +529,7 @@ const Datepicker = ({
             setInputFlag(true);
             setIsError(false);
             setDateValue('');
-            handleInputBlur('');
+            handleInputBlur('', 'blur');
         }, 100);
     };
 
