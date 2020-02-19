@@ -384,7 +384,8 @@ const IconExamples = () => (
             defaultProps={
                 {
                     size: 'base',
-                    iconName: 'InfoIcon'
+                    iconName: 'InfoIcon',
+                    isActive: true,
                 }
             }
             attributesData={
