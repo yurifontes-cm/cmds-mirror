@@ -1,4 +1,4 @@
-#### 8.1.0 (18 Feb 2020)
+#### 8.1.0 (19 Feb 2020)
 * Add: `isFavorite` property to allow a row to be favorited.
 * Fix: Allow `cellSpacing="none"` to work in first child of `Th` component in data tables.
 
