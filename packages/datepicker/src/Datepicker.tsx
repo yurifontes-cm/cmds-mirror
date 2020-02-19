@@ -328,6 +328,8 @@ const Datepicker = ({
 
             if (!isBlankDate) {
                 setDateValue(`${yearConverted}-${monthConverted}-${dayConverted}`);
+            } else {
+                setDateValue('');
             }
 
             onDateChange({
@@ -593,7 +595,7 @@ const Datepicker = ({
                         setIsError={setIsError}
                         disableDates={disableDates}
                     />
-                    {isClearable && (
+                    {isClearable && dateValue !== '' && (
                         <div className="c-datepicker__clear">
                             <Button id="clear" isIconOnly={true} onClick={handleClearClick}>
                                 <CloseIcon size="small" />
