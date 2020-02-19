@@ -5,8 +5,8 @@ import {Spacing} from '@cmds/spacing';
 import './walkthrough-navigation.scss';
 
 interface WalkthroughNavigationProps {
-    to: string;
-    toTitle: string;
+    to?: string;
+    toTitle?: string;
     from?: string;
     fromTitle?: string;
 }

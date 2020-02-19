@@ -6,6 +6,7 @@ import yarnruncreateAppType from './yarnruncreate-apptype.png';
 import yarnruncreateContext from './yarnruncreate-context.png';
 import yarnruncreateFeedback from './yarnruncreate-feedback.png';
 import yarnruncreateName from './yarnruncreate-name.png';
+import createdapp from './created-app.png';
 import {Codeblock} from '@cmds/codeblock';
 
 const CreateMonolithApp = () => {
@@ -94,13 +95,17 @@ const CreateMonolithApp = () => {
                 project in the browser.
             </p>
 
+            <Spacing bottomSize="medium">
+                <img className="c-walkthrough-image" src={createdapp} alt="Created react app" />
+            </Spacing>
+
             <p>
                 Find the code related to the project based on the file outputs you saw, make a change, and watch for the
                 change in the browser.
             </p>
 
             <Spacing topSize="large" bottomSize="small">
-                <h3>Step 3: Including it in your page</h3>
+                <h3>Step 3: Including files in your page</h3>
             </Spacing>
 
             <p>

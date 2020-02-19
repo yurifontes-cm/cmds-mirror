@@ -161,7 +161,7 @@ class SidebarApp extends React.Component {
                                         activeClassName="is-active"
                                         style={{marginLeft: '0px'}}
                                         className="c-sidebar__link"
-                                        to="/getting-started">
+                                        to="/walkthrough/getting-started">
                                         Getting started
                                     </NavLink>
                                 </li>
