@@ -5,6 +5,7 @@ import {OverflowMenu, OverflowMenuItem} from '@cmds/overflow-menu';
 import {Spinner} from '@cmds/spinner';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
 import {Choice} from '@cmds/choice';
+import {StarIcon} from '@cmds/icon';
 import './Card.scss';
 
 interface CardActionsData {
@@ -20,15 +21,17 @@ interface CardProps {
     actions?: CardActionsData[];
     children?: React.ReactNode | React.ReactNode[];
     href: string;
-    icon?: React.ReactNode | React.ReactNode[];
     id: string;
     isActive?: boolean;
     isActionsHidden?: boolean;
+    isFavoriteEnabled?: boolean;
+    isFavorited?: boolean;
     isLoading?: boolean;
     isSelectable?: boolean;
     isSelectableVisible?: boolean;
     isSelected?: boolean;
     label?: string;
+    onFavorite?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     onSelect?: (event?: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;
     subtitle?: React.ReactNode | React.ReactNode[];
     thumbnailSlot?: React.ReactNode | React.ReactNode[];
@@ -74,10 +77,6 @@ class Card extends PureComponent<CardProps> {
          */
         href: PropTypes.string.isRequired,
         /**
-         * Allows you to add an icon to the bottom left of the component.
-         */
-        icon: PropTypes.node,
-        /**
          * A unique identifier for the component.
          */
         id: PropTypes.string,
@@ -94,6 +93,14 @@ class Card extends PureComponent<CardProps> {
          */
         isActionsHidden: PropTypes.bool,
         /**
+         * Signals if the component has the ability to be favorited.
+         */
+        isFavoriteEnabled: PropTypes.bool,
+        /**
+         * Signals if the component favorite state (star) is on. `isFavoriteEnabled` should also be true.
+         */
+        isFavorited: PropTypes.bool,
+        /**
          * Signals if the component has the ability to be selected. Selectable checkboxes will appear on hover. `onSelect` must be applied.
          */
         isSelectable: PropTypes.bool,
@@ -109,6 +116,10 @@ class Card extends PureComponent<CardProps> {
          * Descriptive label for the component. `isSelectable` should also be true.
          */
         label: PropTypes.string,
+        /**
+         * Function to pass to the component for `isFavoriteEnabled`, which should also be true.
+         */
+        onFavorite: PropTypes.func,
         /**
          * Function to pass to the component. `isSelectable` should also be true.
          */
@@ -144,15 +155,17 @@ class Card extends PureComponent<CardProps> {
             actions,
             children,
             href,
-            icon,
             id,
             isActionsHidden,
             isActive,
+            isFavoriteEnabled,
+            isFavorited,
             isLoading,
             isSelected,
             isSelectable,
             isSelectableVisible,
             label,
+            onFavorite,
             onSelect,
             subtitle,
             thumbnailSlot,
@@ -164,7 +177,7 @@ class Card extends PureComponent<CardProps> {
 
         const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
 
-        const hasActionsOrIcons = actions || icon;
+        const hasActionsOrFavorite = actions || isFavoriteEnabled;
 
         const classList = classNames({
             'cmds-card': true,
@@ -227,9 +240,28 @@ class Card extends PureComponent<CardProps> {
                     {subtitle && <div className="cmds-card__subtitle">{subtitle}</div>}
                     {children && <div className="cmds-card__supporting-text">{children}</div>}
                 </div>
-                {hasActionsOrIcons && (
+                {hasActionsOrFavorite && (
                     <div className="cmds-card__overflow-actions">
-                        {icon && <div className="cmds-card__overflow-actions-trigger">{icon}</div>}
+                        {isFavoriteEnabled && (
+                            <div className="cmds-card__favorite-wrapper">
+                                <input
+                                    id={`card-favorite-${id}`}
+                                    className="cmds-card__favorite-input"
+                                    type="checkbox"
+                                    checked={isFavorited}
+                                    onChange={onFavorite}
+                                />
+                                <div className="cmds-card__favorite-styled">
+                                    <StarIcon size="16" isActive={isFavorited} />
+                                </div>
+                                <label
+                                    className="cmds-g-visuallyhidden"
+                                    htmlFor={`card-favorite-${id}`}
+                                >
+                                    Favorite {label}
+                                </label>
+                            </div>
+                        )}
                         {actions &&
                             actions.length >= 0 &&
                             (!isActionsHidden ? (

@@ -1,6 +1,7 @@
 @import '@cmds/css-internal/index.scss';
 
 $cmds-card-title-font-size: 20; // font size specific to card; is not from Envelope/CMDS
+$cmds-card-favorite-icon-dimensions: 40;
 
 /**
  * Line clamp utility
@@ -149,6 +150,7 @@ $cmds-card-title-font-size: 20; // font size specific to card; is not from Envel
 /**
  * 1. Make the max-width the width of the container to fix IE11 flexbug.
  * 2. Minimum height needed so that height is retained when Overflow menu becomes hidden `isActionsHidden={true}`.
+ * 3. Pin the Overflow menu to the bottom of the wrapper in the event that the (taller) favorite icon is present.
  */
 
 .cmds-card__thumbnail img {
@@ -192,6 +194,7 @@ $cmds-card-title-font-size: 20; // font size specific to card; is not from Envel
 }
 
 .cmds-card__overflow-actions {
+    align-items: center;
     display: flex;
     margin-top: auto;
     padding: rem($cmds-g-space-base) rem($cmds-g-space-small) rem($cmds-g-space-small);
@@ -205,10 +208,61 @@ $cmds-card-title-font-size: 20; // font size specific to card; is not from Envel
 
 .cmds-card__overflow-actions-menu {
     margin-left: auto;
+    margin-top: auto; // [3]
 }
 
 .cmds-card__actions-hidden {
     min-height: rem($cmds-g-space-medium); // [2]
+}
+
+/**
+ * Favorite functionality.
+ *
+ * 1. Set specific height for wrapper for Chrome only (🐛 it kills two pixels from height when rendered).
+ * 2. Apply small offset to favorite to bring closer to the corner compared to the Overflow menu (if included).
+ * 3. Set specific height and `z-index` so input is clickable.
+ * 4. Position the star in the same place as the clickable input.
+ * 5. Removes vertical whitespace around the icon in an icon button.
+ */
+
+.cmds-card__favorite-wrapper {
+    height: rem($cmds-card-favorite-icon-dimensions); // [1]
+    margin-bottom: rem(-4); // [2]
+    margin-left: rem(-4); // [2]
+    position: relative;
+    width: rem($cmds-card-favorite-icon-dimensions); // [1]
+}
+
+.cmds-card__favorite-input {
+    height: rem($cmds-card-favorite-icon-dimensions); // [3]
+    opacity: 0;
+    position: relative;
+    width: rem($cmds-card-favorite-icon-dimensions); // [3]
+    z-index: 1; // [3]
+}
+
+.cmds-card__favorite-input:hover + .cmds-card__favorite-styled {
+    background-color: rgba($cmds-g-color-grey-200, 0.6);
+}
+
+.cmds-card__favorite-input:focus + .cmds-card__favorite-styled {
+    background-color: rgba($cmds-g-color-blue-500, 0.16);
+}
+
+.cmds-card__favorite-styled {
+    align-items: center;
+    border-radius: rem($cmds-g-border-radius-small);
+    color: $cmds-g-color-medium-grey;
+    display: flex;
+    justify-content: center;
+    height: rem($cmds-card-favorite-icon-dimensions);
+    position: absolute;
+    top: 0; // [4]
+    width: rem($cmds-card-favorite-icon-dimensions);
+}
+
+.cmds-card__favorite-styled .cmds-icon-wrapper { // [5]
+    font-size: 0;
 }
 
 /**
