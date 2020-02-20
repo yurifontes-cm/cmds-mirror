@@ -14,32 +14,32 @@ const ABTestIcon = () => (
     </div>
 );
 
-const genericCardActions = [
+const genericCardActions = (id: number) => [
     {
         id: 'duplicate',
         name: 'Duplicate',
         onClick: () => {
-            console.log('you clicked duplicate');
+            console.log('you clicked duplicate: ', id);
         },
     },
     {
         id: 'design-spam-test',
         name: 'Run a design and spam test',
         onClick: () => {
-            console.log('you clicked run a design and spam test');
+            console.log('you clicked run a design and spam test:', id);
         },
     },
     {
         id: 'delete-campaign',
         name: 'Delete',
         onClick: () => {
-            console.log('you clicked delete');
+            console.log('you clicked delete:', id);
         },
         isDestructiveAction: true,
     },
 ]
 
-const iconCardActions = [
+const iconCardActions = (id: number) => [
     {
         id: 'star',
         name: 'Favorite',
@@ -67,119 +67,172 @@ const iconCardActions = [
     },
 ]
 
-const CardCSSGrid = () => (
-    <div className="c-grid">
-        <div className="c-grid__item">
-            <Card
-                id="first"
-                title="This is a Box in disguise"
-                subtitle="Last edited 21 Oct 2019"
-                actions={genericCardActions}
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
-                href="https://cmds.campmon.com/">
-                Supporting text woop dee doo dddoooon’t sit down ’cause I’ve moved your chair
-            </Card>
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="second"
-                title="Card no supp text"
-                subtitle="Last edited 21 Oct 2019"
-                actions={genericCardActions}
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fsmallworlddoggie.com%2Fwp-content%2Fuploads%2F2014%2F04%2Fdogs1.jpg&f=1&nofb=1"
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="third"
-                title="Cute dog 1009"
-                subtitle="Last edited 21 Oct 2019"
-                actions={genericCardActions}
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.wagwalkingweb.com%2Fmedia%2Farticles%2Fdog%2Fvaginal-prolapse%2Fvaginal-prolapse.jpg&f=1&nofb=1"
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-        <div className="c-grid__item">
-            <Card
-                isLoading={true}
-                id="fourth"
-                title="Where is my thumbnail it is empty get a default"
-                subtitle="Last edited 20 Oct 2019"
-                actions={genericCardActions}
-                thumbnailUrl=""
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="fifth"
-                title="I have no thumbnail. leave me alone"
-                subtitle="Last edited 14 Oct 2019"
-                actions={genericCardActions}
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="sixth"
-                title="Just want more dogs"
-                subtitle="Last edited 14 Sep 2019"
-                actions={genericCardActions}
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%3Fid%3DOIP.AcmoJQ90otQQWdABrpJsBwHaE7%26pid%3DApi&f=1"
-                href="https://cmds.campmon.com/">
-                ddddogs dogs dogs
-            </Card>
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="seventh"
-                title="more dogs PLEASE"
-                subtitle="Last edited 11 Sep 2019"
-                actions={genericCardActions}
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
-                href="https://cmds.campmon.com/">
-                I am a cute dog. 100% folks
-            </Card>
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="eighth"
-                title="Any portrait images?"
-                subtitle="Last edited 11 Sep 2019"
-                actions={genericCardActions}
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fbuzzsharer.com%2Fwp-content%2Fuploads%2F2015%2F07%2Fbeautiful-french-bulldog-photo.jpg&f=1&nofb=1"
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="eighth"
-                title="no menu no taco 🌮"
-                subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.Kdcfg93JXy4O0lFC4s-AqwHaEh%26pid%3DApi&f=1"
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="ninth"
-                title="starry starry night"
-                subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="ninth"
-                title="Paint your palette blue and gray. Look out on a summer’s day. With eyes that know the darkness in my soul"
-                subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-    </div>
+const multipleCards = [
+    {
+        id: 'card-1',
+        title: 'Juice',
+        lastEdited: '9 Jan 2020',
+        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1',
+        href: 'https://cmds.campmon.com/',
+        actions: iconCardActions(1),
+        description: 'If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay, get better over time',
+    },
+    {
+        id: 'card-2',
+        title: 'I Need A Woman',
+        lastEdited: '2 Jan 2020',
+        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.Inj6WkK4RX0EoWAcDiLLlQHaE6%26pid%3DApi&f=1',
+        href: 'https://cmds.campmon.com/',
+        actions: iconCardActions(2),
+        description: 'Paint it red and yellow, white, and don’t forget the skull. Give it just some mellow vibes. Try not to make it dull. Give it time and she’ll be all mine, just like Juliet',
+    },
+    {
+        id: 'card-3',
+        title: 'Living in Another World',
+        lastEdited: '26 Dec 2019',
+        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Ffirst-avenue.com%2Fsites%2Fdefault%2Ffiles%2Fimages%2Fevents%2FNeon-Trees-Pop-Psychology.jpg&f=1&nofb=1',
+        href: 'https://cmds.campmon.com/',
+        actions: iconCardActions(3),
+        description: 'There’s a part in me that belongs, I’m feeling it coming, it’s gone. I’ll always know there’s a part that won’t let go',
+    },
+    {
+        id: 'card-4',
+        title: 'Create your own spooky pumpkins, cakepops, and more!',
+        lastEdited: '15 Nov 2019',
+        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.4y2IWRL5ERzediiMHu7OowHaFj%26pid%3DApi&f=1',
+        href: 'https://cmds.campmon.com/',
+        actions: iconCardActions(4),
+        description: 'We share some ideas on Halloween treats',
+    },
+    {
+        id: 'card-5',
+        title: 'Everything I Do Is Replaced By Two',
+        lastEdited: '9 Nov 2019',
+        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fawol.junkee.com%2Fwp-content%2Fuploads%2F2014%2F12%2Funnamed2.jpg&f=1&nofb=1',
+        href: 'https://cmds.campmon.com/',
+        actions: iconCardActions(5),
+        description: 'Jeremy Neale’s new single will be followed by an album in February 2020',
+    },
+    {
+        id: 'card-6',
+        title: 'Sharing our recipe for shoyu ramen',
+        lastEdited: '19 Oct 2019',
+        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fangsarap.net%2Fwp-content%2Fuploads%2F2014%2F09%2FShoyu-Ramen-Wide.jpg&f=1&nofb=1',
+        href: 'https://cmds.campmon.com/',
+        actions: iconCardActions(6),
+        description: 'Get a load of yummy goodness in this famous Japanese noodle soup dish'
+    },
+    {
+        id: 'card-7',
+        title: 'How to prepare your garden for winter',
+        lastEdited: '1 Oct 2019',
+        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ffthmb.tqn.com%2FZq8B2fhvJI2NzbEwhIag0Kkn0kc%3D%2F5126x3411%2Ffilters%3Afill(auto%2C1)%2Fyoung-woman-gardening-169060309-57686b0c3df78ca6e427a4b5.jpg&f=1&nofb=1',
+        href: 'https://cmds.campmon.com/',
+        actions: iconCardActions(7),
+        description: 'Living in the northern hemisphere? We’ve got you covered with how to make sure your garden is easy to manage once it gets out of the colder months.'
+    },
+    {
+        id: 'card-8',
+        title: 'Perfect that ring stack with 10% off 💍',
+        lastEdited: '23 Sep 2019',
+        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi.pinimg.com%2F736x%2F25%2F72%2F44%2F257244f2a498187bd8fba4de42b0b11e.jpg&f=1&nofb=1',
+        href: 'https://cmds.campmon.com/',
+        actions: iconCardActions(8),
+        description: 'Elevate your outfit with any of the rings from our collection. With our package deals, you can save even more! All our jewellery is made with sterling silver 925.'
+    },
+];
+
+const CardLayoutExample = () => (
+    <CardLayout>
+        <Card
+            id="first"
+            title="This is a Box in disguise"
+            subtitle="Last edited 21 Oct 2019"
+            actions={genericCardActions(1)}
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
+            href="https://cmds.campmon.com/">
+            Supporting text woop dee doo dddoooon’t sit down ’cause I’ve moved your chair
+        </Card>
+        <Card
+            id="second"
+            title="Card no supp text"
+            subtitle="Last edited 21 Oct 2019"
+            actions={genericCardActions(2)}
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fsmallworlddoggie.com%2Fwp-content%2Fuploads%2F2014%2F04%2Fdogs1.jpg&f=1&nofb=1"
+            href="https://cmds.campmon.com/"
+        />
+        <Card
+            id="third"
+            title="Cute dog 1009"
+            subtitle="Last edited 21 Oct 2019"
+            actions={genericCardActions(3)}
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.wagwalkingweb.com%2Fmedia%2Farticles%2Fdog%2Fvaginal-prolapse%2Fvaginal-prolapse.jpg&f=1&nofb=1"
+            href="https://cmds.campmon.com/"
+        />
+        <Card
+            isLoading={true}
+            id="fourth"
+            title="Where is my thumbnail it is empty get a default"
+            subtitle="Last edited 20 Oct 2019"
+            actions={genericCardActions(4)}
+            thumbnailUrl=""
+            href="https://cmds.campmon.com/"
+        />
+        <Card
+            id="fifth"
+            title="I have no thumbnail. leave me alone"
+            subtitle="Last edited 14 Oct 2019"
+            actions={genericCardActions(5)}
+            href="https://cmds.campmon.com/"
+        />
+        <Card
+            id="sixth"
+            title="Just want more dogs"
+            subtitle="Last edited 14 Sep 2019"
+            actions={genericCardActions(6)}
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%3Fid%3DOIP.AcmoJQ90otQQWdABrpJsBwHaE7%26pid%3DApi&f=1"
+            href="https://cmds.campmon.com/">
+            ddddogs dogs dogs
+        </Card>
+        <Card
+            id="seventh"
+            title="more dogs PLEASE"
+            subtitle="Last edited 11 Sep 2019"
+            actions={genericCardActions(7)}
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+            href="https://cmds.campmon.com/">
+            I am a cute dog. 100% folks
+        </Card>
+        <Card
+            id="eighth"
+            title="Any portrait images?"
+            subtitle="Last edited 11 Sep 2019"
+            actions={genericCardActions(8)}
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.5hgZAtTwHVDQXM1cvNs9vgHaHa%26pid%3DApi&f=1"
+            href="https://cmds.campmon.com/"
+        />
+        <Card
+            id="eighth"
+            title="no menu no taco 🌮"
+            subtitle="Last edited 11 Sep 2019"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.Kdcfg93JXy4O0lFC4s-AqwHaEh%26pid%3DApi&f=1"
+            href="https://cmds.campmon.com/"
+        />
+        <Card
+            id="ninth"
+            title="starry starry night"
+            subtitle="Last edited 11 Sep 2019"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
+            href="https://cmds.campmon.com/"
+        />
+        <Card
+            id="ninth"
+            title="Paint your palette blue and gray. Look out on a summer’s day. With eyes that know the darkness in my soul"
+            subtitle="Last edited 11 Sep 2019"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.1N3s9UqPcMu64_SyioI8MAHaE8%26pid%3DApi&f=1"
+            href="https://cmds.campmon.com/"
+        />
+    </CardLayout>
 );
 
 const CardAllOptions = () => (
@@ -188,7 +241,7 @@ const CardAllOptions = () => (
         title="This is very much a Box in disguise with a dog thumbnail"
         titleIcon={<ABTestIcon />}
         subtitle="Last edited 21 Oct 2019"
-        actions={genericCardActions}
+        actions={genericCardActions(1)}
         thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
         href="https://cmds.campmon.com/">
         Supporting text woop dee doo dddoooon’t sit down ’cause I’ve moved your chair
@@ -200,7 +253,7 @@ const CardNoSuppText = () => (
         id="second"
         title="Card no supp text"
         subtitle="Last edited 21 Oct 2019"
-        actions={genericCardActions}
+        actions={genericCardActions(1)}
         thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.wikihow.com%2Fimages%2F6%2F64%2FStop-a-Dog-from-Jumping-Step-6-Version-2.jpg&f=1&nofb=1"
         href="https://cmds.campmon.com/"
     />
@@ -212,7 +265,7 @@ const CardLoadingState = () => (
         id="fourth"
         title="Where is my thumbnail it is empty get a default"
         subtitle="Last edited 20 Oct 2019"
-        actions={genericCardActions}
+        actions={genericCardActions(1)}
         thumbnailUrl=""
         href="https://cmds.campmon.com/"
     />
@@ -224,7 +277,7 @@ const CardActiveState = () => (
         id="fourth"
         title="Last dog to London"
         subtitle="Last edited 20 Oct 2019"
-        actions={genericCardActions}
+        actions={genericCardActions(1)}
         thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.wikihow.com%2Fimages%2F6%2F64%2FStop-a-Dog-from-Jumping-Step-6-Version-2.jpg&f=1&nofb=1"
         href="https://cmds.campmon.com/"
     />
@@ -236,7 +289,7 @@ const CardThumbnailSlot = () => (
             id="party"
             title="Party time 109"
             subtitle="Last edited 20 Oct 2019"
-            actions={genericCardActions}
+            actions={genericCardActions(1)}
             thumbnailSlot={
                 <CardThumbnailIcon>
                     <svg width="50" height="42" xmlns="http://www.w3.org/2000/svg">
@@ -257,7 +310,7 @@ const CardLinksOverflowMenu = () => (
     <Card
         id="seventh"
         title="Can I please have a hot dog?"
-        actions={genericCardActions}
+        actions={genericCardActions(1)}
         thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
         href="https://cmds.campmon.com/"
     />
@@ -268,7 +321,7 @@ const CardNoThumbnail = () => (
         id="fifth"
         title="I have no thumbnail. leave me alone"
         subtitle="Last edited 14 Oct 2019"
-        actions={genericCardActions}
+        actions={genericCardActions(1)}
         href="https://cmds.campmon.com/"
     />
 );
@@ -309,75 +362,63 @@ const CardThumbnailTitleActions = () => (
     <Card
         id="seventh"
         title="Can I please have a hot dog?"
-        actions={genericCardActions}
+        actions={genericCardActions(1)}
         thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
         href="https://cmds.campmon.com/"
     />
 );
 
 const CardTruncatedTitle = () => (
-    <div className="c-grid">
-        <div className="c-grid__item">
-            <Card
-                id="spook-1"
-                title="Spooky pumpkin patterns to try this Halloween season"
-                subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.Bd0AWNGvO1rD8RiRI62hvwHaE9%26pid%3DApi&f=1"
-                actions={genericCardActions}
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="spook-2"
-                title="Are you afraid of the dark? Do you like pumpkins? Take this quiz and find out!"
-                subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fmedia.beam.usnews.com%2Fe1%2Feb%2F990c715d4ab6a0aa4b42efa45704%2F161004-halloweenpumpkins-stock.jpg&f=1&nofb=1"
-                actions={genericCardActions}
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="spook-3"
-                title="How to get the best treats this trick-or-treat season, guaranteed"
-                subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.A71xI-jINUfZ6ybzifFcjgHaEo%26pid%3DApi&f=1"
-                actions={genericCardActions}
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="spook-4"
-                title="Don’t miss Disneyland Halloween celebrations"
-                subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.mjCaCIPeEPjc7UnZklK4MAHaEE%26pid%3DApi&f=1"
-                actions={genericCardActions}
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="spook-5"
-                title="Spooky sights, create your own spooky pumpkins and cakepops, and more!"
-                subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.CSYI9NiA9Caj2h1aKtvXswHaER%26pid%3DApi&f=1"
-                actions={genericCardActions}
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-        <div className="c-grid__item">
-            <Card
-                id="spook-6"
-                title="Our top 10 Halloween movies to watch this year"
-                subtitle="Last edited 11 Sep 2019"
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.ObSWJrpQqIvn_xkFz7toOAHaNK%26pid%3DApi&f=1"
-                actions={genericCardActions}
-                href="https://cmds.campmon.com/"
-            />
-        </div>
-    </div>
+    <CardLayout>
+        <Card
+            id="spook-1"
+            title="Spooky pumpkin patterns to try this Halloween season"
+            subtitle="Last edited 11 Sep 2019"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.Bd0AWNGvO1rD8RiRI62hvwHaE9%26pid%3DApi&f=1"
+            actions={genericCardActions(1)}
+            href="https://cmds.campmon.com/"
+        />
+        <Card
+            id="spook-2"
+            title="Are you afraid of the dark? Do you like pumpkins? Take this quiz and find out!"
+            subtitle="Last edited 11 Sep 2019"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fmedia.beam.usnews.com%2Fe1%2Feb%2F990c715d4ab6a0aa4b42efa45704%2F161004-halloweenpumpkins-stock.jpg&f=1&nofb=1"
+            actions={genericCardActions(2)}
+            href="https://cmds.campmon.com/"
+        />
+        <Card
+            id="spook-3"
+            title="How to get the best treats this trick-or-treat season, guaranteed"
+            subtitle="Last edited 11 Sep 2019"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.A71xI-jINUfZ6ybzifFcjgHaEo%26pid%3DApi&f=1"
+            actions={genericCardActions(3)}
+            href="https://cmds.campmon.com/"
+        />
+        <Card
+            id="spook-4"
+            title="Don’t miss Disneyland Halloween celebrations"
+            subtitle="Last edited 11 Sep 2019"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.mjCaCIPeEPjc7UnZklK4MAHaEE%26pid%3DApi&f=1"
+            actions={genericCardActions(4)}
+            href="https://cmds.campmon.com/"
+        />
+        <Card
+            id="spook-5"
+            title="Spooky sights, create your own spooky pumpkins and cakepops, and more!"
+            subtitle="Last edited 11 Sep 2019"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.CSYI9NiA9Caj2h1aKtvXswHaER%26pid%3DApi&f=1"
+            actions={genericCardActions(5)}
+            href="https://cmds.campmon.com/"
+        />
+        <Card
+            id="spook-6"
+            title="Our top 10 Halloween movies to watch this year"
+            subtitle="Last edited 11 Sep 2019"
+            thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.ObSWJrpQqIvn_xkFz7toOAHaNK%26pid%3DApi&f=1"
+            actions={genericCardActions(6)}
+            href="https://cmds.campmon.com/"
+        />
+    </CardLayout>
 );
 
 const SelectableCard = () => (
@@ -389,7 +430,7 @@ const SelectableCard = () => (
         id="first"
         title="Living in Another World"
         subtitle="Last edited 31 Dec 2019"
-        actions={iconCardActions}
+        actions={iconCardActions(1)}
         thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Ffirst-avenue.com%2Fsites%2Fdefault%2Ffiles%2Fimages%2Fevents%2FNeon-Trees-Pop-Psychology.jpg&f=1&nofb=1"
         href="https://cmds.campmon.com/">
         There’s a part in me that belongs, I’m feeling it coming, it’s gone. I’ll always know there’s a part that won’t
@@ -397,57 +438,63 @@ const SelectableCard = () => (
     </Card>
 );
 
+interface SelectableCardState {
+    selectedCards: string[];
+}
+
+class SelectableCards extends Component<{}, SelectableCardState> {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            selectedCards: [],
+        };
+    }
+
+    onSelectChange = (cardId: string) => {
+        const {selectedCards} = this.state;
+        const isSelected = selectedCards.includes(cardId);
+
+        this.setState({
+            selectedCards: isSelected
+                ? selectedCards.filter(id => id !== cardId)
+                : [cardId, ...selectedCards]
+        });
+    }
+
+    render() {
+        const {selectedCards} = this.state;
+
+        return (
+            <CardLayout>
+                {multipleCards.map((card: any, index: number) => {
+                    return (
+                        <Card
+                            id={card.id}
+                            title={card.title}
+                            subtitle={`Last edited ${card.lastEdited}`}
+                            actions={card.actions}
+                            thumbnailUrl={card.thumbnailUrl}
+                            href={card.href}
+                            isLoading={card.isLoading}
+                            isSelectable={true}
+                            isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
+                            isSelected={selectedCards.includes(card.id)}
+                            isActionsHidden={selectedCards.length > 0}
+                            onSelect={() => this.onSelectChange(card.id)}
+                            label={card.title}
+                        >
+                            {card.description}
+                        </Card>
+                    );
+                })}
+            </CardLayout>
+        );
+    }
+}
+
 const MultipleSelectableCards = () => (
-    <div className="c-grid">
-        <div className="c-grid__item">
-            <Card
-                isSelectable={true}
-                onSelect={() => {
-                    console.log('hello, you clicked');
-                }}
-                id="first"
-                title="Living in Another World"
-                subtitle="Last edited 31 Dec 2019"
-                actions={iconCardActions}
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Ffirst-avenue.com%2Fsites%2Fdefault%2Ffiles%2Fimages%2Fevents%2FNeon-Trees-Pop-Psychology.jpg&f=1&nofb=1"
-                href="https://cmds.campmon.com/">
-                There’s a part in me that belongs, I’m feeling it coming, it’s gone. I’ll always know there’s a part
-                that won’t let go, and you tell me that it’s wrong and I should be moving on
-            </Card>
-        </div>
-        <div className="c-grid__item">
-            <Card
-                isSelectable={true}
-                onSelect={() => {
-                    console.log('hello, you clicked');
-                }}
-                id="second"
-                title="I Need A Woman"
-                subtitle="Last edited 30 Dec 2019"
-                actions={iconCardActions}
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.Inj6WkK4RX0EoWAcDiLLlQHaE6%26pid%3DApi&f=1"
-                href="https://cmds.campmon.com/">
-                Paint it red and yellow, white, and don't forget the skull. Give it just some mellow vibes. Try not to
-                make it dull. Give it time and she'll be all mine, just like Juliet
-            </Card>
-        </div>
-        <div className="c-grid__item">
-            <Card
-                isSelectable={true}
-                onSelect={() => {
-                    console.log('hello, you clicked');
-                }}
-                id="third"
-                title="Juice"
-                subtitle="Last edited 29 Dec 2019"
-                actions={iconCardActions}
-                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1"
-                href="https://cmds.campmon.com/">
-                If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay,
-                get better over time
-            </Card>
-        </div>
-    </div>
+    <SelectableCards />
 );
 
 const designSpamTestData = [
@@ -530,6 +577,7 @@ const designSpamTestData = [
 
 interface FavoriteCardsState {
     favoritedCards: string[];
+    selectedCards?: string[];
 }
 
 class FavoriteCards extends Component<{}, FavoriteCardsState> {
@@ -583,6 +631,74 @@ const DesignSpamTest = () => (
     <FavoriteCards />
 );
 
+class FavoriteSelectableCardsExample extends Component<{}, FavoriteCardsState> {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            favoritedCards: [],
+            selectedCards: [],
+        };
+    }
+
+    onFavoriteChange = (cardId: string) => {
+        const {favoritedCards} = this.state;
+        const isCardFavorited = favoritedCards.includes(cardId);
+
+        this.setState({
+            favoritedCards: isCardFavorited
+                ? favoritedCards.filter(id => id !== cardId)
+                : [cardId, ...favoritedCards]
+        });
+    }
+
+    onSelectChange = (cardId: string) => {
+        const {selectedCards} = this.state;
+        const isCardSelected = selectedCards.includes(cardId);
+
+        this.setState({
+            selectedCards: isCardSelected
+                ? selectedCards.filter(id => id !== cardId)
+                : [cardId, ...selectedCards]
+        });
+    }
+
+    render() {
+        const {favoritedCards, selectedCards} = this.state;
+
+        return (
+            <CardLayout>
+                {designSpamTestData.map(item => {
+                    return (
+                        <Card
+                            id={item.id}
+                            title={item.title}
+                            subtitle={item.subtitle}
+                            href={item.href}
+                            thumbnailUrl={item.thumbnailUrl}
+                            isFavoriteEnabled={item.isFavoriteEnabled}
+                            isFavorited={favoritedCards.includes(item.id)}
+                            onFavorite={() => this.onFavoriteChange(item.id)}
+                            isSelectable={true}
+                            isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
+                            isSelected={selectedCards.includes(item.id)}
+                            isActionsHidden={selectedCards.length > 0}
+                            onSelect={() => this.onSelectChange(item.id)}
+                            isLoading={item.isLoading}
+                            thumbnailSlot={item.thumbnailSlot}
+                            actions={item.actions}
+                        />
+                    );
+                })}
+            </CardLayout>
+        );
+    }
+}
+
+const FavoriteSelectableCards = () => (
+    <FavoriteSelectableCardsExample />
+);
+
 const CardWithWBRTitleContent = () => {
     // This_is_very_much_a_Box_in_disguise_with_a_dog_thumbnail
     return (
@@ -617,7 +733,7 @@ const CardWithWBRTitleContent = () => {
                 </React.Fragment>
             }
             subtitle="Last edited 21 Oct 2019"
-            actions={genericCardActions}
+            actions={genericCardActions(1)}
             thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
             href="https://cmds.campmon.com/"
         >
@@ -633,7 +749,7 @@ const CardWithNastyTitleContent = () => {
             title="This is a Box in disguise"
             titleContent={<span><strong>hi</strong> how<wbr /> are you<div>bad</div></span>}
             subtitle="Last edited 21 Oct 2019"
-            actions={genericCardActions}
+            actions={genericCardActions(1)}
             thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
             href="https://cmds.campmon.com/">
             Supporting text woop dee doo dddoooon’t sit down ’cause I’ve moved your chair
@@ -648,7 +764,7 @@ const CardWithTitleContent = () => {
             id="first"
             title="This is a Box in disguise"
             subtitle="Last edited 21 Oct 2019"
-            actions={genericCardActions}
+            actions={genericCardActions(1)}
             thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.backpacker.com%2F.image%2Ft_share%2FMTU2Mzk0NDU5ODQ2NjgxOTAz%2F23158166954_7643010070_k.jpg&f=1&nofb=1"
             href="https://cmds.campmon.com/">
             Supporting text woop dee doo dddoooon’t sit down ’cause I’ve moved your chair
@@ -723,9 +839,9 @@ const examples = [
         component: CardActiveState,
     },
     {
-        name: 'CSS grid',
+        name: 'Default',
         category: 'Card layout',
-        component: CardCSSGrid,
+        component: CardLayoutExample,
     },
     {
         name: 'Default',
@@ -757,6 +873,11 @@ const examples = [
         category: 'Favorite',
         component: DesignSpamTest,
     },
+    {
+        name: 'Favorite and selectable',
+        category: 'Favorite',
+        component: FavoriteSelectableCards,
+    }
 ];
 
 export {examples};

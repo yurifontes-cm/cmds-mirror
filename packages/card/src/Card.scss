@@ -194,16 +194,9 @@ $cmds-card-favorite-icon-dimensions: 40;
 }
 
 .cmds-card__overflow-actions {
-    align-items: center;
     display: flex;
     margin-top: auto;
     padding: rem($cmds-g-space-base) rem($cmds-g-space-small) rem($cmds-g-space-small);
-}
-
-.cmds-card__overflow-actions-trigger {
-    display: flex;
-    line-height: 1;
-    padding: rem($cmds-g-space-tiny);
 }
 
 .cmds-card__overflow-actions-menu {
