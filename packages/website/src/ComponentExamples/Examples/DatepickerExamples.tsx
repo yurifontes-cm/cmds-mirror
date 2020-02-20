@@ -3,7 +3,7 @@ import {InteractiveExample} from '../Content/InteractiveExample';
 import {Datepicker} from '@cmds/datepicker';
 import {Spacing} from '@cmds/spacing';
 
-const DatepickerExampleWrapper = ({hasLabel, showSingleRanged, isClearable}) => {
+const DatepickerExampleWrapper = ({hasLabel, showSingleRanged, isClearable, isDisableDates}) => {
     const onDateChange = (dateObj) => {
         console.log('Date returned: ', dateObj);
     };
@@ -13,13 +13,19 @@ const DatepickerExampleWrapper = ({hasLabel, showSingleRanged, isClearable}) => 
             <Spacing childrenSize="base">
                 <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
                     <Datepicker
-                        date={{year: '2018', month: '11', day: '5'}} // date prop must be provided so give today's date at least
+                        date={{year: '2018', month: '11', day: '20'}} // date prop must be provided so give today's date at least
                         validateErrorMessage="Formatting error"
                         label="Start date"
                         hideLabel={!hasLabel}
                         id="start-date"
                         onDateChange={onDateChange}
                         isClearable={isClearable}
+                        disableDates={
+                            isDisableDates && {
+                                past: {year: '2018', month: '11', day: '15'},
+                                future: {year: '2018', month: '12', day: '10'},
+                            }
+                        }
                     />
                     {showSingleRanged && (
                         <Datepicker
@@ -68,6 +74,12 @@ const DatepickerExamples = () => (
                     propName: 'isClearable',
                     value: false,
                     displayName: 'Show clear button (not appearing if input field is empty)',
+                },
+                {
+                    type: 'boolean',
+                    propName: 'isDisableDates',
+                    value: false,
+                    displayName: 'Disable dates (only for Start date below)',
                 },
             ],
         }}
