@@ -10,7 +10,11 @@ class DatepickerExample extends Component {
         return (
             <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
                 <Datepicker
-                    date={{year: '2018', month: '11', day: '5'}} // date prop must be provided so give today's date at least
+                    date={{year: '2018', month: '11', day: '18'}} // date prop must be provided so give today's date at least
+                    disableDates={{
+                        past: {year: '2018', month: '11', day: '05'},
+                        future: {year: '2018', month: '12', day: '10'},
+                    }}
                     isDateBlank={true}
                     validateErrorMessage="Formatting error"
                     label="Start Date"

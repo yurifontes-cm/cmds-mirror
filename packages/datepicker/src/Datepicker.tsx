@@ -13,9 +13,17 @@ import {CalendarNav} from './CalendarNav';
 import {setDate} from 'date-fns';
 
 interface DatepickerProps {
-    /** Objects with year, month and day. */
+    /** Objects with year, month and day. `{year: '2018', month: '11', day: '5'}` */
     date: DateTypes;
-    /** Disable the dates before the date provided. */
+    /**
+     * Disable the dates before the date provided.
+     * ```
+     * {
+            past: {year: '2018', month: '11', day: '26'},
+            future: {year: '2018', month: '12', day: '10'},
+        }
+     * ```
+     */
     disableDates?: DisableDateTypes;
     /** Visually hides the label. */
     hideLabel?: boolean;
