@@ -3,7 +3,7 @@ import {InteractiveExample} from '../Content/InteractiveExample';
 import {Datepicker} from '@cmds/datepicker';
 import {Spacing} from '@cmds/spacing';
 
-const DatepickerExampleWrapper = ({hasLabel, showSingleRanged}) => {
+const DatepickerExampleWrapper = ({hasLabel, showSingleRanged, isClearable}) => {
     const onDateChange = (dateObj) => {
         console.log('Date returned: ', dateObj);
     };
@@ -14,19 +14,23 @@ const DatepickerExampleWrapper = ({hasLabel, showSingleRanged}) => {
                 <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
                     <Datepicker
                         date={{year: '2018', month: '11', day: '5'}} // date prop must be provided so give today's date at least
-                        isDateBlank={true}
                         validateErrorMessage="Formatting error"
-                        label={hasLabel && 'Start date'}
+                        label="Start date"
+                        hideLabel={!hasLabel}
                         id="start-date"
                         onDateChange={onDateChange}
+                        isClearable={isClearable}
                     />
                     {showSingleRanged && (
                         <Datepicker
                             date={{year: '2018', month: '12', day: '11'}}
+                            isDateBlank={true}
                             validateErrorMessage="Formatting error"
-                            label={hasLabel && 'End date'}
+                            label="End date"
+                            hideLabel={!hasLabel}
                             id="end-date"
                             onDateChange={onDateChange}
+                            isClearable={isClearable}
                         />
                     )}
                 </div>
@@ -59,11 +63,22 @@ const DatepickerExamples = () => (
                     value: false,
                     displayName: 'Show single ranged calendar',
                 },
+                {
+                    type: 'boolean',
+                    propName: 'isClearable',
+                    value: false,
+                    displayName: 'Show clear button (not appearing if input field is empty)',
+                },
             ],
         }}
         component={(componentProps) => <DatepickerExamplePreview {...componentProps} />}
         code={`<Datepicker
     date={{year: '2018', month: '11', day: '5'}} // date prop must be provided so give today's date at least
+    disableDates={{
+        past: {year: '2018', month: '11', day: '15'},
+        future: {year: '2018', month: '12', day: '10'},
+    }}
+    isClearable={true}
     isDateBlank={true}
     validateErrorMessage="Formatting error"
     label={hasLabel && 'Start date'}

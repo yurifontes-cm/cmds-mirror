@@ -12,7 +12,7 @@ class DatepickerExample extends Component {
                 <Datepicker
                     date={{year: '2018', month: '11', day: '18'}} // date prop must be provided so give today's date at least
                     disableDates={{
-                        past: {year: '2018', month: '11', day: '05'},
+                        past: {year: '2018', month: '11', day: '15'},
                         future: {year: '2018', month: '12', day: '10'},
                     }}
                     isDateBlank={true}
