@@ -10,6 +10,7 @@ import {CalendarTable} from './CalendarTable';
 import {CalendarHeader} from './CalendarHeader';
 import {DateInput} from './DateInput';
 import {CalendarNav} from './CalendarNav';
+import {setDate} from 'date-fns';
 
 interface DatepickerProps {
     /** Objects with year, month and day. */
@@ -268,15 +269,19 @@ const Datepicker = ({
         setShowCal(true);
         setIsActive(true);
 
-        // NOTE: we cannot control the html so doing this way for now
-        document.querySelector<HTMLDivElement>('html')!.setAttribute('style', 'overflow: hidden');
+        // setTimeout needed to set the overflow: hidden later than other events
+        setTimeout(() => {
+            // NOTE: we cannot control the html so doing this way for now
+            document.querySelector<HTMLDivElement>('html')!.setAttribute('style', 'overflow: hidden');
+        }, 0);
     };
 
     const _checkNaN = (val: string) => {
         return isNaN(parseInt(val)) ? 0 : parseInt(val);
     };
 
-    const handleInputBlur = (inputVal: string) => {
+    // Triggers onClick in the input field
+    const handleInputBlur = (inputVal: string, event?: string | null) => {
         if (isClearActive) {
             setIsClearActive(false);
             return;
@@ -285,7 +290,12 @@ const Datepicker = ({
         setTimeout(() => {
             const [year, month, day] = inputVal.split('-');
 
-            if (showCal || isActive) return;
+            // Only return the callback when calendar isn't open except if the event is either click or blur from the input field
+            if (showCal || isActive) {
+                if (event !== 'click' && event !== 'blur') {
+                    return;
+                }
+            }
 
             const jsDate = new Date(`${parseInt(year)}-${parseInt(month)}-${parseInt(day)}`);
 
@@ -310,16 +320,34 @@ const Datepicker = ({
                 }
             }
 
+            const dayConverted = displayDate(_checkNaN(day))!.toString();
+            const monthConverted = displayDate(_checkNaN(month))!.toString();
+            const yearConverted = _checkNaN(year).toString();
+
+            const isBlankDate = dayConverted === '00' && monthConverted === '00' && yearConverted === '0' && true;
+
+            if (!isBlankDate) {
+                setDateValue(`${yearConverted}-${monthConverted}-${dayConverted}`);
+            } else {
+                setDateValue('');
+            }
+
             onDateChange({
                 id,
-                day: displayDate(_checkNaN(day))!.toString(),
-                month: displayDate(_checkNaN(month))!.toString(),
-                year: _checkNaN(year).toString(),
+                day: dayConverted,
+                month: monthConverted,
+                year: yearConverted,
                 jsDate,
-                isDateValid: !isNaN(jsDate as any) && true,
+                isDateValid: !isNaN(jsDate as any) || (isBlankDate && true),
             });
 
+            setIsClearActive(false);
+            setInputFlag(false);
             setIsActive(false);
+            setIsError(false);
+
+            // For blur event, we need to force to close the calendar
+            if (event === 'blur') closeCal(true);
         }, 100);
     };
 
@@ -404,14 +432,17 @@ const Datepicker = ({
                 id,
                 day: '00',
                 month: '00',
-                year: '0000',
+                year: '0',
                 jsDate: '',
                 isDateValid: true,
             });
+
             setIsError(false);
             closeCal(true);
         } else {
-            onSelectDate({day, month, year}, true, inputChange)();
+            // Leave this link below as it may need later.
+            // Return the callbank when the date is constructed in the format of `yyy-mm-dd`
+            // onSelectDate({day, month, year}, true, inputChange)();
         }
     };
 
@@ -492,10 +523,14 @@ const Datepicker = ({
     };
 
     const handleClearClick = () => {
-        setIsClearActive(true);
-        setInputFlag(true);
-        setDateValue('');
-        handleInputBlur('');
+        // Had to delay to async this last in the queue
+        setTimeout(() => {
+            setIsClearActive(true);
+            setInputFlag(true);
+            setIsError(false);
+            setDateValue('');
+            handleInputBlur('', 'blur');
+        }, 100);
     };
 
     /**
@@ -563,10 +598,10 @@ const Datepicker = ({
                         setIsError={setIsError}
                         disableDates={disableDates}
                     />
-                    {isClearable && (
+                    {isClearable && dateValue !== '' && (
                         <div className="c-datepicker__clear">
                             <Button id="clear" isIconOnly={true} onClick={handleClearClick}>
-                                <CloseIcon size="small" />
+                                <CloseIcon color="#717a8a" size="small" />
                             </Button>
                         </div>
                     )}

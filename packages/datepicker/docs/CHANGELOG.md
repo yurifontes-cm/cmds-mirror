@@ -1,3 +1,19 @@
+## 2.1.0 (2020-02-20)
+
+### 💅 Enhancement
+
+-   [#1045](https://git.campmon.com/CMDS/cmds/issues/1045) Hide the clear button when the input field is empty ([@ryany](https://git.campmon.com/ryany))
+
+-   [#1036](https://git.campmon.com/CMDS/cmds/issues/1036) Change the color of the clear button ([@ryany](https://git.campmon.com/ryany))
+
+### 🐛 Bug fix
+
+-   [#1043](https://git.campmon.com/CMDS/cmds/issues/1043) Fix the issue with the entire screen scrolling when interacting with keyboard arrow keys inside the calendar ([@ryany](https://git.campmon.com/ryany))
+
+-   [#1036](https://git.campmon.com/CMDS/cmds/issues/1036) Fix issues with the clear button in the input field ([@ryany](https://git.campmon.com/ryany))
+
+-   [#1036](https://git.campmon.com/CMDS/cmds/issues/1036) Return the callbank when entering the value with keyboard ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.0.0 (2020-02-17)
 
 ### 💅 Enhancement
