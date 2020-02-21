@@ -1,11 +1,12 @@
 import {useEffect} from 'react';
 import {useLocation} from 'react-router-dom';
 
-export function ScrollToTop() {
+export function ScrollToTop({target}) {
     const {pathname} = useLocation();
 
+    const scrollTarget = target || window;
     useEffect(() => {
-        window.scrollTo(0, 0);
+        scrollTarget.scrollTo(0, 0);
     }, [pathname]);
 
     return null;
