@@ -8,7 +8,7 @@ import {WalkthroughTypography} from './WalkthroughTypography';
 import {WalkthroughNavigation} from './WalkthroughNavigation';
 import {BuildingWithCMDS} from './BuildingWithCMDS';
 import {WalkthroughHome} from './WalkthroughHome';
-import {ScrollToTop} from '~components/ScrollTop';
+import {ScrollToTop} from '~components/ScrollToTop';
 
 const Walkthrough = ({routeProps}) => {
 
