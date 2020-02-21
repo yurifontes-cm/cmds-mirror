@@ -57,7 +57,7 @@ type CallbackTypes = {
     year: string;
     month: string;
     day: string;
-    jsDate: Date | string;
+    jsDate: Date;
     isDateValid: boolean;
 };
 
@@ -433,7 +433,7 @@ const Datepicker = ({
                 day: '00',
                 month: '00',
                 year: '0',
-                jsDate: '',
+                jsDate: new Date(undefined as any), // it will create an Invalid date
                 isDateValid: true,
             });
 
