@@ -337,4 +337,21 @@ describe('Card', () => {
         expect(wrapper.find('.cmds-card.is-selectable.is-selectable--hidden').length).toEqual(1);
     });
 
+    it('should show favorite star and it should trigger onFavorite func', () => {
+        const testFn = jest.fn();
+        const wrapper = mount(
+            <Card
+                id="favorite"
+                isFavoriteEnabled={true}
+                onFavorite={testFn}
+            />
+        );
+
+        expect(wrapper.find('.cmds-card__favorite-input').length).toEqual(1);
+        expect(wrapper.find('.cmds-card__favorite-styled').length).toEqual(1);
+
+        wrapper.find('.cmds-card__favorite-input').simulate('change', {});
+
+        expect(testFn).toHaveBeenCalled();
+    });
 });

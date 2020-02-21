@@ -1,3 +1,7 @@
+#### 5.0.0 (20 Feb 2020)
+* Add: `isFavoriteEnabled` property to allow a Card to be favorited.
+* Change: Replace `icon` functionality with `isFavoriteEnabled` boolean.
+
 #### 4.3.0 (18 Feb 2020)
 * Add: `titleContent` - a property for providing text based dom nodes to the title (wbr, em, span, strong)
 
