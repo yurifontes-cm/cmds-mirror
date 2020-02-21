@@ -1,3 +1,9 @@
+## 2.1.1 (2020-02-21)
+
+### 🐛 Bug fix
+
+-   [#1050](https://git.campmon.com/CMDS/cmds/issues/1050) Return `Invalid date` for all `jsDate` of the empty date ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.1.0 (2020-02-20)
 
 ### 💅 Enhancement
