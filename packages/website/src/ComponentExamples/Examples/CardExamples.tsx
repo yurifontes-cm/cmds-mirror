@@ -138,6 +138,7 @@ interface SelectableCardState {
     hasDescription: boolean;
     hasThumbnail: boolean;
     isLoading: boolean;
+    favoritedCards: string[];
     isSelectable: boolean;
     selectedCards: string[];
     [stateKey: string]: boolean | string[];
@@ -150,6 +151,10 @@ enum SelectableKeys {
     isLoading = 'isLoading',
 }
 
+enum ToggleAttributesKeys {
+    isFavoriteEnabled = 'isFavoriteEnabled',
+}
+
 class SelectableCards extends Component<SelectableCardProps, SelectableCardState> {
     constructor(props) {
         super(props);
@@ -160,6 +165,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
             hasThumbnail: true,
             isLoading: false,
             isSelectable: true,
+            favoritedCards: [],
             selectedCards: [],
         };
     }
@@ -172,6 +178,17 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
             selectedCards: isSelected
                 ? selectedCards.filter(id => id !== cardId)
                 : [cardId, ...selectedCards]
+        });
+    }
+
+    onFavoriteChange = (cardId: string) => {
+        const {favoritedCards} = this.state;
+        const isFavorited = favoritedCards.includes(cardId);
+
+        this.setState({
+            favoritedCards: isFavorited
+                ? favoritedCards.filter(id => id !== cardId)
+                : [cardId, ...favoritedCards]
         });
     }
 
@@ -211,12 +228,25 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
         this.deselectAll();
     }
 
+
+    toggleChoice = (stateKey: string) => () => {
+        this.setState((currentState) => {
+            const currentValue = currentState[stateKey];
+
+            return {
+                [stateKey]: !currentValue,
+            }
+        });
+    }
+
     render() {
         const {
             hasActions,
             hasDescription,
             hasThumbnail,
             isLoading,
+            favoritedCards,
+            isFavoriteEnabled,
             isSelectable,
             selectedCards
         } = this.state;
@@ -275,12 +305,20 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                                 >
                                     {actionButtonText}
                                 </Button>
-                                <Toggle
-                                    checked={isSelectable}
-                                    id="toggle"
-                                    label="Selectable cards"
-                                    onChange={this.toggleSelectable}
-                                />
+                                <Spacing childrenSize="small">
+                                    <Toggle
+                                        checked={isSelectable}
+                                        id="toggle"
+                                        label="Selectable cards"
+                                        onChange={this.toggleSelectable}
+                                    />
+                                    <Toggle
+                                        checked={isFavoriteEnabled}
+                                        id="toggle-favorite"
+                                        label="Favorite enabled"
+                                        onChange={this.toggleChoice(ToggleAttributesKeys.isFavoriteEnabled)}
+                                    />
+                                </Spacing>
                             </div>
                             <Divider spacing="base" />
                             <CardLayout isSelectable={isSelectable}>
@@ -294,6 +332,9 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                                             thumbnailUrl={hasThumbnail ? card.thumbnailUrl : undefined}
                                             href={card.href}
                                             isLoading={isLoading}
+                                            isFavoriteEnabled={isFavoriteEnabled}
+                                            onFavorite={() => this.onFavoriteChange(card.id)}
+                                            isFavorited={favoritedCards.includes(card.id)}
                                             isSelectable={isSelectable}
                                             isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
                                             isSelected={(isSelectable && selectedCards.includes(card.id)) ? true : false}
