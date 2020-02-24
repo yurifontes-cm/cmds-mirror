@@ -170,6 +170,7 @@
   "resolutions": {
     "ajv": "6.8.1"
   },
+  "browserslist": ["last 2 versions"],
   "jest": {
     "collectCoverageFrom": [
       "packages/**/src/*.{jsx}",
