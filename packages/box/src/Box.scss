@@ -33,8 +33,44 @@
  * Spacing.
  *
  *
- * Top sizes.
+ * All sides.
  **/
+
+.cmds-box--spacing-none {
+    padding: initial;
+}
+
+.cmds-box--spacing-tiny {
+    padding: rem($cmds-g-space-tiny);
+}
+
+.cmds-box--spacing-small {
+    padding: rem($cmds-g-space-small);
+}
+
+.cmds-box--spacing-base {
+    padding: rem($cmds-g-space-regular);
+}
+
+.cmds-box--spacing-medium {
+    padding: rem($cmds-g-space-medium);
+}
+
+.cmds-box--spacing-large {
+    padding: rem($cmds-g-space-large);
+}
+
+.cmds-box--spacing-x-large {
+    padding: rem($cmds-g-space-x-large);
+}
+
+.cmds-box--spacing-top-xx-large {
+    padding: rem($cmds-g-space-xx-large);
+}
+
+/**
+ * Top sizes.
+ */
 
 .cmds-box--spacing-top-none {
     padding-top: initial;

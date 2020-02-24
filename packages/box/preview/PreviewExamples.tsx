@@ -215,5 +215,20 @@ export const examples = [
                 </Box>
             </div>
         )
+    },
+    {
+        name: 'All sides',
+        category: 'Spacing',
+        component: () => (
+            <div style={{width: '400px'}}>
+                <Box
+                    appearance="dark"
+                    spacing="large"
+                >
+                    <p>Send your first email</p>
+                    <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+                </Box>
+            </div>
+        )
     }
 ];

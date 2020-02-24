@@ -1,5 +1,5 @@
 #### 3.1.0 (24 Feb 2020)
-* Add: Spacing properties (`topSpacing`, `rightSpacing`, `bottomSpacing`, `leftSpacing`) to apply spacing to inside of Box.
+* Add: Spacing properties (`spacing`, `topSpacing`, `rightSpacing`, `bottomSpacing`, `leftSpacing`) to apply spacing to inside of Box.
 
 #### 3.0.0 (28 Oct 2019)
 

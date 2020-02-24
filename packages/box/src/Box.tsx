@@ -19,6 +19,7 @@ interface Props {
     children: React.ReactNode | React.ReactNode[];
     onClose?: () => void;
     toggleActive?: () => void;
+    spacing?: Sizes;
     bottomSpacing?: Sizes;
     topSpacing?: Sizes;
     leftSpacing?: Sizes;
@@ -40,6 +41,19 @@ class Box extends PureComponent<Props, {}> {
          * The close button will only appear if this is specified.
          */
         onClose: PropTypes.func,
+        /**
+         * Adds spacing to the inside of the component, on all four sides.
+         */
+        spacing: PropTypes.oneOf([
+            'tiny',
+            'small',
+            'base',
+            'medium',
+            'large',
+            'x-large',
+            'xx-large',
+            'none',
+        ]),
         /**
          * Adds spacing to the inside of the component, on the top.
          */
@@ -103,6 +117,7 @@ class Box extends PureComponent<Props, {}> {
             appearance,
             children,
             onClose,
+            spacing,
             bottomSpacing,
             topSpacing,
             leftSpacing,
@@ -120,6 +135,7 @@ class Box extends PureComponent<Props, {}> {
             {
                 'cmds-box': true,
                 [`cmds-box--${appearanceType}`]: appearanceType,
+                [`cmds-box--spacing-${spacing}`]: spacing,
                 [`cmds-box--spacing-top-${topSpacing}`]: topSpacing,
                 [`cmds-box--spacing-right-${rightSpacing}`]: rightSpacing,
                 [`cmds-box--spacing-bottom-${bottomSpacing}`]: bottomSpacing,
