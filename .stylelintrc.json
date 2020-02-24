@@ -1,7 +1,12 @@
 {
     "plugins": ["stylelint-order", "stylelint-scss"],
     "rules": {
-        "scss/dollar-variable-pattern": "^cmds-",
+        "declaration-block-no-duplicate-properties": true,
+        "selector-pseudo-class-no-unknown": true,
+        "no-duplicate-at-import-rules": true,
+        "no-extra-semicolons": true,
+        "scss/dollar-variable-pattern": "^cmds-|^envelope-",
+        "selector-class-pattern": "cmds-[a-z]+|is-[a-z]|envelope-",
         "scss/selector-no-union-class-name": true,
 		"order/order": [
 			"custom-properties",
