@@ -4,7 +4,7 @@
  *  Overflow menu
  */
 
-$overflow-menu-icon-padding: calc(rem($cmds-g-space-tiny) - 1px);
+$cmds-overflow-menu-icon-padding: calc(rem($cmds-g-space-tiny) - 1px);
 
 .cmds-overflow-menu {
     display: inline-block;
@@ -15,13 +15,13 @@ $overflow-menu-icon-padding: calc(rem($cmds-g-space-tiny) - 1px);
     border: 1px solid transparent;
     border-radius: rem(3);
     color: $cmds-g-color-grey-900;
-    padding: $overflow-menu-icon-padding;
+    padding: $cmds-overflow-menu-icon-padding;
 
     &.is-active,
     &.is-active:hover,
     &.is-active:focus {
-        border-color: transparent;
         background-color: rgba($cmds-g-color-blue-600, 0.25);
+        border-color: transparent;
     }
 }
 

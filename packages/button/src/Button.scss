@@ -403,8 +403,8 @@ $cmds-button-transition: 0.1s;
  */
 
 .cmds-button__loading-wrapper {
-    position: absolute;
     left: 50%; // [1]
+    position: absolute;
     top: 50%;
     transform: translate(-50%, -50%); // [1]
 }

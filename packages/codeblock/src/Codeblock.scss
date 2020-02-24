@@ -106,7 +106,7 @@ $cmds-button-transition: 0.1s;
     }
 
     &:active {
-        transform: $cmds-button-transform-pressed;
         text-shadow: none;
+        transform: $cmds-button-transform-pressed;
     }
 }

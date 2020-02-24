@@ -27,24 +27,24 @@
 }
 
 .cmds-modal.cmds-modal--appearance-takeover {
+    align-items: center;
     background: #fff;
-    position: absolute;
-    left: 1px;
-    top: 1px;
-    right: 1px;
     bottom: 1px;
     display: flex;
-    align-items: center;
     justify-content: center;
+    left: 1px;
+    position: absolute;
+    right: 1px;
+    top: 1px;
 }
 
 // excludes IE11 which has a bug which causes the takeover to obscure the border on a modal
 @supports (display: grid) {
     .cmds-modal--appearance-takeover {
-        left: 0;
-        top: 0;
-        right: 0;
         bottom: 0;
+        left: 0;
+        right: 0;
+        top: 0;
     }
 }
 
@@ -52,12 +52,12 @@
     animation: modal-fadeIn $cmds-g-transition-base $cmds-g-transition-ease-in-out;
     border: 0;
     border-radius: none;
-    left: initial;
-    top: initial;
     bottom: initial;
-    right: initial;
+    left: initial;
     margin-bottom: initial;
     padding: initial;
+    right: initial;
+    top: initial;
     transform: initial;
 }
 
@@ -143,8 +143,8 @@
  */
 .cmds-modal__or {
     color: $cmds-g-color-grey-700;
-    font-size: rem($cmds-g-font-size-small);
     display: inline-block;
+    font-size: rem($cmds-g-font-size-small);
     margin: 0 rem(5) 0 rem(20);
 }
 
@@ -180,9 +180,9 @@
     .cmds-modal__inner {
         display: flex;
         flex-direction: column;
-        margin-right: 0;
-        margin-left: 0;
         height: calc(100vh - 100px);
+        margin-left: 0;
+        margin-right: 0;
         max-width: rem(1314);
         padding-bottom: rem($cmds-g-space-base);
         top: rem(50);

@@ -2,12 +2,12 @@
 @import '@cmds/input/dist/component.css';
 @import '@cmds/form-hint/dist/component.css';
 
-$datepicker-width: rem(328);
+$cmds-datepicker-width: rem(328);
 
 .c-datepicker__nav-wrapper {
     // position: relative;
     position: absolute;
-    width: $datepicker-width;
+    width: $cmds-datepicker-width;
 }
 
 .c-datepicker__nav {
@@ -58,7 +58,7 @@ $datepicker-width: rem(328);
     overflow: hidden;
     padding: rem(20) rem(20);
     position: absolute;
-    width: $datepicker-width;
+    width: $cmds-datepicker-width;
     z-index: $cmds-g-layer-context-menu;
 }
 
@@ -97,8 +97,8 @@ $datepicker-width: rem(328);
     &:hover,
     &:focus,
     &:active {
-        color: $cmds-g-color-grey;
         background: $cmds-g-color-grey-100;
+        color: $cmds-g-color-grey;
     }
 
     &.is-current {

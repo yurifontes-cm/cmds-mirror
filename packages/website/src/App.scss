@@ -50,18 +50,18 @@ html {
 }
 
 body {
+    background-color: #fafafb;
     color: $primary;
     font-family: $cmds-g-font-family;
     font-size: rem($cmds-g-font-size);
-    background-color: #fafafb;
     margin: 0;
     overflow: auto;
 }
 
 hr {
+    background: $cmds-g-color-grey-400;
     border: 0;
     border-bottom: 1px dashed $cmds-g-color-grey-100;
-    background: $cmds-g-color-grey-400;
     margin-bottom: 2rem;
     margin-top: 2rem;
 }
@@ -75,9 +75,9 @@ hr {
     background-color: $cmds-g-color-light-grey;
     border-radius: rem($cmds-g-border-radius-small);
     color: $cmds-g-color-almost-black;
-    padding: 0.3em 0.45em;
     margin-left: rem(2);
     margin-right: rem(2);
+    padding: 0.3em 0.45em;
 }
 
 a {
@@ -149,8 +149,8 @@ dd + dt {
 .c-sidebar {
     background-color: #fff;
     flex-shrink: 0;
-    min-height: 100vh;
     max-height: 100vh;
+    min-height: 100vh;
     overflow-x: hidden;
     overflow-y: auto;
     padding-bottom: 0;
@@ -163,11 +163,11 @@ dd + dt {
 }
 
 .c-sidebar__heading-components {
-    margin: 0;
-    padding: 0;
-    margin-bottom: 1rem;
-    font-weight: 700;
     font-size: 12px;
+    font-weight: 700;
+    margin: 0;
+    margin-bottom: 1rem;
+    padding: 0;
     text-transform: uppercase;
 }
 
@@ -183,8 +183,8 @@ dd + dt {
     margin-bottom: 0.15rem;
     margin-left: 0.35rem;
     transform: rotate(270deg);
-    width: 0.5rem;
     vertical-align: middle;
+    width: 0.5rem;
 }
 
 .c-sidebar__category-button--is-open .c-sidebar__category-button-caret {
@@ -259,9 +259,9 @@ dd + dt {
  */
 
 .c-preview__page-link {
-    text-decoration: none;
     color: #2a53c9;
     font-size: 1.5rem;
+    text-decoration: none;
 }
 
 /**
@@ -271,8 +271,8 @@ dd + dt {
 .doc-h1 {
     color: $cmds-g-color-almost-black;
     font-size: 5rem;
-    line-height: 1.05;
     font-weight: 700;
+    line-height: 1.05;
 }
 
 .doc-h2 {
@@ -331,8 +331,8 @@ dd + dt {
 }
 
 .doc-props-list {
-    list-style-type: disc;
     line-height: 1.8;
+    list-style-type: disc;
     margin-left: rem(20);
 }
 
@@ -417,8 +417,8 @@ dd + dt {
 
 .doc-component-preview__label {
     position: absolute;
-    top: rem($cmds-g-space-tiny);
     right: rem($cmds-g-space-tiny);
+    top: rem($cmds-g-space-tiny);
 }
 
 .doc-longdesc--closed {
@@ -524,8 +524,8 @@ dd + dt {
 
 .c-example-title {
     border-bottom: 1px solid $cmds-g-color-grey-400;
-    font-weight: 500;
     font-size: rem($cmds-g-font-size-x-large);
+    font-weight: 500;
     margin-bottom: 1rem;
     margin-top: 1rem;
 }
@@ -613,8 +613,8 @@ dd + dt {
     border-radius: 3px;
     display: block;
     height: 1rem;
-    width: 1rem;
     vertical-align: middle;
+    width: 1rem;
 }
 
 .c-props-table td em {
@@ -654,8 +654,8 @@ dd + dt {
 }
 
 .doc-changelog h3 + ul {
-    margin-top: rem($cmds-g-space-tiny);
     margin-left: rem($cmds-g-space-x-large);
+    margin-top: rem($cmds-g-space-tiny);
 }
 
 .doc-changelog ul + h3 {
@@ -686,8 +686,8 @@ dd + dt {
 }
 
 .c-highlight-error {
-    color: $cmds-g-color-red-600;
     border-bottom: 1px dashed $cmds-g-color-red-200;
+    color: $cmds-g-color-red-600;
 }
 
 /**

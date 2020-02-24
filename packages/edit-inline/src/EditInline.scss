@@ -12,8 +12,8 @@ $cmds-edit-inline-underline-weight: 1px;
 
 .cmds-edit-inline__pseudo-fieldset {
     display: inline-block;
-    margin-right: rem($cmds-g-spacing-x-small);
     margin-bottom: rem(1);
+    margin-right: rem($cmds-g-spacing-x-small);
     position: relative;
     width: 100%;
 }

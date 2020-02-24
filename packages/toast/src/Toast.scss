@@ -22,9 +22,9 @@ $cmds-toast-padding: rem($cmds-g-space-base);
 }
 
 .cmds-toast__inner::before {
-    content: '';
-    border-top-left-radius: rem($cmds-g-border-radius-large);
     border-bottom-left-radius: rem($cmds-g-border-radius-large);
+    border-top-left-radius: rem($cmds-g-border-radius-large);
+    content: '';
     height: 100%;
     left: 0;
     position: absolute;

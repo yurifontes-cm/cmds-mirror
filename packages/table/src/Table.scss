@@ -297,8 +297,8 @@ $cmds-td-height: 80;
         border-radius: rem($cmds-g-border-radius-small);
         color: $cmds-g-color-medium-grey;
         display: flex;
-        justify-content: center;
         height: rem($cmds-tr-favorite-icon-dimensions);
+        justify-content: center;
         position: absolute;
         top: 0; // [5]
         width: rem($cmds-tr-favorite-icon-dimensions);

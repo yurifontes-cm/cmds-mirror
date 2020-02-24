@@ -6,7 +6,7 @@
  * 1. Prevents icons from shrinking.
  */
 
-$step-height: 28;
+$cmds-step-height: 28;
 
 .cmds-steps {
     display: flex;
@@ -15,10 +15,10 @@ $step-height: 28;
     &::before {
         border: rem(1) dashed #d2d7df;
         content: '';
-        height: calc(100% - #{$step-height}px);
+        height: calc(100% - #{$cmds-step-height}px);
         left: rem(13);
         position: absolute;
-        top: rem($step-height);
+        top: rem($cmds-step-height);
     }
 
     &:last-child::before {

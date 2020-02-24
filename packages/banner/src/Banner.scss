@@ -8,9 +8,9 @@
     position: relative;
 
     &::before {
-        content: '';
-        border-top-left-radius: 3px;
         border-bottom-left-radius: 3px;
+        border-top-left-radius: 3px;
+        content: '';
         height: 100%;
         left: 0;
         position: absolute;
@@ -84,8 +84,8 @@
 
 .cmds-banner__close {
     color: $cmds-g-color-grey-700;
-    position: absolute;
     padding: rem(16) rem(20);
+    position: absolute;
     right: 0;
     top: 0;
 

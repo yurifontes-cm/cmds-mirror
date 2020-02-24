@@ -4,7 +4,7 @@
  *  Meter
  */
 
-$meter-length: 65px;
+$cmds-meter-length: 65px;
 
 .c-meter {
     display: inline-block;
@@ -13,8 +13,8 @@ $meter-length: 65px;
 }
 
 .c-meter-gauge {
-    stroke-dasharray: $meter-length;
-    stroke-dashoffset: calc(-1 * ($meter-length / 2));
+    stroke-dasharray: $cmds-meter-length;
+    stroke-dashoffset: calc(-1 * ($cmds-meter-length / 2));
     stroke-width: 10px;
     transition: all 0.8s cubic-bezier(0.86, 0, 0.07, 1);
 }

@@ -70,11 +70,11 @@
 
 .cmds-choice-icon {
     opacity: 0;
+    pointer-events: none;
     position: absolute;
     right: rem(14);
     top: rem(14);
     transition: all $cmds-g-transition-base $cmds-g-transition-ease;
-    pointer-events: none;
     visibility: hidden;
 }
 

@@ -5,8 +5,8 @@
 }
 
 .cmds-select-inner {
-    position: relative;
     display: block;
+    position: relative;
 }
 
 /**
@@ -70,9 +70,9 @@
     color: $cmds-g-color-grey-700;
     pointer-events: none;
     position: absolute;
+    right: rem($cmds-g-spacing);
     top: 50%;
     transform: translateY(-50%);
-    right: rem($cmds-g-spacing);
 }
 
 .cmds-select.is-disabled .cmds-select__icon {
