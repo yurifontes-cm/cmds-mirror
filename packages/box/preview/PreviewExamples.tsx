@@ -59,6 +59,34 @@ export const examples = [
         )
     },
     {
+        name: 'Default – none',
+        category: 'Spacing',
+        component: () => (
+            <Box
+                appearance="dark"
+            >
+                <p>Send your first email</p>
+                <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+            </Box>
+        )
+    },
+    {
+        name: 'None',
+        category: 'Spacing',
+        component: () => (
+            <Box
+                appearance="dark"
+                topSpacing="none"
+                rightSpacing="none"
+                bottomSpacing="none"
+                leftSpacing="none"
+            >
+                <p>Send your first email</p>
+                <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+            </Box>
+        )
+    },
+    {
         name: 'Tiny',
         category: 'Spacing',
         component: () => (
