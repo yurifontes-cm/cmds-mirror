@@ -57,5 +57,178 @@ export const examples = [
                 )}
             </BoxWrapper>
         )
+    },
+    {
+        name: 'Default – none',
+        category: 'Spacing',
+        component: () => (
+            <Box
+                appearance="dark"
+            >
+                <p>Send your first email</p>
+                <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+            </Box>
+        )
+    },
+    {
+        name: 'None',
+        category: 'Spacing',
+        component: () => (
+            <Box
+                appearance="dark"
+                topSpacing="none"
+                rightSpacing="none"
+                bottomSpacing="none"
+                leftSpacing="none"
+            >
+                <p>Send your first email</p>
+                <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+            </Box>
+        )
+    },
+    {
+        name: 'Tiny',
+        category: 'Spacing',
+        component: () => (
+            <Box
+                appearance="dark"
+                topSpacing="tiny"
+                rightSpacing="tiny"
+                bottomSpacing="tiny"
+                leftSpacing="tiny"
+            >
+                <p>Send your first email</p>
+                <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+            </Box>
+        )
+    },
+    {
+        name: 'Small',
+        category: 'Spacing',
+        component: () => (
+            <Box
+                appearance="dark"
+                topSpacing="small"
+                rightSpacing="small"
+                bottomSpacing="small"
+                leftSpacing="small"
+            >
+                <p>Send your first email</p>
+                <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+            </Box>
+        )
+    },
+    {
+        name: 'Base',
+        category: 'Spacing',
+        component: () => (
+            <Box
+                appearance="dark"
+                topSpacing="base"
+                rightSpacing="base"
+                bottomSpacing="base"
+                leftSpacing="base"
+            >
+                <p>Send your first email</p>
+                <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+            </Box>
+        )
+    },
+    {
+        name: 'Medium',
+        category: 'Spacing',
+        component: () => (
+            <Box
+                appearance="dark"
+                topSpacing="medium"
+                rightSpacing="medium"
+                bottomSpacing="medium"
+                leftSpacing="medium"
+            >
+                <p>Send your first email</p>
+                <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+            </Box>
+        )
+    },
+    {
+        name: 'Large',
+        category: 'Spacing',
+        component: () => (
+            <Box
+                appearance="dark"
+                topSpacing="large"
+                rightSpacing="large"
+                bottomSpacing="large"
+                leftSpacing="large"
+            >
+                <p>Send your first email</p>
+                <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+            </Box>
+        )
+    },
+    {
+        name: 'X-Large',
+        category: 'Spacing',
+        component: () => (
+            <Box
+                appearance="dark"
+                topSpacing="x-large"
+                rightSpacing="x-large"
+                bottomSpacing="x-large"
+                leftSpacing="x-large"
+            >
+                <p>Send your first email</p>
+                <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+            </Box>
+        )
+    },
+    {
+        name: 'XX-Large',
+        category: 'Spacing',
+        component: () => (
+            <Box
+                appearance="dark"
+                topSpacing="xx-large"
+                rightSpacing="xx-large"
+                bottomSpacing="xx-large"
+                leftSpacing="xx-large"
+            >
+                <p>Send your first email</p>
+                <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+            </Box>
+        )
+    },
+    {
+        name: 'Mixed',
+        category: 'Spacing',
+        component: () => (
+            <div style={{width: '400px'}}>
+                <Box
+                    appearance="dark"
+                    topSpacing="x-large"
+                    rightSpacing="medium"
+                    bottomSpacing="large"
+                    leftSpacing="x-large"
+                >
+                    <p>Send your first email</p>
+                    <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+                </Box>
+            </div>
+        )
+    },
+    {
+        name: 'All sides',
+        category: 'Spacing',
+        component: () => (
+            <div style={{width: '400px'}}>
+                <Box
+                    appearance="dark"
+                    spacing="large"
+                >
+                    <p>Send your first email</p>
+                    <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
+                </Box>
+            </div>
+        )
     }
 ];

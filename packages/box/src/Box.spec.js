@@ -79,4 +79,22 @@ describe('Box', () => {
 
         expect(wrapper.find('.cmds-box__close').length).toEqual(1);
     });
+
+    it('should render correct spacing', () => {
+        const wrapper = mount(
+            <Box
+                topSpacing="large"
+                rightSpacing="small"
+                bottomSpacing="tiny"
+                leftSpacing="x-large"
+            >
+                <p>Campaign Monitor</p>
+            </Box>
+        );
+
+        expect(wrapper.find('.cmds-box--spacing-top-large').length).toEqual(1);
+        expect(wrapper.find('.cmds-box--spacing-right-small').length).toEqual(1);
+        expect(wrapper.find('.cmds-box--spacing-bottom-tiny').length).toEqual(1);
+        expect(wrapper.find('.cmds-box--spacing-left-x-large').length).toEqual(1);
+    });
 });
