@@ -4,12 +4,12 @@
  *  Colorpicker
  */
 
-.colorpicker-wrapper {
+.cmds-colorpicker-wrapper {
     display: inline-block;
     position: relative;
 }
 
-.colorpicker-inner {
+.cmds-colorpicker-inner {
     background: #fff;
     border: 1px solid #d2d7dd;
     border-radius: 3px;
@@ -22,7 +22,7 @@
     }
 }
 
-.colorpicker {
+.cmds-colorpicker {
     position: absolute;
     width: 304px;
     height: 338px;
@@ -36,12 +36,12 @@
     left: 0;
     z-index: 10;
 
-    .cmds-label:not(.cmds-g-visuallyhidden) + .colorpicker-inner & {
+    .cmds-label:not(.cmds-g-visuallyhidden) + .cmds-colorpicker-inner & {
         top: 76px;
     }
 }
 
-.map {
+.cmds-colorpicker__map {
     position: absolute;
     overflow: hidden;
     user-select: none;
@@ -102,7 +102,7 @@
     }
 }
 
-.slider {
+.cmds-colorpicker__slider {
     position: absolute;
     user-select: none;
 
@@ -191,7 +191,7 @@
     left: 1em;
     right: 2em;
 
-    .slider {
+    .cmds-colorpicker__slider {
         background: #fff
             url('data:image/gif;base64,R0lGODdhEAAQAPEAAMvLy8zMzP///wAAACwAAAAAEAAQAEACHYxvosstCAEMrq6Jj812Y59NIDQipdY5XLWqH4sVADs=')
             repeat;
@@ -209,7 +209,7 @@
 .with-opacity-slider {
     height: 14em;
 
-    .map {
+    .cmds-colorpicker__map {
         bottom: 2em;
     }
 
@@ -227,7 +227,7 @@
     outline: 0;
 }
 
-.output {
+.cmds-colorpicker__output {
     border: 1px solid $cmds-g-color-light-grey;
     border-radius: 3px;
     margin-right: 1rem;
@@ -236,7 +236,7 @@
     position: relative;
 }
 
-.output-icon {
+.cmds-colorpicker__output-icon {
     position: absolute;
     bottom: 3px;
     right: 3px;

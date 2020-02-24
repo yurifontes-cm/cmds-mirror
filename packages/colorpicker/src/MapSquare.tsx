@@ -12,7 +12,7 @@ type MapSquareProps = {
 };
 
 const MapSquare = ({y = 0, x = 0, backgroundColor = 'transparent', className = '', max, onChange}: MapSquareProps) => {
-    const classes = classNames('map', className);
+    const classes = classNames('cmds-colorpicker__map', className);
 
     return (
         <ColorpickerHelper

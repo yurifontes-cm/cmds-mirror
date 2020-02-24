@@ -160,7 +160,7 @@ this.setState({initLoading: false});
         const displayColor = initLoading ? defaultColor : inputValue;
 
         return (
-            <div className={`colorpicker-wrapper qa-colorpicker-${id}`}>
+            <div className={`cmds-colorpicker-wrapper qa-colorpicker-${id}`}>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,
@@ -169,9 +169,9 @@ this.setState({initLoading: false});
                     htmlFor={id}>
                     {label}
                 </label>
-                <div className="colorpicker-inner">
-                    <div style={{background: defaultColor}} className="output" onClick={this.onFocus}>
-                        <svg className="output-icon" width="9" height="9" xmlns="http://www.w3.org/2000/svg">
+                <div className="cmds-colorpicker-inner">
+                    <div style={{background: defaultColor}} className="cmds-colorpicker__output" onClick={this.onFocus}>
+                        <svg className="cmds-colorpicker__output-icon" width="9" height="9" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="M6.88 1.12C8.05-.05 9 .35 9 2v4c0 1.657-1.349 3-3 3H2C.343 9-.05 8.05 1.12 6.88l5.76-5.76z"
                                 fill="#FFF"
@@ -203,7 +203,7 @@ this.setState({initLoading: false});
                             {isActive && (
                                 <ReactClickOutside id="colorpicker1" excludeIds={['colorpicker1']} callback={() => {}}>
                                     <ColorKeys keyMap={{Escape: this.onToggleActive}}>
-                                        <div className="colorpicker">
+                                        <div className="cmds-colorpicker">
                                             <div className="hue-slider">
                                                 <PureSlider
                                                     vertical={this.state.isSliderVertical}

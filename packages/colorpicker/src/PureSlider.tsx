@@ -12,7 +12,7 @@ type PureSliderProps = {
 };
 
 const PureSlider = ({max, vertical, value, onChange}: PureSliderProps) => {
-    const classes = classNames('slider', vertical ? 'vertical' : 'horizontal');
+    const classes = classNames('cmds-colorpicker__slider', vertical ? 'vertical' : 'horizontal');
 
     return (
         <ColorpickerHelper
