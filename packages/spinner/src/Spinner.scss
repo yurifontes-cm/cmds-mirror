@@ -38,10 +38,6 @@
     font-size: em($cmds-g-font-size-4x-large);
 }
 
-.cmds-spinner--small .c-spinner__indicator {
-    font-size: em($cmds-g-font-size-x-small);
-}
-
 @keyframes spin {
     0% {
         transform: rotate(0deg);
