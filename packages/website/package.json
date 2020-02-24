@@ -26,7 +26,7 @@
     "@cmds/activity-gauge": "^3.0.3",
     "@cmds/banner": "^9.0.0",
     "@cmds/bar-chart": "^4.0.0",
-    "@cmds/box": "^3.0.0",
+    "@cmds/box": "^3.1.0",
     "@cmds/breadcrumbs": "^2.0.1",
     "@cmds/button": "^9.2.2",
     "@cmds/card": "^5.0.0",
