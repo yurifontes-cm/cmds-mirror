@@ -1,6 +1,6 @@
 {
     "extends": ["prettier"],
-    "plugins": ["@typescript-eslint", "react", "compat", "react-hooks", "babel", "prettier"],
+    "plugins": ["@typescript-eslint", "react", "react-hooks", "babel", "prettier"],
     "env": {
         "browser": true
     },
@@ -114,7 +114,6 @@
         "max-depth": [2, 3],
         "max-params": [2, 4],
         "no-plusplus": 2,
-        "compat/compat": "error",
         "no-shadow-restricted-names": 2,
         "no-shadow": 2,
         "no-undef": 2,

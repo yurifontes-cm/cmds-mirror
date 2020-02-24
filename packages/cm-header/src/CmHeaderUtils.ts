@@ -144,7 +144,6 @@ export const getFilteredClients = (clients: ClientListItem[], searchFilter?: str
  * @param domNode HTML Element
  */
 export const getFocusableElements = (domNode: HTMLElement) => {
-    // eslint-disable-next-line compat/compat
     return Array.from(domNode.querySelectorAll('input, select, textarea, a:not(.is-disabled), button:not([disabled])'));
 };
 
