@@ -12,11 +12,17 @@ const closeSVGPath =
 
 type Appearance = 'dark' | 'light';
 
+type Sizes = 'tiny' | 'small' | 'base' | 'medium' | 'large' | 'x-large' | 'xx-large' | 'none';
+
 interface Props {
     appearance: Appearance;
     children: React.ReactNode | React.ReactNode[];
     onClose?: () => void;
     toggleActive?: () => void;
+    bottomSpacing?: Sizes;
+    topSpacing?: Sizes;
+    leftSpacing?: Sizes;
+    rightSpacing?: Sizes;
 }
 
 class Box extends PureComponent<Props, {}> {
@@ -34,6 +40,58 @@ class Box extends PureComponent<Props, {}> {
          * The close button will only appear if this is specified.
          */
         onClose: PropTypes.func,
+        /**
+         * Adds spacing to the inside of the component, on the top.
+         */
+        topSpacing: PropTypes.oneOf([
+            'tiny',
+            'small',
+            'base',
+            'medium',
+            'large',
+            'x-large',
+            'xx-large',
+            'none',
+        ]),
+        /**
+         * Adds spacing to the inside of the component, on the right.
+         */
+        rightSpacing: PropTypes.oneOf([
+            'tiny',
+            'small',
+            'base',
+            'medium',
+            'large',
+            'x-large',
+            'xx-large',
+            'none',
+        ]),
+        /**
+         * Adds spacing to the inside of the component, on the bottom.
+         */
+        bottomSpacing: PropTypes.oneOf([
+            'tiny',
+            'small',
+            'base',
+            'medium',
+            'large',
+            'x-large',
+            'xx-large',
+            'none',
+        ]),
+        /**
+         * Adds spacing to the inside of the component, on the left.
+         */
+        leftSpacing: PropTypes.oneOf([
+            'tiny',
+            'small',
+            'base',
+            'medium',
+            'large',
+            'x-large',
+            'xx-large',
+            'none',
+        ]),
     };
 
     static defaultProps = {
@@ -45,6 +103,10 @@ class Box extends PureComponent<Props, {}> {
             appearance,
             children,
             onClose,
+            bottomSpacing,
+            topSpacing,
+            leftSpacing,
+            rightSpacing,
         } = this.props;
 
         const appearanceTypes = {
@@ -58,6 +120,10 @@ class Box extends PureComponent<Props, {}> {
             {
                 'cmds-box': true,
                 [`cmds-box--${appearanceType}`]: appearanceType,
+                [`cmds-box--spacing-top-${topSpacing}`]: topSpacing,
+                [`cmds-box--spacing-right-${rightSpacing}`]: rightSpacing,
+                [`cmds-box--spacing-bottom-${bottomSpacing}`]: bottomSpacing,
+                [`cmds-box--spacing-left-${leftSpacing}`]: leftSpacing,
             },
         );
 
