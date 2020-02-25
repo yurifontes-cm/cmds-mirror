@@ -14,10 +14,10 @@ const StatusBar = ({level}: StatusBarProps) => {
     return (
         <div
             className={classNames({
-                'c-status-bar': true,
-                [`c-status-bar--${level}`]: true,
+                'cmds-status-bar': true,
+                [`cmds-status-bar--${level}`]: true,
             })}>
-            <div className="c-status-bar__inner" />
+            <div className="cmds-status-bar__inner" />
         </div>
     );
 };

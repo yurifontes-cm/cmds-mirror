@@ -4,7 +4,7 @@
  *  StatusBar
  */
 
-.c-status-bar {
+.cmds-status-bar {
     height: rem(4);
     margin-top: rem($cmds-g-space-tiny);
     overflow: hidden;
@@ -33,19 +33,19 @@
     }
 }
 
-.c-status-bar--1 {
+.cmds-status-bar--1 {
     background-color: $cmds-g-color-red-700;
 }
 
-.c-status-bar--2 {
+.cmds-status-bar--2 {
     background-color: $cmds-g-color-orange-400;
 }
 
-.c-status-bar--3 {
+.cmds-status-bar--3 {
     background-color: $cmds-g-color-green-400;
 }
 
-.c-status-bar__inner {
+.cmds-status-bar__inner {
     height: 100%;
     left: 0;
     position: absolute;
@@ -62,15 +62,15 @@
         transition: transform $cmds-g-transition-base $cmds-g-transition-ease-in-out;
         width: 100%;
 
-        .c-status-bar--1 & {
+        .cmds-status-bar--1 & {
             transform: translateX(33.333%);
         }
 
-        .c-status-bar--2 & {
+        .cmds-status-bar--2 & {
             transform: translateX(66.666%);
         }
 
-        .c-status-bar--3 & {
+        .cmds-status-bar--3 & {
             transform: translateX(100%);
         }
     }

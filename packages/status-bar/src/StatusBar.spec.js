@@ -1,11 +1,11 @@
 import {shallow} from 'enzyme';
 import React from 'react';
-import {StatusBar} from './index';
+import {StatusBar} from './StatusBar';
 
 describe('StatusBar', () => {
     it('should render the status bar', () => {
         const wrapper = shallow(<StatusBar level={2} />);
 
-        expect(wrapper.find('.c-status-bar--2').length).toEqual(1);
+        expect(wrapper.find('.cmds-status-bar--2').length).toEqual(1);
     });
 });
