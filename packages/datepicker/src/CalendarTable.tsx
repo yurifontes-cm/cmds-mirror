@@ -67,11 +67,11 @@ const CalendarTable = ({
     };
 
     return (
-        <table className="c-datepicker__calendar-table" role="presentation">
+        <table className="cmds-datepicker__calendar-table" role="presentation">
             <thead>
                 <tr>
                     {daysList.map((dayItem, index) => (
-                        <th key={index} className="c-datepicker__weekday">
+                        <th key={index} className="cmds-datepicker__weekday">
                             {dayItem.slice(0, 1)}
                         </th>
                     ))}
@@ -106,7 +106,7 @@ const CalendarTable = ({
                                                     true
                                                 ),
                                             },
-                                            'c-datepicker__day--btn'
+                                            'cmds-datepicker__day--btn'
                                         )}
                                         onClick={
                                             onSelectDate({

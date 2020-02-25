@@ -542,7 +542,7 @@ const Datepicker = ({
     useEffect(() => {
         if (focusFalg) return;
 
-        const focusableElement = document.querySelector<HTMLButtonElement>('.is-selected.c-datepicker__day--btn');
+        const focusableElement = document.querySelector<HTMLButtonElement>('.is-selected.cmds-datepicker__day--btn');
 
         if (!focusableElement || !focusableElement.classList.contains('is-selected')) return;
 
@@ -555,7 +555,7 @@ const Datepicker = ({
         if (!currentCal.current) return;
 
         // update height
-        updateCalHeight(currentCal.current.querySelector('.c-datepicker__calendar-table') as any);
+        updateCalHeight(currentCal.current.querySelector('.cmds-datepicker__calendar-table') as any);
 
         // mark the current date
         setCal({
@@ -570,19 +570,19 @@ const Datepicker = ({
     useEffect(() => {
         if (!currentCal.current) return;
 
-        updateCalHeight(currentCal.current.querySelector<HTMLTableElement>('.c-datepicker__calendar-table') as any);
+        updateCalHeight(currentCal.current.querySelector<HTMLTableElement>('.cmds-datepicker__calendar-table') as any);
     }, [cal]);
 
     // classNames
     const datepickerClassNames = classNames({
-        'c-datepicker': true,
+        'cmds-datepicker': true,
         'has-no-label': hideLabel,
     });
 
     return (
         <ReactClickOutside id={`datepicker-${calId}`} callback={handleClickOutside}>
             <div className={datepickerClassNames}>
-                <div className="c-datepicker__input-wrapper">
+                <div className="cmds-datepicker__input-wrapper">
                     <DateInput
                         onChangeDate={onChangeDate}
                         onFocus={handleInputFocus}
@@ -599,7 +599,7 @@ const Datepicker = ({
                         disableDates={disableDates}
                     />
                     {isClearable && dateValue !== '' && (
-                        <div className="c-datepicker__clear">
+                        <div className="cmds-datepicker__clear">
                             <Button id="clear" isIconOnly={true} onClick={handleClearClick}>
                                 <CloseIcon color="#717a8a" size="small" />
                             </Button>
@@ -609,9 +609,9 @@ const Datepicker = ({
                 {showCal && (
                     <Fragment>
                         <CalendarNav onPrevious={handlePrevious} onNext={handleNext} />
-                        <div style={curCalSize} className="c-datepicker__calendars-view">
-                            <div ref={calendars} className="c-datepicker__calendars">
-                                <div ref={prevCal} className="c-datepicker__calendar">
+                        <div style={curCalSize} className="cmds-datepicker__calendars-view">
+                            <div ref={calendars} className="cmds-datepicker__calendars">
+                                <div ref={prevCal} className="cmds-datepicker__calendar">
                                     <CalendarHeader monthTitle={`${prevSelectedDisplayMonth} ${prevSelectedYear}`} />
                                     <CalendarTable
                                         selectedMonth={prevSelectedMonth}
@@ -621,7 +621,7 @@ const Datepicker = ({
                                         disableDates={disableDates}
                                     />
                                 </div>
-                                <div ref={currentCal} className="c-datepicker__calendar">
+                                <div ref={currentCal} className="cmds-datepicker__calendar">
                                     <CalendarHeader monthTitle={`${selectedDisplayMonth} ${selectedYear}`} />
                                     <CalendarTable
                                         calendar={selectedCalendarTable as any}
@@ -633,7 +633,7 @@ const Datepicker = ({
                                         disableDates={disableDates}
                                     />
                                 </div>
-                                <div ref={nextCal} className="c-datepicker__calendar">
+                                <div ref={nextCal} className="cmds-datepicker__calendar">
                                     <CalendarHeader monthTitle={`${nextSelectedDisplayMonth} ${nextSelectedYear}`} />
                                     <CalendarTable
                                         selectedMonth={nextSelectedMonth}
