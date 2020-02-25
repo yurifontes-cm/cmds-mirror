@@ -9,9 +9,9 @@ interface Props {
     connectRight?: React.ReactNode | React.ReactNode[];
     description?: React.ReactNode;
     disabled?: boolean;
-    errorBlock: boolean;
+    errorBlock?: boolean;
     errorMessage?: React.ReactNode;
-    hideLabel: boolean;
+    hideLabel?: boolean;
     icon?: React.ReactNode | React.ReactNode[];
     iconPosition?: 'left' | 'right';
     id: string;
@@ -19,9 +19,9 @@ interface Props {
     isInvalid?: boolean;
     label: string;
     maxLength?: number;
-    required: boolean;
-    showRequiredStar: boolean;
-    type: 'text' | 'number' | 'password' | 'email' | 'tel' | 'search';
+    required?: boolean;
+    showRequiredStar?: boolean;
+    type?: 'text' | 'number' | 'password' | 'email' | 'tel' | 'search';
 }
 
 /**
