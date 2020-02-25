@@ -20,7 +20,7 @@ export const MeterGauge = ({color, value}: MeterGaugeProps) => {
             <g fill="none" fillRule="evenodd">
                 <path
                     style={gaugeStyles}
-                    className="c-meter-gauge"
+                    className="cmds-meter-gauge"
                     d="M57.835 23.184C53.604 13.09 43.63 6 32 6 20.365 6 10.387 13.097 6.16 23.198"
                 />
                 <path
@@ -47,7 +47,7 @@ export const MeterIndicator = ({degree}: MeterIndicatorProps) => {
     return (
         <svg
             style={indicatorStyles}
-            className="c-meter-indicator"
+            className="cmds-meter-indicator"
             width="8"
             height="25"
             xmlns="http://www.w3.org/2000/svg">

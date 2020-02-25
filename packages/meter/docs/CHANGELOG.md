@@ -1,3 +1,10 @@
+## [0.3.1] – 2020-02-25
+
+###  🐛 Bug Fix
+
+- Add CMDS namespacing.
+- Add more robust tests.
+
 ## [0.3.3] - 2019-12-17
 
 ### 🐛 Bug Fix
