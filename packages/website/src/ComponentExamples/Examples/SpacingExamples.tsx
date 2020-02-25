@@ -194,7 +194,7 @@ const SpacingExamples = () => (
                             displayName: 'XX-Large',
                         },
                     ],
-                    'Outside': [
+                    'Below': [
                         {
                             type: 'select',
                             propName: 'below',
@@ -244,7 +244,7 @@ const SpacingExamples = () => (
                             displayName: 'XX-Large',
                         },
                     ],
-                    'Children': [
+                    'Between': [
                         {
                             type: 'select',
                             propName: 'between',
@@ -295,7 +295,7 @@ const SpacingExamples = () => (
                         },
                     ],
                     'Explicit': [{
-                        'Inside vertical': [
+                        'Vertical': [
                             {
                                 type: 'select',
                                 propName: 'vertical',
@@ -351,7 +351,7 @@ const SpacingExamples = () => (
                                 displayName: 'XX-Large',
                             },
                         ],
-                        'Inside horizontal': [
+                        'Horizontal': [
                             {
                                 type: 'select',
                                 propName: 'horizontal',
