@@ -1,6 +1,6 @@
 {
   "name": "@cmds/input",
-  "version": "9.1.1",
+  "version": "9.1.2",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -19,7 +19,11 @@
     "start": "npm run preview"
   },
   "keywords": [
-    "input", "editable text", "textbox", "text box", "forms"
+    "input",
+    "editable text",
+    "textbox",
+    "text box",
+    "forms"
   ],
   "files": [
     "dist"
