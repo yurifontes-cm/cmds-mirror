@@ -63,7 +63,7 @@ export const DateInput = ({
         }
 
         if (key === 'ArrowDown') {
-            const focusableElement = document.querySelector<HTMLDivElement>('.is-selected.c-datepicker__day--btn');
+            const focusableElement = document.querySelector<HTMLDivElement>('.is-selected.cmds-datepicker__day--btn');
 
             if (focusableElement === null) {
                 onFocus();

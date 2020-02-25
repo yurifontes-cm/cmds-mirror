@@ -4,39 +4,39 @@
 
 $cmds-datepicker-width: rem(328);
 
-.c-datepicker__nav-wrapper {
+.cmds-datepicker__nav-wrapper {
     // position: relative;
     position: absolute;
     width: $cmds-datepicker-width;
 }
 
-.c-datepicker__nav {
+.cmds-datepicker__nav {
     opacity: 0.6;
     position: absolute;
     top: rem(36);
     z-index: 10;
 }
 
-.c-datepicker__nav-prev {
+.cmds-datepicker__nav-prev {
     left: rem(42);
     transform: rotate(180deg);
 }
 
-.c-datepicker__nav-next {
+.cmds-datepicker__nav-next {
     right: rem(42);
 }
 
-.c-datepicker__input-wrapper {
+.cmds-datepicker__input-wrapper {
     position: relative;
 }
 
-.c-datepicker__clear {
+.cmds-datepicker__clear {
     font-size: 0;
     position: absolute;
     right: 12px;
     top: calc(50% + 7px);
 
-    .c-datepicker.has-no-label & {
+    .cmds-datepicker.has-no-label & {
         top: 50%;
         transform: translateY(-50%);
     }
@@ -48,7 +48,7 @@ $cmds-datepicker-width: rem(328);
     }
 }
 
-.c-datepicker__calendars-view {
+.cmds-datepicker__calendars-view {
     background: $cmds-g-color-white;
     border: 1px solid $cmds-g-color-medium-grey;
     border-radius: 3px;
@@ -62,7 +62,7 @@ $cmds-datepicker-width: rem(328);
     z-index: $cmds-g-layer-context-menu;
 }
 
-.c-datepicker__calendars {
+.cmds-datepicker__calendars {
     display: flex;
     left: -50%;
     position: absolute;
@@ -71,26 +71,26 @@ $cmds-datepicker-width: rem(328);
     transition: transform 0.3s ease;
 }
 
-.c-datepicker__calendar {
+.cmds-datepicker__calendar {
     padding: rem(20) rem(20);
 }
 
-.c-datepicker__calendar-table {
+.cmds-datepicker__calendar-table {
     margin-top: rem(10);
 }
 
-.c-datepicker__monthtitle {
+.cmds-datepicker__monthtitle {
     text-align: center;
 }
 
-.c-datepicker__weekday {
+.cmds-datepicker__weekday {
     color: $cmds-g-color-grey;
     font-weight: 400;
     padding: rem(10);
     text-align: center;
 }
 
-.c-datepicker__day--btn {
+.cmds-datepicker__day--btn {
     height: rem(40);
     width: rem(40);
 
