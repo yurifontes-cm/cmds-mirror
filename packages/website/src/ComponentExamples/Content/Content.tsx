@@ -89,7 +89,7 @@ const Content = ({data}) => {
                         <Tab id="usage" title="Usage">
                             <Spacing vertical="medium">
                                 <div className="doc-usage">
-                                    <Spacing childrenSize="base">
+                                    <Spacing between="base">
                                         <h2 className="cmds-heading-headline--large">
                                             <span role="img" aria-label="Information icon" aria-hidden="false">ℹ️</span> Usage guidelines
                                         </h2>
@@ -102,7 +102,7 @@ const Content = ({data}) => {
                     <Tab id="examples" title="Examples">
                         <div className="doc-examples">
                             <Spacing vertical="medium">
-                                <Spacing childrenSize="base">
+                                <Spacing between="base">
                                     <h2 className="cmds-heading-headline--large"
                                         id="examples">
                                         <span role="img" aria-label="Palette icon" aria-hidden="false">🌳</span> Examples
@@ -116,7 +116,7 @@ const Content = ({data}) => {
                         <Tab id="props" title="Component API">
                             <Spacing vertical="medium">
                                 <div className="doc-props">
-                                    <Spacing childrenSize="base">
+                                    <Spacing between="base">
                                         <h1 className="cmds-heading-headline--large"
                                             id="props-header">
                                             <span role="img" aria-label="Gear icon" aria-hidden="false">⚙️</span> Component API

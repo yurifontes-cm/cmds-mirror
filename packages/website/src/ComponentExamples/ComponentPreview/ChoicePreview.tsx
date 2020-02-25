@@ -40,7 +40,7 @@ class StateContainer extends Component {
 }
 
 const ChoicePreview = () => (
-    <Spacing childrenSize="medium">
+    <Spacing between="medium">
         <div>
             <Spacing below="small">
                 <h4 className="doc-h4">Radio type</h4>

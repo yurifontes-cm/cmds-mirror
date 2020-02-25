@@ -23,7 +23,7 @@ const BoxExamplePreview = ({componentProps}: ComponentProps) => {
             {isActive ?
                 <Box {...componentProps} onClose={onCloseFunction}>
                     <Spacing
-                        childrenSize="base"
+                        between="base"
                         horizontal="medium"
                         vertical="medium"
                     >
@@ -98,7 +98,7 @@ const BoxExamples = () => (
             code={
 `<Box appearance="dark">
     <Spacing
-        childrenSize="base"
+        between="base"
         horizontal="medium"
         vertical="medium"
     >
@@ -115,7 +115,7 @@ const BoxExamples = () => (
             {isActive && (
                 <Box onClose={onClose}>
                     <Spacing
-                        childrenSize="base"
+                        between="base"
                         horizontal="medium"
                         vertical="medium"
                     >

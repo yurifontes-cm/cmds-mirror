@@ -19,7 +19,7 @@ const SpacingExamplePreview = ({componentProps}: ComponentProps) => {
         horizontal,
         inside,
         below,
-        childrenSize,
+        between,
         top,
         right,
         bottom,
@@ -44,7 +44,7 @@ const SpacingExamplePreview = ({componentProps}: ComponentProps) => {
                     <div className="doc-c-bg-grey-box">
                         <Spacing {...componentProps} below="none">
                             <div className="doc-c-bg-medium">
-                                <Spacing childrenSize={childrenSize}>
+                                <Spacing between={between}>
                                     <h2 className="cmds-font-size--x-large">Spacing introduction</h2>
                                     <div>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. All size properties come with the same set of values.</div>
                                     <div>Multiple Spacing properties can be used on a single <code>&lt;Spacing&gt;</code> component. The component can also be nested as many times as required.</div>
@@ -58,7 +58,7 @@ const SpacingExamplePreview = ({componentProps}: ComponentProps) => {
                     <div className="doc-c-bg-grey-box">
                         <Spacing {...componentProps} below="none">
                             <div className="doc-c-bg-medium">
-                                <Spacing childrenSize={childrenSize}>
+                                <Spacing between={between}>
                                     <h2 className="cmds-heading-title">Enter your details</h2>
                                     <div>Use the form below to enter your details into the competition.</div>
                                     <Select
@@ -115,7 +115,7 @@ const SpacingExamplePreview = ({componentProps}: ComponentProps) => {
 }
 
 const SpacingExamples = () => (
-    <Spacing childrenSize="base">
+    <Spacing between="base">
         <InteractiveExample
             id="spacing"
             defaultProps={
@@ -125,7 +125,7 @@ const SpacingExamples = () => (
                     horizontal: '',
                     inside: 'base',
                     below: 'small',
-                    childrenSize: 'small',
+                    between: 'small',
                     top: '',
                     right: '',
                     bottom: '',
@@ -247,49 +247,49 @@ const SpacingExamples = () => (
                     'Children': [
                         {
                             type: 'select',
-                            propName: 'childrenSize',
+                            propName: 'between',
                             value: 'none',
                             displayName: 'None',
                         },
                         {
                             type: 'select',
-                            propName: 'childrenSize',
+                            propName: 'between',
                             value: 'tiny',
                             displayName: 'Tiny',
                         },
                         {
                             type: 'select',
-                            propName: 'childrenSize',
+                            propName: 'between',
                             value: 'small',
                             displayName: 'Small',
                         },
                         {
                             type: 'select',
-                            propName: 'childrenSize',
+                            propName: 'between',
                             value: 'base',
                             displayName: 'Base',
                         },
                         {
                             type: 'select',
-                            propName: 'childrenSize',
+                            propName: 'between',
                             value: 'medium',
                             displayName: 'Medium',
                         },
                         {
                             type: 'select',
-                            propName: 'childrenSize',
+                            propName: 'between',
                             value: 'large',
                             displayName: 'Large',
                         },
                         {
                             type: 'select',
-                            propName: 'childrenSize',
+                            propName: 'between',
                             value: 'x-large',
                             displayName: 'X-Large',
                         },
                         {
                             type: 'select',
-                            propName: 'childrenSize',
+                            propName: 'between',
                             value: 'xx-large',
                             displayName: 'XX-Large',
                         },
@@ -646,7 +646,7 @@ const SpacingExamples = () => (
     </Spacing>
 </Spacing>
 <Spacing below={size}>
-    <Spacing childrenSize={childrenSize}>
+    <Spacing between={between}>
         <h2 className="cmds-font-size--x-large">Spacing introduction</h2>
         <div>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. All size properties come with the same set of values.</div>
         <div>Multiple Spacing properties can be used on a single <code>&lt;Spacing&gt;</code> component. The component can also be nested as many times as required.</div>

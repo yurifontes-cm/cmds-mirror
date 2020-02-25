@@ -68,7 +68,7 @@ const Layout = ({routeParams}) => {
             <div className="c-content">
                 <div className="doc-description">
                     <Spacing below="xx-large">
-                        <Spacing childrenSize="base">
+                        <Spacing between="base">
                             <h1 className="doc-h1">Layout</h1>
                             <p className="doc-shortdesc">Layout helpers to help maintain consistency and save time.</p>
                         </Spacing>
@@ -129,7 +129,7 @@ const Layout = ({routeParams}) => {
                             will evenly space the child elements horizontally"
                             selector=".cmds-g-layout-pinned"
                         />
-                        <Spacing childrenSize="base">
+                        <Spacing between="base">
                         <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                             <h3 className="doc-h3">Example: Pinned layout with 2 items</h3>
                             <Spacing horizontal="tiny">
@@ -199,10 +199,10 @@ const Layout = ({routeParams}) => {
                         ))}
                     </Tab>
                     <Tab id="grouping" title="Grouping">
-                        <Spacing childrenSize="base">
+                        <Spacing between="base">
                             <h2 className="doc-h2">Grouping examples</h2>
                             <p>Use the grouping helper to group several elements together that require horizontal spacing between them.</p>
-                            <Spacing childrenSize="base">
+                            <Spacing between="base">
                             <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                                 <h3 className="doc-h3">Grouping default size</h3>
                                 <Spacing horizontal="tiny">

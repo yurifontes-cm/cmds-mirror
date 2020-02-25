@@ -8,7 +8,7 @@ import {Codeblock} from '@cmds/codeblock';
 const StatisticExamples = () => (
     <React.Fragment>
         <Spacing below="large">
-            <Spacing childrenSize="large">
+            <Spacing between="large">
                 <p>The Statistic component displays a percentage by default, which can be turned off to show a whole number value instead.</p>
                 <div className="cmds-grid">
                     <div className="cmds-grid-3">

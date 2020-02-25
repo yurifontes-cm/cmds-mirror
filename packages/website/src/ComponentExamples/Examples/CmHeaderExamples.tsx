@@ -8,7 +8,7 @@ const CmHeaderExamples = () => {
     return (
         <React.Fragment>
             <Spacing vertical="small">
-                <Spacing childrenSize="large">
+                <Spacing between="large">
                     <h3 className="doc-h3">Direct</h3>
                     <CmHeader
                         {...{

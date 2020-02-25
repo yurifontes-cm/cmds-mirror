@@ -3,7 +3,7 @@ import {Spacing} from '@cmds/spacing';
 
 const SpacingGuidelines = (data) => {
     return (
-        <Spacing childrenSize="base">
+        <Spacing between="base">
             <p>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. All size properties come with the same set of values.</p>
             <p>Multiple Spacing properties can be used on a single <code>&lt;Spacing&gt;</code> component. The component can also be nested as many times as required.</p>
             <p>The nine properties are as follows:</p>
@@ -12,7 +12,7 @@ const SpacingGuidelines = (data) => {
                 <li><code>horizontal</code></li>
                 <li><code>inside</code></li>
                 <li><code>below</code></li>
-                <li><code>childrenSize</code></li>
+                <li><code>between</code></li>
                 <li><code>top</code></li>
                 <li><code>right</code></li>
                 <li><code>bottom</code></li>

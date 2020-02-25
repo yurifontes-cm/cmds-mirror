@@ -305,7 +305,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                                 >
                                     {actionButtonText}
                                 </Button>
-                                <Spacing childrenSize="small">
+                                <Spacing between="small">
                                     <Toggle
                                         checked={isSelectable}
                                         id="toggle"

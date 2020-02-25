@@ -12,7 +12,7 @@ class Layering extends PureComponent {
             <div className="c-content">
                 <div className="doc-description">
                     <Spacing below="xx-large">
-                        <Spacing childrenSize="base">
+                        <Spacing between="base">
                             <h1 className="doc-h1">Layering</h1>
                             <p className="doc-shortdesc">
                                 The layering values are used to update stacking order if elements need to be visible on
@@ -22,7 +22,7 @@ class Layering extends PureComponent {
                     </Spacing>
 
                     <Spacing below="large">
-                        <Spacing childrenSize="base">
+                        <Spacing between="base">
                             <h2 className="doc-h2">CMDS Layer Bookmarklet</h2>
                             <p>Click and drag the button to your bookmark bar.</p>
                             <p>

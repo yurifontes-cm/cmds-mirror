@@ -3,7 +3,7 @@ import {Spacing} from '@cmds/spacing';
 
 const SelectGuidelines = (data) => {
     return (
-        <Spacing childrenSize="base">
+        <Spacing between="base">
             <p>A Select should only be used in a <code>&lt;form&gt;</code> where users select an option from a list and data is being submitted via the Select. The Select must always have a label, but it can be hidden.</p>
             <p>Similar items in a Select can be grouped with the <code>&lt;optgroup&gt;</code> element.</p>
             <p>If required, a Select can have a <a href="/#/button/">Button</a> to the right of it.</p>

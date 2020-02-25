@@ -6,7 +6,7 @@ const BoxPreview = () => (
     <React.Fragment>
         <Box>
             <Spacing
-                childrenSize="base"
+                between="base"
                 horizontal="medium"
                 vertical="medium"
             >

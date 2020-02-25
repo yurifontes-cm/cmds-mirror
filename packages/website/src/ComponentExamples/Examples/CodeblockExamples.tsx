@@ -39,7 +39,7 @@ class Previews extends Component {
 export {Previews};`;
 
 const htmlExampleCode = `<Spacing below="xx-large">
-    <Spacing childrenSize="base">
+    <Spacing between="base">
         <h1 className="doc-h1">Layering</h1>
         <p className="doc-shortdesc">
             The layering values are used to update stacking order if elements need to be visible on top of other elements.

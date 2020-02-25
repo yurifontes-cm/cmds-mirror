@@ -13,7 +13,7 @@ class Opacity extends PureComponent {
             <div className="c-content">
                 <div className="doc-description">
                     <Spacing below="xx-large">
-                        <Spacing childrenSize="base">
+                        <Spacing between="base">
                             <h1 className="doc-h1">Opacity</h1>
                             <p className="doc-shortdesc">Opacity is used to modify an element’s translucency in certain scenarios.</p>
                         </Spacing>

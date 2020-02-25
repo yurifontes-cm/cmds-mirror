@@ -36,7 +36,7 @@ class Color extends PureComponent {
         return (
             <div className="c-content">
                 <Spacing below="xx-large">
-                    <Spacing childrenSize="base">
+                    <Spacing between="base">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
                                 <h1 className="doc-h1">Color</h1>

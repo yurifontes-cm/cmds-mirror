@@ -6,7 +6,7 @@ import {Codeblock} from '@cmds/codeblock';
 const BarChartExamples = () => (
     <React.Fragment>
         <Spacing vertical="small">
-            <Spacing childrenSize="small">
+            <Spacing between="small">
                 <BarChart
                     data={[
                         {

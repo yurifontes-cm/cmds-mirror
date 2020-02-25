@@ -243,7 +243,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
             <React.Fragment>
                 <Spacing below="large">
                     <div className="doc-example-config">
-                        <Spacing childrenSize="large">
+                        <Spacing between="large">
                             <Box appearance="dark">
                                 <Spacing inside="base">
                                     <Spacing below="base">

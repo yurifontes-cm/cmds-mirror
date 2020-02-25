@@ -3,7 +3,7 @@ import {Spacing} from '@cmds/spacing';
 
 const BannerGuidelines = (data) => {
     return (
-        <Spacing childrenSize="base">
+        <Spacing between="base">
             <p>There are four types of banners.</p>
             <ul>
                 <li><strong>Information:</strong> general information for the user</li>

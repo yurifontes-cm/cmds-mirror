@@ -64,7 +64,7 @@ const ModalExamplePreview = ({componentProps}: ComponentProps) => {
                             <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
                             {size === 'large' && (
                                 <React.Fragment>
-                                    <Spacing childrenSize="base">
+                                    <Spacing between="base">
                                         <Spacing top="base">A modal is a secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.</Spacing>
                                         <div>The Modal can be built with different sizes and anatomy to best fit the amount of content you have. It should never completely cover the screen it belongs to.</div>
                                         <Spacing below="medium">The Modal must be triggered by user interaction, but should never be triggered from another modal – a modal should never appear inside of another modal.</Spacing>

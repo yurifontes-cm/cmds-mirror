@@ -127,7 +127,7 @@ class BannerExampleConfig extends Component<{}, BannerExampleConfigState> {
 
         return (
             <div className="doc-example-config">
-                <Spacing childrenSize="large">
+                <Spacing between="large">
                     <Box appearance="dark">
                         <Spacing inside="base">
                             <Spacing below="base">

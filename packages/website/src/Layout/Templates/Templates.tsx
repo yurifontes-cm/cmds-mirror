@@ -13,7 +13,7 @@ const Templates = () => (
     <div className="c-content">
         <div className="doc-description">
             <Spacing below="xx-large">
-                <Spacing childrenSize="base">
+                <Spacing between="base">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Templates</h1>
@@ -35,7 +35,7 @@ const Templates = () => (
                 const ExampleMarkup = exampleRegister[name];
 
                 return (
-                    <Spacing childrenSize="base">
+                    <Spacing between="base">
                         <h2 className="doc-h2 doc-h2--enlarged">{name}</h2>
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
                             <div className="cmds-grid__item">

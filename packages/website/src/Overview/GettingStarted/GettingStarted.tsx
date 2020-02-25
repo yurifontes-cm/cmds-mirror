@@ -9,7 +9,7 @@ const GettingStarted = () => {
     return (
         <div className="c-content">
             <Spacing below="xx-large">
-                <Spacing childrenSize="base">
+                <Spacing between="base">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Getting started</h1>
@@ -72,7 +72,7 @@ const GettingStarted = () => {
                 </Banner>
                 <p>Apply spacing around individual elements or components with the <a href="/#/spacing/">Spacing</a> component. You can also apply spacing between more than two elements, and the Spacing component can be nested as much as needed.</p>
                 <Codeblock language="html">{`<Spacing below="medium">
-    <Spacing childrenSize="small">
+    <Spacing between="small">
         <div>one</div>
         <div>
             <Spacing inside="small">

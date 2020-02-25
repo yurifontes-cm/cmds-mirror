@@ -6,7 +6,7 @@ import {Codeblock} from '@cmds/codeblock';
 const ActivityGaugeExamples = () => (
     <React.Fragment>
         <Spacing vertical="small">
-            <Spacing childrenSize="large">
+            <Spacing between="large">
                 <div className="cmds-grid">
                     <div className="cmds-grid-4">
                         <ActivityGauge

@@ -16,7 +16,7 @@ class BreakWord extends PureComponent {
             <div className="c-content">
                 <div className="doc-description">
                     <Spacing below="xx-large">
-                        <Spacing childrenSize="base">
+                        <Spacing between="base">
                             <h1 className="doc-h1">Break word</h1>
                             <p className="doc-shortdesc">Classes that are used to break an extremely long word.</p>
                         </Spacing>
