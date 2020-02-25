@@ -19,7 +19,7 @@ class ComponentStatus extends PureComponent {
 
         return (
             <div className="c-content">
-                <Spacing outsideSize="xx-large">
+                <Spacing below="xx-large">
                     <Spacing childrenSize="base">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
@@ -34,10 +34,10 @@ class ComponentStatus extends PureComponent {
                 </Spacing>
                 <div className="c-section">
                         <div className="doc-description">
-                            <Spacing outsideSize="large">
+                            <Spacing below="large">
                                 <Box appearance="dark">
-                                    <Spacing insideSize="medium">
-                                        <Spacing outsideSize="base"><h2 className="cmds-title">Legend</h2></Spacing>
+                                    <Spacing inside="medium">
+                                        <Spacing below="base"><h2 className="cmds-title">Legend</h2></Spacing>
                                         <dl>
                                             <dt><span className="c-component-status c-component-status--stable">Stable</span></dt>
                                             <dd>Well supported and safe to use. High chance of already existing in parts of the product.</dd>

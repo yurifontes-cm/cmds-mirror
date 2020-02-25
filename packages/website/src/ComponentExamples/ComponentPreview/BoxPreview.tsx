@@ -7,8 +7,8 @@ const BoxPreview = () => (
         <Box>
             <Spacing
                 childrenSize="base"
-                insideHorizontalSize="medium"
-                insideVerticalSize="medium"
+                horizontal="medium"
+                vertical="medium"
             >
                 <h2 className="cmds-heading-sub-title">Verify your email address sydney@campaignmonitor.com</h2>
                 <p style={{marginBottom: '0'}}>To complete the sign-up process, click the link in the email we sent you.</p>

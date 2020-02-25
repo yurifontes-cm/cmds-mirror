@@ -107,7 +107,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
     Codeblock: (href) => (
         <ComponentThumbnail href={href} scale="0.75">
             <Codeblock language="html">
-                {`<Spacing outsideSize="xx-large">
+                {`<Spacing below="xx-large">
     <Spacing childrenSize="base">
         <h1 className="doc-h1">Layering</h1>
         <p className="doc-shortdesc">
@@ -392,7 +392,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
     Spacing: (href) => (
         <ComponentThumbnail href={href} scale="0.9">
             <div className="doc-c-bg-grey-box">
-                <Spacing insideSize="small" childrenSize="small">
+                <Spacing inside="small" childrenSize="small">
                     <div className="doc-c-bg-medium">Spacing.</div>
                     <div className="doc-c-bg-medium">Spacing.</div>
                 </Spacing>
@@ -523,7 +523,7 @@ export const componentThumbnails: ComponentThumbnailMap = {
         <ComponentThumbnail href={href} scale="0.5">
             <div style={{width: '400px', transform: 'translateX(-75px)'}}>
                 <Box appearance="light">
-                    <Spacing childrenSize="base" insideHorizontalSize="medium" insideVerticalSize="medium">
+                    <Spacing childrenSize="base" horizontal="medium" vertical="medium">
                         <h2 className="cmds-heading-sub-title">Send your first email</h2>
                         <p>Try our drag-and-drop email builder</p>
                         <Button appearance="primary">Create</Button>

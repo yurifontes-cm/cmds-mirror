@@ -11,7 +11,7 @@ const Header = (data) => {
 
     return (
         <div className="doc-description">
-            <Spacing outsideSize="xx-large">
+            <Spacing below="xx-large">
                 <Spacing childrenSize="base">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
@@ -52,7 +52,7 @@ const Header = (data) => {
                 </Spacing>
             </Spacing>
             {data.description && (
-                <Spacing outsideSize="large">
+                <Spacing below="large">
                     <DescriptionPanel source={`${data.description}`} />
                 </Spacing>
             )}

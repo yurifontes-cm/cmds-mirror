@@ -111,7 +111,7 @@ const SearchVariables = () => {
 
     return (
         <div className="c-content">
-            <Spacing topSize="small">
+            <Spacing top="small">
                 <Spacing childrenSize="base">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
@@ -145,14 +145,14 @@ const SearchVariables = () => {
                     </HotKeys>
                 </Spacing>
             </Spacing>
-            <Spacing topSize="small">
+            <Spacing top="small">
                 <p>
                     {outputLength} {pluralize('variable', outputLength)} found.
                 </p>
             </Spacing>
 
             <div className="c-section">
-                <Spacing insideVerticalSize="large">
+                <Spacing vertical="large">
                     <div className="c-props-table">
                         <Table id="variables" density="compact" hasBorderBottom={true} style={{minHeight: '100vh'}}>
                             <thead>

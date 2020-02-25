@@ -84,7 +84,7 @@ class TypographyLegacy extends PureComponent {
                         When copying these variables, make sure you use the <code>rem()</code> function,
                         which will convert the value into <code>rem</code> units:
                     </p>
-                    <Spacing outsideSize="medium">
+                    <Spacing below="medium">
                         <Codeblock>{cmdsRemFontSize}</Codeblock>
                     </Spacing>
                 </div>
@@ -193,7 +193,7 @@ class TypographyLegacy extends PureComponent {
                         Heading classes should only be used if the default appearance of the correct heading element is
                         not desired. Use the class on the heading element that requires modification.
                     </p>
-                    <Spacing outsideSize="medium">
+                    <Spacing below="medium">
                         <Codeblock>
                             {`<h2 class="cmds-heading-title">Coffee queue</h2>`}
                         </Codeblock>

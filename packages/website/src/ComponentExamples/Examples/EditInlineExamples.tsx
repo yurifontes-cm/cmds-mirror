@@ -56,7 +56,7 @@ class StateContainer extends Component {
 
 const EditInlineExamples = () => (
     <React.Fragment>
-        <Spacing insideVerticalSize="small">
+        <Spacing vertical="small">
             <Spacing childrenSize="base">
                 <StateContainer>
                     {({textValue, editTextValue, isEditable, enterEditMode, exitEditMode}) => (

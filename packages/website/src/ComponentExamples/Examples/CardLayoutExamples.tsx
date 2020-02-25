@@ -195,7 +195,7 @@ const cards = [
 const CardLayoutExamples = () => (
     <React.Fragment>
         <Spacing childrenSize="base">
-            <Spacing outsideSize="large">
+            <Spacing below="large">
                 <CardLayout>
                     {cards.map((card: any, index: number) => {
                         return (

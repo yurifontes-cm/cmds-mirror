@@ -53,7 +53,7 @@ class GenericErrorBoundary extends Component<GenericErrorBoundaryProps, GenericE
                                     <code className="cmds-g-break-word">{`${info.componentStack}`}</code>
                                 </pre>
 
-                            <Spacing topSize="base">
+                            <Spacing top="base">
                                 <p>Check your browser console for further information.</p>
                             </Spacing>
                         </Spacing>

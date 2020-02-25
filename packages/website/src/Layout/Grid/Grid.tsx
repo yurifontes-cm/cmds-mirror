@@ -12,7 +12,7 @@ class Grid extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <Spacing outsideSize="xx-large">
+                <Spacing below="xx-large">
                     <Spacing childrenSize="base">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">

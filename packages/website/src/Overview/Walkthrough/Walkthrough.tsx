@@ -29,7 +29,7 @@ const Walkthrough = ({routeProps}) => {
                             <SetupMonolith />
                         </WalkthroughTypography>
 
-                        <Spacing topSize="large">
+                        <Spacing top="large">
                             <WalkthroughNavigation
                                 from="/walkthrough/getting-started"
                                 fromTitle="Getting started"
@@ -44,7 +44,7 @@ const Walkthrough = ({routeProps}) => {
                             <LocalProxy />
                         </WalkthroughTypography>
 
-                        <Spacing topSize="large">
+                        <Spacing top="large">
                             <WalkthroughNavigation
                                 from="/walkthrough/install-monolith-frontend"
                                 fromTitle="Setup the monolith"
@@ -59,7 +59,7 @@ const Walkthrough = ({routeProps}) => {
                             <CreateMonolithApp />
                         </WalkthroughTypography>
 
-                        <Spacing topSize="large">
+                        <Spacing top="large">
                             <WalkthroughNavigation
                                 from="/walkthrough/setup-local-proxy"
                                 fromTitle="Setup the local proxy"
@@ -74,7 +74,7 @@ const Walkthrough = ({routeProps}) => {
                             <BuildingWithCMDS />
                         </WalkthroughTypography>
 
-                        <Spacing topSize="large">
+                        <Spacing top="large">
                             <WalkthroughNavigation
                                 to="/walkthrough/using-preview-app"
                                 toTitle="Using the preview app"

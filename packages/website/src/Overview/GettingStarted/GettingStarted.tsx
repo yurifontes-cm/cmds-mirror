@@ -8,7 +8,7 @@ import {Divider} from '@cmds/divider';
 const GettingStarted = () => {
     return (
         <div className="c-content">
-            <Spacing outsideSize="xx-large">
+            <Spacing below="xx-large">
                 <Spacing childrenSize="base">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
@@ -71,11 +71,11 @@ const GettingStarted = () => {
                     At the time of writing (14 October 2019), the version of Spacing in the monolith is at v1.3.0. Make sure you refer to the correct documentation for versions older than 2.0.0 on the <a href="/#/spacing/">Spacing</a> page.
                 </Banner>
                 <p>Apply spacing around individual elements or components with the <a href="/#/spacing/">Spacing</a> component. You can also apply spacing between more than two elements, and the Spacing component can be nested as much as needed.</p>
-                <Codeblock language="html">{`<Spacing outsideSize="medium">
+                <Codeblock language="html">{`<Spacing below="medium">
     <Spacing childrenSize="small">
         <div>one</div>
         <div>
-            <Spacing insideSize="small">
+            <Spacing inside="small">
                 <div>two</div>
             </Spacing>
         </div>

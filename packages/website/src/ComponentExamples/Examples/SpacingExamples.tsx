@@ -15,23 +15,23 @@ interface ComponentProps {
 const SpacingExamplePreview = ({componentProps}: ComponentProps) => {
     const {
         hasGuides,
-        insideVerticalSize,
-        insideHorizontalSize,
-        insideSize,
-        outsideSize,
+        vertical,
+        horizontal,
+        inside,
+        below,
         childrenSize,
-        topSize,
-        rightSize,
-        bottomSize,
-        leftSize,
+        top,
+        right,
+        bottom,
+        left,
     } = componentProps;
 
     return (
         <React.Fragment>
             <div className={!hasGuides && 'doc-c-bg doc-c-bg--none'}>
-                <Spacing outsideSize={outsideSize}>
+                <Spacing below={below}>
                     <div className="doc-c-bg-grey-box">
-                        <Spacing {...componentProps} outsideSize="none">
+                        <Spacing {...componentProps} below="none">
                             <div className="doc-c-bg-medium">
                                 <Banner appearance="info"
                                     heading="You are viewing the Spacing component preview"
@@ -40,9 +40,9 @@ const SpacingExamplePreview = ({componentProps}: ComponentProps) => {
                         </Spacing>
                     </div>
                 </Spacing>
-                <Spacing outsideSize={outsideSize}>
+                <Spacing below={below}>
                     <div className="doc-c-bg-grey-box">
-                        <Spacing {...componentProps} outsideSize="none">
+                        <Spacing {...componentProps} below="none">
                             <div className="doc-c-bg-medium">
                                 <Spacing childrenSize={childrenSize}>
                                     <h2 className="cmds-font-size--x-large">Spacing introduction</h2>
@@ -54,9 +54,9 @@ const SpacingExamplePreview = ({componentProps}: ComponentProps) => {
                         </Spacing>
                     </div>
                 </Spacing>
-                <Spacing outsideSize={outsideSize}>
+                <Spacing below={below}>
                     <div className="doc-c-bg-grey-box">
-                        <Spacing {...componentProps} outsideSize="none">
+                        <Spacing {...componentProps} below="none">
                             <div className="doc-c-bg-medium">
                                 <Spacing childrenSize={childrenSize}>
                                     <h2 className="cmds-heading-title">Enter your details</h2>
@@ -121,15 +121,15 @@ const SpacingExamples = () => (
             defaultProps={
                 {
                     hasGuides: true,
-                    insideVerticalSize: '',
-                    insideHorizontalSize: '',
-                    insideSize: 'base',
-                    outsideSize: 'small',
+                    vertical: '',
+                    horizontal: '',
+                    inside: 'base',
+                    below: 'small',
                     childrenSize: 'small',
-                    topSize: '',
-                    rightSize: '',
-                    bottomSize: '',
-                    leftSize: '',
+                    top: '',
+                    right: '',
+                    bottom: '',
+                    left: '',
                 }
             }
             controlsData={
@@ -147,49 +147,49 @@ const SpacingExamples = () => (
                     'Inside': [
                         {
                             type: 'select',
-                            propName: 'insideSize',
+                            propName: 'inside',
                             value: 'none',
                             displayName: 'None',
                         },
                         {
                             type: 'select',
-                            propName: 'insideSize',
+                            propName: 'inside',
                             value: 'tiny',
                             displayName: 'Tiny',
                         },
                         {
                             type: 'select',
-                            propName: 'insideSize',
+                            propName: 'inside',
                             value: 'small',
                             displayName: 'Small',
                         },
                         {
                             type: 'select',
-                            propName: 'insideSize',
+                            propName: 'inside',
                             value: 'base',
                             displayName: 'Base',
                         },
                         {
                             type: 'select',
-                            propName: 'insideSize',
+                            propName: 'inside',
                             value: 'medium',
                             displayName: 'Medium',
                         },
                         {
                             type: 'select',
-                            propName: 'insideSize',
+                            propName: 'inside',
                             value: 'large',
                             displayName: 'Large',
                         },
                         {
                             type: 'select',
-                            propName: 'insideSize',
+                            propName: 'inside',
                             value: 'x-large',
                             displayName: 'X-Large',
                         },
                         {
                             type: 'select',
-                            propName: 'insideSize',
+                            propName: 'inside',
                             value: 'xx-large',
                             displayName: 'XX-Large',
                         },
@@ -197,49 +197,49 @@ const SpacingExamples = () => (
                     'Outside': [
                         {
                             type: 'select',
-                            propName: 'outsideSize',
+                            propName: 'below',
                             value: 'none',
                             displayName: 'None',
                         },
                         {
                             type: 'select',
-                            propName: 'outsideSize',
+                            propName: 'below',
                             value: 'tiny',
                             displayName: 'Tiny',
                         },
                         {
                             type: 'select',
-                            propName: 'outsideSize',
+                            propName: 'below',
                             value: 'small',
                             displayName: 'Small',
                         },
                         {
                             type: 'select',
-                            propName: 'outsideSize',
+                            propName: 'below',
                             value: 'base',
                             displayName: 'Base',
                         },
                         {
                             type: 'select',
-                            propName: 'outsideSize',
+                            propName: 'below',
                             value: 'medium',
                             displayName: 'Medium',
                         },
                         {
                             type: 'select',
-                            propName: 'outsideSize',
+                            propName: 'below',
                             value: 'large',
                             displayName: 'Large',
                         },
                         {
                             type: 'select',
-                            propName: 'outsideSize',
+                            propName: 'below',
                             value: 'x-large',
                             displayName: 'X-Large',
                         },
                         {
                             type: 'select',
-                            propName: 'outsideSize',
+                            propName: 'below',
                             value: 'xx-large',
                             displayName: 'XX-Large',
                         },
@@ -298,55 +298,55 @@ const SpacingExamples = () => (
                         'Inside vertical': [
                             {
                                 type: 'select',
-                                propName: 'insideVerticalSize',
+                                propName: 'vertical',
                                 value: '',
                                 displayName: 'Default (unspecified)',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideVerticalSize',
+                                propName: 'vertical',
                                 value: 'none',
                                 displayName: 'None',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideVerticalSize',
+                                propName: 'vertical',
                                 value: 'tiny',
                                 displayName: 'Tiny',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideVerticalSize',
+                                propName: 'vertical',
                                 value: 'small',
                                 displayName: 'Small',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideVerticalSize',
+                                propName: 'vertical',
                                 value: 'base',
                                 displayName: 'Base',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideVerticalSize',
+                                propName: 'vertical',
                                 value: 'medium',
                                 displayName: 'Medium',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideVerticalSize',
+                                propName: 'vertical',
                                 value: 'large',
                                 displayName: 'Large',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideVerticalSize',
+                                propName: 'vertical',
                                 value: 'x-large',
                                 displayName: 'X-Large',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideVerticalSize',
+                                propName: 'vertical',
                                 value: 'xx-large',
                                 displayName: 'XX-Large',
                             },
@@ -354,55 +354,55 @@ const SpacingExamples = () => (
                         'Inside horizontal': [
                             {
                                 type: 'select',
-                                propName: 'insideHorizontalSize',
+                                propName: 'horizontal',
                                 value: '',
                                 displayName: 'Default (unspecified)',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideHorizontalSize',
+                                propName: 'horizontal',
                                 value: 'none',
                                 displayName: 'None',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideHorizontalSize',
+                                propName: 'horizontal',
                                 value: 'tiny',
                                 displayName: 'Tiny',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideHorizontalSize',
+                                propName: 'horizontal',
                                 value: 'small',
                                 displayName: 'Small',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideHorizontalSize',
+                                propName: 'horizontal',
                                 value: 'base',
                                 displayName: 'Base',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideHorizontalSize',
+                                propName: 'horizontal',
                                 value: 'medium',
                                 displayName: 'Medium',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideHorizontalSize',
+                                propName: 'horizontal',
                                 value: 'large',
                                 displayName: 'Large',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideHorizontalSize',
+                                propName: 'horizontal',
                                 value: 'x-large',
                                 displayName: 'X-Large',
                             },
                             {
                                 type: 'select',
-                                propName: 'insideHorizontalSize',
+                                propName: 'horizontal',
                                 value: 'xx-large',
                                 displayName: 'XX-Large',
                             },
@@ -410,55 +410,55 @@ const SpacingExamples = () => (
                         'Top': [
                             {
                                 type: 'select',
-                                propName: 'topSize',
+                                propName: 'top',
                                 value: '',
                                 displayName: 'Default (unspecified)',
                             },
                             {
                                 type: 'select',
-                                propName: 'topSize',
+                                propName: 'top',
                                 value: 'none',
                                 displayName: 'None',
                             },
                             {
                                 type: 'select',
-                                propName: 'topSize',
+                                propName: 'top',
                                 value: 'tiny',
                                 displayName: 'Tiny',
                             },
                             {
                                 type: 'select',
-                                propName: 'topSize',
+                                propName: 'top',
                                 value: 'small',
                                 displayName: 'Small',
                             },
                             {
                                 type: 'select',
-                                propName: 'topSize',
+                                propName: 'top',
                                 value: 'base',
                                 displayName: 'Base',
                             },
                             {
                                 type: 'select',
-                                propName: 'topSize',
+                                propName: 'top',
                                 value: 'medium',
                                 displayName: 'Medium',
                             },
                             {
                                 type: 'select',
-                                propName: 'topSize',
+                                propName: 'top',
                                 value: 'large',
                                 displayName: 'Large',
                             },
                             {
                                 type: 'select',
-                                propName: 'topSize',
+                                propName: 'top',
                                 value: 'x-large',
                                 displayName: 'X-Large',
                             },
                             {
                                 type: 'select',
-                                propName: 'topSize',
+                                propName: 'top',
                                 value: 'xx-large',
                                 displayName: 'XX-Large',
                             },
@@ -466,55 +466,55 @@ const SpacingExamples = () => (
                         'Right': [
                             {
                                 type: 'select',
-                                propName: 'rightSize',
+                                propName: 'right',
                                 value: '',
                                 displayName: 'Default (unspecified)',
                             },
                             {
                                 type: 'select',
-                                propName: 'rightSize',
+                                propName: 'right',
                                 value: 'none',
                                 displayName: 'None',
                             },
                             {
                                 type: 'select',
-                                propName: 'rightSize',
+                                propName: 'right',
                                 value: 'tiny',
                                 displayName: 'Tiny',
                             },
                             {
                                 type: 'select',
-                                propName: 'rightSize',
+                                propName: 'right',
                                 value: 'small',
                                 displayName: 'Small',
                             },
                             {
                                 type: 'select',
-                                propName: 'rightSize',
+                                propName: 'right',
                                 value: 'base',
                                 displayName: 'Base',
                             },
                             {
                                 type: 'select',
-                                propName: 'rightSize',
+                                propName: 'right',
                                 value: 'medium',
                                 displayName: 'Medium',
                             },
                             {
                                 type: 'select',
-                                propName: 'rightSize',
+                                propName: 'right',
                                 value: 'large',
                                 displayName: 'Large',
                             },
                             {
                                 type: 'select',
-                                propName: 'rightSize',
+                                propName: 'right',
                                 value: 'x-large',
                                 displayName: 'X-Large',
                             },
                             {
                                 type: 'select',
-                                propName: 'rightSize',
+                                propName: 'right',
                                 value: 'xx-large',
                                 displayName: 'XX-Large',
                             },
@@ -522,55 +522,55 @@ const SpacingExamples = () => (
                         'Bottom': [
                             {
                                 type: 'select',
-                                propName: 'bottomSize',
+                                propName: 'bottom',
                                 value: '',
                                 displayName: 'Default (unspecified)',
                             },
                             {
                                 type: 'select',
-                                propName: 'bottomSize',
+                                propName: 'bottom',
                                 value: 'none',
                                 displayName: 'None',
                             },
                             {
                                 type: 'select',
-                                propName: 'bottomSize',
+                                propName: 'bottom',
                                 value: 'tiny',
                                 displayName: 'Tiny',
                             },
                             {
                                 type: 'select',
-                                propName: 'bottomSize',
+                                propName: 'bottom',
                                 value: 'small',
                                 displayName: 'Small',
                             },
                             {
                                 type: 'select',
-                                propName: 'bottomSize',
+                                propName: 'bottom',
                                 value: 'base',
                                 displayName: 'Base',
                             },
                             {
                                 type: 'select',
-                                propName: 'bottomSize',
+                                propName: 'bottom',
                                 value: 'medium',
                                 displayName: 'Medium',
                             },
                             {
                                 type: 'select',
-                                propName: 'bottomSize',
+                                propName: 'bottom',
                                 value: 'large',
                                 displayName: 'Large',
                             },
                             {
                                 type: 'select',
-                                propName: 'bottomSize',
+                                propName: 'bottom',
                                 value: 'x-large',
                                 displayName: 'X-Large',
                             },
                             {
                                 type: 'select',
-                                propName: 'bottomSize',
+                                propName: 'bottom',
                                 value: 'xx-large',
                                 displayName: 'XX-Large',
                             },
@@ -578,55 +578,55 @@ const SpacingExamples = () => (
                         'Left': [
                             {
                                 type: 'select',
-                                propName: 'leftSize',
+                                propName: 'left',
                                 value: '',
                                 displayName: 'Default (unspecified)',
                             },
                             {
                                 type: 'select',
-                                propName: 'leftSize',
+                                propName: 'left',
                                 value: 'none',
                                 displayName: 'None',
                             },
                             {
                                 type: 'select',
-                                propName: 'leftSize',
+                                propName: 'left',
                                 value: 'tiny',
                                 displayName: 'Tiny',
                             },
                             {
                                 type: 'select',
-                                propName: 'leftSize',
+                                propName: 'left',
                                 value: 'small',
                                 displayName: 'Small',
                             },
                             {
                                 type: 'select',
-                                propName: 'leftSize',
+                                propName: 'left',
                                 value: 'base',
                                 displayName: 'Base',
                             },
                             {
                                 type: 'select',
-                                propName: 'leftSize',
+                                propName: 'left',
                                 value: 'medium',
                                 displayName: 'Medium',
                             },
                             {
                                 type: 'select',
-                                propName: 'leftSize',
+                                propName: 'left',
                                 value: 'large',
                                 displayName: 'Large',
                             },
                             {
                                 type: 'select',
-                                propName: 'leftSize',
+                                propName: 'left',
                                 value: 'x-large',
                                 displayName: 'X-Large',
                             },
                             {
                                 type: 'select',
-                                propName: 'leftSize',
+                                propName: 'left',
                                 value: 'xx-large',
                                 displayName: 'XX-Large',
                             },
@@ -636,8 +636,8 @@ const SpacingExamples = () => (
             }
             component={(componentProps) => <SpacingExamplePreview {...componentProps} />}
             code={
-`<Spacing outsideSize={size}>
-    <Spacing insideSize={size}>
+`<Spacing below={size}>
+    <Spacing inside={size}>
         <div className="doc-c-bg-medium">
             <Banner appearance="info"
                 heading="You are viewing the Spacing component preview"
@@ -645,13 +645,13 @@ const SpacingExamples = () => (
         </div>
     </Spacing>
 </Spacing>
-<Spacing outsideSize={size}>
+<Spacing below={size}>
     <Spacing childrenSize={childrenSize}>
         <h2 className="cmds-font-size--x-large">Spacing introduction</h2>
         <div>Spacing is used to wrap content and apply spacing inside or outside of that content. It can also be used to apply outside spacing to its children. All size properties come with the same set of values.</div>
         <div>Multiple Spacing properties can be used on a single <code>&lt;Spacing&gt;</code> component. The component can also be nested as many times as required.</div>
         <div>In this component preview, if you have visual guides on, the boundaries of the Spacing component are indicated with borders and lightly coloured areas.</div>
-        <Spacing topSize={size}>
+        <Spacing top={size}>
             <Button id="example-submit">Submit form</Button>
         </Spacing>
     </Spacing>

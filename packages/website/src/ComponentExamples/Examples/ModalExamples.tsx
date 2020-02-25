@@ -65,9 +65,9 @@ const ModalExamplePreview = ({componentProps}: ComponentProps) => {
                             {size === 'large' && (
                                 <React.Fragment>
                                     <Spacing childrenSize="base">
-                                        <Spacing topSize="base">A modal is a secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.</Spacing>
+                                        <Spacing top="base">A modal is a secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.</Spacing>
                                         <div>The Modal can be built with different sizes and anatomy to best fit the amount of content you have. It should never completely cover the screen it belongs to.</div>
-                                        <Spacing outsideSize="medium">The Modal must be triggered by user interaction, but should never be triggered from another modal – a modal should never appear inside of another modal.</Spacing>
+                                        <Spacing below="medium">The Modal must be triggered by user interaction, but should never be triggered from another modal – a modal should never appear inside of another modal.</Spacing>
                                     </Spacing>
                                     <Steps step={1} status="completed" title="Your domain">
                                         <div>@ripcurl.com.au</div>

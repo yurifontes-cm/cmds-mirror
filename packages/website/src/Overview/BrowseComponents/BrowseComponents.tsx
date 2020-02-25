@@ -25,7 +25,7 @@ const BrowseComponents = ({docs}) => {
 
     return (
         <div className="c-content">
-            <Spacing bottomSize="base">
+            <Spacing bottom="base">
                 <h1 className="doc-h1">Browse components</h1>
             </Spacing>
             <div>

@@ -38,7 +38,7 @@ class Previews extends Component {
 
 export {Previews};`;
 
-const htmlExampleCode = `<Spacing outsideSize="xx-large">
+const htmlExampleCode = `<Spacing below="xx-large">
     <Spacing childrenSize="base">
         <h1 className="doc-h1">Layering</h1>
         <p className="doc-shortdesc">

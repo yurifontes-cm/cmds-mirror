@@ -5,7 +5,7 @@ import {Spacing} from '@cmds/spacing';
 const UtilitySummary = ({title, description, selector}) => (
     <Fragment>
         <h2 className="doc-h2">{title}</h2>
-        <Spacing outsideSize={selector ? 'base' : 'none'}>
+        <Spacing below={selector ? 'base' : 'none'}>
             <p>{description}</p>
         </Spacing>
         {selector ? <Codeblock language="css">{`${selector}`}</Codeblock> : null }

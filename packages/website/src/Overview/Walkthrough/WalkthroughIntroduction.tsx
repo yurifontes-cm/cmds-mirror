@@ -5,15 +5,15 @@ import {Divider} from '@cmds/divider';
 const WalkthroughIntroduction = ({heading, children}) => {
     return (
         <React.Fragment>
-            <Spacing bottomSize="base">
+            <Spacing bottom="base">
                 <h1 className="doc-h1">{heading}</h1>
             </Spacing>
 
-            <Spacing bottomSize="medium">
+            <Spacing bottom="medium">
                 <p className="c-walkthrough-introduction">
                     {children}
                 </p>
-                <Spacing topSize="small">
+                <Spacing top="small">
                     <Divider />
                 </Spacing>
             </Spacing>

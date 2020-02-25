@@ -35,7 +35,7 @@ class Color extends PureComponent {
     
         return (
             <div className="c-content">
-                <Spacing outsideSize="xx-large">
+                <Spacing below="xx-large">
                     <Spacing childrenSize="base">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
@@ -81,7 +81,7 @@ class Color extends PureComponent {
                     <p>Large text is defined as 14 point (typically 18.66px) and bold or larger, or 18 point (typically 24px) or larger.</p>
                     <p>To switch the color between the background and foreground, click on the color area for each color palette.</p>
                 </div>
-                <Spacing outsideSize="large">
+                <Spacing below="large">
                     {Object.keys(colours).map(colour => {
                         return (<React.Fragment>
                         <h2 className="doc-h2">{colour}</h2>

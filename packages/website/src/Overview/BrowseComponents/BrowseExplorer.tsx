@@ -91,11 +91,11 @@ const BrowseExplorer = ({docs}) => {
 
     return (
         <div className="c-content">
-            <Spacing bottomSize="small">
+            <Spacing bottom="small">
                 <div className="cmds-g-layout-grouping cmds-g-layout-grouping--tiny" style={{'align-items': 'center'}}>
                     <h1 className="doc-h1">Browse components</h1>
 
-                    <Spacing topSize="small">
+                    <Spacing top="small">
                         <Lozenge>Beta</Lozenge>
                     </Spacing>
                         
@@ -110,7 +110,7 @@ const BrowseExplorer = ({docs}) => {
                     background: 'rgb(250, 250, 250)',
                     'border-bottom': '1px solid #ddd',
                 }}>
-                <Spacing bottomSize="large" topSize="x-large">
+                <Spacing bottom="large" top="x-large">
                     <HotKeys keyMap={keyMap} handlers={handlers}>
                         <Input
                             id="browse"
@@ -130,7 +130,7 @@ const BrowseExplorer = ({docs}) => {
                 </Spacing>
             </div>
             <div>
-                <Spacing insideVerticalSize="large">
+                <Spacing vertical="large">
                     {Object.keys(componentsGroupedByCategory)
                         .sort((a, b) => {
                             const orderA = categoryNameMap[a].order;
@@ -144,12 +144,12 @@ const BrowseExplorer = ({docs}) => {
                             return (
                                 <React.Fragment>
                                     <div style={{width: '100%'}}>
-                                        <Spacing bottomSize="base">
+                                        <Spacing bottom="base">
                                             <h2 style={{'font-size': '24px'}}>{categoryNameMap[categoryName].label}</h2>
                                             <p>{categoryNameMap[categoryName].description}</p>
                                         </Spacing>
                                     </div>
-                                    <Spacing bottomSize="large">
+                                    <Spacing bottom="large">
                                         <div
                                             style={{
                                                 display: 'grid',
@@ -166,7 +166,7 @@ const BrowseExplorer = ({docs}) => {
                                                                 href={cmdsComponent.value}
                                                                 id={cmdsComponent.label}
                                                             />
-                                                            <Spacing topSize="tiny">
+                                                            <Spacing top="tiny">
                                                                 <p style={{'font-size': '14px'}}>
                                                                     {cmdsComponent.label}
                                                                 </p>

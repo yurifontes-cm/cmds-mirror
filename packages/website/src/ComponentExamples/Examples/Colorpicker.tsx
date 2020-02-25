@@ -35,7 +35,7 @@ class StateContainer extends Component {
 
 const ButtonExamples = () => (
     <React.Fragment>
-        <Spacing insideVerticalSize="small">
+        <Spacing vertical="small">
             <Spacing childrenSize="large">
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--wrap cmds-grid--gutter-h cmds-grid--gutter-v-x-large">
                     <div className="cmds-grid-4 cmds-grid__item" style={{textAlign: 'center'}}>
