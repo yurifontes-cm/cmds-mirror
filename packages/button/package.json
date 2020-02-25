@@ -13,7 +13,7 @@
     "test:watch": "yarn run test -- --watch",
     "lint:css": "cd ../.. && yarn run lint:css",
     "lint:js": "cd ../.. && yarn run lint:js",
-    "lint": "cd ../.. && yarn run lint && yarn run define",
+    "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "prepublish": "cd ../.. && npm run prepub @cmds/button",
     "preview": "cd ../.. && npm run preview @cmds/button react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
