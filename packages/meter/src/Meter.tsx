@@ -37,7 +37,7 @@ class Meter extends PureComponent<MeterProps> {
         meterDegree = (value % 180) - meterMaxDegree;
 
         return (
-            <div className="c-meter">
+            <div className="cmds-meter">
                 <MeterGauge color={color} value={meterValue} />
                 <MeterIndicator degree={meterDegree} />
             </div>
