@@ -4,6 +4,8 @@ import {MapSquare} from './MapSquare';
 import {PureSlider} from './PureSlider';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
 import {ColorKeys} from './Keys';
+import {ColorpickerOutput} from './ColorpickerOutput';
+
 import {parseToHsv, toRgbString, hsvToHex, isDark, getBackgroundHue} from './colorHelpers';
 import './Colorpicker.scss';
 
@@ -170,27 +172,19 @@ this.setState({initLoading: false});
                     {label}
                 </label>
                 <div className="cmds-colorpicker-inner">
-                    <div style={{background: defaultColor}} className="cmds-colorpicker__output" onClick={this.onFocus}>
-                        <svg className="cmds-colorpicker__output-icon" width="9" height="9" xmlns="http://www.w3.org/2000/svg">
-                            <path
-                                d="M6.88 1.12C8.05-.05 9 .35 9 2v4c0 1.657-1.349 3-3 3H2C.343 9-.05 8.05 1.12 6.88l5.76-5.76z"
-                                fill="#FFF"
-                                fillRule="evenodd"
-                            />
-                        </svg>
-                    </div>
+                    <ColorpickerOutput background={defaultColor} onClick={this.onFocus} />
                     <div className="picker picker-right">
                         <div id="colorpicker1" style={{maxWidth: '202px'}} className={colorClassnames}>
                             <div className="colorpicker__preview">
                                 <button
-                                    className="colorpicker__preview-box"
+                                    className="cmds-colorpicker__preview-box"
                                     style={{backgroundColor: toRgbString(color)}}
                                     onClick={this.onToggleActive}
                                 />
                                 <input
                                     onBlur={this.onBlur}
                                     onFocus={this.onFocus}
-                                    className="colorpicker__preview-text"
+                                    className="cmds-colorpicker__preview-text"
                                     type="text"
                                     spellCheck={false}
                                     maxLength={7}
@@ -204,7 +198,7 @@ this.setState({initLoading: false});
                                 <ReactClickOutside id="colorpicker1" excludeIds={['colorpicker1']} callback={() => {}}>
                                     <ColorKeys keyMap={{Escape: this.onToggleActive}}>
                                         <div className="cmds-colorpicker">
-                                            <div className="hue-slider">
+                                            <div className="cmds-colorpicker__hue-slider">
                                                 <PureSlider
                                                     vertical={this.state.isSliderVertical}
                                                     value={hue}
@@ -216,7 +210,7 @@ this.setState({initLoading: false});
                                                 x={saturation}
                                                 y={value}
                                                 max={100}
-                                                className={isDark(color) ? 'dark' : 'light'}
+                                                className={isDark(color) ? 'is-dark' : 'is-light'}
                                                 backgroundColor={getBackgroundHue(color)}
                                                 onChange={this.handleSaturationValueChange}
                                             />

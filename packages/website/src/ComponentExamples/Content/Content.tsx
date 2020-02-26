@@ -87,9 +87,9 @@ const Content = ({data}) => {
                 }}>
                     {guidelinesRegister[name] && (
                         <Tab id="usage" title="Usage">
-                            <Spacing insideVerticalSize="medium">
+                            <Spacing vertical="medium">
                                 <div className="doc-usage">
-                                    <Spacing childrenSize="base">
+                                    <Spacing between="base">
                                         <h2 className="cmds-heading-headline--large">
                                             <span role="img" aria-label="Information icon" aria-hidden="false">ℹ️</span> Usage guidelines
                                         </h2>
@@ -101,8 +101,8 @@ const Content = ({data}) => {
                     )}
                     <Tab id="examples" title="Examples">
                         <div className="doc-examples">
-                            <Spacing insideVerticalSize="medium">
-                                <Spacing childrenSize="base">
+                            <Spacing vertical="medium">
+                                <Spacing between="base">
                                     <h2 className="cmds-heading-headline--large"
                                         id="examples">
                                         <span role="img" aria-label="Palette icon" aria-hidden="false">🌳</span> Examples
@@ -114,14 +114,14 @@ const Content = ({data}) => {
                     </Tab>
                     {props && (
                         <Tab id="props" title="Component API">
-                            <Spacing insideVerticalSize="medium">
+                            <Spacing vertical="medium">
                                 <div className="doc-props">
-                                    <Spacing childrenSize="base">
+                                    <Spacing between="base">
                                         <h1 className="cmds-heading-headline--large"
                                             id="props-header">
                                             <span role="img" aria-label="Gear icon" aria-hidden="false">⚙️</span> Component API
                                         </h1>
-                                        <Spacing outsideSize="large">
+                                        <Spacing below="large">
                                             {ComponentAPI(childComponents, folderName, props)}
                                         </Spacing>
                                         {hasChildComponents && (
@@ -133,7 +133,7 @@ const Content = ({data}) => {
                                                     return (
                                                         <React.Fragment>
                                                             <h3 className="cmds-heading-headline">{component.displayName}</h3>
-                                                            <Spacing outsideSize="large">
+                                                            <Spacing below="large">
                                                                 {ComponentAPI(childComponents, folderName, component.props)}
                                                             </Spacing>
                                                         </React.Fragment>
@@ -147,7 +147,7 @@ const Content = ({data}) => {
                         </Tab>
                     )}
                     <Tab id="installation" title="Installation">
-                        <Spacing insideVerticalSize="medium">
+                        <Spacing vertical="medium">
                             <InstallationInstructions
                                 folderName={folderName}
                                 imports={imports}
@@ -157,13 +157,13 @@ const Content = ({data}) => {
                     </Tab>
                     {qaHook !== '' && (
                         <Tab id="testing" title="Testing">
-                        <Spacing insideVerticalSize="medium">
+                        <Spacing vertical="medium">
                             <div className="doc-changelog">
                                 <h2 className="cmds-heading-headline--large"
                                     id="qahook-heading">
                                     Testing instruction
                                 </h2>
-                                <Spacing insideVerticalSize="base">
+                                <Spacing vertical="base">
                                     Using the <code>id</code>, this component will output the following qa hook: <code>{qaHook}</code>
                                 </Spacing>
                             </div>
@@ -172,13 +172,13 @@ const Content = ({data}) => {
                     )}
                     {Boolean(changelog) && (
                         <Tab id="changelog" title="Changelog">
-                            <Spacing insideVerticalSize="medium">
+                            <Spacing vertical="medium">
                                 <div className="doc-changelog">
                                     <h2 className="cmds-heading-headline--large"
                                         id="changelog">
                                         <span role="img" aria-label="Bookmark tabs icon" aria-hidden="false">📑</span> Changelog
                                     </h2>
-                                    <Spacing insideVerticalSize="base">
+                                    <Spacing vertical="base">
                                         <ReactMarkdown source={changelogData} />
                                     </Spacing>
                                 </div>

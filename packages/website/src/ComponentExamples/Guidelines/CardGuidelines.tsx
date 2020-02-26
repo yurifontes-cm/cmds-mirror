@@ -3,7 +3,7 @@ import {Spacing} from '@cmds/spacing';
 
 const CardGuidelines = (data) => {
     return (
-        <Spacing childrenSize="base">
+        <Spacing between="base">
             <p>Cards are used to build collections and are only to be used when there is an action associated that can be taken with the corresponding information.</p>
             <p>Cards always have a primary action and can be extended with supplemental actions (e.g. pin, share, create a campaign).</p>
             <p>When there is no direct action that can be taken from a set of information, consider other layout options.</p>

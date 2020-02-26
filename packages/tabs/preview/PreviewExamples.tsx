@@ -1,12 +1,16 @@
 import React, {Component} from 'react';
 import {Tabs, Tab} from '../src';
 
-
 const examples = [
     {
         name: 'Default',
         component: () => (
-            <Tabs label="UI Services">
+            <Tabs
+                label="UI Services"
+                onSelect={(index, tabId) => {
+                    console.log('clicked id: ', tabId);
+                    console.log('tab number: ', index);
+                }}>
                 <Tab id="ryan" supplementaryText="2017" title="Ryan Yu">
                     Ryan likes basketball
                 </Tab>
@@ -78,6 +82,28 @@ const examples = [
                     Chris likes avocado
                 </Tab>
                 <Tab id="georgie" title="Georgie Cooke">
+                    Georgie likes orange
+                </Tab>
+            </Tabs>
+        ),
+    },
+    {
+        name: 'Active Tab with id',
+        component: () => (
+            <Tabs
+                activeTab="georgie"
+                label="UI Services"
+                onSelect={(index, tabId) => {
+                    console.log('clicked id: ', tabId);
+                    console.log('tab number: ', index);
+                }}>
+                <Tab id="ryan" supplementaryText="2017" title="Ryan Yu">
+                    Ryan likes basketball
+                </Tab>
+                <Tab id="chris" supplementaryText="2015" title="Chris Wright">
+                    Chris likes avocado
+                </Tab>
+                <Tab id="georgie" supplementaryText="2015" title="Georgie Cooke">
                     Georgie likes orange
                 </Tab>
             </Tabs>

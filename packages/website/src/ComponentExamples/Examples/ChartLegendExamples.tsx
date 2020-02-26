@@ -5,8 +5,8 @@ import {Codeblock} from '@cmds/codeblock';
 
 const ChartLegendExamples = () => (
     <React.Fragment>
-        <Spacing insideVerticalSize="large">
-            <Spacing childrenSize="large">
+        <Spacing vertical="large">
+            <Spacing between="large">
                 <ChartLegend
                     data={[
                         {

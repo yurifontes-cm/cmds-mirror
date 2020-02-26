@@ -1,3 +1,9 @@
+## 2.1.2 (2020-02-25)
+
+### 🐛 Bug fix
+
+-   [#1060](https://git.campmon.com/CMDS/cmds/issues/1060) Update to CMDS namespacing. ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.1.1 (2020-02-21)
 
 ### 🐛 Bug fix

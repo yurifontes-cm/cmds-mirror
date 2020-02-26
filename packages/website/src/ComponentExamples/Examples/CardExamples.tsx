@@ -255,10 +255,10 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
 
         return (
             <React.Fragment>
-                <Spacing outsideSize="large">
+                <Spacing below="large">
                     <Box appearance="dark">
-                        <Spacing insideSize="base">
-                            <Spacing outsideSize="base">
+                        <Spacing inside="base">
+                            <Spacing below="base">
                                 <h3 className="cmds-font-size--large">Component preview configuration</h3>
                             </Spacing>
                             <div>
@@ -305,7 +305,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                                 >
                                     {actionButtonText}
                                 </Button>
-                                <Spacing childrenSize="small">
+                                <Spacing between="small">
                                     <Toggle
                                         checked={isSelectable}
                                         id="toggle"
@@ -357,7 +357,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
 
 const CardExamples = () => (
     <React.Fragment>
-        <Spacing outsideSize="large">
+        <Spacing below="large">
             <SelectableCards data={cards} />
         </Spacing>
         <h3 className="doc-h3">Code sample</h3>

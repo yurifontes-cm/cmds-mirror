@@ -12,8 +12,8 @@ import {exampleRegister} from '~examples/Examples';
 const Templates = () => (
     <div className="c-content">
         <div className="doc-description">
-            <Spacing outsideSize="xx-large">
-                <Spacing childrenSize="base">
+            <Spacing below="xx-large">
+                <Spacing between="base">
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">Templates</h1>
@@ -35,7 +35,7 @@ const Templates = () => (
                 const ExampleMarkup = exampleRegister[name];
 
                 return (
-                    <Spacing childrenSize="base">
+                    <Spacing between="base">
                         <h2 className="doc-h2 doc-h2--enlarged">{name}</h2>
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
                             <div className="cmds-grid__item">
@@ -45,7 +45,7 @@ const Templates = () => (
                                 <span className={`${'c-component-status c-component-status'}--${status}`}>{status === 'under-review' ? 'Under review' : status}</span>
                             </div>
                         </div>
-                        <Spacing outsideSize="large">
+                        <Spacing below="large">
                             <div className="doc-description">
                                 <ReactMarkdown source={`${description}`} />
                             </div>
@@ -54,24 +54,24 @@ const Templates = () => (
                             id="examples">
                             <span role="img" aria-label="Palette icon" aria-hidden="false">🌳</span> Example
                         </h2>
-                        <Spacing outsideSize="large">
+                        <Spacing below="large">
                             <ExampleMarkup />
                         </Spacing>
-                        <Spacing outsideSize="large">
+                        <Spacing below="large">
                             <InstallationInstructions
                                 folderName={folderName}
                                 imports={imports}
                                 name={name}
                             />
                         </Spacing>
-                        <Spacing outsideSize="large">
+                        <Spacing below="large">
                             {changelog && (
                                 <div className="doc-changelog">
                                     <h2 className="cmds-heading-headline--large"
                                         id="changelog">
                                         <span role="img" aria-label="Bookmark tabs icon" aria-hidden="false">📑</span> Changelog
                                     </h2>
-                                    <Spacing insideVerticalSize="base">
+                                    <Spacing vertical="base">
                                         <ReactMarkdown source={changelogData} />
                                     </Spacing>
                                 </div>

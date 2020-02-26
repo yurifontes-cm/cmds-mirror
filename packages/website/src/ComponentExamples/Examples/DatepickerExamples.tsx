@@ -10,7 +10,7 @@ const DatepickerExampleWrapper = ({hasLabel, showSingleRanged, isClearable, isDi
 
     return (
         <React.Fragment>
-            <Spacing childrenSize="base">
+            <Spacing between="base">
                 <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
                     <Datepicker
                         date={{year: '2018', month: '11', day: '20'}} // date prop must be provided so give today's date at least

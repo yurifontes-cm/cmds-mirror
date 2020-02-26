@@ -5,8 +5,8 @@ import {Codeblock} from '@cmds/codeblock';
 /* eslint-disable max-len */
 const ActivityGaugeExamples = () => (
     <React.Fragment>
-        <Spacing insideVerticalSize="small">
-            <Spacing childrenSize="large">
+        <Spacing vertical="small">
+            <Spacing between="large">
                 <div className="cmds-grid">
                     <div className="cmds-grid-4">
                         <ActivityGauge

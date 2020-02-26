@@ -40,9 +40,9 @@ class StateContainer extends Component {
 }
 
 const ChoicePreview = () => (
-    <Spacing childrenSize="medium">
+    <Spacing between="medium">
         <div>
-            <Spacing outsideSize="small">
+            <Spacing below="small">
                 <h4 className="doc-h4">Radio type</h4>
             </Spacing>
             <Choice
@@ -58,7 +58,7 @@ const ChoicePreview = () => (
             />
         </div>
         <div>
-            <Spacing outsideSize="small">
+            <Spacing below="small">
                 <h4 className="doc-h4">Checkbox type</h4>
             </Spacing>
             <StateContainer>
@@ -99,7 +99,7 @@ const ChoicePreview = () => (
             </StateContainer>
         </div>
         <div>
-            <Spacing outsideSize="small">
+            <Spacing below="small">
                 <h4 className="doc-h4">Panel appearance</h4>
             </Spacing>
             <StateContainer>

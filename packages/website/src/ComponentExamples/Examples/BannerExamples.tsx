@@ -127,15 +127,15 @@ class BannerExampleConfig extends Component<{}, BannerExampleConfigState> {
 
         return (
             <div className="doc-example-config">
-                <Spacing childrenSize="large">
+                <Spacing between="large">
                     <Box appearance="dark">
-                        <Spacing insideSize="base">
-                            <Spacing outsideSize="base">
+                        <Spacing inside="base">
+                            <Spacing below="base">
                                 <h3 className="cmds-font-size--large">Component preview configuration</h3>
                             </Spacing>
                             <div className="cmds-grid cmds-grid--gutter-h-5x-large">
                                 <div className="cmds-grid__item cmds-grid-2">
-                                    <Spacing outsideSize="small">
+                                    <Spacing below="small">
                                         <h4 className="cmds-font-size--base">Appearance</h4>
                                     </Spacing>
                                     <Choice
@@ -172,7 +172,7 @@ class BannerExampleConfig extends Component<{}, BannerExampleConfigState> {
                                     />
                                 </div>
                                 <div className="cmds-grid__item cmds-grid-2">
-                                    <Spacing outsideSize="small">
+                                    <Spacing below="small">
                                         <h4 className="cmds-font-size--base">Attributes</h4>
                                     </Spacing>
                                     <Choice
@@ -221,7 +221,7 @@ class BannerExampleConfig extends Component<{}, BannerExampleConfigState> {
 
 const BannerExamples = () => (
     <React.Fragment>
-        <Spacing outsideSize="large">
+        <Spacing below="large">
             <BannerExampleConfig />
         </Spacing>
         <h3 className="doc-h3">Code sample</h3>

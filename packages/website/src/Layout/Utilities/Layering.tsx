@@ -11,8 +11,8 @@ class Layering extends PureComponent {
         return (
             <div className="c-content">
                 <div className="doc-description">
-                    <Spacing outsideSize="xx-large">
-                        <Spacing childrenSize="base">
+                    <Spacing below="xx-large">
+                        <Spacing between="base">
                             <h1 className="doc-h1">Layering</h1>
                             <p className="doc-shortdesc">
                                 The layering values are used to update stacking order if elements need to be visible on
@@ -21,8 +21,8 @@ class Layering extends PureComponent {
                         </Spacing>
                     </Spacing>
 
-                    <Spacing outsideSize="large">
-                        <Spacing childrenSize="base">
+                    <Spacing below="large">
+                        <Spacing between="base">
                             <h2 className="doc-h2">CMDS Layer Bookmarklet</h2>
                             <p>Click and drag the button to your bookmark bar.</p>
                             <p>
@@ -60,7 +60,7 @@ class Layering extends PureComponent {
                         </a>{' '}
                         for more detail).
                     </p>
-                    <Spacing outsideSize="base">
+                    <Spacing below="base">
                         <p>
                             This property should only be specified if an element needs a higher stacking order to be visible
                             on top of other elements, and the variable corresponding to type of element should be chosen.

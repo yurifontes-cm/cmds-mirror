@@ -23,9 +23,9 @@ const BoxExamplePreview = ({componentProps}: ComponentProps) => {
             {isActive ?
                 <Box {...componentProps} onClose={onCloseFunction}>
                     <Spacing
-                        childrenSize="base"
-                        insideHorizontalSize="medium"
-                        insideVerticalSize="medium"
+                        between="base"
+                        horizontal="medium"
+                        vertical="medium"
                     >
                         <h2 className="cmds-heading-sub-title">{appearance === 'dark' ? `Verify your email address sydney@campaignmonitor.com` : `Send your first email`}</h2>
                         {appearance === 'dark' ? (
@@ -98,9 +98,9 @@ const BoxExamples = () => (
             code={
 `<Box appearance="dark">
     <Spacing
-        childrenSize="base"
-        insideHorizontalSize="medium"
-        insideVerticalSize="medium"
+        between="base"
+        horizontal="medium"
+        vertical="medium"
     >
         <h2 className="cmds-heading-sub-title">Send your first email</h2>
         <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
@@ -115,9 +115,9 @@ const BoxExamples = () => (
             {isActive && (
                 <Box onClose={onClose}>
                     <Spacing
-                        childrenSize="base"
-                        insideHorizontalSize="medium"
-                        insideVerticalSize="medium"
+                        between="base"
+                        horizontal="medium"
+                        vertical="medium"
                     >
                         <h2 className="cmds-heading-sub-title">Verify your email address sydney@campaignmonitor.com</h2>
                         <p>To complete the sign-up process, click the link in the email we sent you.</p>

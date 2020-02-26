@@ -5,7 +5,7 @@ import {Codeblock} from '@cmds/codeblock';
 
 const StatusBarExamples = () => (
     <React.Fragment>
-        <Spacing childrenSize="base">
+        <Spacing between="base">
             <h3 className="doc-h3">Default example</h3>
             <StatusBar />
             <Codeblock>

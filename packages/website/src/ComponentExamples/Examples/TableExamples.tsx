@@ -207,13 +207,13 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
 
         return (
             <div className="doc-example-config">
-                <Spacing childrenSize="large">
+                <Spacing between="large">
                     <Box appearance="dark">
-                        <Spacing insideSize="base">
-                            <Spacing outsideSize="base">
+                        <Spacing inside="base">
+                            <Spacing below="base">
                                 <h3 className="cmds-font-size--large">Component preview configuration</h3>
                             </Spacing>
-                            <Spacing outsideSize="small">
+                            <Spacing below="small">
                                 <h4 className="cmds-font-size--base">Density</h4>
                             </Spacing>
                             <Choice
@@ -318,8 +318,8 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
 /* eslint-disable max-len */
 const TableExamples = () => (
     <React.Fragment>
-    <Spacing outsideSize="medium">
-        <Spacing childrenSize="base">
+    <Spacing below="medium">
+        <Spacing between="base">
             <p>Only the table header element <code>&lt;thead&gt;</code> and the table body element <code>&lt;tbody&gt;</code> can be a direct child of this component. The table body element is required, but the table header is optional.</p>
             <p>A table row must wrap each row of table cells (<code>Td</code> component) in both the table header and table body. To use a table row you can currently use the HTML element <code>&lt;tr&gt;</code>, or the <code>Tr</code> component for added functionality.</p>
             <p>In the table header, the cells are represented by the <code>&lt;Th&gt;</code> component.</p>
