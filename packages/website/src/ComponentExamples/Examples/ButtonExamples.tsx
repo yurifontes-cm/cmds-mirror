@@ -2,7 +2,6 @@ import React, {Component, useState} from 'react';
 import {Box} from '@cmds/box';
 import {Lozenge} from '@cmds/lozenge';
 import {Button} from '@cmds/button';
-import {Toggle} from '@cmds/toggle';
 import {Choice} from '@cmds/choice';
 import {Divider} from '@cmds/divider';
 import {Spacing} from '@cmds/spacing';
