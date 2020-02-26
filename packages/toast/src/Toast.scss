@@ -4,6 +4,7 @@
  *  Toast
  */
 
+$cmds-toast-color-success: #70a438;
 $cmds-toast-padding: rem($cmds-g-space-base);
 
 /**
@@ -37,7 +38,7 @@ $cmds-toast-padding: rem($cmds-g-space-base);
 }
 
 .cmds-toast--success .cmds-toast__inner::before {
-    background-color: $cmds-g-legacy-color-green-600; // this is very legacy (pre 2017) and will eventually be replaced
+    background-color: $cmds-toast-color-success;
 }
 
 .cmds-toast--error .cmds-toast__inner::before {
