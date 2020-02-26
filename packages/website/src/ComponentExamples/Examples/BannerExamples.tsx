@@ -1,4 +1,4 @@
-import React, {PureComponent, Component} from 'react';
+import React, {PureComponent, useState, Component} from 'react';
 import {Box} from '@cmds/box';
 import {Lozenge} from '@cmds/lozenge';
 import {Button} from '@cmds/button';
@@ -7,6 +7,8 @@ import {Choice} from '@cmds/choice';
 import {Divider} from '@cmds/divider';
 import {Spacing} from '@cmds/spacing';
 import {Codeblock} from '@cmds/codeblock';
+
+import {generateCodeSample} from './exampleHelpers';
 
 import {Banner} from '@cmds/banner';
 
@@ -125,6 +127,64 @@ class BannerExampleConfig extends Component<{}, BannerExampleConfigState> {
             isDismissible,
         } = this.state;
 
+        const {setExampleCode} = this.props;
+
+        const bridgingStateProps = {
+            appearance,
+            onClose: isDismissible,
+        };
+
+        const codeSampleConfig = {
+            componentName: `Banner`,
+            // boolean based for now
+            children: {
+                default: '',
+            },
+            wrapper: `const BannerWrapper = () => {
+    const [isActive, setActive] = useState(true);`,
+            conditionalProperties: {
+                onClose: {
+                    true: {
+                        onClose: `() => {setActive(!isActive)}`,
+                    },
+                },
+                appearance: {
+                    info: {
+                        heading: bannerMessages.info.heading,
+                        children: bannerMessages.info.text,
+                    },
+                    error: {
+                        heading: bannerMessages.error.heading,
+                        children: bannerMessages.error.text,
+                    },
+                    caution: {
+                        heading: bannerMessages.caution.heading,
+                        children: bannerMessages.caution.text,
+                    },
+                    success: {
+                        heading: bannerMessages.success.heading,
+                        children: bannerMessages.success.text,
+                    },
+                },
+            },
+            // simple for now
+            // different appearances set different headings/text
+            properties: {
+                appearance: {
+                    type: 'string',
+                    disabledBy: {},
+                },
+                onClose: {
+                    type: 'function',
+                    disabledBy: {},
+                },
+            },
+        };
+
+        const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
+
+        setExampleCode(codeSample);
+
         return (
             <div className="doc-example-config">
                 <Spacing between="large">
@@ -219,14 +279,25 @@ class BannerExampleConfig extends Component<{}, BannerExampleConfigState> {
     }
 }
 
-const BannerExamples = () => (
-    <React.Fragment>
-        <Spacing below="large">
-            <BannerExampleConfig />
-        </Spacing>
-        <h3 className="doc-h3">Code sample</h3>
-        <Codeblock>
-{`<Banner
+const BannerExamples = () => {
+    const [exampleCode, setExampleCode] = useState('');
+
+    return (
+        <React.Fragment>
+            <Spacing below="large">
+                <BannerExampleConfig setExampleCode={setExampleCode} />
+            </Spacing>
+            <h3 className="doc-h3">Code sample</h3>
+            <Codeblock>{exampleCode}</Codeblock>
+        </React.Fragment>
+    );
+}
+    
+
+export {BannerExamples};
+
+/**
+ * `<Banner
     appearance="info"
     heading="Your engagement segments are being calculated"
 >
@@ -252,9 +323,13 @@ const BannerExamples = () => (
             )}
         </div>
     )}
-</BannerWrapper>`}
-        </Codeblock>
-    </React.Fragment>
-);
+</BannerWrapper>`
+ */
 
-export {BannerExamples};
+//  const BannerWrapper = () => {
+//      const [isActive, setActive] = useState(true);
+
+//      return (
+
+//      )
+//  }

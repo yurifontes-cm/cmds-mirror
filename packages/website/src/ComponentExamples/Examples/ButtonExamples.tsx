@@ -133,10 +133,16 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
             // boolean based for now
             children: {
                 default: 'Send a test',
-                isIconOnly: `<CloseCircleIcon size="32" />`,
             },
-            // simple for now
-            defaultProperties: `id="send-a-test"`,
+            conditionalProperties: {
+                appearance: {
+                },
+                isIconOnly: {
+                    true: {
+                        children: `<CloseCircleIcon size="32" />`,
+                    },
+                },
+            },
             properties: {
                 appearance: {
                     type: 'string',
