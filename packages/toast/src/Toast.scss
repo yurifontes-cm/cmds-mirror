@@ -89,6 +89,7 @@ $cmds-toast-padding: rem($cmds-g-space-base);
 
 .cmds-toaster {
     position: fixed;
+    z-index: $cmds-g-layer-notification;
 }
 
 .cmds-toaster--bottom-left {
