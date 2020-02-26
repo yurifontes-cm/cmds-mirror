@@ -39,9 +39,7 @@ describe('Input', () => {
                 id="icon-right"
                 placeholder="Search"
                 label="Search campaign drafts"
-                icon={
-                    <SearchIcon size="32" />
-                }
+                icon={<SearchIcon size="32" />}
                 iconPosition="right"
             />
         );
@@ -87,13 +85,7 @@ describe('Input', () => {
     });
 
     it('should NOT render position classes if icon and iconPosition is not present', () => {
-        const wrapper = mount(
-            <Input
-                id="clickable-icon-right"
-                placeholder="Search"
-                label="Search campaign drafts"
-            />
-        );
+        const wrapper = mount(<Input id="clickable-icon-right" placeholder="Search" label="Search campaign drafts" />);
 
         expect(wrapper.find('.cmds-input-icon-wrapper--position-left').length).toEqual(0);
         expect(wrapper.find('.cmds-input-icon--position-left').length).toEqual(0);
@@ -101,12 +93,7 @@ describe('Input', () => {
 
     it('should NOT render position classes if icon is not present but iconPosition is', () => {
         const wrapper = mount(
-            <Input
-                id="clickable-icon-right"
-                placeholder="Search"
-                label="Search campaign drafts"
-                iconPosition="right"
-            />
+            <Input id="clickable-icon-right" placeholder="Search" label="Search campaign drafts" iconPosition="right" />
         );
 
         expect(wrapper.find('.cmds-input-icon-wrapper--position-right').length).toEqual(0);
@@ -131,7 +118,6 @@ describe('Input', () => {
         // expect(typeRange.find('input[type="range"]').length).toEqual(0);
         expect(typeText.find('input[type="text"]').length).toEqual(1);
         expect(typeEmail.find('input[type="email"]').length).toEqual(1);
-
     });
 
     it('should set a qa-hook based on the id', () => {
@@ -160,7 +146,9 @@ describe('Input', () => {
     });
 
     it('should render the required star', () => {
-        const wrapper = mount(<Input id="nope" required={true} showRequiredStar={true} label="hint" errorMessage="blobby blob blob" />);
+        const wrapper = mount(
+            <Input id="nope" required={true} showRequiredStar={true} label="hint" errorMessage="blobby blob blob" />
+        );
 
         const wrapperNoRequired = mount(
             <Input id="nope" required={false} showRequiredStar={true} label="hint" errorMessage="blobby blob blob" />
@@ -172,7 +160,9 @@ describe('Input', () => {
     });
 
     it('should render a description', () => {
-        const wrapper = mount(<Input description="this is an input" id="yep" label="Place" placeholder="this is one" />);
+        const wrapper = mount(
+            <Input description="this is an input" id="yep" label="Place" placeholder="this is one" />
+        );
 
         expect(wrapper.find('.cmds-form-hint').text()).toEqual('this is an input');
     });

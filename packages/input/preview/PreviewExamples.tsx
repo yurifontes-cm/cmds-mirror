@@ -246,6 +246,8 @@ const examples = [
             const inputRef = React.createRef();
 
             useEffect(() => {
+                if (!inputRef.current) return;
+
                 console.log('ref', inputRef);
             });
 
