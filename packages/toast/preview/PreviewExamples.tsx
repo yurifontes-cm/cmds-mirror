@@ -1,6 +1,53 @@
 import React, {Component, useState} from 'react';
 import {Toast, Toaster} from '../src';
 import {Button} from '@cmds/button';
+import {Modal} from '@cmds/modal';
+
+interface ModalProps {
+    children: (args: RenderModalProps) => JSX.Element;
+}
+
+interface RenderModalProps {
+    actions: object[];
+    isActive: boolean;
+    onClose: () => void;
+}
+
+type ModalState = {
+    isActive: boolean;
+};
+
+class ModalContainer extends Component<ModalProps, ModalState> {
+    constructor(props) {
+        super(props);
+        this.state = {
+            isActive: false,
+        };
+    }
+
+    onClose = () => {
+        this.setState((state, props) => ({isActive: !state.isActive}));
+    };
+
+    secondaryAction = () => {
+        alert('You clicked secondary action');
+    };
+
+    render() {
+        const {children: render} = this.props;
+
+        const actions = [
+            {appearance: 'primary', text: 'Take me back', onClick: this.onClose},
+            {appearance: 'link', text: 'skip', onClick: this.secondaryAction},
+        ];
+
+        return render({
+            actions,
+            isActive: this.state.isActive,
+            onClose: this.onClose,
+        });
+    }
+}
 
 const examples = [
     {
@@ -127,6 +174,51 @@ const examples = [
                     </Toast>
                 </Toaster>
             </div>
+        )
+    },
+    {
+        name: 'Example with modal',
+        category: 'Toaster',
+        component: () => (
+            <React.Fragment>
+                <ModalContainer>
+                    {({actions, isActive, onClose}) => (
+                        <div>
+                            <Button id="modal" onClick={onClose}>Open modal dialog</Button>
+                            {isActive && (
+                                <Modal
+                                    id="standard"
+                                    actions={[
+                                        {appearance: 'primary', text: 'Take me back', onClick: onClose},
+                                    ]}
+                                    heading="Are you sure you want to skip?"
+                                    onClose={onClose}
+                                    width="665"
+                                >
+                                    <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                                </Modal>
+                            )}
+                        </div>
+                    )}
+                </ModalContainer>
+                <Toaster position="bottom-right">
+                    <Toast id="duplicate-hungry-ghost" appearance="caution">
+                        <p>Duplicating ‘Hungry Ghost – Violent Soho’</p>
+                    </Toast>
+                    <Toast id="duplicate-the-curse" appearance="error">
+                        <p>Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a></p>
+                    </Toast>
+                    <Toast id="duplicate-fever" appearance="caution">
+                        <p>Duplicating ‘Fever – Bullet For My Valentine’</p>
+                    </Toast>
+                    <Toast id="duplicate-nightmare" appearance="success">
+                        <p>Successfully duplicated ‘Nightmare – Avenged Sevenfold’.</p>
+                    </Toast>
+                    <Toast id="duplicate-waking-the-fallen" appearance="success">
+                        <p>Successfully duplicated ‘Waking the Fallen – Avenged Sevenfold’.</p>
+                    </Toast>
+                </Toaster>
+            </React.Fragment>
         )
     },
     {
