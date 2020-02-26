@@ -5,8 +5,8 @@ import {Codeblock} from '@cmds/codeblock';
 /* eslint-disable max-len */
 const BarChartExamples = () => (
     <React.Fragment>
-        <Spacing insideVerticalSize="small">
-            <Spacing childrenSize="small">
+        <Spacing vertical="small">
+            <Spacing between="small">
                 <BarChart
                     data={[
                         {

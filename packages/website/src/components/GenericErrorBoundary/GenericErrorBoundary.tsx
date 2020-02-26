@@ -42,7 +42,7 @@ class GenericErrorBoundary extends Component<GenericErrorBoundaryProps, GenericE
             return (
                 <div className="c-content">
                     <Banner appearance="error" heading="Unable to load page">
-                        <Spacing childrenSize="tiny">
+                        <Spacing between="tiny">
                             <p>Logged errors:</p>
                             <pre style={{whiteSpace: 'pre-wrap'}}>
                                 <code className="cmds-g-break-word">{`${error}`}</code>
@@ -53,7 +53,7 @@ class GenericErrorBoundary extends Component<GenericErrorBoundaryProps, GenericE
                                     <code className="cmds-g-break-word">{`${info.componentStack}`}</code>
                                 </pre>
 
-                            <Spacing topSize="base">
+                            <Spacing top="base">
                                 <p>Check your browser console for further information.</p>
                             </Spacing>
                         </Spacing>

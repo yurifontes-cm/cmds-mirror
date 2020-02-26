@@ -3,7 +3,7 @@ import {Spacing} from '@cmds/spacing';
 
 const InputGuidelines = (data) => {
     return (
-        <Spacing childrenSize="base">
+        <Spacing between="base">
             <p>An Input should be used where a user enters text content. As an Input is a form element, it must be part of a <code>&lt;form&gt;</code>. It must always have a label, but it can be hidden.</p>
             <p>For a multi-line input, use <a href="/#/textarea/">Textarea</a> instead.</p>
             <p>An Input can have an icon inside of it, which always appears on the left. This icon can be an icon Button.</p>

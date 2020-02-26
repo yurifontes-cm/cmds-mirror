@@ -4,10 +4,10 @@ import classNames from 'classnames';
 import './Tabs.scss';
 
 interface Props {
-    activeTab?: number;
+    activeTab?: number | string;
     children: React.ReactNode | React.ReactNode[];
     label: string;
-    onSelect?: (index: number) => void;
+    onSelect?: (index: number, tabId?: string) => void;
     appearance: 'bright' | 'dark';
     id: string;
 }
@@ -52,11 +52,11 @@ class Tabs extends PureComponent<Props, State> {
         };
     }
 
-    onTabSelect = (index: number) => () => {
+    onTabSelect = (index: number, tabId: string) => () => {
         const {onSelect} = this.props;
 
         if (onSelect) {
-            onSelect(index);
+            onSelect(index, tabId);
         }
 
         this.setState({currentIndex: index});
@@ -81,7 +81,7 @@ class Tabs extends PureComponent<Props, State> {
                     {React.Children.toArray(children).map((tab: any, index: number) => {
                         const {id: tabId, supplementaryText, title} = tab.props;
 
-                        const isCurrentTab = index === currentTab;
+                        const isCurrentTab = index === currentTab || tabId === currentTab;
 
                         const ariaSelected = isCurrentTab ? 'true' : 'false';
                         const tabStyles = isCurrentTab ? 'cmds-tabs__tab is-active' : 'cmds-tabs__tab';
@@ -93,7 +93,7 @@ class Tabs extends PureComponent<Props, State> {
                                 aria-selected={ariaSelected}
                                 className={tabStyles}
                                 key={`item-${tabId}`}
-                                onClick={this.onTabSelect(index)}
+                                onClick={this.onTabSelect(index, tabId)}
                                 role="tab">
                                 <input
                                     className="cmds-tabs__input cmds-g-visuallyhidden"
@@ -114,7 +114,16 @@ class Tabs extends PureComponent<Props, State> {
                         );
                     })}
                 </ul>
-                {React.Children.toArray(children)[currentTab]}
+                {React.Children.toArray(children).map((item, index) => {
+                    const {props} = item as React.ReactElement;
+                    const {id: tabId} = props;
+
+                    const isCurrentTab = index === currentTab || tabId === currentTab;
+
+                    return isCurrentTab ? (
+                        <React.Fragment>{item}</React.Fragment>
+                    ) : null
+                })}
             </div>
         );
     }

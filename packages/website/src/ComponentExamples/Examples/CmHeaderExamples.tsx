@@ -7,8 +7,8 @@ import './cm-header-examples.scss';
 const CmHeaderExamples = () => {
     return (
         <React.Fragment>
-            <Spacing insideVerticalSize="small">
-                <Spacing childrenSize="large">
+            <Spacing vertical="small">
+                <Spacing between="large">
                     <h3 className="doc-h3">Direct</h3>
                     <CmHeader
                         {...{

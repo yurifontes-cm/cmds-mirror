@@ -29,7 +29,7 @@ import {
 class StepsIconDoc extends PureComponent {
     render() {
         return (
-            <Spacing childrenSize="base">
+            <Spacing between="base">
                 <h3 className="doc-h3">Steps icon</h3>
                 <p>Indicates the step number with inactive status.</p>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h cmds-grid--v-center">
@@ -76,7 +76,7 @@ class TickIconDoc extends PureComponent {
 
     render() {
         return (
-            <Spacing childrenSize="base">
+            <Spacing between="base">
                 <h3 className="doc-h3">Animated tick icon</h3>
                 <p>Click the “Toggle” button to toggle the animated tick icon next to the Button.</p>
                 <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h cmds-grid--v-center">
@@ -110,7 +110,7 @@ import {TickIcon} from '@cmds/icon';
 
 const IconVarieties = () => (
     <React.Fragment>
-        <Spacing childrenSize="medium">
+        <Spacing between="medium">
             <h3 className="doc-h3">Icon purposes</h3>
             <div className="c-props-table">
                 <Table>

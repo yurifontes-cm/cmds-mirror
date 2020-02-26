@@ -39,7 +39,7 @@ const CreateMonolithApp = () => {
                 can be found on the page that uses that bundle.
             </p>
 
-            <Spacing topSize="large" bottomSize="small">
+            <Spacing top="large" bottom="small">
                 <h3>Step 1: Run the scaffold tool</h3>
             </Spacing>
 
@@ -85,7 +85,7 @@ const CreateMonolithApp = () => {
                 />
             </Spacing>
 
-            <Spacing topSize="large" bottomSize="small">
+            <Spacing top="large" bottom="small">
                 <h3>Step 2: Verify it worked</h3>
             </Spacing>
 
@@ -95,7 +95,7 @@ const CreateMonolithApp = () => {
                 project in the browser.
             </p>
 
-            <Spacing bottomSize="medium">
+            <Spacing bottom="medium">
                 <img className="c-walkthrough-image" src={createdapp} alt="Created react app" />
             </Spacing>
 
@@ -104,7 +104,7 @@ const CreateMonolithApp = () => {
                 change in the browser.
             </p>
 
-            <Spacing topSize="large" bottomSize="small">
+            <Spacing top="large" bottom="small">
                 <h3>Step 3: Including files in your page</h3>
             </Spacing>
 
@@ -115,7 +115,7 @@ const CreateMonolithApp = () => {
             </p>
 
             <p>Set the template via the Layout</p>
-            <Spacing bottomSize="large">
+            <Spacing bottom="large">
                 <Codeblock>
                     {` @{
     Layout = "~/Views/Shared/_CMDSLayout.cshtml";
@@ -124,7 +124,7 @@ const CreateMonolithApp = () => {
                 </Codeblock>
             </Spacing>
             <p>Include the css file in the headContent</p>
-            <Spacing bottomSize="large">
+            <Spacing bottom="large">
                 <Codeblock>
                     {`@section headContent
 {
@@ -134,7 +134,7 @@ const CreateMonolithApp = () => {
                 </Codeblock>
             </Spacing>
             <p>Include the Javascript bundle in the scripts</p>
-            <Spacing bottomSize="large">
+            <Spacing bottom="large">
                 <Codeblock>
                     {`@section scripts
 {

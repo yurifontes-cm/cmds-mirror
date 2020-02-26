@@ -67,8 +67,8 @@ const Layout = ({routeParams}) => {
         return (
             <div className="c-content">
                 <div className="doc-description">
-                    <Spacing outsideSize="xx-large">
-                        <Spacing childrenSize="base">
+                    <Spacing below="xx-large">
+                        <Spacing between="base">
                             <h1 className="doc-h1">Layout</h1>
                             <p className="doc-shortdesc">Layout helpers to help maintain consistency and save time.</p>
                         </Spacing>
@@ -90,8 +90,8 @@ const Layout = ({routeParams}) => {
                         />
                         <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                             <h3 className="doc-h3">Example</h3>
-                            <Spacing insideHorizontalSize="tiny">
-                                <Spacing outsideSize="base">
+                            <Spacing horizontal="tiny">
+                                <Spacing below="base">
                                     <div className="doc-c-bg-white cmds-g-layout-vertical-center" style={{height: '200px'}}>
                                         <Button id="calculate">Calculate</Button>
                                     </div>
@@ -108,8 +108,8 @@ const Layout = ({routeParams}) => {
                         />
                         <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                             <h3 className="doc-h3">Example</h3>
-                            <Spacing insideHorizontalSize="tiny">
-                                <Spacing outsideSize="base">
+                            <Spacing horizontal="tiny">
+                                <Spacing below="base">
                                     <div
                                         className="doc-c-bg-white cmds-g-layout-horizontal-center"
                                         style={{height: '200px'}}>
@@ -129,11 +129,11 @@ const Layout = ({routeParams}) => {
                             will evenly space the child elements horizontally"
                             selector=".cmds-g-layout-pinned"
                         />
-                        <Spacing childrenSize="base">
+                        <Spacing between="base">
                         <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                             <h3 className="doc-h3">Example: Pinned layout with 2 items</h3>
-                            <Spacing insideHorizontalSize="tiny">
-                                <Spacing outsideSize="base">
+                            <Spacing horizontal="tiny">
+                                <Spacing below="base">
                                     <div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
                                         <h2>Some text</h2>
                                         <Button>A button</Button>
@@ -149,8 +149,8 @@ const Layout = ({routeParams}) => {
                         </div>
                         <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                             <h3 className="doc-h3">Example: Pinned layout with 3 items</h3>
-                            <Spacing insideHorizontalSize="tiny">
-                                <Spacing outsideSize="base">
+                            <Spacing horizontal="tiny">
+                                <Spacing below="base">
                                     <div className="doc-c-bg-white cmds-g-layout-pinned" style={{height: '100px'}}>
                                         <h2>Some text</h2>
                                         <Button>A middle button</Button>
@@ -199,14 +199,14 @@ const Layout = ({routeParams}) => {
                         ))}
                     </Tab>
                     <Tab id="grouping" title="Grouping">
-                        <Spacing childrenSize="base">
+                        <Spacing between="base">
                             <h2 className="doc-h2">Grouping examples</h2>
                             <p>Use the grouping helper to group several elements together that require horizontal spacing between them.</p>
-                            <Spacing childrenSize="base">
+                            <Spacing between="base">
                             <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                                 <h3 className="doc-h3">Grouping default size</h3>
-                                <Spacing insideHorizontalSize="tiny">
-                                    <Spacing outsideSize="base">
+                                <Spacing horizontal="tiny">
+                                    <Spacing below="base">
                                         <div className="doc-c-bg-white cmds-g-layout-grouping" style={{height: '100px'}}>
                                             <Button>Proceed</Button>{' '}
                                             <div>
@@ -226,8 +226,8 @@ const Layout = ({routeParams}) => {
                             </div>
                             <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                                 <h3 className="doc-h3">Grouping small size</h3>
-                                <Spacing insideHorizontalSize="tiny">
-                                    <Spacing outsideSize="base">
+                                <Spacing horizontal="tiny">
+                                    <Spacing below="base">
                                         <div
                                             className="doc-c-bg-white cmds-g-layout-grouping cmds-g-layout-grouping--small"
                                             style={{height: '100px'}}>
@@ -249,8 +249,8 @@ const Layout = ({routeParams}) => {
                             </div>
                             <div className="doc-c-bg-grey-box doc-c-bg-grey-box--no-border">
                                 <h3 className="doc-h3">Grouping tiny size</h3>
-                                <Spacing insideHorizontalSize="tiny">
-                                    <Spacing outsideSize="base">
+                                <Spacing horizontal="tiny">
+                                    <Spacing below="base">
                                         <div
                                             className="doc-c-bg-white cmds-g-layout-grouping cmds-g-layout-grouping--tiny"
                                             style={{height: '100px'}}>

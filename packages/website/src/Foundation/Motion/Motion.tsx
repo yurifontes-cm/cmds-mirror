@@ -12,8 +12,8 @@ class Motion extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <Spacing outsideSize="xx-large">
-                    <Spacing childrenSize="base">
+                <Spacing below="xx-large">
+                    <Spacing between="base">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
                                 <h1 className="doc-h1">Motion</h1>

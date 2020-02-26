@@ -27,7 +27,7 @@ const StepsExamplePreview = ({componentProps}: ComponentProps) => {
                 status={composition === 'in-progress' ? 'active' : composition}
                 {...componentProps}
             >
-                <Spacing outsideSize="large">
+                <Spacing below="large">
                     <p>You (or someone else) will need access to your domain's DNS host to complete this.</p>
                 </Spacing>
                 <Tabs label="Label for tab group">
@@ -70,7 +70,7 @@ const StepsExamplePreview = ({componentProps}: ComponentProps) => {
                         status={composition === 'in-progress' ? 'inactive' : composition}
                         {...componentProps}
                     >
-                        <Spacing outsideSize="base">
+                        <Spacing below="base">
                             <p>You’re looking at it!</p>
                         </Spacing>
                         <p>CMDS is maintained by the UI Services team but has been contributed to by other engineers, so we welcome your suggestions and input. 💬 Get in touch with us in the <strong>#ui-cm</strong> Slack channel. Our aim is to help teams become more self-sufficient with the help of CMDS.</p>
@@ -139,7 +139,7 @@ const StepsExamples = () => (
     <div>@ripcurl.com.au</div>
 </Steps>
 <Steps step={2} status="active" title="DNS settings">
-    <Spacing outsideSize="large">
+    <Spacing below="large">
         <p>You (or someone else) will need access to your domain's DNS host to complete this.</p>
     </Spacing>
     <Tabs label="Label for tab group">

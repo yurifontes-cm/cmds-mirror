@@ -21,11 +21,11 @@ const SetupMonolith = () => {
                 strange version mismatches between old and new versions of node.
             </p>
 
-            <Spacing topSize="medium" bottomSize="small">
+            <Spacing top="medium" bottom="small">
                 <h3>Step1: Install the major project dependencies</h3>
             </Spacing>
 
-            <Spacing leftSize="base">
+            <Spacing left="base">
                 <ol>
                     <li>
                         <a href="https://nodejs.org/en/download/">Install node</a> as of this documentation the current
@@ -43,7 +43,7 @@ const SetupMonolith = () => {
                 </ol>
             </Spacing>
 
-            <Spacing topSize="medium" bottomSize="small">
+            <Spacing top="medium" bottom="small">
                 <h3>Step 2: Verify your install worked</h3>
             </Spacing>
             <p>

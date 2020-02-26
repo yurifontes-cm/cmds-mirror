@@ -59,13 +59,13 @@ class ToggleExampleConfig extends Component<{}, ToggleExampleConfigState> {
 
         return (
             <div className="doc-example-config">
-                <Spacing childrenSize="large">
+                <Spacing between="large">
                     <Box appearance="dark">
-                        <Spacing insideSize="base">
-                            <Spacing outsideSize="base">
+                        <Spacing inside="base">
+                            <Spacing below="base">
                                 <h3 className="cmds-font-size--large">Component preview configuration</h3>
                             </Spacing>
-                            <Spacing outsideSize="small">
+                            <Spacing below="small">
                                 <h4 className="cmds-font-size--base">Attributes</h4>
                             </Spacing>
                             <Choice
@@ -119,7 +119,7 @@ class ToggleExampleConfig extends Component<{}, ToggleExampleConfigState> {
 
 const ToggleExamples = () => (
     <React.Fragment>
-        <Spacing outsideSize="large">
+        <Spacing below="large">
             <ToggleExampleConfig />
         </Spacing>
         <h3 className="doc-h3">Code sample</h3>

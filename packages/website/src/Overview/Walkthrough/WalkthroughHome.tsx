@@ -18,11 +18,11 @@ const WalkthroughHome = () => {
                 component is built to HTML/CSS and JavaScript crew standards.
             </p>
 
-            <Spacing topSize="medium" bottomSize="small">
+            <Spacing top="medium" bottom="small">
                 <h2>A guide to building front-end at Campaign Monitor</h2>
             </Spacing>
 
-            <Spacing leftSize="base">
+            <Spacing left="base">
                 <ul>
                     <li>
                         <Link to="/walkthrough/install-monolith-frontend/">Set up monolith front-end</Link>

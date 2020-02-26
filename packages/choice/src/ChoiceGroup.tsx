@@ -4,19 +4,19 @@ import classNames from 'classnames';
 import {Choice} from './Choice';
 
 interface ChoiceGroupProps {
-    children: React.ReactElement<Choice>[] | JSX.Element[];
-    id: string,
+    children: React.ReactNode;
+    id: string;
     label: string;
     onChange: Function;
 }
 
 type CheckedItemDictionary = {
-    [key: string]: boolean,
-}
+    [key: string]: boolean;
+};
 
 type State = {
-    checkedItems: CheckedItemDictionary,
-}
+    checkedItems: any;
+};
 
 const parentName = 'parent';
 
@@ -24,21 +24,22 @@ const parentName = 'parent';
  * Returning how many items are ticked.
  */
 const getCheckedChildrenCount = (checkedItems: CheckedItemDictionary) => {
-    const childItems = Object.keys(checkedItems).filter(i => i !== parentName);
+    const childItems = Object.keys(checkedItems).filter((i) => i !== parentName);
 
-    return childItems.reduce(
-        (count, i) => (checkedItems[i] ? count + 1 : count),
-        0,
-    );
+    return childItems.reduce((count, i) => (checkedItems[i] ? count + 1 : count), 0);
 };
 
 const isIndeterminate = (checkedItems: CheckedItemDictionary, childrenCount: number) => {
     const checkedChildrenCount = getCheckedChildrenCount(checkedItems);
 
     return checkedChildrenCount > 0 && checkedChildrenCount < childrenCount;
-}
+};
 
-const updateIndeterminate = (parentInput: HTMLInputElement, checkedItems: CheckedItemDictionary, childrenCount: number) => {
+const updateIndeterminate = (
+    parentInput: HTMLInputElement,
+    checkedItems: CheckedItemDictionary,
+    childrenCount: number
+) => {
     parentInput.indeterminate = isIndeterminate(checkedItems, childrenCount);
 };
 
@@ -73,36 +74,37 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
         this.childrenCount = childCount;
 
         const checkedItems = React.Children.toArray(children).reduce((checkedItemList, child) => {
+            const {props: childProps} = child as any;
+
             return {
-                ...checkedItemList,
-                [child.props.id]: child.props.defaultChecked || false,
-            }
+                ...(checkedItemList as any),
+                [childProps.id]: childProps.defaultChecked || false,
+            };
         }, {});
 
         this.state = {
             checkedItems,
-        }
+        };
     }
 
     componentDidMount() {
-        const {
-            children,
-        } = this.props;
+        const {children} = this.props;
 
-        const {
-            checkedItems,
-        } = this.state;
+        const {checkedItems} = this.state;
 
-        this.setState(() => ({
-            checkedItems: {
-                ...checkedItems,
-                [parentName]: (getCheckedChildrenCount(checkedItems) > 0) !== false,
-            },
-        }), () => {
-            if (getCheckedChildrenCount(checkedItems) > 0) {
-                updateIndeterminate(this.parentInput, checkedItems, this.childrenCount);
+        this.setState(
+            () => ({
+                checkedItems: {
+                    ...checkedItems,
+                    [parentName]: getCheckedChildrenCount(checkedItems) > 0 !== false,
+                },
+            }),
+            () => {
+                if (getCheckedChildrenCount(checkedItems) > 0) {
+                    updateIndeterminate(this.parentInput, checkedItems, this.childrenCount);
+                }
             }
-        });
+        );
     }
 
     onChange = (id?: string) => (event: React.FormEvent) => {
@@ -123,41 +125,44 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
              * Update state for the checkedItems with new object.
              */
 
-            this.setState(() => ({
-                checkedItems: Object.keys(checkedItems).reduce(
-                    (items, i) => ({...items, [i]: newCheckedState}),
-                    {},
-                ),
-            }), () => {
-                this.props.onChange(this.state.checkedItems);
-            });
+            this.setState(
+                () => ({
+                    checkedItems: Object.keys(checkedItems).reduce(
+                        (items, i) => ({...items, [i]: newCheckedState}),
+                        {}
+                    ),
+                }),
+                () => {
+                    this.props.onChange(this.state.checkedItems);
+                }
+            );
         } else {
-            const newCheckedItems = itemId ? {
-                ...checkedItems,
-                [itemId]: !checkedItems[itemId],
-            } : {
-                ...checkedItems,
-            };
+            const newCheckedItems = itemId
+                ? {
+                      ...checkedItems,
+                      [itemId]: !checkedItems[itemId],
+                  }
+                : {
+                      ...checkedItems,
+                  };
 
-            this.setState(() => ({
-                checkedItems: {
-                    ...newCheckedItems,
-                    [parentName]: getCheckedChildrenCount(newCheckedItems) > 0,
-                },
-            }), () => {
-                updateIndeterminate(this.parentInput, this.state.checkedItems, this.childrenCount);
-                this.props.onChange(this.state.checkedItems);
-            });
+            this.setState(
+                () => ({
+                    checkedItems: {
+                        ...newCheckedItems,
+                        [parentName]: getCheckedChildrenCount(newCheckedItems) > 0,
+                    },
+                }),
+                () => {
+                    updateIndeterminate(this.parentInput, this.state.checkedItems, this.childrenCount);
+                    this.props.onChange(this.state.checkedItems);
+                }
+            );
         }
-    }
+    };
 
     render() {
-        const {
-            children,
-            id,
-            label,
-            onChange,
-        } = this.props;
+        const {children, id, label, onChange} = this.props;
 
         const {checkedItems} = this.state;
 
@@ -169,8 +174,8 @@ class ChoiceGroup extends PureComponent<ChoiceGroupProps, State> {
                             <input
                                 className="cmds-choice-input"
                                 ref={(input) => {
-this.parentInput = input
-}}
+                                    this.parentInput = input;
+                                }}
                                 checked={checkedItems.parent}
                                 id={id}
                                 key={id}
@@ -178,19 +183,18 @@ this.parentInput = input
                                 onChange={this.onChange(parentName)}
                             />
                             <div
-                                className={classNames({
-                                    'is-indeterminate': isIndeterminate(checkedItems, this.childrenCount),
-                                }, 'cmds-choice-styled cmds-choice-styled--checkbox')}
+                                className={classNames(
+                                    {
+                                        'is-indeterminate': isIndeterminate(checkedItems, this.childrenCount),
+                                    },
+                                    'cmds-choice-styled cmds-choice-styled--checkbox'
+                                )}
                                 ref={(input) => {
-this.parentInput = input
-}}
-                            >
+                                    this.parentInput = input;
+                                }}>
                                 <div className="cmds-choice-styled__inner cmds-choice-styled-checkbox__inner" />
                             </div>
-                            <label
-                                className="cmds-choice-label cmds-g-break-word"
-                                htmlFor={id}
-                            >
+                            <label className="cmds-choice-label cmds-g-break-word" htmlFor={id}>
                                 {label}
                             </label>
                         </div>
@@ -218,8 +222,8 @@ this.parentInput = input
                     </ul>
                 </li>
             </ul>
-        )
+        );
     }
-};
+}
 
 export {ChoiceGroup};

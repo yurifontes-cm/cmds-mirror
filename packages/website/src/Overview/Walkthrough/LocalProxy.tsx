@@ -31,7 +31,7 @@ return (
             repo, and clone it. Once you've cloned it use the following instructions:
         </p>
 
-        <Spacing topSize="medium" bottomSize="small">
+        <Spacing top="medium" bottom="small">
             <h3>Step 1: Install and run the proxy server</h3>
         </Spacing>
         <Spacing>
@@ -40,17 +40,17 @@ return (
                 <Highlight>yarn</Highlight> and wait until it has installed its dependencies. Type{' '}
                 <Highlight>yarn run proxy</Highlight>. The proxy server will open on this screen:
             </p>
-            <Spacing topSize="small" bottomSize="base">
+            <Spacing top="small" bottom="base">
                 <img className="c-walkthrough-image" src={proxypreview} alt="Proxy screen" />
             </Spacing>
 
-            <Spacing topSize="large" bottomSize="small">
+            <Spacing top="large" bottom="small">
                 <p>Look for the Static Asset debugging switch and ensure it's switched to 'On'.</p>
             </Spacing>
             <Spacing>
                 <img className="c-walkthrough-image" src={proxystatic} alt="static assets debugging switch" />
             </Spacing>
-            <Spacing topSize="large" bottomSize="small">
+            <Spacing top="large" bottom="small">
                 <p>
                     Choose <Highlight>deploycreatesend.com</Highlight> from the environment presets, this will make
                     deploy your your back-end.
@@ -60,7 +60,7 @@ return (
             <Spacing>
                 <img className="c-walkthrough-image" src={proxydeploy} alt="proxy preset deploy" />
             </Spacing>
-            <Spacing topSize="large" bottomSize="small">
+            <Spacing top="large" bottom="small">
                 <p>Login via the button at the top. This will get you into the monolith under the proxy.</p>
             </Spacing>
             <Spacing>
@@ -68,7 +68,7 @@ return (
             </Spacing>
         </Spacing>
 
-        <Spacing topSize="large" bottomSize="small">
+        <Spacing top="large" bottom="small">
             <h3>Step 2: Testing your changes through the proxy</h3>
         </Spacing>
 
@@ -79,7 +79,7 @@ return (
                 <Link to="/walkthrough/install-monolith-frontend">Set up monolith front-end</Link>
             </p>
             <p>We will use the Campaign Flow step 1 for our test.</p>
-            <Spacing bottomSize="large">
+            <Spacing bottom="large">
                 <img className="c-walkthrough-image" src={campaignflowstep1ui} alt="campaign flow step 1" />
             </Spacing>
         </Spacing>
@@ -90,7 +90,7 @@ return (
                 <Highlight>yarn run watch CampaignFlowStep1</Highlight>, this is case-sensitive. We'll go into more
                 detail around the bundle names in the next section.
             </p>
-            <Spacing topSize="small" bottomSize="small">
+            <Spacing top="small" bottom="small">
                 <img className="c-walkthrough-image" src={yarnrunwatch} alt="Yarn run watch" />
             </Spacing>
             <p>
@@ -98,7 +98,7 @@ return (
                 <Highlight>campaignflowstep1.tsx</Highlight> in your IDE, open the file and add{' '}
                 <Highlight>console.log('it loaded')</Highlight> and hit save.
             </p>
-            <Spacing topSize="small" bottomSize="small">
+            <Spacing top="small" bottom="small">
                 <img className="c-walkthrough-image" src={campaignflowstep1code} alt="Code for campaign flow step 1" />
             </Spacing>
             <p>
@@ -109,18 +109,18 @@ return (
                 Open your browser devtools. Refresh the page. You should see <Highlight>it loaded</Highlight> in your
                 console
             </p>
-            <Spacing topSize="small" bottomSize="small">
+            <Spacing top="small" bottom="small">
                 <img className="c-walkthrough-image" src={consolelog} alt="Console log - it loaded!" />
             </Spacing>
 
-            <Spacing topSize="large" bottomSize="small">
+            <Spacing top="large" bottom="small">
                 <h3>Troubleshooting</h3>
             </Spacing>
             <p>
                 If you're having trouble seeing the change, it may be because you need to{' '}
                 <Highlight>Disable cache</Highlight> in dev tools.
             </p>
-            <Spacing topSize="small" bottomSize="small">
+            <Spacing top="small" bottom="small">
                 <img className="c-walkthrough-image" src={cacheoff} alt="Disable cache" />
             </Spacing>
         </Spacing>

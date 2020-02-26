@@ -51,8 +51,8 @@ class Typography extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <Spacing outsideSize="x-large">
-                    <Spacing childrenSize="base">
+                <Spacing below="x-large">
+                    <Spacing between="base">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
                                 <h1 className="doc-h1">Typography</h1>
@@ -61,7 +61,7 @@ class Typography extends PureComponent {
                                 <Feedback componentName="Typography" />
                             </div>
                         </div>
-                        <Spacing topSize="large" bottomSize="base">
+                        <Spacing top="large" bottom="base">
                             <div style={{display: 'grid', gridGap: '1rem', gridTemplateColumns: '220px 220px 220px'}}>
                                 <div style={{border: '1px solid #d2d7df', borderRadius: '3px', background: '#fff', padding: '2rem', textAlign: 'center', width: '220px'}}>
                                     <p style={{fontSize: '5rem'}}>Aa</p>
@@ -98,7 +98,7 @@ class Typography extends PureComponent {
                         Heading classes should only be used if the default appearance of the correct heading element is
                         not desired. Use the class on the heading element that requires modification.
                     </p>
-                    <Spacing outsideSize="medium">
+                    <Spacing below="medium">
                         <Codeblock>
                             {`<h2 class="cmds-title-large">Coffee queue</h2>`}
                         </Codeblock>
@@ -213,7 +213,7 @@ class Typography extends PureComponent {
                     </div>
                 </div>
 
-                <Spacing childrenSize="base">
+                <Spacing between="base">
                     <h2 className="doc-h2">Font stacks</h2>
                     <Codeblock>{cmdsFontStack}</Codeblock>
                     <h2 className="doc-h2">Font sizes</h2>
@@ -221,7 +221,7 @@ class Typography extends PureComponent {
                         When copying these variables, make sure you use the <code>rem()</code> function,
                         which will convert the value into <code>rem</code> units:
                     </p>
-                    <Spacing outsideSize="medium">
+                    <Spacing below="medium">
                         <Codeblock>{cmdsRemFontSize}</Codeblock>
                     </Spacing>
                 </Spacing>
@@ -301,7 +301,7 @@ class Typography extends PureComponent {
                 </div>
 
                 <h2 className="doc-h2">Leading</h2>
-                <Spacing outsideSize="medium">
+                <Spacing below="medium">
                     <Codeblock>line-height: 1.5;</Codeblock>
                 </Spacing>
             </div>

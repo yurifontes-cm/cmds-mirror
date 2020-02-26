@@ -16,8 +16,8 @@ class Visibility extends PureComponent {
         return (
             <div className="c-content">
                 <div className="doc-description">
-                    <Spacing outsideSize="xx-large">
-                        <Spacing childrenSize="base">
+                    <Spacing below="xx-large">
+                        <Spacing between="base">
                             <h1 className="doc-h1">Visibility</h1>
                             <p className="doc-shortdesc">CSS classes that are used to modify the visibility of an existing element.</p>
                         </Spacing>

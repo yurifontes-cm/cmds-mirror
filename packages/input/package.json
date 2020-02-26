@@ -1,6 +1,6 @@
 {
   "name": "@cmds/input",
-  "version": "9.1.1",
+  "version": "9.1.2",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -9,6 +9,9 @@
     "define": "tsc",
     "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
     "typescript:watch": "tsc --watch --noEmit",
+    "lint:css": "cd ../.. && yarn run lint:css",
+    "lint:js": "cd ../.. && yarn run lint:js",
+    "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/input",
     "preview": "cd ../.. && npm run preview @cmds/input react",
@@ -16,7 +19,11 @@
     "start": "npm run preview"
   },
   "keywords": [
-    "input", "editable text", "textbox", "text box", "forms"
+    "input",
+    "editable text",
+    "textbox",
+    "text box",
+    "forms"
   ],
   "files": [
     "dist"

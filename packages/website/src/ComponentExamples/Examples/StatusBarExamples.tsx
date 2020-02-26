@@ -6,7 +6,7 @@ import {Spacing} from '@cmds/spacing';
 const StatusBarExampleWrapper = ({level}) => {
     return (
         <React.Fragment>
-            <Spacing childrenSize="base">
+            <Spacing between="base">
                 <div className="cmds-g-layout-grouping" style={{alignItems: 'start', width: '300px'}}>
                     <StatusBar level={level} />
                 </div>

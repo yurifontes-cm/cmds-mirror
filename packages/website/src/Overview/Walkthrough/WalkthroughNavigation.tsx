@@ -15,7 +15,7 @@ const WalkthroughNavigation = ({to, from, toTitle, fromTitle}: WalkthroughNaviga
     return (
         <div style={{'maxWidth': '1000px', margin: '0 auto'}}>
             <Divider />
-            <Spacing topSize="large" bottomSize="large">
+            <Spacing top="large" bottom="large">
                 <nav style={{display: 'flex', justifyContent: 'space-between', width: '100%'}}>
                     {Boolean(from) && (
                         <div>

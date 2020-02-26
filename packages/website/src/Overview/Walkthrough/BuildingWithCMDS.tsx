@@ -13,7 +13,7 @@ const BuildingWithCMDS = () => {
 
             <p>Intro copy</p>
 
-            <Spacing topSize="medium" bottomSize="small">
+            <Spacing top="medium" bottom="small">
                 <h3>Step1: Some heading</h3>
             </Spacing>
         </React.Fragment>

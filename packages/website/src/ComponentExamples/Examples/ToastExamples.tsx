@@ -225,8 +225,8 @@ const ToastExamples = () => (
 ``
             }
         />
-        <Spacing childrenSize="large">
-            <Spacing childrenSize="small">
+        <Spacing between="large">
+            <Spacing between="small">
                 <h3 className="doc-h3">Positioning a group of Toasts</h3>
                 <p>Click the button below to view an example of multiple instances of Toast using the <code>Toaster</code> for positioning. You will need to apply <code>position: relative</code> to the parent element.</p>
                 <MultipleToastsExample />

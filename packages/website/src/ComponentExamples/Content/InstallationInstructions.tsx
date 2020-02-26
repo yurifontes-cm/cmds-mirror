@@ -16,7 +16,7 @@ const InstallationInstructions = (data) => {
     const {cssDependencies, folderName, imports, name} = data;
     return (
         <div className="doc-install">
-            <Spacing outsideSize="base">
+            <Spacing below="base">
                 <h2 className="cmds-heading-headline--large">
                     <span role="img" aria-label="Hammer and spanner icon" aria-hidden="false">🛠</span> Installation
                 </h2>

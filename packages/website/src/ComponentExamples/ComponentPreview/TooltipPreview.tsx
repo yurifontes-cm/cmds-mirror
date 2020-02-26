@@ -5,8 +5,8 @@ import {InfoIcon} from '@cmds/icon';
 
 const TooltipPreview = () => (
     <React.Fragment>
-        <Spacing outsideSize="x-large">
-            <Spacing insideHorizontalSize="x-large">
+        <Spacing below="x-large">
+            <Spacing horizontal="x-large">
                 <Tooltip
                     cssControlled={false}
                     id="example"

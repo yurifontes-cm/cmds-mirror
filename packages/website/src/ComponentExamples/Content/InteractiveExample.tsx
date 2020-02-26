@@ -112,7 +112,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                 if (key !== 'Explicit') {
                     return (
                         <div className="cmds-grid__item cmds-grid-3">
-                            <Spacing outsideSize="small">
+                            <Spacing below="small">
                                 <h4 className="cmds-font-size--base">{key}</h4>
                             </Spacing>
                             {isSelectType ? (
@@ -241,25 +241,25 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
 
         return (
             <React.Fragment>
-                <Spacing outsideSize="large">
+                <Spacing below="large">
                     <div className="doc-example-config">
-                        <Spacing childrenSize="large">
+                        <Spacing between="large">
                             <Box appearance="dark">
-                                <Spacing insideSize="base">
-                                    <Spacing outsideSize="base">
+                                <Spacing inside="base">
+                                    <Spacing below="base">
                                         <h3 className="cmds-font-size--large">Component preview configuration</h3>
                                     </Spacing>
                                     {attributesData.hasOwnProperty('Explicit') ? (
                                         <React.Fragment>
-                                            <Spacing outsideSize="medium">
+                                            <Spacing below="medium">
                                                 <div className="cmds-grid cmds-grid--gutter-h-large">
                                                     {this.displayProperties(id, attributesData, componentProps)}
                                                 </div>
                                             </Spacing>
-                                            <Spacing outsideSize="tiny">
+                                            <Spacing below="tiny">
                                                 <h4 className="cmds-font-size--base">Explicit properties</h4>
                                             </Spacing>
-                                            <Spacing outsideSize="base">
+                                            <Spacing below="base">
                                                 <p className="cmds-font-size--small">These properties are more specific and will override any of the regular properties. Choose the default option to reset.</p>
                                             </Spacing>
                                             <div className="cmds-grid cmds-grid--gutter-h-large">
@@ -272,7 +272,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                         </div>
                                     )}
                                     {hasDisclaimer &&
-                                        <Spacing topSize="base">
+                                        <Spacing top="base">
                                             <p className="cmds-font-size--x-small">{disclaimerText}</p>
                                         </Spacing>
                                     }
