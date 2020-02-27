@@ -190,6 +190,7 @@ const Datepicker = ({
     const [curCalSize, setCurCalSize] = useState({});
     const [cal, setCal] = useState(dateObjectToState(initialCalendar, curCal as any));
     const [dateValue, setDateValue] = useState(isDateBlank ? '' : `${date.year}-${date.month}-${date.day}`);
+    const [errorMessage, setErrorMessage] = useState(validateErrorMessage);
 
     const {calendar, selectedMonth, selectedYear, prevCalendar, nextCalendar} = cal;
 
@@ -289,6 +290,7 @@ const Datepicker = ({
 
         setTimeout(() => {
             const [year, month, day] = inputVal.split('-');
+            let errorCode = 'none';
 
             // Only return the callback when calendar isn't open except if the event is either click or blur from the input field
             if (showCal || isActive) {
@@ -309,7 +311,8 @@ const Datepicker = ({
                         `${parseInt(future.year)}-${parseInt(future.month)}-${parseInt(future.day)}`
                     );
 
-                    if (jsDate > futureDate) return;
+                    // if (jsDate > futureDate) return;
+                    if (jsDate > futureDate) errorCode = 'futureOutOfDate';
                 }
 
                 // disable past dates
@@ -338,13 +341,16 @@ const Datepicker = ({
                 month: monthConverted,
                 year: yearConverted,
                 jsDate,
-                isDateValid: !isNaN(jsDate as any) || (isBlankDate && true),
+                // isDateValid: !isNaN(jsDate as any) || (isBlankDate && true),
+                errorCode,
             });
 
-            setIsClearActive(false);
-            setInputFlag(false);
-            setIsActive(false);
-            setIsError(false);
+            if (errorCode === 'none') {
+                setIsClearActive(false);
+                setInputFlag(false);
+                setIsActive(false);
+                setIsError(false);
+            }
 
             // For blur event, we need to force to close the calendar
             if (event === 'blur') closeCal(true);
@@ -573,6 +579,11 @@ const Datepicker = ({
         updateCalHeight(currentCal.current.querySelector<HTMLTableElement>('.cmds-datepicker__calendar-table') as any);
     }, [cal]);
 
+    // Update the error message
+    useEffect(() => {
+        setErrorMessage(validateErrorMessage);
+    }, [validateErrorMessage]);
+
     // classNames
     const datepickerClassNames = classNames({
         'cmds-datepicker': true,
@@ -584,10 +595,11 @@ const Datepicker = ({
             <div className={datepickerClassNames}>
                 <div className="cmds-datepicker__input-wrapper">
                     <DateInput
+                        onDateChange={onDateChange}
                         onChangeDate={onChangeDate}
                         onFocus={handleInputFocus}
                         onBlur={handleInputBlur}
-                        validateErrorMessage={validateErrorMessage}
+                        validateErrorMessage={errorMessage}
                         id={id}
                         label={label}
                         hideLabel={hideLabel || false}

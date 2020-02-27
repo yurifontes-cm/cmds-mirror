@@ -26,6 +26,7 @@ type ChangeDateTypes = {
 };
 
 export const DateInput = ({
+    onDateChange,
     onChangeDate,
     label,
     hideLabel,
@@ -41,7 +42,7 @@ export const DateInput = ({
     setIsError,
 }: DateInputProps) => {
     const [inputVal, setInputVal] = useState(dateValue);
-    const [errorMessage, setErrorMessage] = useState('');
+    const [errorMessage, setErrorMessage] = useState(validateErrorMessage);
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
         const {key} = event;
@@ -98,6 +99,17 @@ export const DateInput = ({
                     setInputVal(inputValue);
                     setErrorMessage(validateErrorMessage);
                     setIsError(true);
+
+                    // return the date with errorCode straitaway
+                    onDateChange({
+                        id,
+                        day,
+                        month,
+                        year,
+                        jsDate: currentDate,
+                        errorCode: 'futureOutOfDate',
+                    });
+
                     return;
                 }
             }
@@ -168,6 +180,12 @@ export const DateInput = ({
     useEffect(() => {
         if (inputFlag) setInputVal(dateValue);
     }, [dateValue]);
+
+    // Update the error message
+    useEffect(() => {
+        console.log('error', validateErrorMessage);
+        setErrorMessage(validateErrorMessage);
+    }, [validateErrorMessage]);
 
     useEffect(() => {
         // safe guard when keypressdown on date (button)

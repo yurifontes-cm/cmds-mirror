@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {DateRangePicker} from '../src/DateRangePicker';
 import {Datepicker} from '../src/Datepicker';
 
@@ -714,6 +714,63 @@ const ClearNoLabel = () => {
     );
 };
 
+const ErrorMsg = () => {
+    const startDateObj = {year: '2018', month: '11', day: '28'};
+    const endDateObj = {year: '2018', month: '12', day: '8'};
+    const startDateId = 'start-date';
+    const endDateId = 'end-date';
+
+    const [errorMsg, setErrorMsg] = useState('There is an error.');
+    const [startDateJs, setStartDateJs] = useState(
+        new Date(`${startDateObj.year}-${startDateObj.month}-${startDateObj.day}`)
+    );
+    const [endDateJs, setEndDateJs] = useState(new Date(`${endDateObj.year}-${endDateObj.month}-${endDateObj.day}`));
+
+    const checkDateOrder = (sDate, eDate) => {
+        if (sDate > eDate) return false;
+
+        return true;
+    };
+
+    const onDateChange = (dateObj) => {
+        console.log('Date returned: ', dateObj);
+
+        if (dateObj.id === startDateId) {
+            // console.log(endDateJs);
+            if (!checkDateOrder(dateObj.jsDate, endDateJs)) setErrorMsg('End date should be eailer than start date');
+        }
+
+        if (dateObj.errorCode === 'futureOutOfDate') {
+            // console.log(dateObj.errorCode);
+            setErrorMsg('The date is out of the future date');
+        }
+    };
+
+    return (
+        <div className="cmds-g-layout-grouping" style={{alignItems: 'start', margin: '30px 0'}}>
+            <Datepicker
+                date={startDateObj} // date prop must be provided so give today's date at least
+                isDateBlank={true}
+                validateErrorMessage={errorMsg}
+                label="Start Date"
+                id={startDateId}
+                onDateChange={onDateChange}
+            />
+            <Datepicker
+                date={endDateObj}
+                disableDates={{
+                    past: {year: '2018', month: '11', day: '26'},
+                    future: {year: '2018', month: '12', day: '20'},
+                }}
+                validateErrorMessage="Formatting error"
+                label="End Date"
+                id={endDateId}
+                onDateChange={onDateChange}
+            />
+        </div>
+    );
+};
+
 const examples = [
     {
         name: 'Single Calendar',
@@ -739,6 +796,11 @@ const examples = [
         name: 'Clear button with no label',
         category: 'Default',
         component: ClearNoLabel,
+    },
+    {
+        name: 'Error message',
+        category: 'Default',
+        component: ErrorMsg,
     },
 ];
 
