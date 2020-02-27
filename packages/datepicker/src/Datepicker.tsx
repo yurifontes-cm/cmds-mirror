@@ -220,9 +220,6 @@ const Datepicker = ({
 
     // close the calendar
     const closeCal = (alwaysClose?: boolean) => {
-        // NOTE: we cannot control the html so doing this way for now
-        document.querySelector<HTMLDivElement>('html')!.setAttribute('style', 'overflow: initial');
-
         // NOTE: we cannot control the `<Input>` ref so doing this way for now
         if (!isActive && !alwaysClose) return;
 
@@ -268,12 +265,6 @@ const Datepicker = ({
     const handleInputFocus = () => {
         setShowCal(true);
         setIsActive(true);
-
-        // setTimeout needed to set the overflow: hidden later than other events
-        setTimeout(() => {
-            // NOTE: we cannot control the html so doing this way for now
-            document.querySelector<HTMLDivElement>('html')!.setAttribute('style', 'overflow: hidden');
-        }, 0);
     };
 
     const _checkNaN = (val: string) => {
@@ -463,6 +454,11 @@ const Datepicker = ({
         setFocusFlat(false);
 
         const {key} = event;
+
+        // prevent scroll when pressing arrow buttons
+        if (key === 'ArrowDown' || key === 'ArrowUp' || key === 'ArrowLeft' || key === 'ArrowRight') {
+            event.preventDefault();
+        }
 
         const arrowControls: {[key: string]: number} = {
             ArrowUp: day - 7,
