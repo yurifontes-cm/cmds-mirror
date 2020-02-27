@@ -12,6 +12,10 @@ import {generateCodeSample} from './exampleHelpers';
 
 import {Banner} from '@cmds/banner';
 
+interface BannerExampleConfigProps {
+    setExampleCode: React.ReactNode;
+}
+
 interface BannerExampleConfigState {
     appearance: 'info' | 'error' | 'caution' | 'success';
     isActive: boolean;
@@ -51,7 +55,7 @@ enum BannerAttributesKeys {
     isDismissible = 'isDismissible',
 }
 
-class BannerExampleConfig extends Component<{}, BannerExampleConfigState> {
+class BannerExampleConfig extends Component<BannerExampleConfigProps, BannerExampleConfigState> {
     constructor(props) {
         super(props);
 
@@ -292,7 +296,7 @@ const BannerExamples = () => {
         </React.Fragment>
     );
 }
-    
+
 
 export {BannerExamples};
 

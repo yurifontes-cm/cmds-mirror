@@ -135,6 +135,21 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
             },
             conditionalProperties: {
                 appearance: {
+                    primary: {
+                        children: `Send a test`,
+                    },
+                    secondary: {
+                        children: `Add new field`,
+                    },
+                    danger: {
+                        children: `Delete this campaign`,
+                    },
+                    link: {
+                        children: `Send a test campaign`,
+                    },
+                    'link-secondary': {
+                        children: `Send a test campaign`,
+                    }
                 },
                 isIconOnly: {
                     true: {

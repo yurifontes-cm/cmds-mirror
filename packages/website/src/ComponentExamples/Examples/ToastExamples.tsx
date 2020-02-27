@@ -163,22 +163,16 @@ const ToastExamples = () => {
         conditionalProperties: {
             appearance: {
                 caution: {
-                    children: `
-            <h3 className="cmds-toast__heading">Journey off</h3>
-            <p>No new subscribers will enter the journey.</p>
-            <p>Existing subscribers will continue to move through the journey steps but no emails will be sent.</p>
-        `,
+                    children: `<h3 className="cmds-toast__heading">Journey off</h3>
+    <p>No new subscribers will enter the journey.</p>
+    <p>Existing subscribers will continue to move through the journey steps but no emails will be sent.</p>`,
                 },
                 success: {
-                    children: `
-            <h3 className="cmds-toast__heading">Signup forms</h3>
-            <p>Make it easy for <a href="#">people to join your list</a> from your site, Facebook, or your iPad.</p>
-        `,
+                    children: `<h3 className="cmds-toast__heading">Signup forms</h3>
+    <p>Make it easy for <a href="#">people to join your list</a> from your site, Facebook, or your iPad.</p>`,
                 },
                 error: {
-                    children: `
-            <p>Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a></p>
-        `,
+                    children: `<p>Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a></p>`,
                 },
             },
         },

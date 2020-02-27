@@ -15,11 +15,11 @@ export const createPropertyObject = (config, stateProps) => {
     const conditionalPropertyKeys = Object.keys(conditionalProperties);
 
     const additionalProps = conditionalPropertyKeys.length === 0 ? {} : conditionalPropertyKeys.reduce((acc, prop) => {
-        
+
         // todo check if current property is disabledby, if it is - early return
         const currentProperty = properties[prop];
         const {type} = currentProperty;
-  
+
         const propValue = stateProps[prop];
 
         const conditionalPropsEntry = conditionalProperties[prop];
@@ -90,31 +90,29 @@ export const createPropertyObject = (config, stateProps) => {
 
 
 export const generateChildrenCode = (config, stateProps, children) => {
-           const {children: configChildren} = config;
+    const {children: configChildren} = config;
 
-           if (children) {
-               return `
-        ${children}
-`;
-           }
+    if (children) {
+        return `${children}`;
+    }
 
-           const firstChild =
-               Object.keys(configChildren).find((child) => {
-                   return stateProps[child];
-               }) || 'default';
+    const firstChild =
+        Object.keys(configChildren).find((child) => {
+            return stateProps[child];
+        }) || 'default';
 
-           // find a children prop that matches a state prop
-           // if you do, return its children
+    // find a children prop that matches a state prop
+    // if you do, return its children
 
-           return configChildren[firstChild];
-       };
+    return configChildren[firstChild];
+};
 
 export const getComponentPropsCode = propObj => Object.keys(propObj)
     .filter(property => property !== 'children')
     .map((prop) => {
         return propObj[prop];
     })
-    .join(' ');
+    .join('\n    ');
 
 
 export const generateCodeSample = (config, stateProps) => {
@@ -127,10 +125,12 @@ export const generateCodeSample = (config, stateProps) => {
 
     const {children} = propObj;
 
-    const openingTag = [componentName, defaultProperties, componentPropsCode].filter(Boolean).join(' ');
+    const openingTag = [componentName, defaultProperties, componentPropsCode].filter(Boolean).join('\n    ');
 
-    const tagString = `<${openingTag}>${generateChildrenCode(config, stateProps, children)}</${componentName}>`;
-    
+    const tagString = `<${openingTag}\n>
+    ${generateChildrenCode(config, stateProps, children)}
+</${componentName}>`;
+
     if (!wrapper) {
         return tagString;
     }
