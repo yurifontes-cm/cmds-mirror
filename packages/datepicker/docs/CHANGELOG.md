@@ -1,3 +1,9 @@
+## 2.1.4 (2020-02-28)
+
+### 🐛 Bug fix
+
+-   [#1091](https://git.campmon.com/CMDS/cmds/issues/1091) Prevent the scrolling when navigating with arrow buttons. ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.1.3 (2020-02-28)
 
 ### 🐛 Bug fix
