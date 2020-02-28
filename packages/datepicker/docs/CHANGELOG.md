@@ -1,3 +1,9 @@
+## 2.1.3 (2020-02-28)
+
+### 🐛 Bug fix
+
+-   [#1094](https://git.campmon.com/CMDS/cmds/issues/1094) Update the styles of the date state (e.g., selected, hover). ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.1.2 (2020-02-25)
 
 ### 🐛 Bug fix
