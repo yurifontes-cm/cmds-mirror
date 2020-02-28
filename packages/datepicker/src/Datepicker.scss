@@ -92,19 +92,18 @@ $cmds-datepicker-width: rem(328);
 
 .cmds-datepicker__day--btn {
     height: rem(40);
+    outline: none;
     width: rem(40);
 
-    &:hover,
-    &:focus,
-    &:active {
-        background: $cmds-g-color-grey-100;
-        color: $cmds-g-color-grey;
+    &:hover {
+        border: 1px solid rgba($cmds-g-color-grey, 0.5);
+        border-radius: rem(4);
     }
 
     &.is-current {
-        background: rgba($cmds-g-color-blue, 0.6);
+        background: rgba($cmds-g-color-blue-600, 0.5);
         border-radius: rem(4);
-        color: $cmds-g-color-white;
+        color: $cmds-g-color-black;
 
         .envelope-theme & {
             background: rgba($cmds-g-color-purple, 0.6);
@@ -112,9 +111,9 @@ $cmds-datepicker-width: rem(328);
     }
 
     &.is-selected {
-        background: $cmds-g-color-blue;
+        background: rgba($cmds-g-color-blue-600, 0.25);
         border-radius: rem(4);
-        color: $cmds-g-color-white;
+        color: $cmds-g-color-black;
 
         .envelope-theme & {
             background: rgba($cmds-g-color-purple, 0.6);
