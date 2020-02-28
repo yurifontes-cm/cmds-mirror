@@ -104,6 +104,7 @@ $cmds-datepicker-width: rem(328);
         background: rgba($cmds-g-color-blue-600, 0.5);
         border-radius: rem(4);
         color: $cmds-g-color-black;
+        outline: none;
 
         .envelope-theme & {
             background: rgba($cmds-g-color-purple, 0.6);
@@ -114,6 +115,7 @@ $cmds-datepicker-width: rem(328);
         background: rgba($cmds-g-color-blue-600, 0.25);
         border-radius: rem(4);
         color: $cmds-g-color-black;
+        outline: none;
 
         .envelope-theme & {
             background: rgba($cmds-g-color-purple, 0.6);
