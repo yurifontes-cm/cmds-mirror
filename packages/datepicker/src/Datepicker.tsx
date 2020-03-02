@@ -288,7 +288,7 @@ const Datepicker = ({
                 }
             }
 
-            const jsDate = new Date(`${parseInt(year)}-${parseInt(month)}-${parseInt(day)}`);
+            const jsDate = new Date(parseInt(year), parseInt(month), parseInt(day));
 
             // check if date out of range
             if (disableDates) {
@@ -385,7 +385,7 @@ const Datepicker = ({
             setInputFlag(true);
         }
 
-        const jsDate = new Date(`${year}-${month + 1}-${day}`);
+        const jsDate = new Date(year, month + 1, day);
 
         onDateChange({
             id,
