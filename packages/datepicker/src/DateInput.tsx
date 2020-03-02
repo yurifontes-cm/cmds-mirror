@@ -183,7 +183,6 @@ export const DateInput = ({
 
     // Update the error message
     useEffect(() => {
-        console.log('error', validateErrorMessage);
         setErrorMessage(validateErrorMessage);
     }, [validateErrorMessage]);
 

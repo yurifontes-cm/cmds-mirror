@@ -29,7 +29,7 @@ const SingleRangedCalendar = () => {
 
     return (
         <div>
-            <p>
+            {/* <p>
                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
                 nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
                 Laborum, mollitia reiciendis.
@@ -73,7 +73,7 @@ const SingleRangedCalendar = () => {
                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
                 nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
                 Laborum, mollitia reiciendis.
-            </p>
+            </p> */}
 
             <div className="cmds-g-layout-grouping" style={{alignItems: 'start', margin: '30px 0'}}>
                 <Datepicker
@@ -86,13 +86,14 @@ const SingleRangedCalendar = () => {
                 />
                 <Datepicker
                     date={{year: '2018', month: '12', day: '8'}}
+                    isDateBlank={true}
                     validateErrorMessage="Formatting error"
                     label="End Date"
                     id="end-date"
                     onDateChange={onDateChange}
                 />
             </div>
-
+            {/* 
             <p>
                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
                 nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
@@ -642,7 +643,7 @@ const SingleRangedCalendar = () => {
                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat quisquam magnam, repudiandae incidunt
                 nemo atque, distinctio natus modi officia ipsa temporibus consectetur accusamus ab quibusdam, ad omnis.
                 Laborum, mollitia reiciendis.
-            </p>
+            </p> */}
         </div>
     );
 };
@@ -735,13 +736,16 @@ const ErrorMsg = () => {
     const onDateChange = (dateObj) => {
         console.log('Date returned: ', dateObj);
 
-        if (dateObj.id === startDateId) {
-            // console.log(endDateJs);
-            if (!checkDateOrder(dateObj.jsDate, endDateJs)) setErrorMsg('End date should be eailer than start date');
+        // if (dateObj.id === startDateId) {
+        //     if (!checkDateOrder(dateObj.jsDate, endDateJs)) setErrorMsg('End date should be eailer than start date');
+        // }
+
+        if (dateObj.id === endDateId) {
+            console.log('!!!');
+            if (!checkDateOrder(startDateJs, dateObj.jsDate)) setErrorMsg('End date should be eailer than start date');
         }
 
         if (dateObj.errorCode === 'futureOutOfDate') {
-            // console.log(dateObj.errorCode);
             setErrorMsg('The date is out of the future date');
         }
     };
@@ -750,7 +754,6 @@ const ErrorMsg = () => {
         <div className="cmds-g-layout-grouping" style={{alignItems: 'start', margin: '30px 0'}}>
             <Datepicker
                 date={startDateObj} // date prop must be provided so give today's date at least
-                isDateBlank={true}
                 validateErrorMessage={errorMsg}
                 label="Start Date"
                 id={startDateId}
@@ -762,7 +765,7 @@ const ErrorMsg = () => {
                     past: {year: '2018', month: '11', day: '26'},
                     future: {year: '2018', month: '12', day: '20'},
                 }}
-                validateErrorMessage="Formatting error"
+                validateErrorMessage={errorMsg}
                 label="End Date"
                 id={endDateId}
                 onDateChange={onDateChange}
