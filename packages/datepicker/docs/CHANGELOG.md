@@ -1,3 +1,9 @@
+## 2.1.5 (2020-03-02)
+
+### 🐛 Bug fix
+
+-   [#1097](https://git.campmon.com/CMDS/cmds/issues/1097) Change the js date format to alternate constructor. ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.1.4 (2020-02-28)
 
 ### 🐛 Bug fix
