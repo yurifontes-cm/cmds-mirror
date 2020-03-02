@@ -2,12 +2,13 @@ import React, {Component, useState} from 'react';
 import {Box} from '@cmds/box';
 import {Lozenge} from '@cmds/lozenge';
 import {Button} from '@cmds/button';
-import {Toggle} from '@cmds/toggle';
 import {Choice} from '@cmds/choice';
 import {Divider} from '@cmds/divider';
 import {Spacing} from '@cmds/spacing';
 import {ArrowRightIcon, CloseCircleIcon} from '@cmds/icon';
 import {Codeblock} from '@cmds/codeblock';
+
+import {generateCodeSample} from './exampleHelpers';
 
 interface ButtonExampleConfigState {
     appearance: string;
@@ -131,31 +132,50 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
             // boolean based for now
             children: {
                 default: 'Send a test',
-                isIconOnly: `<CloseCircleIcon size="32" />`,
             },
-            // simple for now
-            defaultProperties: `id="send-a-test"`,
+            conditionalProperties: {
+                appearance: {
+                    primary: {
+                        children: `Send a test`,
+                    },
+                    secondary: {
+                        children: `Add new field`,
+                    },
+                    danger: {
+                        children: `Delete this campaign`,
+                    },
+                    link: {
+                        children: `Send a test campaign`,
+                    },
+                    'link-secondary': {
+                        children: `Send a test campaign`,
+                    }
+                },
+                isIconOnly: {
+                    true: {
+                        children: `<CloseCircleIcon size="32" />`,
+                    },
+                },
+            },
             properties: {
                 appearance: {
                     type: 'string',
                     disabledBy: {
-                        isIconOnly: true,
+                        isIconOnly: [true],
                     },
                 },
                 size: {
                     type: 'string',
                     disabledBy: {
-                        isIconOnly: true,
-                        // currently only a single value can disable,
-                        // replace with an array of options
-                        appearance: 'link',
+                        isIconOnly: [true],
+                        appearance: ['link', 'link-secondary'],
                     },
                 },
                 isDisabled: {
                     type: 'boolean',
                     disabledBy: {
-                        isLoading: true,
-                        isIconOnly: true,
+                        isLoading: [true],
+                        isIconOnly: [true],
                     },
                 },
                 isLoading: {
@@ -169,75 +189,9 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
             },
         };
 
-        // todo: extract to helper functions
-        const createPropertyObject = (config, stateProps) => {
-            const {properties} = config;
+        const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
 
-            const propertyData = Object.keys(properties).reduce((acc, propName) => {
-                const {type, disabledBy} = properties[propName];
-
-                const isPropertyDisabled = Object.keys(disabledBy).some((disabledKey) => {
-                    const disabledValue = disabledBy[disabledKey];
-
-                    return stateProps[disabledKey] === disabledValue;
-                });
-
-                if (!stateProps[propName] || isPropertyDisabled) {
-                    return acc;
-                }
-
-                // separator for string types is talking marks, everything else is expression
-                const separatorStart = type === 'string' ? `"` : `{`;
-                const separatorEnd = type === 'string' ? `"` : `}`;
-
-                const propString = `${propName}=${separatorStart}${stateProps[propName]}${separatorEnd}`;
-
-                const newProperty = {
-                    [propName]: propString,
-                };
-
-                return {
-                    ...acc,
-                    ...newProperty,
-                };
-            }, {});
-
-            return propertyData;
-        };
-
-        const propObj = createPropertyObject(codeSampleConfig, bridgingStateProps);
-
-        // same deal with the extracted function
-        const generateChildrenCode = (config, stateProps) => {
-            const {children} = config;
-
-            const firstChild =
-                Object.keys(children).find((child) => {
-                    return stateProps[child];
-                }) || 'default';
-
-            // find a children prop that matches a state prop
-            // if you do, return its children
-
-            return children[firstChild];
-        };
-
-        const componentPropsCode = Object.keys(propObj)
-            .map((prop) => {
-                return propObj[prop];
-            })
-            .join(' ');
-
-        const {componentName, defaultProperties} = codeSampleConfig;
-
-        const openingTag = [componentName, defaultProperties, componentPropsCode].join(' ');
-
-        const constructedButton = `<${openingTag}>${generateChildrenCode(
-            codeSampleConfig,
-            bridgingStateProps
-        )}</${componentName}>`;
-
-        setExampleCode(constructedButton);
+        setExampleCode(codeSample);
 
         return (
             <div className="doc-example-config">

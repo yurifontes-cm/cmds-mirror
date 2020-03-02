@@ -656,7 +656,7 @@ const DisableDates = () => {
     return (
         <div className="cmds-g-layout-grouping" style={{alignItems: 'start'}}>
             <Datepicker
-                date={{year: '2018', month: '11', day: '30'}}
+                date={{year: '2018', month: '11', day: '28'}}
                 label="Select Start Date"
                 id="start-date"
                 disableDates={{

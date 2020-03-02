@@ -89,7 +89,7 @@ const Walkthrough = ({routeProps}) => {
     );
 };
 
-export {Walkthrough};
+export default Walkthrough;
 
 /**
  * to="/walkthrough/building-an-app-with-cmds"

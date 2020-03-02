@@ -4,6 +4,7 @@ import {Toast, Toaster} from '@cmds/toast';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
 import {Codeblock} from '@cmds/codeblock';
+import {generateCodeSample} from './exampleHelpers';
 
 const MultipleToastsExample = () => {
     const [isActive, setActive] = useState(false);
@@ -149,18 +150,52 @@ const ToastExamplePreview = ({componentProps}: ComponentProps) => {
     );
 }
 
-const ToastExamples = () => (
-    <React.Fragment>
-        <InteractiveExample
-            id="typeahead"
-            defaultProps={
-                {
+const ToastExamples = () => {
+
+    const [stateProps, onSetStateProps] = useState({});
+
+    const codeSampleConfig = {
+        componentName: `Toast`,
+        // boolean based for now
+        children: {
+            default: 'Send a test',
+        },
+        conditionalProperties: {
+            appearance: {
+                caution: {
+                    children: `<h3 className="cmds-toast__heading">Journey off</h3>
+    <p>No new subscribers will enter the journey.</p>
+    <p>Existing subscribers will continue to move through the journey steps but no emails will be sent.</p>`,
+                },
+                success: {
+                    children: `<h3 className="cmds-toast__heading">Signup forms</h3>
+    <p>Make it easy for <a href="#">people to join your list</a> from your site, Facebook, or your iPad.</p>`,
+                },
+                error: {
+                    children: `<p>Can’t duplicate ‘The Curse – Atreyu’ right now. <a href="#">Refresh</a></p>`,
+                },
+            },
+        },
+        properties: {
+            appearance: {
+                type: 'string',
+                disabledBy: {},
+            },
+        },
+    };
+
+    const codeSample = generateCodeSample(codeSampleConfig, stateProps);
+
+    return (
+        <React.Fragment>
+            <InteractiveExample
+                onPropChange={(change) => onSetStateProps(change)}
+                id="toasty"
+                defaultProps={{
                     appearance: 'caution',
-                }
-            }
-            attributesData={
-                {
-                    'Appearance': [
+                }}
+                attributesData={{
+                    Appearance: [
                         {
                             type: 'choice',
                             propName: 'appearance',
@@ -218,21 +253,21 @@ const ToastExamples = () => (
                     //         displayName: 'Disabled',
                     //     },
                     // ],
-                }
-            }
-            component={(componentProps) => <ToastExamplePreview {...componentProps} />}
-            code={
-``
-            }
-        />
-        <Spacing between="large">
-            <Spacing between="small">
-                <h3 className="doc-h3">Positioning a group of Toasts</h3>
-                <p>Click the button below to view an example of multiple instances of Toast using the <code>Toaster</code> for positioning. You will need to apply <code>position: relative</code> to the parent element.</p>
-                <MultipleToastsExample />
-            </Spacing>
-            <Codeblock>
-{`<Toaster position="bottom-right">
+                }}
+                component={(componentProps) => <ToastExamplePreview {...componentProps} />}
+                code={codeSample}
+            />
+            <Spacing between="large">
+                <Spacing between="small">
+                    <h3 className="doc-h3">Positioning a group of Toasts</h3>
+                    <p>
+                        Click the button below to view an example of multiple instances of Toast using the{' '}
+                        <code>Toaster</code> for positioning. You will need to apply <code>position: relative</code> to
+                        the parent element.
+                    </p>
+                    <MultipleToastsExample />
+                </Spacing>
+                <Codeblock>{`<Toaster position="bottom-right">
     <Toast id="duplicate-the-curse" appearance="error" onClose={() => {console.log('Toast closed')}}>
         <p>Can’t duplicate ‘The Curse – Atreyu’ right now.</p>
     </Toast>
@@ -245,10 +280,10 @@ const ToastExamples = () => (
     <Toast id="duplicate-pacific-daydream" appearance="success" onClose={() => {console.log('Toast closed')}}>
         <p>Successfully duplicated ‘Pacific Daydream – Weezer’.</p>
     </Toast>
-</Toaster>`}
-            </Codeblock>
-        </Spacing>
-    </React.Fragment>
-);
+</Toaster>`}</Codeblock>
+            </Spacing>
+        </React.Fragment>
+    );
+}
 
 export {ToastExamples};
