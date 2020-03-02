@@ -1,3 +1,9 @@
+## 2.1.6 (2020-03-03)
+
+### 🐛 Bug fix
+
+-   [#1099](https://git.campmon.com/CMDS/cmds/issues/1099) Update the month negative one for the js date format in alternate constructor. ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.1.5 (2020-03-02)
 
 ### 🐛 Bug fix
