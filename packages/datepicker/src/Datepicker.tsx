@@ -288,7 +288,7 @@ const Datepicker = ({
                 }
             }
 
-            const jsDate = new Date(parseInt(year), parseInt(month), parseInt(day));
+            const jsDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
 
             // check if date out of range
             if (disableDates) {
@@ -297,7 +297,9 @@ const Datepicker = ({
                 // disable future dates
                 if (future) {
                     const futureDate = new Date(
-                        `${parseInt(future.year)}-${parseInt(future.month)}-${parseInt(future.day)}`
+                        parseInt(future.year),
+                        parseInt(future.month) - 1,
+                        parseInt(future.day)
                     );
 
                     if (jsDate > futureDate) return;
@@ -305,7 +307,7 @@ const Datepicker = ({
 
                 // disable past dates
                 if (past) {
-                    const pastDate = new Date(`${parseInt(past.year)}-${parseInt(past.month)}-${parseInt(past.day)}`);
+                    const pastDate = new Date(parseInt(past.year), parseInt(past.month) - 1, parseInt(past.day));
 
                     if (jsDate < pastDate) return;
                 }
@@ -385,7 +387,7 @@ const Datepicker = ({
             setInputFlag(true);
         }
 
-        const jsDate = new Date(year, month + 1, day);
+        const jsDate = new Date(year, month, day);
 
         onDateChange({
             id,
