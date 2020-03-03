@@ -19,12 +19,14 @@ interface DatepickerProps {
     disableDates?: DisableDateTypes;
     /** Visually hides the label. */
     hideLabel?: boolean;
-    /** Add a blank date by default. It will ignore the date prop. */
-    isDateBlank?: boolean;
-    /** Add a clear icon in the input field. */
-    isClearable?: boolean;
     /** A unique identifier for the component. */
     id: string;
+    /** Add a clear icon in the input field. */
+    isClearable?: boolean;
+    /** Force to enable the error. */
+    isDateError: boolean;
+    /** Add a blank date by default. It will ignore the date prop. */
+    isDateBlank?: boolean;
     /** Provides a label for the component. Hide with `hideLabel`. */
     label: string;
     /** The message when the component gets invalid. */
@@ -152,6 +154,7 @@ const getCalDetails = (
 const Datepicker = ({
     date: rawDate,
     isDateBlank,
+    isDateError,
     hideLabel,
     validateErrorMessage,
     label,
@@ -181,7 +184,7 @@ const Datepicker = ({
     // declare states
     // current cal value
     const [isActive, setIsActive] = useState(false);
-    const [isError, setIsError] = useState(false);
+    const [isError, setIsError] = useState(isDateError);
     const [isClearActive, setIsClearActive] = useState(false);
     const [inputFlag, setInputFlag] = useState(false);
     const [curCal, setCurCal] = useState(date);
@@ -580,7 +583,14 @@ const Datepicker = ({
     // Update the error message
     useEffect(() => {
         setErrorMessage(validateErrorMessage);
+        setIsError(isDateError);
     }, [validateErrorMessage]);
+
+    // Update the error flag
+    useEffect(() => {
+        console.log(id, isDateError);
+        setIsError(isDateError);
+    });
 
     // classNames
     const datepickerClassNames = classNames({

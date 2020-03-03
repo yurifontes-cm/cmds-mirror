@@ -717,9 +717,12 @@ const ClearNoLabel = () => {
 
 const ErrorMsg = () => {
     const startDateObj = {year: '2018', month: '11', day: '28'};
-    const endDateObj = {year: '2018', month: '12', day: '8'};
     const startDateId = 'start-date';
+    const [startDateError, isStartDateError] = useState(false);
+
+    const endDateObj = {year: '2018', month: '12', day: '8'};
     const endDateId = 'end-date';
+    const [endDateError, isEndDateError] = useState(false);
 
     const [errorMsg, setErrorMsg] = useState('There is an error.');
     const [startDateJs, setStartDateJs] = useState(
@@ -736,18 +739,39 @@ const ErrorMsg = () => {
     const onDateChange = (dateObj) => {
         console.log('Date returned: ', dateObj);
 
-        // if (dateObj.id === startDateId) {
-        //     if (!checkDateOrder(dateObj.jsDate, endDateJs)) setErrorMsg('End date should be eailer than start date');
-        // }
+        if (dateObj.id === startDateId) {
+            setStartDateJs(dateObj.jsDate);
+
+            if (!checkDateOrder(dateObj.jsDate, endDateJs)) {
+                console.log('!!');
+                setErrorMsg('Start date should be eailer than end date');
+                isStartDateError(true);
+                isEndDateError(false);
+                return;
+            }
+        }
 
         if (dateObj.id === endDateId) {
-            console.log('!!!');
-            if (!checkDateOrder(startDateJs, dateObj.jsDate)) setErrorMsg('End date should be eailer than start date');
+            setEndDateJs(dateObj.jsDate);
+            console.log('data', startDateJs, dateObj.jsDate);
+            if (!checkDateOrder(startDateJs, dateObj.jsDate)) {
+                console.log('@@');
+                setErrorMsg('End date should be later than start date');
+                isEndDateError(true);
+                isStartDateError(false);
+                return;
+            }
         }
 
         if (dateObj.errorCode === 'futureOutOfDate') {
             setErrorMsg('The date is out of the future date');
+            return;
         }
+
+        // if no error, reset the error message and flag
+        setErrorMsg('');
+        isStartDateError(false);
+        isEndDateError(false);
     };
 
     return (
@@ -758,6 +782,7 @@ const ErrorMsg = () => {
                 label="Start Date"
                 id={startDateId}
                 onDateChange={onDateChange}
+                isDateError={startDateError}
             />
             <Datepicker
                 date={endDateObj}
@@ -769,6 +794,7 @@ const ErrorMsg = () => {
                 label="End Date"
                 id={endDateId}
                 onDateChange={onDateChange}
+                isDateError={endDateError}
             />
         </div>
     );
