@@ -87,12 +87,12 @@ export const DateInput = ({
 
         const [year, month, day] = inputValue.split(/-|\//g);
 
+        const currentDate = new Date(`${year}-${month}-${day}`);
         const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
 
         // check disabled dates
         if (disableDates) {
             const {past, future} = disableDates;
-            const currentDate = new Date(`${year}-${month}-${day}`);
 
             // disable future dates
             if (future) {
@@ -160,6 +160,16 @@ export const DateInput = ({
             if (inputValue !== '') {
                 setErrorMessage(validateErrorMessage);
                 setIsError(true);
+
+                // return the date with errorCode straitaway
+                onDateChange({
+                    id,
+                    day,
+                    month,
+                    year,
+                    jsDate: currentDate,
+                    errorCode: ErrorCodes.Error,
+                });
             }
         }
 

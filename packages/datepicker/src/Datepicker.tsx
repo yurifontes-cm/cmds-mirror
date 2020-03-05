@@ -10,7 +10,7 @@ import {CalendarTable} from './CalendarTable';
 import {CalendarHeader} from './CalendarHeader';
 import {DateInput} from './DateInput';
 import {CalendarNav} from './CalendarNav';
-import {setDate} from 'date-fns';
+import {setDate, isDate} from 'date-fns';
 
 interface DatepickerProps {
     /** Objects with year, month and day. */
@@ -347,6 +347,9 @@ const Datepicker = ({
                 setDateValue('');
             }
 
+            // if (isNaN(jsDate as any)) errorCode = ErrorCodes.Error;
+            if (!isNaN(jsDate as any)) errorCode ? ErrorCodes.None : ErrorCodes.Error;
+
             onDateChange({
                 id,
                 day: dayConverted,
@@ -421,7 +424,7 @@ const Datepicker = ({
             year: year.toString(),
             jsDate,
             // isDateValid: !isNaN(jsDate as any) && true,
-            errorCode: !isNaN(jsDate as any) ? ErrorCodes.Error : ErrorCodes.None,
+            errorCode: !isNaN(jsDate as any) ? ErrorCodes.None : ErrorCodes.Error,
         });
 
         // if choosing the date from the cal and when the date is valid, remove the validation error

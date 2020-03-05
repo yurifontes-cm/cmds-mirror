@@ -773,6 +773,22 @@ const ErrorMsg = () => {
             return;
         }
 
+        if (dateObj.errorCode === 'error') {
+            setErrorMsg('There is an error.');
+
+            if (dateObj.id === startDateId) {
+                isStartDateError(true);
+                isEndDateError(false);
+            }
+
+            if (dateObj.id === endDateId) {
+                isStartDateError(false);
+                isEndDateError(true);
+            }
+
+            return;
+        }
+
         // if no error, reset the error message and flag
         setErrorMsg('');
         isStartDateError(false);
@@ -788,6 +804,7 @@ const ErrorMsg = () => {
                 id={startDateId}
                 onDateChange={onDateChange}
                 isDateError={startDateError}
+                isClearable={true}
             />
             <Datepicker
                 date={endDateObj}
@@ -800,6 +817,7 @@ const ErrorMsg = () => {
                 id={endDateId}
                 onDateChange={onDateChange}
                 isDateError={endDateError}
+                isClearable={true}
             />
         </div>
     );
