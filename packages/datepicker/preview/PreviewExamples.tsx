@@ -763,13 +763,34 @@ const ErrorMsg = () => {
 
         if (dateObj.errorCode === 'futureOutOfDate') {
             setErrorMsg('The date is out of the future date');
-            isEndDateError(true);
+
+            if (dateObj.id === startDateId) {
+                isStartDateError(true);
+                isEndDateError(false);
+            }
+
+            if (dateObj.id === endDateId) {
+                isStartDateError(false);
+                isEndDateError(true);
+            }
+
             return;
         }
 
         if (dateObj.errorCode === 'pastOutOfDate') {
             setErrorMsg('The date is out of the past date');
             isEndDateError(true);
+
+            if (dateObj.id === startDateId) {
+                isStartDateError(true);
+                isEndDateError(false);
+            }
+
+            if (dateObj.id === endDateId) {
+                isStartDateError(false);
+                isEndDateError(true);
+            }
+
             return;
         }
 
