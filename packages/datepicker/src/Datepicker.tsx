@@ -54,13 +54,20 @@ export type DisableDateTypes = {
     };
 };
 
-type CallbackTypes = {
+export enum ErrorCodes {
+    None = 'none',
+    Error = 'error',
+    FutureOutOfDate = 'futureOutOfDate',
+    PastOutOfDate = 'pastOutOfDate',
+}
+
+export type CallbackTypes = {
     id: string;
     year: string;
     month: string;
     day: string;
     jsDate: Date;
-    errorCode: string;
+    errorCode: ErrorCodes;
 };
 
 const months = [
@@ -284,7 +291,7 @@ const Datepicker = ({
 
         setTimeout(() => {
             const [year, month, day] = inputVal.split('-');
-            let errorCode = 'none';
+            let errorCode = ErrorCodes.None;
 
             // Only return the callback when calendar isn't open except if the event is either click or blur from the input field
             if (showCal || isActive) {
@@ -308,7 +315,7 @@ const Datepicker = ({
                     );
 
                     if (jsDate > futureDate) {
-                        errorCode = 'futureOutOfDate';
+                        errorCode = ErrorCodes.FutureOutOfDate;
 
                         // Keep this line in case we need later when we don't want to return the data if there is any error
                         // return;
@@ -320,7 +327,7 @@ const Datepicker = ({
                     const pastDate = new Date(parseInt(past.year), parseInt(past.month) - 1, parseInt(past.day));
 
                     if (jsDate < pastDate) {
-                        errorCode = 'pastOutOfDate';
+                        errorCode = ErrorCodes.PastOutOfDate;
 
                         // Keep this line in case we need later when we don't want to return the data if there is any error
                         // return;
@@ -413,7 +420,8 @@ const Datepicker = ({
             month: displayDate(month + 1)!.toString(),
             year: year.toString(),
             jsDate,
-            isDateValid: !isNaN(jsDate as any) && true,
+            // isDateValid: !isNaN(jsDate as any) && true,
+            errorCode: !isNaN(jsDate as any) ? ErrorCodes.Error : ErrorCodes.None,
         });
 
         // if choosing the date from the cal and when the date is valid, remove the validation error
@@ -445,7 +453,8 @@ const Datepicker = ({
                 month: '00',
                 year: '0',
                 jsDate: new Date(undefined as any), // it will create an Invalid date
-                isDateValid: true,
+                // isDateValid: true,
+                errorCode: ErrorCodes.None,
             });
 
             setIsError(false);

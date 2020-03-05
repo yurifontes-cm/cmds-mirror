@@ -1,22 +1,23 @@
 import React, {useState, useEffect, Fragment} from 'react';
 import {format, formatISO, parse} from 'date-fns';
 import {Input} from '@cmds/input';
-import {displayDate, DisableDateTypes} from './Datepicker';
+import {displayDate, DisableDateTypes, CallbackTypes, ErrorCodes} from './Datepicker';
 
 interface DateInputProps {
-    onChangeDate: ({year, month, day}: ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
-    validateErrorMessage: string;
-    label: string;
-    hideLabel?: boolean;
-    id: string;
     dateValue: string;
     disableDates?: DisableDateTypes;
+    hideLabel?: boolean;
+    id: string;
     inputFlag: boolean;
     isError: boolean;
-    setIsError: (error: boolean) => void;
-    onFocus: () => void;
-    onBlur: (inputVal: string, event?: string | null) => void;
+    label: string;
+    validateErrorMessage: string;
     closeCal: () => void;
+    onBlur: (inputVal: string, event?: string | null) => void;
+    onChangeDate: ({year, month, day}: ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
+    onDateChange: (dateObj: CallbackTypes) => void;
+    onFocus: () => void;
+    setIsError: (error: boolean) => void;
 }
 
 type ChangeDateTypes = {
@@ -26,19 +27,19 @@ type ChangeDateTypes = {
 };
 
 export const DateInput = ({
-    onDateChange,
-    onChangeDate,
-    label,
-    hideLabel,
     dateValue,
     disableDates,
+    hideLabel,
     id,
-    validateErrorMessage,
-    onFocus,
-    onBlur,
-    closeCal,
     inputFlag,
     isError,
+    label,
+    validateErrorMessage,
+    closeCal,
+    onBlur,
+    onChangeDate,
+    onDateChange,
+    onFocus,
     setIsError,
 }: DateInputProps) => {
     const [inputVal, setInputVal] = useState(dateValue);
@@ -109,7 +110,7 @@ export const DateInput = ({
                         month,
                         year,
                         jsDate: currentDate,
-                        errorCode: 'futureOutOfDate',
+                        errorCode: ErrorCodes.FutureOutOfDate,
                     });
 
                     return;
@@ -132,7 +133,7 @@ export const DateInput = ({
                         month,
                         year,
                         jsDate: currentDate,
-                        errorCode: 'pastOutOfDate',
+                        errorCode: ErrorCodes.PastOutOfDate,
                     });
 
                     return;
