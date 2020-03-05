@@ -60,7 +60,7 @@ type CallbackTypes = {
     month: string;
     day: string;
     jsDate: Date;
-    isDateValid: boolean;
+    errorCode: string;
 };
 
 const months = [
@@ -307,15 +307,24 @@ const Datepicker = ({
                         parseInt(future.day)
                     );
 
-                    // if (jsDate > futureDate) return;
-                    if (jsDate > futureDate) errorCode = 'futureOutOfDate';
+                    if (jsDate > futureDate) {
+                        errorCode = 'futureOutOfDate';
+
+                        // Keep this line in case we need later when we don't want to return the data if there is any error
+                        // return;
+                    }
                 }
 
                 // disable past dates
                 if (past) {
                     const pastDate = new Date(parseInt(past.year), parseInt(past.month) - 1, parseInt(past.day));
 
-                    if (jsDate < pastDate) return;
+                    if (jsDate < pastDate) {
+                        errorCode = 'pastOutOfDate';
+
+                        // Keep this line in case we need later when we don't want to return the data if there is any error
+                        // return;
+                    }
                 }
             }
 
@@ -588,7 +597,6 @@ const Datepicker = ({
 
     // Update the error flag
     useEffect(() => {
-        console.log(id, isDateError);
         setIsError(isDateError);
     });
 

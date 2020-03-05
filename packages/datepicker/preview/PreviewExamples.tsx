@@ -743,7 +743,6 @@ const ErrorMsg = () => {
             setStartDateJs(dateObj.jsDate);
 
             if (!checkDateOrder(dateObj.jsDate, endDateJs)) {
-                console.log('!!');
                 setErrorMsg('Start date should be eailer than end date');
                 isStartDateError(true);
                 isEndDateError(false);
@@ -753,9 +752,8 @@ const ErrorMsg = () => {
 
         if (dateObj.id === endDateId) {
             setEndDateJs(dateObj.jsDate);
-            console.log('data', startDateJs, dateObj.jsDate);
+
             if (!checkDateOrder(startDateJs, dateObj.jsDate)) {
-                console.log('@@');
                 setErrorMsg('End date should be later than start date');
                 isEndDateError(true);
                 isStartDateError(false);
@@ -765,6 +763,13 @@ const ErrorMsg = () => {
 
         if (dateObj.errorCode === 'futureOutOfDate') {
             setErrorMsg('The date is out of the future date');
+            isEndDateError(true);
+            return;
+        }
+
+        if (dateObj.errorCode === 'pastOutOfDate') {
+            setErrorMsg('The date is out of the past date');
+            isEndDateError(true);
             return;
         }
 

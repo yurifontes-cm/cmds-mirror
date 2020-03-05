@@ -124,6 +124,17 @@ export const DateInput = ({
                     setInputVal(inputValue);
                     setErrorMessage(validateErrorMessage);
                     setIsError(true);
+
+                    // return the date with errorCode straitaway
+                    onDateChange({
+                        id,
+                        day,
+                        month,
+                        year,
+                        jsDate: currentDate,
+                        errorCode: 'pastOutOfDate',
+                    });
+
                     return;
                 }
             }
