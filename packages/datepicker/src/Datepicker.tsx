@@ -356,21 +356,36 @@ const Datepicker = ({
         initCal: boolean,
         inputChange: boolean
     ) => () => {
-        setCal({
-            ...cal,
-            ...(initCal && {
-                calendar: initialCalendar({
-                    year: year,
-                    month,
+        if (inputChange) {
+            setCal({
+                ...cal,
+                ...(initCal && {
+                    calendar: initialCalendar({
+                        year: year,
+                        month,
+                    }),
                 }),
-            }),
-            selectedDate: day,
-            selectedMonth: month,
-            selectedYear: year,
-            currentDate: day,
-            currentMonth: month + 1,
-            currentYear: year,
-        });
+                selectedDate: day,
+                selectedMonth: month,
+                selectedYear: year,
+            });
+        } else {
+            setCal({
+                ...cal,
+                ...(initCal && {
+                    calendar: initialCalendar({
+                        year: year,
+                        month,
+                    }),
+                }),
+                selectedDate: day,
+                selectedMonth: month,
+                selectedYear: year,
+                currentDate: day,
+                currentMonth: month + 1,
+                currentYear: year,
+            });
+        }
 
         // update curCal
         setCurCal({day, month: month + 1, year} as any);
@@ -433,9 +448,8 @@ const Datepicker = ({
             setIsError(false);
             closeCal(true);
         } else {
-            // Leave this link below as it may need later.
             // Return the callbank when the date is constructed in the format of `yyy-mm-dd`
-            // onSelectDate({day, month, year}, true, inputChange)();
+            onSelectDate({day, month, year}, true, inputChange)();
         }
     };
 
