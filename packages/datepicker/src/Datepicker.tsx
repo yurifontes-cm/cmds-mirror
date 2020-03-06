@@ -356,36 +356,23 @@ const Datepicker = ({
         initCal: boolean,
         inputChange: boolean
     ) => () => {
-        if (inputChange) {
-            setCal({
-                ...cal,
-                ...(initCal && {
-                    calendar: initialCalendar({
-                        year: year,
-                        month,
-                    }),
+        setCal({
+            ...cal,
+            ...(initCal && {
+                calendar: initialCalendar({
+                    year: year,
+                    month,
                 }),
-                selectedDate: day,
-                selectedMonth: month,
-                selectedYear: year,
-            });
-        } else {
-            setCal({
-                ...cal,
-                ...(initCal && {
-                    calendar: initialCalendar({
-                        year: year,
-                        month,
-                    }),
-                }),
-                selectedDate: day,
-                selectedMonth: month,
-                selectedYear: year,
+            }),
+            selectedDate: day,
+            selectedMonth: month,
+            selectedYear: year,
+            ...(!inputChange && {
                 currentDate: day,
                 currentMonth: month + 1,
                 currentYear: year,
-            });
-        }
+            }),
+        });
 
         // update curCal
         setCurCal({day, month: month + 1, year} as any);
