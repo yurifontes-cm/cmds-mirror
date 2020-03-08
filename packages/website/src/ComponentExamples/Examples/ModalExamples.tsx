@@ -28,7 +28,7 @@ const ModalExamplePreview = ({componentProps}: ComponentProps) => {
         marginBottom: '3rem',
         marginTop: '3rem',
         width: '666px',
-    }
+    };
 
     const takeoverStyle = {
         border: '0',
@@ -36,20 +36,21 @@ const ModalExamplePreview = ({componentProps}: ComponentProps) => {
         marginTop: '3rem',
         padding: 'initial',
         width: '666px',
-    }
+    };
 
     return (
         <React.Fragment>
             {isActive ? (
-                <div className={classNames({
+                <div
+                    className={classNames({
                         [`cmds-modal--size-${size}`]: size && true,
                     })}>
-                    <div aria-label="Are you sure you want to skip?"
+                    <div
+                        aria-label="Are you sure you want to skip?"
                         aria-modal="true"
                         className="cmds-modal__inner is-active"
                         role="dialog"
-                        style={appearance == 'modal' ? modalStyle : takeoverStyle}
-                    >
+                        style={appearance == 'modal' ? modalStyle : takeoverStyle}>
                         {hasCloseButton && (
                             <button className="cmds-modal__close" onClick={onCloseFunction}>
                                 <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24">
@@ -61,19 +62,37 @@ const ModalExamplePreview = ({componentProps}: ComponentProps) => {
                             <h1 className="cmds-modal__heading">Are you sure you want to skip?</h1>
                         </header>
                         <div className="cmds-modal__content" style={{overflowY: 'auto'}}>
-                            <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
+                            <p>
+                                Completing these actions will help you to get a good start, and get the most out of
+                                Campaign Monitor.
+                            </p>
                             {size === 'large' && (
                                 <React.Fragment>
                                     <Spacing between="base">
-                                        <Spacing top="base">A modal is a secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.</Spacing>
-                                        <div>The Modal can be built with different sizes and anatomy to best fit the amount of content you have. It should never completely cover the screen it belongs to.</div>
-                                        <Spacing below="medium">The Modal must be triggered by user interaction, but should never be triggered from another modal – a modal should never appear inside of another modal.</Spacing>
+                                        <Spacing top="base">
+                                            A modal is a secondary window with information that catches the attention of
+                                            the user and temporarily covers the content of the page, but is still within
+                                            the context of the task.
+                                        </Spacing>
+                                        <div>
+                                            The Modal can be built with different sizes and anatomy to best fit the
+                                            amount of content you have. It should never completely cover the screen it
+                                            belongs to.
+                                        </div>
+                                        <Spacing below="medium">
+                                            The Modal must be triggered by user interaction, but should never be
+                                            triggered from another modal – a modal should never appear inside of another
+                                            modal.
+                                        </Spacing>
                                     </Spacing>
                                     <Steps step={1} status="completed" title="Your domain">
                                         <div>@ripcurl.com.au</div>
                                     </Steps>
                                     <Steps step={2} status="active" title="DNS settings">
-                                        <p>You (or someone else) will need access to your domain's DNS host to complete this.</p>
+                                        <p>
+                                            You (or someone else) will need access to your domain's DNS host to complete
+                                            this.
+                                        </p>
                                     </Steps>
                                     <Steps step={3} status="inactive" title="Confirmation" />
                                 </React.Fragment>
@@ -85,8 +104,7 @@ const ModalExamplePreview = ({componentProps}: ComponentProps) => {
                                     appearance="primary"
                                     disabled={hasExtendedActions}
                                     id="modal-example-button"
-                                    onClick={() => console.log('supply your own function')}
-                                >
+                                    onClick={() => console.log('supply your own function')}>
                                     Take me back
                                 </Button>
                             </span>
@@ -95,8 +113,7 @@ const ModalExamplePreview = ({componentProps}: ComponentProps) => {
                                     <Button
                                         appearance="link-secondary"
                                         id="modal-example-button-skip"
-                                        onClick={() => console.log('supply your own function')}
-                                    >
+                                        onClick={() => console.log('supply your own function')}>
                                         skip
                                     </Button>
                                 </span>
@@ -110,74 +127,68 @@ const ModalExamplePreview = ({componentProps}: ComponentProps) => {
                     size="small"
                     onClick={() => {
                         setActive(!isActive);
-                    }}
-                >
+                    }}>
                     Reset example
                 </Button>
             )}
         </React.Fragment>
     );
-}
+};
 
 const ModalExamples = () => (
     <InteractiveExample
         id="box"
-        defaultProps={
-            {
-                appearance: 'modal',
-                size: 'base',
-                onClose: false,
-            }
-        }
-        attributesData={
-            {
-                'Appearance': [
-                    {
-                        type: 'choice',
-                        propName: 'appearance',
-                        value: 'modal',
-                        displayName: 'Modal (default)',
-                    },
-                    {
-                        type: 'choice',
-                        propName: 'appearance',
-                        value: 'takeover',
-                        displayName: 'Takeover',
-                    },
-                ],
-                'Size': [
-                    {
-                        type: 'choice',
-                        propName: 'size',
-                        value: 'base',
-                        displayName: 'Base (default)',
-                    },
-                    {
-                        type: 'choice',
-                        propName: 'size',
-                        value: 'large',
-                        displayName: 'Large',
-                    },
-                ],
-                'Attributes': [
-                    {
-                        type: 'boolean',
-                        propName: 'hasExtendedActions',
-                        value: false,
-                        displayName: 'Extended actions',
-                    },
-                    {
-                        type: 'boolean',
-                        propName: 'hasCloseButton',
-                        value: false,
-                        displayName: 'Dismissible',
-                    }
-                ]
-            }
-        }
+        defaultProps={{
+            appearance: 'modal',
+            size: 'base',
+            onClose: false,
+        }}
+        attributesData={{
+            Appearance: [
+                {
+                    type: 'choice',
+                    propName: 'appearance',
+                    value: 'modal',
+                    displayName: 'Modal (default)',
+                },
+                {
+                    type: 'choice',
+                    propName: 'appearance',
+                    value: 'takeover',
+                    displayName: 'Takeover',
+                },
+            ],
+            Size: [
+                {
+                    type: 'choice',
+                    propName: 'size',
+                    value: 'base',
+                    displayName: 'Base (default)',
+                },
+                {
+                    type: 'choice',
+                    propName: 'size',
+                    value: 'large',
+                    displayName: 'Large',
+                },
+            ],
+            Attributes: [
+                {
+                    type: 'boolean',
+                    propName: 'hasExtendedActions',
+                    value: false,
+                    displayName: 'Extended actions',
+                },
+                {
+                    type: 'boolean',
+                    propName: 'hasCloseButton',
+                    value: false,
+                    displayName: 'Dismissible',
+                },
+            ],
+        }}
         component={(componentProps) => <ModalExamplePreview {...componentProps} />}
-        code={
-`<Button onClick={this.onClose}>Open modal dialog</Button>
+        code={`<Button onClick={this.onClose}>Open modal dialog</Button>
 {this.state.isActive && (
     <Modal
         id="standard"
@@ -186,7 +197,7 @@ const ModalExamples = () => (
         ]}
         heading="Are you sure you want to skip?"
         onClose={this.onClose}
-        width="665"
+        width="666"
     >
         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
     </Modal>
@@ -202,12 +213,11 @@ const ModalExamples = () => (
         ]}
         heading="Are you sure you want to skip?"
         onClose={this.onClose}
-        width="665"
+        width="666"
     >
         <p>Completing these actions will help you to get a good start, and get the most out of Campaign Monitor.</p>
     </Modal>
-)}`
-        }
+)}`}
     />
 );
 
