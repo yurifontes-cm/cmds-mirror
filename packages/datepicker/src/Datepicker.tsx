@@ -367,9 +367,11 @@ const Datepicker = ({
             selectedDate: day,
             selectedMonth: month,
             selectedYear: year,
-            currentDate: day,
-            currentMonth: month + 1,
-            currentYear: year,
+            ...(!inputChange && {
+                currentDate: day,
+                currentMonth: month + 1,
+                currentYear: year,
+            }),
         });
 
         // update curCal
@@ -433,9 +435,8 @@ const Datepicker = ({
             setIsError(false);
             closeCal(true);
         } else {
-            // Leave this link below as it may need later.
             // Return the callbank when the date is constructed in the format of `yyy-mm-dd`
-            // onSelectDate({day, month, year}, true, inputChange)();
+            onSelectDate({day, month, year}, true, inputChange)();
         }
     };
 
