@@ -1,0 +1,144 @@
+
+const createPropString = ({type, propName, propValue}) => {
+    const prefix = type === 'string' ? `"` : `{`;
+    const suffix = type === 'string' ? `"` : `}`;
+
+    const propString = `${propName}=${prefix}${propValue}${suffix}`;
+
+    return propString;
+
+}
+
+export const createPropertyObject = (config, stateProps) => {
+    const {properties, conditionalProperties} = config;
+
+    const conditionalPropertyKeys = Object.keys(conditionalProperties);
+
+    const additionalProps = conditionalPropertyKeys.length === 0 ? {} : conditionalPropertyKeys.reduce((acc, prop) => {
+
+        // todo check if current property is disabledby, if it is - early return
+        const currentProperty = properties[prop];
+        const {type} = currentProperty;
+
+        const propValue = stateProps[prop];
+
+        const conditionalPropsEntry = conditionalProperties[prop];
+
+        if (!propValue || !conditionalPropsEntry || !conditionalPropsEntry[propValue]) {
+            return acc;
+        }
+
+        const conditionalProperty = conditionalPropsEntry[propValue];
+
+        // loop de loop
+
+        const parsedProperties = Object.keys(conditionalProperty).reduce((acc, property) => {
+            // return an object
+            if (property === 'children') {
+                return {
+                    ...acc,
+                    children: conditionalProperty[property],
+                }
+            }
+            const propString = createPropString({propName: property, type, propValue: conditionalProperty[property]});
+            return {
+                ...acc,
+                [property]: propString,
+            };
+        }, {});
+
+        return {
+            ...acc,
+            ...parsedProperties,
+        };
+    }, {});
+
+    const propertyData = Object.keys(properties).reduce((acc, propName) => {
+        const {type, disabledBy} = properties[propName];
+
+        const isPropertyDisabled = Object.keys(disabledBy).some((disabledKey) => {
+            const disabledArray = disabledBy[disabledKey];
+
+            return disabledArray.some((disabledValue) => stateProps[disabledKey] === disabledValue);
+        });
+
+        if (!stateProps[propName] || isPropertyDisabled) {
+            return acc;
+        }
+
+        const propString = createPropString({propName, type, propValue: stateProps[propName]});
+
+        const newProperty = {
+            [propName]: propString,
+        };
+
+        return {
+            ...acc,
+            ...newProperty,
+        };
+    }, {});
+
+    // we have config and stateprops we can create conditional props
+
+    const propObj = {
+        ...propertyData,
+        ...additionalProps,
+    };
+
+    return propObj;
+};
+
+
+export const generateChildrenCode = (config, stateProps, children) => {
+    const {children: configChildren} = config;
+
+    if (children) {
+        return `${children}`;
+    }
+
+    const firstChild =
+        Object.keys(configChildren).find((child) => {
+            return stateProps[child];
+        }) || 'default';
+
+    // find a children prop that matches a state prop
+    // if you do, return its children
+
+    return configChildren[firstChild];
+};
+
+export const getComponentPropsCode = propObj => Object.keys(propObj)
+    .filter(property => property !== 'children')
+    .map((prop) => {
+        return propObj[prop];
+    })
+    .join('\n    ');
+
+
+export const generateCodeSample = (config, stateProps) => {
+
+    const propObj = createPropertyObject(config, stateProps);
+
+    const componentPropsCode = getComponentPropsCode(propObj);
+
+    const {componentName, defaultProperties, wrapper} = config;
+
+    const {children} = propObj;
+
+    const openingTag = [componentName, defaultProperties, componentPropsCode].filter(Boolean).join('\n    ');
+
+    const tagString = `<${openingTag}\n>
+    ${generateChildrenCode(config, stateProps, children)}
+</${componentName}>`;
+
+    if (!wrapper) {
+        return tagString;
+    }
+        return `${wrapper}
+
+    return (
+        ${tagString}
+    );
+}`;
+
+}

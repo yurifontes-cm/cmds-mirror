@@ -1,6 +1,6 @@
 {
   "name": "@cmds/toast",
-  "version": "6.0.1",
+  "version": "6.0.2",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -19,9 +19,9 @@
     "start": "npm run preview"
   },
   "keywords": [
-   "notification",
-   "feedback",
-   "overlays"
+    "notification",
+    "feedback",
+    "overlays"
   ],
   "files": [
     "dist"

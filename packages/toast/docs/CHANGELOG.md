@@ -1,3 +1,7 @@
+#### 6.0.2 (26 Feb 2020)
+
+* Fix: Add `z-index` value to Toaster.
+
 #### 6.0.1 (28 Nov 2019)
 
 * Fix: Use `position: fixed` to allow fixed position of Toaster while scrolling.

@@ -50,6 +50,8 @@ interface InteractiveExampleProps {
      * Disclaimer text.
      */
     disclaimerText?: string;
+
+    onPropChange?: (change: any) => void;
 }
 
 interface InteractiveExampleState {
@@ -67,6 +69,25 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                 ...defaultProps,
             },
         }
+    }
+
+    componentDidMount() {
+        const {onPropChange} = this.props;
+        const {componentProps} = this.state;
+
+        if (onPropChange) {
+            onPropChange(componentProps);
+        }
+    }
+
+    componentDidUpdate(props, state) {
+        const {onPropChange} = this.props;
+        const {componentProps} = this.state;
+
+        if (onPropChange) {
+            onPropChange(componentProps);
+        }
+        
     }
 
     toggleChoice = (stateKey: string) => () => {
@@ -238,6 +259,8 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                {ComponentPreview({componentProps})}
             </div>
         );
+
+        // this one displays the code but it also knows a bit about the component
 
         return (
             <React.Fragment>

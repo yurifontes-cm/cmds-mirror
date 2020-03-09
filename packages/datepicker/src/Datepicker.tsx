@@ -220,9 +220,6 @@ const Datepicker = ({
 
     // close the calendar
     const closeCal = (alwaysClose?: boolean) => {
-        // NOTE: we cannot control the html so doing this way for now
-        document.querySelector<HTMLDivElement>('html')!.setAttribute('style', 'overflow: initial');
-
         // NOTE: we cannot control the `<Input>` ref so doing this way for now
         if (!isActive && !alwaysClose) return;
 
@@ -268,12 +265,6 @@ const Datepicker = ({
     const handleInputFocus = () => {
         setShowCal(true);
         setIsActive(true);
-
-        // setTimeout needed to set the overflow: hidden later than other events
-        setTimeout(() => {
-            // NOTE: we cannot control the html so doing this way for now
-            document.querySelector<HTMLDivElement>('html')!.setAttribute('style', 'overflow: hidden');
-        }, 0);
     };
 
     const _checkNaN = (val: string) => {
@@ -297,7 +288,7 @@ const Datepicker = ({
                 }
             }
 
-            const jsDate = new Date(`${parseInt(year)}-${parseInt(month)}-${parseInt(day)}`);
+            const jsDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
 
             // check if date out of range
             if (disableDates) {
@@ -306,7 +297,9 @@ const Datepicker = ({
                 // disable future dates
                 if (future) {
                     const futureDate = new Date(
-                        `${parseInt(future.year)}-${parseInt(future.month)}-${parseInt(future.day)}`
+                        parseInt(future.year),
+                        parseInt(future.month) - 1,
+                        parseInt(future.day)
                     );
 
                     if (jsDate > futureDate) return;
@@ -314,7 +307,7 @@ const Datepicker = ({
 
                 // disable past dates
                 if (past) {
-                    const pastDate = new Date(`${parseInt(past.year)}-${parseInt(past.month)}-${parseInt(past.day)}`);
+                    const pastDate = new Date(parseInt(past.year), parseInt(past.month) - 1, parseInt(past.day));
 
                     if (jsDate < pastDate) return;
                 }
@@ -394,7 +387,7 @@ const Datepicker = ({
             setInputFlag(true);
         }
 
-        const jsDate = new Date(`${year}-${month + 1}-${day}`);
+        const jsDate = new Date(year, month, day);
 
         onDateChange({
             id,
@@ -463,6 +456,11 @@ const Datepicker = ({
         setFocusFlat(false);
 
         const {key} = event;
+
+        // prevent scroll when pressing arrow buttons
+        if (key === 'ArrowDown' || key === 'ArrowUp' || key === 'ArrowLeft' || key === 'ArrowRight') {
+            event.preventDefault();
+        }
 
         const arrowControls: {[key: string]: number} = {
             ArrowUp: day - 7,
