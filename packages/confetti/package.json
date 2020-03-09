@@ -28,6 +28,7 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/css-internal": "*",
+    "cross-env": "^7.0.2",
     "gsap": "^1.20.3",
     "lodash": "^4.17.5",
     "prop-types": "^15.6.2"
