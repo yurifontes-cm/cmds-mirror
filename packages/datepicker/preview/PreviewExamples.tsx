@@ -743,7 +743,7 @@ const ErrorMsg = () => {
             setStartDateJs(dateObj.jsDate);
 
             if (!checkDateOrder(dateObj.jsDate, endDateJs)) {
-                setErrorMsg('Start date should be eailer than end date');
+                setErrorMsg('Start date should be earlier than end date');
                 isStartDateError(true);
                 isEndDateError(false);
                 return;
