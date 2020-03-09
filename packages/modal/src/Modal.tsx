@@ -68,7 +68,7 @@ class Modal extends PureComponent<Props> {
         /** Adds the size of the modal. */
         size: PropTypes.oneOf(['base', 'large']),
         /**
-         * Sets the width of the modal. Provide a pixel value (without the unit).
+         * Sets the width of the modal. Provide a pixel value (use an even number to prevent subpixel rendering).
          * If not provided, will be as wide as the content within.
          */
         width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
