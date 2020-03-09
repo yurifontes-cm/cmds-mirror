@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {Box} from '@cmds/box';
 import {Lozenge} from '@cmds/lozenge';
 import {Button} from '@cmds/button';
@@ -7,6 +7,7 @@ import {Divider} from '@cmds/divider';
 import {Spacing} from '@cmds/spacing';
 import {Toggle} from '@cmds/toggle';
 import {Codeblock} from '@cmds/codeblock';
+import {generateCodeSample} from './exampleHelpers';
 
 interface ToggleExampleConfigState {
     isActive: boolean;
@@ -22,7 +23,11 @@ enum ToggleAttributesKeys {
     isLabelHidden = 'isLabelHidden',
 }
 
-class ToggleExampleConfig extends Component<{}, ToggleExampleConfigState> {
+interface ToggleExampleConfigProps {
+    setExampleCode: React.ReactNode;
+}
+
+class ToggleExampleConfig extends Component<ToggleExampleConfigProps, ToggleExampleConfigState> {
     constructor(props) {
         super(props);
 
@@ -50,12 +55,66 @@ class ToggleExampleConfig extends Component<{}, ToggleExampleConfigState> {
     };
 
     render() {
+        const {setExampleCode} = this.props;
+
         const {
             isActive,
             isDelayed,
             isDisabled,
             isLabelHidden,
         } = this.state;
+
+        const bridgingStateProps = {
+            hideLabel: isLabelHidden,
+            disabled: isDisabled,
+            onClick: isDelayed,
+        };
+
+        const codeSampleConfig = {
+            componentName: `Toggle`,
+            defaultProperties: `id="toggle-email-notification"
+    label="Email notifications for updates"
+    onChange={() => { console.log('Toggle clicked') }}`,
+            conditionalProperties: {
+                hideLabel: {
+                    true: {
+                        hideLabel: 'true',
+                    }
+                },
+                disabled: {
+                    true: {
+                        disabled: 'true',
+                    }
+                },
+                onClick: {
+                    true: {
+                        onClick: `() => { console.log('Supply your own timeout function for onClick event') }`,
+                    }
+                }
+            },
+            properties: {
+                hideLabel: {
+                    type: 'boolean',
+                    disabledBy: {
+                        isLabelHidden: [false]
+                    },
+                },
+                disabled: {
+                    type: 'boolean',
+                    disabledBy: {},
+                },
+                onClick: {
+                    type: 'function',
+                    disabledBy: {
+                        disabled: [true]
+                    },
+                }
+            },
+        };
+
+        const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
+
+        setExampleCode(codeSample);
 
         return (
             <div className="doc-example-config">
@@ -117,34 +176,18 @@ class ToggleExampleConfig extends Component<{}, ToggleExampleConfigState> {
     }
 }
 
-const ToggleExamples = () => (
-    <React.Fragment>
-        <Spacing below="large">
-            <ToggleExampleConfig />
-        </Spacing>
-        <h3 className="doc-h3">Code sample</h3>
-        <Codeblock>
-{`// Standard Toggle
-<Toggle
-    id="toggle-email-notification"
-    label="Email notifications for updates"
-    onChange={() => {console.log('Toggle clicked')}}
-/>
+const ToggleExamples = () => {
+    const [exampleCode, setExampleCode] = useState('');
 
-// Apply your own timeout
-<StateContainer>
-    {({handleClick, isActive}) => (
-        <Toggle
-            checked={isActive}
-            id="toggle-timeout"
-            label="Email notifications for updates"
-            hideLabel={true} // hide label if required
-            onClick={handleClick}
-        />
-    )}
-</StateContainer>`}
-        </Codeblock>
-    </React.Fragment>
-);
+    return (
+        <React.Fragment>
+            <Spacing below="large">
+                <ToggleExampleConfig setExampleCode={setExampleCode} />
+            </Spacing>
+            <h3 className="doc-h3">Code sample</h3>
+            <Codeblock>{exampleCode}</Codeblock>
+        </React.Fragment>
+    );
+}
 
 export {ToggleExamples};

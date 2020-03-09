@@ -127,9 +127,9 @@ export const generateCodeSample = (config, stateProps) => {
 
     const openingTag = [componentName, defaultProperties, componentPropsCode].filter(Boolean).join('\n    ');
 
-    const tagString = `<${openingTag}\n>
+    const tagString = children ? `<${openingTag}\n>
     ${generateChildrenCode(config, stateProps, children)}
-</${componentName}>`;
+</${componentName}>` : `<${openingTag} />`;
 
     if (!wrapper) {
         return tagString;
