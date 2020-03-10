@@ -86,11 +86,11 @@ const InputExamples = () => {
                 // }
             },
             // this does nothing
-            // hideLabel: {
-            //     true: {
-            //         hideLabel: 'true'
-            //     }
-            // },
+            hideLabel: {
+                true: {
+                    hideLabel: 'true'
+                }
+            },
             hasPlaceholder: {
                 true: {
                     placeholder: 'Philip J. Fry'
@@ -106,6 +106,45 @@ const InputExamples = () => {
                     disabled: 'true',
                 }
             },
+            connectRight: {
+                select: {
+                    connectRight: `
+        <Select
+            defaultValue=""
+            hideLabel={true}
+            id="name-suffix"
+            placeholderText="Choose name suffix..."
+        >
+            <option>esq.</option>
+            <option>B.A.</option>
+            <option>B.A., Hons.</option>
+            <option>M.A.</option>
+            <option>M.Sc.</option>
+            <option>M.Eng</option>
+            <option>M.D.</option>
+            <option>Ph.D.</option>
+            <option>D.Phil.</option>
+        </Select>
+    `
+                },
+                button: {
+                    connectRight: `<Button>Submit</Button>`
+                },
+            },
+            icon: {
+                left: {
+                    icon: `<SearchIcon size="16" />`,
+                    iconPosition: `left`,
+                },
+                right: {
+                    icon: `<SearchIcon size="16" />`,
+                    iconPosition: `right`,
+                }
+            },
+            iconPosition: {
+                left: 'what',
+                right: 'what?',
+            }
         },
         properties: {
             required: {
@@ -127,13 +166,13 @@ const InputExamples = () => {
             hasLabel: {
                 type: 'boolean',
                 disabledBy: {
-                    hasLabel: [true]
+                    hasLabel: [true || false]
                 },
             },
             hideLabel: {
                 type: 'boolean',
                 disabledBy: {
-                    // hasLabel: [true]
+                    hasLabel: [true]
                 },
             },
             hasPlaceholder: {
@@ -148,6 +187,22 @@ const InputExamples = () => {
             },
             disabled: {
                 type: 'boolean',
+                disabledBy: {},
+            },
+            connectRight: {
+                type: 'function',
+                disabledBy: {
+                    connectRight: ['none']
+                },
+            },
+            icon: {
+                type: 'string',
+                disabledBy: {
+                    icon: ['none']
+                },
+            },
+            iconPosition: {
+                type: 'string',
                 disabledBy: {},
             },
         },
