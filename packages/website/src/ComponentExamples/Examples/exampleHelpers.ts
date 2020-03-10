@@ -1,57 +1,67 @@
+const isStringType = (type, value) => type === 'string' && !value.trimStart().startsWith('<') && type === 'string';
 
 const createPropString = ({type, propName, propValue}) => {
-    const prefix = type === 'string' ? `"` : `{`;
-    const suffix = type === 'string' ? `"` : `}`;
+    const prefix = isStringType(type, propValue) ? `"` : `{`;
+    const suffix = isStringType(type, propValue) ? `"` : `}`;
 
     const propString = `${propName}=${prefix}${propValue}${suffix}`;
 
     return propString;
-
-}
+};
 
 export const createPropertyObject = (config, stateProps) => {
     const {properties, conditionalProperties} = config;
 
     const conditionalPropertyKeys = Object.keys(conditionalProperties);
 
-    const additionalProps = conditionalPropertyKeys.length === 0 ? {} : conditionalPropertyKeys.reduce((acc, prop) => {
+    const additionalProps =
+        conditionalPropertyKeys.length === 0
+            ? {}
+            : conditionalPropertyKeys.reduce((acc, prop) => {
+                  // todo check if current property is disabledby, if it is - early return
+                  const currentProperty = properties[prop];
+                  const {type} = currentProperty;
 
-        // todo check if current property is disabledby, if it is - early return
-        const currentProperty = properties[prop];
-        const {type} = currentProperty;
+                  const propValue = stateProps[prop];
 
-        const propValue = stateProps[prop];
+                  const conditionalPropsEntry = conditionalProperties[prop];
 
-        const conditionalPropsEntry = conditionalProperties[prop];
+                  if (!propValue || !conditionalPropsEntry || !conditionalPropsEntry[propValue]) {
+                      return acc;
+                  }
 
-        if (!propValue || !conditionalPropsEntry || !conditionalPropsEntry[propValue]) {
-            return acc;
-        }
+                  const conditionalProperty = conditionalPropsEntry[propValue];
 
-        const conditionalProperty = conditionalPropsEntry[propValue];
+                  // loop de loop
 
-        // loop de loop
+                  const parsedProperties = Object.keys(conditionalProperty).reduce((acc, property) => {
+                      // return an object
+                      if (property === 'children') {
+                          return {
+                              ...acc,
+                              children: conditionalProperty[property],
+                          };
+                      }
 
-        const parsedProperties = Object.keys(conditionalProperty).reduce((acc, property) => {
-            // return an object
-            if (property === 'children') {
-                return {
-                    ...acc,
-                    children: conditionalProperty[property],
-                }
-            }
-            const propString = createPropString({propName: property, type, propValue: conditionalProperty[property]});
-            return {
-                ...acc,
-                [property]: propString,
-            };
-        }, {});
+                      console.log('property: ', property);
+                      console.log('type: ', type);
+                      console.log('propValue: ', conditionalProperty[property]);
+                      const propString = createPropString({
+                          propName: property,
+                          type,
+                          propValue: conditionalProperty[property],
+                      });
+                      return {
+                          ...acc,
+                          [property]: propString,
+                      };
+                  }, {});
 
-        return {
-            ...acc,
-            ...parsedProperties,
-        };
-    }, {});
+                  return {
+                      ...acc,
+                      ...parsedProperties,
+                  };
+              }, {});
 
     const propertyData = Object.keys(properties).reduce((acc, propName) => {
         const {type, disabledBy} = properties[propName];
@@ -88,7 +98,6 @@ export const createPropertyObject = (config, stateProps) => {
     return propObj;
 };
 
-
 export const generateChildrenCode = (config, stateProps, children) => {
     const {children: configChildren} = config;
 
@@ -107,16 +116,15 @@ export const generateChildrenCode = (config, stateProps, children) => {
     return configChildren[firstChild];
 };
 
-export const getComponentPropsCode = propObj => Object.keys(propObj)
-    .filter(property => property !== 'children')
-    .map((prop) => {
-        return propObj[prop];
-    })
-    .join('\n    ');
-
+export const getComponentPropsCode = (propObj) =>
+    Object.keys(propObj)
+        .filter((property) => property !== 'children')
+        .map((prop) => {
+            return propObj[prop];
+        })
+        .join('\n    ');
 
 export const generateCodeSample = (config, stateProps) => {
-
     const propObj = createPropertyObject(config, stateProps);
 
     const componentPropsCode = getComponentPropsCode(propObj);
@@ -127,18 +135,19 @@ export const generateCodeSample = (config, stateProps) => {
 
     const openingTag = [componentName, defaultProperties, componentPropsCode].filter(Boolean).join('\n    ');
 
-    const tagString = children ? `<${openingTag}\n>
+    const tagString = children
+        ? `<${openingTag}\n>
     ${generateChildrenCode(config, stateProps, children)}
-</${componentName}>` : `<${openingTag} />`;
+</${componentName}>`
+        : `<${openingTag} />`;
 
     if (!wrapper) {
         return tagString;
     }
-        return `${wrapper}
+    return `${wrapper}
 
     return (
         ${tagString}
     );
 }`;
-
-}
+};
