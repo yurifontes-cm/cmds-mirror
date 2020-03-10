@@ -9,8 +9,20 @@ const createPropString = ({type, propName, propValue}) => {
     return propString;
 };
 
+/**
+ * Creates a big object with the keys and the values that it needs to render
+ * the values are actually strings like `isDisabled: false`,
+ */
 export const createPropertyObject = (config, stateProps) => {
-    const {properties, conditionalProperties} = config;
+    const {properties, conditionalProperties, implicitProperties} = config;
+
+    /**
+     * How implicit properties will work
+     *
+     * If the property key exists in implicit Props
+     * check its value
+     * if it's value is the same as the value in implicit props, exclude adding this to the string
+     */
 
     const conditionalPropertyKeys = Object.keys(conditionalProperties);
 
@@ -48,9 +60,6 @@ export const createPropertyObject = (config, stateProps) => {
                           };
                       }
 
-                      console.log('property: ', property);
-                      console.log('type: ', type);
-                      console.log('propValue: ', conditionalProperty[property]);
                       const propString = createPropString({
                           propName: property,
                           type,
