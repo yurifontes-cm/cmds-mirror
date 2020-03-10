@@ -1,7 +1,6 @@
-#### 9.3.0 (10 Mar 2020)
+#### 9.2.0 (10 Mar 2020)
 * Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
-#### 9.2.0 (3 Mar 2020)
 *  Add:  [#1052](https://git.campmon.com/CMDS/cmds/issues/1052) Provide ref prop accessible. ([@ryany](https://git.campmon.com/ryany))
 
 #### 9.1.2 (14 Dec 2019)
