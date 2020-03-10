@@ -1,3 +1,6 @@
+#### 4.1.0 (10 Mar 2020)
+* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+
 #### 4.0.2 (30 Jan 2020)
 * Fix: `pointer-events` for icons used as tooltip trigger, where the hover state didn’t work in Safari and IE11.
 

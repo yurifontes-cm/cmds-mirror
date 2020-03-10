@@ -1,55 +1,60 @@
-import React, {Component} from 'react';
+import React, {Component, useEffect} from 'react';
 import {Input} from '../src';
 import {Button} from '@cmds/button';
 import {SearchIcon} from '@cmds/icon';
 import {Select} from '@cmds/select';
 
-
 const examples = [
     {
         name: 'Default',
         category: 'Default',
-        component: () => <Input id="standard" label="Standard input" />
+        component: () => <Input id="standard" label="Standard input" />,
     },
     {
         name: 'Focused',
         category: 'Default',
-        component: () => <Input id="focused" isFocused={true} label="Standard with focus" placeholder="The focus should be here" />
+        component: () => (
+            <Input id="focused" isFocused={true} label="Standard with focus" placeholder="The focus should be here" />
+        ),
     },
     {
         name: 'Placeholder',
         category: 'Default',
-        component: () => <Input id="placheoleder" label="Standard with placeholder" placeholder="wat" />
+        component: () => <Input id="placheoleder" label="Standard with placeholder" placeholder="wat" />,
     },
     {
         name: 'Description',
         category: 'Default',
-        component: () => <Input id="desc" description="Write in the input" label="Standard with description" />
+        component: () => <Input id="desc" description="Write in the input" label="Standard with description" />,
     },
     {
         name: 'Error',
         category: 'Default',
-        component: () => <Input id="errormessage" errorMessage="Uh oh! Spaghettio" isInvalid={true} label="Standard with error" />
+        component: () => (
+            <Input id="errormessage" errorMessage="Uh oh! Spaghettio" isInvalid={true} label="Standard with error" />
+        ),
     },
     {
         name: 'Disabled',
         category: 'Default',
-        component: () => <Input id="disabled" disabled={true} label="Disabled" />
+        component: () => <Input id="disabled" disabled={true} label="Disabled" />,
     },
     {
         name: 'Label hidden',
         category: 'Default',
-        component: () => <Input id="hidelabel" hideLabel={true} label="Hide me!" />
+        component: () => <Input id="hidelabel" hideLabel={true} label="Hide me!" />,
     },
     {
         name: 'Required prop and required star',
         category: 'Default',
-        component: () => <Input id="required" label="Hide me!" required={true} showRequiredStar={true} />
+        component: () => <Input id="required" label="Hide me!" required={true} showRequiredStar={true} />,
     },
     {
         name: 'With icon',
         category: 'With icon',
-        component: () => <Input id="searchicon" placeholder="wAOHOH!!" label="Search" icon={<SearchIcon size="16" />} />
+        component: () => (
+            <Input id="searchicon" placeholder="wAOHOH!!" label="Search" icon={<SearchIcon size="16" />} />
+        ),
     },
     {
         name: 'With clickable icon',
@@ -65,12 +70,20 @@ const examples = [
                     </Button>
                 }
             />
-        )
+        ),
     },
     {
         name: 'With icon on right',
         category: 'With icon',
-        component: () => <Input id="searchicon" placeholder="Search" label="Search" icon={<SearchIcon size="16" />} iconPosition="right" />
+        component: () => (
+            <Input
+                id="searchicon"
+                placeholder="Search"
+                label="Search"
+                icon={<SearchIcon size="16" />}
+                iconPosition="right"
+            />
+        ),
     },
     {
         name: 'With clickable icon on right',
@@ -87,33 +100,62 @@ const examples = [
                 }
                 iconPosition="right"
             />
-        )
+        ),
     },
     {
         name: 'With icon and hidden label',
         category: 'With icon',
-        component: () => <Input hideLabel={true} id="searchicon-hidden-label" placeholder="Search the site" label="Search" icon={<SearchIcon size="16" />} />
+        component: () => (
+            <Input
+                hideLabel={true}
+                id="searchicon-hidden-label"
+                placeholder="Search the site"
+                label="Search"
+                icon={<SearchIcon size="16" />}
+            />
+        ),
     },
     {
         name: 'With icon and description',
         category: 'With icon',
-        component: () => <Input description="It’s fun to stay at the YMCA" placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="16" />} />
+        component: () => (
+            <Input
+                description="It’s fun to stay at the YMCA"
+                placeholder="wAOHOH!!"
+                id="searchicon-description"
+                label="Search"
+                icon={<SearchIcon size="16" />}
+            />
+        ),
     },
     {
         name: 'With icon and error',
         category: 'With icon',
-        component: () => <Input errorMessage="It’s not fun to stay at the YMCA" isInvalid={true} placeholder="wAOHOH!!" id="searchicon-description" label="Search" icon={<SearchIcon size="16" />} />
+        component: () => (
+            <Input
+                errorMessage="It’s not fun to stay at the YMCA"
+                isInvalid={true}
+                placeholder="wAOHOH!!"
+                id="searchicon-description"
+                label="Search"
+                icon={<SearchIcon size="16" />}
+            />
+        ),
     },
     {
         name: 'Button added with connectRight',
         category: 'connectRight',
         component: () => (
             <div>
-                <Input id="input-connectright" label="Your alias" required={true} showRequiredStar={true}
+                <Input
+                    id="input-connectright"
+                    label="Your alias"
+                    required={true}
+                    showRequiredStar={true}
                     connectRight={<Button>Search</Button>}
                 />
             </div>
-        )
+        ),
     },
     {
         name: 'Error and Button added with connectRight',
@@ -130,7 +172,7 @@ const examples = [
                     connectRight={<Button>Search</Button>}
                 />
             </div>
-        )
+        ),
     },
     {
         name: 'Select added with connectRight',
@@ -147,8 +189,7 @@ const examples = [
                             defaultValue=""
                             hideLabel={true}
                             id="name-suffix"
-                            placeholderText="Choose name suffix..."
-                        >
+                            placeholderText="Choose name suffix...">
                             <option>esq.</option>
                             <option>B.A.</option>
                             <option>B.A., Hons.</option>
@@ -162,7 +203,7 @@ const examples = [
                     }
                 />
             </div>
-        )
+        ),
     },
     {
         name: 'Error and Select added with connectRight',
@@ -182,8 +223,7 @@ const examples = [
                             hideLabel={true}
                             id="name-suffix"
                             isInvalid={true}
-                            placeholderText="Choose name suffix..."
-                        >
+                            placeholderText="Choose name suffix...">
                             <option>esq.</option>
                             <option>B.A.</option>
                             <option>B.A., Hons.</option>
@@ -197,8 +237,23 @@ const examples = [
                     }
                 />
             </div>
-        )
-    }
+        ),
+    },
+    {
+        name: 'Access DOM of Input',
+        category: 'ref',
+        component: () => {
+            const inputRef = React.createRef();
+
+            useEffect(() => {
+                if (!inputRef.current) return;
+
+                console.log('ref', inputRef);
+            });
+
+            return <Input ref={inputRef} id="standard" label="Check console log for the ref" />;
+        },
+    },
 ];
 
 export {examples};

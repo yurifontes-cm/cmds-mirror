@@ -13,6 +13,7 @@ interface BarData {
 
 interface Props {
     data: BarData[];
+    qaOverride?: string;
 }
 
 class BarChart extends PureComponent<Props, {}> {
@@ -36,14 +37,19 @@ class BarChart extends PureComponent<Props, {}> {
                 value: PropTypes.number.isRequired,
             })
         ).isRequired,
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     render() {
-        const {data} = this.props;
+        const {data, qaOverride} = this.props;
 
         const classList = classNames(
             {
                 'cmds-bar-chart': true,
+                [`qa-${qaOverride}`]: qaOverride,
             }
         );
 

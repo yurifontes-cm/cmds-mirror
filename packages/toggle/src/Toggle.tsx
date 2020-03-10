@@ -13,6 +13,7 @@ interface Props {
     onChange: () => void;
     label: string;
     hideLabel?: boolean;
+    qaOverride?: string;
 }
 
 const inputStates = {
@@ -36,6 +37,10 @@ class Toggle extends PureComponent<Props> {
         onClick: PropTypes.func,
         /** On change event listener for the toggle */
         onChange: PropTypes.func,
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     static defaultProps = {
@@ -44,7 +49,7 @@ class Toggle extends PureComponent<Props> {
     };
 
     render() {
-        const {onClick, onChange, checked, disabled, id, label, hideLabel, ...props} = this.props;
+        const {onClick, onChange, checked, disabled, id, label, hideLabel, qaOverride, ...props} = this.props;
 
         const conditionalProps = {
             ...(!isNil(checked) ? {checked} : {}),
@@ -75,7 +80,7 @@ class Toggle extends PureComponent<Props> {
                                 className={classNames({
                                     'cmds-g-visuallyhidden': true,
                                     'cmds-toggle__checkbox': true,
-                                    [`qa-input-${id}`]: true,
+                                    [`qa-input-${id}`]: id && !qaOverride,
                                 })}
                                 disabled={disabled}
                                 id={id}
@@ -86,7 +91,13 @@ class Toggle extends PureComponent<Props> {
                                 {...props}
                                 {...conditionalProps}
                             />
-                            <label className={`cmds-toggle__label qa-toggle-label-${id}`} htmlFor={id}>
+                            <label
+                                className={classNames({
+                                'cmds-toggle__label': true,
+                                [`qa-toggle-label-${id}`]: id && !qaOverride,
+                                [`qa-${qaOverride}`]: qaOverride,
+
+                            })} htmlFor={id}>
                                 <span className="cmds-toggle__text cmds-toggle__on">{inputStates.On}</span>
                                 <span className="cmds-toggle__text cmds-toggle__off">{inputStates.Off}</span>
                             </label>

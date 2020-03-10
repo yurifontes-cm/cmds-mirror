@@ -72,6 +72,10 @@ interface Props {
     onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void;
     /** (isCreatable) Exposes the onFocus */
     onFocus?: () => void;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+     */
+    qaOverride?: string;
 }
 
 interface State {
@@ -205,6 +209,7 @@ class Typeahead extends PureComponent<Props, State> {
             defaultValue,
             isMenuOpen,
             isValidNewOption,
+            qaOverride,
         } = this.props;
 
         const {inputValue, value} = this.state;
@@ -296,7 +301,8 @@ class Typeahead extends PureComponent<Props, State> {
                 className={classNames({
                     'cmds-typeahead--newtext': allowNewText,
                     'cmds-typeahead': true,
-                    [`qa-typeahead-${id}`]: true,
+                    [`qa-typeahead-${id}`]: id && !qaOverride,
+                    [`qa-${qaOverride}`]: qaOverride,
                 })}>
                 <label
                     className={classNames({

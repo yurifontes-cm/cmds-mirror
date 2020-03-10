@@ -15,6 +15,7 @@ export interface Props {
     id: string;
     onClose?: () => void;
     toggleActive?: () => void;
+    qaOverride?: string;
 }
 
 interface AppearanceDictionary {
@@ -50,6 +51,10 @@ class Banner extends PureComponent<Props, {}> {
          * A hook to fire when the close button is clicked. To be set in the parent component.
          */
         onClose: PropTypes.func,
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     static defaultProps = {
@@ -57,7 +62,7 @@ class Banner extends PureComponent<Props, {}> {
     }
 
     render() {
-        const {appearance, children, heading, id, onClose, toggleActive} = this.props;
+        const {appearance, children, heading, id, onClose, toggleActive, qaOverride} = this.props;
 
         const callBackFn = onClose || toggleActive;
 
@@ -65,7 +70,8 @@ class Banner extends PureComponent<Props, {}> {
             {
                 'cmds-banner': true,
                 [`cmds-banner--${appearance}`]: appearance,
-                [`qa-banner--${id}`]: id,
+                [`qa-banner--${id}`]: id && !qaOverride,
+                [`qa-${qaOverride}`]: qaOverride,
             }
         );
 
