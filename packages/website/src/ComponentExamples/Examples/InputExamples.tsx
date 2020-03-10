@@ -1,9 +1,10 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {InteractiveExample} from '../Content/InteractiveExample';
 import {Input} from '@cmds/input';
 import {Button} from '@cmds/button';
 import {Select} from '@cmds/select';
 import {SearchIcon} from '@cmds/icon';
+import {generateCodeSample} from './exampleHelpers';
 
 interface ComponentProps {
     [key: string]: any;
@@ -56,137 +57,159 @@ const InputExamplePreview = ({componentProps}: ComponentProps) => {
     );
 }
 
-const InputExamples = () => (
-    <React.Fragment>
-        <InteractiveExample
-            id="input"
-            defaultProps={
-                {
-                    description: 'Supplying all given names is optional',
-                    errorMessage: 'Please fill in this field',
-                    label: 'Full name',
-                    placeholder: 'Philip J. Fry',
-                    icon: 'none',
-                    connectRight: 'none',
-                    hasLabel: true,
-                    hasPlaceholder: true,
-                    hasDescription: true,
-                    required: false,
-                    isInvalid: false,
-                    disabled: false,
-                }
-            }
-            attributesData={
-                {
-                    'Attributes': [
-                        {
-                            type: 'boolean',
-                            propName: 'required',
-                            value: false,
-                            displayName: 'Required',
-                        },
-                        {
-                            type: 'boolean',
-                            propName: 'hasLabel',
-                            value: true,
-                            displayName: 'Label',
-                        },
-                        {
-                            type: 'boolean',
-                            propName: 'hasPlaceholder',
-                            value: true,
-                            displayName: 'Placeholder',
-                        },
-                        {
-                            type: 'boolean',
-                            propName: 'hasDescription',
-                            value: true,
-                            displayName: 'Description',
-                        },
-                        {
-                            type: 'boolean',
-                            propName: 'isInvalid',
-                            value: false,
-                            displayName: 'Error state',
-                        },
-                        {
-                            type: 'boolean',
-                            propName: 'disabled',
-                            value: false,
-                            displayName: 'Disabled',
-                        },
-                    ],
-                    'Connect right': [
-                        {
-                            type: 'choice',
-                            propName: 'connectRight',
-                            value: 'none',
-                            displayName: 'None',
-                        },
-                        {
-                            type: 'choice',
-                            propName: 'connectRight',
-                            value: 'select',
-                            displayName: 'Select',
-                        },
-                        {
-                            type: 'choice',
-                            propName: 'connectRight',
-                            value: 'button',
-                            displayName: 'Button',
-                        },
-                    ],
-                    'Icon': [
-                        {
-                            type: 'choice',
-                            propName: 'icon',
-                            value: 'none',
-                            displayName: 'None',
-                        },
-                        {
-                            type: 'choice',
-                            propName: 'icon',
-                            value: 'left',
-                            displayName: 'Left position',
-                        },
-                        {
-                            type: 'choice',
-                            propName: 'icon',
-                            value: 'right',
-                            displayName: 'Right position',
-                        },
-                    ],
-                }
-            }
-            component={(componentProps) => <InputExamplePreview {...componentProps} />}
-            code={
-`<Input
-    id="input-name"
-    label="First name"
-    placeholder="Philip J. Fry"
-/>
+const InputExamples = () => {
 
-// Input with Button
-<Input
-    id="input-name"
-    label="First name"
-    placeholder="Philip J. Fry"
-    connectRight={
-        <Button>Submit</Button>
-    }
-/>
+    const [stateProps, onSetStateProps] = useState({});
 
-// Input with Search icon
-<Input
-    id="input-search"
-    label="Search draft campaigns"
-    icon={
-        <SearchIcon size="16" />
-    }
-/>`
-            }
-        />
-    </React.Fragment>
-);
+    const codeSampleConfig = {
+        componentName: `Input`,
+        defaultProperties: `
+errorMessage="Please fill in this field"
+label="Full name"
+placeholder="Philip J. Fry"`,
+        conditionalProperties: {
+            required: {
+                true: {
+                    required: 'true',
+                }
+            },
+            hasLabel: {
+                false: {
+                    hideLabel: 'true',
+                }
+            },
+            disabled: {
+                true: {
+                    disabled: 'true',
+                }
+            },
+        },
+        properties: {
+            required: {
+                type: 'boolean',
+                disabledBy: {},
+            },
+            hasLabel: {
+                type: 'boolean',
+                disabledBy: {},
+            },
+            disabled: {
+                type: 'boolean',
+                disabledBy: {},
+            },
+        },
+    };
+
+    const codeSample = generateCodeSample(codeSampleConfig, stateProps);
+
+    return (
+        <React.Fragment>
+            <InteractiveExample
+                onPropChange={(change) => onSetStateProps(change)}
+                id="input"
+                defaultProps={
+                    {
+                        description: 'Supplying all given names is optional',
+                        errorMessage: 'Please fill in this field',
+                        label: 'Full name',
+                        placeholder: 'Philip J. Fry',
+                        icon: 'none',
+                        connectRight: 'none',
+                        hasLabel: true,
+                        hasPlaceholder: true,
+                        hasDescription: true,
+                        required: false,
+                        isInvalid: false,
+                        disabled: false,
+                    }
+                }
+                attributesData={
+                    {
+                        'Attributes': [
+                            {
+                                type: 'boolean',
+                                propName: 'required',
+                                value: false,
+                                displayName: 'Required',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'hasLabel',
+                                value: true,
+                                displayName: 'Label',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'hasPlaceholder',
+                                value: true,
+                                displayName: 'Placeholder',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'hasDescription',
+                                value: true,
+                                displayName: 'Description',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'isInvalid',
+                                value: false,
+                                displayName: 'Error state',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'disabled',
+                                value: false,
+                                displayName: 'Disabled',
+                            },
+                        ],
+                        'Connect right': [
+                            {
+                                type: 'choice',
+                                propName: 'connectRight',
+                                value: 'none',
+                                displayName: 'None',
+                            },
+                            {
+                                type: 'choice',
+                                propName: 'connectRight',
+                                value: 'select',
+                                displayName: 'Select',
+                            },
+                            {
+                                type: 'choice',
+                                propName: 'connectRight',
+                                value: 'button',
+                                displayName: 'Button',
+                            },
+                        ],
+                        'Icon': [
+                            {
+                                type: 'choice',
+                                propName: 'icon',
+                                value: 'none',
+                                displayName: 'None',
+                            },
+                            {
+                                type: 'choice',
+                                propName: 'icon',
+                                value: 'left',
+                                displayName: 'Left position',
+                            },
+                            {
+                                type: 'choice',
+                                propName: 'icon',
+                                value: 'right',
+                                displayName: 'Right position',
+                            },
+                        ],
+                    }
+                }
+                component={(componentProps) => <InputExamplePreview {...componentProps} />}
+                code={codeSample}
+            />
+        </React.Fragment>
+    );
+}
 
 export {InputExamples};
