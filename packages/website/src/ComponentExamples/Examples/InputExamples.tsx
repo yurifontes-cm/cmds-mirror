@@ -56,6 +56,13 @@ const InputExamplePreview = ({componentProps}: ComponentProps) => {
 const InputExamples = () => {
     const [stateProps, onSetStateProps] = useState({});
 
+    const {hasLabel} = stateProps;
+
+    const bridgingStateProps = {
+        ...stateProps,
+        hideLabel: !hasLabel,
+    };
+
     /**
      * implicit props
      *
@@ -69,11 +76,14 @@ const InputExamples = () => {
         // so if I encounter this, don't render the code
         implicitProperties: {
             hideLabel: false,
+            required: false,
+            isInvalid: false,
+            disabled: false,
         },
         conditionalProperties: {
             required: {
                 true: {
-                    required: 'true',
+                    required: true,
                 },
             },
             hasDescription: {
@@ -81,35 +91,15 @@ const InputExamples = () => {
                     description: 'Supplying all given names is optional',
                 },
             },
-            hasLabel: {
-                // this does not work
-                false: {
-                    hideLabel: 'true',
-                },
-                // this works ok
-                // true: {
-                //     hideLabel: 'false',
-                // }
-            },
             // this does nothing
             hideLabel: {
                 true: {
-                    hideLabel: 'true',
+                    hideLabel: true,
                 },
             },
             hasPlaceholder: {
                 true: {
                     placeholder: 'Philip J. Fry',
-                },
-            },
-            isInvalid: {
-                true: {
-                    isInvalid: 'true',
-                },
-            },
-            disabled: {
-                true: {
-                    disabled: 'true',
                 },
             },
             connectRight: {
@@ -169,12 +159,6 @@ const InputExamples = () => {
                     hasDescription: [true],
                 },
             },
-            hasLabel: {
-                type: 'boolean',
-                disabledBy: {
-                    hasLabel: [true || false],
-                },
-            },
             hideLabel: {
                 type: 'boolean',
                 disabledBy: {
@@ -214,7 +198,7 @@ const InputExamples = () => {
         },
     };
 
-    const codeSample = generateCodeSample(codeSampleConfig, stateProps);
+    const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
 
     return (
         <React.Fragment>

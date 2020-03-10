@@ -86,7 +86,15 @@ export const createPropertyObject = (config, stateProps) => {
             return disabledArray.some((disabledValue) => stateProps[disabledKey] === disabledValue);
         });
 
-        if (stateProps[propName] === undefined || stateProps[propName] === null || isPropertyDisabled) {
+        console.log('propname: ', propName);
+        console.log('does this have implicit entry: ', implicitProperties[propName] !== undefined);
+
+        if (
+            implicitProperties[propName] === stateProps[propName] ||
+            stateProps[propName] === undefined ||
+            stateProps[propName] === null ||
+            isPropertyDisabled
+        ) {
             return acc;
         }
 
