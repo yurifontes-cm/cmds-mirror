@@ -26,7 +26,12 @@ export const createPropertyObject = (config, stateProps) => {
 
                   const conditionalPropsEntry = conditionalProperties[prop];
 
-                  if (!propValue || !conditionalPropsEntry || !conditionalPropsEntry[propValue]) {
+                  if (
+                      !propValue ||
+                      !conditionalPropsEntry ||
+                      conditionalPropsEntry[propValue] === undefined ||
+                      conditionalPropsEntry[propValue] === null
+                  ) {
                       return acc;
                   }
 
@@ -72,7 +77,7 @@ export const createPropertyObject = (config, stateProps) => {
             return disabledArray.some((disabledValue) => stateProps[disabledKey] === disabledValue);
         });
 
-        if (!stateProps[propName] || isPropertyDisabled) {
+        if (stateProps[propName] === undefined || stateProps[propName] === null || isPropertyDisabled) {
             return acc;
         }
 
