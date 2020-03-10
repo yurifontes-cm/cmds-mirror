@@ -12,6 +12,7 @@ interface Props {
     data: ChartData[];
     isHidden: boolean;
     isStacked: boolean;
+    qaOverride?: string;
 }
 
 class ChartLegend extends PureComponent<Props, {}> {
@@ -43,6 +44,10 @@ class ChartLegend extends PureComponent<Props, {}> {
          * Makes legend items stack on top of each other.
          */
         isStacked: PropTypes.bool,
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     static defaultProps = {
@@ -51,12 +56,13 @@ class ChartLegend extends PureComponent<Props, {}> {
     };
 
     render() {
-        const {data, isHidden, isStacked} = this.props;
+        const {data, isHidden, isStacked, qaOverride} = this.props;
 
         const classList = classNames(
             {
                 'cmds-chart-legend': true,
                 'cmds-chart-legend--stacked': isStacked,
+                [`qa-${qaOverride}`]: qaOverride,
             }
         );
 

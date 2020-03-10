@@ -1,5 +1,8 @@
-#### 13.1.1 (10 Mar 2020)
+#### 13.2.1 (11 Mar 2020)
 - Fix: Make ID unique for multiple action buttons.
+
+#### 13.2.0 (10 Mar 2020)
+* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 13.1.0 (13 Jan 2020)
 - Add: ability to override autofocus lock with the `autoFocusLock` property

@@ -1,3 +1,6 @@
+#### 3.2.0 (10 Mar 2020)
+* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+
 #### 3.1.0 (24 Feb 2020)
 * Add: Spacing properties (`spacing`, `topSpacing`, `rightSpacing`, `bottomSpacing`, `leftSpacing`) to apply spacing to inside of Box.
 

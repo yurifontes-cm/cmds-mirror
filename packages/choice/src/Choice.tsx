@@ -17,6 +17,7 @@ interface ChoiceProps {
     onChange: (event: React.FormEvent<HTMLInputElement>) => void;
     name: string;
     type: 'radio' | 'checkbox';
+    qaOverride?: string;
 }
 
 class Choice extends PureComponent<ChoiceProps, {}> {
@@ -62,6 +63,10 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          * Sets the type.
          */
         type: PropTypes.oneOf(['radio', 'checkbox']),
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     static defaultProps = {
@@ -82,6 +87,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
             name,
             required,
             type,
+            qaOverride,
             ...inputProps
         } = this.props;
 
@@ -111,7 +117,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             className={classNames(
                                 {
                                     'is-disabled': disabled,
-                                    [`qa-input-${id}`]: true,
+                                    [`qa-input-${id}`]: id && !qaOverride,
                                 },
                                 'cmds-choice-input cmds-g-visuallyhidden'
                             )}
@@ -123,7 +129,8 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                         <label
                             className={classNames({
                                 'cmds-choice-label': true,
-                                [`qa-choice-label-${id}`]: true,
+                                [`qa-choice-label-${id}`]: id && !qaOverride,
+                                [`qa-${qaOverride}`]: qaOverride,
                             })}
                             htmlFor={id}>
                             <h2 className="cmds-choice-heading">{heading ? heading : label}</h2>

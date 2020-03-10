@@ -126,6 +126,10 @@ interface Props {
      * pixels.
      */
     width?: number;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+     */
+    qaOverride?: string,
 }
 
 class Tooltip extends PureComponent<Props> {
@@ -140,7 +144,7 @@ class Tooltip extends PureComponent<Props> {
     };
 
     render() {
-        const {children, cssControlled, id, isActive, isInline, offset, offsetArrow, position, width} = this.props;
+        const {children, cssControlled, id, isActive, isInline, offset, offsetArrow, position, width, qaOverride} = this.props;
 
         const childrenArray = React.Children.toArray(this.props.children);
 
@@ -148,7 +152,8 @@ class Tooltip extends PureComponent<Props> {
             'cmds-tooltip': true,
             [`cmds-tooltip--${position}`]: position,
             'cmds-tooltip--block': !isInline,
-            [`qa-tooltip-${id}`]: true,
+            [`qa-tooltip-${id}`]: id && !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
         });
 
         const tooltipStyle = width

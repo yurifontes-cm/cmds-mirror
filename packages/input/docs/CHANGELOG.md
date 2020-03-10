@@ -1,3 +1,9 @@
+#### 9.3.0 (10 Mar 2020)
+* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+
+#### 9.2.0 (3 Mar 2020)
+*  Add:  [#1052](https://git.campmon.com/CMDS/cmds/issues/1052) Provide ref prop accessible. ([@ryany](https://git.campmon.com/ryany))
+
 #### 9.1.2 (14 Dec 2019)
 * Fix: Add `disabled` prop to component for disabled state.
 
@@ -18,69 +24,91 @@
 * Fix: Adjust horizontal padding for component.
 
 #### 8.0.0 (29 Oct 2019)
-* Change: remove className prop
+
+-   Change: remove className prop
 
 #### 7.1.0 (25 Oct 2019)
-* Add: `iconPosition` prop to set position of `icon`.
+
+-   Add: `iconPosition` prop to set position of `icon`.
 
 #### 7.0.4 (8 Oct 2019)
-* Fix: Clean up CSS classes.
+
+-   Fix: Clean up CSS classes.
 
 #### 7.0.2 (17 Sep 2019)
-* Fix: Adjust line height for icon.
+
+-   Fix: Adjust line height for icon.
 
 #### 7.0.1 (16 Sep 2019)
-* Fix: Allow an icon button to be used in `icon`.
+
+-   Fix: Allow an icon button to be used in `icon`.
 
 #### 7.0.0 (23 Aug 2019)
-* Fix: Incorrect line height.
-* Fix: Remove border from Select added with `connectRight`.
+
+-   Fix: Incorrect line height.
+-   Fix: Remove border from Select added with `connectRight`.
 
 #### 6.0.0 (23 Aug 2019)
-* Update: Add space between component and a Button or Select added with `connectRight`.
+
+-   Update: Add space between component and a Button or Select added with `connectRight`.
 
 #### 5.0.0 (17 Jul 2019)
-* Update: Remove old CSS references.
+
+-   Update: Remove old CSS references.
 
 #### 4.2.1 (16 Jul 2019)
-* Fix: Update CSS to use global variables.
+
+-   Fix: Update CSS to use global variables.
 
 #### 4.2.0 (16 Jul 2019)
-* Add: `icon` prop to add an icon to the Input.
+
+-   Add: `icon` prop to add an icon to the Input.
 
 #### 4.1.1 (14 Jun 2019)
-* Fix: `border-radius` bug.
+
+-   Fix: `border-radius` bug.
 
 #### 4.1.0 (14 Jun 2019)
-* Add: `connectRight` prop to add a component or element to the right of the Input.
+
+-   Add: `connectRight` prop to add a component or element to the right of the Input.
 
 #### 4.0.6 (11 Jun 2019)
-* Fix: Error state and focused error state.
+
+-   Fix: Error state and focused error state.
 
 #### 4.0.5 (5 Jun 2019)
-* Add: External dependency for `form-hint`.
+
+-   Add: External dependency for `form-hint`.
 
 #### 4.0.4 (14 Mar 2019)
-* Fix: Remove CSS reference that is now covered in `css-global`.
+
+-   Fix: Remove CSS reference that is now covered in `css-global`.
 
 #### 4.0.0 (18 Jan 2019)
-* Change: Rewrite component in Typescript with Type definitions.
+
+-   Change: Rewrite component in Typescript with Type definitions.
 
 #### 3.1.0 (12 Dec 2018)
-* Update: `id` property to be required.
+
+-   Update: `id` property to be required.
 
 #### 3.0.0
-* Extract CMDS dependencies as peer dependencies
+
+-   Extract CMDS dependencies as peer dependencies
 
 #### 2.2.0
-* Add qa hook by default to input
+
+-   Add qa hook by default to input
 
 #### 2.1.4 (10 May 2018)
-* Update focus for error state to make appearance clearer and more obvious.
+
+-   Update focus for error state to make appearance clearer and more obvious.
 
 #### 2.1.2
-* Update suffixes for ARIA attributes to use `-hint`.
-* Update component to use HTML5 `autofocus` attribute.
+
+-   Update suffixes for ARIA attributes to use `-hint`.
+-   Update component to use HTML5 `autofocus` attribute.
 
 #### 1.1.1
-* Initial release
+
+-   Initial release

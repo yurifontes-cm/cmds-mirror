@@ -31,6 +31,10 @@ interface DatepickerProps {
     validateErrorMessage: string;
     /** Callback function to receive the date selected. */
     onDateChange: (dateObj: CallbackTypes) => void;
+    /**
+     * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+     */
+    qaOverride?: string;
 }
 
 type DateTypes = {
@@ -83,26 +87,29 @@ const displayMonth = (month: number) => {
 export const displayDate = (date: number) => {
     // IE 11 polyfill for padStart
     if (!String.prototype.padStart) {
+        // eslint-disable-next-line
         String.prototype.padStart = function padStart(targetLength, padString) {
             //truncate if number or convert non-number to 0;
             targetLength = targetLength >> 0;
             padString = String(typeof padString !== 'undefined' ? padString : ' ');
             if (this.length > targetLength) {
                 return String(this);
-            } else {
-                targetLength = targetLength - this.length;
-                if (targetLength > padString.length) {
-                    //append to original to ensure we are longer than needed
-                    padString += padString.repeat(targetLength / padString.length);
-                }
-                return padString.slice(0, targetLength) + String(this);
             }
+            targetLength = targetLength - this.length;
+            if (targetLength > padString.length) {
+                //append to original to ensure we are longer than needed
+                padString += padString.repeat(targetLength / padString.length);
+            }
+            return padString.slice(0, targetLength) + String(this);
         };
     }
 
     // safe guard for when `date` is undefined
-    if (date == null) return;
+    if (date === null) {
+        return;
+    };
 
+    // eslint-disable-next-line
     return date.toString().padStart(2, '0');
 };
 
@@ -115,6 +122,7 @@ const getCalDetails = (
     const cTable = generateCalendarTableArray(calendar);
 
     let cSelectedMonth = 0;
+
     switch (direction) {
         case 'prev':
             cSelectedMonth = monthMinMax(selectedMonth - 1);
@@ -132,6 +140,7 @@ const getCalDetails = (
     const cSelectedDisplayMonth = months[cSelectedMonth] || months[months.length - 1];
 
     let cSelectedYear = 0;
+
     if (direction === 'prev') {
         cSelectedYear = cSelectedMonth === 11 ? selectedYear - 1 : selectedYear;
     } else {
@@ -159,11 +168,12 @@ const Datepicker = ({
     disableDates,
     isClearable,
     onDateChange,
+    qaOverride,
 }: DatepickerProps) => {
     const date = {
         year: rawDate.year,
-        month: displayDate(parseInt(rawDate.month)),
-        day: displayDate(parseInt(rawDate.day)),
+        month: displayDate(parseInt(rawDate.month, 10)),
+        day: displayDate(parseInt(rawDate.day, 10)),
     };
 
     // declare const
@@ -185,7 +195,7 @@ const Datepicker = ({
     const [isClearActive, setIsClearActive] = useState(false);
     const [inputFlag, setInputFlag] = useState(false);
     const [curCal, setCurCal] = useState(date);
-    const [focusFalg, setFocusFlat] = useState(true);
+    const [focusFlag, setFocusFlat] = useState(true);
     const [showCal, setShowCal] = useState(false);
     const [curCalSize, setCurCalSize] = useState({});
     const [cal, setCal] = useState(dateObjectToState(initialCalendar, curCal as any));
@@ -221,7 +231,9 @@ const Datepicker = ({
     // close the calendar
     const closeCal = (alwaysClose?: boolean) => {
         // NOTE: we cannot control the `<Input>` ref so doing this way for now
-        if (!isActive && !alwaysClose) return;
+        if (!isActive && !alwaysClose) {
+            return
+        };
 
         document.querySelector<HTMLDivElement>(`#${id}`)!.focus();
         setShowCal(false);
@@ -233,6 +245,7 @@ const Datepicker = ({
         const changedMonth = direction === 'prev' ? prevSelectedMonth - 1 : nextSelectedMonth + 1;
         const calMonth = monthMinMax(changedMonth);
         let calYear = 0;
+
         if (direction === 'prev') {
             calYear = calMonth === 11 ? prevSelectedYear - 1 : prevSelectedYear;
         } else {
@@ -267,8 +280,8 @@ const Datepicker = ({
         setIsActive(true);
     };
 
-    const _checkNaN = (val: string) => {
-        return isNaN(parseInt(val)) ? 0 : parseInt(val);
+    const checkIfNan = (val: string) => {
+        return isNaN(parseInt(val, 10)) ? 0 : parseInt(val, 10);
     };
 
     // Triggers onClick in the input field
@@ -288,7 +301,7 @@ const Datepicker = ({
                 }
             }
 
-            const jsDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+            const jsDate = new Date(parseInt(year, 10), parseInt(month, 10) - 1, parseInt(day, 10));
 
             // check if date out of range
             if (disableDates) {
@@ -297,25 +310,29 @@ const Datepicker = ({
                 // disable future dates
                 if (future) {
                     const futureDate = new Date(
-                        parseInt(future.year),
-                        parseInt(future.month) - 1,
-                        parseInt(future.day)
+                        parseInt(future.year, 10),
+                        parseInt(future.month, 10) - 1,
+                        parseInt(future.day, 10)
                     );
 
-                    if (jsDate > futureDate) return;
+                    if (jsDate > futureDate) {
+                        return;
+                    };
                 }
 
                 // disable past dates
                 if (past) {
-                    const pastDate = new Date(parseInt(past.year), parseInt(past.month) - 1, parseInt(past.day));
+                    const pastDate = new Date(parseInt(past.year, 10), parseInt(past.month, 10) - 1, parseInt(past.day, 10));
 
-                    if (jsDate < pastDate) return;
+                    if (jsDate < pastDate) {
+                        return
+                    };
                 }
             }
 
-            const dayConverted = displayDate(_checkNaN(day))!.toString();
-            const monthConverted = displayDate(_checkNaN(month))!.toString();
-            const yearConverted = _checkNaN(year).toString();
+            const dayConverted = displayDate(checkIfNan(day))!.toString();
+            const monthConverted = displayDate(checkIfNan(month))!.toString();
+            const yearConverted = checkIfNan(year).toString();
 
             const isBlankDate = dayConverted === '00' && monthConverted === '00' && yearConverted === '0' && true;
 
@@ -340,7 +357,9 @@ const Datepicker = ({
             setIsError(false);
 
             // For blur event, we need to force to close the calendar
-            if (event === 'blur') closeCal(true);
+            if (event === 'blur') {
+                closeCal(true);
+            }
         }, 100);
     };
 
@@ -360,7 +379,7 @@ const Datepicker = ({
             ...cal,
             ...(initCal && {
                 calendar: initialCalendar({
-                    year: year,
+                    year,
                     month,
                 }),
             }),
@@ -401,12 +420,14 @@ const Datepicker = ({
         });
 
         // if choosing the date from the cal and when the date is valid, remove the validation error
-        if (inputChange == null) {
+        if (inputChange === null) {
             setIsError(false);
         }
 
         // close the calendar
-        if (!inputChange) closeCal();
+        if (!inputChange) {
+            closeCal();
+        }
     };
 
     // Change date in the input field
@@ -442,6 +463,7 @@ const Datepicker = ({
 
     // set either .is-selected or .is-current in the button
     const isSetDate = ({day, month, year}: {day: number; month: number; year: number}, isCurrent: boolean) => {
+        // eslint-disable-next-line
         const {currentDate, currentMonth, currentYear, selectedDate, selectedMonth, selectedYear} = cal;
 
         return isCurrent
@@ -539,11 +561,15 @@ const Datepicker = ({
 
     // requires this when press keys and updated the state, it will do the focus.
     useEffect(() => {
-        if (focusFalg) return;
+        if (focusFlag) {
+            return
+        };
 
         const focusableElement = document.querySelector<HTMLButtonElement>('.is-selected.cmds-datepicker__day--btn');
 
-        if (!focusableElement || !focusableElement.classList.contains('is-selected')) return;
+        if (!focusableElement || !focusableElement.classList.contains('is-selected')) {
+            return;
+        }
 
         focusableElement.focus();
     });
@@ -551,7 +577,9 @@ const Datepicker = ({
     // set the initial height of the calendar
     // mark the current date in the calendar
     useEffect(() => {
-        if (!currentCal.current) return;
+        if (!currentCal.current) {
+            return;
+        }
 
         // update height
         updateCalHeight(currentCal.current.querySelector('.cmds-datepicker__calendar-table') as any);
@@ -559,15 +587,17 @@ const Datepicker = ({
         // mark the current date
         setCal({
             ...cal,
-            currentDate: parseInt(curCal.day as any),
-            currentMonth: parseInt(curCal.month as any) - 1,
-            currentYear: parseInt(curCal.year as any),
+            currentDate: parseInt(curCal.day as any, 10),
+            currentMonth: parseInt(curCal.month as any, 10) - 1,
+            currentYear: parseInt(curCal.year as any, 10),
         });
     }, [showCal]);
 
     // Update the calendar height when moved to prev/next calendar
     useEffect(() => {
-        if (!currentCal.current) return;
+        if (!currentCal.current) {
+            return;
+        }
 
         updateCalHeight(currentCal.current.querySelector<HTMLTableElement>('.cmds-datepicker__calendar-table') as any);
     }, [cal]);
@@ -575,6 +605,7 @@ const Datepicker = ({
     // classNames
     const datepickerClassNames = classNames({
         'cmds-datepicker': true,
+        [`qa-${qaOverride}`]: qaOverride,
         'has-no-label': hideLabel,
     });
 
