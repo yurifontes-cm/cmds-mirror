@@ -4,23 +4,29 @@
 *  Add:  [#1052](https://git.campmon.com/CMDS/cmds/issues/1052) Provide ref prop accessible. ([@ryany](https://git.campmon.com/ryany))
 
 #### 9.1.2 (14 Dec 2019)
-* Fix: Add `disabled` prop to component for disabled state.
+
+-   Fix: Add `disabled` prop to component for disabled state.
 
 #### 9.1.1 (4 Dec 2019)
-* Fix: Align `box-shadow` style with other form elements.
-* Fix: Code cleanup.
+
+-   Fix: Align `box-shadow` style with other form elements.
+-   Fix: Code cleanup.
 
 #### 9.1.0 (13 Nov 2019)
-* Change: allow errorMessage to have a ReactNode
+
+-   Change: allow errorMessage to have a ReactNode
 
 #### 9.0.1 (12 Nov 2019)
-* Fix: Remove whitespace around icon.
+
+-   Fix: Remove whitespace around icon.
 
 #### 9.0.0 (11 Nov 2019)
-* Change: Increase height to 46px.
+
+-   Change: Increase height to 46px.
 
 #### 8.0.1 (5 Nov 2019)
-* Fix: Adjust horizontal padding for component.
+
+-   Fix: Adjust horizontal padding for component.
 
 #### 8.0.0 (29 Oct 2019)
 
