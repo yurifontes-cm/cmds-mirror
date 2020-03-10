@@ -10,6 +10,7 @@ interface Props {
     onSelect?: (index: number, tabId?: string) => void;
     appearance: 'bright' | 'dark';
     id: string;
+    qaOverride?: string;
 }
 
 type State = {
@@ -42,6 +43,10 @@ class Tabs extends PureComponent<Props, State> {
          * Function that is called when a Tab is selected.
          */
         onSelect: PropTypes.func,
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     constructor(props: Props) {
@@ -63,7 +68,7 @@ class Tabs extends PureComponent<Props, State> {
     };
 
     render() {
-        const {activeTab, children, id, label, appearance = ''} = this.props;
+        const {activeTab, children, id, label, appearance = '', qaOverride} = this.props;
         const {currentIndex} = this.state;
 
         const currentTab = activeTab === undefined ? currentIndex : activeTab;
@@ -73,7 +78,8 @@ class Tabs extends PureComponent<Props, State> {
                 className={classNames(
                     {
                         [`cmds-tabs--appearance-${appearance}`]: appearance,
-                        [`qa-tabs-${id}`]: true,
+                        [`qa-tabs-${id}`]: id && !qaOverride,
+                        [`qa-${qaOverride}`]: qaOverride,
                     },
                     'cmds-tabs'
                 )}>

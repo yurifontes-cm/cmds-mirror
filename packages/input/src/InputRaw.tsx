@@ -23,6 +23,7 @@ export interface Props {
     required?: boolean;
     showRequiredStar?: boolean;
     type?: 'text' | 'number' | 'password' | 'email' | 'tel' | 'search';
+    qaOverride?: string;
 }
 
 /**
@@ -102,6 +103,10 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> 
          * Text value of the input
          */
         value: PropTypes.string,
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     static defaultProps = {
@@ -133,6 +138,7 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> 
             maxLength,
             showRequiredStar,
             forwardedRef,
+            qaOverride,
             ...props
         } = this.props;
 
@@ -177,7 +183,8 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> 
                                 autoFocus={isFocused}
                                 className={classNames({
                                     'cmds-input': true,
-                                    [`qa-input-${id}`]: true,
+                                    [`qa-input-${id}`]: id && !qaOverride,
+                                    [`qa-${qaOverride}`]: qaOverride,
                                     'is-invalid': isInvalid,
                                 })}
                                 disabled={disabled}

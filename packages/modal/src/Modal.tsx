@@ -33,6 +33,7 @@ interface Props {
     scrollableContent?: boolean;
     size?: 'base' | 'large';
     width?: number;
+    qaOverride?: string;
 }
 
 class Modal extends PureComponent<Props> {
@@ -72,6 +73,10 @@ class Modal extends PureComponent<Props> {
          * If not provided, will be as wide as the content within.
          */
         width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     static defaultProps = {
@@ -141,13 +146,15 @@ class Modal extends PureComponent<Props> {
             size,
             width,
             isFocusLockDisabled,
+            qaOverride,
             ...props
         } = this.props;
 
         const modalClassList = classNames({
             'cmds-modal': true,
             [`cmds-modal--appearance-${appearance}`]: true,
-            [`qa-modal-${id}`]: id,
+            [`qa-modal-${id}`]: id && !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
             [`cmds-modal--size-${size}`]: size && true,
         });
 

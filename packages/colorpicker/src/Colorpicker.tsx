@@ -15,6 +15,7 @@ type ColorPickerProps = {
     id: string;
     label?: string;
     onChange: (color: string) => void;
+    qaOverride?: string;
 };
 
 type ColorPickerState = {
@@ -150,7 +151,7 @@ this.setState({initLoading: false});
     };
 
     render() {
-        const {id, label, hideLabel, defaultColor} = this.props;
+        const {id, label, hideLabel, defaultColor, qaOverride} = this.props;
         const {color, isActive, inputValue, initLoading} = this.state;
         const [hue, saturation, value] = color;
 
@@ -161,8 +162,14 @@ this.setState({initLoading: false});
 
         const displayColor = initLoading ? defaultColor : inputValue;
 
+
         return (
-            <div className={`cmds-colorpicker-wrapper qa-colorpicker-${id}`}>
+            <div
+                className={classNames({
+                'cmds-colorpicker-wrapper': true,
+                [`qa-colorpicker-${id}`]: id && !qaOverride,
+                [`qa-${qaOverride}`]: qaOverride,
+            })}>
                 <label
                     className={classNames({
                         'cmds-g-visuallyhidden': hideLabel,

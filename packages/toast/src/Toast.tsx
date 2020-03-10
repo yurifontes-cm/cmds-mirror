@@ -9,6 +9,7 @@ interface Props {
     onClose?: () => void;
     children: React.ReactNode | React.ReactNode[];
     id: string;
+    qaOverride?: string;
 }
 
 /**
@@ -36,6 +37,10 @@ class Toast extends PureComponent<Props> {
          * A hook to fire when the close button is clicked. To be set in the parent component.
          */
         onClose: PropTypes.func,
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     static defaultProps = {
@@ -43,13 +48,14 @@ class Toast extends PureComponent<Props> {
     };
 
     render() {
-        const {appearance, children, id, onClose} = this.props;
+        const {appearance, children, id, onClose, qaOverride} = this.props;
 
         const toastClassList = classNames(
             {
                 'cmds-toast': true,
                 [`cmds-toast--${appearance}`]: true,
-                [`qa-toast-${id}`]: true,
+                [`qa-toast-${id}`]: id && !qaOverride,
+                [`qa-${qaOverride}`]: qaOverride,
             }
         );
 

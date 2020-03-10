@@ -39,6 +39,7 @@ interface CardProps {
     title: string;
     titleContent?: React.ReactNode | React.ReactNode[];
     titleIcon?: React.ReactNode | React.ReactNode[];
+    qaOverride?: string;
 }
 
 class Card extends PureComponent<CardProps> {
@@ -148,6 +149,10 @@ class Card extends PureComponent<CardProps> {
          * An optional icon that appears inline before the component’s title.
          */
         titleIcon: PropTypes.node,
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     render() {
@@ -173,6 +178,7 @@ class Card extends PureComponent<CardProps> {
             title,
             titleContent,
             titleIcon,
+            qaOverride,
         } = this.props;
 
         const hasThumbnailOrThumbnailUrl = thumbnailSlot || thumbnailUrl !== undefined;
@@ -181,7 +187,8 @@ class Card extends PureComponent<CardProps> {
 
         const classList = classNames({
             'cmds-card': true,
-            [`qa-card-${id}`]: true,
+            [`qa-card-${id}`]: id && !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
             'is-active': isActive,
             'is-selectable': isSelectable,
             'is-selectable--visible': isSelectableVisible === true,

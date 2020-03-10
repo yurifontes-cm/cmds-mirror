@@ -16,6 +16,7 @@ interface Props {
     showRequiredStar: boolean;
     required: boolean;
     resize?: 'none' | 'horizontal' | 'vertical';
+    qaOverride?: string;
 }
 
 /**
@@ -72,6 +73,10 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
          * Sets the resize option of the textarea.
          */
         resize: PropTypes.oneOf(['none','horizontal','vertical']),
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     static defaultProps = {
@@ -97,6 +102,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
             required,
             resize,
             showRequiredStar,
+            qaOverride,
             ...props
         } = this.props;
 
@@ -120,7 +126,8 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                         'cmds-textarea': true,
                         [`cmds-textarea--resize-${resize}`]: resize,
                         'is-invalid': isInvalid,
-                        [`qa-textarea-${id}`]: true,
+                        [`qa-textarea-${id}`]: id && !qaOverride,
+                        [`qa-${qaOverride}`]: qaOverride,
                     })}
                     id={id}
                     required={required}

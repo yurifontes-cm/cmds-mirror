@@ -1,14 +1,11 @@
-## [2.1.3] - 2020-02-24
+#### 2.2.0 (10 Mar 2020)
+* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and ma
 
-### 🐛 Bug Fix
+#### 2.1.3 (24 Feb 2020)
+* Fix: leaky styles.
 
--   Fix leaky styles.
-
-## [2.1.2] - 2019-11-19
-
-### 🐛 Bug Fix
-
--   Fix versioning issue.
+#### 2.1.2 - (19 Nov 2019)
+* Fix: versioning issue.
 
 ## [2.1.1] - 2019-11-18
 

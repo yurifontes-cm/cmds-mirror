@@ -1,3 +1,6 @@
+#### 4.1.0 (10 Mar 2020)
+* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+
 #### 4.0.0 (19 Nov 2019)
 * Change: Add mandatory id for tabs so we can generate qa hook
 
