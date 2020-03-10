@@ -1,4 +1,7 @@
-#### 13.1.0 (13 Jan 2019)
+#### 13.1.1 (10 Mar 2020)
+- Fix: Make ID unique for multiple action buttons.
+
+#### 13.1.0 (13 Jan 2020)
 - Add: ability to override autofocus lock with the `autoFocusLock` property
 
 #### 13.0.1 (20 Dec 2019)
