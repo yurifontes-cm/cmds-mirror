@@ -63,19 +63,42 @@ const InputExamples = () => {
 
     const codeSampleConfig = {
         componentName: `Input`,
-        defaultProperties: `
-errorMessage="Please fill in this field"
-label="Full name"
-placeholder="Philip J. Fry"`,
+        defaultProperties: `label="Full name"`,
         conditionalProperties: {
             required: {
                 true: {
                     required: 'true',
                 }
             },
+            hasDescription: {
+                true: {
+                    description: 'Supplying all given names is optional'
+                }
+            },
             hasLabel: {
+                // this does not work
                 false: {
                     hideLabel: 'true',
+                },
+                // this works ok
+                // true: {
+                //     hideLabel: 'false',
+                // }
+            },
+            // this does nothing
+            // hideLabel: {
+            //     true: {
+            //         hideLabel: 'true'
+            //     }
+            // },
+            hasPlaceholder: {
+                true: {
+                    placeholder: 'Philip J. Fry'
+                }
+            },
+            isInvalid: {
+                true: {
+                    isInvalid: 'true',
                 }
             },
             disabled: {
@@ -89,7 +112,37 @@ placeholder="Philip J. Fry"`,
                 type: 'boolean',
                 disabledBy: {},
             },
+            errorMessage: {
+                type: 'string',
+                disabledBy: {
+                    isInvalid: [false]
+                },
+            },
+            hasDescription: {
+                type: 'string',
+                disabledBy: {
+                    hasDescription: [true]
+                }
+            },
             hasLabel: {
+                type: 'boolean',
+                disabledBy: {
+                    hasLabel: [true]
+                },
+            },
+            hideLabel: {
+                type: 'boolean',
+                disabledBy: {
+                    // hasLabel: [true]
+                },
+            },
+            hasPlaceholder: {
+                type: 'string',
+                disabledBy: {
+                    hasPlaceholder: [true]
+                }
+            },
+            isInvalid: {
                 type: 'boolean',
                 disabledBy: {},
             },
