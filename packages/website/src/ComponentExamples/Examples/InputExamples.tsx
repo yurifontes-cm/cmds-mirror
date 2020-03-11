@@ -75,6 +75,8 @@ const InputExamples = () => {
         defaultProperties: `label="Full name"`,
         // so if I encounter this, don't render the code
         implicitProperties: {
+            hasDescription: false,
+            hasPlaceholder: false,
             hideLabel: false,
             required: false,
             isInvalid: false,
