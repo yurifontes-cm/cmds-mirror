@@ -137,6 +137,7 @@ const SpacingExamples = () => {
             bottom: '',
             left: '',
         },
+        conditionalProperties: {},
         properties: {
             below: {
                 type: 'string',
