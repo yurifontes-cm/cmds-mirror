@@ -160,6 +160,7 @@ const ToastExamples = () => {
         children: {
             default: 'Send a test',
         },
+        implicitProperties: {},
         conditionalProperties: {
             appearance: {
                 caution: {
