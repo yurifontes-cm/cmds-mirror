@@ -133,6 +133,11 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
             children: {
                 default: 'Send a test',
             },
+            implicitProperties: {
+                isDisabled: false,
+                isIconOnly: false,
+                isLoading: false,
+            },
             conditionalProperties: {
                 appearance: {
                     primary: {
