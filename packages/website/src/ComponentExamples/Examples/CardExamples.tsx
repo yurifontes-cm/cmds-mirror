@@ -41,34 +41,41 @@ const cards = [
         id: 'card-1',
         title: 'Juice',
         lastEdited: '9 Jan 2020',
-        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1',
+        thumbnailUrl:
+            'https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1',
         href: 'https://cmds.campmon.com/',
         actions: createCardActions(1),
-        description: 'If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay, get better over time',
+        description:
+            'If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay, get better over time',
     },
     {
         id: 'card-2',
         title: 'I Need A Woman',
         lastEdited: '2 Jan 2020',
-        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.Inj6WkK4RX0EoWAcDiLLlQHaE6%26pid%3DApi&f=1',
+        thumbnailUrl:
+            'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.Inj6WkK4RX0EoWAcDiLLlQHaE6%26pid%3DApi&f=1',
         href: 'https://cmds.campmon.com/',
         actions: createCardActions(2),
-        description: 'Paint it red and yellow, white, and don’t forget the skull. Give it just some mellow vibes. Try not to make it dull. Give it time and she’ll be all mine, just like Juliet',
+        description:
+            'Paint it red and yellow, white, and don’t forget the skull. Give it just some mellow vibes. Try not to make it dull. Give it time and she’ll be all mine, just like Juliet',
     },
     {
         id: 'card-3',
         title: 'Living in Another World',
         lastEdited: '26 Dec 2019',
-        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Ffirst-avenue.com%2Fsites%2Fdefault%2Ffiles%2Fimages%2Fevents%2FNeon-Trees-Pop-Psychology.jpg&f=1&nofb=1',
+        thumbnailUrl:
+            'https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Ffirst-avenue.com%2Fsites%2Fdefault%2Ffiles%2Fimages%2Fevents%2FNeon-Trees-Pop-Psychology.jpg&f=1&nofb=1',
         href: 'https://cmds.campmon.com/',
         actions: createCardActions(3),
-        description: 'There’s a part in me that belongs, I’m feeling it coming, it’s gone. I’ll always know there’s a part that won’t let go',
+        description:
+            'There’s a part in me that belongs, I’m feeling it coming, it’s gone. I’ll always know there’s a part that won’t let go',
     },
     {
         id: 'card-4',
         title: 'Create your own spooky pumpkins, cakepops, and more!',
         lastEdited: '15 Nov 2019',
-        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.4y2IWRL5ERzediiMHu7OowHaFj%26pid%3DApi&f=1',
+        thumbnailUrl:
+            'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.4y2IWRL5ERzediiMHu7OowHaFj%26pid%3DApi&f=1',
         href: 'https://cmds.campmon.com/',
         actions: createCardActions(4),
         description: 'We share some ideas on Halloween treats',
@@ -77,7 +84,8 @@ const cards = [
         id: 'card-5',
         title: 'Everything I Do Is Replaced By Two',
         lastEdited: '9 Nov 2019',
-        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fawol.junkee.com%2Fwp-content%2Fuploads%2F2014%2F12%2Funnamed2.jpg&f=1&nofb=1',
+        thumbnailUrl:
+            'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fawol.junkee.com%2Fwp-content%2Fuploads%2F2014%2F12%2Funnamed2.jpg&f=1&nofb=1',
         href: 'https://cmds.campmon.com/',
         actions: createCardActions(5),
         description: 'Jeremy Neale’s new single will be followed by an album in February 2020',
@@ -86,28 +94,33 @@ const cards = [
         id: 'card-6',
         title: 'Sharing our recipe for shoyu ramen',
         lastEdited: '19 Oct 2019',
-        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fangsarap.net%2Fwp-content%2Fuploads%2F2014%2F09%2FShoyu-Ramen-Wide.jpg&f=1&nofb=1',
+        thumbnailUrl:
+            'https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fangsarap.net%2Fwp-content%2Fuploads%2F2014%2F09%2FShoyu-Ramen-Wide.jpg&f=1&nofb=1',
         href: 'https://cmds.campmon.com/',
         actions: createCardActions(6),
-        description: 'Get a load of yummy goodness in this famous Japanese noodle soup dish'
+        description: 'Get a load of yummy goodness in this famous Japanese noodle soup dish',
     },
     {
         id: 'card-7',
         title: 'How to prepare your garden for winter',
         lastEdited: '1 Oct 2019',
-        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ffthmb.tqn.com%2FZq8B2fhvJI2NzbEwhIag0Kkn0kc%3D%2F5126x3411%2Ffilters%3Afill(auto%2C1)%2Fyoung-woman-gardening-169060309-57686b0c3df78ca6e427a4b5.jpg&f=1&nofb=1',
+        thumbnailUrl:
+            'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ffthmb.tqn.com%2FZq8B2fhvJI2NzbEwhIag0Kkn0kc%3D%2F5126x3411%2Ffilters%3Afill(auto%2C1)%2Fyoung-woman-gardening-169060309-57686b0c3df78ca6e427a4b5.jpg&f=1&nofb=1',
         href: 'https://cmds.campmon.com/',
         actions: createCardActions(7),
-        description: 'Living in the northern hemisphere? We’ve got you covered with how to make sure your garden is easy to manage once it gets out of the colder months.'
+        description:
+            'Living in the northern hemisphere? We’ve got you covered with how to make sure your garden is easy to manage once it gets out of the colder months.',
     },
     {
         id: 'card-8',
         title: 'Perfect that ring stack with 10% off 💍',
         lastEdited: '23 Sep 2019',
-        thumbnailUrl: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi.pinimg.com%2F736x%2F25%2F72%2F44%2F257244f2a498187bd8fba4de42b0b11e.jpg&f=1&nofb=1',
+        thumbnailUrl:
+            'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi.pinimg.com%2F736x%2F25%2F72%2F44%2F257244f2a498187bd8fba4de42b0b11e.jpg&f=1&nofb=1',
         href: 'https://cmds.campmon.com/',
         actions: createCardActions(8),
-        description: 'Elevate your outfit with any of the rings from our collection. With our package deals, you can save even more! All our jewellery is made with sterling silver 925.'
+        description:
+            'Elevate your outfit with any of the rings from our collection. With our package deals, you can save even more! All our jewellery is made with sterling silver 925.',
     },
 ];
 
@@ -177,26 +190,22 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
         const isSelected = selectedCards.includes(cardId);
 
         this.setState({
-            selectedCards: isSelected
-                ? selectedCards.filter(id => id !== cardId)
-                : [cardId, ...selectedCards]
+            selectedCards: isSelected ? selectedCards.filter((id) => id !== cardId) : [cardId, ...selectedCards],
         });
-    }
+    };
 
     onFavoriteChange = (cardId: string) => {
         const {favoritedCards} = this.state;
         const isFavorited = favoritedCards.includes(cardId);
 
         this.setState({
-            favoritedCards: isFavorited
-                ? favoritedCards.filter(id => id !== cardId)
-                : [cardId, ...favoritedCards]
+            favoritedCards: isFavorited ? favoritedCards.filter((id) => id !== cardId) : [cardId, ...favoritedCards],
         });
-    }
+    };
 
     deselectAll = () => {
         this.setState({selectedCards: []});
-    }
+    };
 
     toggleSelected = () => {
         const {selectedCards} = this.state;
@@ -208,7 +217,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
             const allCards = data.map((item) => item.id);
             this.setState({selectedCards: allCards});
         }
-    }
+    };
 
     toggleConfigValue = (stateKey: string) => () => {
         this.setState((currentState) => {
@@ -216,20 +225,19 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
 
             return {
                 [stateKey]: !currentValue,
-            }
+            };
         });
-    }
+    };
 
     toggleSelectable = () => {
         const {isSelectable} = this.state;
 
         this.setState({
-            isSelectable: !isSelectable
+            isSelectable: !isSelectable,
         });
 
         this.deselectAll();
-    }
-
+    };
 
     toggleChoice = (stateKey: string) => () => {
         this.setState((currentState) => {
@@ -237,9 +245,9 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
 
             return {
                 [stateKey]: !currentValue,
-            }
+            };
         });
-    }
+    };
 
     render() {
         const {
@@ -250,7 +258,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
             favoritedCards,
             isFavoriteEnabled,
             isSelectable,
-            selectedCards
+            selectedCards,
         } = this.state;
 
         const actionButtonText = selectedCards.length >= 2 ? 'Deselect all cards' : 'Select all cards';
@@ -273,9 +281,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
     subtitle="27 Feb 2020"
     href="https://cmds.campmon.com/"
     label="Juice"`,
-            children: {
-                default: `If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay, get better over time`
-            },
+            children: `If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay, get better over time`,
             implicitProperties: {
                 actions: false,
                 hasDescription: false,
@@ -287,8 +293,8 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
             conditionalProperties: {
                 hasDescription: {
                     true: {
-                        children: `what the fuck`
-                    }
+                        children: `what the fuck`,
+                    },
                 },
                 hasThumbnail: {
                     true: {
@@ -320,12 +326,12 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
             },
             isDestructiveAction: true,
         },
-    ]`
-                    }
+    ]`,
+                    },
                 },
                 isLoading: {
                     true: {
-                        isLoading: 'true'
+                        isLoading: 'true',
                     },
                 },
                 isSelectable: {
@@ -365,7 +371,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                 isFavoriteEnabled: {
                     type: 'boolean',
                     disabledBy: {},
-                }
+                },
             },
         };
 
@@ -423,8 +429,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                                     appearance="secondary"
                                     size="small"
                                     isDisabled={!isSelectable ? true : false}
-                                    onClick={this.toggleSelected}
-                                >
+                                    onClick={this.toggleSelected}>
                                     {actionButtonText}
                                 </Button>
                                 <Spacing between="small">
@@ -459,12 +464,11 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                                             isFavorited={favoritedCards.includes(card.id)}
                                             isSelectable={isSelectable}
                                             isSelectableVisible={selectedCards.length >= 1 ? true : undefined}
-                                            isSelected={(isSelectable && selectedCards.includes(card.id)) ? true : false}
+                                            isSelected={isSelectable && selectedCards.includes(card.id) ? true : false}
                                             isActionsHidden={selectedCards.length > 0}
                                             onSelect={() => this.onSelectChange(card.id)}
-                                            label={card.title}
-                                        >
-                                            {(hasDescription && card.description) && card.description}
+                                            label={card.title}>
+                                            {hasDescription && card.description && card.description}
                                         </Card>
                                     );
                                 })}
@@ -478,17 +482,17 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
 }
 
 const CardExamples = () => {
-
     const [exampleCode, setExampleCode] = useState('');
 
     return (
-    <React.Fragment>
-        <Spacing below="large">
-            <SelectableCards data={cards} setExampleCode={setExampleCode} />
-        </Spacing>
-        <h3 className="doc-h3">Code sample</h3>
-        <Codeblock>{exampleCode}</Codeblock>
-    </React.Fragment>
-)};
+        <React.Fragment>
+            <Spacing below="large">
+                <SelectableCards data={cards} setExampleCode={setExampleCode} />
+            </Spacing>
+            <h3 className="doc-h3">Code sample</h3>
+            <Codeblock>{exampleCode}</Codeblock>
+        </React.Fragment>
+    );
+};
 
-export { CardExamples };
+export {CardExamples};

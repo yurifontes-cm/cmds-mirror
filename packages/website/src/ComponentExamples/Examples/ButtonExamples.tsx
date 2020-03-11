@@ -130,9 +130,7 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
         const codeSampleConfig = {
             componentName: `Button`,
             // boolean based for now
-            children: {
-                default: 'Send a test',
-            },
+            children: 'Send a test',
             implicitProperties: {
                 isDisabled: false,
                 isIconOnly: false,
@@ -154,7 +152,7 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
                     },
                     'link-secondary': {
                         children: `Send a test campaign`,
-                    }
+                    },
                 },
                 isIconOnly: {
                     true: {

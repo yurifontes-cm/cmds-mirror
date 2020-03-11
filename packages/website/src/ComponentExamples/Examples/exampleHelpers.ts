@@ -17,8 +17,6 @@ const createPropString = ({type, propName, propValue}) => {
 export const createPropertyObject = (config, stateProps) => {
     const {properties, conditionalProperties, implicitProperties} = config;
 
-    console.log('properties', properties);
-
     /**
      * How implicit properties will work
      *
@@ -89,9 +87,6 @@ export const createPropertyObject = (config, stateProps) => {
             return disabledArray.some((disabledValue) => stateProps[disabledKey] === disabledValue);
         });
 
-        console.log('propname: ', propName);
-        console.log('does this have implicit entry: ', implicitProperties[propName] !== undefined);
-
         if (
             implicitProperties[propName] === stateProps[propName] ||
             stateProps[propName] === undefined ||
@@ -156,7 +151,7 @@ export const generateCodeSample = (config, stateProps) => {
 
     const {componentName, defaultProperties, wrapper} = config;
 
-    const {children} = propObj;
+    const {children} = config;
 
     console.log('children', children);
 

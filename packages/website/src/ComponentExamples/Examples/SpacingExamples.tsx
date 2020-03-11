@@ -114,21 +114,18 @@ const SpacingExamplePreview = ({componentProps}: ComponentProps) => {
 };
 
 const SpacingExamples = () => {
-
     const [stateProps, onSetStateProps] = useState({});
 
     const codeSampleConfig = {
         componentName: `Spacing`,
         // boolean based for now
-        children: {
-            default: `
+        children: `
     <div className="doc-c-bg-medium">
         <Banner appearance="info"
             heading="You are viewing the Spacing component preview"
         />
     </div>
 `,
-        },
         implicitProperties: {
             horizontal: '',
             vertical: '',
