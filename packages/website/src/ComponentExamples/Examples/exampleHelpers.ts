@@ -1,4 +1,5 @@
-const isStringType = (type, value) => type === 'string' && !value.trimStart().startsWith('<') && type === 'string';
+const isStringType = (type, value) =>
+    type === 'string' && typeof value === 'string' && !value.trimStart().startsWith('<') && type === 'string';
 
 const createPropString = ({type, propName, propValue}) => {
     const prefix = isStringType(type, propValue) ? `"` : `{`;
@@ -15,6 +16,8 @@ const createPropString = ({type, propName, propValue}) => {
  */
 export const createPropertyObject = (config, stateProps) => {
     const {properties, conditionalProperties, implicitProperties} = config;
+
+    console.log('properties', properties);
 
     /**
      * How implicit properties will work
@@ -154,6 +157,8 @@ export const generateCodeSample = (config, stateProps) => {
     const {componentName, defaultProperties, wrapper} = config;
 
     const {children} = propObj;
+
+    console.log('children', children);
 
     const openingTag = [componentName, defaultProperties, componentPropsCode].filter(Boolean).join('\n    ');
 
