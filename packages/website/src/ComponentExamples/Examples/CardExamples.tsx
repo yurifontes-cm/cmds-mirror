@@ -260,7 +260,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
         const bridgingStateProps = {
             actions: hasActions,
             thumbnailUrl: hasThumbnail,
-            description: hasDescription,
+            children: hasDescription,
             isLoading,
             isSelectable,
             isFavoriteEnabled,
@@ -274,10 +274,23 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
     href="https://cmds.campmon.com/"
     label="Juice"`,
             children: {
-                description: 'If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay, get better over time'
+                default: `If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay, get better over time`
+            },
+            implicitProperties: {
+                actions: false,
+                hasDescription: false,
+                hasThumbnail: false,
+                isFavoriteEnabled: false,
+                isLoading: false,
+                isSelectable: false,
             },
             conditionalProperties: {
-                thumbnailUrl: {
+                hasDescription: {
+                    true: {
+                        children: `what the fuck`
+                    }
+                },
+                hasThumbnail: {
                     true: {
                         thumbnailUrl: `https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1`,
                     },
@@ -329,7 +342,11 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                 },
             },
             properties: {
-                thumbnailUrl: {
+                hasDescription: {
+                    type: 'boolean',
+                    disabledBy: {},
+                },
+                hasThumbnail: {
                     type: 'string',
                     disabledBy: {},
                 },

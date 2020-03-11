@@ -129,7 +129,14 @@ const SpacingExamples = () => {
     </div>
 `,
         },
-        conditionalProperties: {},
+        implicitProperties: {
+            horizontal: '',
+            vertical: '',
+            top: '',
+            right: '',
+            bottom: '',
+            left: '',
+        },
         properties: {
             below: {
                 type: 'string',
