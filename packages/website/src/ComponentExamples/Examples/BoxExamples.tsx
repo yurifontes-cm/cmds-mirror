@@ -71,6 +71,9 @@ const BoxExamples = () => {
         },
         wrapper: `const BoxWrapper = () => {
     const [isActive, setActive] = useState(false);`,
+        implicitProperties: {
+            onClose: false,
+        },
         conditionalProperties: {
             onClose: {
                 true: {
@@ -155,7 +158,7 @@ const BoxExamples = () => {
         </React.Fragment>
     );
 }
-    
+
 export {BoxExamples};
 
 /**
