@@ -146,6 +146,9 @@ class BannerExampleConfig extends Component<BannerExampleConfigProps, BannerExam
             },
             wrapper: `const BannerWrapper = () => {
     const [isActive, setActive] = useState(true);`,
+            implicitProperties: {
+                onClose: false,
+            },
             conditionalProperties: {
                 onClose: {
                     true: {
