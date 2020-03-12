@@ -289,6 +289,7 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                 isLoading: false,
                 isSelectable: false,
             },
+            children:  '',
             conditionalProperties: {
                 children: {
                     true: {
