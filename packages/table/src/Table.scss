@@ -13,6 +13,10 @@ $cmds-td-height: 80;
     width: 100%;
 }
 
+.cmds-table.cmds-table--is-sticky .cmds-th {
+    
+}
+
 .cmds-table tr > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner) {
     color: inherit;
     text-decoration: none;

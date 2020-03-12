@@ -3122,7 +3122,18 @@ const favoriteSelectableTable = () => (
     <FavoriteSelectableTable />
 );
 
+const StickyCompact = () => {
+    return (
+        <div>wat</div>
+    );
+}
+
+const StickyComfortable = () => {
+    return (<div>how</div>);
+}
+
 const examples = [
+
     {
         name: 'Default',
         component: defaultTable,
@@ -3158,6 +3169,16 @@ const examples = [
     {
         name: 'Table with checkbox',
         component: checkboxTable,
+    },
+    {
+        name: 'Sticky compact',
+        component: StickyCompact,
+        category: 'Sticky',
+    },
+    {
+        name: 'Sticky comfortable',
+        component: StickyComfortable,
+        category: 'Sticky',
     },
     {
         name: 'Standard version 4.1.0',
