@@ -281,22 +281,21 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
     subtitle="27 Feb 2020"
     href="https://cmds.campmon.com/"
     label="Juice"`,
-            children: `If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay, get better over time`,
             implicitProperties: {
                 actions: false,
-                hasDescription: false,
-                hasThumbnail: false,
+                children: false,
+                thumbnailUrl: false,
                 isFavoriteEnabled: false,
                 isLoading: false,
                 isSelectable: false,
             },
             conditionalProperties: {
-                hasDescription: {
+                children: {
                     true: {
-                        children: `what the fuck`,
+                        children: `If I’m shinin’, everybody gonna shine. I was born like this, don’t even gotta try, I’m like chardonnay, get better over time`,
                     },
                 },
-                hasThumbnail: {
+                thumbnailUrl: {
                     true: {
                         thumbnailUrl: `https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.trbimg.com%2Fimg-5939735e%2Fturbine%2Fct-lizzo-ott-20170606&f=1&nofb=1`,
                     },
@@ -348,11 +347,11 @@ class SelectableCards extends Component<SelectableCardProps, SelectableCardState
                 },
             },
             properties: {
-                hasDescription: {
-                    type: 'boolean',
+                children: {
+                    type: 'string',
                     disabledBy: {},
                 },
-                hasThumbnail: {
+                thumbnailUrl: {
                     type: 'string',
                     disabledBy: {},
                 },
