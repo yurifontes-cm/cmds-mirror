@@ -141,7 +141,7 @@ describe('Button component', () => {
     it('should render `disabled` attribute when a `<button>` element', () => {
         const wrapper = shallow(
             <Button id="button"
-                isDisabled={true}
+                disabled={true}
             >
                 Button
             </Button>
@@ -180,7 +180,7 @@ describe('Button component', () => {
         const wrapper = shallow(
             <Button href="http://campaignmonitor.com"
                 id="button"
-                isDisabled={true}>
+                disabled={true}>
                 Hello Button
             </Button>
         );
@@ -215,7 +215,7 @@ describe('Button component', () => {
         const wrapper = shallow(
             <Button appearance="link"
                 id="button"
-                isDisabled={true}>
+                disabled={true}>
                 Hello Button
             </Button>
         );
