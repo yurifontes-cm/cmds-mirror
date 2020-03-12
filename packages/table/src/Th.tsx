@@ -57,13 +57,21 @@ class Th extends PureComponent<Props> {
             className
         );
 
+        const innerClassList = classNames(
+            {
+                'cmds-th__inner': true,
+            }
+        )
+
         const cellWidth = {
             width: `${width}`,
         };
 
         return (
             <th className={classList} scope="col" style={cellWidth} {...props}>
-                {children}
+                <div className={innerClassList}>
+                    {children}
+                </div>
             </th>
         );
     }
