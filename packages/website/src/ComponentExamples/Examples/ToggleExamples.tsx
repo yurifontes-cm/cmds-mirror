@@ -75,6 +75,11 @@ class ToggleExampleConfig extends Component<ToggleExampleConfigProps, ToggleExam
             defaultProperties: `id="toggle-email-notification"
     label="Email notifications for updates"
     onChange={() => { console.log('Toggle clicked') }}`,
+            implicitProperties: {
+                hideLabel: false,
+                disabled: false,
+                onClick: false,
+            },
             conditionalProperties: {
                 hideLabel: {
                     true: {

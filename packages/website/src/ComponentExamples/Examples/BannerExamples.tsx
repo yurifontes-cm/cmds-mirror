@@ -33,7 +33,8 @@ enum BannerAppearanceKeys {
 const bannerMessages = {
     info: {
         heading: 'Your engagement segments are being calculated',
-        text: 'It can take up to 48 hours to set up your engagement segments for the first time, but it’s usually less.',
+        text:
+            'It can take up to 48 hours to set up your engagement segments for the first time, but it’s usually less.',
     },
     error: {
         heading: 'Your settings can’t be saved',
@@ -41,14 +42,15 @@ const bannerMessages = {
     },
     caution: {
         heading: 'Before you can send to a list of this size, you’ll need approval',
-        text: 'You’ll be prompted to start the approval process when a campaign has been created and this list, or a similar number of subscribers, are added as recipients.',
+        text:
+            'You’ll be prompted to start the approval process when a campaign has been created and this list, or a similar number of subscribers, are added as recipients.',
     },
     success: {
         heading: 'Welcome to the Premier plan',
-        text: 'Thanks for upgrading! You have access to everything you’ve already been enjoying plus the features that are exclusive to Premier.'
-    }
-}
-
+        text:
+            'Thanks for upgrading! You have access to everything you’ve already been enjoying plus the features that are exclusive to Premier.',
+    },
+};
 
 enum BannerAttributesKeys {
     isActive = 'isActive',
@@ -63,7 +65,7 @@ class BannerExampleConfig extends Component<BannerExampleConfigProps, BannerExam
             appearance: BannerAppearanceKeys.info,
             isActive: true,
             isDismissible: false,
-        }
+        };
     }
 
     setAppearanceChoice = (choiceKey: string) => () => {
@@ -71,10 +73,10 @@ class BannerExampleConfig extends Component<BannerExampleConfigProps, BannerExam
             const {appearance} = this.state;
 
             return {
-                appearance: choiceKey
-            }
+                appearance: choiceKey,
+            };
         });
-    }
+    };
 
     toggleChoice = (stateKey: string) => () => {
         this.setState((currentState) => {
@@ -82,9 +84,9 @@ class BannerExampleConfig extends Component<BannerExampleConfigProps, BannerExam
 
             return {
                 [stateKey]: !currentValue,
-            }
+            };
         });
-    }
+    };
 
     resetExample = () => {
         this.setState(() => {
@@ -92,9 +94,9 @@ class BannerExampleConfig extends Component<BannerExampleConfigProps, BannerExam
                 appearance: BannerAppearanceKeys.info,
                 isActive: true,
                 isDismissible: false,
-            }
+            };
         });
-    }
+    };
 
     getBannerMessage = (appearance: string) => {
         let bannerHeading = '';
@@ -122,14 +124,10 @@ class BannerExampleConfig extends Component<BannerExampleConfigProps, BannerExam
             bannerHeading,
             bannerText,
         };
-    }
+    };
 
     render() {
-        const {
-            appearance,
-            isActive,
-            isDismissible,
-        } = this.state;
+        const {appearance, isActive, isDismissible} = this.state;
 
         const {setExampleCode} = this.props;
 
@@ -141,11 +139,12 @@ class BannerExampleConfig extends Component<BannerExampleConfigProps, BannerExam
         const codeSampleConfig = {
             componentName: `Banner`,
             // boolean based for now
-            children: {
-                default: '',
-            },
+            children: '',
             wrapper: `const BannerWrapper = () => {
     const [isActive, setActive] = useState(true);`,
+            implicitProperties: {
+                onClose: false,
+            },
             conditionalProperties: {
                 onClose: {
                     true: {
@@ -255,8 +254,7 @@ class BannerExampleConfig extends Component<BannerExampleConfigProps, BannerExam
                                     isDisabled={!isDismissible}
                                     appearance="secondary"
                                     size="small"
-                                    onClick={this.resetExample}
-                                >
+                                    onClick={this.resetExample}>
                                     Reset example
                                 </Button>
                             </div>
@@ -269,8 +267,7 @@ class BannerExampleConfig extends Component<BannerExampleConfigProps, BannerExam
                                     <Banner
                                         appearance={appearance}
                                         heading={this.getBannerMessage(appearance).bannerHeading}
-                                        onClose={isDismissible && this.toggleChoice(BannerAttributesKeys.isActive)}
-                                    >
+                                        onClose={isDismissible && this.toggleChoice(BannerAttributesKeys.isActive)}>
                                         {this.getBannerMessage(appearance).bannerText}
                                     </Banner>
                                 )}
@@ -279,7 +276,7 @@ class BannerExampleConfig extends Component<BannerExampleConfigProps, BannerExam
                     </Box>
                 </Spacing>
             </div>
-        )
+        );
     }
 }
 
@@ -295,8 +292,7 @@ const BannerExamples = () => {
             <Codeblock>{exampleCode}</Codeblock>
         </React.Fragment>
     );
-}
-
+};
 
 export {BannerExamples};
 

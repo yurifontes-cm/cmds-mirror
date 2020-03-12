@@ -1,9 +1,10 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {InteractiveExample} from '../Content/InteractiveExample';
 import {Input} from '@cmds/input';
 import {Button} from '@cmds/button';
 import {Select} from '@cmds/select';
 import {SearchIcon} from '@cmds/icon';
+import {generateCodeSample} from './exampleHelpers';
 
 interface ComponentProps {
     [key: string]: any;
@@ -18,19 +19,16 @@ const InputExamplePreview = ({componentProps}: ComponentProps) => {
         hasDescription,
         placeholder,
         icon,
-        required
+        required,
     } = componentProps;
 
     return (
-        <Input {...componentProps}
-            connectRight={connectRight !== 'none' && (
-                connectRight === 'select' ? (
-                    <Select
-                        defaultValue=""
-                        hideLabel={true}
-                        id="name-suffix"
-                        placeholderText="Choose name suffix..."
-                    >
+        <Input
+            {...componentProps}
+            connectRight={
+                connectRight !== 'none' &&
+                (connectRight === 'select' ? (
+                    <Select defaultValue="" hideLabel={true} id="name-suffix" placeholderText="Choose name suffix...">
                         <option>esq.</option>
                         <option>B.A.</option>
                         <option>B.A., Hons.</option>
@@ -41,27 +39,175 @@ const InputExamplePreview = ({componentProps}: ComponentProps) => {
                         <option>Ph.D.</option>
                         <option>D.Phil.</option>
                     </Select>
-                ) :
-                connectRight === 'button' && (
-                    <Button>Submit</Button>
-                )
-            )}
+                ) : (
+                    connectRight === 'button' && <Button>Submit</Button>
+                ))
+            }
             hideLabel={!hasLabel}
             placeholder={hasPlaceholder && placeholder}
             description={hasDescription && description}
-            icon={(icon !== 'none') && <SearchIcon size="16" />}
-            iconPosition={(icon === 'right') && 'right' || (icon === 'left') && 'left'}
+            icon={icon !== 'none' && <SearchIcon size="16" />}
+            iconPosition={(icon === 'right' && 'right') || (icon === 'left' && 'left')}
             showRequiredStar={required && true}
         />
     );
-}
+};
 
-const InputExamples = () => (
-    <React.Fragment>
-        <InteractiveExample
-            id="input"
-            defaultProps={
-                {
+const InputExamples = () => {
+    const [stateProps, onSetStateProps] = useState({});
+
+    const {hasLabel} = stateProps;
+
+    const bridgingStateProps = {
+        ...stateProps,
+        hideLabel: !hasLabel,
+    };
+
+    /**
+     * implicit props
+     *
+     * if something matches an implict prop value
+     * it shouldn't be shown
+     */
+
+    const codeSampleConfig = {
+        componentName: `Input`,
+        defaultProperties: `label="Full name"`,
+        // so if I encounter this, don't render the code
+        implicitProperties: {
+            hasDescription: false,
+            hasPlaceholder: false,
+            hideLabel: false,
+            required: false,
+            isInvalid: false,
+            disabled: false,
+        },
+        conditionalProperties: {
+            required: {
+                true: {
+                    required: true,
+                },
+            },
+            hasDescription: {
+                true: {
+                    description: 'Supplying all given names is optional',
+                },
+            },
+            // this does nothing
+            hideLabel: {
+                true: {
+                    hideLabel: true,
+                },
+            },
+            hasPlaceholder: {
+                true: {
+                    placeholder: 'Philip J. Fry',
+                },
+            },
+            connectRight: {
+                select: {
+                    connectRight: `
+        <Select
+            defaultValue=""
+            hideLabel={true}
+            id="name-suffix"
+            placeholderText="Choose name suffix..."
+        >
+            <option>esq.</option>
+            <option>B.A.</option>
+            <option>B.A., Hons.</option>
+            <option>M.A.</option>
+            <option>M.Sc.</option>
+            <option>M.Eng</option>
+            <option>M.D.</option>
+            <option>Ph.D.</option>
+            <option>D.Phil.</option>
+        </Select>
+    `,
+                },
+                button: {
+                    connectRight: `<Button>Submit</Button>`,
+                },
+            },
+            icon: {
+                left: {
+                    icon: `<SearchIcon size="16" />`,
+                    iconPosition: `left`,
+                },
+                right: {
+                    icon: `<SearchIcon size="16" />`,
+                    iconPosition: `right`,
+                },
+            },
+            iconPosition: {
+                left: 'what',
+                right: 'what?',
+            },
+        },
+        properties: {
+            required: {
+                type: 'boolean',
+                disabledBy: {},
+            },
+            errorMessage: {
+                type: 'string',
+                disabledBy: {
+                    isInvalid: [false],
+                },
+            },
+            hasDescription: {
+                type: 'string',
+                disabledBy: {
+                    hasDescription: [true],
+                },
+            },
+            hideLabel: {
+                type: 'boolean',
+                disabledBy: {
+                    hasLabel: [true],
+                },
+            },
+            hasPlaceholder: {
+                type: 'string',
+                disabledBy: {
+                    hasPlaceholder: [true],
+                },
+            },
+            isInvalid: {
+                type: 'boolean',
+                disabledBy: {},
+            },
+            disabled: {
+                type: 'boolean',
+                disabledBy: {},
+            },
+            connectRight: {
+                type: 'function',
+                disabledBy: {
+                    connectRight: ['none'],
+                },
+            },
+            icon: {
+                type: 'string',
+                disabledBy: {
+                    icon: ['none'],
+                },
+            },
+            iconPosition: {
+                type: 'string',
+                disabledBy: {},
+            },
+        },
+    };
+
+    const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
+
+    return (
+        <React.Fragment>
+            <InteractiveExample
+                onPropChange={(change) => onSetStateProps(change)}
+                id="input"
+                defaultProps={{
                     description: 'Supplying all given names is optional',
                     errorMessage: 'Please fill in this field',
                     label: 'Full name',
@@ -74,11 +220,9 @@ const InputExamples = () => (
                     required: false,
                     isInvalid: false,
                     disabled: false,
-                }
-            }
-            attributesData={
-                {
-                    'Attributes': [
+                }}
+                attributesData={{
+                    Attributes: [
                         {
                             type: 'boolean',
                             propName: 'required',
@@ -136,7 +280,7 @@ const InputExamples = () => (
                             displayName: 'Button',
                         },
                     ],
-                    'Icon': [
+                    Icon: [
                         {
                             type: 'choice',
                             propName: 'icon',
@@ -156,37 +300,12 @@ const InputExamples = () => (
                             displayName: 'Right position',
                         },
                     ],
-                }
-            }
-            component={(componentProps) => <InputExamplePreview {...componentProps} />}
-            code={
-`<Input
-    id="input-name"
-    label="First name"
-    placeholder="Philip J. Fry"
-/>
-
-// Input with Button
-<Input
-    id="input-name"
-    label="First name"
-    placeholder="Philip J. Fry"
-    connectRight={
-        <Button>Submit</Button>
-    }
-/>
-
-// Input with Search icon
-<Input
-    id="input-search"
-    label="Search draft campaigns"
-    icon={
-        <SearchIcon size="16" />
-    }
-/>`
-            }
-        />
-    </React.Fragment>
-);
+                }}
+                component={(componentProps) => <InputExamplePreview {...componentProps} />}
+                code={codeSample}
+            />
+        </React.Fragment>
+    );
+};
 
 export {InputExamples};

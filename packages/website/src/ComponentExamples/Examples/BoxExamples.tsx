@@ -10,25 +10,26 @@ interface ComponentProps {
 }
 
 const BoxExamplePreview = ({componentProps}: ComponentProps) => {
-
     const [isActive, setActive] = useState(true);
 
     const {appearance, onClose} = componentProps;
 
-    const onCloseFunction = onClose ? () => {
-        setActive(!isActive);
-    } : undefined;
+    const onCloseFunction = onClose
+        ? () => {
+              setActive(!isActive);
+          }
+        : undefined;
 
     return (
         <React.Fragment>
-            {isActive ?
+            {isActive ? (
                 <Box {...componentProps} onClose={onCloseFunction}>
-                    <Spacing
-                        between="base"
-                        horizontal="medium"
-                        vertical="medium"
-                    >
-                        <h2 className="cmds-heading-sub-title">{appearance === 'dark' ? `Verify your email address sydney@campaignmonitor.com` : `Send your first email`}</h2>
+                    <Spacing between="base" horizontal="medium" vertical="medium">
+                        <h2 className="cmds-heading-sub-title">
+                            {appearance === 'dark'
+                                ? `Verify your email address sydney@campaignmonitor.com`
+                                : `Send your first email`}
+                        </h2>
                         {appearance === 'dark' ? (
                             <div>
                                 <p>To complete the sign-up process, click the link in the email we sent you.</p>
@@ -36,41 +37,44 @@ const BoxExamplePreview = ({componentProps}: ComponentProps) => {
                         ) : (
                             <React.Fragment>
                                 <div>
-                                    <p>Try our {appearance} drag-and-drop email builder, and send an email up to 5 people for free.</p>
+                                    <p>
+                                        Try our {appearance} drag-and-drop email builder, and send an email up to 5
+                                        people for free.
+                                    </p>
                                 </div>
                                 <Button appearance="primary">Create campaign</Button>
                             </React.Fragment>
                         )}
                     </Spacing>
                 </Box>
-               : <React.Fragment>
+            ) : (
+                <React.Fragment>
                     <Button
                         appearance="secondary"
                         size="small"
                         onClick={() => {
                             setActive(!isActive);
-                        }}
-                    >
+                        }}>
                         Reset example
                     </Button>
                 </React.Fragment>
-            }
+            )}
         </React.Fragment>
     );
-}
+};
 
 const BoxExamples = () => {
-
     const [stateProps, onSetStateProps] = useState({});
 
     const codeSampleConfig = {
         componentName: `Box`,
         // boolean based for now
-        children: {
-            default: 'Send a test',
-        },
+        children: 'Send a test',
         wrapper: `const BoxWrapper = () => {
     const [isActive, setActive] = useState(false);`,
+        implicitProperties: {
+            onClose: false,
+        },
         conditionalProperties: {
             onClose: {
                 true: {
@@ -84,9 +88,8 @@ const BoxExamples = () => {
         horizontal="medium"
         vertical="medium"
     >
-        <h2 className="cmds-heading-sub-title">Send your first email</h2>
-        <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
-        <Button appearance="primary">Create campaign</Button>
+        <h2 className="cmds-heading-sub-title">Verify your email address sydney@campaignmonitor.com</h2>
+        <p>To complete the sign-up process, click the link in the email we sent you.</p>
     </Spacing>`,
                 },
                 light: {
@@ -154,8 +157,8 @@ const BoxExamples = () => {
             />
         </React.Fragment>
     );
-}
-    
+};
+
 export {BoxExamples};
 
 /**
