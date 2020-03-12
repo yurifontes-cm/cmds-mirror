@@ -19,39 +19,39 @@ $cmds-td-height: 80;
 
 
 
-$stickycellbaseheight: 76;
-$stickycellbasecompactheight: 66;
+$cmds-stickycellbaseheight: 76;
+$cmds-stickycellbasecompactheight: 66;
 
-$stickycellfontHeight: 20;
+$cmds-stickycellfontHeight: 20;
 
-$stickycellheight: ($stickycellbaseheight - $stickycellfontHeight);
-$stickycellcompactheight: ($stickycellbasecompactheight - $stickycellfontHeight);
+$cmds-stickycellheight: ($cmds-stickycellbaseheight - $cmds-stickycellfontHeight);
+$cmds-stickycellcompactheight: ($cmds-stickycellbasecompactheight - $cmds-stickycellfontHeight);
 
-$stickycellcompactOffset: $stickycellbasecompactheight / 2;
-$stickycellOffset: $stickycellheight / 2;
+$cmds-stickycellcompactOffset: $cmds-stickycellbasecompactheight / 2;
+$cmds-stickycellOffset: $cmds-stickycellheight / 2;
 
 .cmds-table.cmds-table--is-sticky .cmds-th {
+    height: calc($cmds-stickycellheight * 1px);
     position: sticky;
-    height: calc($stickycellheight * 1px);
-    top: calc($stickycellOffset * 1px);
+    top: calc($cmds-stickycellOffset * 1px);
     z-index: $cmds-g-layer-5;
 }
 
 .cmds-table.cmds-table--is-sticky .cmds-th__inner {
     background: #fff;
     border-bottom: 1px solid $cmds-g-color-grey-300;
-    position: relative;
     height: 100%;
+    position: relative;
 
     &::before {
-        content: '';
-        position: absolute;
-        left: 0;
         background: $cmds-g-color-white;
+        content: '';
+        height: 100%;
+        left: 0;
+        margin-top: calc(($cmds-stickycellbaseheight / 2) * -1px);
+        position: absolute;
         width: 100%;
         z-index: -1;
-        margin-top: calc(($stickycellbaseheight / 2) * -1px);
-        height: 100%;
     }
 }
 
@@ -60,8 +60,8 @@ $stickycellOffset: $stickycellheight / 2;
 }
 
 .cmds-table.cmds-table--density-compact.cmds-table--is-sticky .cmds-th {
-    top: calc($stickycellcompactOffset * 1px);
-    height: calc($stickycellcompactheight * 1px);
+    height: calc($cmds-stickycellcompactheight * 1px);
+    top: calc($cmds-stickycellcompactOffset * 1px);
 }
 
 .cmds-table tr > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner) {
