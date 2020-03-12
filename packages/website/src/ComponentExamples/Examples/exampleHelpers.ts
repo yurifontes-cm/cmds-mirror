@@ -153,7 +153,7 @@ export const generateCodeSample = (config, stateProps) => {
 
     const {children} = config;
 
-    const propObjChildren = propObj[children];
+    const propObjChildren = propObj['children'];
 
     const openingTag = [componentName, defaultProperties, componentPropsCode].filter(Boolean).join('\n    ');
 
