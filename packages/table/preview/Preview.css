@@ -19,3 +19,14 @@
 .c-list li + li {
     margin-top: rem(4);
 }
+
+/** to test sticky **/
+.preview,
+.preview__stage {
+    overflow-x: visible;
+    overflow-y: visible;
+}
+
+.preview__stage {
+    background: #ffff;
+}

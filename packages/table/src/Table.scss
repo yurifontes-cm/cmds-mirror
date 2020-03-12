@@ -13,8 +13,55 @@ $cmds-td-height: 80;
     width: 100%;
 }
 
+/**
+ * Sticky
+ */
+
+
+
+$stickycellbaseheight: 76;
+$stickycellbasecompactheight: 66;
+
+$stickycellfontHeight: 20;
+
+$stickycellheight: ($stickycellbaseheight - $stickycellfontHeight);
+$stickycellcompactheight: ($stickycellbasecompactheight - $stickycellfontHeight);
+
+$stickycellcompactOffset: $stickycellbasecompactheight / 2;
+$stickycellOffset: $stickycellheight / 2;
+
 .cmds-table.cmds-table--is-sticky .cmds-th {
-    
+    position: sticky;
+    height: calc($stickycellheight * 1px); // we actually want this to be 3/4 of this
+    top: calc($stickycellOffset * 1px);
+    z-index: $cmds-g-layer-5;
+}
+
+.cmds-table.cmds-table--is-sticky .cmds-th__inner {
+    background: #fff;
+    border-bottom: 1px solid $cmds-g-color-grey-300;
+    position: relative;
+    height: 100%;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        background: $cmds-g-color-white;
+        width: 100%;
+        z-index: -1;
+        margin-top: calc(($stickycellbaseheight / 2) * -1px);
+        height: 100%;
+    }
+}
+
+.cmds-table--is-sticky .cmds-th.cmds-th:not(:first-child):not(.cmds-th--cellspacing-none) {
+    padding-left: 0;
+}
+
+.cmds-table.cmds-table--density-compact.cmds-table--is-sticky .cmds-th {
+    top: calc($stickycellcompactOffset * 1px);
+    height: calc($stickycellcompactheight * 1px);
 }
 
 .cmds-table tr > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner) {
