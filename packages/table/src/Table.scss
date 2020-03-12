@@ -32,7 +32,7 @@ $stickycellOffset: $stickycellheight / 2;
 
 .cmds-table.cmds-table--is-sticky .cmds-th {
     position: sticky;
-    height: calc($stickycellheight * 1px); // we actually want this to be 3/4 of this
+    height: calc($stickycellheight * 1px);
     top: calc($stickycellOffset * 1px);
     z-index: $cmds-g-layer-5;
 }
