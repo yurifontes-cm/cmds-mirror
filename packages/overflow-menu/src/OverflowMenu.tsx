@@ -87,6 +87,7 @@ interface Props {
     offsetHorizontal?: number;
     offsetVertical?: number;
     position: Position;
+    qaOverride?: string;
 }
 
 type State = {
@@ -131,6 +132,10 @@ class OverflowMenu extends PureComponent<Props, State> {
             'top-left',
             'top-right',
         ]),
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     constructor(props: Props) {
@@ -342,7 +347,7 @@ class OverflowMenu extends PureComponent<Props, State> {
     }
 
     render() {
-        const {children, id, isActive: propActive, offsetHorizontal, offsetVertical, position} = this.props;
+        const {children, id, isActive: propActive, offsetHorizontal, offsetVertical, position, qaOverride} = this.props;
         const {collisions} = this.state;
         const isActive = propActive || this.state.isActive;
         const prependedId = prependId(id);
@@ -353,7 +358,8 @@ class OverflowMenu extends PureComponent<Props, State> {
             {
                 'cmds-overflow-menu': true,
                 [`cmds-overflow-menu--${position}`]: position,
-                [`qa-overflow-menu qa-${prependedId}`]: true,
+                [`qa-overflow-menu qa-${prependedId}`]: id && !qaOverride,
+                [`qa-${qaOverride}`]: qaOverride,
             }
         );
 

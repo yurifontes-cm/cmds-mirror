@@ -10,6 +10,7 @@ interface Props {
     children: React.ReactNode | React.ReactNode[];
     hasBorderBottom?: boolean;
     id: string;
+    qaOverride?: string;
 }
 
 class Table extends PureComponent<Props> {
@@ -53,6 +54,7 @@ class Table extends PureComponent<Props> {
             density,
             hasBorderBottom,
             id,
+            qaOverride,
         } = this.props;
 
         const classList = classNames(
@@ -62,7 +64,8 @@ class Table extends PureComponent<Props> {
                 [`cmds-table--${appearance}`]: appearance,
                 [`cmds-table--cellspacing-${cellSpacing}`]: cellSpacing,
                 [`cmds-table--has-border-bottom`]: hasBorderBottom,
-                [`qa-table-${id}`]: true,
+                [`qa-table-${id}`]: id && !qaOverride,
+                [`qa-${qaOverride}`]: qaOverride,
             }
         );
 

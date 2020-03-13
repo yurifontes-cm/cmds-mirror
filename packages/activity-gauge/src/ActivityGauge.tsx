@@ -55,6 +55,7 @@ export interface Props {
     statusBadgeValue?: number;
     value: number;
     valuePercentage: number;
+    qaOverride?: string;
 }
 
 class ActivityGauge extends PureComponent<Props, {}> {
@@ -100,6 +101,10 @@ class ActivityGauge extends PureComponent<Props, {}> {
          * component will render in its empty state.
          */
         valuePercentage: PropTypes.number,
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     render() {
@@ -114,6 +119,7 @@ class ActivityGauge extends PureComponent<Props, {}> {
             id,
             value,
             valuePercentage,
+            qaOverride,
         } = this.props;
 
         const renderTooltipInfo = Boolean(valuePercentage && value && comparisonPercentage && comparisonValue && periodOfTime);
@@ -178,8 +184,13 @@ class ActivityGauge extends PureComponent<Props, {}> {
             </svg>
         );
 
+        const classList = classNames({
+            'cmds-activity-gauge': true,
+            [`qa-${qaOverride}`]: qaOverride,
+        })
+
         return (
-            <div className="cmds-activity-gauge">
+            <div className={classList}>
                 <h3 className="cmds-activity-gauge__heading">
                     <span className="cmds-g-visuallyhidden">Metrics for: </span>
                     {heading}

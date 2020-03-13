@@ -18,6 +18,7 @@ export interface Props {
     target?: string;
     /** HTML button type */
     type?: string;
+    qaOverride?: string;
 }
 
 /**
@@ -51,6 +52,10 @@ class Button extends PureComponent<Props, {}> {
         size: PropTypes.oneOf(['small', 'large', 'full']),
         /** Add target attribute to a link within the button component, if a href prop is provided. */
         target: PropTypes.string,
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     static defaultProps = {
@@ -74,6 +79,7 @@ class Button extends PureComponent<Props, {}> {
             size,
             target,
             type,
+            qaOverride,
             ...props
         } = this.props;
 
@@ -89,7 +95,8 @@ class Button extends PureComponent<Props, {}> {
                 'is-loading': isLoading,
                 'cmds-button--none': isIconOnly,
                 'cmds-button--icon-only': isIconOnly,
-                [`qa-button-${id}`]: id,
+                [`qa-button-${id}`]: id && !qaOverride,
+                [`qa-${qaOverride}`]: qaOverride,
             }
         );
 

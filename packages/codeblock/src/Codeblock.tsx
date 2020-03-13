@@ -12,6 +12,7 @@ interface CodeblockProps {
     id?: string;
     language?: 'html' | 'css' | 'js' | 'none';
     suffixText?: string;
+    qaOverride?: string;
 }
 
 interface CodeblockState {
@@ -79,6 +80,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             id,
             language = 'js',
             suffixText,
+            qaOverride,
         } = this.props;
 
         const {isSelected} = this.state;
@@ -93,7 +95,8 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             <div
                 className={classNames({
                     'cmds-codeblock': true,
-                    [`qa-codeblock qa-codeblock-${id}`]: true,
+                    [`qa-codeblock qa-codeblock-${id}`]: id && !qaOverride,
+                    [`qa-${qaOverride}`]: qaOverride,
                     'cmds-codeblock--no-syntax': !hasLanguageSet,
                 })}
             >
@@ -107,7 +110,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
                     <button
                         className={classNames({
                             'cmds-codeblock-button': true,
-                            [`qa-codeblock-button qa-codeblock-button-${id}`]: true,
+                            [`qa-codeblock-button qa-codeblock-button-${id}`]: id && !qaOverride,
                         })}
                         onClick={this.copyCode}
                         ref={this.copyCodeButton}

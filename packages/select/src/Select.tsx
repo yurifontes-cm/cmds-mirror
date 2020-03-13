@@ -22,6 +22,7 @@ interface Props {
     showRequiredStar?: boolean;
     value?: string;
     children: React.ReactNode | React.ReactNode[];
+    qaOverride?: string;
 }
 
 class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
@@ -74,6 +75,10 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
          * Shows a required star next to the label
          */
         showRequiredStar: PropTypes.bool,
+        /**
+         * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
+         */
+        qaOverride: PropTypes.string,
     };
 
     static defaultProps = {
@@ -101,6 +106,7 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
             disabled,
             required,
             showRequiredStar,
+            qaOverride,
             ...props
         } = this.props;
 
@@ -127,7 +133,8 @@ class Select extends PureComponent<Props & React.HTMLProps<HTMLSelectElement>> {
                                 aria-invalid={isInvalid && true}
                                 className={classNames({
                                     'cmds-select__control': true,
-                                    [`qa-select-${id}`]: true,
+                                    [`qa-select-${id}`]: id && !qaOverride,
+                                    [`qa-${qaOverride}`]: qaOverride,
                                     'is-invalid': isInvalid,
                                 })}
                                 disabled={disabled}

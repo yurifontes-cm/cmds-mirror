@@ -1,3 +1,6 @@
+#### 9.3.0 (10 Mar 2020)
+* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+
 #### 9.2.2 (12 Feb 2020)
 * Fix: Apply underline to appearances `link` and `link-secondary` to emulate the same behaviour as anchor links.
 
