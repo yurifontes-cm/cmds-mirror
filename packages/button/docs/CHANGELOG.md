@@ -1,4 +1,5 @@
-#### 9.3.0 (10 Mar 2020)
+#### 9.3.0 (13 Mar 2020)
+* Add: `disabled` prop to replace `isDisabled` when deprecated in future major version.
 * Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 9.2.2 (12 Feb 2020)

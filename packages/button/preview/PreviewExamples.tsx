@@ -68,7 +68,8 @@ const none = () => (
 );
 const secondary = () => <Button id="secondary" appearance="secondary">Hello Button1</Button>;
 const danger = () => <Button id="danger" appearance="danger">Hello Button</Button>;
-const disabled = () => <Button id="disabled" isDisabled={true}>Hello Button</Button>;
+const isDisabled = () => <Button id="disabled" isDisabled={true}>Hello Button</Button>;
+const disabled = () => <Button id="disabled" disabled={true}>I am disabled</Button>;
 const isLoading = () => (
     <Button id="isLoading" appearance="primary" isLoading={true}>
         Hello Button
@@ -201,7 +202,11 @@ const examples = [
         component: none,
     },
     {
-        name: 'Disabled',
+        name: 'Disabled – 9.2.2 and earlier',
+        component: isDisabled
+    },
+    {
+        name: 'Disabled – 9.3.0 and later',
         component: disabled
     },
     {
