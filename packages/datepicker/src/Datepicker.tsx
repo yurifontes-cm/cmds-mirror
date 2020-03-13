@@ -301,7 +301,7 @@ const Datepicker = ({
             }
 
             const jsDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
-
+            console.log('!!');
             // check if date out of range
             if (disableDates) {
                 const {past, future} = disableDates;
@@ -463,9 +463,8 @@ const Datepicker = ({
             setIsError(false);
             closeCal(true);
         } else {
-            // Leave this link below as it may need later.
-            // Return the callbank when the date is constructed in the format of `yyy-mm-dd`
-            // onSelectDate({day, month, year}, true, inputChange)();
+            // Return the callbank when the date is constructed in the format of `yyyy-mm-dd`
+            onSelectDate({day, month, year}, true, inputChange)();
         }
     };
 

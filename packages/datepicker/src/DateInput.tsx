@@ -208,7 +208,7 @@ export const DateInput = ({
     // Update the error message
     useEffect(() => {
         setErrorMessage(validateErrorMessage);
-    }, [validateErrorMessage]);
+    });
 
     useEffect(() => {
         // safe guard when keypressdown on date (button)

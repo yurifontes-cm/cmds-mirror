@@ -26,7 +26,7 @@ interface Props {
     heading?: string;
     height?: number;
     id?: string;
-    isContentCenter?: boolean,
+    isContentCenter?: boolean;
     isFocusLockDisabled?: boolean;
     onClose: () => void;
     onOpen: () => void;
