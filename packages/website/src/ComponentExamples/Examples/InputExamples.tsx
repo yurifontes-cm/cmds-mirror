@@ -53,10 +53,14 @@ const InputExamplePreview = ({componentProps}: ComponentProps) => {
     );
 };
 
+interface InputStateProps {
+    hasLabel?: boolean;
+}
+
 const InputExamples = () => {
     const [stateProps, onSetStateProps] = useState({});
 
-    const {hasLabel} = stateProps;
+    const {hasLabel} = stateProps as InputStateProps;
 
     const bridgingStateProps = {
         ...stateProps,
@@ -93,7 +97,6 @@ const InputExamples = () => {
                     description: 'Supplying all given names is optional',
                 },
             },
-            // this does nothing
             hideLabel: {
                 true: {
                     hideLabel: true,

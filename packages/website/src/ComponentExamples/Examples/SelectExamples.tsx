@@ -1,7 +1,8 @@
 import React, {useState} from 'react';
 import {InteractiveExample} from '../Content/InteractiveExample';
-import {Select} from '@cmds/select';
+import {generateCodeSample} from './exampleHelpers';
 
+import {Select} from '@cmds/select';
 import {Button} from '@cmds/button';
 
 interface ComponentProps {
@@ -15,9 +16,7 @@ const SelectExamplePreview = ({componentProps}: ComponentProps) => {
         connectRight,
         hasPlaceholder,
         hasLabel,
-        hasOptionGroups,
-        hasPreSelectedOption,
-        hasDisabledOptions,
+        menuOption,
         placeholderText,
         required
     } = componentProps;
@@ -36,52 +35,177 @@ const SelectExamplePreview = ({componentProps}: ComponentProps) => {
                 )
             }
         >
-            {hasOptionGroups ? (
-                <React.Fragment>
-                    <optgroup label="Hot beverages">
-                        <option>Green tea</option>
-                        <option>Filter coffee</option>
-                    </optgroup>
-                    <optgroup label="Cold beverages">
-                        <option>Full cream milk</option>
-                        <option>Chocolate milk</option>
-                        <option>Berry fruit juice</option>
-                        <option>Vegetable juice</option>
-                        <option selected={hasPreSelectedOption && true}>Vegan protein shake</option>
-                    </optgroup>
-                    <optgroup label="Soft drinks" disabled={hasDisabledOptions && true}>
-                        <option>Coca Cola</option>
-                        <option>Coke No Sugar</option>
-                        <option>Sprite</option>
-                    </optgroup>
-                    <optgroup label="Other">
-                        <option>Tap water</option>
-                        <option>Sparkling water</option>
-                    </optgroup>
-                </React.Fragment>
-            ) : (
-                <React.Fragment>
-                    <option>Green tea</option>
-                    <option>Filter coffee</option>
-                    <option>Full cream milk</option>
-                    <option>Chocolate milk</option>
-                    <option>Berry fruit juice</option>
-                    <option>Vegetable juice</option>
-                    <option selected={hasPreSelectedOption && true}>Vegan protein shake</option>
-                    <option disabled={hasDisabledOptions && true}>Coca Cola</option>
-                    <option disabled={hasDisabledOptions && true}>Coke No Sugar</option>
-                    <option disabled={hasDisabledOptions && true}>Sprite</option>
-                    <option>Tap water</option>
-                    <option>Sparkling water</option>
-                </React.Fragment>
-            )}
+            <React.Fragment>
+                <option>Green tea</option>
+                <option>Filter coffee</option>
+                <option>Full cream milk</option>
+                <option>Chocolate milk</option>
+                <option>Berry fruit juice</option>
+                <option>Vegetable juice</option>
+                <option selected={menuOption === 'pre-selected' && true}>Vegan protein shake</option>
+                <option disabled={menuOption === 'disabled-options' && true}>Coca Cola</option>
+                <option disabled={menuOption === 'disabled-options' && true}>Coke No Sugar</option>
+                <option disabled={menuOption === 'disabled-options' && true}>Sprite</option>
+                <option>Tap water</option>
+                <option>Sparkling water</option>
+            </React.Fragment>
         </Select>
     );
 }
 
+interface SelectStateProps {
+    hasLabel?: boolean;
+    menuOption?: 'default' | 'pre-selected' | 'disabled-options';
+}
+
 const SelectExamples = () => {
+    const [stateProps, onSetStateProps] = useState({});
+
+    const {hasLabel, menuOption} = stateProps as SelectStateProps;
+
+    const bridgingStateProps = {
+        ...stateProps,
+        hideLabel: !hasLabel,
+        menuOption,
+    };
+
+    const codeSampleConfig = {
+        componentName: `Select`,
+        wrapper: `const [selectedValue, setSelectedValue] = useState('');`,
+        children: `<option>Green tea</option>
+            <option>Filter coffee</option>
+            <option>Full cream milk</option>
+            <option>Chocolate milk</option>
+            <option>Berry fruit juice</option>
+            <option>Vegetable juice</option>
+            <option>Vegan protein shake</option>
+            <option>Coca Cola</option>
+            <option>Coke No Sugar</option>
+            <option>Sprite</option>
+            <option>Tap water</option>
+            <option>Sparkling water</option>`,
+        defaultProperties: `id="select-beverage"
+            onChange={(event) => {setSelectedValue(event.currentTarget.value)}}
+            label="What beverage would you like to order?"`,
+        implicitProperties: {
+            disabled: false,
+            hasPlaceholder: true,
+            hideLabel: false,
+            menuOption,
+            isInvalid: false,
+            required: false,
+        },
+        conditionalProperties: {
+            connectRight: {
+                button: {
+                    connectRight: `<Button>Order</Button>`
+                }
+            },
+            disabled: {
+                true: {
+                    disabled: true,
+                }
+            },
+            menuOption: {
+                ['pre-selected']: {
+                    children: `<option>Green tea</option>
+            <option>Filter coffee</option>
+            <option>Full cream milk</option>
+            <option>Chocolate milk</option>
+            <option>Berry fruit juice</option>
+            <option>Vegetable juice</option>
+            <option selected={true}>Vegan protein shake</option>
+            <option>Coca Cola</option>
+            <option>Coke No Sugar</option>
+            <option>Sprite</option>
+            <option>Tap water</option>
+            <option>Sparkling water</option>`,
+                },
+                ['disabled-options']: {
+                    children: `<option>Green tea</option>
+            <option>Filter coffee</option>
+            <option>Full cream milk</option>
+            <option>Chocolate milk</option>
+            <option>Berry fruit juice</option>
+            <option>Vegetable juice</option>
+            <option>Vegan protein shake</option>
+            <option disabled={true}>Coca Cola</option>
+            <option disabled={true}>Coke No Sugar</option>
+            <option disabled={true}>Sprite</option>
+            <option>Tap water</option>
+            <option>Sparkling water</option>`,
+                }
+            },
+            hasPlaceholder: {
+                true: {
+                    placeholderText: 'Choose a beverage',
+                },
+            },
+            hideLabel: {
+                true: {
+                    hideLabel: true,
+                },
+            },
+            isInvalid: {
+                true: {
+                    isInvalid: true,
+                }
+            },
+            required: {
+                true: {
+                    required: true,
+                }
+            }
+        },
+        properties: {
+            connectRight: {
+                type: 'function',
+                disabledBy: {
+                    connectRight: ['none']
+                },
+            },
+            disabled: {
+                type: 'boolean',
+                disabledBy: {},
+            },
+            menuOption: {
+                type: 'string',
+                disabledBy: {},
+            },
+            hasPlaceholder: {
+                type: 'string',
+                disabledBy: {
+                    hasPlaceholder: [true],
+                },
+            },
+            hideLabel: {
+                type: 'boolean',
+                disabledBy: {
+                    hasLabel: [true],
+                },
+            },
+            isInvalid: {
+                type: 'boolean',
+                disabledBy: {},
+            },
+            errorMessage: {
+                type: 'string',
+                disabledBy: {
+                    isInvalid: [false],
+                },
+            },
+            required: {
+                type: 'boolean',
+                disabledBy: {},
+            }
+        },
+    };
+
+    const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
+
     return (
         <InteractiveExample
+            onPropChange={(change) => onSetStateProps(change)}
             id="select"
             hasDisclaimer={true}
             disclaimerText="* You may need to interact with the component to see this change."
@@ -90,6 +214,7 @@ const SelectExamples = () => {
                     errorMessage: 'Please select an option',
                     label: 'What beverage would you like to order?',
                     placeholderText: 'Choose a beverage',
+                    menuOption: 'default',
                     connectRight: 'none',
                     hasLabel: true,
                     hasPlaceholder: true,
@@ -135,21 +260,21 @@ const SelectExamples = () => {
                     ],
                     'Menu options': [
                         {
-                            type: 'boolean',
-                            propName: 'hasOptionGroups',
-                            value: false,
-                            displayName: 'Option groups *',
+                            type: 'choice',
+                            propName: 'menuOption',
+                            value: 'default',
+                            displayName: 'Default',
                         },
                         {
-                            type: 'boolean',
-                            propName: 'hasPreSelectedOption',
-                            value: false,
+                            type: 'choice',
+                            propName: 'menuOption',
+                            value: 'pre-selected',
                             displayName: 'Pre-selected option *',
                         },
                         {
-                            type: 'boolean',
-                            propName: 'hasDisabledOptions',
-                            value: false,
+                            type: 'choice',
+                            propName: 'menuOption',
+                            value: 'disabled-options',
                             displayName: 'Has disabled options *',
                         },
                     ],
@@ -170,52 +295,7 @@ const SelectExamples = () => {
                 }
             }
             component={(componentProps) => <SelectExamplePreview {...componentProps} />}
-            code={
-`const [selectedValue, setSelectedValue] = useState('');
-
-return (
-    <Select
-        id="select-beverage"
-        label="What beverage would you like to order?"
-        placeholderText="Choose a beverage"
-        onChange={(event) => {setSelectedValue(event.currentTarget.value)}}
-    >
-        <option>Green tea</option>
-        <option>Filter coffee</option>
-        <option>Full cream milk</option>
-        <option>Chocolate milk</option>
-        <option>Berry fruit juice</option>
-        <option>Vegetable juice</option>
-        <option>Vegan protein shake</option>
-        <option>Coca Cola</option>
-        <option>Coke No Sugar</option>
-        <option>Sprite</option>
-        <option>Tap water</option>
-        <option>Sparkling water</option>
-    </Select>
-);
-
-// Select with groups, pre-selected and disabled options
-<Select
-    id="select-version"
-    label="What is your preferred version?"
->
-    <optgroup label="Group 1">
-        <option>Option 1.1</option>
-    </optgroup>
-    <optgroup label="Group 2">
-        <option selected={true}>Option 2.1</option>
-        <option>Option 2.2</option>
-    </optgroup>
-    <optgroup disabled={true}
-        label="Group 3"
-    >
-        <option>Option 3.1</option>
-        <option>Option 3.2</option>
-        <option>Option 3.3</option>
-    </optgroup>
-</Select>`
-            }
+            code={codeSample}
         />
     );
 };

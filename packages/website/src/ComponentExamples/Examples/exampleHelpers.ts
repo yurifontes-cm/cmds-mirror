@@ -157,11 +157,21 @@ export const generateCodeSample = (config, stateProps) => {
 
     const openingTag = [componentName, defaultProperties, componentPropsCode].filter(Boolean).join('\n    ');
 
+    const openingTagWithWrapper = [componentName, defaultProperties, componentPropsCode].filter(Boolean).join('\n            ');
+
     const tagString = children
         ? `<${openingTag}\n>
     ${generateChildrenCode(config, stateProps, propObjChildren || children)}
 </${componentName}>`
-        : `<${openingTag} />`;
+        : `<${openingTag}
+/>`;
+
+    const tagStringWithWrapper = children
+        ? `<${openingTagWithWrapper}\n        >
+            ${generateChildrenCode(config, stateProps, propObjChildren || children)}
+        </${componentName}>`
+        : `<${openingTagWithWrapper}
+            />`
 
     if (!wrapper) {
         return tagString;
@@ -169,7 +179,7 @@ export const generateCodeSample = (config, stateProps) => {
     return `${wrapper}
 
     return (
-        ${tagString}
+        ${tagStringWithWrapper}
     );
 }`;
 };
