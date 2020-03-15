@@ -26,11 +26,12 @@ interface Props {
     heading?: string;
     height?: number;
     id?: string;
-    isContentCenter?: boolean,
+    isContentCenter?: boolean;
     isFocusLockDisabled?: boolean;
     onClose: () => void;
     onOpen: () => void;
     scrollableContent?: boolean;
+    scrollableBodyContent?: boolean;
     size?: 'base' | 'large';
     width?: number;
     qaOverride?: string;
@@ -66,6 +67,8 @@ class Modal extends PureComponent<Props> {
          * Specifies if the content of the Modal should be scrollable.
          */
         scrollableContent: PropTypes.bool,
+        /** Enables `body` content scrollable  */
+        scrollableBodyContent: PropTypes.bool,
         /** Adds the size of the modal. */
         size: PropTypes.oneOf(['base', 'large']),
         /**
@@ -91,10 +94,10 @@ class Modal extends PureComponent<Props> {
     };
 
     componentDidMount() {
-        const {onOpen} = this.props;
+        const {scrollableBodyContent, onOpen} = this.props;
         const body = document.querySelector('body');
 
-        if (body) {
+        if (body && !scrollableBodyContent) {
             body.style.overflow = 'hidden';
         }
 
