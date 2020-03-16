@@ -1,22 +1,23 @@
 import React, {useState, useEffect, Fragment} from 'react';
 import {format, formatISO, parse} from 'date-fns';
 import {Input} from '@cmds/input';
-import {displayDate, DisableDateTypes} from './Datepicker';
+import {displayDate, DisableDateTypes, CallbackTypes, ErrorCodes} from './Datepicker';
 
 interface DateInputProps {
-    onChangeDate: ({year, month, day}: ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
-    validateErrorMessage: string;
-    label: string;
-    hideLabel?: boolean;
-    id: string;
     dateValue: string;
     disableDates?: DisableDateTypes;
+    hideLabel?: boolean;
+    id: string;
     inputFlag: boolean;
     isError: boolean;
-    setIsError: (error: boolean) => void;
-    onFocus: () => void;
-    onBlur: (inputVal: string, event?: string | null) => void;
+    label: string;
+    validateErrorMessage: string;
     closeCal: () => void;
+    onBlur: (inputVal: string, event?: string | null) => void;
+    onChangeDate: ({year, month, day}: ChangeDateTypes, inputChange: boolean, isBlank?: boolean) => void;
+    onDateChange: (dateObj: CallbackTypes) => void;
+    onFocus: () => void;
+    setIsError: (error: boolean) => void;
 }
 
 type ChangeDateTypes = {
@@ -26,22 +27,23 @@ type ChangeDateTypes = {
 };
 
 export const DateInput = ({
-    onChangeDate,
-    label,
-    hideLabel,
     dateValue,
     disableDates,
+    hideLabel,
     id,
-    validateErrorMessage,
-    onFocus,
-    onBlur,
-    closeCal,
     inputFlag,
     isError,
+    label,
+    validateErrorMessage,
+    closeCal,
+    onBlur,
+    onChangeDate,
+    onDateChange,
+    onFocus,
     setIsError,
 }: DateInputProps) => {
     const [inputVal, setInputVal] = useState(dateValue);
-    const [errorMessage, setErrorMessage] = useState('');
+    const [errorMessage, setErrorMessage] = useState(validateErrorMessage);
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
         const {key} = event;
@@ -85,12 +87,12 @@ export const DateInput = ({
 
         const [year, month, day] = inputValue.split(/-|\//g);
 
+        const currentDate = new Date(`${year}-${month}-${day}`);
         const parsed = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
 
         // check disabled dates
         if (disableDates) {
             const {past, future} = disableDates;
-            const currentDate = new Date(`${year}-${month}-${day}`);
 
             // disable future dates
             if (future) {
@@ -100,6 +102,17 @@ export const DateInput = ({
                     setInputVal(inputValue);
                     setErrorMessage(validateErrorMessage);
                     setIsError(true);
+
+                    // return the date with errorCode straitaway
+                    onDateChange({
+                        id,
+                        day,
+                        month,
+                        year,
+                        jsDate: currentDate,
+                        errorCode: ErrorCodes.FutureOutOfDate,
+                    });
+
                     return;
                 }
             }
@@ -112,6 +125,17 @@ export const DateInput = ({
                     setInputVal(inputValue);
                     setErrorMessage(validateErrorMessage);
                     setIsError(true);
+
+                    // return the date with errorCode straitaway
+                    onDateChange({
+                        id,
+                        day,
+                        month,
+                        year,
+                        jsDate: currentDate,
+                        errorCode: ErrorCodes.PastOutOfDate,
+                    });
+
                     return;
                 }
             }
@@ -136,6 +160,16 @@ export const DateInput = ({
             if (inputValue !== '') {
                 setErrorMessage(validateErrorMessage);
                 setIsError(true);
+
+                // return the date with errorCode straitaway
+                onDateChange({
+                    id,
+                    day,
+                    month,
+                    year,
+                    jsDate: currentDate,
+                    errorCode: ErrorCodes.Error,
+                });
             }
         }
 
@@ -170,6 +204,11 @@ export const DateInput = ({
     useEffect(() => {
         if (inputFlag) setInputVal(dateValue);
     }, [dateValue]);
+
+    // Update the error message
+    useEffect(() => {
+        setErrorMessage(validateErrorMessage);
+    });
 
     useEffect(() => {
         // safe guard when keypressdown on date (button)

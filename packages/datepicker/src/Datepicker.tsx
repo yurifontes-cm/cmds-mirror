@@ -10,7 +10,7 @@ import {CalendarTable} from './CalendarTable';
 import {CalendarHeader} from './CalendarHeader';
 import {DateInput} from './DateInput';
 import {CalendarNav} from './CalendarNav';
-import {setDate} from 'date-fns';
+import {setDate, isDate} from 'date-fns';
 
 interface DatepickerProps {
     /** Objects with year, month and day. */
@@ -19,12 +19,14 @@ interface DatepickerProps {
     disableDates?: DisableDateTypes;
     /** Visually hides the label. */
     hideLabel?: boolean;
-    /** Add a blank date by default. It will ignore the date prop. */
-    isDateBlank?: boolean;
-    /** Add a clear icon in the input field. */
-    isClearable?: boolean;
     /** A unique identifier for the component. */
     id: string;
+    /** Add a clear icon in the input field. */
+    isClearable?: boolean;
+    /** Force to enable the error. */
+    isDateError: boolean;
+    /** Add a blank date by default. It will ignore the date prop. */
+    isDateBlank?: boolean;
     /** Provides a label for the component. Hide with `hideLabel`. */
     label: string;
     /** The message when the component gets invalid. */
@@ -56,13 +58,20 @@ export type DisableDateTypes = {
     };
 };
 
-type CallbackTypes = {
+export enum ErrorCodes {
+    None = 'none',
+    Error = 'error',
+    FutureOutOfDate = 'futureOutOfDate',
+    PastOutOfDate = 'pastOutOfDate',
+}
+
+export type CallbackTypes = {
     id: string;
     year: string;
     month: string;
     day: string;
     jsDate: Date;
-    isDateValid: boolean;
+    errorCode: ErrorCodes;
 };
 
 const months = [
@@ -107,7 +116,7 @@ export const displayDate = (date: number) => {
     // safe guard for when `date` is undefined
     if (date === null) {
         return;
-    };
+    }
 
     // eslint-disable-next-line
     return date.toString().padStart(2, '0');
@@ -161,6 +170,7 @@ const getCalDetails = (
 const Datepicker = ({
     date: rawDate,
     isDateBlank,
+    isDateError,
     hideLabel,
     validateErrorMessage,
     label,
@@ -191,7 +201,7 @@ const Datepicker = ({
     // declare states
     // current cal value
     const [isActive, setIsActive] = useState(false);
-    const [isError, setIsError] = useState(false);
+    const [isError, setIsError] = useState(isDateError);
     const [isClearActive, setIsClearActive] = useState(false);
     const [inputFlag, setInputFlag] = useState(false);
     const [curCal, setCurCal] = useState(date);
@@ -200,6 +210,7 @@ const Datepicker = ({
     const [curCalSize, setCurCalSize] = useState({});
     const [cal, setCal] = useState(dateObjectToState(initialCalendar, curCal as any));
     const [dateValue, setDateValue] = useState(isDateBlank ? '' : `${date.year}-${date.month}-${date.day}`);
+    const [errorMessage, setErrorMessage] = useState(validateErrorMessage);
 
     const {calendar, selectedMonth, selectedYear, prevCalendar, nextCalendar} = cal;
 
@@ -232,8 +243,8 @@ const Datepicker = ({
     const closeCal = (alwaysClose?: boolean) => {
         // NOTE: we cannot control the `<Input>` ref so doing this way for now
         if (!isActive && !alwaysClose) {
-            return
-        };
+            return;
+        }
 
         document.querySelector<HTMLDivElement>(`#${id}`)!.focus();
         setShowCal(false);
@@ -293,6 +304,7 @@ const Datepicker = ({
 
         setTimeout(() => {
             const [year, month, day] = inputVal.split('-');
+            let errorCode = ErrorCodes.None;
 
             // Only return the callback when calendar isn't open except if the event is either click or blur from the input field
             if (showCal || isActive) {
@@ -301,7 +313,7 @@ const Datepicker = ({
                 }
             }
 
-            const jsDate = new Date(parseInt(year, 10), parseInt(month, 10) - 1, parseInt(day, 10));
+            const jsDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
 
             // check if date out of range
             if (disableDates) {
@@ -316,17 +328,27 @@ const Datepicker = ({
                     );
 
                     if (jsDate > futureDate) {
-                        return;
-                    };
+                        errorCode = ErrorCodes.FutureOutOfDate;
+
+                        // Keep this line in case we need later when we don't want to return the data if there is any error
+                        // return;
+                    }
                 }
 
                 // disable past dates
                 if (past) {
-                    const pastDate = new Date(parseInt(past.year, 10), parseInt(past.month, 10) - 1, parseInt(past.day, 10));
+                    const pastDate = new Date(
+                        parseInt(past.year, 10),
+                        parseInt(past.month, 10) - 1,
+                        parseInt(past.day, 10)
+                    );
 
                     if (jsDate < pastDate) {
-                        return
-                    };
+                        errorCode = ErrorCodes.PastOutOfDate;
+
+                        // Keep this line in case we need later when we don't want to return the data if there is any error
+                        // return;
+                    }
                 }
             }
 
@@ -342,19 +364,25 @@ const Datepicker = ({
                 setDateValue('');
             }
 
+            // if (isNaN(jsDate as any)) errorCode = ErrorCodes.Error;
+            if (!isNaN(jsDate as any)) errorCode ? ErrorCodes.None : ErrorCodes.Error;
+
             onDateChange({
                 id,
                 day: dayConverted,
                 month: monthConverted,
                 year: yearConverted,
                 jsDate,
-                isDateValid: !isNaN(jsDate as any) || (isBlankDate && true),
+                // isDateValid: !isNaN(jsDate as any) || (isBlankDate && true),
+                errorCode,
             });
 
-            setIsClearActive(false);
-            setInputFlag(false);
-            setIsActive(false);
-            setIsError(false);
+            if (errorCode === 'none') {
+                setIsClearActive(false);
+                setInputFlag(false);
+                setIsActive(false);
+                setIsError(false);
+            }
 
             // For blur event, we need to force to close the calendar
             if (event === 'blur') {
@@ -416,7 +444,8 @@ const Datepicker = ({
             month: displayDate(month + 1)!.toString(),
             year: year.toString(),
             jsDate,
-            isDateValid: !isNaN(jsDate as any) && true,
+            // isDateValid: !isNaN(jsDate as any) && true,
+            errorCode: !isNaN(jsDate as any) ? ErrorCodes.None : ErrorCodes.Error,
         });
 
         // if choosing the date from the cal and when the date is valid, remove the validation error
@@ -450,13 +479,14 @@ const Datepicker = ({
                 month: '00',
                 year: '0',
                 jsDate: new Date(undefined as any), // it will create an Invalid date
-                isDateValid: true,
+                // isDateValid: true,
+                errorCode: ErrorCodes.None,
             });
 
             setIsError(false);
             closeCal(true);
         } else {
-            // Return the callbank when the date is constructed in the format of `yyy-mm-dd`
+            // Return the callbank when the date is constructed in the format of `yyyy-mm-dd`
             onSelectDate({day, month, year}, true, inputChange)();
         }
     };
@@ -562,8 +592,8 @@ const Datepicker = ({
     // requires this when press keys and updated the state, it will do the focus.
     useEffect(() => {
         if (focusFlag) {
-            return
-        };
+            return;
+        }
 
         const focusableElement = document.querySelector<HTMLButtonElement>('.is-selected.cmds-datepicker__day--btn');
 
@@ -602,6 +632,17 @@ const Datepicker = ({
         updateCalHeight(currentCal.current.querySelector<HTMLTableElement>('.cmds-datepicker__calendar-table') as any);
     }, [cal]);
 
+    // Update the error message
+    useEffect(() => {
+        setErrorMessage(validateErrorMessage);
+        setIsError(isDateError);
+    }, [validateErrorMessage]);
+
+    // Update the error flag
+    useEffect(() => {
+        setIsError(isDateError);
+    });
+
     // classNames
     const datepickerClassNames = classNames({
         'cmds-datepicker': true,
@@ -614,10 +655,11 @@ const Datepicker = ({
             <div className={datepickerClassNames}>
                 <div className="cmds-datepicker__input-wrapper">
                     <DateInput
+                        onDateChange={onDateChange}
                         onChangeDate={onChangeDate}
                         onFocus={handleInputFocus}
                         onBlur={handleInputBlur}
-                        validateErrorMessage={validateErrorMessage}
+                        validateErrorMessage={errorMessage}
                         id={id}
                         label={label}
                         hideLabel={hideLabel || false}
