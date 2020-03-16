@@ -1005,9 +1005,9 @@ const scrollableBodyContent = () => (
                         actions={actions}
                         footerText="Note: this is footer text."
                         heading="Are you sure you want to skip?"
+                        isHtmlBodyScrollable={true}
                         onOpen={scrollToTop}
                         onClose={onClose}
-                        scrollableBodyContent={true}
                         width={665}>
                         <p>
                             Completing these actions will help you to get a good start, and get the most out of Campaign
