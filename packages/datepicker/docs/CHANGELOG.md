@@ -1,5 +1,12 @@
-#### 2.2.0 (10 Mar 2020)
-* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+## 2.3.0 (2020-03-16)
+
+### 💅 Enhancement
+
+-   [#991](https://git.campmon.com/CMDS/cmds/issues/991) Providing an errorCode in the returned data so consumers can provide custom error messages. ([@ryany](https://git.campmon.com/ryany))
+
+## 2.2.0 (10 Mar 2020)
+
+-   Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 ## 2.1.6 (2020-03-03)
 
