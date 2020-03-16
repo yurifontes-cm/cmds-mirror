@@ -421,7 +421,9 @@ const IconExample = () => { // your app or wrapper component`,
             },
             size: {
                 type: 'string',
-                disabledBy: {},
+                disabledBy: {
+                    iconName: ['StepsIcon'],
+                },
             },
         },
     };
