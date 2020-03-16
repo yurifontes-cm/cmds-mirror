@@ -136,20 +136,21 @@ export const generateChildrenCode = (config, stateProps, children) => {
     return configChildren[firstChild];
 };
 
-export const getComponentPropsCode = (propObj) =>
+export const getComponentPropsCode = (propObj, wrapper) =>
     Object.keys(propObj)
         .filter((property) => property !== 'children')
         .map((prop) => {
             return propObj[prop];
         })
-        .join('\n    ');
+        .join(wrapper ? '\n            ' : '\n    ');
 
 export const generateCodeSample = (config, stateProps) => {
     const propObj = createPropertyObject(config, stateProps);
 
-    const componentPropsCode = getComponentPropsCode(propObj);
-
     const {componentName, defaultProperties, wrapper} = config;
+
+    const componentPropsCode = getComponentPropsCode(propObj, wrapper);
+    const componentPropsCodeForWrapper = getComponentPropsCode(propObj, wrapper);
 
     const {children} = config;
 
@@ -171,7 +172,7 @@ export const generateCodeSample = (config, stateProps) => {
             ${generateChildrenCode(config, stateProps, propObjChildren || children)}
         </${componentName}>`
         : `<${openingTagWithWrapper}
-            />`
+        />`
 
     if (!wrapper) {
         return tagString;

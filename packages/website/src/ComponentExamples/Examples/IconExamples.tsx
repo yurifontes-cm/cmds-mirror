@@ -1,5 +1,6 @@
-import React, {PureComponent} from 'react';
+import React, {useState, PureComponent} from 'react';
 import {InteractiveExample} from '../Content/InteractiveExample';
+import {generateCodeSample} from './exampleHelpers';
 import {Codeblock} from '@cmds/codeblock';
 import {Button} from '@cmds/button';
 import {Spacing} from '@cmds/spacing';
@@ -377,209 +378,229 @@ const IconExamplePreview = ({componentProps}: ComponentProps) => {
     );
 }
 
-const IconExamples = () => (
-    <React.Fragment>
-        <InteractiveExample
-            id="icon"
-            defaultProps={
-                {
-                    size: 'base',
-                    iconName: 'InfoIcon',
-                    isActive: true,
-                }
-            }
-            attributesData={
-                {
-                    'Icon': [
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'CaretIcon',
-                            displayName: 'CaretIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'CloseIcon',
-                            displayName: 'CloseIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'DownloadIcon',
-                            displayName: 'DownloadIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'OverflowIcon',
-                            displayName: 'OverflowIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'SearchIcon',
-                            displayName: 'SearchIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'StarIcon',
-                            displayName: 'StarIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'ArrowDownIcon',
-                            displayName: 'ArrowDownIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'HorizontalArrowIcon',
-                            displayName: 'HorizontalArrowIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'CheckIcon',
-                            displayName: 'CheckIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'CautionIcon',
-                            displayName: 'CautionIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'CloseCircleIcon',
-                            displayName: 'CloseCircleIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'InfoIcon',
-                            displayName: 'InfoIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'TickIcon',
-                            displayName: 'TickIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'ListIcon',
-                            displayName: 'ListIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'ThumbnailIcon',
-                            displayName: 'ThumbnailIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'AddIcon',
-                            displayName: 'AddIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'ResetIcon',
-                            displayName: 'ResetIcon',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'iconName',
-                            value: 'RemoveIcon',
-                            displayName: 'RemoveIcon',
-                        },
-                    ],
-                    'Size': [
-                        {
-                            type: 'select',
-                            propName: 'size',
-                            value: 'tiny',
-                            displayName: 'Tiny',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'size',
-                            value: 'small',
-                            displayName: 'Small',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'size',
-                            value: 'base',
-                            displayName: 'Base ',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'size',
-                            value: 'medium',
-                            displayName: 'Medium',
-                        },
-                        {
-                            type: 'select',
-                            propName: 'size',
-                            value: 'x-large',
-                            displayName: 'X-Large',
-                        },
-                    ],
-                }
-            }
-            component={(componentProps) => <IconExamplePreview {...componentProps} />}
-            code={`import React from 'react';
-import {
-    AddIcon,
-    ArrowRightIcon,
-    ArrowDownIcon,
-    CaretIcon,
-    CautionIcon,
-    CheckIcon,
-    CloseCircleIcon,
-    CloseIcon,
-    DownloadIcon,
-    InfoIcon,
-    ListIcon,
-    OverflowIcon,
-    RemoveIcon,
-    SearchIcon,
-    StarIcon,
-    StepsIcon,
-    TickIcon,
-    ThumbnailIcon
-} from '@cmds/icon';
+interface IconStateProps {
+    iconName: string;
+}
 
-<AddIcon size="32" />
-<ArrowDownIcon size="32" />
-<ArrowRightIcon size="32" />
-<CaretIcon size="32" />
-<CautionIcon size="32" />
-<CheckIcon size="32" />
-<CloseCircleIcon size="32" />
-<CloseIcon size="32" />
-<DownloadIcon size="32" />
-<InfoIcon size="32" />
-<ListIcon size="32" />
-<OverflowIcon size="32" />
-<RemoveIcon size="32" />
-<SearchIcon size="32" />
-<StarIcon size="32" />
-<StepsIcon step={2} status={true} />
-<TickIcon isActive={true} size="32" />
-<ThumbnailIcon size="32" />`}
+const IconExamples = () => {
+    const [stateProps, onSetStateProps] = useState({});
+
+    const {iconName} = stateProps as IconStateProps;
+
+    const bridgingStateProps = {
+        ...stateProps,
+        iconName,
+    };
+
+    const codeSampleConfig = {
+        componentName: iconName,
+        wrapper: `import {` + iconName + `} from '@cmds/icon';
+
+const IconExample = () => { // your app or wrapper component`,
+        implicitProperties: {
+            iconName,
+        },
+        conditionalProperties: {
+            iconName: {
+                ['StarIcon']: {
+                    isActive: true
+                },
+                ['TickIcon']: {
+                    isActive: true
+                },
+                ['StepsIcon']: {
+                    step: 2,
+                    status: 'active',
+                }
+            }
+        },
+        properties: {
+            iconName: {
+                type: 'string',
+                disabledBy: {},
+            },
+            size: {
+                type: 'string',
+                disabledBy: {},
+            },
+        },
+    };
+
+    const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
+
+    return (
+        <React.Fragment>
+            <InteractiveExample
+                onPropChange={(change) => onSetStateProps(change)}
+                id="icon"
+                defaultProps={
+                    {
+                        size: 'base',
+                        iconName: 'InfoIcon',
+                        isActive: true,
+                        step: 2,
+                    }
+                }
+                attributesData={
+                    {
+                        'Icon': [
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'CaretIcon',
+                                displayName: 'CaretIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'CloseIcon',
+                                displayName: 'CloseIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'DownloadIcon',
+                                displayName: 'DownloadIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'OverflowIcon',
+                                displayName: 'OverflowIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'SearchIcon',
+                                displayName: 'SearchIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'StarIcon',
+                                displayName: 'StarIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'ArrowDownIcon',
+                                displayName: 'ArrowDownIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'HorizontalArrowIcon',
+                                displayName: 'HorizontalArrowIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'CheckIcon',
+                                displayName: 'CheckIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'CautionIcon',
+                                displayName: 'CautionIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'CloseCircleIcon',
+                                displayName: 'CloseCircleIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'InfoIcon',
+                                displayName: 'InfoIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'TickIcon',
+                                displayName: 'TickIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'ListIcon',
+                                displayName: 'ListIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'ThumbnailIcon',
+                                displayName: 'ThumbnailIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'AddIcon',
+                                displayName: 'AddIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'ResetIcon',
+                                displayName: 'ResetIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'RemoveIcon',
+                                displayName: 'RemoveIcon',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'iconName',
+                                value: 'StepsIcon',
+                                displayName: 'StepsIcon',
+                            },
+                        ],
+                        'Size': [
+                            {
+                                type: 'select',
+                                propName: 'size',
+                                value: 'tiny',
+                                displayName: 'Tiny',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'size',
+                                value: 'small',
+                                displayName: 'Small',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'size',
+                                value: 'base',
+                                displayName: 'Base ',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'size',
+                                value: 'medium',
+                                displayName: 'Medium',
+                            },
+                            {
+                                type: 'select',
+                                propName: 'size',
+                                value: 'x-large',
+                                displayName: 'X-Large',
+                            },
+                        ],
+                    }
+                }
+                component={(componentProps) => <IconExamplePreview {...componentProps} />}
+                code={codeSample}
         />
-            <IconVarieties />
-            <TickIconDoc />
-            <StepsIconDoc />
-    </React.Fragment>
-);
+                <IconVarieties />
+                <TickIconDoc />
+                <StepsIconDoc />
+        </React.Fragment>
+    );
+}
 
 export {IconExamples};
