@@ -1,16 +1,25 @@
+#### 13.3.0 (16 Mar 2020)
+
+-   Add: `isHtmlBodyScrollable` prop, this prop enables the body content scrollable.
+
 #### 13.2.0 (10 Mar 2020)
+
 – Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
-- Fix: Make ID unique for multiple action buttons.
+
+-   Fix: Make ID unique for multiple action buttons.
 
 #### 13.1.0 (13 Jan 2020)
-- Add: ability to override autofocus lock with the `autoFocusLock` property
+
+-   Add: ability to override autofocus lock with the `autoFocusLock` property
 
 #### 13.0.1 (20 Dec 2019)
-- Fix: make sure button generates unique ids inside of `actions`
+
+-   Fix: make sure button generates unique ids inside of `actions`
 
 #### 13.0.0 (13 Dec 2019)
-- Change: Make `actions` optional.
-- Fix: Don’t render empty footer when no `actions` are present.
+
+-   Change: Make `actions` optional.
+-   Fix: Don’t render empty footer when no `actions` are present.
 
 #### 12.4.4 (09 Dec 2019)
 
