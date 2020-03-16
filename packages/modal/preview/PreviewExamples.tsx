@@ -972,6 +972,461 @@ const scrollableContent = () => (
     </ModalContainer>
 );
 
+const scrollableBodyContent = () => (
+    <ModalContainer>
+        {({actions, isActive, scrollToTop, onClose}) => (
+            <div>
+                <div>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                </div>
+                <Button onClick={onClose}>Open modal dialog</Button>
+                {isActive && (
+                    <Modal
+                        id="scrollablebodyconent"
+                        actions={actions}
+                        footerText="Note: this is footer text."
+                        heading="Are you sure you want to skip?"
+                        isHtmlBodyScrollable={true}
+                        onOpen={scrollToTop}
+                        onClose={onClose}
+                        width={665}>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                    </Modal>
+                )}
+                <div>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                    <p>
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Est, sint fugit. Illum et laudantium
+                        possimus, quisquam explicabo totam magnam ullam praesentium animi esse tempora! Quia hic a
+                        consequuntur asperiores quam?
+                    </p>
+                </div>
+            </div>
+        )}
+    </ModalContainer>
+);
+
 const overflowingContent = () => (
     <ModalContainer>
         {({actions, isActive, onClose}) => (
@@ -1116,7 +1571,7 @@ const largeScrollableContentNoHeading = () => (
                         size="large"
                         closeButton={false}
                         scrollableContent={true}>
-                            <p>String</p>
+                        <p>String</p>
                         <p>
                             Completing these actions will help you to get a good start, and get the most out of Campaign
                             Monitor.
@@ -1274,38 +1729,37 @@ const largeScrollableContentNoHeading = () => (
 );
 
 const AutoFocusOff = () => {
-
     const [isModalActive, setModalActive] = useState(false);
 
     return (
         <div>
             <Button
-                id="wat" onClick={() => {
-                setModalActive(!isModalActive);
-            }}>Launch</Button>
-            {isModalActive
-                ? <Modal
+                id="wat"
+                onClick={() => {
+                    setModalActive(!isModalActive);
+                }}>
+                Launch
+            </Button>
+            {isModalActive ? (
+                <Modal
                     scrollableContent={false}
-
                     autoFocusLock={false}
-                    id="focus" heading="Options unavailable" onClose={() => {
-                    setModalActive(!isModalActive)
-                }} width={665}>
-                <p>The options you were looking for are unavailable.</p>
-            </Modal> : null
-            }
+                    id="focus"
+                    heading="Options unavailable"
+                    onClose={() => {
+                        setModalActive(!isModalActive);
+                    }}
+                    width={665}>
+                    <p>The options you were looking for are unavailable.</p>
+                </Modal>
+            ) : null}
         </div>
-    )
-}
+    );
+};
 
 const ModalDemoExample = () => {
-    return (
-        <ModalDemo>
-            Contents
-        </ModalDemo>
-    )
-}
-
+    return <ModalDemo>Contents</ModalDemo>;
+};
 
 const examples = [
     {
@@ -1343,6 +1797,10 @@ const examples = [
     {
         name: 'Scrollable content',
         component: scrollableContent,
+    },
+    {
+        name: 'Scrollable body content',
+        component: scrollableBodyContent,
     },
     {
         name: 'Overflowing content',

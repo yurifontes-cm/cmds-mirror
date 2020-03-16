@@ -26,8 +26,9 @@ interface Props {
     heading?: string;
     height?: number;
     id?: string;
-    isContentCenter?: boolean,
+    isContentCenter?: boolean;
     isFocusLockDisabled?: boolean;
+    isHtmlBodyScrollable?: boolean;
     onClose: () => void;
     onOpen: () => void;
     scrollableContent?: boolean;
@@ -58,6 +59,8 @@ class Modal extends PureComponent<Props> {
         id: PropTypes.string,
         /** Align the content center both vertically and horizontally. */
         isContentCenter: PropTypes.bool,
+        /** Enables `body` content scrollable  */
+        isHtmlBodyScrollable: PropTypes.bool,
         /** A hook to fire when the close button is clicked. To be set in the parent component. */
         onClose: PropTypes.func.isRequired,
         /** Triggers when the modal is open */
@@ -91,10 +94,10 @@ class Modal extends PureComponent<Props> {
     };
 
     componentDidMount() {
-        const {onOpen} = this.props;
+        const {isHtmlBodyScrollable, onOpen} = this.props;
         const body = document.querySelector('body');
 
-        if (body) {
+        if (body && !isHtmlBodyScrollable) {
             body.style.overflow = 'hidden';
         }
 
