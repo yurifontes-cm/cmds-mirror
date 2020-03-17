@@ -110,3 +110,33 @@ $cmds-button-transition: 0.1s;
         transform: $cmds-button-transform-pressed;
     }
 }
+
+/**
+ * Modifier for when button is always visible.
+ *
+ * 1. Always wrap the code if isButtonVisible={true}, so the contents of the component don’t scroll but leave the button static.
+ */
+
+.cmds-codeblock.cmds-codeblock--is-button-visible {
+    .cmds-codeblock-button-wrapper {
+        float: right;
+        height: rem($cmds-g-space-medium);
+        margin-top: rem(-11);
+    }
+
+    .cmds-codeblock-button {
+        margin-left: rem($cmds-g-space-medium);
+        opacity: 1;
+        position: relative;
+        right: 0;
+        top: 0;
+    }
+
+    .cmds-codeblock__inner {
+        overflow: hidden;
+    }
+
+    .cmds-codeblock__code {
+        white-space: pre-wrap; // [1]
+    }
+}
