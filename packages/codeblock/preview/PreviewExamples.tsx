@@ -237,6 +237,25 @@ const CodeblockSuffixText = () => (
     </Codeblock>
 );
 
+const CodeblockButtonAlwaysVisible = () => (
+    <React.Fragment>
+        <Codeblock language="js" id="js-example" isButtonVisible={true}>
+            {exampleJs}
+        </Codeblock>
+        <Codeblock language="none" id="none-example" isButtonVisible={true}>
+            {exampleNone}
+        </Codeblock>
+        <Codeblock language="none" id="one-line-example" isButtonVisible={true}>
+            {exampleOneLine}
+        </Codeblock>
+        <Codeblock language="none" id="appended-text" suffixText=".ripcurl.com.au" isButtonVisible={true}>
+            {exampleOneLine}
+        </Codeblock>
+        <Codeblock language="css" id="css-example" isButtonVisible={true}>
+            {exampleCss}
+        </Codeblock>
+    </React.Fragment>
+);
 const examples = [
     {
         name: 'Default',
@@ -277,6 +296,11 @@ const examples = [
         name: 'Appended text',
         category: 'Codeblock',
         component: CodeblockSuffixText
+    },
+    {
+        name: 'Button always visible',
+        category: 'Codeblock Button',
+        component: CodeblockButtonAlwaysVisible
     },
 ];
 

@@ -1,3 +1,6 @@
+#### 0.6.0 (17 Mar 2020)
+* Add: `isButtonVisible` prop to make “Copy” button visible at all times.
+
 #### 0.5.0 (10 Mar 2020)
 * Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 

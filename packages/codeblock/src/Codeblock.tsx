@@ -13,6 +13,7 @@ interface CodeblockProps {
     language?: 'html' | 'css' | 'js' | 'none';
     suffixText?: string;
     qaOverride?: string;
+    isButtonVisible?: boolean;
 }
 
 interface CodeblockState {
@@ -45,6 +46,10 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
          * Suffix text to appear immediately after the text to be copied. Applicable only when `language` is set to `none`.
          */
         suffixText: PropTypes.string,
+        /**
+         * Signals if the component’s “Copy” button is always visible. By default is only visible on hover.
+         */
+        isButtonVisible: PropTypes.bool,
     }
 
     constructor(props: any) {
@@ -81,6 +86,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             language = 'js',
             suffixText,
             qaOverride,
+            isButtonVisible,
         } = this.props;
 
         const {isSelected} = this.state;
@@ -95,6 +101,7 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             <div
                 className={classNames({
                     'cmds-codeblock': true,
+                    'cmds-codeblock--is-button-visible': isButtonVisible,
                     [`qa-codeblock qa-codeblock-${id}`]: id && !qaOverride,
                     [`qa-${qaOverride}`]: qaOverride,
                     'cmds-codeblock--no-syntax': !hasLanguageSet,
@@ -102,21 +109,36 @@ class Codeblock extends PureComponent<CodeblockProps, CodeblockState> {
             >
                 <pre
                     className={classNames({
-                    'cmds-codeblock__inner': true,
-                    'cmds-g-break-word': true,
-                    [`language-${language}`]: hasLanguageSet,
-                })}
-            >
-                    <button
-                        className={classNames({
-                            'cmds-codeblock-button': true,
-                            [`qa-codeblock-button qa-codeblock-button-${id}`]: id && !qaOverride,
-                        })}
-                        onClick={this.copyCode}
-                        ref={this.copyCodeButton}
-                    >
-                        Copy
-                    </button>
+                        'cmds-codeblock__inner': true,
+                        'cmds-g-break-word': true,
+                        [`language-${language}`]: hasLanguageSet,
+                    })}
+                >
+                    {isButtonVisible ? (
+                        <div className="cmds-codeblock-button-wrapper">
+                            <button
+                                className={classNames({
+                                    'cmds-codeblock-button': true,
+                                    [`qa-codeblock-button qa-codeblock-button-${id}`]: id && !qaOverride,
+                                })}
+                                onClick={this.copyCode}
+                                ref={this.copyCodeButton}
+                            >
+                                Copy
+                            </button>
+                        </div>
+                    ) : (
+                        <button
+                            className={classNames({
+                                'cmds-codeblock-button': true,
+                                [`qa-codeblock-button qa-codeblock-button-${id}`]: id && !qaOverride,
+                            })}
+                            onClick={this.copyCode}
+                            ref={this.copyCodeButton}
+                        >
+                            Copy
+                        </button>
+                    )}
                     {hasLanguageSet ? (
                         <code
                             className={classNames({
