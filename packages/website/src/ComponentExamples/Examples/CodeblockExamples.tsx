@@ -1,5 +1,6 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {InteractiveExample} from '../Content/InteractiveExample';
+import {generateCodeSample} from './exampleHelpers';
 import {Codeblock} from '@cmds/codeblock';
 
 const jsExampleCode = `import {Button} from '../Button';
@@ -86,7 +87,7 @@ interface ComponentProps {
 }
 
 const CodeblockExamplePreview = ({componentProps}: ComponentProps) => {
-    const {language, suffixText} = componentProps;
+    const {language, hasSuffixText, isButtonVisible} = componentProps;
 
     let exampleCode = '';
     switch (language) {
@@ -106,64 +107,143 @@ const CodeblockExamplePreview = ({componentProps}: ComponentProps) => {
 
     return (
         <React.Fragment>
-            <Codeblock {...componentProps} suffixText={suffixText && '.ripcurl.com.au'}>
-                {suffixText ? `cm._domainkey` : exampleCode}
+            <Codeblock {...componentProps}
+                language={hasSuffixText ? 'none' : language}
+                suffixText={hasSuffixText && '.ripcurl.com.au'}
+            >
+                {hasSuffixText ? `cm._domainkey` : exampleCode}
             </Codeblock>
         </React.Fragment>
     );
 }
 
-const CodeblockExamples = () => (
-    <React.Fragment>
-        <InteractiveExample
-            id="codeblock"
-            defaultProps={
-                {
-                    language: 'js',
+interface CodeblockStateProps {
+    hasSuffixText?: boolean;
+}
+
+const CodeblockExamples = () => {
+    const [stateProps, onSetStateProps] = useState({});
+
+    const {hasSuffixText} = stateProps as CodeblockStateProps;
+
+    const bridgingStateProps = {
+        ...stateProps,
+        suffixText: hasSuffixText,
+    }
+
+    const codeSampleConfig = {
+        componentName: `Codeblock`,
+        children: '{`' + jsExampleCode + '`}',
+        implicitProperties: {},
+        conditionalProperties: {
+            language: {
+                javascript: {
+                    children: '{`' + jsExampleCode + '`}',
+                },
+                html: {
+                    children: '{`' + htmlExampleCode + '`}',
+                },
+                css: {
+                    children: '{`' + cssExampleCode + '`}',
+                },
+                none: {
+                    children: '{`' + noneExampleCode + '`}',
+                }
+            },
+            isButtonVisible: {
+                true: {
+                    isButtonVisible: [true]
+                }
+            },
+            suffixText: {
+                true: {
+                    language: 'none',
+                    children: '{`cm._domainkey`}',
+                    suffixText: '.ripcurl.com.au',
                 }
             }
-            attributesData={
-                {
-                    'Language': [
-                        {
-                            type: 'choice',
-                            propName: 'language',
-                            value: 'js',
-                            displayName: 'JavaScript',
-                        },
-                        {
-                            type: 'choice',
-                            propName: 'language',
-                            value: 'html',
-                            displayName: 'HTML',
-                        },
-                        {
-                            type: 'choice',
-                            propName: 'language',
-                            value: 'css',
-                            displayName: 'CSS',
-                        },
-                        {
-                            type: 'choice',
-                            propName: 'language',
-                            value: 'none',
-                            displayName: 'None',
-                        },
-                    ],
-                    'Attributes': [
-                        {
-                            type: 'boolean',
-                            propName: 'suffixText',
-                            value: false,
-                            displayName: 'Appended text (for no language only)',
-                        },
-                    ],
+        },
+        properties: {
+            language: {
+                type: 'string',
+                disabledBy: {},
+            },
+            isButtonVisible: {
+                type: 'boolean',
+                disabledBy: {
+                    isButtonVisible: [false],
+                },
+            },
+            suffixText: {
+                type: 'string',
+                disabledBy: {
+                    hasSuffixText: [false],
                 }
-            }
-            component={(componentProps) => <CodeblockExamplePreview {...componentProps} />}
-            code={sampleCode}
-        />
-    </React.Fragment>
-);
+            },
+        },
+    };
+
+    const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
+
+    return (
+        <React.Fragment>
+            <InteractiveExample
+                onPropChange={(change) => onSetStateProps(change)}
+                id="codeblock"
+                defaultProps={
+                    {
+                        language: 'js',
+                    }
+                }
+                attributesData={
+                    {
+                        'Language': [
+                            {
+                                type: 'choice',
+                                propName: 'language',
+                                value: 'js',
+                                displayName: 'JavaScript',
+                            },
+                            {
+                                type: 'choice',
+                                propName: 'language',
+                                value: 'html',
+                                displayName: 'HTML',
+                            },
+                            {
+                                type: 'choice',
+                                propName: 'language',
+                                value: 'css',
+                                displayName: 'CSS',
+                            },
+                            {
+                                type: 'choice',
+                                propName: 'language',
+                                value: 'none',
+                                displayName: 'None',
+                            },
+                        ],
+                        'Attributes': [
+                            {
+                                type: 'boolean',
+                                propName: 'hasSuffixText',
+                                value: false,
+                                displayName: 'Appended text (for no language only)',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'isButtonVisible',
+                                value: false,
+                                displayName: 'Button always visible',
+                            },
+                        ],
+                    }
+                }
+                component={(componentProps) => <CodeblockExamplePreview {...componentProps} />}
+                code={codeSample}
+            />
+        </React.Fragment>
+    );
+}
 
 export { CodeblockExamples };
