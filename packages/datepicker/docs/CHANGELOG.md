@@ -1,3 +1,10 @@
+## 2.3.0 (2020-03-19)
+
+### 🐛 Bug fix
+
+-   [#1134](https://git.campmon.com/CMDS/cmds/issues/1134) Disables returning data onChange. ([@ryany](https://git.campmon.com/ryany))
+-   [#1134](https://git.campmon.com/CMDS/cmds/issues/1134) Validate the input value less than 9 chars. ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.2.0 (2020-03-16)
 
 ### 💅 Enhancement
