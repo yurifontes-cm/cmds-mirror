@@ -10,7 +10,7 @@ import {CalendarTable} from './CalendarTable';
 import {CalendarHeader} from './CalendarHeader';
 import {DateInput} from './DateInput';
 import {CalendarNav} from './CalendarNav';
-import {setDate, isDate} from 'date-fns';
+import {setDate, isDate, parse} from 'date-fns';
 
 interface DatepickerProps {
     /** Objects with year, month and day. */
@@ -313,7 +313,8 @@ const Datepicker = ({
                 }
             }
 
-            const jsDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+            // const jsDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+            const jsDate = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
 
             // check if date out of range
             if (disableDates) {
@@ -364,8 +365,11 @@ const Datepicker = ({
                 setDateValue('');
             }
 
-            // if (isNaN(jsDate as any)) errorCode = ErrorCodes.Error;
-            if (!isNaN(jsDate as any)) errorCode ? ErrorCodes.None : ErrorCodes.Error;
+            if (isNaN(jsDate as any)) {
+                console.log('!!');
+                // if (errorCode === ErrorCodes.None) errorCode = ErrorCodes.Error;
+                errorCode = ErrorCodes.Error;
+            }
 
             onDateChange({
                 id,
@@ -486,8 +490,9 @@ const Datepicker = ({
             setIsError(false);
             closeCal(true);
         } else {
-            // Return the callbank when the date is constructed in the format of `yyyy-mm-dd`
-            onSelectDate({day, month, year}, true, inputChange)();
+            // NOTE: Keep the line below in case we need in the future
+            // Return the callbank as soon as the date is constructed in the format of `yyyy-mm-dd`
+            // onSelectDate({day, month, year}, true, inputChange)();
         }
     };
 

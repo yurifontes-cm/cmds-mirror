@@ -103,15 +103,16 @@ export const DateInput = ({
                     setErrorMessage(validateErrorMessage);
                     setIsError(true);
 
+                    // Keep this line for future usage
                     // return the date with errorCode straitaway
-                    onDateChange({
-                        id,
-                        day,
-                        month,
-                        year,
-                        jsDate: currentDate,
-                        errorCode: ErrorCodes.FutureOutOfDate,
-                    });
+                    // onDateChange({
+                    //     id,
+                    //     day,
+                    //     month,
+                    //     year,
+                    //     jsDate: currentDate,
+                    //     errorCode: ErrorCodes.FutureOutOfDate,
+                    // });
 
                     return;
                 }
@@ -126,15 +127,16 @@ export const DateInput = ({
                     setErrorMessage(validateErrorMessage);
                     setIsError(true);
 
+                    // Keep this line for future usage
                     // return the date with errorCode straitaway
-                    onDateChange({
-                        id,
-                        day,
-                        month,
-                        year,
-                        jsDate: currentDate,
-                        errorCode: ErrorCodes.PastOutOfDate,
-                    });
+                    // onDateChange({
+                    //     id,
+                    //     day,
+                    //     month,
+                    //     year,
+                    //     jsDate: currentDate,
+                    //     errorCode: ErrorCodes.PastOutOfDate,
+                    // });
 
                     return;
                 }
@@ -161,15 +163,16 @@ export const DateInput = ({
                 setErrorMessage(validateErrorMessage);
                 setIsError(true);
 
+                // Keep this line for future usage
                 // return the date with errorCode straitaway
-                onDateChange({
-                    id,
-                    day,
-                    month,
-                    year,
-                    jsDate: currentDate,
-                    errorCode: ErrorCodes.Error,
-                });
+                // onDateChange({
+                //     id,
+                //     day,
+                //     month,
+                //     year,
+                //     jsDate: currentDate,
+                //     errorCode: ErrorCodes.Error,
+                // });
             }
         }
 
@@ -195,6 +198,7 @@ export const DateInput = ({
             if (inputVal !== '') {
                 setErrorMessage(validateErrorMessage);
                 setIsError(true);
+                onBlur(inputVal);
             } else {
                 onBlur(inputVal);
             }
