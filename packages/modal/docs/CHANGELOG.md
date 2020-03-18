@@ -1,3 +1,6 @@
+#### 14.0.0 (18 Mar 2020)
+* Change: Update component structure so that close button is the last focused element in the component.
+
 #### 13.3.0 (16 Mar 2020)
 
 -   Add: `isHtmlBodyScrollable` prop, this prop enables the body content scrollable.

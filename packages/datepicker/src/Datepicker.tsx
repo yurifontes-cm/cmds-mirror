@@ -10,7 +10,7 @@ import {CalendarTable} from './CalendarTable';
 import {CalendarHeader} from './CalendarHeader';
 import {DateInput} from './DateInput';
 import {CalendarNav} from './CalendarNav';
-import {setDate, isDate} from 'date-fns';
+import {setDate, isDate, parse} from 'date-fns';
 
 interface DatepickerProps {
     /** Objects with year, month and day. */
@@ -313,7 +313,8 @@ const Datepicker = ({
                 }
             }
 
-            const jsDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+            // const jsDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+            const jsDate = parse(`${year}-${month}-${day}`, 'yyyy-MM-dd', new Date());
 
             // check if date out of range
             if (disableDates) {
@@ -364,8 +365,9 @@ const Datepicker = ({
                 setDateValue('');
             }
 
-            // if (isNaN(jsDate as any)) errorCode = ErrorCodes.Error;
-            if (!isNaN(jsDate as any)) errorCode ? ErrorCodes.None : ErrorCodes.Error;
+            if (isNaN(jsDate as any)) {
+                errorCode = ErrorCodes.Error;
+            }
 
             onDateChange({
                 id,
@@ -486,8 +488,10 @@ const Datepicker = ({
             setIsError(false);
             closeCal(true);
         } else {
-            // Return the callbank when the date is constructed in the format of `yyyy-mm-dd`
-            onSelectDate({day, month, year}, true, inputChange)();
+            /**
+             * NOTE: The code for returning the callbank as soon as the date is constructed in the format of `yyyy-mm-dd`
+             * https://git.campmon.com/CMDS/cmds/pull/1137/commits/eee3362362e6d40cd068107ed09791b83efae643#diff-d42412473ca8fb382cd690cd798ca512R493
+             */
         }
     };
 

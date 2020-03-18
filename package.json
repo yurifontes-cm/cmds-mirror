@@ -63,7 +63,7 @@
     "@cmds/lozenge": "^3.1.0",
     "@cmds/menu": "^2.0.3",
     "@cmds/meter": "^0.3.4",
-    "@cmds/modal": "^13.2.0",
+    "@cmds/modal": "^14.0.0",
     "@cmds/overflow-menu": "^4.0.1",
     "@cmds/progress": "^4.1.0",
     "@cmds/radio": "^4.0.1",
