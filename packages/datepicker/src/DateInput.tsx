@@ -104,7 +104,7 @@ export const DateInput = ({
                     setIsError(true);
 
                     /**
-                     * NOTE: The code for `returning the date with errorCode straitaway` can be found below
+                     * NOTE: The code for `returning the date with errorCode straitaway`
                      * https://git.campmon.com/CMDS/cmds/pull/1137/commits/eee3362362e6d40cd068107ed09791b83efae643#diff-be4f2012f6607e9e5b6f9918e8f792ffR106
                      */
 
@@ -122,7 +122,7 @@ export const DateInput = ({
                     setIsError(true);
 
                     /**
-                     * NOTE: The code for `returning the date with errorCode straitaway` can be found below
+                     * NOTE: The code for `returning the date with errorCode straitaway`
                      * https://git.campmon.com/CMDS/cmds/pull/1137/commits/eee3362362e6d40cd068107ed09791b83efae643#diff-be4f2012f6607e9e5b6f9918e8f792ffR130
                      */
 
@@ -152,7 +152,7 @@ export const DateInput = ({
                 setIsError(true);
 
                 /**
-                 * NOTE: The code for `returning the date with errorCode straitaway` can be found below
+                 * NOTE: The code for `returning the date with errorCode straitaway`
                  * https://git.campmon.com/CMDS/cmds/pull/1137/commits/eee3362362e6d40cd068107ed09791b83efae643#diff-be4f2012f6607e9e5b6f9918e8f792ffR166
                  */
             }

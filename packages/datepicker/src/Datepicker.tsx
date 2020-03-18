@@ -488,9 +488,10 @@ const Datepicker = ({
             setIsError(false);
             closeCal(true);
         } else {
-            // NOTE: Keep the line below in case we need in the future
-            // Return the callbank as soon as the date is constructed in the format of `yyyy-mm-dd`
-            // onSelectDate({day, month, year}, true, inputChange)();
+            /**
+             * NOTE: The code for returning the callbank as soon as the date is constructed in the format of `yyyy-mm-dd`
+             * https://git.campmon.com/CMDS/cmds/pull/1137/commits/eee3362362e6d40cd068107ed09791b83efae643#diff-d42412473ca8fb382cd690cd798ca512R493
+             */
         }
     };
 
