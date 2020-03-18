@@ -366,8 +366,6 @@ const Datepicker = ({
             }
 
             if (isNaN(jsDate as any)) {
-                console.log('!!');
-                // if (errorCode === ErrorCodes.None) errorCode = ErrorCodes.Error;
                 errorCode = ErrorCodes.Error;
             }
 
