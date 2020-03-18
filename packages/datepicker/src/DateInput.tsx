@@ -103,16 +103,10 @@ export const DateInput = ({
                     setErrorMessage(validateErrorMessage);
                     setIsError(true);
 
-                    // Keep this line for future usage
-                    // return the date with errorCode straitaway
-                    // onDateChange({
-                    //     id,
-                    //     day,
-                    //     month,
-                    //     year,
-                    //     jsDate: currentDate,
-                    //     errorCode: ErrorCodes.FutureOutOfDate,
-                    // });
+                    /**
+                     * NOTE: The code for `returning the date with errorCode straitaway` can be found below
+                     * https://git.campmon.com/CMDS/cmds/pull/1137/commits/eee3362362e6d40cd068107ed09791b83efae643#diff-be4f2012f6607e9e5b6f9918e8f792ffR106
+                     */
 
                     return;
                 }
@@ -127,16 +121,10 @@ export const DateInput = ({
                     setErrorMessage(validateErrorMessage);
                     setIsError(true);
 
-                    // Keep this line for future usage
-                    // return the date with errorCode straitaway
-                    // onDateChange({
-                    //     id,
-                    //     day,
-                    //     month,
-                    //     year,
-                    //     jsDate: currentDate,
-                    //     errorCode: ErrorCodes.PastOutOfDate,
-                    // });
+                    /**
+                     * NOTE: The code for `returning the date with errorCode straitaway` can be found below
+                     * https://git.campmon.com/CMDS/cmds/pull/1137/commits/eee3362362e6d40cd068107ed09791b83efae643#diff-be4f2012f6607e9e5b6f9918e8f792ffR130
+                     */
 
                     return;
                 }
@@ -163,16 +151,10 @@ export const DateInput = ({
                 setErrorMessage(validateErrorMessage);
                 setIsError(true);
 
-                // Keep this line for future usage
-                // return the date with errorCode straitaway
-                // onDateChange({
-                //     id,
-                //     day,
-                //     month,
-                //     year,
-                //     jsDate: currentDate,
-                //     errorCode: ErrorCodes.Error,
-                // });
+                /**
+                 * NOTE: The code for `returning the date with errorCode straitaway` can be found below
+                 * https://git.campmon.com/CMDS/cmds/pull/1137/commits/eee3362362e6d40cd068107ed09791b83efae643#diff-be4f2012f6607e9e5b6f9918e8f792ffR166
+                 */
             }
         }
 
