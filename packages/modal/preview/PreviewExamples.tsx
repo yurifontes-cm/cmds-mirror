@@ -3,6 +3,8 @@ import {Button} from '@cmds/button';
 import {Modal} from '../src';
 import {Input} from '@cmds/input';
 import {Tooltip} from '@cmds/tooltip';
+import {Spacing} from '@cmds/spacing';
+import {Codeblock} from '@cmds/codeblock';
 import {ModalDemo} from '../src';
 
 type State = {
@@ -1761,6 +1763,39 @@ const ModalDemoExample = () => {
     return <ModalDemo>Contents</ModalDemo>;
 };
 
+const ModalCodeblockExample = () => {
+    const [isModalActive, setModalActive] = useState(false);
+
+    return (
+        <div>
+            <Button
+                id="wat"
+                onClick={() => {
+                    setModalActive(!isModalActive);
+                }}>
+                Share
+            </Button>
+            {isModalActive && (
+                <Modal
+                    id="share-test-results"
+                    heading="Share these test results"
+                    onClose={() => {
+                        setModalActive(!isModalActive)
+                    }}
+                    width={600}
+                >
+                    <Spacing outsideSize="base">
+                        <p>Use this address to share these results with anyone. They'll only see these test results, and won't have any access to your account.</p>
+                    </Spacing>
+                    <Codeblock isButtonVisible={true} language="none">
+                    {`https://g1.deploycreatesend.com/screens/r/53EA7DB738BE17FA`}
+                    </Codeblock>
+                </Modal>
+            )}
+        </div>
+    );
+}
+
 const examples = [
     {
         name: 'Default',
@@ -1829,6 +1864,10 @@ const examples = [
     {
         name: 'Focus lock autoFocus off',
         component: AutoFocusOff,
+    },
+    {
+        name: 'Codeblock with Copy button',
+        component: ModalCodeblockExample,
     },
 ];
 
