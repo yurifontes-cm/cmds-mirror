@@ -194,13 +194,6 @@ class Modal extends PureComponent<Props> {
                         className={modalInnerClassList}
                         role="dialog"
                         style={modalStyle}>
-                        {closeButton && (
-                            <button className="cmds-modal__close" onClick={onClose}>
-                                <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24">
-                                    <path d={closeSVGPath} fill="currentColor" />
-                                </svg>
-                            </button>
-                        )}
 
                         {heading && (
                             <header className="cmds-modal__header">
@@ -238,6 +231,14 @@ class Modal extends PureComponent<Props> {
                         )}
 
                         {footerText && <p className="cmds-modal__footer-text">{footerText}</p>}
+
+                        {closeButton && (
+                            <button className="cmds-modal__close" onClick={onClose}>
+                                <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24">
+                                    <path d={closeSVGPath} fill="currentColor" />
+                                </svg>
+                            </button>
+                        )}
                     </div>
                 </div>
             </FocusLock>
