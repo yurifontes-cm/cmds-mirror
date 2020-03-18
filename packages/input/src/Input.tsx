@@ -211,6 +211,6 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> 
  *
  * `aria-invalid` is used to indicate that the value entered into an input field does not conform to the format expected by the application.
  */
-export const Input = forwardRef((props: Props, ref:any) => {
+export const Input = forwardRef((props: Props & React.HTMLProps<HTMLInputElement>, ref:any) => {
     return <InputRaw ref={ref} {...props} />;
 });
