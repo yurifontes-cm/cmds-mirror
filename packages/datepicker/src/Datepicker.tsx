@@ -61,6 +61,7 @@ export type DisableDateTypes = {
 export enum ErrorCodes {
     None = 'none',
     Error = 'error',
+    Empty = 'empty',
     FutureOutOfDate = 'futureOutOfDate',
     PastOutOfDate = 'pastOutOfDate',
 }
@@ -365,9 +366,9 @@ const Datepicker = ({
                 setDateValue('');
             }
 
-            if (isNaN(jsDate as any)) {
-                errorCode = ErrorCodes.Error;
-            }
+            if (isNaN(jsDate as any)) errorCode = ErrorCodes.Error;
+
+            if (inputVal === null || inputVal === '') errorCode = ErrorCodes.Empty;
 
             onDateChange({
                 id,
