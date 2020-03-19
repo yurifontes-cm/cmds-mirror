@@ -1,3 +1,9 @@
+## 2.3.1 (2020-03-20)
+
+### 💅 Enhancement
+
+-   [#1143](https://git.campmon.com/CMDS/cmds/issues/1143) Provide new `errorCode: empty`. ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.3.0 (2020-03-19)
 
 ### 🐛 Bug fix
