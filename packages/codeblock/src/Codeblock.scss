@@ -118,22 +118,24 @@ $cmds-button-transition: 0.1s;
  */
 
 .cmds-codeblock.cmds-codeblock--is-button-visible {
+    .cmds-codeblock__inner {
+        align-items: center;
+        display: flex;
+        padding-right: rem(128);
+        position: relative;
+    }
+
     .cmds-codeblock-button-wrapper {
-        float: right;
-        height: rem($cmds-g-space-medium);
-        margin-top: rem(-11);
+        position: absolute;
+        right: rem($cmds-g-space-small);
+        top: rem(13);
     }
 
     .cmds-codeblock-button {
-        margin-left: rem($cmds-g-space-medium);
         opacity: 1;
         position: relative;
         right: 0;
         top: 0;
-    }
-
-    .cmds-codeblock__inner {
-        overflow: hidden;
     }
 
     .cmds-codeblock__code {

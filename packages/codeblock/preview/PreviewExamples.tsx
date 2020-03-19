@@ -256,6 +256,15 @@ const CodeblockButtonAlwaysVisible = () => (
         </Codeblock>
     </React.Fragment>
 );
+
+const CodeblockButtonLongString = () => (
+    <React.Fragment>
+        <Codeblock language="none" id="none-example" isButtonVisible={true}>
+            {`https://g1eordgjtelklekljlk.deploycreatesend.com/screens/r/53EA7DB738BE17FA/sdflkgsjsf098093ikj2s909k53egd08hn3lj5ntgdf086uonhw98hdfoljgn09sdflkgsjsf098093ikj2s909k53egd08hn3lj5ntgdf086uonhw98hdfoljgn09`}
+        </Codeblock>
+    </React.Fragment>
+);
+
 const examples = [
     {
         name: 'Default',
@@ -301,6 +310,11 @@ const examples = [
         name: 'Button always visible',
         category: 'Codeblock Button',
         component: CodeblockButtonAlwaysVisible
+    },
+    {
+        name: 'Long string',
+        category: 'Codeblock Button',
+        component: CodeblockButtonLongString
     },
 ];
 
