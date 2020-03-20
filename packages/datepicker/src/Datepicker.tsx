@@ -562,48 +562,93 @@ const Datepicker = ({
         // eslint-disable-next-line
         const {currentDate, currentMonth, currentYear, selectedDate, selectedMonth, selectedYear} = cal;
 
-        if (disableDates) {
-            const jsSelectedDate = new Date(selectedYear, selectedMonth, selectedDate as any);
-            const disabledDateState = checkDisabledDate(disableDates, jsSelectedDate);
+        const jsSelectedDate = new Date(selectedYear, selectedMonth, selectedDate as any);
+        const disabledDateState = checkDisabledDate(disableDates as any, jsSelectedDate);
 
-            console.log(disabledDateState);
-
-            if (disableDates.past) {
-                if (disabledDateState === 'disabledPastOn') {
+        const disableDateValues = {
+            disabledPastOn: () => {
+                if (disableDates && disableDates.past) {
                     return isCurrent
                         ? currentDate === day && currentMonth === month && currentYear === year
                         : day === parseInt(disableDates.past.day) &&
                               month === parseInt(disableDates.past.month) - 1 &&
                               year === parseInt(disableDates.past.year);
                 }
-
-                if (disabledDateState === 'disabledPastBefore') {
+            },
+            disabledPastBefore: () => {
+                if (disableDates && disableDates.past) {
                     return isCurrent
                         ? currentDate === day && currentMonth === month && currentYear === year
                         : day === (selectedDate as any) + 7 && month === selectedMonth && year === selectedYear;
                 }
-            }
-
-            if (disableDates.future) {
-                if (disabledDateState === 'disabledFutureOn') {
+            },
+            disabledFutureOn: () => {
+                if (disableDates && disableDates.future) {
                     return isCurrent
                         ? currentDate === day && currentMonth === month && currentYear === year
                         : day === parseInt(disableDates.future.day) &&
                               month === parseInt(disableDates.future.month) - 1 &&
                               year === parseInt(disableDates.future.year);
                 }
-
-                if (disabledDateState === 'disabledFutureBefore') {
+            },
+            disabledFutureBefore: () => {
+                if (disableDates && disableDates.future) {
                     return isCurrent
                         ? currentDate === day && currentMonth === month && currentYear === year
                         : day === (selectedDate as any) - 7 && month === selectedMonth && year === selectedYear;
                 }
-            }
-        }
+            },
+            default: () => {
+                return isCurrent
+                    ? currentDate === day && currentMonth === month && currentYear === year
+                    : selectedDate === day && selectedMonth === month && selectedYear === year;
+            },
+        };
 
-        return isCurrent
-            ? currentDate === day && currentMonth === month && currentYear === year
-            : selectedDate === day && selectedMonth === month && selectedYear === year;
+        const getDisableDateVal = (val) => disableDateValues[val] || disableDateValues.default;
+
+        return getDisableDateVal(disabledDateState as any)();
+
+        // if (disableDates) {
+        //     const jsSelectedDate = new Date(selectedYear, selectedMonth, selectedDate as any);
+        //     const disabledDateState = checkDisabledDate(disableDates, jsSelectedDate);
+
+        //     if (disableDates.past) {
+        //         if (disabledDateState === 'disabledPastOn') {
+        //             return isCurrent
+        //                 ? currentDate === day && currentMonth === month && currentYear === year
+        //                 : day === parseInt(disableDates.past.day) &&
+        //                       month === parseInt(disableDates.past.month) - 1 &&
+        //                       year === parseInt(disableDates.past.year);
+        //         }
+
+        //         if (disabledDateState === 'disabledPastBefore') {
+        //             return isCurrent
+        //                 ? currentDate === day && currentMonth === month && currentYear === year
+        //                 : day === (selectedDate as any) + 7 && month === selectedMonth && year === selectedYear;
+        //         }
+        //     }
+
+        //     if (disableDates.future) {
+        //         if (disabledDateState === 'disabledFutureOn') {
+        //             return isCurrent
+        //                 ? currentDate === day && currentMonth === month && currentYear === year
+        //                 : day === parseInt(disableDates.future.day) &&
+        //                       month === parseInt(disableDates.future.month) - 1 &&
+        //                       year === parseInt(disableDates.future.year);
+        //         }
+
+        //         if (disabledDateState === 'disabledFutureBefore') {
+        //             return isCurrent
+        //                 ? currentDate === day && currentMonth === month && currentYear === year
+        //                 : day === (selectedDate as any) - 7 && month === selectedMonth && year === selectedYear;
+        //         }
+        //     }
+        // }
+
+        // return isCurrent
+        //     ? currentDate === day && currentMonth === month && currentYear === year
+        //     : selectedDate === day && selectedMonth === month && selectedYear === year;
     };
 
     // when pressed keyboard key on each date
