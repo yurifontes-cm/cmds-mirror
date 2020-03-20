@@ -820,7 +820,6 @@ const ErrorMsg = () => {
 
     return (
         <Fragment>
-            <p>Disabled all dates except December 2018 for the End Date</p>
             <div className="cmds-g-layout-grouping" style={{alignItems: 'start', margin: '30px 0'}}>
                 <Datepicker
                     date={startDateObj} // date prop must be provided so give today's date at least
