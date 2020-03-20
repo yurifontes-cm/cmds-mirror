@@ -608,47 +608,6 @@ const Datepicker = ({
         const getDisableDateVal = (val) => disableDateValues[val] || disableDateValues.default;
 
         return getDisableDateVal(disabledDateState as any)();
-
-        // if (disableDates) {
-        //     const jsSelectedDate = new Date(selectedYear, selectedMonth, selectedDate as any);
-        //     const disabledDateState = checkDisabledDate(disableDates, jsSelectedDate);
-
-        //     if (disableDates.past) {
-        //         if (disabledDateState === 'disabledPastOn') {
-        //             return isCurrent
-        //                 ? currentDate === day && currentMonth === month && currentYear === year
-        //                 : day === parseInt(disableDates.past.day) &&
-        //                       month === parseInt(disableDates.past.month) - 1 &&
-        //                       year === parseInt(disableDates.past.year);
-        //         }
-
-        //         if (disabledDateState === 'disabledPastBefore') {
-        //             return isCurrent
-        //                 ? currentDate === day && currentMonth === month && currentYear === year
-        //                 : day === (selectedDate as any) + 7 && month === selectedMonth && year === selectedYear;
-        //         }
-        //     }
-
-        //     if (disableDates.future) {
-        //         if (disabledDateState === 'disabledFutureOn') {
-        //             return isCurrent
-        //                 ? currentDate === day && currentMonth === month && currentYear === year
-        //                 : day === parseInt(disableDates.future.day) &&
-        //                       month === parseInt(disableDates.future.month) - 1 &&
-        //                       year === parseInt(disableDates.future.year);
-        //         }
-
-        //         if (disabledDateState === 'disabledFutureBefore') {
-        //             return isCurrent
-        //                 ? currentDate === day && currentMonth === month && currentYear === year
-        //                 : day === (selectedDate as any) - 7 && month === selectedMonth && year === selectedYear;
-        //         }
-        //     }
-        // }
-
-        // return isCurrent
-        //     ? currentDate === day && currentMonth === month && currentYear === year
-        //     : selectedDate === day && selectedMonth === month && selectedYear === year;
     };
 
     // when pressed keyboard key on each date
