@@ -6,6 +6,7 @@ interface Props {
     className?: string;
     cellSpacing?: 'none';
     children?: React.ReactNode | React.ReactNode[];
+    stickyOffset: number;
     textAlign: string;
     verticalAlign: string;
     width?: string;
@@ -26,6 +27,10 @@ class Th extends PureComponent<Props> {
          */
         children: PropTypes.node.isRequired,
         /**
+         * Applies a pixel value offset for the Table header, applied at the top of the header. For use with sticky table headers.
+         */
+        stickyOffset: PropTypes.number,
+        /**
          * Alignment of text in a table header cell. The default is **center**.
          */
         textAlign: PropTypes.string,
@@ -40,12 +45,22 @@ class Th extends PureComponent<Props> {
     };
 
     static defaultProps = {
+        stickyOffset: 0,
         textAlign: 'center',
         verticalAlign: 'top',
     };
 
     render() {
-        const {cellSpacing, children, className, textAlign, verticalAlign, width, ...props} = this.props;
+        const {
+            cellSpacing,
+            children,
+            className,
+            stickyOffset,
+            textAlign,
+            verticalAlign,
+            width,
+            ...props
+        } = this.props;
 
         const classList = classNames(
             {
@@ -63,15 +78,17 @@ class Th extends PureComponent<Props> {
             }
         )
 
-        const cellWidth = {
+        const cellStyle = {
+            top: `${stickyOffset}px`,
             width: `${width}`,
         };
 
         return (
-            <th className={classList} scope="col" style={cellWidth} {...props}>
+            <th className={classList} scope="col" style={cellStyle} {...props}>
                 <div className={innerClassList}>
                     {children}
                 </div>
+                <span className="cmds-th__border-bottom"></span>
             </th>
         );
     }

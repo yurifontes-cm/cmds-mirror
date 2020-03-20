@@ -1,3 +1,7 @@
+#### 9.0.0 (20 Mar 2020)
+* Add: `isSticky` prop to Table to allow table header to remain sticky when scrolling.
+* Add: `stickyOffset` prop to `Th` component to allow top offset for sticky table headers.
+
 #### 8.2.0 (10 Mar 2020)
 * Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 

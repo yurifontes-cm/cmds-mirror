@@ -14,54 +14,42 @@ $cmds-td-height: 80;
 }
 
 /**
- * Sticky
+ * Sticky header
+ *
+ * This will appear in any modern browser that supports @supports, so this will not show in IE11.
+ *
+ * 1. Allow the header to sit over context menus (layer 5), especially those used inside of the Table.
  */
 
+$cmds-th-sticky-base-height: 76;
+$cmds-th-sticky-base-compact-height: 66;
 
-
-$cmds-stickycellbaseheight: 76;
-$cmds-stickycellbasecompactheight: 66;
-
-$cmds-stickycellfontHeight: 20;
-
-$cmds-stickycellheight: ($cmds-stickycellbaseheight - $cmds-stickycellfontHeight);
-$cmds-stickycellcompactheight: ($cmds-stickycellbasecompactheight - $cmds-stickycellfontHeight);
-
-$cmds-stickycellcompactOffset: $cmds-stickycellbasecompactheight / 2;
-$cmds-stickycellOffset: $cmds-stickycellheight / 2;
-
-.cmds-table.cmds-table--is-sticky .cmds-th {
-    height: calc($cmds-stickycellheight * 1px);
-    position: sticky;
-    top: calc($cmds-stickycellOffset * 1px);
-    z-index: $cmds-g-layer-5;
-}
-
-.cmds-table.cmds-table--is-sticky .cmds-th__inner {
-    background: #fff;
-    border-bottom: 1px solid $cmds-g-color-grey-300;
-    height: 100%;
-    position: relative;
-
-    &::before {
+@supports (-webkit-appearance: none) {
+    .cmds-table.cmds-table--is-sticky .cmds-th {
         background: $cmds-g-color-white;
-        content: '';
-        height: 100%;
+        height: rem($cmds-th-sticky-base-height);
+        position: sticky;
+        vertical-align: middle;
+        z-index: $cmds-g-layer-6; // [1]
+    }
+
+    .cmds-table.cmds-table--is-sticky .cmds-th__border-bottom {
+        border-bottom: 1px solid $cmds-g-color-grey-300;
+        bottom: 0;
+        display: inline-block;
+        height: 1px;
         left: 0;
-        margin-top: calc(($cmds-stickycellbaseheight / 2) * -1px);
         position: absolute;
         width: 100%;
-        z-index: -1;
     }
-}
 
-.cmds-table--is-sticky .cmds-th.cmds-th:not(:first-child):not(.cmds-th--cellspacing-none) {
-    padding-left: 0;
-}
+    .cmds-table.cmds-table--is-sticky .cmds-th.cmds-th:not(:first-child):not(.cmds-th--cellspacing-none) {
+        padding-left: 0;
+    }
 
-.cmds-table.cmds-table--density-compact.cmds-table--is-sticky .cmds-th {
-    height: calc($cmds-stickycellcompactheight * 1px);
-    top: calc($cmds-stickycellcompactOffset * 1px);
+    .cmds-table.cmds-table--density-compact.cmds-table--is-sticky .cmds-th {
+        height: rem($cmds-th-sticky-base-compact-height);
+    }
 }
 
 .cmds-table tr > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner) {
