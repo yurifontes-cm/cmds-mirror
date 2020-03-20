@@ -58,6 +58,13 @@ export type DisableDateTypes = {
     };
 };
 
+type DisableValueTypes =
+    | 'disabledPastOn'
+    | 'disabledPastBefore'
+    | 'disabledFutureOn'
+    | 'disabledFutureBefore'
+    | 'default';
+
 export enum ErrorCodes {
     None = 'none',
     Error = 'error',
@@ -606,7 +613,7 @@ const Datepicker = ({
             },
         };
 
-        const getDisableDateVal = (val) => disableDateValues[val] || disableDateValues.default;
+        const getDisableDateVal = (val: DisableValueTypes) => disableDateValues[val] || disableDateValues.default;
 
         return getDisableDateVal(disabledDateState as any)();
     };
