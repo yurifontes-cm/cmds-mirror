@@ -500,41 +500,43 @@ const Datepicker = ({
      * The returned value is one of disabledPastOn, disabledPastBefore, disabledFutureOn, disabledFutureBefore
      */
 
-    const checkDisabledDate = (disableDates, jsSelectedDate) => {
-        if (disableDates.past) {
-            const jsDisablePastDate = new Date(
-                parseInt(disableDates.past.year),
-                parseInt(disableDates.past.month) - 1,
-                parseInt(disableDates.past.day)
-            );
+    const checkDisabledDate = (disableDates: DisableDateTypes, jsSelectedDate: Date) => {
+        if (disableDates) {
+            if (disableDates.past) {
+                const jsDisablePastDate = new Date(
+                    parseInt(disableDates.past.year),
+                    parseInt(disableDates.past.month) - 1,
+                    parseInt(disableDates.past.day)
+                );
 
-            // when the selected date is on the disablePastDate
-            if (jsSelectedDate.getDate() === jsDisablePastDate.getDate() - 1) {
-                return 'disabledPastOn';
+                // when the selected date is on the disablePastDate
+                if (jsSelectedDate.getDate() === jsDisablePastDate.getDate() - 1) {
+                    return 'disabledPastOn';
+                }
+
+                // when the selected date is before the disablePastDate
+                if (jsDisablePastDate > jsSelectedDate) {
+                    return 'disabledPastBefore';
+                }
             }
 
-            // when the selected date is before the disablePastDate
-            if (jsDisablePastDate > jsSelectedDate) {
-                return 'disabledPastBefore';
-            }
-        }
+            // if disabled future date is passed
+            if (disableDates.future) {
+                const jsDisableFutureDate = new Date(
+                    parseInt(disableDates.future.year),
+                    parseInt(disableDates.future.month) - 1,
+                    parseInt(disableDates.future.day)
+                );
 
-        // if disabled future date is passed
-        if (disableDates.future) {
-            const jsDisableFutureDate = new Date(
-                parseInt(disableDates.future.year),
-                parseInt(disableDates.future.month) - 1,
-                parseInt(disableDates.future.day)
-            );
+                // when the selected date is on the disableFutureDate
+                if (jsSelectedDate.getDate() === jsDisableFutureDate.getDate() + 1) {
+                    return 'disabledFutureOn';
+                }
 
-            // when the selected date is on the disableFutureDate
-            if (jsSelectedDate.getDate() === jsDisableFutureDate.getDate() + 1) {
-                return 'disabledFutureOn';
-            }
-
-            // when the selected date is after the disableFutureDate
-            if (jsDisableFutureDate < jsSelectedDate) {
-                return 'disabledFutureBefore';
+                // when the selected date is after the disableFutureDate
+                if (jsDisableFutureDate < jsSelectedDate) {
+                    return 'disabledFutureBefore';
+                }
             }
         }
     };
@@ -543,7 +545,7 @@ const Datepicker = ({
     const isSetDate = ({day, month, year}: {day: number; month: number; year: number}, isCurrent: boolean) => {
         // eslint-disable-next-line
         const {currentDate, currentMonth, currentYear, selectedDate, selectedMonth, selectedYear} = cal;
-
+        console.log('!!');
         if (disableDates) {
             const jsSelectedDate = new Date(selectedYear, selectedMonth, selectedDate as any);
             const disabledDateState = checkDisabledDate(disableDates, jsSelectedDate);
@@ -624,7 +626,7 @@ const Datepicker = ({
         let updatedYear = year;
 
         const jsSelectedDate = new Date(updatedYear, updatedMonth, updatedDay);
-        const disabledDateState = checkDisabledDate(disableDates, jsSelectedDate);
+        const disabledDateState = checkDisabledDate(disableDates as any, jsSelectedDate);
 
         // for prev month
         if (updatedDay < 1) {
