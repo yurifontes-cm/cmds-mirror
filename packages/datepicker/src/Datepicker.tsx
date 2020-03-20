@@ -496,6 +496,18 @@ const Datepicker = ({
     };
 
     /**
+     * Check if same date
+     * @param first Date
+     * @param second Date
+     * @return boolean
+     */
+
+    const datesAreOnSameDay = (first: Date, second: Date) =>
+        first.getFullYear() === second.getFullYear() &&
+        first.getMonth() === second.getMonth() &&
+        first.getDate() === second.getDate();
+
+    /**
      * Returns the status of if the current date is in what range of disabled date.
      * The returned value is one of disabledPastOn, disabledPastBefore, disabledFutureOn, disabledFutureBefore
      */
@@ -509,15 +521,17 @@ const Datepicker = ({
                     parseInt(disableDates.past.day)
                 );
 
+                const jsDisablePastDateOn = new Date(
+                    parseInt(disableDates.past.year),
+                    parseInt(disableDates.past.month) - 1,
+                    parseInt(disableDates.past.day) - 1
+                );
+
                 // when the selected date is on the disablePastDate
-                if (jsSelectedDate.getDate() === jsDisablePastDate.getDate() - 1) {
-                    return 'disabledPastOn';
-                }
+                if (datesAreOnSameDay(jsDisablePastDateOn, jsSelectedDate)) return 'disabledPastOn';
 
                 // when the selected date is before the disablePastDate
-                if (jsDisablePastDate > jsSelectedDate) {
-                    return 'disabledPastBefore';
-                }
+                if (jsDisablePastDate > jsSelectedDate) return 'disabledPastBefore';
             }
 
             // if disabled future date is passed
@@ -528,15 +542,17 @@ const Datepicker = ({
                     parseInt(disableDates.future.day)
                 );
 
+                const jsDisableFutureDateOn = new Date(
+                    parseInt(disableDates.future.year),
+                    parseInt(disableDates.future.month) - 1,
+                    parseInt(disableDates.future.day) + 1
+                );
+
                 // when the selected date is on the disableFutureDate
-                if (jsSelectedDate.getDate() === jsDisableFutureDate.getDate() + 1) {
-                    return 'disabledFutureOn';
-                }
+                if (datesAreOnSameDay(jsDisableFutureDateOn, jsSelectedDate)) return 'disabledFutureOn';
 
                 // when the selected date is after the disableFutureDate
-                if (jsDisableFutureDate < jsSelectedDate) {
-                    return 'disabledFutureBefore';
-                }
+                if (jsDisableFutureDate < jsSelectedDate) return 'disabledFutureBefore';
             }
         }
     };
@@ -545,14 +561,15 @@ const Datepicker = ({
     const isSetDate = ({day, month, year}: {day: number; month: number; year: number}, isCurrent: boolean) => {
         // eslint-disable-next-line
         const {currentDate, currentMonth, currentYear, selectedDate, selectedMonth, selectedYear} = cal;
-        console.log('!!');
+
         if (disableDates) {
             const jsSelectedDate = new Date(selectedYear, selectedMonth, selectedDate as any);
             const disabledDateState = checkDisabledDate(disableDates, jsSelectedDate);
 
+            console.log(disabledDateState);
+
             if (disableDates.past) {
                 if (disabledDateState === 'disabledPastOn') {
-                    // if disabled past date is passed
                     return isCurrent
                         ? currentDate === day && currentMonth === month && currentYear === year
                         : day === parseInt(disableDates.past.day) &&

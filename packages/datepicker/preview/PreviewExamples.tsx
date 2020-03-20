@@ -834,8 +834,8 @@ const ErrorMsg = () => {
                 <Datepicker
                     date={endDateObj}
                     disableDates={{
-                        past: {year: '2018', month: '12', day: '01'},
-                        future: {year: '2018', month: '12', day: '31'},
+                        past: {year: '2018', month: '11', day: '15'},
+                        future: {year: '2018', month: '12', day: '20'},
                     }}
                     validateErrorMessage={endErrorMsg}
                     label="End Date"
