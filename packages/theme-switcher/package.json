@@ -1,6 +1,6 @@
 {
     "name": "@cmds/theme-switcher",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "",
     "main": "dist",
     "module": "dist/esm/index.js",
@@ -14,8 +14,10 @@
         "preview": "cd ../.. && npm run preview @cmds/theme-switcher react",
         "start": "npm run preview"
     },
-    "files": ["dist"],
-    "cmds:status": "stable", 
+    "files": [
+        "dist"
+    ],
+    "cmds:status": "stable",
     "category": "structure",
     "cmds:component": "theme-switcher",
     "cmds:menuname": "ThemeSwitcher",
