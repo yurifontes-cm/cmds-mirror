@@ -1,34 +1,9 @@
 const fs = require('fs');
 const path = require('path');
 const docGen = require('react-docgen');
-const generate = require('@babel/generator').default;
-const traverse = require('@babel/traverse').default;
-
-const babelParser = require('@babel/parser');
-
-// const stripTypescript = (code) => {
-//     const transformed = babelParser.parse(code,{
-//         sourceType: 'module',
-//         plugins: ['typescript','jsx','classProperties']
-//     });
-
-//     traverse(transformed,{
-//         TSInterfaceDeclaration(pathname) {
-//             pathname.remove();
-//         },
-//         TSTypeAliasDeclaration(pathname) {
-//             pathname.remove();
-//         },
-//         TSTypeAnnotation(pathname) {
-//             pathname.remove();
-//         }
-//     });
-
-//     return generate(transformed).code;
-// }
 
 // eslint-disable-next-line max-statements
-const packages = fs.readdirSync('..').map(key => {
+const packages = fs.readdirSync('..').map((key) => {
     // console.log('Generating doc for:', key);
     // If not dir or if dir has no package.json, leave
     if (!fs.statSync(path.resolve('..', key)).isDirectory()) {
@@ -53,12 +28,12 @@ const packages = fs.readdirSync('..').map(key => {
     const shortdesc = packageFile['cmds:shortdesc'];
     const keywords = packageFile['keywords'] || [];
     const {category} = packageFile;
-    const imports = packageFile['cmds:imports'] ? (packageFile['cmds:imports'] || imports) : null;
+    const imports = packageFile['cmds:imports'] ? packageFile['cmds:imports'] || imports : null;
     const childComponents = packageFile['cmds:childcomponents'] || null;
     const {version} = packageFile;
     // if any @cmds peer dependencies are declared, we'll include these in documentation
     const cssDependencies = packageFile.peerDependencies
-        ? Object.keys(packageFile.peerDependencies).filter(dependency => dependency.includes('@cmds'))
+        ? Object.keys(packageFile.peerDependencies).filter((dependency) => dependency.includes('@cmds'))
         : null;
     const folderName = key;
     const docPath = path.resolve(__dirname, '../../packages/', key, 'docs');
@@ -67,7 +42,7 @@ const packages = fs.readdirSync('..').map(key => {
     const changelog = fs.existsSync(changelogFile) && fs.statSync(changelogFile).isFile();
 
     // sources come as an array, we'll map over what we have
-    const docs = require(sources).map(src => {
+    const docs = require(sources).map((src) => {
         const {file} = src;
 
         // read in the code as a string
@@ -83,7 +58,6 @@ const packages = fs.readdirSync('..').map(key => {
 
         // console.log('what is gen: ', gen);
 
-
         return Object.assign(gen, {
             name: isChildComponent ? src.id : menuName,
             category,
@@ -98,7 +72,7 @@ const packages = fs.readdirSync('..').map(key => {
             status,
             version,
             qaHook,
-            keywords
+            keywords,
         });
     });
 
@@ -118,10 +92,134 @@ const sortByName = (a, b) => {
     return 0;
 };
 
+const groupBy = (key) => (arr) => {
+    return arr.reduce((acc, curr) => {
+        const keyVal = curr[key];
+
+        const existsInObject = Boolean(acc[keyVal]);
+
+        const result = {
+            ...acc,
+            [keyVal]: existsInObject ? [...acc[keyVal], curr] : [curr],
+        };
+
+        return result;
+    }, {});
+};
+
 const flattenedPackages = [].concat
     .apply([], packages)
     .filter(Boolean)
     .sort(sortByName);
 
-fs.writeFileSync(path.resolve('src', 'docs.js'), `const docs = ${JSON.stringify(flattenedPackages)}; module.exports = { docs };`, 'utf8');
+const docs = flattenedPackages.map((docComponent) => {
+    const {childComponents} = docComponent;
+
+    // for each component: we create a route
+    const getChildComponents = (childComponentsArray) => {
+        return childComponentsArray.map((childComponentName) => {
+            return flattenedPackages.find((componentDoc) => {
+                return componentDoc.name === childComponentName;
+            });
+        });
+    };
+
+    const hasChildComponents = Boolean(childComponents) && childComponents.length > 0;
+
+    const childComponentsArray = hasChildComponents ? getChildComponents(childComponents) : [];
+
+    return {
+        ...docComponent,
+        childComponents: childComponentsArray,
+    };
+});
+
+const browseComponentsData = docs
+    .filter((doc) => !doc.isChildComponent)
+    .map((item) => {
+        const {displayName, folderName, category, keywords} = item;
+
+        return {
+            keywords,
+            category,
+            label: displayName,
+            value: folderName,
+        };
+    });
+
+const filterChildComponents = (component) => !component.isChildComponent;
+
+const groupByCategory = groupBy('category');
+
+const docsByName = docs.filter(filterChildComponents).reduce((acc, curr) => {
+
+    const keyVal = curr.name;
+
+    return {
+        ...acc,
+        [keyVal]: curr,
+    }
+}, {});
+
+const browseComponentsByCategory = groupByCategory(browseComponentsData);
+
+const folderNameByCategory = docs.reduce((acc, curr) => {
+    const {category, folderName} = curr;
+
+    return {
+        ...acc,
+        [`/${folderName}`]: category,
+    };
+}, {});
+
+const categories = docs.reduce((acc, curr) => {
+    const {category} = curr;
+
+    return acc.includes(category) ? acc : [...acc, category];
+}, []);
+
+const navigationData = docs
+    .filter(filterChildComponents)
+    .map((component) => {
+        const {name, folderName} = component;
+        return {
+            name,
+            folderName,
+        };
+    });
+
+fs.writeFileSync(
+    path.resolve('src', 'browseComponentsData.js'),
+    `export const browseComponentsData = ${JSON.stringify(browseComponentsData)};`,
+    'utf8'
+);
+
+fs.writeFileSync(
+    path.resolve('src', 'browseComponentsByCategory.js'),
+    `export const browseComponentsByCategory = ${JSON.stringify(browseComponentsByCategory)};`,
+    'utf8'
+);
+
+fs.writeFileSync(
+    path.resolve('src', 'navigationData.js'),
+    `export const navigationData = ${JSON.stringify(navigationData)};`,
+    'utf8'
+);
+
+fs.writeFileSync(
+    path.resolve('src', 'categories.js'),
+    `export const categories = ${JSON.stringify(categories)};`,
+    'utf8'
+);
+
+fs.writeFileSync(
+    path.resolve('src', 'folderNameByCategory.js'),
+    `export const folderNameByCategory = ${JSON.stringify(folderNameByCategory)};`,
+    'utf8'
+);
+
+fs.writeFileSync(path.resolve('src', 'docs.js'), `export const docs = ${JSON.stringify(docs)};`, 'utf8');
+
+fs.writeFileSync(path.resolve('src', 'docsByName.js'), `export const docsByName = ${JSON.stringify(docsByName)};`, 'utf8');
+
 console.log('Docs generated!');

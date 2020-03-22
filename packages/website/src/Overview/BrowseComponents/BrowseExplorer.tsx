@@ -1,6 +1,8 @@
 import React, {useState, useEffect} from 'react';
 import {Spacing} from '@cmds/spacing';
-
+import {docs} from '../../docs';
+import {browseComponentsData} from '../../browseComponentsData';
+import {browseComponentsByCategory} from '../../browseComponentsByCategory';
 import {SearchIcon} from '@cmds/icon';
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
 import {Lozenge} from '@cmds/lozenge';
@@ -42,25 +44,14 @@ const groupBy = (key: string) => (arr) => {
 
 const createContainsString = (arr) => (arr && arr.length > 0 ? arr.join(' ') : undefined);
 
-const BrowseExplorer = ({docs}) => {
+const BrowseExplorer = () => {
 
     const [searchText, setSearchText] = useState('');
 
     // filter out child components, re map objects to label/value
-    const filteredComponents = docs.filter(doc => !doc.isChildComponent).map(item => {
-        const {displayName, folderName, category, keywords} = item;
+    const filteredComponents = browseComponentsData;
 
-        return {
-            keywords,
-            category,
-            label: displayName,
-            value: folderName,
-        }
-    });
-
-    const groupByCategory = groupBy('category');
-
-    const componentsGroupedByCategory = groupByCategory(filteredComponents);
+    const componentsGroupedByCategory = browseComponentsByCategory;
 
     const filterComponentsBySearchString = (cmdsComponent) => {
         const {label, keywords} = cmdsComponent;

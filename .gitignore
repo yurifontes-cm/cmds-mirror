@@ -15,6 +15,13 @@ lib
 
 # Packages specific
 packages/website/src/docs.js
+packages/website/src/docsByName.js
+packages/website/src/categories.js
+packages/website/src/folderNameByCategory.js
+packages/website/src/navigationData.js
+packages/website/src/browseComponentsData.js
+packages/website/src/browseComponentsByCategory.js
+
 
 # Runtime data
 pids

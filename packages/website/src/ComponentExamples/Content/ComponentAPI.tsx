@@ -1,5 +1,4 @@
 import React from 'react';
-import {Spacing} from '@cmds/spacing';
 import {Table, Th, Td} from '@cmds/table';
 import ReactMarkdown from 'react-markdown';
 
@@ -7,12 +6,18 @@ const ComponentAPI = (childComponents, folderName, props) => {
     return (
         <React.Fragment>
             <div className="c-props-table">
-                <Table>
+                <Table id="props-table">
                     <thead>
                         <tr>
-                            <Th style={{width: '25%'}} textAlign="left" verticalAlign="center">Name</Th>
-                            <Th textAlign="left" verticalAlign="center">Type</Th>
-                            <Th style={{width: '55%'}} textAlign="left" verticalAlign="center">Description</Th>
+                            <Th width="25%" textAlign="left" verticalAlign="center">
+                                Name
+                            </Th>
+                            <Th textAlign="left" verticalAlign="center">
+                                Type
+                            </Th>
+                            <Th width="55%" textAlign="left" verticalAlign="center">
+                                Description
+                            </Th>
                         </tr>
                     </thead>
                     <tbody>
@@ -22,7 +27,7 @@ const ComponentAPI = (childComponents, folderName, props) => {
 
                             return (
                                 <tr key={`tr-${index}`}>
-                                    <Td style={{width: '25%'}}>
+                                    <Td>
                                         <code className="c-props__name">{`${key}`}</code>
                                         {required && <span className="c-props--required">required</span>}
                                     </Td>

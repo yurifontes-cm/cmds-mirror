@@ -81,7 +81,7 @@ const Content = ({data}) => {
         <React.Fragment>
             <div className="c-content">
                 <Header {...data} />
-                <Tabs id="component-tabs" label="Component information" activeTab={currentTab} onSelect={(selectedIndex) => {
+                <Tabs appearance="dark" id="component-tabs" label="Component information" activeTab={currentTab} onSelect={(selectedIndex) => {
                     history.pushState({}, '', `/#/${folderName}/${constructedSections[selectedIndex]}`);
                     setActiveTab(selectedIndex);
                 }}>

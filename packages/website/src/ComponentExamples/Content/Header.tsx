@@ -5,9 +5,10 @@ import {Feedback} from '~components/Feedback';
 import {DescriptionPanel} from '~components/DescriptionPanel';
 import {componentPreviewRegister} from '~examples/ComponentPreview';
 
-const Header = (data) => {
+const Header = ({name, folderName, version, status, description, shortdesc}) => {
 
-    const ComponentPreview = componentPreviewRegister[data.name];
+    const ComponentPreview = componentPreviewRegister[name];
+
 
     return (
         <div className="doc-description">
@@ -16,32 +17,32 @@ const Header = (data) => {
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                         <div className="cmds-grid__item">
                             <h1 className="doc-h1">
-                                {data.name}
+                                {name}
                             </h1>
                         </div>
                         <div className="cmds-grid__item cmds-grid--split">
                             <div className="cmds-grid cmds-grid--gutter-h-small">
                                 <div className="cmds-grid__item">
-                                    <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${data.folderName}`}>Source code</a>
+                                    <a href={`https://git.campmon.com/CMDS/cmds/tree/master/packages/${folderName}`}>Source code</a>
                                 </div>
                                 <div className="cmds-grid__item">
-                                    <Feedback componentName={data.folderName} />
+                                    <Feedback componentName={folderName} />
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div className="cmds-grid cmds-grid--fluid cmds-grid--gutter-h-small cmds-grid--v-center">
                         <div className="cmds-grid__item">
-                            <span className="c-component-version">v{data.version}</span>
+                            <span className="c-component-version">v{version}</span>
                         </div>
                         <div className="cmds-grid__item">
-                            <span className={`${'c-component-status c-component-status'}--${data.status}`}>{data.status === 'under-review' ? 'Under review' : data.status}</span>
+                            <span className={`${'c-component-status c-component-status'}--${status}`}>{status === 'under-review' ? 'Under review' : status}</span>
                         </div>
                     </div>
                     <div className="doc-shortdesc">
-                        {data.shortdesc}
+                        {shortdesc}
                     </div>
-                    {componentPreviewRegister[`${data.name}`] && (
+                    {componentPreviewRegister[`${name}`] && (
                         <div className="doc-component-preview">
                             <div className="doc-component-preview__label">
                                 <Lozenge>Preview</Lozenge>
@@ -51,9 +52,9 @@ const Header = (data) => {
                     )}
                 </Spacing>
             </Spacing>
-            {data.description && (
+            {description && (
                 <Spacing below="large">
-                    <DescriptionPanel source={`${data.description}`} />
+                    <DescriptionPanel source={`${description}`} />
                 </Spacing>
             )}
         </div>

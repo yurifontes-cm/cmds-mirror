@@ -7,10 +7,12 @@ import {foundationRoutes} from './foundationRoutes';
 import {layoutRoutes} from './layoutRoutes';
 import {utilityRoutes} from './utilityRoutes';
 import {navigationRoutes} from './navigationRoutes';
+import {docs} from '../../docs';
 
 import {copyRoutes} from './copyRoutes';
 import {Logo} from './Logo';
-import {Spacing} from '@cmds/spacing';
+
+import {folderNameByCategory} from '../../folderNameByCategory';
 
 const toggleSidebar = () => {
     const docsApp = document.querySelector('.c-docs-app');
@@ -71,16 +73,15 @@ class SidebarApp extends React.Component {
     }
 
     setSidebarActive = (prevProps = {}) => {
-        const {location, componentCategories} = this.props;
-
+        const {location} = this.props;
 
         const {location: prevLocation} = prevProps;
-    
+
         const {pathname} = location;
 
         const categorized = {
             ...routesGroupedByPathName,
-            ...componentCategories,
+            ...folderNameByCategory,
         };
 
         const [firstSlash, pathPrefix] = pathname.split('/');
@@ -100,12 +101,12 @@ class SidebarApp extends React.Component {
                 };
             });
         }
-    }
+    };
 
     toggleActiveKey = (key) => () => {
         this.setState((currentState) => {
             const {activeKeys} = currentState;
-    
+
             const currentKey = activeKeys[key];
 
             return {
@@ -118,7 +119,6 @@ class SidebarApp extends React.Component {
     };
 
     render() {
-        const {docs} = this.props;
         const {activeKeys} = this.state;
 
         const components = [...docs];
@@ -185,7 +185,7 @@ class SidebarApp extends React.Component {
                                 </li>
                             </ul>
                         </div>
-                
+
                         <div>
                             <CategoryHeading
                                 activeKey={activeKeys.foundation}

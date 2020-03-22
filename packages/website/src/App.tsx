@@ -1,7 +1,8 @@
 import React from 'react';
 import 'es7-object-polyfill';
 import {HashRouter as Router, Route} from 'react-router-dom';
-import {docs} from './docs';
+import {navigationData} from './navigationData';
+import {docsByName} from './docsByName';
 
 import {ScrollToTop} from '~components/ScrollToTop';
 import {Sidebar} from '~components/Sidebar';
@@ -33,7 +34,7 @@ import {Content} from '~examples/Content';
 import {HomeContent} from '~overview/HomeContent';
 import {Walkthrough} from '~overview/Walkthrough';
 import {GettingStarted} from '~overview/GettingStarted';
-import {BrowseComponents, BrowseExplorer} from '~overview/BrowseComponents';
+import {BrowseExplorer} from '~overview/BrowseComponents';
 import {ComponentStatus} from '~overview/ComponentStatus';
 
 // layout
@@ -52,48 +53,27 @@ import {GenericErrorBoundary} from '~components/GenericErrorBoundary';
 
 import './App.scss';
 
-const componentsByCategory = docs.reduce((acc, curr) => {
-    const {category, folderName} = curr;
+const ContentRoute = ({routeProps, name}) => {
 
-    return {
-        ...acc,
-        [`/${folderName}`]: category,
-    };
-}, {});
-
-const ContentRoute = ({routeProps, docComponent}) => {
-    const {childComponents} = docComponent;
-
-    // for each component: we create a route
-    const getChildComponents = (childComponentsArray) => {
-        return childComponentsArray.map((childComponentName) => {
-            return docs.find((componentDoc) => {
-                return componentDoc.name === childComponentName;
-            });
-        });
-    };
-
-    const hasChildComponents = Boolean(childComponents) && childComponents.length > 0;
-
-    const childComponentsArr = hasChildComponents
-        ? getChildComponents(childComponents)
-        : [];
+    const libraryComponent = docsByName[name];
 
     return (
         <ContentErrorBoundary>
-            <Content data={{...routeProps, ...docComponent, childComponents: childComponentsArr}} />
+            <Content data={{
+                ...routeProps, 
+                ...libraryComponent, 
+            }} />
         </ContentErrorBoundary>
     );
-}
+};
 
 const App = () => (
     <Router>
         <ScrollToTop />
         <div className="l-docs-app c-docs-app">
-            <Sidebar docs={docs} componentCategories={componentsByCategory} />
-
+            <Sidebar />
             {/** Overview routes  */}
-            <Route exact={true} path="/browse" render={() => <BrowseExplorer docs={docs} />} />/
+            <Route exact={true} path="/browse" render={() => <BrowseExplorer />} />/
             <Route exact={true} path="/" render={() => <HomeContent />} />
             <Route exact={true} path="/status" render={() => <ComponentStatus />} />
             <Route
@@ -102,7 +82,6 @@ const App = () => (
                 render={(routeProps) => <Walkthrough routeProps={routeProps} />}
             />
             {/** End: Overview routes */}
-
             {/** Foundation routes  */}
             <Route exact={true} path="/variables" render={() => <SearchVariables />} />
             <Route exact={true} path="/color" render={() => <Color />} />
@@ -111,21 +90,17 @@ const App = () => (
             <Route exact={true} path="/typography" render={() => <Typography />} />
             <Route exact={true} path="/typography-legacy" render={() => <TypographyLegacy />} />
             {/** End: Foundation routes */}
-
             {/** Layout routes  */}
             <Route exact={true} path="/visibility" render={() => <Visibility />} />
             <Route exact={true} path="/break-word" render={() => <BreakWord />} />
             <Route exact={true} path="/layering" render={() => <Layering />} />
             <Route exact={true} path="/opacity" render={() => <Opacity />} />
-
             <GenericErrorBoundary>
                 <Route path="/layout/:topic?" render={(routeParams) => <Layout routeParams={routeParams} />} />
             </GenericErrorBoundary>
-
             <Route exact={true} path="/grid" render={() => <Grid />} />
             <Route exact={true} path="/templates" render={() => <Templates />} />
             {/** End: Layout routes */}
-
             {/** Writing routes */}
             <Route exact={true} path="/voice-tone" render={() => <VoiceTone />} />
             <Route exact={true} path="/acronyms" render={() => <AcronymsInitialisms />} />
@@ -145,11 +120,7 @@ const App = () => (
             <Route exact={true} path="/words" render={() => <WordList />} />
             <Route exact={true} path="/words-phrases" render={() => <WordsPhrases />} />
             {/** End: Writing routes */}
-
-            {docs
-                .filter((component) => {
-                    return !component.isChildComponent;
-                })
+            {navigationData
                 .map((x, index) => {
                     return (
                         <React.Fragment>
@@ -157,7 +128,7 @@ const App = () => (
                                 exact={true}
                                 key={`route-${index}`}
                                 path={`/${x.folderName}/:topic?`}
-                                render={(routeProps) => <ContentRoute docComponent={x} routeProps={routeProps} />}
+                                render={(routeProps) => <ContentRoute name={x.name} routeProps={routeProps} />}
                             />
                         </React.Fragment>
                     );

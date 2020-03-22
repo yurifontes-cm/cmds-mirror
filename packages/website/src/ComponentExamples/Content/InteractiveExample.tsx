@@ -68,7 +68,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
             componentProps: {
                 ...defaultProps,
             },
-        }
+        };
     }
 
     componentDidMount() {
@@ -87,7 +87,6 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
         if (onPropChange) {
             onPropChange(componentProps);
         }
-        
     }
 
     toggleChoice = (stateKey: string) => () => {
@@ -102,9 +101,9 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                     ...componentProps,
                     [stateKey]: !currentValue,
                 },
-            }
+            };
         });
-    }
+    };
 
     toggleComponentProp = (stateKey: string, stateValue: string) => () => {
         this.setState((currentState) => {
@@ -115,125 +114,112 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                 componentProps: {
                     ...componentProps,
                     [stateKey]: stateValue,
-                }
-            }
+                },
+            };
         });
-    }
+    };
 
     displayProperties = (id, data, componentProps) => {
-        return (
-            Object.keys(data).map((key, index) => {
-                const attributeObject = data[key];
-                const generateName = key.toLowerCase().replace(/\s+/g, '-');
+        return Object.keys(data).map((key, index) => {
+            const attributeObject = data[key];
+            const generateName = key.toLowerCase().replace(/\s+/g, '-');
 
-                const isSelectType =
-                    (data[key][0].type === 'select') ||
-                    (attributeObject[index] && attributeObject[index].type === 'select'); // checks for arrays without explicit object
+            const isSelectType =
+                data[key][0].type === 'select' || (attributeObject[index] && attributeObject[index].type === 'select'); // checks for arrays without explicit object
 
-                if (key !== 'Explicit') {
-                    return (
-                        <div className="cmds-grid__item cmds-grid-3">
-                            <Spacing below="small">
-                                <h4 className="cmds-font-size--base">{key}</h4>
-                            </Spacing>
-                            {isSelectType ? (
-                                <Select
-                                    id={`${id}-${generateName}`}
-                                    value={componentProps[attributeObject[index].propName]}
-                                    onChange={(event) => {
-                                        const propToUpdate = attributeObject[index].propName;
-                                        const valueToUpdate = event.currentTarget.value;
-                                        this.toggleComponentProp(propToUpdate, valueToUpdate)();
-                                    }}
-                                >
-                                    {attributeObject.map((item) => (
-                                        <option value={item.value}>
-                                            {item.displayName}
-                                        </option>
-                                    ))}
-                                </Select>
-                            ) : (
-                                attributeObject.map((item) => {
-                                    const generateName = key.toLowerCase().replace(/\s+/g, '-');
-                                    const generateDisplayName = item.displayName.toLowerCase();
-                                    const generateId = `${id}-${generateName}-${generateDisplayName}`;
-                                    const generateGroupName = `interactive-${id}-${item.propName}`;
+            if (key !== 'Explicit') {
+                return (
+                    <div className="cmds-grid__item cmds-grid-3">
+                        <Spacing below="small">
+                            <h4 className="cmds-font-size--base">{key}</h4>
+                        </Spacing>
+                        {isSelectType ? (
+                            <Select
+                                id={`${id}-${generateName}`}
+                                value={componentProps[attributeObject[index].propName]}
+                                onChange={(event) => {
+                                    const propToUpdate = attributeObject[index].propName;
+                                    const valueToUpdate = event.currentTarget.value;
+                                    this.toggleComponentProp(propToUpdate, valueToUpdate)();
+                                }}>
+                                {attributeObject.map((item) => (
+                                    <option value={item.value}>{item.displayName}</option>
+                                ))}
+                            </Select>
+                        ) : (
+                            attributeObject.map((item) => {
+                                const generateName = key.toLowerCase().replace(/\s+/g, '-');
+                                const generateDisplayName = item.displayName.toLowerCase();
+                                const generateId = `${id}-${generateName}-${generateDisplayName}`;
+                                const generateGroupName = `interactive-${id}-${item.propName}`;
 
-                                    if (item.type === 'choice') {
-                                        return (
-                                            <Choice
-                                                checked={componentProps[item.propName] === item.value}
-                                                type="radio"
-                                                name={generateGroupName}
-                                                label={item.displayName}
-                                                id={generateId}
-                                                onChange={this.toggleComponentProp(item.propName, item.value)}
-                                            />
-                                        );
-                                    }
+                                if (item.type === 'choice') {
+                                    return (
+                                        <Choice
+                                            checked={componentProps[item.propName] === item.value}
+                                            type="radio"
+                                            name={generateGroupName}
+                                            label={item.displayName}
+                                            id={generateId}
+                                            onChange={this.toggleComponentProp(item.propName, item.value)}
+                                        />
+                                    );
+                                }
 
-                                    if (item.type === 'boolean') {
-                                        return (
-                                            <Choice
-                                                // disabled={item.isDisabled}
-                                                checked={componentProps[item.propName] === true}
-                                                type="checkbox"
-                                                name={generateGroupName}
-                                                label={item.displayName}
-                                                id={generateId}
-                                                onChange={this.toggleChoice(item.propName)}
-                                            />
-                                        );
-                                    }
-                                })
-                            )}
-                        </div>
-                    );
-                }
-            })
-        )
-    }
+                                if (item.type === 'boolean') {
+                                    return (
+                                        <Choice
+                                            // disabled={item.isDisabled}
+                                            checked={componentProps[item.propName] === true}
+                                            type="checkbox"
+                                            name={generateGroupName}
+                                            label={item.displayName}
+                                            id={generateId}
+                                            onChange={this.toggleChoice(item.propName)}
+                                        />
+                                    );
+                                }
+                            })
+                        )}
+                    </div>
+                );
+            }
+        });
+    };
 
     displayExplicitProperties = (id, data, componentProps) => {
-        return (
-            Object.keys(data).map((key, index) => {
-                const attributeObject = data[key];
-                const generateName = key.toLowerCase().replace(/\s+/g, '-');
+        return Object.keys(data).map((key, index) => {
+            const attributeObject = data[key];
+            const generateName = key.toLowerCase().replace(/\s+/g, '-');
 
-                if (key === 'Explicit') {
-                    return (
-                        attributeObject.map((item, index) => (
-                            Object.keys(item).map((key, index) => {
-                                const generateName = key.toLowerCase().replace(/\s+/g, '-');
-                                const properties = item[key];
-                                return (
-                                    <div className="cmds-grid__item">
-                                        <h4 className="cmds-font-size--base">{key}</h4>
-                                        <Select
-                                            id={`${id}-${generateName}`}
-                                            value={componentProps[properties[index].propName]}
-                                            onChange={(event) => {
-                                                const propToUpdate = properties[index].propName;
-                                                const valueToUpdate = event.currentTarget.value;
-                                                this.toggleComponentProp(propToUpdate, valueToUpdate)();
-                                            }}
-                                        >
-                                            {properties.map((propertyObject) => (
-                                                <option value={propertyObject.value}>
-                                                    {propertyObject.displayName}
-                                                </option>
-                                            ))}
-                                        </Select>
-                                    </div>
-                                );
-                            })
-                        ))
-                    );
-                }
-            })
-        );
-    }
-
+            if (key === 'Explicit') {
+                return attributeObject.map((item, index) =>
+                    Object.keys(item).map((key, index) => {
+                        const generateName = key.toLowerCase().replace(/\s+/g, '-');
+                        const properties = item[key];
+                        return (
+                            <div className="cmds-grid__item">
+                                <h4 className="cmds-font-size--base">{key}</h4>
+                                <Select
+                                    id={`${id}-${generateName}`}
+                                    value={componentProps[properties[index].propName]}
+                                    onChange={(event) => {
+                                        const propToUpdate = properties[index].propName;
+                                        const valueToUpdate = event.currentTarget.value;
+                                        this.toggleComponentProp(propToUpdate, valueToUpdate)();
+                                    }}>
+                                    {properties.map((propertyObject) => (
+                                        <option value={propertyObject.value}>{propertyObject.displayName}</option>
+                                    ))}
+                                </Select>
+                            </div>
+                        );
+                    })
+                );
+            }
+            return undefined;
+        });
+    };
 
     render() {
         const {
@@ -247,16 +233,14 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
             disclaimerText,
         } = this.props;
 
-        const {
-            componentProps,
-        } = this.state;
+        const {componentProps} = this.state;
 
         const showComponentPreview = (
             <div className="doc-component-preview doc-component-preview--no-border">
                 <div className="doc-component-preview__label">
                     <Lozenge>Preview</Lozenge>
                 </div>
-               {ComponentPreview({componentProps})}
+                {ComponentPreview({componentProps})}
             </div>
         );
 
@@ -283,7 +267,10 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                                 <h4 className="cmds-font-size--base">Explicit properties</h4>
                                             </Spacing>
                                             <Spacing below="base">
-                                                <p className="cmds-font-size--small">These properties are more specific and will override any of the regular properties. Choose the default option to reset.</p>
+                                                <p className="cmds-font-size--small">
+                                                    These properties are more specific and will override any of the
+                                                    regular properties. Choose the default option to reset.
+                                                </p>
                                             </Spacing>
                                             <div className="cmds-grid cmds-grid--gutter-h-large">
                                                 {this.displayExplicitProperties(id, attributesData, componentProps)}
@@ -294,11 +281,11 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                             {this.displayProperties(id, attributesData, componentProps)}
                                         </div>
                                     )}
-                                    {hasDisclaimer &&
+                                    {hasDisclaimer && (
                                         <Spacing top="base">
                                             <p className="cmds-font-size--x-small">{disclaimerText}</p>
                                         </Spacing>
-                                    }
+                                    )}
                                     <Divider spacing="base" />
                                     {controlsData && (
                                         <React.Fragment>
@@ -306,7 +293,9 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                                 <div></div>
                                                 {Object.keys(controlsData).map((key, index) => {
                                                     const item = controlsData[key];
-                                                    const generateDisplayName = item.displayName.toLowerCase().replace(/\s+/g, '-');
+                                                    const generateDisplayName = item.displayName
+                                                        .toLowerCase()
+                                                        .replace(/\s+/g, '-');
                                                     const generateId = `${id}-${generateDisplayName}`;
 
                                                     if (item.type === 'toggle') {
@@ -317,7 +306,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                                                 label={item.displayName}
                                                                 onChange={this.toggleChoice(item.propName)}
                                                             />
-                                                        )
+                                                        );
                                                     }
                                                 })}
                                             </div>
@@ -337,7 +326,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                     </React.Fragment>
                 )}
             </React.Fragment>
-        )
+        );
     }
 }
 
