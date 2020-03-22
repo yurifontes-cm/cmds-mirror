@@ -1,3 +1,9 @@
+## 2.3.2 (2020-03-23)
+
+### 🐛 Bug fix
+
+-   [#1104](https://git.campmon.com/CMDS/cmds/issues/1104) Fix "Out of range" date issue which shouldn't be selectable when interacting with keyboard. ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.3.1 (2020-03-20)
 
 ### 💅 Enhancement
