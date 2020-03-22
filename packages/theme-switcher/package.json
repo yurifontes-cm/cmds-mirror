@@ -17,11 +17,11 @@
     "files": [
         "dist"
     ],
-    "cmds:status": "stable",
+    "status": "stable",
     "category": "structure",
-    "cmds:component": "theme-switcher",
-    "cmds:menuname": "ThemeSwitcher",
-    "cmds:shortdesc": "A tool for us to incrementally move toward our Envelope library",
+    "component": "theme-switcher",
+    "menuname": "ThemeSwitcher",
+    "shortdesc": "A tool for us to incrementally move toward our Envelope library",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
