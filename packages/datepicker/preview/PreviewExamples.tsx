@@ -1,4 +1,4 @@
-import React, {Component, useState} from 'react';
+import React, {Component, useState, Fragment} from 'react';
 import {DateRangePicker} from '../src/DateRangePicker';
 import {Datepicker} from '../src/Datepicker';
 
@@ -819,30 +819,32 @@ const ErrorMsg = () => {
     };
 
     return (
-        <div className="cmds-g-layout-grouping" style={{alignItems: 'start', margin: '30px 0'}}>
-            <Datepicker
-                date={startDateObj} // date prop must be provided so give today's date at least
-                validateErrorMessage={startErrorMsg}
-                label="Start Date"
-                id={startDateId}
-                onDateChange={onDateChange}
-                isDateError={startDateError}
-                isClearable={true}
-            />
-            <Datepicker
-                date={endDateObj}
-                disableDates={{
-                    past: {year: '2018', month: '11', day: '26'},
-                    future: {year: '2018', month: '12', day: '20'},
-                }}
-                validateErrorMessage={endErrorMsg}
-                label="End Date"
-                id={endDateId}
-                onDateChange={onDateChange}
-                isDateError={endDateError}
-                isClearable={true}
-            />
-        </div>
+        <Fragment>
+            <div className="cmds-g-layout-grouping" style={{alignItems: 'start', margin: '30px 0'}}>
+                <Datepicker
+                    date={startDateObj} // date prop must be provided so give today's date at least
+                    validateErrorMessage={startErrorMsg}
+                    label="Start Date"
+                    id={startDateId}
+                    onDateChange={onDateChange}
+                    isDateError={startDateError}
+                    isClearable={true}
+                />
+                <Datepicker
+                    date={endDateObj}
+                    disableDates={{
+                        past: {year: '2018', month: '11', day: '15'},
+                        future: {year: '2018', month: '12', day: '20'},
+                    }}
+                    validateErrorMessage={endErrorMsg}
+                    label="End Date"
+                    id={endDateId}
+                    onDateChange={onDateChange}
+                    isDateError={endDateError}
+                    isClearable={true}
+                />
+            </div>
+        </Fragment>
     );
 };
 
