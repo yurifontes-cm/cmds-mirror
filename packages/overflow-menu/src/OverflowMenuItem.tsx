@@ -1,5 +1,6 @@
 import React, {PureComponent} from 'react';
 import classNames from 'classnames';
+import {Divider} from '@cmds/divider';
 import {HotKeys} from 'react-hotkeys';
 import './OverflowMenuItem.scss';
 
@@ -16,6 +17,10 @@ interface Props {
      * A `href` value for the location the component links to.
      */
     href?: string;
+    /**
+     * Add the divider underneath of the item.
+     */
+    hasDivider?: boolean;
     /**
      * Allows you to add an icon to the left of the component’s text.
      */
@@ -43,13 +48,12 @@ interface Props {
 }
 
 class OverflowMenuItem extends PureComponent<Props> {
-
     handleClick = (event: React.MouseEvent<HTMLElement>) => {
         const {onClose = () => {}, href, onClick = () => {}} = this.props;
 
         onClick(event);
         onClose();
-    }
+    };
 
     handleEnter = (event?: KeyboardEvent) => {
         event!.preventDefault();
@@ -57,33 +61,20 @@ class OverflowMenuItem extends PureComponent<Props> {
 
         onClick(event as any);
         onClose();
-    }
+    };
 
     render = () => {
-        const {
-            children,
-            href,
-            iconSlot,
-            isDestructiveAction,
-            onClick,
-            parentId,
-            id,
-        } = this.props;
+        const {children, hasDivider, href, iconSlot, isDestructiveAction, onClick, parentId, id} = this.props;
 
         const Tag = onClick ? 'button' : 'a';
 
-        const classList = classNames(
-            {
-                'cmds-overflow-menu__item': true,
-                'is-destructive': isDestructiveAction,
-            }
-        );
+        const classList = classNames({
+            'cmds-overflow-menu__item': true,
+            'is-destructive': isDestructiveAction,
+        });
 
         return (
-            <li
-                className={classList}
-                role="none"
-            >
+            <li className={classList} role="none">
                 <HotKeys keyMap={{ENTER: ['Enter']}} handlers={{ENTER: this.handleEnter}}>
                     <Tag
                         className={`cmds-overflow-menu__item-inner qa-${parentId}-item-${id}`}
@@ -93,16 +84,12 @@ class OverflowMenuItem extends PureComponent<Props> {
                             event.preventDefault();
                         }}
                         role="menuitem"
-                        tabIndex={-1}
-                    >
-                        {iconSlot && (
-                            <span className="cmds-overflow-menu__item-icon">
-                                {iconSlot}
-                            </span>
-                        )}
+                        tabIndex={-1}>
+                        {iconSlot && <span className="cmds-overflow-menu__item-icon">{iconSlot}</span>}
                         <span className="cmds-overflow-menu__item-text">{children}</span>
                     </Tag>
                 </HotKeys>
+                {hasDivider && <Divider />}
             </li>
         );
     };
