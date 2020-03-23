@@ -1,7 +1,5 @@
-#### 2.2.0 (23 Mar 2020)
+#### 2.1.0 (23 Mar 2020)
 * Add: CSS theme for `envelope-bridge` supplied by the `<ThemeSwitcher>` component. 
-
-#### 2.1.0 (10 Mar 2020)
 * Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 2.0.6 (18 Nov 2019)
