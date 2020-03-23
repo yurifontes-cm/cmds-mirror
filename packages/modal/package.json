@@ -44,7 +44,7 @@
         "react-focus-lock": "1.19.1"
     },
     "devDependencies": {
-        "@cm-utils/react-preview-app": "^3.3.8",
+        "@cm-utils/react-preview-app": "^3.3.9",
         "@cmds/button": "^9.2.0",
         "@cmds/choice": "^2.0.6",
         "@cmds/css-internal": "*",

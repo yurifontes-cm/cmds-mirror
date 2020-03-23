@@ -914,7 +914,7 @@ const scrollableContent = () => (
                         onClose={onClose}
                         width={665}
                         height={200}
-                        scrollableContent={true}>
+                        scrollableContent={false}>
                         <p>
                             Completing these actions will help you to get a good start, and get the most out of Campaign
                             Monitor.
@@ -1837,6 +1837,43 @@ const ModalEscapeExclusion = () => {
     );
 }
 
+const ModalDismissOutsideExample = () => {
+    const [isModalActive, setModalActive] = useState(false);
+
+    return (
+        <div>
+            <Button
+                id="wat"
+                onClick={() => {
+                    setModalActive(!isModalActive);
+                }}>
+                Open me
+            </Button>
+            {isModalActive && (
+                <Modal
+                    isDismissibleOutside={true}
+                    id="open-modal"
+                    heading="It looks like you just opened a modal."
+                    onClose={() => {
+                        setModalActive(!isModalActive)
+                    }}
+                    width={600}
+                    // autoFocusLock={false}
+                >
+                    <Spacing outsideSize="base">
+                        <h2 className="cmds-title"><span role="img">☝️</span> Click outside the Modal to dismiss it.</h2>
+                        <p>CMDS serves to facilitate product teams in building UI, by providing installable packages for individual components, guidelines for copy, and standards for color, typography, and other aspects of design. Every component is built to HTML/CSS and JavaScript crew standards.</p>
+                        <p>Copy the random code below! (I mean, it’s just a test.)</p>
+                    </Spacing>
+                    <Codeblock language="none">
+                    {`https://cmds.campmon.com/#/modal/examples`}
+                    </Codeblock>
+                </Modal>
+            )}
+        </div>
+    );
+}
+
 const examples = [
     {
         name: 'Default',
@@ -1849,6 +1886,7 @@ const examples = [
     {
         name: 'Input focus',
         component: focusInput,
+        category: 'Focus variants',
     },
     {
         name: 'Extended buttons',
@@ -1867,16 +1905,19 @@ const examples = [
         component: noClose,
     },
     {
-        name: 'Scrollable',
+        name: 'Default',
         component: scrollable,
+        category: 'Scrolling variants',
     },
     {
         name: 'Scrollable content',
         component: scrollableContent,
+        category: 'Scrolling variants',
     },
     {
         name: 'Scrollable body content',
         component: scrollableBodyContent,
+        category: 'Scrolling variants',
     },
     {
         name: 'Overflowing content',
@@ -1889,26 +1930,37 @@ const examples = [
     {
         name: 'Large scrollable content',
         component: largeScrollableContent,
+        category: 'Scrolling variants',
     },
     {
         name: 'Large scrollable content with no heading',
         component: largeScrollableContentNoHeading,
+        category: 'Scrolling variants',
     },
     {
         name: 'Large scrollable content centered',
         component: largeScrollableContentCentered,
+        category: 'Scrolling variants',
     },
     {
         name: 'Focus lock test',
         component: focusLockTest,
+        category: 'Focus variants',
     },
     {
         name: 'Focus lock autoFocus off',
         component: AutoFocusOff,
+        category: 'Focus variants',
     },
     {
         name: 'Codeblock with Copy button',
         component: ModalCodeblockExample,
+        category: 'Focus variants',
+    },
+    {
+        name: 'Default',
+        component: ModalDismissOutsideExample,
+        category: 'Dismiss outside'
     },
     {
         name: 'Exclude input and textarea',
