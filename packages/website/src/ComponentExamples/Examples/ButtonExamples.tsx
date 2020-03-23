@@ -5,7 +5,7 @@ import {Button} from '@cmds/button';
 import {Choice} from '@cmds/choice';
 import {Divider} from '@cmds/divider';
 import {Spacing} from '@cmds/spacing';
-import {ArrowRightIcon, CloseCircleIcon} from '@cmds/icon';
+import {AddIcon, ArrowRightIcon, CloseCircleIcon} from '@cmds/icon';
 import {Codeblock} from '@cmds/codeblock';
 
 import {generateCodeSample} from './exampleHelpers';
@@ -25,6 +25,7 @@ interface ButtonConfigExampleProps {
 }
 
 enum ButtonAttributesKeys {
+    hasIcon = 'hasIcon',
     isDisabled = 'isDisabled',
     isIconButton = 'isIconButton',
     isLoading = 'isLoading',
@@ -52,6 +53,7 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
             appearance: 'primary',
             buttonText: 'Send a test campaign',
             isDisabled: false,
+            hasIcon: false,
             isIconButton: false,
             isLoading: false,
             size: ButtonSizeKeys.large,
@@ -110,11 +112,12 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
     render() {
         const {setExampleCode} = this.props;
 
-        const {appearance, isDisabled, isIconButton, isLoading, size} = this.state;
+        const {appearance, hasIcon, isDisabled, isIconButton, isLoading, size} = this.state;
 
         // this is here because we need the props to match up to their configured props
         const bridgingStateProps = {
             appearance,
+            hasIcon,
             isDisabled,
             isIconOnly: isIconButton,
             isLoading,
@@ -125,6 +128,7 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
             this.state.appearance === ButtonAppearanceKeys.link ||
             this.state.appearance === ButtonAppearanceKeys.linkSecondary;
         const buttonIsSmall = this.state.size === ButtonSizeKeys.small;
+        const buttonIsFull = this.state.size === ButtonSizeKeys.full;
 
         // we will probably need to type this
         const codeSampleConfig = {
@@ -132,6 +136,7 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
             // boolean based for now
             children: 'Send a test',
             implicitProperties: {
+                hasIcon: false,
                 isDisabled: false,
                 isIconOnly: false,
                 isLoading: false,
@@ -159,6 +164,11 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
                         children: `<CloseCircleIcon size="32" />`,
                     },
                 },
+                hasIcon: {
+                    true: {
+                        children: `<AddIcon size="16" /> Manage tags`,
+                    }
+                }
             },
             properties: {
                 appearance: {
@@ -189,6 +199,12 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
                     type: 'boolean',
                     disabledBy: {},
                 },
+                hasIcon: {
+                    type: 'boolean',
+                    disabledBy: {
+                        hasIcon: [true]
+                    },
+                }
             },
         };
 
@@ -260,7 +276,7 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
                                         <h4 className="cmds-font-size--base">Size</h4>
                                     </Spacing>
                                     <Choice
-                                        disabled={isIconButton || buttonIsLink}
+                                        disabled={isIconButton || buttonIsLink || hasIcon}
                                         checked={size === ButtonSizeKeys.small}
                                         type="radio"
                                         name="interactive-button-size"
@@ -278,7 +294,7 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
                                         onChange={this.setSizeChoice(ButtonSizeKeys.large)}
                                     />
                                     <Choice
-                                        disabled={isIconButton || buttonIsLink}
+                                        disabled={isIconButton || buttonIsLink || hasIcon}
                                         checked={size === ButtonSizeKeys.full}
                                         type="radio"
                                         name="interactive-button-size"
@@ -316,6 +332,17 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
                                         onChange={this.toggleChoice(ButtonAttributesKeys.isLoading)}
                                     />
                                     <Choice
+                                        disabled={isIconButton || buttonIsLink || buttonIsSmall || buttonIsFull}
+                                        checked={
+                                            this.state.hasIcon && !isIconButton
+                                        }
+                                        type="checkbox"
+                                        name="interactive-button-attribute"
+                                        label="Has icon with text"
+                                        id="icon-text-button"
+                                        onChange={this.toggleChoice(ButtonAttributesKeys.hasIcon)}
+                                    />
+                                    <Choice
                                         checked={isIconButton}
                                         type="checkbox"
                                         name="interactive-button-attribute"
@@ -337,7 +364,11 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
                                     isIconOnly={isIconButton}
                                     isLoading={isLoading && !buttonIsLink && !buttonIsSmall && !isIconButton}
                                     size={size}>
-                                    {isIconButton ? <CloseCircleIcon size="32" /> : this.buttonText(appearance)}
+                                    {isIconButton && (
+                                        <CloseCircleIcon size="32" />
+                                    )}
+                                    {(!isIconButton && hasIcon) && <AddIcon size="16" />}
+                                    {(!isIconButton && !hasIcon) ? this.buttonText(appearance) : 'Manage tags'}
                                 </Button>
                             </div>
                         </Spacing>
