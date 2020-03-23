@@ -27,6 +27,7 @@ interface Props {
     height?: number;
     id?: string;
     isContentCenter?: boolean;
+    isDismissibleOutside?: boolean;
     isFocusLockDisabled?: boolean;
     isHtmlBodyScrollable?: boolean;
     onClose: () => void;
@@ -59,6 +60,8 @@ class Modal extends PureComponent<Props> {
         id: PropTypes.string,
         /** Align the content center both vertically and horizontally. */
         isContentCenter: PropTypes.bool,
+        /** Allows the Modal to be dismissed by clicking the area outside of it. */
+        isDismissibleOutside: PropTypes.bool,
         /** Enables `body` content scrollable  */
         isHtmlBodyScrollable: PropTypes.bool,
         /** A hook to fire when the close button is clicked. To be set in the parent component. */
@@ -94,11 +97,29 @@ class Modal extends PureComponent<Props> {
     };
 
     componentDidMount() {
-        const {isHtmlBodyScrollable, onOpen} = this.props;
+        const {
+            isDismissibleOutside,
+            isHtmlBodyScrollable,
+            onClose,
+            onOpen,
+        } = this.props;
+
         const body = document.querySelector('body');
+        const modalOuter = document.querySelector<HTMLDivElement>('.cmds-modal');
+        const modalInner = document.querySelector<HTMLDivElement>('.cmds-modal__inner');
 
         if (body && !isHtmlBodyScrollable) {
             body.style.overflow = 'hidden';
+        }
+
+        if (modalOuter && modalInner && isDismissibleOutside) {
+            modalOuter.addEventListener('mousedown', () => {
+                onClose();
+            });
+
+            modalInner.addEventListener('mousedown', (event: MouseEvent) => {
+                event.stopPropagation();
+            });
         }
 
         document.addEventListener('keydown', this.escModal, false);
