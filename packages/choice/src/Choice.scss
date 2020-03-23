@@ -1,4 +1,4 @@
-@import '@cmds/css-internal/index';
+@import '@cmds/css-internal/index.scss';
 
 /**
  * Choice
@@ -320,4 +320,53 @@
 
 .cmds-choice-group-child-list > li > .cmds-choice {
     margin-bottom: rem($cmds-g-space-tiny); // [1]
+}
+
+/**
+ * Envelope bridging theme:
+ * - Size of checkbox and radio increased
+ * - Style of border and radio altered
+ * - Alignment of label on large checkbox/radio
+ */
+
+.cmds-theme-envelope-bridge .cmds-choice-input.cmds-choice-input--checkbox {
+    height: rem($cmds-g-space-base);
+    width: rem($cmds-g-space-base);
+}
+
+.cmds-theme-envelope-bridge .cmds-choice-styled.cmds-choice-styled--checkbox {
+    border-radius: rem($cmds-g-border-radius-small);
+    border-width: rem(2);
+    height: rem($cmds-g-space-base);
+    width: rem($cmds-g-space-base);
+}
+
+.cmds-theme-envelope-bridge .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
+    border-width: rem(3);
+    height: rem($cmds-g-space-tiny);
+    top: rem(4);
+    width: rem($cmds-g-space-small);
+}
+
+.cmds-theme-envelope-bridge .cmds-choice-styled + .cmds-choice-label {
+    font-size: rem($cmds-g-font-size);
+    padding-left: rem($cmds-g-space-base);
+    position: relative;
+    top: rem(3);
+}
+
+.cmds-theme-envelope-bridge .cmds-choice-input:checked + .cmds-choice-styled--radio {
+    background: $cmds-g-color-white;
+}
+
+.cmds-theme-envelope-bridge .cmds-choice-styled--radio {
+    border-width: rem(2);
+    height: rem($cmds-g-space-base);
+    width: rem($cmds-g-space-base);
+}
+
+.cmds-theme-envelope-bridge .cmds-choice-styled--radio .cmds-choice-styled__inner {
+    background: $cmds-g-color-blue-400;
+    height: rem($cmds-g-space-small);
+    width: rem($cmds-g-space-small);
 }
