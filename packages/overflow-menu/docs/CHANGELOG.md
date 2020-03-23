@@ -1,10 +1,7 @@
-#### 4.2.0 (23 Mar 2020)
+#### 4.1.0 (23 Mar 2020)
 
 -   Add: hasDivider prop, this prop adds a divider the overflowmenu item.
-
-#### 4.1.0 (10 Mar 2020)
-
--   Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+-   (tailed) Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 4.0.1 (30 Dec 2019)
 
