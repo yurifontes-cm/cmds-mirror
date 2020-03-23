@@ -4,6 +4,7 @@ import {Choice, ChoiceGroup} from '../src';
 import uuid from 'uuid';
 import styled from 'styled-components';
 import {Spacing} from '@cmds/spacing';
+import {ThemeSwitcher} from '@cmds/theme-switcher';
 
 import '@cm-utils/polyfills';
 
@@ -188,6 +189,90 @@ class ChoiceGroupContainer extends Component {
 }
 
 const examples = [
+    {
+        name: 'Envelope bridge Radio',
+        category: 'Themed',
+        component: () => {
+            return (<ThemeSwitcher theme="envelope-bridge"><StatePanel>
+                {({toggleRadio, checked}) => (
+                    <form>
+                        <Choice
+                            checked={checked === '1'}
+                            onChange={toggleRadio('1')}
+                            id="songs-pre-selected_1"
+                            label="Island in the Sun 🌴"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '2'}
+                            onChange={toggleRadio('2')}
+                            id="songs-pre-selected_2"
+                            label="Video Killed the Radio Star 📼"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '3'}
+                            onChange={toggleRadio('3')}
+                            id="songs-pre-selected_3"
+                            label="Lightning Crashes 🌩"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            checked={checked === '4'}
+                            onChange={toggleRadio('4')}
+                            id="songs-pre-selected_4"
+                            label="The Ballad of John and Yoko 🎶"
+                            name="songs-pre-selected"
+                        />
+                    </form>
+                )}
+            </StatePanel></ThemeSwitcher>)
+        }
+    },
+    {
+        name: 'Envelope bridge Checkbox',
+        category: 'Themed',
+        component: () => {
+            return (<ThemeSwitcher theme="envelope-bridge"><StatePanel>
+                {({toggleRadio, checked}) => (
+                    <form>
+                        <Choice
+                            type="checkbox"
+                            checked={checked === '1'}
+                            onChange={toggleRadio('1')}
+                            id="songs-pre-selected_1"
+                            label="Island in the Sun 🌴"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            type="checkbox"
+                            checked={checked === '2'}
+                            onChange={toggleRadio('2')}
+                            id="songs-pre-selected_2"
+                            label="Video Killed the Radio Star 📼"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            type="checkbox"
+                            checked={checked === '3'}
+                            onChange={toggleRadio('3')}
+                            id="songs-pre-selected_3"
+                            label="Lightning Crashes 🌩"
+                            name="songs-pre-selected"
+                        />
+                        <Choice
+                            type="checkbox"
+                            checked={checked === '4'}
+                            onChange={toggleRadio('4')}
+                            id="songs-pre-selected_4"
+                            label="The Ballad of John and Yoko 🎶"
+                            name="songs-pre-selected"
+                        />
+                    </form>
+                )}
+            </StatePanel></ThemeSwitcher>)
+        }
+    },
     {
         name: 'Default',
         category: 'Radio',

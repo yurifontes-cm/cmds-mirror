@@ -19,7 +19,13 @@
     "start": "npm run preview"
   },
   "keywords": [
-    "form", "panel", "box", "radio", "checkbox", "radio", "interactive"
+    "form",
+    "panel",
+    "box",
+    "radio",
+    "checkbox",
+    "radio",
+    "interactive"
   ],
   "files": [
     "dist"
@@ -42,6 +48,7 @@
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.8",
+    "@cmds/theme-switcher": "^0.1.1",
     "cross-env": "^6.0.3"
   },
   "peerDependencies": {
