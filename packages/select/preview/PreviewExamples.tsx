@@ -2,6 +2,7 @@ import React, {Component, useState} from 'react';
 import {Select} from '../src';
 import {Button} from '@cmds/button';
 import {Input} from '@cmds/input';
+import {ThemeSwitcher} from '@cmds/theme-switcher';
 
 const optionList = [
     {
@@ -19,6 +20,22 @@ const optionList = [
 ];
 
 const examples = [
+    {
+        name: 'Envelope bridge',
+        category: 'Themed',
+        component: () => {
+            return (
+            <ThemeSwitcher theme="envelope-bridge">
+                <div className="example">
+                    <Select label="Choose an option" id="yep">
+                        <option>wat</option>
+                        <option>hokay</option>
+                        <option>yeaaay</option>
+                    </Select>
+                </div>
+            </ThemeSwitcher>)
+        }
+    },
     {
         name: 'Default',
         category: 'Default',

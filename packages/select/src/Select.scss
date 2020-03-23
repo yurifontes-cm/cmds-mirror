@@ -118,3 +118,15 @@
     color: $cmds-g-color-form-validation-error;
     font-style: normal;
 }
+
+/**
+ * Envelope bridging theme, 16px font sizes, margin on select label to match
+ */
+.cmds-theme-envelope-bridge .cmds-select .cmds-label {
+    font-size: rem($cmds-g-font-size);
+    margin-bottom: rem($cmds-g-space-small);
+}
+
+.cmds-theme-envelope-bridge .cmds-select__control {
+    font-size: rem($cmds-g-font-size);
+}
