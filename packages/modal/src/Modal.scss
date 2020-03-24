@@ -61,6 +61,10 @@
     transform: initial;
 }
 
+.cmds-modal__click-outside {
+   background: rgba($cmds-g-color-grey-500, 0.5); 
+}
+
 .cmds-modal__inner {
     align-items: stretch;
     animation: modal-animation $cmds-g-transition-base $cmds-g-transition-ease-in-out;

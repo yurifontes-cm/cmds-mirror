@@ -221,10 +221,9 @@ class Modal extends PureComponent<Props> {
 
         return (
             <FocusLock disabled={isFocusLockDisabled} autoFocus={isAutofocused}>
-                
-                
+
                     <div className={modalClassList}>
-                        <div style={{border: '1px solid #f0f'}}>
+                        <div className="cmds-modal__click-outside" style={{border: '1px solid #f0f'}}>
                         <ReactClickOutside id={`modal-${id}`} callback={isDismissibleOutside ? onClose : () => {}}>
                         <div
                             {...props}
@@ -282,7 +281,6 @@ class Modal extends PureComponent<Props> {
                         </ReactClickOutside>
                          </div>
                     </div>
-                
             </FocusLock>
         );
     }
