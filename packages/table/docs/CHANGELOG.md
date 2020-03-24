@@ -1,3 +1,6 @@
+#### 9.0.1 (25 Mar 2020)
+* Fix: Change `isSticky` prop to not be required.
+
 #### 9.0.0 (20 Mar 2020)
 * Add: `isSticky` prop to Table to allow table header to remain sticky when scrolling.
 * Add: `stickyOffset` prop to `Th` component to allow top offset for sticky table headers.
