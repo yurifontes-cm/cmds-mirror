@@ -10,7 +10,7 @@ interface Props {
     children: React.ReactNode | React.ReactNode[];
     hasBorderBottom?: boolean;
     id: string;
-    isSticky: boolean;
+    isSticky?: boolean;
     qaOverride?: string;
 }
 
