@@ -2,6 +2,7 @@ import React, {Component, useState, useEffect} from 'react';
 import {Button} from '@cmds/button';
 import {Modal} from '../src';
 import {Input} from '@cmds/input';
+import {Textarea} from '@cmds/textarea';
 import {Tooltip} from '@cmds/tooltip';
 import {Spacing} from '@cmds/spacing';
 import {Codeblock} from '@cmds/codeblock';
@@ -1784,12 +1785,52 @@ const ModalCodeblockExample = () => {
                     }}
                     width={600}
                 >
-                    <Spacing outsideSize="base">
+                    <Spacing below="base">
                         <p>Use this address to share these results with anyone. They'll only see these test results, and won't have any access to your account.</p>
                     </Spacing>
                     <Codeblock isButtonVisible={true} language="none">
                     {`https://g1.deploycreatesend.com/screens/r/53EA7DB738BE17FA`}
                     </Codeblock>
+                </Modal>
+            )}
+        </div>
+    );
+}
+
+const ModalEscapeExclusion = () => {
+    const [isModalActive, setModalActive] = useState(false);
+
+    return (
+        <div>
+            <Button
+                id="wat"
+                onClick={() => {
+                    setModalActive(!isModalActive);
+                }}>
+                Try to escape
+            </Button>
+            {isModalActive && (
+                <Modal
+                    id="share-test-results"
+                    heading="You cannot Escape from this Modal when any input is focused."
+                    onClose={() => {
+                        setModalActive(!isModalActive)
+                    }}
+                    onCloseExclusions={['input', 'textarea']}
+                    width={600}
+                >
+                    <Spacing below="base">
+                        <h2 className="cmds-title">Just try. <span role="img">😜</span></h2>
+                        <p>Use this address to share these results with anyone. They'll only see these test results, and won't have any access to your account.</p>
+                    </Spacing>
+                    <Spacing between="base">
+                        <Button id="random-button">Some random button</Button>
+                        <Input label="Your name" />
+                        <Textarea label="Why are you here?" />
+                        <Codeblock isButtonVisible={true} language="none">
+                        {`https://g1.deploycreatesend.com/screens/r/53EA7DB738BE17FA`}
+                        </Codeblock>
+                    </Spacing>
                 </Modal>
             )}
         </div>
@@ -1868,6 +1909,11 @@ const examples = [
     {
         name: 'Codeblock with Copy button',
         component: ModalCodeblockExample,
+    },
+    {
+        name: 'Exclude input and textarea',
+        component: ModalEscapeExclusion,
+        category: 'onClose Exclusion'
     },
 ];
 
