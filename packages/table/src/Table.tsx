@@ -10,6 +10,7 @@ interface Props {
     children: React.ReactNode | React.ReactNode[];
     hasBorderBottom?: boolean;
     id: string;
+    isSticky: boolean;
     qaOverride?: string;
 }
 
@@ -39,6 +40,10 @@ class Table extends PureComponent<Props> {
          * A unique identifier for the component.
          */
         id: PropTypes.string,
+        /**
+         * Sets the table's `th` elements to be position sticky.
+         */
+        isSticky: PropTypes.bool,
     };
 
     static defaultProps = {
@@ -54,12 +59,14 @@ class Table extends PureComponent<Props> {
             density,
             hasBorderBottom,
             id,
+            isSticky,
             qaOverride,
         } = this.props;
 
         const classList = classNames(
             {
                 'cmds-table': true,
+                [`cmds-table--is-sticky`]: isSticky,
                 [`cmds-table--density-${density}`]: density,
                 [`cmds-table--${appearance}`]: appearance,
                 [`cmds-table--cellspacing-${cellSpacing}`]: cellSpacing,

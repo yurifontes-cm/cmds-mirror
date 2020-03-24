@@ -2719,6 +2719,42 @@ const selectableTableData = [
         campaignName: 'This Time Tomorrow',
         lastEdited: '6 days ago',
     },
+    {
+        id: '9',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Dope Calypso',
+        lastEdited: '10 days ago',
+    },
+    {
+        id: '10',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Tinderbox',
+        lastEdited: '14 February 2020',
+    },
+    {
+        id: '11',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Neighbour Neighbour',
+        lastEdited: '11 February 2020',
+    },
+    {
+        id: '12',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Everything I Do Is Replaced By Two',
+        lastEdited: 'Last year',
+    },
+    {
+        id: '13',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Still Want You Around Me',
+        lastEdited: 'Last year',
+    },
+    {
+        id: '14',
+        href: 'https://cmds.campmon.com/',
+        campaignName: 'Our Days Are Numbered',
+        lastEdited: 'Last year',
+    },
 ];
 
 const tableActionsData = [
@@ -3122,7 +3158,1291 @@ const favoriteSelectableTable = () => (
     <FavoriteSelectableTable />
 );
 
+const StickyCompact = () => {
+    return (
+        <Table isSticky={true} density='compact'>
+        <thead>
+            <tr>
+                <Th textAlign="left">Campaign</Th>
+                <Th width="19%" textAlign="right">Last edited</Th>
+                <Th width="72">
+                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                </Th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Murder on the Dancefloor</a></Td>
+                <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                <Td>
+                    <OverflowMenu id="two">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Why Don’t We Do Something</a></Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+                <Td>
+                    <OverflowMenu id="three">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Test campaign – 1 July 2019</a></Td>
+                <Td verticalAlign="middle" textAlign="right">1 month ago</Td>
+                <Td>
+                    <OverflowMenu id="four">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">This Old Heart of Mine</a></Td>
+                <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
+                <Td>
+                    <OverflowMenu id="five">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Superboy and Supergirl</a></Td>
+                <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
+                <Td>
+                    <OverflowMenu id="six">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Love Really Hurts Without You</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Wednesday, 5 June 2019</Td>
+                <Td>
+                    <OverflowMenu id="seven">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Everybody Wants to Rule the World</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Friday, 23 November 2018</Td>
+                <Td>
+                    <OverflowMenu id="eight">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">I bless the rains down in Africa!</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Wednesday, 21 November 2018</Td>
+                <Td>
+                    <OverflowMenu id="nine">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+        </tbody>
+    </Table>
+    );
+}
+
+const StickyComfortable = () => {
+    return (<Table isSticky={true}>
+        <thead>
+            <tr>
+                <Th textAlign="left">Campaign</Th>
+                <Th width="19%" textAlign="right">Last edited</Th>
+                <Th width="72">
+                    <span className="cmds-g-visuallyhidden">Other actions</span>
+                </Th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                <Td>
+                    <OverflowMenu id="one">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Murder on the Dancefloor</a></Td>
+                <Td verticalAlign="middle" textAlign="right">3 minutes ago</Td>
+                <Td>
+                    <OverflowMenu id="two">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Why Don’t We Do Something</a></Td>
+                <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+                <Td>
+                    <OverflowMenu id="three">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Test campaign – 1 July 2019</a></Td>
+                <Td verticalAlign="middle" textAlign="right">1 month ago</Td>
+                <Td>
+                    <OverflowMenu id="four">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">This Old Heart of Mine</a></Td>
+                <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
+                <Td>
+                    <OverflowMenu id="five">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Superboy and Supergirl</a></Td>
+                <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
+                <Td>
+                    <OverflowMenu id="six">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Love Really Hurts Without You</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Wednesday, 5 June 2019</Td>
+                <Td>
+                    <OverflowMenu id="seven">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Everybody Wants to Rule the World</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Friday, 23 November 2018</Td>
+                <Td>
+                    <OverflowMenu id="eight">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+            <tr>
+                <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">I bless the rains down in Africa!</a></Td>
+                <Td verticalAlign="middle" textAlign="right">Wednesday, 21 November 2018</Td>
+                <Td>
+                    <OverflowMenu id="nine">
+                        <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                        <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                        <OverflowMenuItem
+                            isDestructiveAction={true}
+                            onClick={() => console.log('Delete!')}
+                        >
+                            Delete
+                        </OverflowMenuItem>
+                    </OverflowMenu>
+                </Td>
+            </tr>
+        </tbody>
+    </Table>);
+}
+
+const StickyComfortableWithOffset = () => {
+    return (
+        <React.Fragment>
+            <div
+                style={{
+                    alignItems: 'center',
+                    backgroundColor: 'rgb(240, 240, 240)',
+                    display: 'flex',
+                    height: '60px',
+                    padding: '0 2rem',
+                    position: 'sticky',
+                    top: '0',
+                    verticalAlign: 'middle',
+                    width: '100%',
+                    zIndex: '6',
+                }}
+            >
+                <h2><span role="img">🍯</span> Some nice bit of text outside of the table that should actually be visible all the time</h2>
+            </div>
+            <Table isSticky={true}>
+                <thead>
+                    <tr>
+                        <Th stickyOffset={60} textAlign="left">Campaign</Th>
+                        <Th stickyOffset={60} width="19%" textAlign="right">Last edited</Th>
+                        <Th stickyOffset={60} width="72">
+                            <span className="cmds-g-visuallyhidden">Other actions</span>
+                        </Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Lowbrow</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                        <Td>
+                            <OverflowMenu id="v-1">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Covered in Chrome</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">6 minutes ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-2">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Saramona Said</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">34 minutes ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-3">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">In The Aisle</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">3 hours ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-4">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">OK Cathedral</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">9 hours ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-5">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Fur Eyes</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">12 hours ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-6">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Gold Coast</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">15 hours ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-7">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Liars</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">18 hours ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-8">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Eightfold</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">22 hours ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-9">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">yesterday</Td>
+                        <Td>
+                            <OverflowMenu id="one">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Murder on the Dancefloor</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+                        <Td>
+                            <OverflowMenu id="two">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Why Don’t We Do Something</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+                        <Td>
+                            <OverflowMenu id="three">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Test campaign – 1 July 2019</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">1 month ago</Td>
+                        <Td>
+                            <OverflowMenu id="four">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">This Old Heart of Mine</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
+                        <Td>
+                            <OverflowMenu id="five">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Superboy and Supergirl</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
+                        <Td>
+                            <OverflowMenu id="six">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Love Really Hurts Without You</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">Wednesday, 5 June 2019</Td>
+                        <Td>
+                            <OverflowMenu id="seven">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Everybody Wants to Rule the World</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">Friday, 23 November 2018</Td>
+                        <Td>
+                            <OverflowMenu id="eight">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">I bless the rains down in Africa!</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">Wednesday, 21 November 2018</Td>
+                        <Td>
+                            <OverflowMenu id="nine">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                </tbody>
+            </Table>
+        </React.Fragment>
+    );
+}
+
+const StickyCompactWithOffset = () => {
+    return (
+        <React.Fragment>
+            <div
+                style={{
+                    alignItems: 'center',
+                    backgroundColor: 'rgb(240, 240, 240)',
+                    display: 'flex',
+                    height: '60px',
+                    padding: '0 2rem',
+                    position: 'sticky',
+                    top: '0',
+                    verticalAlign: 'middle',
+                    width: '100%',
+                    zIndex: '6',
+                }}
+            >
+                <h2><span role="img">🍯</span> Some nice bit of text outside of the table that should actually be visible all the time</h2>
+            </div>
+            <Table density="compact" isSticky={true}>
+                <thead>
+                    <tr>
+                        <Th stickyOffset={60} textAlign="left">Campaign</Th>
+                        <Th stickyOffset={60} width="19%" textAlign="right">Last edited</Th>
+                        <Th stickyOffset={60} width="72">
+                            <span className="cmds-g-visuallyhidden">Other actions</span>
+                        </Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Lowbrow</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">Just now</Td>
+                        <Td>
+                            <OverflowMenu id="v-1">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Covered in Chrome</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">6 minutes ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-2">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Saramona Said</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">34 minutes ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-3">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">In The Aisle</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">3 hours ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-4">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">OK Cathedral</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">9 hours ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-5">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Fur Eyes</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">12 hours ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-6">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Gold Coast</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">15 hours ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-7">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Liars</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">18 hours ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-8">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Eightfold</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">22 hours ago</Td>
+                        <Td>
+                            <OverflowMenu id="v-9">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Keep on Running</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">yesterday</Td>
+                        <Td>
+                            <OverflowMenu id="one">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Murder on the Dancefloor</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+                        <Td>
+                            <OverflowMenu id="two">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Why Don’t We Do Something</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">2 days ago</Td>
+                        <Td>
+                            <OverflowMenu id="three">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Test campaign – 1 July 2019</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">1 month ago</Td>
+                        <Td>
+                            <OverflowMenu id="four">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">This Old Heart of Mine</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
+                        <Td>
+                            <OverflowMenu id="five">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Superboy and Supergirl</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">2 months ago</Td>
+                        <Td>
+                            <OverflowMenu id="six">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Love Really Hurts Without You</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">Wednesday, 5 June 2019</Td>
+                        <Td>
+                            <OverflowMenu id="seven">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">Everybody Wants to Rule the World</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">Friday, 23 November 2018</Td>
+                        <Td>
+                            <OverflowMenu id="eight">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                    <tr>
+                        <Td verticalAlign="middle" hasSubtleLink={true}><a href="https://cmds.campmon.com">I bless the rains down in Africa!</a></Td>
+                        <Td verticalAlign="middle" textAlign="right">Wednesday, 21 November 2018</Td>
+                        <Td>
+                            <OverflowMenu id="nine">
+                                <OverflowMenuItem onClick={() => console.log('Duplicate')}>Duplicate</OverflowMenuItem>
+                                <OverflowMenuItem onClick={() => console.log('Run a design and spam test')}>Run a design and spam test</OverflowMenuItem>
+                                <OverflowMenuItem
+                                    isDestructiveAction={true}
+                                    onClick={() => console.log('Delete!')}
+                                >
+                                    Delete
+                                </OverflowMenuItem>
+                            </OverflowMenu>
+                        </Td>
+                    </tr>
+                </tbody>
+            </Table>
+        </React.Fragment>
+    );
+}
+
+const StickyCompactWithOffsetSelectable = () => {
+    return (
+        <React.Fragment>
+            <div
+                style={{
+                    alignItems: 'center',
+                    backgroundColor: 'rgb(240, 240, 240)',
+                    display: 'flex',
+                    height: '60px',
+                    padding: '0 2rem',
+                    position: 'sticky',
+                    top: '0',
+                    verticalAlign: 'middle',
+                    width: '100%',
+                    zIndex: '6',
+                }}
+            >
+                <h2><span role="img">🍯</span> Some nice bit of text outside of the table that should actually be visible all the time</h2>
+            </div>
+            <Table density="compact" isSticky={true} appearance="data-table">
+                <thead>
+                    <tr>
+                        <Th stickyOffset={60} width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                        <Th stickyOffset={60} textAlign="left">Campaign</Th>
+                        <Th stickyOffset={60} width="19%" textAlign="right">Last edited</Th>
+                        <Th stickyOffset={60} width="72">
+                            <span className="cmds-g-visuallyhidden">Other actions</span>
+                        </Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {selectableTableData.map((item, i) => (
+                        <Tr
+                            onSelect={(event) => {
+
+                                const isUnchecked = !(event as React.FormEvent<HTMLInputElement>).currentTarget.checked;
+
+                                const isMouseEvent = (event as React.MouseEvent).nativeEvent.offsetX;
+
+                                this.onSelectChange(item.id);
+                                if (event && isMouseEvent && isUnchecked) {
+                                    const element = (document.activeElement as HTMLElement);
+
+                                    if (element) {
+                                        element.blur();
+                                    }
+                                }
+                            }}
+                            isSelectable={true}
+                            id={item.id}
+                            actions={tableActionsData}
+                            href={item.href}
+                            label={item.campaignName}
+                        >
+                            <Td verticalAlign="middle">{item.campaignName}</Td>
+                            <Td verticalAlign="middle" textAlign="right">
+                                <div>
+                                <div>{item.lastEdited}</div>
+                                {item.extra ?
+                                <div>{item.extra}</div> : null}
+                                {item.additional ?
+                                        <div>{item.additional}</div> : null
+                                }
+                                </div>
+                            </Td>
+                        </Tr>
+                    ))}
+                </tbody>
+            </Table>
+        </React.Fragment>
+    );
+}
+
 const examples = [
+
     {
         name: 'Default',
         component: defaultTable,
@@ -3158,6 +4478,31 @@ const examples = [
     {
         name: 'Table with checkbox',
         component: checkboxTable,
+    },
+    {
+        name: 'Sticky compact',
+        component: StickyCompact,
+        category: 'Sticky',
+    },
+    {
+        name: 'Sticky comfortable',
+        component: StickyComfortable,
+        category: 'Sticky',
+    },
+    {
+        name: 'Comfortable',
+        component: StickyComfortableWithOffset,
+        category: 'Sticky with offset',
+    },
+    {
+        name: 'Compact',
+        component: StickyCompactWithOffset,
+        category: 'Sticky with offset',
+    },
+    {
+        name: 'Selectable and compact',
+        component: StickyCompactWithOffsetSelectable,
+        category: 'Sticky with offset',
     },
     {
         name: 'Standard version 4.1.0',
