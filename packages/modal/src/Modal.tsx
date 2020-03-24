@@ -105,19 +105,19 @@ class Modal extends PureComponent<Props> {
         } = this.props;
 
         const body = document.querySelector('body');
-        const modalOuter = document.querySelector<HTMLDivElement>('.cmds-modal');
-        const modalInner = document.querySelector<HTMLDivElement>('.cmds-modal__inner');
+        // const modalOuter = document.querySelector<HTMLDivElement>('.cmds-modal');
+        // const modalInner = document.querySelector<HTMLDivElement>('.cmds-modal__inner');
 
         if (body && !isHtmlBodyScrollable) {
             body.style.overflow = 'hidden';
         }
 
-        if (modalOuter && modalInner && isDismissibleOutside) {
-            modalOuter.addEventListener('mousedown', this.handleClickOutside);
-            modalInner.addEventListener('mousedown', (event: MouseEvent) => {
-                event.stopPropagation();
-            });
-        }
+        // if (modalOuter && modalInner && isDismissibleOutside) {
+        //     modalOuter.addEventListener('mousedown', this.handleClickOutside);
+        //     modalInner.addEventListener('mousedown', (event: MouseEvent) => {
+        //         event.stopPropagation();
+        //     });
+        // }
 
         document.addEventListener('keydown', this.escModal, false);
 
@@ -127,19 +127,19 @@ class Modal extends PureComponent<Props> {
     componentWillUnmount() {
         // handle the null without `!`
         const body = document.querySelector('body');
-        const modalOuter = document.querySelector<HTMLDivElement>('.cmds-modal');
-        const modalInner = document.querySelector<HTMLDivElement>('.cmds-modal__inner');
+        // const modalOuter = document.querySelector<HTMLDivElement>('.cmds-modal');
+        // const modalInner = document.querySelector<HTMLDivElement>('.cmds-modal__inner');
 
         if (body) {
             body.style.overflow = 'visible';
         }
 
-        if (modalOuter && modalInner) {
-            modalOuter.removeEventListener('mousedown', this.handleClickOutside);
-            modalInner.removeEventListener('mousedown', (event: MouseEvent) => {
-                event.stopPropagation();
-            });
-        }
+        // if (modalOuter && modalInner) {
+        //     modalOuter.removeEventListener('mousedown', this.handleClickOutside);
+        //     modalInner.removeEventListener('mousedown', (event: MouseEvent) => {
+        //         event.stopPropagation();
+        //     });
+        // }
 
         document.removeEventListener('keydown', this.escModal, false);
     }
@@ -207,6 +207,7 @@ class Modal extends PureComponent<Props> {
 
         const modalStyle = {
             width: width && size !== 'large' ? width + 'px' : 'initial',
+            border: '1px solid blue',
         };
 
         // display a warning message that having a `large` `size` will disable `width`
@@ -220,8 +221,11 @@ class Modal extends PureComponent<Props> {
 
         return (
             <FocusLock disabled={isFocusLockDisabled} autoFocus={isAutofocused}>
-                <ReactClickOutside id={`modal-${id}`} callback={isDismissibleOutside ? this.handleClickOutside : () => {}}>
+                
+                
                     <div className={modalClassList}>
+                        <div style={{border: '1px solid #f0f'}}>
+                        <ReactClickOutside id={`modal-${id}`} callback={isDismissibleOutside ? onClose : () => {}}>
                         <div
                             {...props}
                             aria-label={ariaLabel || heading}
@@ -275,8 +279,10 @@ class Modal extends PureComponent<Props> {
                                 </button>
                             )}
                         </div>
+                        </ReactClickOutside>
+                         </div>
                     </div>
-                </ReactClickOutside>
+                
             </FocusLock>
         );
     }
