@@ -223,8 +223,6 @@ class Modal extends PureComponent<Props> {
             <FocusLock disabled={isFocusLockDisabled} autoFocus={isAutofocused}>
 
                     <div className={modalClassList}>
-                        <div className="cmds-modal__click-outside" style={{border: '1px solid #f0f'}}>
-                        <ReactClickOutside id={`modal-${id}`} callback={isDismissibleOutside ? onClose : () => {}}>
                         <div
                             {...props}
                             aria-label={ariaLabel || heading}
@@ -232,7 +230,8 @@ class Modal extends PureComponent<Props> {
                             className={modalInnerClassList}
                             role="dialog"
                             style={modalStyle}>
-
+                            <ReactClickOutside id={`modal-${id}`} callback={isDismissibleOutside ? onClose : () => {}}>
+                            <div className="cmds-modal__inner-padding">
                             {heading && (
                                 <header className="cmds-modal__header">
                                     <h1 className="cmds-modal__heading">{heading}</h1>
@@ -277,9 +276,9 @@ class Modal extends PureComponent<Props> {
                                     </svg>
                                 </button>
                             )}
+                            </div>
+                            </ReactClickOutside>
                         </div>
-                        </ReactClickOutside>
-                         </div>
                     </div>
             </FocusLock>
         );
