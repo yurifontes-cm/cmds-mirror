@@ -21,12 +21,7 @@ interface ChoiceProps {
     qaOverride?: string;
 }
 
-type State = {
-    isIndeterminate: any;
-    isChecked: boolean;
-};
-
-class Choice extends PureComponent<ChoiceProps, State> {
+class Choice extends PureComponent<ChoiceProps, {}> {
     static propTypes = {
         /**
          * Sets the appearance of the component.
@@ -54,7 +49,6 @@ class Choice extends PureComponent<ChoiceProps, State> {
         id: PropTypes.string.isRequired,
         /**
          * Show the indeterminate visual look.
-         * If `isIndeterminate` prop is provided, the `defaultChecked` doesn't need to be set.
          */
         isIndeterminate: PropTypes.bool,
         /**
@@ -84,40 +78,12 @@ class Choice extends PureComponent<ChoiceProps, State> {
         appearance: 'none',
         disabled: false,
         hideLabel: false,
-        isIndeterminate: false,
         type: 'radio',
-    };
-
-    constructor(props: ChoiceProps) {
-        super(props);
-
-        this.state = {
-            isIndeterminate: false,
-            isChecked: false,
-        };
-    }
-
-    componentDidMount() {
-        const {isIndeterminate, defaultChecked = false} = this.props;
-
-        this.setState({
-            isIndeterminate,
-            isChecked: isIndeterminate ? true : defaultChecked,
-        });
-    }
-
-    onChange = () => {
-        this.setState((prevState) => ({
-            isIndeterminate: false,
-            isChecked: this.state.isIndeterminate ? true : !prevState.isChecked,
-        }));
     };
 
     render() {
         const {
             appearance,
-            checked,
-            defaultChecked,
             disabled,
             heading,
             hideLabel,
@@ -141,9 +107,6 @@ class Choice extends PureComponent<ChoiceProps, State> {
         const appearanceType = appearanceTypes[appearance];
 
         const panelAppearance = appearance === 'panel' || appearance === 'compact-panel';
-
-        // `checked` prop is from `<ChoiceGroup>` and `defaultChecked` is from `<Choice>`
-        const checkedStatus = checked || this.state.isChecked;
 
         return (
             <div
@@ -197,14 +160,12 @@ class Choice extends PureComponent<ChoiceProps, State> {
                             id={id}
                             name={name}
                             type={type}
-                            checked={isIndeterminate ? this.state.isChecked : checkedStatus}
-                            onChange={() => this.onChange()}
                         />
                         <div
                             className={classNames({
                                 'cmds-choice-styled': true,
                                 [`cmds-choice-styled--${type}`]: true,
-                                'is-indeterminate': isIndeterminate && this.state.isIndeterminate,
+                                'is-indeterminate': isIndeterminate,
                             })}>
                             <div className="cmds-choice-styled__inner" />
                         </div>
