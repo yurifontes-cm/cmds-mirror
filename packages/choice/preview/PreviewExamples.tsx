@@ -875,11 +875,11 @@ const examples = [
             </CheckboxOuter>
         ),
     },
-    {
-        name: 'Indeterminate checkbox',
-        category: 'Choice group',
-        component: () => <ChoiceGroupContainer />,
-    },
+    // {
+    //     name: 'Indeterminate checkbox',
+    //     category: 'Choice group',
+    //     component: () => <ChoiceGroupContainer />,
+    // },
     {
         name: 'Indeterminate checkbox only',
         category: 'Checkbox',
