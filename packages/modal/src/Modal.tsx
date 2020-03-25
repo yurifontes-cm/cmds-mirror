@@ -126,14 +126,10 @@ class Modal extends PureComponent<Props> {
         event.stopPropagation();
 
         if (onCloseExclusions) {
-            // eslint-ignore-next-line
             const isCurrentElementExcluded = onCloseExclusions.some((item) => {
-                // eslint-ignore-next-line
                 const currentElement = document.activeElement && document.activeElement.tagName.toLowerCase();
 
-                if (item === currentElement) {
-                    return true;
-                }
+                return item === currentElement;
             });
 
             if (isCurrentElementExcluded) {
