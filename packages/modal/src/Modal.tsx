@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import './Modal.scss';
 import FocusLock from 'react-focus-lock';
+import {ReactClickOutside} from '@cm-utils/react-click-outside';
 
 import {Button} from '@cmds/button';
 
@@ -27,6 +28,7 @@ interface Props {
     height?: number;
     id?: string;
     isContentCenter?: boolean;
+    isDismissibleOutside?: boolean;
     isFocusLockDisabled?: boolean;
     isHtmlBodyScrollable?: boolean;
     onClose: () => void;
@@ -59,6 +61,8 @@ class Modal extends PureComponent<Props> {
         id: PropTypes.string,
         /** Align the content center both vertically and horizontally. */
         isContentCenter: PropTypes.bool,
+        /** Allows the Modal to be dismissed by clicking the area outside of it. */
+        isDismissibleOutside: PropTypes.bool,
         /** Enables `body` content scrollable  */
         isHtmlBodyScrollable: PropTypes.bool,
         /** A hook to fire when the close button is clicked. To be set in the parent component. */
@@ -94,7 +98,12 @@ class Modal extends PureComponent<Props> {
     };
 
     componentDidMount() {
-        const {isHtmlBodyScrollable, onOpen} = this.props;
+        const {
+            isDismissibleOutside,
+            isHtmlBodyScrollable,
+            onOpen,
+        } = this.props;
+
         const body = document.querySelector('body');
 
         if (body && !isHtmlBodyScrollable) {
@@ -131,6 +140,12 @@ class Modal extends PureComponent<Props> {
         }
     };
 
+    handleClickOutside = (event: MouseEvent) => {
+        const {onClose} = this.props;
+
+        onClose();
+    };
+
     render() {
         const {
             actions,
@@ -143,6 +158,7 @@ class Modal extends PureComponent<Props> {
             heading,
             id,
             isContentCenter,
+            isDismissibleOutside,
             onClose,
             onOpen,
             scrollableContent,
@@ -193,52 +209,56 @@ class Modal extends PureComponent<Props> {
                         aria-modal="true"
                         className={modalInnerClassList}
                         role="dialog"
-                        style={modalStyle}>
+                        style={modalStyle}
+                    >
+                        <ReactClickOutside id={`modal-${id}`} callback={isDismissibleOutside ? onClose : () => {}}>
+                            <div className="cmds-modal__inner-padding">
+                                {heading && (
+                                    <header className="cmds-modal__header">
+                                        <h1 className="cmds-modal__heading">{heading}</h1>
+                                    </header>
+                                )}
 
-                        {heading && (
-                            <header className="cmds-modal__header">
-                                <h1 className="cmds-modal__heading">{heading}</h1>
-                            </header>
-                        )}
+                                <div
+                                    className={modalContentClassList}
+                                    style={{
+                                        overflowY: scrollableContent ? 'auto' : 'initial',
+                                    }}>
+                                    {children}
+                                </div>
 
-                        <div
-                            className={modalContentClassList}
-                            style={{
-                                overflowY: scrollableContent ? 'auto' : 'initial',
-                            }}>
-                            {children}
-                        </div>
+                                {actions !== undefined && (
+                                    <footer className="cmds-modal__footer">
+                                        {actions.map((action, index) => {
+                                            const {appearance: buttonAppearance, text, onClick, ...actionProps} = action;
 
-                        {actions !== undefined && (
-                            <footer className="cmds-modal__footer">
-                                {actions.map((action, index) => {
-                                    const {appearance: buttonAppearance, text, onClick, ...actionProps} = action;
+                                            return (
+                                                <span className="cmds-modal__action" key={index}>
+                                                    <Button
+                                                        {...actionProps}
+                                                        appearance={buttonAppearance}
+                                                        id={index === 0 ? `modal-button` : `modal-button-${id}-${index}`}
+                                                        key={index}
+                                                        onClick={onClick}>
+                                                        {text}
+                                                    </Button>
+                                                </span>
+                                            );
+                                        })}
+                                    </footer>
+                                )}
 
-                                    return (
-                                        <span className="cmds-modal__action" key={index}>
-                                            <Button
-                                                {...actionProps}
-                                                appearance={buttonAppearance}
-                                                id={index === 0 ? `modal-button` : `modal-button-${id}-${index}`}
-                                                key={index}
-                                                onClick={onClick}>
-                                                {text}
-                                            </Button>
-                                        </span>
-                                    );
-                                })}
-                            </footer>
-                        )}
+                                {footerText && <p className="cmds-modal__footer-text">{footerText}</p>}
 
-                        {footerText && <p className="cmds-modal__footer-text">{footerText}</p>}
-
-                        {closeButton && (
-                            <button className="cmds-modal__close" onClick={onClose}>
-                                <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24">
-                                    <path d={closeSVGPath} fill="currentColor" />
-                                </svg>
-                            </button>
-                        )}
+                                {closeButton && (
+                                    <button className="cmds-modal__close" onClick={onClose}>
+                                        <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24">
+                                            <path d={closeSVGPath} fill="currentColor" />
+                                        </svg>
+                                    </button>
+                                )}
+                            </div>
+                        </ReactClickOutside>
                     </div>
                 </div>
             </FocusLock>

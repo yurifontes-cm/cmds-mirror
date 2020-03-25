@@ -61,6 +61,10 @@
     transform: initial;
 }
 
+.cmds-modal--appearance-takeover .cmds-modal__inner-padding {
+    padding: initial;
+}
+
 .cmds-modal__inner {
     align-items: stretch;
     animation: modal-animation $cmds-g-transition-base $cmds-g-transition-ease-in-out;
@@ -72,12 +76,15 @@
     justify-content: space-between;
     left: 50%;
     margin-bottom: rem(50);
-    padding: rem($cmds-g-spacing-3x-large) 0;
     position: relative;
     top: rem(100);
     transform: translateX(-50%);
     will-change: transform;
     z-index: $cmds-g-layer-9;
+}
+
+.cmds-modal__inner-padding {
+    padding: rem($cmds-g-spacing-3x-large) 0;
 }
 
 .cmds-modal__action + .cmds-modal__action {
@@ -177,16 +184,25 @@
 /* =Large modal
 ----------------------------------------------------------------------------- */
 .cmds-modal--size-large {
+
+    /**
+     * 1. Width maximum needs to be here, due to the existence of ReactClickOutside as a wrapper.
+     * 2. This class needs to control the structure of contents of the large modal, as well as the padding.
+     */
+
     .cmds-modal__inner {
+        max-width: rem(1314); // [1]
+        width: calc(100% - 20px) !important; // to override the inline style
+    }
+
+    .cmds-modal__inner-padding { // [2]
         display: flex;
         flex-direction: column;
         height: calc(100vh - 100px);
         margin-left: 0;
         margin-right: 0;
-        max-width: rem(1314);
-        padding-bottom: rem($cmds-g-space-base);
+        padding-bottom: rem($cmds-g-space-base); // [2]
         top: rem(50);
-        width: calc(100% - 20px) !important; // to override the inline style
 
         // For height
         @media screen and (min-height: 1000px) {
