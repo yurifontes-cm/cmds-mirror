@@ -913,7 +913,7 @@ const scrollableContent = () => (
                         onClose={onClose}
                         width={665}
                         height={200}
-                        scrollableContent={true}>
+                        scrollableContent={false}>
                         <p>
                             Completing these actions will help you to get a good start, and get the most out of Campaign
                             Monitor.
