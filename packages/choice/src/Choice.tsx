@@ -12,6 +12,7 @@ interface ChoiceProps {
     heading?: string;
     hideLabel?: boolean;
     id: string;
+    isIndeterminate: boolean;
     label: React.ReactNode;
     required?: boolean;
     onChange: (event: React.FormEvent<HTMLInputElement>) => void;
@@ -20,7 +21,12 @@ interface ChoiceProps {
     qaOverride?: string;
 }
 
-class Choice extends PureComponent<ChoiceProps, {}> {
+type State = {
+    isIndeterminate: any;
+    isChecked: boolean;
+};
+
+class Choice extends PureComponent<ChoiceProps, State> {
     static propTypes = {
         /**
          * Sets the appearance of the component.
@@ -76,13 +82,40 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         type: 'radio',
     };
 
+    constructor(props: ChoiceProps) {
+        super(props);
+
+        this.state = {
+            isIndeterminate: false,
+            isChecked: false,
+        };
+    }
+
+    componentDidMount() {
+        const {isIndeterminate, defaultChecked = false} = this.props;
+
+        this.setState({
+            isIndeterminate,
+            isChecked: isIndeterminate ? true : defaultChecked,
+        });
+    }
+
+    onChange = () => {
+        this.setState((prevState) => ({
+            isIndeterminate: false,
+            isChecked: this.state.isIndeterminate ? true : !prevState.isChecked,
+        }));
+    };
+
     render() {
         const {
             appearance,
+            defaultChecked,
             disabled,
             heading,
             hideLabel,
             id,
+            isIndeterminate,
             label,
             name,
             required,
@@ -100,8 +133,9 @@ class Choice extends PureComponent<ChoiceProps, {}> {
 
         const appearanceType = appearanceTypes[appearance];
 
-        const panelAppearance = (appearance === 'panel' || appearance === 'compact-panel');
+        const panelAppearance = appearance === 'panel' || appearance === 'compact-panel';
 
+        console.log(this.state);
         return (
             <div
                 className={classNames({
@@ -125,6 +159,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             id={id}
                             name={name}
                             type={type}
+                            defaultChecked={true}
                         />
                         <label
                             className={classNames({
@@ -154,11 +189,14 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             id={id}
                             name={name}
                             type={type}
+                            checked={this.state.isChecked}
+                            onChange={() => this.onChange()}
                         />
                         <div
                             className={classNames({
                                 'cmds-choice-styled': true,
                                 [`cmds-choice-styled--${type}`]: true,
+                                'is-indeterminate': this.state.isIndeterminate,
                             })}>
                             <div className="cmds-choice-styled__inner" />
                         </div>
