@@ -68,7 +68,9 @@ class Modal extends PureComponent<Props> {
         isHtmlBodyScrollable: PropTypes.bool,
         /** A hook to fire when the close button is clicked. To be set in the parent component. */
         onClose: PropTypes.func.isRequired,
-        /** Any HTML elements specified here will not trigger the `onClose` function on keyboard Escape when they are in focus or active. */
+        /**
+         * Any HTML elements specified here will not trigger the `onClose` function on keyboard Escape when they are in focus or active.
+         */
         onCloseExclusions: PropTypes.arrayOf(PropTypes.string),
         /** Triggers when the modal is open */
         onOpen: PropTypes.func,

@@ -1,5 +1,6 @@
-#### 14.1.0 (23 Mar 2020)
+#### 14.1.0 (25 Mar 2020)
 * Add: `isDismissibleOutside` prop to allow the Modal to be dismissed by clicking the area outside of it.
+* Add: `onCloseExclusions` prop to allow HTML elements to be excluded from triggering the `onClose` function on keyboard Escape.
 
 #### 14.0.0 (18 Mar 2020)
 * Change: Update component structure so that close button is the last focused element in the component.
