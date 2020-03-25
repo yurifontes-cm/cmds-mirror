@@ -12,7 +12,6 @@ interface ChoiceProps {
     heading?: string;
     hideLabel?: boolean;
     id: string;
-    isIndeterminate?: boolean;
     label: React.ReactNode;
     required?: boolean;
     onChange: (event: React.FormEvent<HTMLInputElement>) => void;
@@ -47,10 +46,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
          * A unique identifier for the component.
          */
         id: PropTypes.string.isRequired,
-        /**
-         * Show the indeterminate visual look.
-         */
-        isIndeterminate: PropTypes.bool,
         /**
          * Provides a label for the component. Hide with `hideLabel`.
          */
@@ -88,7 +83,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
             heading,
             hideLabel,
             id,
-            isIndeterminate,
             label,
             name,
             required,
@@ -165,7 +159,6 @@ class Choice extends PureComponent<ChoiceProps, {}> {
                             className={classNames({
                                 'cmds-choice-styled': true,
                                 [`cmds-choice-styled--${type}`]: true,
-                                'is-indeterminate': isIndeterminate,
                             })}>
                             <div className="cmds-choice-styled__inner" />
                         </div>
