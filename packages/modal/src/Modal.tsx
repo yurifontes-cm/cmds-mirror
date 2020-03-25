@@ -177,7 +177,6 @@ class Modal extends PureComponent<Props> {
             isContentCenter,
             isDismissibleOutside,
             onClose,
-            onCloseExclusions,
             onOpen,
             scrollableContent,
             size,
