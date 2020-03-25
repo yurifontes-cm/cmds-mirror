@@ -125,6 +125,30 @@
         }
     }
 
+    // Indeterminate visually off
+    .cmds-choice-input:checked {
+        & + .cmds-choice-styled.is-indeterminate {
+            background: none;
+            border-color: $cmds-g-color-medium-grey;
+        }
+
+        & + .cmds-choice-styled.is-indeterminate .cmds-choice-styled__inner {
+            opacity: 0;
+        }
+    }
+
+    // Indeterminate visually on
+    .cmds-choice-input:not(:checked) {
+        & + .cmds-choice-styled.is-indeterminate {
+            background: $cmds-g-color-blue-400;
+            border-color: $cmds-g-color-blue-400;
+        }
+
+        & + .cmds-choice-styled.is-indeterminate .cmds-choice-styled__inner {
+            opacity: 1;
+        }
+    }
+
     .cmds-choice-input:disabled + .cmds-choice-styled {
         opacity: $cmds-g-opacity-disabled;
     }
