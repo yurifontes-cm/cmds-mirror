@@ -108,19 +108,10 @@ class Modal extends PureComponent<Props> {
         } = this.props;
 
         const body = document.querySelector('body');
-        // const modalOuter = document.querySelector<HTMLDivElement>('.cmds-modal');
-        // const modalInner = document.querySelector<HTMLDivElement>('.cmds-modal__inner');
 
         if (body && !isHtmlBodyScrollable) {
             body.style.overflow = 'hidden';
         }
-
-        // if (modalOuter && modalInner && isDismissibleOutside) {
-        //     modalOuter.addEventListener('mousedown', this.handleClickOutside);
-        //     modalInner.addEventListener('mousedown', (event: MouseEvent) => {
-        //         event.stopPropagation();
-        //     });
-        // }
 
         document.addEventListener('keydown', this.escModal, false);
 
@@ -130,19 +121,10 @@ class Modal extends PureComponent<Props> {
     componentWillUnmount() {
         // handle the null without `!`
         const body = document.querySelector('body');
-        // const modalOuter = document.querySelector<HTMLDivElement>('.cmds-modal');
-        // const modalInner = document.querySelector<HTMLDivElement>('.cmds-modal__inner');
 
         if (body) {
             body.style.overflow = 'visible';
         }
-
-        // if (modalOuter && modalInner) {
-        //     modalOuter.removeEventListener('mousedown', this.handleClickOutside);
-        //     modalInner.removeEventListener('mousedown', (event: MouseEvent) => {
-        //         event.stopPropagation();
-        //     });
-        // }
 
         document.removeEventListener('keydown', this.escModal, false);
     }
