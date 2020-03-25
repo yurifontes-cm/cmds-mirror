@@ -78,6 +78,7 @@ class Choice extends PureComponent<ChoiceProps, {}> {
         appearance: 'none',
         disabled: false,
         hideLabel: false,
+        isIndeterminate: false,
         type: 'radio',
     };
 
