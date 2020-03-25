@@ -4,12 +4,12 @@ import {Choice} from './Choice';
 import {ChoiceGroup} from './ChoiceGroup';
 
 describe('Choice', () => {
-
     it('should have the correct qa hook', () => {
-
-        const wrapper = render(<form>
-            <Choice id="songs_1" label="Island in the Sun 🌴" name="songs" type="radio" />
-        </form>);
+        const wrapper = render(
+            <form>
+                <Choice id="songs_1" label="Island in the Sun 🌴" name="songs" type="radio" />
+            </form>
+        );
 
         expect(wrapper.find('.qa-choice-label-songs_1').length).toEqual(1);
         expect(wrapper.find('.qa-input-songs_1').length).toEqual(1);
@@ -68,13 +68,7 @@ describe('Choice', () => {
     it('should accept list as its appearance', () => {
         const wrapper = mount(
             <form>
-                <Choice
-                    appearance="list"
-                    id="songs_1"
-                    label="Island in the Sun 🌴"
-                    name="songs"
-                    type="checkbox"
-                />
+                <Choice appearance="list" id="songs_1" label="Island in the Sun 🌴" name="songs" type="checkbox" />
             </form>
         );
 
@@ -84,13 +78,7 @@ describe('Choice', () => {
     it('should default to type radio', () => {
         const wrapper = mount(
             <form>
-                <Choice
-                    appearance="list"
-                    id="songs_1"
-                    label="Island in the Sun 🌴"
-                    name="songs"
-                    type="radio"
-                />
+                <Choice appearance="list" id="songs_1" label="Island in the Sun 🌴" name="songs" type="radio" />
             </form>
         );
 
@@ -100,13 +88,7 @@ describe('Choice', () => {
     it('should render type as checkbox if set', () => {
         const wrapper = mount(
             <form>
-                <Choice
-                    appearance="list"
-                    id="songs_1"
-                    label="Island in the Sun 🌴"
-                    name="songs"
-                    type="checkbox"
-                />
+                <Choice appearance="list" id="songs_1" label="Island in the Sun 🌴" name="songs" type="checkbox" />
             </form>
         );
 
@@ -204,6 +186,16 @@ describe('Choice', () => {
 
         expect(wrapper.find('.qa-input-songs_2').props().defaultChecked).toEqual(true);
     });
+
+    it('should render indeterminate', () => {
+        const wrapper = render(
+            <form>
+                <Choice id="songs_1" label="Island in the Sun 🌴" name="songs" type="radio" isIndeterminate={true} />
+            </form>
+        );
+
+        expect(wrapper.find('.is-indeterminate').length).toEqual(1);
+    });
 });
 
 describe('ChoiceGroup', () => {
@@ -224,10 +216,7 @@ describe('ChoiceGroup', () => {
 
     it('should render `ul` with items when ChoiceGroup is used', () => {
         const wrapper = mount(
-            <ChoiceGroup
-                id="parent"
-                label="food selection"
-            >
+            <ChoiceGroup id="parent" label="food selection">
                 <Choice type="checkbox" id="child1" label="food" />
                 <Choice type="checkbox" id="child2" label="drinks" />
                 <Choice type="checkbox" id="child3" label="dessert" defaultChecked={true} />
@@ -239,10 +228,7 @@ describe('ChoiceGroup', () => {
 
     it('should render indeterminate checkbox', () => {
         const wrapper = mount(
-            <ChoiceGroup
-                id="parent"
-                label="food selection"
-            >
+            <ChoiceGroup id="parent" label="food selection">
                 <Choice type="checkbox" id="child1" label="food" />
                 <Choice type="checkbox" id="child2" label="drinks" />
                 <Choice type="checkbox" id="child3" label="dessert" defaultChecked={true} />

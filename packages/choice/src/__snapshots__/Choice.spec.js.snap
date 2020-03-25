@@ -7,6 +7,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
     disabled={false}
     hideLabel={false}
     id="songs_1"
+    isIndeterminate={false}
     label="Island in the Sun 🌴"
     name="songs"
     type="radio"
@@ -18,10 +19,12 @@ exports[`Choice should render a group of radio buttons 1`] = `
         className="cmds-choice__inner"
       >
         <input
+          checked={false}
           className="cmds-choice-input cmds-choice-input--radio qa-input-songs_1"
           disabled={false}
           id="songs_1"
           name="songs"
+          onChange={[Function]}
           type="radio"
         />
         <div
@@ -45,6 +48,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
     disabled={false}
     hideLabel={false}
     id="songs_2"
+    isIndeterminate={false}
     label="Video Killed the Radio Star 📼"
     name="songs"
     type="radio"
@@ -56,10 +60,12 @@ exports[`Choice should render a group of radio buttons 1`] = `
         className="cmds-choice__inner"
       >
         <input
+          checked={false}
           className="cmds-choice-input cmds-choice-input--radio qa-input-songs_2"
           disabled={false}
           id="songs_2"
           name="songs"
+          onChange={[Function]}
           type="radio"
         />
         <div
@@ -83,6 +89,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
     disabled={false}
     hideLabel={false}
     id="songs_3"
+    isIndeterminate={false}
     label="Lightning Crashes 🌩"
     name="songs"
     type="radio"
@@ -94,10 +101,12 @@ exports[`Choice should render a group of radio buttons 1`] = `
         className="cmds-choice__inner"
       >
         <input
+          checked={false}
           className="cmds-choice-input cmds-choice-input--radio qa-input-songs_3"
           disabled={false}
           id="songs_3"
           name="songs"
+          onChange={[Function]}
           type="radio"
         />
         <div
@@ -121,6 +130,7 @@ exports[`Choice should render a group of radio buttons 1`] = `
     disabled={false}
     hideLabel={false}
     id="songs_4"
+    isIndeterminate={false}
     label="The Ballad of John and Yoko 🎶"
     name="songs"
     type="radio"
@@ -132,10 +142,12 @@ exports[`Choice should render a group of radio buttons 1`] = `
         className="cmds-choice__inner"
       >
         <input
+          checked={false}
           className="cmds-choice-input cmds-choice-input--radio qa-input-songs_4"
           disabled={false}
           id="songs_4"
           name="songs"
+          onChange={[Function]}
           type="radio"
         />
         <div
@@ -204,6 +216,7 @@ exports[`ChoiceGroup should render 1`] = `
             disabled={false}
             hideLabel={false}
             id="child1"
+            isIndeterminate={false}
             label="food"
             name="child1-list"
             onChange={[Function]}
@@ -216,7 +229,7 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  checked={true}
+                  checked={false}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child1"
                   disabled={false}
                   id="child1"
@@ -250,6 +263,7 @@ exports[`ChoiceGroup should render 1`] = `
             disabled={false}
             hideLabel={false}
             id="child2"
+            isIndeterminate={false}
             label="drinks"
             name="child2-list"
             onChange={[Function]}
@@ -262,7 +276,7 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  checked={true}
+                  checked={false}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child2"
                   disabled={false}
                   id="child2"
@@ -296,6 +310,7 @@ exports[`ChoiceGroup should render 1`] = `
             disabled={false}
             hideLabel={false}
             id="child3"
+            isIndeterminate={false}
             label="dessert"
             name="child3-list"
             onChange={[Function]}
@@ -342,6 +357,7 @@ exports[`ChoiceGroup should render 1`] = `
             disabled={false}
             hideLabel={false}
             id="child4"
+            isIndeterminate={false}
             label="food"
             name="child4-list"
             onChange={[Function]}
@@ -354,7 +370,7 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  checked={true}
+                  checked={false}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child4"
                   disabled={false}
                   id="child4"
@@ -388,6 +404,7 @@ exports[`ChoiceGroup should render 1`] = `
             disabled={false}
             hideLabel={false}
             id="child5"
+            isIndeterminate={false}
             label="drinks"
             name="child5-list"
             onChange={[Function]}
@@ -400,7 +417,7 @@ exports[`ChoiceGroup should render 1`] = `
                 className="cmds-choice__inner"
               >
                 <input
-                  checked={true}
+                  checked={false}
                   className="cmds-choice-input cmds-choice-input--checkbox qa-input-child5"
                   disabled={false}
                   id="child5"
@@ -434,6 +451,7 @@ exports[`ChoiceGroup should render 1`] = `
             disabled={false}
             hideLabel={false}
             id="child6"
+            isIndeterminate={false}
             label="dessert"
             name="child6-list"
             onChange={[Function]}

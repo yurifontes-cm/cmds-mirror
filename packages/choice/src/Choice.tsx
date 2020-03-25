@@ -12,7 +12,7 @@ interface ChoiceProps {
     heading?: string;
     hideLabel?: boolean;
     id: string;
-    isIndeterminate: boolean;
+    isIndeterminate?: boolean;
     label: React.ReactNode;
     required?: boolean;
     onChange: (event: React.FormEvent<HTMLInputElement>) => void;
@@ -116,6 +116,7 @@ class Choice extends PureComponent<ChoiceProps, State> {
     render() {
         const {
             appearance,
+            checked,
             defaultChecked,
             disabled,
             heading,
@@ -141,7 +142,11 @@ class Choice extends PureComponent<ChoiceProps, State> {
 
         const panelAppearance = appearance === 'panel' || appearance === 'compact-panel';
 
-        console.log(this.state);
+        // `checked` prop is from `<ChoiceGroup>` and `defaultChecked` is from `<Choice>`
+        const checkedStatus = checked || defaultChecked;
+
+        console.log(checkedStatus);
+
         return (
             <div
                 className={classNames({
@@ -165,7 +170,6 @@ class Choice extends PureComponent<ChoiceProps, State> {
                             id={id}
                             name={name}
                             type={type}
-                            defaultChecked={true}
                         />
                         <label
                             className={classNames({
@@ -195,14 +199,14 @@ class Choice extends PureComponent<ChoiceProps, State> {
                             id={id}
                             name={name}
                             type={type}
-                            checked={this.state.isChecked}
+                            checked={isIndeterminate ? this.state.isChecked : checkedStatus}
                             onChange={() => this.onChange()}
                         />
                         <div
                             className={classNames({
                                 'cmds-choice-styled': true,
                                 [`cmds-choice-styled--${type}`]: true,
-                                'is-indeterminate': this.state.isIndeterminate,
+                                'is-indeterminate': isIndeterminate && this.state.isIndeterminate,
                             })}>
                             <div className="cmds-choice-styled__inner" />
                         </div>
