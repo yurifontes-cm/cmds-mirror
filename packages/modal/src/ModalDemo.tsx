@@ -39,29 +39,29 @@ const ModalDemo = ({appearance, width = '666', id = 'demo', children}: ModalDemo
                 className={modalInnerClassList}
                 role="dialog"
                 style={modalStyle}>
+                <div className="cmds-modal__inner-padding">
+                    <div
+                        className={modalContentClassList}
+                        style={{
+                            overflowY: 'initial',
+                        }}>
+                        <p>
+                            Completing these actions will help you to get a good start, and get the most out of Campaign
+                            Monitor.
+                        </p>
+                    </div>
 
-                <div
-                    className={modalContentClassList}
-                    style={{
-                        overflowY: 'initial',
-                    }}>
-                    <p>
-                        Completing these actions will help you to get a good start, and get the most out of Campaign
-                        Monitor.
-                    </p>
+                    <footer className="cmds-modal__footer">
+                        <span className="cmds-modal__action">
+                            <Button
+                                appearance="primary"
+                                id="amodal"
+                                onClick={() => {}}>
+                                Start
+                            </Button>
+                        </span>
+                    </footer>
                 </div>
-
-                <footer className="cmds-modal__footer">
-                    <span className="cmds-modal__action">
-                        <Button
-                            appearance="primary"
-                            id="amodal"
-                            onClick={() => {}}>
-                            Start
-                        </Button>
-                    </span>
-                </footer>
-
             </div>
         </div>
     )
