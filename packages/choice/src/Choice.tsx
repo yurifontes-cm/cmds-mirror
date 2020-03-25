@@ -53,6 +53,11 @@ class Choice extends PureComponent<ChoiceProps, State> {
          */
         id: PropTypes.string.isRequired,
         /**
+         * Show the indeterminate visual look.
+         * If `isIndeterminate` prop is provided, the `defaultChecked` doesn't need to be set.
+         */
+        isIndeterminate: PropTypes.bool,
+        /**
          * Provides a label for the component. Hide with `hideLabel`.
          */
         label: PropTypes.string.isRequired,
@@ -79,6 +84,7 @@ class Choice extends PureComponent<ChoiceProps, State> {
         appearance: 'none',
         disabled: false,
         hideLabel: false,
+        isIndeterminate: false,
         type: 'radio',
     };
 
