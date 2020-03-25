@@ -143,9 +143,7 @@ class Choice extends PureComponent<ChoiceProps, State> {
         const panelAppearance = appearance === 'panel' || appearance === 'compact-panel';
 
         // `checked` prop is from `<ChoiceGroup>` and `defaultChecked` is from `<Choice>`
-        const checkedStatus = checked || defaultChecked;
-
-        console.log(checkedStatus);
+        const checkedStatus = checked || this.state.isChecked;
 
         return (
             <div

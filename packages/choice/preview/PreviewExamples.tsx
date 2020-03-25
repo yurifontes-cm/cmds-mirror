@@ -613,6 +613,7 @@ const examples = [
                                     label="Ur Life One Night"
                                     id={uuid.v4()}
                                     onChange={handleCheckboxChange}
+                                    defaultChecked={true}
                                 />
                                 <Choice
                                     type="checkbox"
