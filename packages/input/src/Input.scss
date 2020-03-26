@@ -132,7 +132,7 @@ $cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
  * Connecting with Select or Button
  */
 
-.cmds-input__connect-right .cmds-input {
+.cmds-input__connect-right > .cmds-input {
     font-size: rem(14);
 
     &:focus {
@@ -141,12 +141,12 @@ $cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
     }
 }
 
-.cmds-input__connect-right .cmds-button {
+.cmds-input__connect-right > .cmds-button {
     align-self: flex-start;
     height: rem($cmds-g-input-min-height); // this could potentially be removed if it’s baked into the button
     margin-left: rem($cmds-g-space-tiny);
 }
 
-.cmds-input__connect-right .cmds-select {
+.cmds-input__connect-right > .cmds-select {
     margin-left: rem($cmds-g-space-tiny);
 }
