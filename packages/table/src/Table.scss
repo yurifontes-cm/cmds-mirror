@@ -228,8 +228,8 @@ $cmds-th-sticky-base-compact-height: 66;
      * Checkboxes always visible.
      */
 
-    .cmds-tr.is-selectable.is-selectable--visible .cmds-choice-input,
-    .cmds-tr.is-selectable.is-selectable--visible .cmds-choice-styled {
+    .cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-choice-input,
+    .cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-choice-styled {
         opacity: 1;
     }
 
@@ -259,7 +259,7 @@ $cmds-th-sticky-base-compact-height: 66;
      * Total annihilation of checkbox styles.
      */
 
-    .cmds-choice--none .cmds-choice-styled--checkbox {
+    .cmds-td__choice-wrapper .cmds-choice--none .cmds-choice-styled--checkbox {
         top: 0;
     }
 
