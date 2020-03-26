@@ -42,11 +42,11 @@ const CalendarTable = ({
     const checkDisabled = ({day, selectedMonth: month, selectedYear: year}: SelectedDateType) => {
         if (disableDates != null) {
             const {past, future} = disableDates;
-            const currentDate = new Date(year, month + 1, parseInt(displayDate(day) as any));
+            const currentDate = new Date(year, month + 1, parseInt(displayDate(day) as any), 10);
 
             // disable past dates
             if (past) {
-                const pastDate = new Date(parseInt(past.year), parseInt(past.month), parseInt(past.day));
+                const pastDate = new Date(parseInt(past.year), parseInt(past.month), parseInt(past.day), 10);
 
                 if (currentDate < pastDate) {
                     return true;
@@ -55,7 +55,7 @@ const CalendarTable = ({
 
             // disable future dates
             if (future) {
-                const futureDate = new Date(parseInt(future.year), parseInt(future.month), parseInt(future.day));
+                const futureDate = new Date(parseInt(future.year), parseInt(future.month), parseInt(future.day), 10);
 
                 if (currentDate > futureDate) {
                     return true;
