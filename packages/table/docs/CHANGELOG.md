@@ -1,3 +1,6 @@
+#### 9.0.3 (26 Mar 2020)
+* Fix: Issue with selectable table styling which targeted Choice components regardless of where they were in the table.
+
 #### 9.0.2 (26 Mar 2020)
 * Fix: Remove unnecessary CSS that caused a cell spacing bug.
 
