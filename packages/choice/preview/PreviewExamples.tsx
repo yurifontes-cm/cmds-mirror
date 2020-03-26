@@ -46,7 +46,7 @@ class StatePanel extends Component<Props, State> {
         this.state = {
             radioKey: null,
             checkbox: {},
-            checked: '2'
+            checked: '2',
         };
     }
 
@@ -72,11 +72,7 @@ class StatePanel extends Component<Props, State> {
 
     render() {
         const {children: render} = this.props;
-        const {
-            radioKey,
-            checkbox,
-            checked
-        } = this.state;
+        const {radioKey, checkbox, checked} = this.state;
 
         return render({
             radioKey,
@@ -146,37 +142,34 @@ class ChoiceGroupContainer extends Component {
         }
 
         this.setState(() => ({
-            counter
+            counter,
         }));
-    }
+    };
 
     render() {
         const {counter} = this.state;
 
-        return(
+        return (
             <Spacing type="children" size="large">
                 <div>
-                    <ChoiceGroup
-                        id="parent1"
-                        label="Supposedly unique foods"
-                        onChange={this.onChange}
-                    >
+                    <ChoiceGroup id="parent1" label="Supposedly unique foods" onChange={this.onChange}>
                         <Choice type="checkbox" id="child1" label="Potato" defaultChecked={true} />
                         <Choice type="checkbox" id="child2" label="Green eggs" defaultChecked={true} />
                         <Choice type="checkbox" id="child3" label="Ham" />
                         <Choice type="checkbox" id="child4" label="Proscuitto Chilli Eggs" defaultChecked={true} />
                         <Choice type="checkbox" id="child5" label="Vegan Matcha Bowl" defaultChecked={true} />
                         <Choice type="checkbox" id="child6" label="Tonkotsu Ramen" />
-                        <Choice type="checkbox" id="child7" label="Passionfruit and Mango Smoothie" defaultChecked={true} />
+                        <Choice
+                            type="checkbox"
+                            id="child7"
+                            label="Passionfruit and Mango Smoothie"
+                            defaultChecked={true}
+                        />
                         <Choice type="checkbox" id="child8" label="Spaghetti carbonara" />
                         <Choice type="checkbox" id="child9" label="Supreme pizza" defaultChecked={true} />
                         <Choice type="checkbox" id="child10" label="Nasi goreng" defaultChecked={true} />
                     </ChoiceGroup>
-                    <ChoiceGroup
-                        id="parent2"
-                        label="Drinks"
-                        onChange={this.onChange}
-                    >
+                    <ChoiceGroup id="parent2" label="Drinks" onChange={this.onChange}>
                         <Choice type="checkbox" id="child11" label="Slurm" />
                         <Choice type="checkbox" id="child12" label="Coca Cola" />
                         <Choice type="checkbox" id="child13" label="Boba" defaultChecked={true} />
@@ -184,7 +177,21 @@ class ChoiceGroupContainer extends Component {
                 </div>
                 <p>Count {counter}</p>
             </Spacing>
-        )
+        );
+    }
+}
+
+class IndeterminateContainer extends Component {
+    render() {
+        return (
+            <Spacing type="children" size="large">
+                <div>
+                    <Choice type="checkbox" id="child1" label="Potato" defaultChecked={true} />
+                    <Choice type="checkbox" id="child2" label="Green eggs" isIndeterminate={true} />
+                    <Choice type="checkbox" id="child3" label="Ham" />
+                </div>
+            </Spacing>
+        );
     }
 }
 
@@ -193,85 +200,93 @@ const examples = [
         name: 'Envelope bridge Radio',
         category: 'Themed',
         component: () => {
-            return (<ThemeSwitcher theme="envelope-bridge"><StatePanel>
-                {({toggleRadio, checked}) => (
-                    <form>
-                        <Choice
-                            checked={checked === '1'}
-                            onChange={toggleRadio('1')}
-                            id="songs-pre-selected_1"
-                            label="Island in the Sun 🌴"
-                            name="songs-pre-selected"
-                        />
-                        <Choice
-                            checked={checked === '2'}
-                            onChange={toggleRadio('2')}
-                            id="songs-pre-selected_2"
-                            label="Video Killed the Radio Star 📼"
-                            name="songs-pre-selected"
-                        />
-                        <Choice
-                            checked={checked === '3'}
-                            onChange={toggleRadio('3')}
-                            id="songs-pre-selected_3"
-                            label="Lightning Crashes 🌩"
-                            name="songs-pre-selected"
-                        />
-                        <Choice
-                            checked={checked === '4'}
-                            onChange={toggleRadio('4')}
-                            id="songs-pre-selected_4"
-                            label="The Ballad of John and Yoko 🎶"
-                            name="songs-pre-selected"
-                        />
-                    </form>
-                )}
-            </StatePanel></ThemeSwitcher>)
-        }
+            return (
+                <ThemeSwitcher theme="envelope-bridge">
+                    <StatePanel>
+                        {({toggleRadio, checked}) => (
+                            <form>
+                                <Choice
+                                    checked={checked === '1'}
+                                    onChange={toggleRadio('1')}
+                                    id="songs-pre-selected_1"
+                                    label="Island in the Sun 🌴"
+                                    name="songs-pre-selected"
+                                />
+                                <Choice
+                                    checked={checked === '2'}
+                                    onChange={toggleRadio('2')}
+                                    id="songs-pre-selected_2"
+                                    label="Video Killed the Radio Star 📼"
+                                    name="songs-pre-selected"
+                                />
+                                <Choice
+                                    checked={checked === '3'}
+                                    onChange={toggleRadio('3')}
+                                    id="songs-pre-selected_3"
+                                    label="Lightning Crashes 🌩"
+                                    name="songs-pre-selected"
+                                />
+                                <Choice
+                                    checked={checked === '4'}
+                                    onChange={toggleRadio('4')}
+                                    id="songs-pre-selected_4"
+                                    label="The Ballad of John and Yoko 🎶"
+                                    name="songs-pre-selected"
+                                />
+                            </form>
+                        )}
+                    </StatePanel>
+                </ThemeSwitcher>
+            );
+        },
     },
     {
         name: 'Envelope bridge Checkbox',
         category: 'Themed',
         component: () => {
-            return (<ThemeSwitcher theme="envelope-bridge"><StatePanel>
-                {({toggleRadio, checked}) => (
-                    <form>
-                        <Choice
-                            type="checkbox"
-                            checked={checked === '1'}
-                            onChange={toggleRadio('1')}
-                            id="songs-pre-selected_1"
-                            label="Island in the Sun 🌴"
-                            name="songs-pre-selected"
-                        />
-                        <Choice
-                            type="checkbox"
-                            checked={checked === '2'}
-                            onChange={toggleRadio('2')}
-                            id="songs-pre-selected_2"
-                            label="Video Killed the Radio Star 📼"
-                            name="songs-pre-selected"
-                        />
-                        <Choice
-                            type="checkbox"
-                            checked={checked === '3'}
-                            onChange={toggleRadio('3')}
-                            id="songs-pre-selected_3"
-                            label="Lightning Crashes 🌩"
-                            name="songs-pre-selected"
-                        />
-                        <Choice
-                            type="checkbox"
-                            checked={checked === '4'}
-                            onChange={toggleRadio('4')}
-                            id="songs-pre-selected_4"
-                            label="The Ballad of John and Yoko 🎶"
-                            name="songs-pre-selected"
-                        />
-                    </form>
-                )}
-            </StatePanel></ThemeSwitcher>)
-        }
+            return (
+                <ThemeSwitcher theme="envelope-bridge">
+                    <StatePanel>
+                        {({toggleRadio, checked}) => (
+                            <form>
+                                <Choice
+                                    type="checkbox"
+                                    checked={checked === '1'}
+                                    onChange={toggleRadio('1')}
+                                    id="songs-pre-selected_1"
+                                    label="Island in the Sun 🌴"
+                                    name="songs-pre-selected"
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    checked={checked === '2'}
+                                    onChange={toggleRadio('2')}
+                                    id="songs-pre-selected_2"
+                                    label="Video Killed the Radio Star 📼"
+                                    name="songs-pre-selected"
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    checked={checked === '3'}
+                                    onChange={toggleRadio('3')}
+                                    id="songs-pre-selected_3"
+                                    label="Lightning Crashes 🌩"
+                                    name="songs-pre-selected"
+                                />
+                                <Choice
+                                    type="checkbox"
+                                    checked={checked === '4'}
+                                    onChange={toggleRadio('4')}
+                                    id="songs-pre-selected_4"
+                                    label="The Ballad of John and Yoko 🎶"
+                                    name="songs-pre-selected"
+                                />
+                            </form>
+                        )}
+                    </StatePanel>
+                </ThemeSwitcher>
+            );
+        },
     },
     {
         name: 'Default',
@@ -598,6 +613,7 @@ const examples = [
                                     label="Ur Life One Night"
                                     id={uuid.v4()}
                                     onChange={handleCheckboxChange}
+                                    defaultChecked={true}
                                 />
                                 <Choice
                                     type="checkbox"
@@ -862,9 +878,12 @@ const examples = [
     {
         name: 'Indeterminate checkbox',
         category: 'Choice group',
-        component: () => (
-            <ChoiceGroupContainer />
-        )
+        component: () => <ChoiceGroupContainer />,
+    },
+    {
+        name: 'Indeterminate checkbox only',
+        category: 'Checkbox',
+        component: () => <IndeterminateContainer />,
     },
 ];
 
