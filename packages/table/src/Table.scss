@@ -184,42 +184,42 @@ $cmds-th-sticky-base-compact-height: 66;
         }
     }
 
-    .cmds-tr.is-selectable .cmds-choice--none .cmds-choice-input {
+    .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice--none .cmds-choice-input {
         top: initial;
     }
 
-    .cmds-tr.is-selectable .cmds-choice-input { // [4]
+    .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-input { // [4]
         opacity: 0;
         transition: opacity 0.1s $cmds-g-transition-ease-out;
     }
 
-    .cmds-tr.is-selectable.is-selected .cmds-choice-input,
-    .cmds-tr.is-selectable:hover .cmds-choice-input,
-    .cmds-tr.is-selectable:focus .cmds-choice-input {
+    .cmds-tr.is-selectable.is-selected .cmds-td__choice-wrapper .cmds-choice-input,
+    .cmds-tr.is-selectable:hover .cmds-td__choice-wrapper .cmds-choice-input,
+    .cmds-tr.is-selectable:focus .cmds-td__choice-wrapper .cmds-choice-input {
         opacity: 1; // [4]
     }
 
     @supports (-webkit-appearance: none) { // [3]
-        .cmds-tr.is-selectable .cmds-choice-input,
-        .cmds-tr.is-selectable.is-selected .cmds-choice-input,
-        .cmds-tr.is-selectable:hover .cmds-choice-input,
-        .cmds-tr.is-selectable:focus .cmds-choice-input {
+        .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-input,
+        .cmds-tr.is-selectable.is-selected .cmds-td__choice-wrapper .cmds-choice-input,
+        .cmds-tr.is-selectable:hover .cmds-td__choice-wrapper .cmds-choice-input,
+        .cmds-tr.is-selectable:focus .cmds-td__choice-wrapper .cmds-choice-input {
             opacity: 0; // [5]
         }
 
-        .cmds-tr.is-selectable .cmds-choice-styled {
+        .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-styled {
             opacity: 0;
             transition: opacity 0.1s $cmds-g-transition-ease-out,
                         box-shadow 0.1s $cmds-g-transition-ease-in-out;
         }
 
-        .cmds-tr.is-selectable .cmds-choice-input:focus + .cmds-choice-styled {
+        .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-input:focus + .cmds-choice-styled {
             box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
             opacity: 1;
         }
 
-        .cmds-tr.is-selectable:hover .cmds-choice-styled,
-        .cmds-tr.is-selectable:focus .cmds-choice-styled {
+        .cmds-tr.is-selectable:hover .cmds-td__choice-wrapper .cmds-choice-styled,
+        .cmds-tr.is-selectable:focus .cmds-td__choice-wrapper .cmds-choice-styled {
             opacity: 1;
         }
     }
@@ -234,7 +234,7 @@ $cmds-th-sticky-base-compact-height: 66;
     }
 
     @supports (-webkit-appearance: none) { // [3]
-        .cmds-tr.is-selectable.is-selectable--visible .cmds-choice-input {
+        .cmds-tr.is-selectable.is-selectable--visible .cmds-td__choice-wrapper .cmds-choice-input {
             opacity: 0; // [5]
         }
     }

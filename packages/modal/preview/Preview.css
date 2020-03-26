@@ -7,7 +7,9 @@
 @import '@cmds/status-badge/dist/component.css';
 @import '@cmds/button/dist/component.css';
 @import '@cmds/input/dist/component.css';
+@import '@cmds/textarea/dist/component.css';
 @import '@cmds/codeblock/dist/component.css';
+@import '@cmds/spacing/dist/component.css';
 
 p {
   margin: 20px 0;
