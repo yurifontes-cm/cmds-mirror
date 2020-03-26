@@ -1,3 +1,6 @@
+#### 9.0.2 (26 Mar 2020)
+* Fix: Remove unnecessary CSS that caused a cell spacing bug.
+
 #### 9.0.1 (25 Mar 2020)
 * Fix: Change `isSticky` prop to not be required.
 
