@@ -78,6 +78,7 @@ $cmds-card-favorite-icon-dimensions: 40;
 .cmds-card__title-icon {
     display: inline-block;
     margin-right: rem($cmds-g-space-tiny);
+    vertical-align: middle;
 }
 
 /**
