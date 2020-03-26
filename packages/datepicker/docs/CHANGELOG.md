@@ -1,3 +1,9 @@
+## 2.3.3 (2020-03-26)
+
+### 🐛 Bug fix
+
+-   [#1161](https://git.campmon.com/CMDS/cmds/issues/1161) Fix `disableDates` not working on Safari and IE11 due to the format of js Date. ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.3.2 (2020-03-23)
 
 ### 🐛 Bug fix
