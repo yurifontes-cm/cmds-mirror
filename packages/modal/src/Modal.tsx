@@ -32,6 +32,7 @@ interface Props {
     isFocusLockDisabled?: boolean;
     isHtmlBodyScrollable?: boolean;
     onClose: () => void;
+    onCloseExclusions?: string[];
     onOpen: () => void;
     scrollableContent?: boolean;
     size?: 'base' | 'large';
@@ -67,6 +68,10 @@ class Modal extends PureComponent<Props> {
         isHtmlBodyScrollable: PropTypes.bool,
         /** A hook to fire when the close button is clicked. To be set in the parent component. */
         onClose: PropTypes.func.isRequired,
+        /**
+         * Any HTML elements specified here will not trigger the `onClose` function on keyboard Escape when they are in focus or active.
+         */
+        onCloseExclusions: PropTypes.arrayOf(PropTypes.string),
         /** Triggers when the modal is open */
         onOpen: PropTypes.func,
         /**
@@ -127,9 +132,21 @@ class Modal extends PureComponent<Props> {
     }
 
     escModal = (event: KeyboardEvent) => {
-        const {onClose} = this.props;
+        const {onClose, onCloseExclusions} = this.props;
 
         event.stopPropagation();
+
+        if (onCloseExclusions) {
+            const isCurrentElementExcluded = onCloseExclusions.some((item) => {
+                const currentElement = document.activeElement && document.activeElement.tagName.toLowerCase();
+
+                return item === currentElement;
+            });
+
+            if (isCurrentElementExcluded) {
+                return;
+            }
+        }
 
         if (!this.props.closeButton) {
             return;
