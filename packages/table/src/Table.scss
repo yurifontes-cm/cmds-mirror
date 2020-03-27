@@ -46,6 +46,24 @@ $cmds-th-sticky-base-compact-height: 66;
     .cmds-table.cmds-table--density-compact.cmds-table--is-sticky .cmds-th {
         height: rem($cmds-th-sticky-base-compact-height);
     }
+
+    .cmds-table.cmds-table--is-sticky {
+        .cmds-th:first-child .cmds-th__inner { // can’t do this on the th because of position sticky
+            height: 100%;
+            position: relative;
+        }
+
+        .cmds-th:first-child .cmds-th__inner::before {
+            background-color: $cmds-g-color-white;
+            content: '';
+            position: absolute;
+            top: 0;
+            width: rem($cmds-g-space-x-large);
+            height: 100%;
+
+            transform: translateX(-100%);
+        }
+    }
 }
 
 .cmds-table tr > .cmds-td.cmds-td--subtle-link a:not(.cmds-overflow-menu__item-inner) {
