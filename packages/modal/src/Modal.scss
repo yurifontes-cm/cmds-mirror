@@ -7,7 +7,7 @@
 /* =Placeholders
 ----------------------------------------------------------------------------- */
 %cmds-modal-padding-side {
-    padding: 0 rem($cmds-g-spacing-3x-large);
+    padding: 0 rem($cmds-g-space-large);
 }
 
 /* =Styles
@@ -28,7 +28,7 @@
 
 .cmds-modal.cmds-modal--appearance-takeover {
     align-items: center;
-    background: #fff;
+    background: $cmds-g-color-white;
     bottom: 1px;
     display: flex;
     justify-content: center;
@@ -84,16 +84,16 @@
 }
 
 .cmds-modal__inner-padding {
-    padding: rem($cmds-g-spacing-3x-large) 0;
+    padding: rem($cmds-g-space-large) 0;
 }
 
 .cmds-modal__action + .cmds-modal__action {
-    margin-left: rem($cmds-g-spacing);
+    margin-left: rem($cmds-g-space-base);
 }
 
 .cmds-modal__header {
     @extend %cmds-modal-padding-side;
-    padding-bottom: rem($cmds-g-spacing-x-large);
+    padding-bottom: rem($cmds-g-space-medium);
 }
 
 .cmds-modal__close {
@@ -159,7 +159,7 @@
     @extend %cmds-modal-padding-side;
     align-items: center;
     display: flex;
-    padding-top: rem($cmds-g-spacing-x-large);
+    padding-top: rem($cmds-g-space-medium);
     width: 100%;
 
     // overwrite button component
@@ -178,7 +178,7 @@
     @extend %cmds-modal-padding-side;
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-x-small);
-    padding-top: rem($cmds-g-spacing-x-large);
+    padding-top: rem($cmds-g-space-medium);
 }
 
 /* =Large modal
@@ -234,6 +234,33 @@
     .cmds-modal__footer {
         padding-top: rem($cmds-g-space-base);
     }
+}
+
+/**
+ * Structured appearance
+ *
+ * This modal appearance is characterised by a structured footer. A `heading` can be applied, but the content has
+ * no styling or contraints so the implementer can treat this area like a blank slate. This appearance does copy
+ * a couple of things from the large sized modal.
+ */
+
+.cmds-modal.cmds-modal--appearance-structured .cmds-modal__header {
+    padding-top: rem($cmds-g-space-large);
+}
+
+.cmds-modal.cmds-modal--appearance-structured .cmds-modal__inner-padding {
+    padding: 0;
+}
+
+.cmds-modal.cmds-modal--appearance-structured .cmds-modal__content {
+    flex-grow: 1;
+    padding: 0;
+}
+
+.cmds-modal.cmds-modal--appearance-structured .cmds-modal__footer {
+    border-top: 1px solid $cmds-g-color-grey-200;
+    padding-bottom: rem($cmds-g-space-base);
+    padding-top: rem($cmds-g-space-base);
 }
 
 /* =Animation
