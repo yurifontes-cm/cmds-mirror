@@ -19,7 +19,7 @@ interface ActionObject {
 interface Props {
     actions?: ActionObject[];
     autoFocusLock?: boolean;
-    appearance?: 'modal' | 'takeover';
+    appearance?: 'modal' | 'takeover' | 'structured';
     ariaLabel?: string;
     children: React.ReactNode | React.ReactNode[];
     closeButton: boolean;
@@ -46,8 +46,8 @@ class Modal extends PureComponent<Props> {
         actions: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.func, PropTypes.string]))),
         /** Adds the aria-label. By default, the title will be added if not provided. */
         ariaLabel: PropTypes.string,
-        /** Show as modal or takeover */
-        appearance: PropTypes.string,
+        /** Specifies the appearance of the component. */
+        appearance: PropTypes.oneOf(['modal', 'takeover', 'structured']),
         /* Allows us to override the autofocus behaviour, you can not turn on for scrollableContent */
         autoFocusLock: PropTypes.bool,
         /** Child elements. */

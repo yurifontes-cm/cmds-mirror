@@ -10,6 +10,7 @@
 @import '@cmds/textarea/dist/component.css';
 @import '@cmds/codeblock/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
+@import '@cmds/banner/dist/component.css';
 
 p {
   margin: 20px 0;

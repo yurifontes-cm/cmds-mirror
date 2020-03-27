@@ -1,5 +1,6 @@
 import React, {Component, useState, useEffect} from 'react';
 import {Button} from '@cmds/button';
+import {Banner} from '@cmds/banner';
 import {Modal} from '../src';
 import {Input} from '@cmds/input';
 import {Textarea} from '@cmds/textarea';
@@ -900,7 +901,7 @@ const scrollable = () => (
     </ModalContainer>
 );
 
-const scrollableContent = () => (
+const contentScrollsNaturally = () => (
     <ModalContainer>
         {({actions, isActive, onClose}) => (
             <div>
@@ -914,7 +915,7 @@ const scrollableContent = () => (
                         onClose={onClose}
                         width={665}
                         height={200}
-                        scrollableContent={false}>
+                    >
                         <p>
                             Completing these actions will help you to get a good start, and get the most out of Campaign
                             Monitor.
@@ -1457,6 +1458,205 @@ const overflowingContent = () => (
     </ModalContainer>
 );
 
+const appearanceStructured = () => (
+    <React.Fragment>
+        <Spacing bottom="large">
+            <Banner>
+                This modal has a header and footer, but the content is skeleton and have no padding or layout styles.
+            </Banner>
+        </Spacing>
+        <ModalContainer>
+            {({actions, isActive, onClose}) => (
+                <div>
+                    <Button onClick={onClose}>you gotta sloooow down</Button>
+                    {isActive && (
+                        <Modal
+                            appearance="structured"
+                            actions={actions}
+                            id="structured-modal"
+                            heading="slow down!"
+                            onClose={onClose}
+                            width={666}
+                            autoFocusLock={false}
+                        >
+                            <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                            <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                            <p>You got me runnin’</p>
+                            <h3 className="cmds-title">run run</h3>
+                            <p>you got me searchin’, hold on</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>sweet talkin’ lover</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>it’s so sad if that’s the way it’s over</p>
+                        </Modal>
+                    )}
+                </div>
+            )}
+        </ModalContainer>
+    </React.Fragment>
+);
+
+const appearanceStructuredWithoutHeading = () => (
+    <React.Fragment>
+        <Spacing bottom="large">
+            <Banner>
+                This modal has no header. It has a footer, but the content is skeleton and have no padding or layout styles.
+            </Banner>
+        </Spacing>
+        <ModalContainer>
+            {({actions, isActive, onClose}) => (
+                <div>
+                    <Button onClick={onClose}>hey, you gotta slow down&nbsp;<span role="img">🚘</span></Button>
+                    {isActive && (
+                        <Modal
+                            appearance="structured"
+                            actions={actions}
+                            id="structured-modal"
+                            onClose={onClose}
+                            width={666}
+                            autoFocusLock={false}
+                        >
+                            <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                            <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                            <p>You got me runnin’</p>
+                            <h3 className="cmds-title">run run</h3>
+                            <p>you got me searchin’, hold on</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>sweet talkin’ lover</p>
+                            <h3 className="cmds-title">hold on</h3>
+                            <p>it’s so sad if that’s the way it’s over</p>
+                        </Modal>
+                    )}
+                </div>
+            )}
+        </ModalContainer>
+    </React.Fragment>
+);
+
+const appearanceStructuredCustom = () => (
+    <React.Fragment>
+        <Spacing bottom="large">
+            <Banner>
+                This modal has a header and footer. The content has custom styles (a max height, min height, <code>overflow-y: auto</code> and padding on the sides).
+            </Banner>
+        </Spacing>
+        <ModalContainer>
+            {({actions, isActive, onClose}) => (
+                <div>
+                    <Button appearance="secondary" onClick={onClose}><span role="img">👸🏻</span>&nbsp;you gotta sloooow down</Button>
+                    {isActive && (
+                        <Modal
+                            appearance="structured"
+                            actions={actions}
+                            heading="🛑 slow down!"
+                            id="structured-modal"
+                            onClose={onClose}
+                            width={666}
+                            autoFocusLock={false}
+                        >
+                            <div style={{
+                                maxHeight: '600px',
+                                minHeight: '300px',
+                                overflowY: 'auto',
+                                padding: '0 3rem',
+                            }}>
+                                <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                                <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                                <p>You got me runnin’</p>
+                                <h3 className="cmds-title">run run</h3>
+                                <p>you got me searchin’, hold on</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>sweet talkin’ lover</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>it’s so sad if that’s the way it’s over</p>
+                                <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                                <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                                <p>You got me runnin’</p>
+                                <h3 className="cmds-title">run run</h3>
+                                <p>you got me searchin’, hold on</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>sweet talkin’ lover</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>it’s so sad if that’s the way it’s over</p>
+                                <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                                <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                                <p>You got me runnin’</p>
+                                <h3 className="cmds-title">run run</h3>
+                                <p>you got me searchin’, hold on</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>sweet talkin’ lover</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>it’s so sad if that’s the way it’s over</p>
+                            </div>
+                        </Modal>
+                    )}
+                </div>
+            )}
+        </ModalContainer>
+    </React.Fragment>
+);
+
+const appearanceStructuredBasic = () => (
+    <React.Fragment>
+        <Spacing bottom="large">
+            <Banner>
+                This modal has no header or footer. The content has custom styles (a max height, min height, <code>overflow-y: auto</code> and padding on the sides).
+            </Banner>
+        </Spacing>
+        <ModalContainer>
+            {({isActive, onClose}) => (
+                <div>
+                    <Button appearance="secondary" onClick={onClose}><span role="img">👸🏻</span>&nbsp;you gotta sloooow down</Button>
+                    {isActive && (
+                        <Modal
+                            appearance="structured"
+                            id="structured-modal"
+                            onClose={onClose}
+                            width={666}
+                            autoFocusLock={false}
+                        >
+                            <div style={{
+                                maxHeight: '600px',
+                                minHeight: '300px',
+                                overflowY: 'auto',
+                                padding: '0 3rem',
+                            }}>
+                                <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                                <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                                <p>You got me runnin’</p>
+                                <h3 className="cmds-title">run run</h3>
+                                <p>you got me searchin’, hold on</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>sweet talkin’ lover</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>it’s so sad if that’s the way it’s over</p>
+                                <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                                <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                                <p>You got me runnin’</p>
+                                <h3 className="cmds-title">run run</h3>
+                                <p>you got me searchin’, hold on</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>sweet talkin’ lover</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>it’s so sad if that’s the way it’s over</p>
+                                <h2 className="cmds-title--x-large">Sweet talkin’ woman, slow down!</h2>
+                                <h3 className="cmds-title">This content lets you do whatever the f*** you want 💃🏻</h3>
+                                <p>You got me runnin’</p>
+                                <h3 className="cmds-title">run run</h3>
+                                <p>you got me searchin’, hold on</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>sweet talkin’ lover</p>
+                                <h3 className="cmds-title">hold on</h3>
+                                <p>it’s so sad if that’s the way it’s over</p>
+                            </div>
+                        </Modal>
+                    )}
+                </div>
+            )}
+        </ModalContainer>
+    </React.Fragment>
+);
+
 const largeScrollableContent = () => (
     <ModalContainer>
         {({actions, isActive, onClose}) => (
@@ -1910,8 +2110,8 @@ const examples = [
         category: 'Scrolling variants',
     },
     {
-        name: 'Scrollable content',
-        component: scrollableContent,
+        name: 'Lots of content scrolls naturally',
+        component: contentScrollsNaturally,
         category: 'Scrolling variants',
     },
     {
@@ -1926,6 +2126,27 @@ const examples = [
     {
         name: 'Takeover',
         component: appearanceTakeover,
+        category: 'Appearance',
+    },
+    {
+        name: 'Structured',
+        component: appearanceStructured,
+        category: 'Appearance',
+    },
+    {
+        name: 'Structured without heading',
+        component: appearanceStructuredWithoutHeading,
+        category: 'Appearance',
+    },
+    {
+        name: 'Structured custom',
+        component: appearanceStructuredCustom,
+        category: 'Appearance',
+    },
+    {
+        name: 'Structured, content only',
+        component: appearanceStructuredBasic,
+        category: 'Appearance',
     },
     {
         name: 'Large scrollable content',

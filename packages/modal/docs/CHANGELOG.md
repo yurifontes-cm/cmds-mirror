@@ -1,3 +1,6 @@
+#### 14.2.0 (27 Mar 2020)
+* Add: New `structured` appearance, allowing for flexible Modal content with a structured header and footer (if `actions` are supplied).
+
 #### 14.1.0 (26 Mar 2020)
 * Add: `isDismissibleOutside` prop to allow the Modal to be dismissed by clicking the area outside of it.
 * Add: `onCloseExclusions` prop to allow HTML elements to be excluded from triggering the `onClose` function on keyboard Escape.
