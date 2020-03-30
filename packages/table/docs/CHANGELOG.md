@@ -1,5 +1,8 @@
-#### 9.0.4 (31 Mar 2020)
+#### 9.0.5 (31 Mar 2020)
 * Fix: Conceal checkboxes to the left of the sticky header when a table row is selectable.
+
+#### 9.0.4 (26 Mar 2020)
+* Fix: Specificity issue with checkbox opacity.
 
 #### 9.0.3 (26 Mar 2020)
 * Fix: Issue with selectable table styling which targeted Choice components regardless of where they were in the table.
