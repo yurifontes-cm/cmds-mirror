@@ -58,11 +58,11 @@ $cmds-th-sticky-base-compact-height: 66;
         .cmds-th:first-child .cmds-th__inner::before {
             background-color: $cmds-g-color-white;
             content: '';
+            height: 100%;
             position: absolute;
             top: 0;
             transform: translateX(-100%);
             width: rem($cmds-g-space-x-large);
-            height: 100%;
         }
     }
 }
