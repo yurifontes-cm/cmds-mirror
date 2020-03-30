@@ -19,6 +19,8 @@ $cmds-td-height: 80;
  * This will appear in any modern browser that supports @supports, so this will not show in IE11.
  *
  * 1. Allow the header to sit over context menus (layer 5), especially those used inside of the Table.
+ * 2. Pseudo element to the left to conceal the checkboxes when a table row is selectable. This is placed
+ *    on the inner element of the `th` since the `th` has to remain sticky.
  */
 
 $cmds-th-sticky-base-height: 76;
@@ -45,6 +47,23 @@ $cmds-th-sticky-base-compact-height: 66;
 
     .cmds-table.cmds-table--density-compact.cmds-table--is-sticky .cmds-th {
         height: rem($cmds-th-sticky-base-compact-height);
+    }
+
+    .cmds-table.cmds-table--is-sticky {
+        .cmds-th:first-child .cmds-th__inner { // [2]
+            height: 100%;
+            position: relative;
+        }
+
+        .cmds-th:first-child .cmds-th__inner::before {
+            background-color: $cmds-g-color-white;
+            content: '';
+            height: 100%;
+            position: absolute;
+            top: 0;
+            transform: translateX(-100%);
+            width: rem($cmds-g-space-x-large);
+        }
     }
 }
 

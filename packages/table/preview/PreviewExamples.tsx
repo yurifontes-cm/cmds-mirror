@@ -4655,6 +4655,7 @@ const StickyCompactWithOffsetSelectable = () => {
                                     }
                                 }
                             }}
+                            isSelectableVisible={true}
                             isSelectable={true}
                             id={item.id}
                             actions={tableActionsData}
