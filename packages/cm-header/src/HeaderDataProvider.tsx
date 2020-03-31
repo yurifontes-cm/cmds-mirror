@@ -155,7 +155,13 @@ class HeaderDataProvider extends Component<HeaderDataProps, HeaderDataState> {
                     this.fetchHeader(clientId);
                     return true;
                 })
-                .catch((error: any) => error);
+                .catch((error: any) => {
+                    this.setState(() => ({
+                        isLoadingNavigation: false,
+                    }));
+                    this.fetchHeader(clientId);
+                    return error;
+                });
         }
     };
 
