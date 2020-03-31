@@ -1,3 +1,6 @@
+#### 9.0.6 (31 Mar 2020)
+* Fix: Vertically align text in sticky header table header cell.
+
 #### 9.0.5 (31 Mar 2020)
 * Fix: Conceal checkboxes to the left of the sticky header when a table row is selectable.
 
