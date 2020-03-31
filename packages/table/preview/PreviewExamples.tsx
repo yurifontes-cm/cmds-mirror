@@ -3656,7 +3656,7 @@ const StickyCompact = () => {
 }
 
 const StickyComfortable = () => {
-    return (<Table isSticky={true}>
+    return (<Table isSticky={true} appearance="data-table">
         <thead>
             <tr>
                 <Th textAlign="left">Campaign</Th>
