@@ -1,6 +1,6 @@
 {
   "name": "@cmds/cm-header",
-  "version": "7.4.5",
+  "version": "7.4.6-0",
   "description": "The Campaign Monitor Application global header for navigating the site.",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -22,7 +22,10 @@
     "tagreset": "node ../../build/tagreset.js --tagversion"
   },
   "keywords": [
-    "navigation", "header", "main nav", "avatar"
+    "navigation",
+    "header",
+    "main nav",
+    "avatar"
   ],
   "files": [
     "dist"
