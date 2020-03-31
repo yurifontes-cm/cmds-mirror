@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {Card, CardThumbnailIcon} from '../src/index';
 import {StarIcon, CloseIcon, DownloadIcon} from '../../icon/src/index';
+import {Tooltip} from '../../tooltip/src/index';
 import {CardLayout} from '../../card-layout/src/index';
 import './Preview.css';
 
@@ -277,10 +278,23 @@ const CardTitleIcon = () => (
 const CardMultipleTitleIcon = () => (
     <Card
         id="first"
-        title="Welcome to this year’s work from home club"
+        title="Welcome to this year’s work from home club hello hi"
+        aboveTitleSlot={
+            <div style={{ position: 'absolute', zIndex: 1}}>
+                <Tooltip
+                    id="title-icon"
+                    position="right-middle"
+                >
+                    <div style={{height: '2rem', width: '2rem'}}></div>
+                    <div>Campaign is hidden from client view and website archive.</div>
+                </Tooltip>
+            </div>
+        }
         titleIcon={
             <div className="cmds-g-layout-vertical-center">
-                <span style={{marginRight: '0.5rem'}}><PreviewIcon /></span>
+                <span style={{marginRight: '0.5rem'}}>
+                    <PreviewIcon />
+                </span>
                 <ABTestIcon />
             </div>
         }

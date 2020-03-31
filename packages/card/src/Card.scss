@@ -194,6 +194,10 @@ $cmds-card-favorite-icon-dimensions: 40;
     padding-bottom: rem($cmds-g-space-medium);
 }
 
+.cmds-card__above-title-slot {
+    position: relative;
+}
+
 .cmds-card__overflow-actions {
     display: flex;
     margin-top: auto;
