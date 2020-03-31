@@ -1,3 +1,6 @@
+### 7.4.6 (31 Mar 2020)
+* Fix: Recent Safari issue with a client unable to view Insights, we made the header data provider trigger that the navigation had loaded if it ran into a problem inside of the IndexedDb promise.
+
 ### 7.4.0 (26 Nov 2019)
 * Add: keyboard controls to avatar menu
 
