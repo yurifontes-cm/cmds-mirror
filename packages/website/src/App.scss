@@ -207,7 +207,7 @@ dd + dt {
 
 .c-sidebar__category-list {
     margin-top: 0.5rem;
-    
+
 }
 
 .c-category-heading {
@@ -742,4 +742,82 @@ dd + dt {
 
 .c-content .cmds-checkbox {
     line-height: 1.5;
+}
+
+/**
+ * lol 1 April 2020
+ */
+
+.lol-dark {
+    font-family: 'Comic Sans MS';
+
+    .c-sidebar {
+        background-color: cornsilk;
+    }
+
+    .c-content {
+        background-color: salmon;
+    }
+
+    .c-content a {
+        color: blueviolet;
+        font-size: 1.7rem;
+    }
+
+    a {
+        color: hotpink;
+    }
+
+    a:hover {
+        border: 4px dotted orange;
+        font-weight: bold;
+        font-size: 2.5rem;
+    }
+
+    p {
+        font-size: 115%;
+    }
+
+    .doc-h1 {
+        color: lime;
+    }
+
+    .cmds-heading-headline--large {
+        background: yellow;
+        color: forestgreen;
+        font-family: Courier;
+        font-size: 3rem;
+    }
+
+    .doc-h2 {
+        background-color: peachpuff;
+        color: dodgerblue;
+        text-transform: uppercase;
+    }
+
+    .doc-h3 {
+        background-color: pink;
+        font-family: Courier;
+        font-size: 3rem;
+    }
+
+    .c-sidebar-toggle__icon {
+        color: black;
+        font-size: 4rem;
+    }
+
+    .c-sidebar-toggle__icon::after {
+        content: ' cLoSe mE';
+        font-size: 1rem;
+    }
+
+    .c-sidebar-toggle__icon-menu {
+        font-size: 12rem;
+    }
+
+    .c-sidebar-toggle__icon-menu::after {
+        content: ' lol';
+        background-color: blue;
+        font-size: 3rem;
+    }
 }
