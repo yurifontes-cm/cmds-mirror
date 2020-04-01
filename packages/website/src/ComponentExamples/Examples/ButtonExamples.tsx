@@ -60,25 +60,6 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
         };
     }
 
-    buttonText = (appearance: string) => {
-        let buttonText = '';
-        switch (appearance) {
-            case 'primary':
-                buttonText = 'Send a test campaign';
-                break;
-            case 'secondary':
-                buttonText = 'Add new field';
-                break;
-            case 'danger':
-                buttonText = 'Delete this campaign';
-                break;
-            default:
-                buttonText = 'Send a test campaign';
-        }
-
-        return buttonText;
-    };
-
     setAppearanceChoice = (choiceKey: string) => () => {
         this.setState(() => {
             const {appearance} = this.state;
@@ -130,11 +111,30 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
         const buttonIsSmall = this.state.size === ButtonSizeKeys.small;
         const buttonIsFull = this.state.size === ButtonSizeKeys.full;
 
+        const buttonText = (appearance: string) => {
+            let buttonText = '';
+            switch (appearance) {
+                case 'primary':
+                    buttonText = 'Send a test campaign';
+                    break;
+                case 'secondary':
+                    buttonText = 'Add new field';
+                    break;
+                case 'danger':
+                    buttonText = 'Delete this campaign';
+                    break;
+                default:
+                    buttonText = 'Send a test campaign';
+            }
+
+            return buttonText;
+        };
+
         // we will probably need to type this
         const codeSampleConfig = {
             componentName: `Button`,
             // boolean based for now
-            children: 'Send a test',
+            children: 'Send a test campaign',
             implicitProperties: {
                 hasIcon: false,
                 isDisabled: false,
@@ -144,7 +144,7 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
             conditionalProperties: {
                 appearance: {
                     primary: {
-                        children: `Send a test`,
+                        children: `Send a test campaign`,
                     },
                     secondary: {
                         children: `Add new field`,
@@ -202,7 +202,8 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
                 hasIcon: {
                     type: 'boolean',
                     disabledBy: {
-                        hasIcon: [true]
+                        hasIcon: [true],
+                        isIconOnly: [true],
                     },
                 }
             },
@@ -343,7 +344,8 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
                                         onChange={this.toggleChoice(ButtonAttributesKeys.hasIcon)}
                                     />
                                     <Choice
-                                        checked={isIconButton}
+                                        disabled={hasIcon}
+                                        checked={this.state.isIconButton}
                                         type="checkbox"
                                         name="interactive-button-attribute"
                                         label="Icon button"
@@ -364,11 +366,10 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
                                     isIconOnly={isIconButton}
                                     isLoading={isLoading && !buttonIsLink && !buttonIsSmall && !isIconButton}
                                     size={size}>
-                                    {isIconButton && (
-                                        <CloseCircleIcon size="32" />
-                                    )}
+                                    {isIconButton && <CloseCircleIcon size="32" />}
                                     {(!isIconButton && hasIcon) && <AddIcon size="16" />}
-                                    {(!isIconButton && !hasIcon) ? this.buttonText(appearance) : 'Manage tags'}
+                                    {(!isIconButton && hasIcon) && 'Manage tags'}
+                                    {(!isIconButton && !hasIcon) && buttonText(appearance)}
                                 </Button>
                             </div>
                         </Spacing>
