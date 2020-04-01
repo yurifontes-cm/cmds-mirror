@@ -18,6 +18,7 @@ interface CardActionsData {
 }
 
 interface CardProps {
+    aboveTitleSlot?: React.ReactNode | React.ReactNode[];
     actions?: CardActionsData[];
     children?: React.ReactNode | React.ReactNode[];
     href: string;
@@ -44,6 +45,10 @@ interface CardProps {
 
 class Card extends PureComponent<CardProps> {
     static propTypes = {
+        /**
+         * A relatively-positioned element above the title which can be used to insert content, or when absolutely-positioned content is required outside of the title, such as a tooltip.
+         */
+        aboveTitleSlot: PropTypes.node,
         /**
          * Supplementary actions, which will automatically display in an Overflow menu on the card.
          */
@@ -157,6 +162,7 @@ class Card extends PureComponent<CardProps> {
 
     render() {
         const {
+            aboveTitleSlot,
             actions,
             children,
             href,
@@ -234,6 +240,11 @@ class Card extends PureComponent<CardProps> {
                     </div>
                 )}
                 <div className="cmds-card__content">
+                    {aboveTitleSlot && (
+                        <div className="cmds-card__above-title-slot">
+                            {aboveTitleSlot}
+                        </div>
+                    )}
                     <h2 className="cmds-card__title cmds-g-break-word">
                         <a className="cmds-card__title-link cmds-g-line-clamp" href={href} title={`${title}`}>
                             {titleIcon && (
