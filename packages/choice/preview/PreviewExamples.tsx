@@ -2,25 +2,18 @@ import React, {Component, PureComponent} from 'react';
 
 import {Choice, ChoiceGroup} from '../src';
 import uuid from 'uuid';
-import styled from 'styled-components';
 import {Spacing} from '@cmds/spacing';
 import {ThemeSwitcher} from '@cmds/theme-switcher';
 
 import '@cm-utils/polyfills';
 
-const StoryOuter = styled.div`
-    margin: 50px auto;
-    width: 75%;
+const StoryOuter = ({children}) => (
+    <div className="story-outer">{children}</div>
+);
 
-    > div > div {
-        margin: 5px;
-    }
-`;
-
-const CheckboxOuter = styled.div`
-    margin: 50px auto;
-    width: 50%;
-`;
+const CheckboxOuter = ({children}) => (
+    <div className="checkbox-outer">{children}</div>
+);
 
 interface RenderProps {
     radioKey: string | null;

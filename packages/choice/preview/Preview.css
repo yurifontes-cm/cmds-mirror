@@ -2,3 +2,17 @@
 @import '@cmds/css-global/dist/cmds.css';
 @import '@cmds/icon/dist/component.css';
 @import '@cmds/spacing/dist/component.css';
+
+.story-outer {
+    margin: 50px auto;
+    width: 75%; 
+}
+
+.story-outer > div > div {
+    margin: 5px;
+}
+
+.checkbox-outer {
+    margin: 50px auto;
+    width: 50%;
+}
