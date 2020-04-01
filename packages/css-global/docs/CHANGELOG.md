@@ -1,4 +1,4 @@
-#### 13.1.1 (1 Apr 2020)
+#### 13.2.2 (1 Apr 2020)
 * Fix: Replace placeholder utilities with actual CSS.
 
 #### 13.1.0 (1 Apr 2020)
