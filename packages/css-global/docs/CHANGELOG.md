@@ -1,3 +1,6 @@
+#### 13.1.1 (1 Apr 2020)
+* Fix: Replace placeholder utilities with actual CSS.
+
 #### 13.1.0 (1 Apr 2020)
 * Add: Line clamp utilities for single line and two lines.
 
