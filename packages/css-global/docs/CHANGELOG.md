@@ -1,3 +1,6 @@
+#### 13.1.0 (1 Apr 2020)
+* Add: Line clamp utilities for single line and two lines.
+
 #### 13.0.0 (16 Dec 2019)
 * Change: Exclude divs/spans from typographic styles to promote semantic HTML
 

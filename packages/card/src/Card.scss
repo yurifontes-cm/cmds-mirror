@@ -8,6 +8,9 @@ $cmds-card-favorite-icon-dimensions: 40;
  *
  * Method to truncate two lines of text, borrowed from YouTube.
  * Can be pulled into css-global when required.
+ *
+ * 01/04/20
+ * This has been added to css-global and can be removed from here when safe.
  */
 
 .cmds-g-line-clamp {
