@@ -1,3 +1,9 @@
+## 2.4.1 (2020-04-01)
+
+### 💅 Enhancement
+
+-   [#1176](https://git.campmon.com/CMDS/cmds/issues/1176) Increase the z-index to 7 to place the calendar above the sticky header. ([@ryany](https://git.campmon.com/ryany))
+
 ## 2.4.0 (2020-03-26)
 
 ### 🐛 Bug fix
