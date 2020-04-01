@@ -6,7 +6,6 @@ import {Spinner} from '@cmds/spinner';
 import {CardThumbnailIcon} from './CardThumbnailIcon';
 import {Choice} from '@cmds/choice';
 import {StarIcon} from '@cmds/icon';
-import {Tooltip} from '@cmds/tooltip';
 import './Card.scss';
 
 interface CardActionsData {
