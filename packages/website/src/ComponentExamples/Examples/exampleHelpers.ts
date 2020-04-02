@@ -158,7 +158,9 @@ export const generateCodeSample = (config, stateProps) => {
 
     const openingTag = [componentName, defaultProperties, componentPropsCode].filter(Boolean).join('\n    ');
 
-    const openingTagWithWrapper = [componentName, defaultProperties, componentPropsCode].filter(Boolean).join('\n            ');
+    const openingTagWithWrapper = [componentName, defaultProperties, componentPropsCode]
+        .filter(Boolean)
+        .join('\n            ');
 
     const tagString = children
         ? `<${openingTag}\n>
@@ -172,7 +174,7 @@ export const generateCodeSample = (config, stateProps) => {
             ${generateChildrenCode(config, stateProps, propObjChildren || children)}
         </${componentName}>`
         : `<${openingTagWithWrapper}
-        />`
+        />`;
 
     if (!wrapper) {
         return tagString;
@@ -183,4 +185,75 @@ export const generateCodeSample = (config, stateProps) => {
         ${tagStringWithWrapper}
     );
 }`;
+};
+
+export const getPropsFromQueryString = () => {
+    const {location} = window;
+    const {href} = location;
+    const {hash} = location;
+
+    const queryString = hash.split('?')[1];
+
+    if (!queryString) {
+        return {};
+    }
+
+    const properties = queryString.split('&');
+
+    const appliedProperties = properties.reduce((acc, curr) => {
+        const [key, value] = curr.split('=');
+
+        const isAttributes = key === 'attributes';
+
+        const parsedValues = isAttributes
+            ? value.split(',').reduce((itemObj, itemValue) => {
+                  return {
+                      ...itemObj,
+                      [itemValue]: true,
+                  };
+              }, {})
+            : value;
+
+        const property = key !== 'attributes' ? {[key]: parsedValues} : parsedValues;
+
+        return {
+            ...acc,
+            ...property,
+        };
+    }, {});
+
+    return appliedProperties;
+};
+
+export const setQueryFromState = ({state, filterKeys = []}) => {
+    const stateProps = Object.keys(state)
+        .filter((key) => {
+            return !filterKeys.includes(key);
+        })
+        .reduce((acc, currentKey) => {
+            const {attributes = []} = acc;
+
+            const currentValue = state[currentKey];
+
+            const isBoolean = typeof currentValue === 'boolean';
+
+            const appendValue = !isBoolean
+                ? {[currentKey]: currentValue}
+                : {
+                      attributes: [...attributes, ...(currentValue === true ? [currentKey] : [])],
+                  };
+
+            return {
+                ...acc,
+                ...appendValue,
+            };
+        }, {});
+
+    const queryString = Object.keys(stateProps)
+        .map((key) => key + '=' + stateProps[key])
+        .join('&');
+
+    const cleanHash = window.location.hash.split('?')[0];
+
+    window.history.replaceState({}, '', `${cleanHash}?${queryString}`);
 };

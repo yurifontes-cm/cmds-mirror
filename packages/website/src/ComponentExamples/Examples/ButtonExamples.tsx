@@ -8,8 +8,7 @@ import {Spacing} from '@cmds/spacing';
 import {AddIcon, ArrowRightIcon, CloseCircleIcon} from '@cmds/icon';
 import {Codeblock} from '@cmds/codeblock';
 
-import {generateCodeSample} from './exampleHelpers';
-import {valueContainerCSS} from 'react-select/src/components/containers';
+import {generateCodeSample, getPropsFromQueryString, setQueryFromState} from './exampleHelpers';
 
 interface ButtonExampleConfigState {
     appearance: string;
@@ -45,54 +44,6 @@ enum ButtonSizeKeys {
     large = 'large',
     full = 'full',
 }
-
-const getPropsFromQuery = () => {
-    const {location} = window;
-    const {href} = location;
-    const {hash} = location;
-
-    const queryString = hash.split('?')[1];
-
-    if (!queryString) {
-        return {};
-    }
-
-    const properties = queryString.split('&');
-
-    const appliedProperties = properties.reduce((acc, curr) => {
-        const [key, value] = curr.split('=');
-
-        const isAttributes = key === 'attributes';
-
-        const parsedValues = isAttributes
-            ? value.split(',').reduce((itemObj, itemValue) => {
-                  return {
-                      ...itemObj,
-                      [itemValue]: true,
-                  };
-              }, {})
-            : value;
-
-        const property = key !== 'attributes' ? {[key]: parsedValues} : parsedValues;
-
-        return {
-            ...acc,
-            ...property,
-        };
-    }, {});
-
-    return appliedProperties;
-};
-
-const setQueryStringFromProps = () => {
-    const queryString = Object.keys(stateProps)
-        .map((key) => key + '=' + stateProps[key])
-        .join('&');
-
-    const cleanHash = window.location.hash.split('?')[0];
-
-    window.history.replaceState({}, '', `${cleanHash}?${queryString}`);
-};
 
 const codeSampleConfig = {
     componentName: `Button`,
@@ -172,39 +123,6 @@ const codeSampleConfig = {
     },
 };
 
-const getStatePropsForQuery = ({state, filterKeys = []}) => {
-    const stateProps = Object.keys(state)
-        .filter((key) => {
-            return !filterKeys.includes(key);
-        })
-        .reduce((acc, currentKey) => {
-            const {attributes = []} = acc;
-
-            const currentValue = state[currentKey];
-
-            const isBoolean = typeof currentValue === 'boolean';
-
-            const appendValue = !isBoolean
-                ? {[currentKey]: currentValue}
-                : {
-                      attributes: [...attributes, ...(currentValue === true ? [currentKey] : [])],
-                  };
-
-            return {
-                ...acc,
-                ...appendValue,
-            };
-        }, {});
-
-    const queryString = Object.keys(stateProps)
-        .map((key) => key + '=' + stateProps[key])
-        .join('&');
-
-    const cleanHash = window.location.hash.split('?')[0];
-
-    window.history.replaceState({}, '', `${cleanHash}?${queryString}`);
-};
-
 class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExampleConfigState> {
     constructor(props) {
         super(props);
@@ -221,7 +139,7 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
     }
 
     componentDidMount() {
-        const queryProps = getPropsFromQuery();
+        const queryProps = getPropsFromQueryString();
 
         // TODO: need validation
         // protect against state values that shouldnt exist
@@ -235,7 +153,7 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
     }
 
     componentDidUpdate(prevProps, prevState) {
-        getStatePropsForQuery({state: this.state, filterKeys: ['buttonText']});
+        setQueryFromState({state: this.state, filterKeys: ['buttonText']});
     }
 
     setAppearanceChoice = (choiceKey: string) => () => {
