@@ -8,7 +8,7 @@ import {Divider} from '@cmds/divider';
 import {Spacing} from '@cmds/spacing';
 import {Codeblock} from '@cmds/codeblock';
 
-import {generateCodeSample} from './exampleHelpers';
+import {generateCodeSample, getPropsFromQueryString, setQueryFromState} from './exampleHelpers';
 
 import {Banner} from '@cmds/banner';
 
@@ -66,6 +66,20 @@ class BannerExampleConfig extends Component<BannerExampleConfigProps, BannerExam
             isActive: true,
             isDismissible: false,
         };
+    }
+
+    componentDidMount() {
+        const queryProps = getPropsFromQueryString();
+
+        this.setState(() => {
+            return {
+                ...queryProps,
+            };
+        });
+    }
+
+    componentDidUpdate() {
+        setQueryFromState({state: this.state, filterKeys: ['isActive']});
     }
 
     setAppearanceChoice = (choiceKey: string) => () => {
