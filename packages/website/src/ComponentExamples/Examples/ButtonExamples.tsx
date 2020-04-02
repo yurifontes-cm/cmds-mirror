@@ -225,7 +225,9 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
             .map((key) => key + '=' + stateProps[key])
             .join('&');
 
-        window.history.replaceState({}, '', `${window.location.pathname}?${queryString}`);
+        const cleanHash = window.location.hash.split('?')[0];
+
+        window.history.replaceState({}, '', `${cleanHash}?${queryString}`);
     }
 
     setAppearanceChoice = (choiceKey: string) => () => {
