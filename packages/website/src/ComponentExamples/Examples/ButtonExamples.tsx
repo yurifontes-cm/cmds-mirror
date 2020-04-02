@@ -162,6 +162,33 @@ const codeSampleConfig = {
     },
 };
 
+const getStatePropsForQuery = (state, filterKeys = []) => {
+    const stateProps = Object.keys(state)
+        .filter((key) => {
+            return !filterKeys.includes(key);
+        })
+        .reduce((acc, currentKey) => {
+            const {attributes = []} = acc;
+
+            const currentValue = state[currentKey];
+
+            const isBoolean = typeof currentValue === 'boolean';
+
+            const appendValue = !isBoolean
+                ? {[currentKey]: currentValue}
+                : {
+                      attributes: [...attributes, ...(currentValue === true ? [currentKey] : [])],
+                  };
+
+            return {
+                ...acc,
+                ...appendValue,
+            };
+        }, {});
+
+    return stateProps;
+};
+
 class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExampleConfigState> {
     constructor(props) {
         super(props);
@@ -192,7 +219,13 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
     }
 
     componentDidUpdate(prevProps, prevState) {
-        console.log('update');
+        const stateProps = getStatePropsForQuery(this.state, ['buttonText']);
+
+        const queryString = Object.keys(stateProps)
+            .map((key) => key + '=' + stateProps[key])
+            .join('&');
+
+        window.history.replaceState({}, '', `${window.location.pathname}?${queryString}`);
     }
 
     setAppearanceChoice = (choiceKey: string) => () => {
