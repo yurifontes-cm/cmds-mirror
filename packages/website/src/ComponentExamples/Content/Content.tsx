@@ -12,7 +12,6 @@ import {ComponentAPI} from './ComponentAPI';
 import {InstallationInstructions} from './InstallationInstructions';
 
 const Content = ({data}) => {
-
     const {ga = () => {}} = window;
 
     const {match} = data;
@@ -23,18 +22,28 @@ const Content = ({data}) => {
 
     // if topic is one of the assigned, open that tab
 
-
-    const {folderName, imports, childComponents, version, status, name, shortdesc, props, description, changelog, changelogData, qaHook} = data;
+    const {
+        folderName,
+        imports,
+        childComponents,
+        version,
+        status,
+        name,
+        shortdesc,
+        props,
+        description,
+        changelog,
+        changelogData,
+        qaHook,
+    } = data;
     const ComponentPreview = componentPreviewRegister[name];
     const ExampleMarkup = exampleRegister[name];
     const ComponentGuidelines = guidelinesRegister[name];
-
 
     const analyticsPage = topic ? `/${folderName}/${topic}` : `/${folderName}`;
     ga('set', 'page', analyticsPage);
     ga('set', 'title', `${folderName}`);
     ga('send', 'pageview');
-
 
     const hasChildComponents = !!(Boolean(childComponents) && childComponents.length > 0);
 
@@ -62,36 +71,42 @@ const Content = ({data}) => {
             return;
         }
 
-        const activeTab = constructedSections.findIndex(section => {
+        const activeTab = constructedSections.findIndex((section) => {
             return section === topic;
-        })
+        });
 
         setActiveTab(activeTab);
 
         const targetId = document.querySelector(`#tab-name-${topic}`);
 
-
         if (targetId) {
             targetId.scrollIntoView(true);
         }
-
     }, []);
 
     return (
         <React.Fragment>
             <div className="c-content">
                 <Header {...data} />
-                <Tabs appearance="dark" id="component-tabs" label="Component information" activeTab={currentTab} onSelect={(selectedIndex) => {
-                    history.pushState({}, '', `/#/${folderName}/${constructedSections[selectedIndex]}`);
-                    setActiveTab(selectedIndex);
-                }}>
+                <Tabs
+                    appearance="dark"
+                    id="component-tabs"
+                    label="Component information"
+                    activeTab={currentTab}
+                    onSelect={(selectedIndex) => {
+                        history.pushState({}, '', `/#/${folderName}/${constructedSections[selectedIndex]}`);
+                        setActiveTab(selectedIndex);
+                    }}>
                     {guidelinesRegister[name] && (
                         <Tab id="usage" title="Usage">
                             <Spacing vertical="medium">
                                 <div className="doc-usage">
                                     <Spacing between="base">
                                         <h2 className="cmds-heading-headline--large">
-                                            <span role="img" aria-label="Information icon" aria-hidden="false">ℹ️</span> Usage guidelines
+                                            <span role="img" aria-label="Information icon" aria-hidden="false">
+                                                ℹ️
+                                            </span>{' '}
+                                            Usage guidelines
                                         </h2>
                                         <ComponentGuidelines />
                                     </Spacing>
@@ -103,9 +118,11 @@ const Content = ({data}) => {
                         <div className="doc-examples">
                             <Spacing vertical="medium">
                                 <Spacing between="base">
-                                    <h2 className="cmds-heading-headline--large"
-                                        id="examples">
-                                        <span role="img" aria-label="Palette icon" aria-hidden="false">🌳</span> Examples
+                                    <h2 className="cmds-heading-headline--large" id="examples">
+                                        <span role="img" aria-label="Palette icon" aria-hidden="false">
+                                            🌳
+                                        </span>{' '}
+                                        Examples
                                     </h2>
                                     <ExampleMarkup />
                                 </Spacing>
@@ -117,9 +134,11 @@ const Content = ({data}) => {
                             <Spacing vertical="medium">
                                 <div className="doc-props">
                                     <Spacing between="base">
-                                        <h1 className="cmds-heading-headline--large"
-                                            id="props-header">
-                                            <span role="img" aria-label="Gear icon" aria-hidden="false">⚙️</span> Component API
+                                        <h1 className="cmds-heading-headline--large" id="props-header">
+                                            <span role="img" aria-label="Gear icon" aria-hidden="false">
+                                                ⚙️
+                                            </span>{' '}
+                                            Component API
                                         </h1>
                                         <Spacing below="large">
                                             {ComponentAPI(childComponents, folderName, props)}
@@ -127,14 +146,23 @@ const Content = ({data}) => {
                                         {hasChildComponents && (
                                             <React.Fragment>
                                                 <h2 className="cmds-heading-headline--large">
-                                                    <span role="img" aria-label="Gear icon" aria-hidden="false">⚙️</span> Child components API
+                                                    <span role="img" aria-label="Gear icon" aria-hidden="false">
+                                                        ⚙️
+                                                    </span>{' '}
+                                                    Child components API
                                                 </h2>
                                                 {childComponents.map((component) => {
                                                     return (
                                                         <React.Fragment>
-                                                            <h3 className="cmds-heading-headline">{component.displayName}</h3>
+                                                            <h3 className="cmds-heading-headline">
+                                                                {component.displayName}
+                                                            </h3>
                                                             <Spacing below="large">
-                                                                {ComponentAPI(childComponents, folderName, component.props)}
+                                                                {ComponentAPI(
+                                                                    childComponents,
+                                                                    folderName,
+                                                                    component.props
+                                                                )}
                                                             </Spacing>
                                                         </React.Fragment>
                                                     );
@@ -148,35 +176,33 @@ const Content = ({data}) => {
                     )}
                     <Tab id="installation" title="Installation">
                         <Spacing vertical="medium">
-                            <InstallationInstructions
-                                folderName={folderName}
-                                imports={imports}
-                                name={name}
-                            />
+                            <InstallationInstructions folderName={folderName} imports={imports} name={name} />
                         </Spacing>
                     </Tab>
                     {qaHook !== '' && (
                         <Tab id="testing" title="Testing">
-                        <Spacing vertical="medium">
-                            <div className="doc-changelog">
-                                <h2 className="cmds-heading-headline--large"
-                                    id="qahook-heading">
-                                    Testing instruction
-                                </h2>
-                                <Spacing vertical="base">
-                                    Using the <code>id</code>, this component will output the following qa hook: <code>{qaHook}</code>
-                                </Spacing>
-                            </div>
-                        </Spacing>
-                    </Tab>
+                            <Spacing vertical="medium">
+                                <div className="doc-changelog">
+                                    <h2 className="cmds-heading-headline--large" id="qahook-heading">
+                                        Testing instruction
+                                    </h2>
+                                    <Spacing vertical="base">
+                                        Using the <code>id</code>, this component will output the following qa hook:{' '}
+                                        <code>{qaHook}</code>
+                                    </Spacing>
+                                </div>
+                            </Spacing>
+                        </Tab>
                     )}
                     {Boolean(changelog) && (
                         <Tab id="changelog" title="Changelog">
                             <Spacing vertical="medium">
                                 <div className="doc-changelog">
-                                    <h2 className="cmds-heading-headline--large"
-                                        id="changelog">
-                                        <span role="img" aria-label="Bookmark tabs icon" aria-hidden="false">📑</span> Changelog
+                                    <h2 className="cmds-heading-headline--large" id="changelog">
+                                        <span role="img" aria-label="Bookmark tabs icon" aria-hidden="false">
+                                            📑
+                                        </span>{' '}
+                                        Changelog
                                     </h2>
                                     <Spacing vertical="base">
                                         <ReactMarkdown source={changelogData} />

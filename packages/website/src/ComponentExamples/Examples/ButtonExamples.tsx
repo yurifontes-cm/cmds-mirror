@@ -9,6 +9,7 @@ import {AddIcon, ArrowRightIcon, CloseCircleIcon} from '@cmds/icon';
 import {Codeblock} from '@cmds/codeblock';
 
 import {generateCodeSample} from './exampleHelpers';
+import {valueContainerCSS} from 'react-select/src/components/containers';
 
 interface ButtonExampleConfigState {
     appearance: string;
@@ -45,6 +46,122 @@ enum ButtonSizeKeys {
     full = 'full',
 }
 
+const getPropsFromQuery = () => {
+    const {location} = window;
+    const {href} = location;
+    const {hash} = location;
+
+    const queryString = hash.split('?')[1];
+
+    if (!queryString) {
+        return {};
+    }
+
+    const properties = queryString.split('&');
+
+    const appliedProperties = properties.reduce((acc, curr) => {
+        const [key, value] = curr.split('=');
+
+        const isAttributes = key === 'attributes';
+
+        const parsedValues = isAttributes
+            ? value.split(',').reduce((itemObj, itemValue) => {
+                  return {
+                      ...itemObj,
+                      [itemValue]: true,
+                  };
+              }, {})
+            : value;
+
+        const property = key !== 'attributes' ? {[key]: parsedValues} : parsedValues;
+
+        return {
+            ...acc,
+            ...property,
+        };
+    }, {});
+
+    return appliedProperties;
+};
+
+const codeSampleConfig = {
+    componentName: `Button`,
+    // boolean based for now
+    children: 'Send a test campaign',
+    implicitProperties: {
+        hasIcon: false,
+        isDisabled: false,
+        isIconOnly: false,
+        isLoading: false,
+    },
+    conditionalProperties: {
+        appearance: {
+            primary: {
+                children: `Send a test campaign`,
+            },
+            secondary: {
+                children: `Add new field`,
+            },
+            danger: {
+                children: `Delete this campaign`,
+            },
+            link: {
+                children: `Send a test campaign`,
+            },
+            'link-secondary': {
+                children: `Send a test campaign`,
+            },
+        },
+        isIconOnly: {
+            true: {
+                children: `<CloseCircleIcon size="32" />`,
+            },
+        },
+        hasIcon: {
+            true: {
+                children: `<AddIcon size="16" /> Manage tags`,
+            },
+        },
+    },
+    properties: {
+        appearance: {
+            type: 'string',
+            disabledBy: {
+                isIconOnly: [true],
+            },
+        },
+        size: {
+            type: 'string',
+            disabledBy: {
+                isIconOnly: [true],
+                appearance: ['link', 'link-secondary'],
+            },
+        },
+        isDisabled: {
+            type: 'boolean',
+            disabledBy: {
+                isLoading: [true],
+                isIconOnly: [true],
+            },
+        },
+        isLoading: {
+            type: 'boolean',
+            disabledBy: {},
+        },
+        isIconOnly: {
+            type: 'boolean',
+            disabledBy: {},
+        },
+        hasIcon: {
+            type: 'boolean',
+            disabledBy: {
+                hasIcon: [true],
+                isIconOnly: [true],
+            },
+        },
+    },
+};
+
 class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExampleConfigState> {
     constructor(props) {
         super(props);
@@ -60,10 +177,26 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
         };
     }
 
+    componentDidMount() {
+        const queryProps = getPropsFromQuery();
+
+        // TODO: need validation
+        // protect against state values that shouldnt exist
+        // set query string when options are selected
+
+        this.setState(() => {
+            return {
+                ...queryProps,
+            };
+        });
+    }
+
+    componentDidUpdate(prevProps, prevState) {
+        console.log('update');
+    }
+
     setAppearanceChoice = (choiceKey: string) => () => {
         this.setState(() => {
-            const {appearance} = this.state;
-
             return {
                 appearance: choiceKey,
             };
@@ -72,8 +205,6 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
 
     setSizeChoice = (choiceKey: string) => () => {
         this.setState(() => {
-            const {size} = this.state;
-
             return {
                 size: choiceKey,
             };
@@ -131,83 +262,6 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
         };
 
         // we will probably need to type this
-        const codeSampleConfig = {
-            componentName: `Button`,
-            // boolean based for now
-            children: 'Send a test campaign',
-            implicitProperties: {
-                hasIcon: false,
-                isDisabled: false,
-                isIconOnly: false,
-                isLoading: false,
-            },
-            conditionalProperties: {
-                appearance: {
-                    primary: {
-                        children: `Send a test campaign`,
-                    },
-                    secondary: {
-                        children: `Add new field`,
-                    },
-                    danger: {
-                        children: `Delete this campaign`,
-                    },
-                    link: {
-                        children: `Send a test campaign`,
-                    },
-                    'link-secondary': {
-                        children: `Send a test campaign`,
-                    },
-                },
-                isIconOnly: {
-                    true: {
-                        children: `<CloseCircleIcon size="32" />`,
-                    },
-                },
-                hasIcon: {
-                    true: {
-                        children: `<AddIcon size="16" /> Manage tags`,
-                    }
-                }
-            },
-            properties: {
-                appearance: {
-                    type: 'string',
-                    disabledBy: {
-                        isIconOnly: [true],
-                    },
-                },
-                size: {
-                    type: 'string',
-                    disabledBy: {
-                        isIconOnly: [true],
-                        appearance: ['link', 'link-secondary'],
-                    },
-                },
-                isDisabled: {
-                    type: 'boolean',
-                    disabledBy: {
-                        isLoading: [true],
-                        isIconOnly: [true],
-                    },
-                },
-                isLoading: {
-                    type: 'boolean',
-                    disabledBy: {},
-                },
-                isIconOnly: {
-                    type: 'boolean',
-                    disabledBy: {},
-                },
-                hasIcon: {
-                    type: 'boolean',
-                    disabledBy: {
-                        hasIcon: [true],
-                        isIconOnly: [true],
-                    },
-                }
-            },
-        };
 
         const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
 
@@ -334,9 +388,7 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
                                     />
                                     <Choice
                                         disabled={isIconButton || buttonIsLink || buttonIsSmall || buttonIsFull}
-                                        checked={
-                                            this.state.hasIcon && !isIconButton
-                                        }
+                                        checked={this.state.hasIcon && !isIconButton}
                                         type="checkbox"
                                         name="interactive-button-attribute"
                                         label="Has icon with text"
@@ -367,9 +419,9 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
                                     isLoading={isLoading && !buttonIsLink && !buttonIsSmall && !isIconButton}
                                     size={size}>
                                     {isIconButton && <CloseCircleIcon size="32" />}
-                                    {(!isIconButton && hasIcon) && <AddIcon size="16" />}
-                                    {(!isIconButton && hasIcon) && 'Manage tags'}
-                                    {(!isIconButton && !hasIcon) && buttonText(appearance)}
+                                    {!isIconButton && hasIcon && <AddIcon size="16" />}
+                                    {!isIconButton && hasIcon && 'Manage tags'}
+                                    {!isIconButton && !hasIcon && buttonText(appearance)}
                                 </Button>
                             </div>
                         </Spacing>
