@@ -84,6 +84,16 @@ const getPropsFromQuery = () => {
     return appliedProperties;
 };
 
+const setQueryStringFromProps = () => {
+    const queryString = Object.keys(stateProps)
+        .map((key) => key + '=' + stateProps[key])
+        .join('&');
+
+    const cleanHash = window.location.hash.split('?')[0];
+
+    window.history.replaceState({}, '', `${cleanHash}?${queryString}`);
+};
+
 const codeSampleConfig = {
     componentName: `Button`,
     // boolean based for now
@@ -162,7 +172,7 @@ const codeSampleConfig = {
     },
 };
 
-const getStatePropsForQuery = (state, filterKeys = []) => {
+const getStatePropsForQuery = ({state, filterKeys = []}) => {
     const stateProps = Object.keys(state)
         .filter((key) => {
             return !filterKeys.includes(key);
@@ -186,7 +196,13 @@ const getStatePropsForQuery = (state, filterKeys = []) => {
             };
         }, {});
 
-    return stateProps;
+    const queryString = Object.keys(stateProps)
+        .map((key) => key + '=' + stateProps[key])
+        .join('&');
+
+    const cleanHash = window.location.hash.split('?')[0];
+
+    window.history.replaceState({}, '', `${cleanHash}?${queryString}`);
 };
 
 class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExampleConfigState> {
@@ -219,15 +235,7 @@ class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExam
     }
 
     componentDidUpdate(prevProps, prevState) {
-        const stateProps = getStatePropsForQuery(this.state, ['buttonText']);
-
-        const queryString = Object.keys(stateProps)
-            .map((key) => key + '=' + stateProps[key])
-            .join('&');
-
-        const cleanHash = window.location.hash.split('?')[0];
-
-        window.history.replaceState({}, '', `${cleanHash}?${queryString}`);
+        getStatePropsForQuery({state: this.state, filterKeys: ['buttonText']});
     }
 
     setAppearanceChoice = (choiceKey: string) => () => {
