@@ -26,7 +26,7 @@ $cmds-td-height: 80;
 $cmds-th-sticky-base-height: 76;
 $cmds-th-sticky-base-compact-height: 66;
 
-@supports (-webkit-appearance: none) {
+@supports (not (-ms-ime-align: auto)) and (-webkit-appearance: none) {
     .cmds-table.cmds-table--is-sticky .cmds-th {
         background: $cmds-g-color-white;
         height: rem($cmds-th-sticky-base-height);
