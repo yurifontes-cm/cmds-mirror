@@ -28,7 +28,7 @@
     "@cmds/bar-chart": "^4.0.0",
     "@cmds/box": "^3.1.0",
     "@cmds/breadcrumbs": "^2.0.1",
-    "@cmds/button": "^9.3.0",
+    "@cmds/button": "^9.3.1",
     "@cmds/card": "^5.2.0",
     "@cmds/card-layout": "^0.3.0",
     "@cmds/chart-legend": "^3.0.1",
