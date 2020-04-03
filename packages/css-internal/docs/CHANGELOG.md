@@ -1,15 +1,24 @@
+#### 5.0.1 (3 Apr 2020)
+
+-   Add: Some components are still using the green legacy color code so bring them back in for now.
+
 #### 5.0.0 (31 Jan 2020)
-* Change: the underlying way in which we organise our variables, this change makes the Javascript files the source of truth. `npm run tokens` will generate a new `index.scss` file which can be used by css. Each of the javascript files are exported so the same values can be used in JS - such as in our documentation
+
+-   Change: the underlying way in which we organise our variables, this change makes the Javascript files the source of truth. `npm run tokens` will generate a new `index.scss` file which can be used by css. Each of the javascript files are exported so the same values can be used in JS - such as in our documentation
 
 #### 4.1.0 (13 Nov 2019)
-* Add: Border radius variables.
+
+-   Add: Border radius variables.
 
 #### 4.0.0 (11 Nov 2019)
-* Update: Height of form input.
+
+-   Update: Height of form input.
 
 #### 3.4.0 (18 Oct 2019)
-* Add: Named layer variables.
+
+-   Add: Named layer variables.
 
 #### 3.3.0 (8 Aug 2019)
-* Add new Envelop typography styles including size, weights and titles.
-* Move the old typography styles to legacy.
+
+-   Add new Envelop typography styles including size, weights and titles.
+-   Move the old typography styles to legacy.
