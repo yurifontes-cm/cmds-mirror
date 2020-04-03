@@ -1,3 +1,6 @@
+#### 9.0.7 (3 Apr 2020)
+* Fix: Remove sticky header support for Edge 18 browsers and older.
+
 #### 9.0.6 (31 Mar 2020)
 * Fix: Vertically align text in sticky header table header cell.
 
