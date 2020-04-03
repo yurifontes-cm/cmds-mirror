@@ -10,7 +10,9 @@ export interface Props {
     href?: string;
     iconTitle?: string;
     id: string;
+    onBlur?: (event: React.FormEvent<HTMLButtonElement>) => void;
     onClick?: (event: React.FormEvent<HTMLButtonElement>) => void;
+    onFocus?: (event: React.FormEvent<HTMLButtonElement>) => void;
     disabled: boolean;
     isDisabled: boolean;
     isIconOnly: boolean;
@@ -111,19 +113,17 @@ class Button extends PureComponent<Props, {}> {
         // Tag needs to be uppercase to work
         const Tag = href ? 'a' : 'button';
 
-        const classList = classNames(
-            {
-                'cmds-button': true,
-                [`cmds-button--${appearance}`]: appearance && !isIconOnly,
-                [`cmds-button--${size}`]: size,
-                'is-disabled': isLoading || (buttonIsDisabled && href),
-                'is-loading': isLoading,
-                'cmds-button--none': isIconOnly,
-                'cmds-button--icon-only': isIconOnly,
-                [`qa-button-${id}`]: id && !qaOverride,
-                [`qa-${qaOverride}`]: qaOverride,
-            }
-        );
+        const classList = classNames({
+            'cmds-button': true,
+            [`cmds-button--${appearance}`]: appearance && !isIconOnly,
+            [`cmds-button--${size}`]: size,
+            'is-disabled': isLoading || (buttonIsDisabled && href),
+            'is-loading': isLoading,
+            'cmds-button--none': isIconOnly,
+            'cmds-button--icon-only': isIconOnly,
+            [`qa-button-${id}`]: id && !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
+        });
 
         const childrenArray = React.Children.toArray(this.props.children);
 
@@ -160,8 +160,7 @@ class Button extends PureComponent<Props, {}> {
                 <span
                     className={classNames({
                         'cmds-button__text-wrapper': true,
-                    })}
-                >
+                    })}>
                     {childrenArray.map((element, index) => {
                         if (typeof element === 'string') {
                             return (
