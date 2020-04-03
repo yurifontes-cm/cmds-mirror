@@ -8,6 +8,7 @@ import {Divider} from '@cmds/divider';
 import {Spacing} from '@cmds/spacing';
 import {Toggle} from '@cmds/toggle';
 import {Codeblock} from '@cmds/codeblock';
+import {getPropsFromQueryString, setQueryFromState} from '../Examples/exampleHelpers';
 
 interface InteractiveExampleAttributes {
     type: 'choice' | 'boolean';
@@ -75,6 +76,17 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
         const {onPropChange} = this.props;
         const {componentProps} = this.state;
 
+        const queryProps = getPropsFromQueryString();
+
+        this.setState(() => {
+            return {
+                componentProps: {
+                    ...componentProps,
+                    ...queryProps,
+                },
+            };
+        });
+
         if (onPropChange) {
             onPropChange(componentProps);
         }
@@ -83,6 +95,13 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
     componentDidUpdate(props, state) {
         const {onPropChange} = this.props;
         const {componentProps} = this.state;
+
+        console.log('componentProps', componentProps);
+
+        setQueryFromState({
+            state: componentProps,
+            filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
+        });
 
         if (onPropChange) {
             onPropChange(componentProps);

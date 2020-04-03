@@ -203,16 +203,25 @@ export const getPropsFromQueryString = () => {
     const appliedProperties = properties.reduce((acc, curr) => {
         const [key, value] = curr.split('=');
 
+        const valueMap = {
+            true: true,
+            false: false,
+        };
+
         const isAttributes = key === 'attributes';
 
+        const isBoolean = value === 'false' || value === 'true';
+
+        const valueParsed = isBoolean ? valueMap[value] : value;
+
         const parsedValues = isAttributes
-            ? value.split(',').reduce((itemObj, itemValue) => {
+            ? valueParsed.split(',').reduce((itemObj, itemValue) => {
                   return {
                       ...itemObj,
                       [itemValue]: true,
                   };
               }, {})
-            : value;
+            : valueParsed;
 
         const property = key !== 'attributes' ? {[key]: parsedValues} : parsedValues;
 
@@ -231,21 +240,15 @@ export const setQueryFromState = ({state, filterKeys = []}) => {
             return !filterKeys.includes(key);
         })
         .reduce((acc, currentKey) => {
-            const {attributes = []} = acc;
-
             const currentValue = state[currentKey];
 
-            const isBoolean = typeof currentValue === 'boolean';
-
-            const appendValue = !isBoolean
-                ? {[currentKey]: currentValue}
-                : {
-                      attributes: [...attributes, ...(currentValue === true ? [currentKey] : [])],
-                  };
+            if (currentValue === '' || currentValue === undefined) {
+                return acc;
+            }
 
             return {
                 ...acc,
-                ...appendValue,
+                ...{[currentKey]: currentValue},
             };
         }, {});
 

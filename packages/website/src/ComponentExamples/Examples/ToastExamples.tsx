@@ -1,10 +1,10 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {InteractiveExample} from '../Content/InteractiveExample';
 import {Toast, Toaster} from '@cmds/toast';
 import {Spacing} from '@cmds/spacing';
 import {Button} from '@cmds/button';
 import {Codeblock} from '@cmds/codeblock';
-import {generateCodeSample} from './exampleHelpers';
+import {generateCodeSample, getPropsFromQueryString, setQueryFromState} from './exampleHelpers';
 
 const MultipleToastsExample = () => {
     const [isActive, setActive] = useState(false);
@@ -222,44 +222,6 @@ const ToastExamples = () => {
                             displayName: 'Error',
                         },
                     ],
-                    // 'Attributes': [
-                    //     {
-                    //         type: 'boolean',
-                    //         propName: 'hasLabel',
-                    //         value: true,
-                    //         displayName: 'Label',
-                    //     },
-                    //     {
-                    //         type: 'boolean',
-                    //         propName: 'hasPlaceholder',
-                    //         value: true,
-                    //         displayName: 'Placeholder',
-                    //     },
-                    //     {
-                    //         type: 'boolean',
-                    //         propName: 'defaultValue',
-                    //         value: false,
-                    //         displayName: 'Set default value',
-                    //     },
-                    //     {
-                    //         type: 'boolean',
-                    //         propName: 'hideNoOptions',
-                    //         value: false,
-                    //         displayName: 'Hide “No options” *',
-                    //     },
-                    //     {
-                    //         type: 'boolean',
-                    //         propName: 'isInvalid',
-                    //         value: false,
-                    //         displayName: 'Error state',
-                    //     },
-                    //     {
-                    //         type: 'boolean',
-                    //         propName: 'isDisabled',
-                    //         value: false,
-                    //         displayName: 'Disabled',
-                    //     },
-                    // ],
                 }}
                 component={(componentProps) => <ToastExamplePreview {...componentProps} />}
                 code={codeSample}
