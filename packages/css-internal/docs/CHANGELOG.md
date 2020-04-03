@@ -1,4 +1,4 @@
-#### 5.0.1 (3 Apr 2020)
+#### 5.1.0 (3 Apr 2020)
 
 -   Add: Some components are still using the green legacy color code so bring them back in for now.
 
