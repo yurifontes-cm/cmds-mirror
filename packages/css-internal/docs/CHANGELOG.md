@@ -1,3 +1,7 @@
+#### 5.1.1 (3 Apr 2020)
+
+-   Add: Generate the CSS.
+
 #### 5.1.0 (3 Apr 2020)
 
 -   Add: Some components are still using the green legacy color code so bring them back in for now.
