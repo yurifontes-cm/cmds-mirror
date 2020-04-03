@@ -1,82 +1,113 @@
+#### 9.3.1 (3 Apr 2020)
+
+-   Add: type onFocus and onBlur.
+
 #### 9.3.0 (13 Mar 2020)
-* Add: `disabled` prop to replace `isDisabled` when deprecated in future major version.
-* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+
+-   Add: `disabled` prop to replace `isDisabled` when deprecated in future major version.
+-   Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 9.2.2 (12 Feb 2020)
-* Fix: Apply underline to appearances `link` and `link-secondary` to emulate the same behaviour as anchor links.
+
+-   Fix: Apply underline to appearances `link` and `link-secondary` to emulate the same behaviour as anchor links.
 
 #### 9.2.0 (21 Nov 2019)
-* Change: remove aria label.
+
+-   Change: remove aria label.
 
 #### 9.1.0 (21 Nov 2019)
-* Add: link-destructive appearance
+
+-   Add: link-destructive appearance
 
 #### 9.0.0 (19 Nov 2019)
-* Change: remove className prop from button
-* Change: the default behaviour of the button component now sets type to 'button'
+
+-   Change: remove className prop from button
+-   Change: the default behaviour of the button component now sets type to 'button'
 
 #### 8.0.0 (12 Nov 2019)
-* Change: Adjust border-radius of Button.
+
+-   Change: Adjust border-radius of Button.
 
 #### 7.3.0 (12 Nov 2019)
-* Change: Apply disabled appearance when Button is loading.
+
+-   Change: Apply disabled appearance when Button is loading.
 
 #### 7.2.4 (12 Nov 2019)
-* Fix: Adjust height of Button with text and icon.
+
+-   Fix: Adjust height of Button with text and icon.
 
 #### 7.2.3 (6 Nov 2019)
-* Fix: Remove whitespace around icon when used in a Button.
+
+-   Fix: Remove whitespace around icon when used in a Button.
 
 #### 7.1.0 (16 Aug 2019)
-* Change: Remove `none` appearance option and apply automatically when `isIconOnly` is set to `true`.
+
+-   Change: Remove `none` appearance option and apply automatically when `isIconOnly` is set to `true`.
 
 #### 7.0.9 (13 Jun 2019)
-* Fix: Update background transition timing.
+
+-   Fix: Update background transition timing.
 
 #### 7.0.8 (12 Jun 2019)
-* Fix: Update background transition timing.
+
+-   Fix: Update background transition timing.
 
 #### 7.0.7 (11 Jun 2019)
-* Fix: Update hover gradient.
+
+-   Fix: Update hover gradient.
 
 #### 7.0.0 (18 Jan 2019)
-* Change: Rewrite component in Typescript with Type definitions.
+
+-   Change: Rewrite component in Typescript with Type definitions.
 
 #### 6.4.2 (02 Jan 2019)
-* Fix: Update CSS for loading state to avoid clashing styles.
+
+-   Fix: Update CSS for loading state to avoid clashing styles.
 
 #### 6.4.1 (02 Jan 2019)
-* Fix: Button link alignment within paragraph in IE11.
+
+-   Fix: Button link alignment within paragraph in IE11.
 
 #### 6.4.0 (12 Dec 2018)
-* Update: `id` property to be required.
+
+-   Update: `id` property to be required.
 
 #### 6.3.0 (10 Dec 2018)
-* Add `isLoading` property for applying a loading state.
+
+-   Add `isLoading` property for applying a loading state.
 
 #### 6.2.0
-* Add 'full' to size prop, this gives the button a 100% width and aligns its text to the center.
+
+-   Add 'full' to size prop, this gives the button a 100% width and aligns its text to the center.
 
 #### 6.1.0
-* Minor change: update the bg color of the secondary button for better visibility on focus.
+
+-   Minor change: update the bg color of the secondary button for better visibility on focus.
 
 #### 6.0.0
-* Breaking change: make Icon dependency a peer dependency to prevent CSS overlap and reduce overall file size
+
+-   Breaking change: make Icon dependency a peer dependency to prevent CSS overlap and reduce overall file size
 
 #### 5.1.0
-* Update the button to have a qa hook by default
+
+-   Update the button to have a qa hook by default
 
 #### 5.0.0
-* Update the design of CMDS secondary button, this is now a white button.
+
+-   Update the design of CMDS secondary button, this is now a white button.
 
 #### 3.1.1
-* Chained selector patch for `link-secondary` due to compiler reordering CSS selectors.
+
+-   Chained selector patch for `link-secondary` due to compiler reordering CSS selectors.
 
 #### 3.1.0
-* Add new value for `appearance` property: `link-secondary`.
+
+-   Add new value for `appearance` property: `link-secondary`.
 
 #### 3.0.0
-* Add underline to Button with `appearance="link"`.
+
+-   Add underline to Button with `appearance="link"`.
 
 #### 1.0.0
-* 🎉 Initial Release
+
+-   🎉 Initial Release
