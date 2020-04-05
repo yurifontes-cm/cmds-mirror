@@ -1,198 +1,130 @@
 import React, {Component, useState} from 'react';
-import {Box} from '@cmds/box';
-import {Lozenge} from '@cmds/lozenge';
-import {Button} from '@cmds/button';
-import {Choice} from '@cmds/choice';
-import {Divider} from '@cmds/divider';
+import {InteractiveExample} from '../Content/InteractiveExample';
 import {Spacing} from '@cmds/spacing';
 import {Toggle} from '@cmds/toggle';
-import {Codeblock} from '@cmds/codeblock';
-import {generateCodeSample} from './exampleHelpers';
+import {generateCodeSample, getPropsFromQueryString, setQueryFromState} from './exampleHelpers';
 
-interface ToggleExampleConfigState {
-    isActive: boolean;
-    isDelayed: boolean;
-    isDisabled: boolean;
-    [stateKey: string]: boolean | string;
+interface ComponentProps {
+    [key: string]: any;
 }
 
-enum ToggleAttributesKeys {
-    isActive = 'isActive',
-    isDelayed = 'isDelayed',
-    isDisabled = 'isDisabled',
-    isLabelHidden = 'isLabelHidden',
-}
+const ToggleExamplePreview = ({componentProps}: ComponentProps) => {
+    const {hideLabel, disabled, isDelayed} = componentProps;
 
-interface ToggleExampleConfigProps {
-    setExampleCode: React.ReactNode;
-}
+    const [isActive, setActive] = useState(false);
 
-class ToggleExampleConfig extends Component<ToggleExampleConfigProps, ToggleExampleConfigState> {
-    constructor(props) {
-        super(props);
-
-        this.state = {
-            isActive: false,
-            isDelayed: false,
-            isDisabled: false,
-            isLabelHidden: false,
-        }
-    }
-
-    toggleChoice = (stateKey: string) => () => {
-        this.setState((currentState) => {
-            const currentValue = currentState[stateKey];
-
-            return {
-                [stateKey]: !currentValue,
-            }
-        });
-    }
-
-    handleClick = event => {
+    const handleClick = (event) => {
         event.preventDefault();
-        setTimeout(this.toggleChoice(ToggleAttributesKeys.isActive), 5000);
+        setTimeout(() => {
+            setActive(!isActive);
+        }, 5000);
     };
 
-    render() {
-        const {setExampleCode} = this.props;
-
-        const {
-            isActive,
-            isDelayed,
-            isDisabled,
-            isLabelHidden,
-        } = this.state;
-
-        const bridgingStateProps = {
-            hideLabel: isLabelHidden,
-            disabled: isDisabled,
-            onClick: isDelayed,
-        };
-
-        const codeSampleConfig = {
-            componentName: `Toggle`,
-            defaultProperties: `id="toggle-email-notification"
-    label="Email notifications for updates"
-    onChange={() => { console.log('Toggle clicked') }}`,
-            implicitProperties: {
-                hideLabel: false,
-                disabled: false,
-                onClick: false,
-            },
-            conditionalProperties: {
-                hideLabel: {
-                    true: {
-                        hideLabel: 'true',
-                    }
-                },
-                disabled: {
-                    true: {
-                        disabled: 'true',
-                    }
-                },
-                onClick: {
-                    true: {
-                        onClick: `() => { console.log('Supply your own timeout function for onClick event') }`,
-                    }
-                }
-            },
-            properties: {
-                hideLabel: {
-                    type: 'boolean',
-                    disabledBy: {
-                        isLabelHidden: [false]
-                    },
-                },
-                disabled: {
-                    type: 'boolean',
-                    disabledBy: {},
-                },
-                onClick: {
-                    type: 'function',
-                    disabledBy: {
-                        disabled: [true]
-                    },
-                }
-            },
-        };
-
-        const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
-
-        setExampleCode(codeSample);
-
-        return (
-            <div className="doc-example-config">
-                <Spacing between="large">
-                    <Box appearance="dark">
-                        <Spacing inside="base">
-                            <Spacing below="base">
-                                <h3 className="cmds-font-size--large">Component preview configuration</h3>
-                            </Spacing>
-                            <Spacing below="small">
-                                <h4 className="cmds-font-size--base">Attributes</h4>
-                            </Spacing>
-                            <Choice
-                                checked={!this.state.isLabelHidden}
-                                type="checkbox"
-                                name="interactive-toggle-attribute"
-                                label="Toggle has label"
-                                id="label"
-                                onChange={this.toggleChoice(ToggleAttributesKeys.isLabelHidden)}
-                            />
-                            <Choice
-                                checked={this.state.isDisabled}
-                                type="checkbox"
-                                name="interactive-toggle-attribute"
-                                label="Disabled"
-                                id="disabled"
-                                onChange={this.toggleChoice(ToggleAttributesKeys.isDisabled)}
-                            />
-                            <Choice
-                                disabled={this.state.isDisabled}
-                                checked={this.state.isDelayed}
-                                type="checkbox"
-                                name="interactive-toggle-attribute"
-                                label="Five-second delay (Toggle will turn off first if it is currently on)"
-                                id="delay"
-                                onChange={this.toggleChoice(ToggleAttributesKeys.isDelayed)}
-                            />
-                            <Divider spacing="base" />
-                            <div className="doc-component-preview doc-component-preview--no-border">
-                                <div className="doc-component-preview__label">
-                                    <Lozenge>Preview</Lozenge>
-                                </div>
-                                <Toggle
-                                    checked={isDelayed ? this.state.isActive : null}
-                                    name="toggle"
-                                    id="toggle-example-config-preview"
-                                    label="Email notifications for updates"
-                                    hideLabel={isLabelHidden}
-                                    disabled={isDisabled}
-                                    onChange={() => {console.log('Toggle clicked')}}
-                                    onClick={isDelayed && this.handleClick}
-                                />
-                            </div>
-                        </Spacing>
-                    </Box>
-                </Spacing>
-            </div>
-        )
-    }
-}
+    return (
+        <div className="doc-example-config">
+            <Toggle
+                checked={isDelayed ? isActive : null}
+                name="toggle"
+                id="toggle-example-config-preview"
+                label="Email notifications for updates"
+                hideLabel={hideLabel}
+                disabled={disabled}
+                onChange={() => {
+                    console.log('Toggle clicked');
+                }}
+                onClick={isDelayed && handleClick}
+            />
+        </div>
+    );
+};
 
 const ToggleExamples = () => {
-    const [exampleCode, setExampleCode] = useState('');
+    const [stateProps, onSetStateProps] = useState({});
+
+    const codeSampleConfig = {
+        componentName: `Toggle`,
+        defaultProperties: `id="toggle-email-notification"
+                                     label="Email notifications for updates"
+                                     onChange={() => { console.log('Toggle clicked') }}`,
+        implicitProperties: {
+            hideLabel: false,
+            disabled: false,
+            onClick: false,
+        },
+        conditionalProperties: {
+            hideLabel: {
+                true: {
+                    hideLabel: 'true',
+                },
+            },
+            disabled: {
+                true: {
+                    disabled: 'true',
+                },
+            },
+            onClick: {
+                true: {
+                    onClick: `() => { console.log('Supply your own timeout function for onClick event') }`,
+                },
+            },
+        },
+        properties: {
+            hideLabel: {
+                type: 'boolean',
+                disabledBy: {
+                    isLabelHidden: [false],
+                },
+            },
+            disabled: {
+                type: 'boolean',
+                disabledBy: {},
+            },
+            onClick: {
+                type: 'function',
+                disabledBy: {
+                    disabled: [true],
+                },
+            },
+        },
+    };
+
+    const codeSample = generateCodeSample(codeSampleConfig, stateProps);
 
     return (
         <React.Fragment>
             <Spacing below="large">
-                <ToggleExampleConfig setExampleCode={setExampleCode} />
+                <InteractiveExample
+                    onPropChange={(change) => onSetStateProps(change)}
+                    id="toggleex"
+                    defaultProps={{}}
+                    attributesData={{
+                        Attributes: [
+                            {
+                                type: 'boolean',
+                                propName: 'hideLabel',
+                                value: false,
+                                displayName: 'Hide label',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'disabled',
+                                value: false,
+                                displayName: 'Disabled',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'isDelayed',
+                                value: false,
+                                displayName: 'Many second delay (will turn off first)',
+                            },
+                        ],
+                    }}
+                    component={(componentProps) => <ToggleExamplePreview {...componentProps} />}
+                    code={codeSample}
+                />
             </Spacing>
-            <h3 className="doc-h3">Code sample</h3>
-            <Codeblock>{exampleCode}</Codeblock>
         </React.Fragment>
     );
-}
+};
 
 export {ToggleExamples};

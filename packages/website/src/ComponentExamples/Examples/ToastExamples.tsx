@@ -8,7 +8,6 @@ import {generateCodeSample, getPropsFromQueryString, setQueryFromState} from './
 
 const MultipleToastsExample = () => {
     const [isActive, setActive] = useState(false);
-    const [toastActive, setToastActive] = useState(true);
 
     const [bread, createToast] = useState([
         {
@@ -56,8 +55,6 @@ const MultipleToastsExample = () => {
         ]);
     };
 
-    const closeToast = () => {};
-
     return (
         <React.Fragment>
             <Button
@@ -75,7 +72,7 @@ const MultipleToastsExample = () => {
                             bottom: '1rem',
                             left: '1rem',
                             position: 'fixed',
-                            zIndex: '3',
+                            zIndex: 3,
                         }}>
                         <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
                             <Button
@@ -91,7 +88,7 @@ const MultipleToastsExample = () => {
                             </Button>
                         </div>
                     </div>
-                    <div style={{position: 'fixed', zIndex: '3'}}>
+                    <div style={{position: 'fixed', zIndex: 3}}>
                         <Toaster position="bottom-right">
                             {bread.map((toast) => (
                                 <Toast id={toast.id} appearance={toast.appearance} onClose={toast.onClose}>
@@ -112,7 +109,7 @@ const MultipleToastsExample = () => {
                             right: '0',
                             top: '0',
                             width: '100%',
-                            zIndex: '2',
+                            zIndex: 2,
                         }}
                     />
                 </React.Fragment>
