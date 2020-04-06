@@ -237,6 +237,7 @@ export const color = [
     // legacy - grey
     {
         aliasIds: [],
+        hidden: true,
         id: '$cmds-g-color-grey-50',
         type: 'color',
         value: '#fafafb',
@@ -331,6 +332,7 @@ export const color = [
     // legacy - green
     {
         aliasIds: [],
+        hidden: true,
         id: '$cmds-g-color-green-50',
         type: 'color',
         value: '#f3fbf7',
@@ -340,6 +342,7 @@ export const color = [
     },
     {
         aliasIds: [],
+        hidden: true,
         id: '$cmds-g-color-green-100',
         type: 'color',
         value: '#bae8cf',
@@ -350,6 +353,7 @@ export const color = [
 
     {
         aliasIds: [],
+        hidden: true,
         id: '$cmds-g-color-green-200',
         type: 'color',
         value: '#98ddb8',
@@ -404,6 +408,7 @@ export const color = [
     },
     {
         aliasIds: [],
+        hidden: true,
         id: '$cmds-g-color-green-800',
         type: 'color',
         value: '#088a35',
@@ -424,6 +429,7 @@ export const color = [
     // legacy - blue
     {
         aliasIds: [],
+        hidden: true,
         id: '$cmds-g-color-blue-50',
         type: 'color',
         value: '#eef5ff',
@@ -478,7 +484,7 @@ export const color = [
         keywords: ['colors', 'colours', 'legacy', 'blue', 'blues'],
     },
     {
-        aliasIds: [],
+        aliasIds: ['$cmds-g-color-link'],
         id: '$cmds-g-color-blue-600',
         type: 'color',
         value: '#428cf4',
@@ -515,7 +521,8 @@ export const color = [
     },
 
     {
-        aliasIds: ['$cmds-g-color-brand', '$cmds-g-color-link', '$cmds-g-color-link-hover'],
+        aliasIds: ['$cmds-g-color-brand', '$cmds-g-color-link-hover'],
+        hidden: true,
         id: '$cmds-g-color-sky-blue-500',
         type: 'color',
         value: '#19a9e5',
@@ -527,6 +534,7 @@ export const color = [
     // legacy - red
     {
         aliasIds: [],
+        hidden: true,
         id: '$cmds-g-color-red-50',
         type: 'color',
         value: '#fef7f6',
@@ -546,6 +554,7 @@ export const color = [
 
     {
         aliasIds: [],
+        hidden: true,
         id: '$cmds-g-color-red-200',
         type: 'color',
         value: '#f5b1ab',
@@ -555,6 +564,7 @@ export const color = [
     },
     {
         aliasIds: [],
+        hidden: true,
         id: '$cmds-g-color-red-300',
         type: 'color',
         value: '#f2988f',
@@ -609,6 +619,7 @@ export const color = [
     },
     {
         aliasIds: [],
+        hidden: true,
         id: '$cmds-g-color-red-900',
         type: 'color',
         value: '#ad0201',
