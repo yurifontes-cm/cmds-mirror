@@ -160,37 +160,3 @@ const BoxExamples = () => {
 };
 
 export {BoxExamples};
-
-/**
- * `<Box appearance="dark">
-    <Spacing
-        between="base"
-        horizontal="medium"
-        vertical="medium"
-    >
-        <h2 className="cmds-heading-sub-title">Send your first email</h2>
-        <p>Try our drag-and-drop email builder, and send an email up to 5 people for free.</p>
-        <Button appearance="primary">Create campaign</Button>
-    </Spacing>
-</Box>
-
-// Create your own wrapper to control state
-<BoxWrapper>
-    {({isActive, onClose}) => (
-        <div>
-            {isActive && (
-                <Box onClose={onClose}>
-                    <Spacing
-                        between="base"
-                        horizontal="medium"
-                        vertical="medium"
-                    >
-                        <h2 className="cmds-heading-sub-title">Verify your email address sydney@campaignmonitor.com</h2>
-                        <p>To complete the sign-up process, click the link in the email we sent you.</p>
-                    </Spacing>
-                </Box>
-            )}
-        </div>
-    )}
-</BoxWrapper>`
- */
