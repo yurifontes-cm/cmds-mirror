@@ -203,24 +203,36 @@ const ChoiceExamples = () => {
                             propName: 'appearance',
                             value: 'none',
                             displayName: 'None',
+                            disabledByProps: {
+                                type: ['checkbox-group']
+                            }
                         },
                         {
                             type: 'choice',
                             propName: 'appearance',
                             value: 'list',
-                            displayName: 'List (Checkbox type only)',
+                            displayName: 'List',
+                            disabledByProps: {
+                                type: ['radio', 'checkbox-group'],
+                            }
                         },
                         {
                             type: 'choice',
                             propName: 'appearance',
                             value: 'panel',
                             displayName: 'Panel',
+                            disabledByProps: {
+                                type: ['checkbox-group']
+                            }
                         },
                         {
                             type: 'choice',
                             propName: 'appearance',
                             value: 'compact-panel',
                             displayName: 'Compact panel',
+                            disabledByProps: {
+                                type: ['checkbox-group']
+                            }
                         },
                     ],
                     'Type': [
@@ -229,6 +241,9 @@ const ChoiceExamples = () => {
                             propName: 'type',
                             value: 'radio',
                             displayName: 'Radio',
+                            disabledByProps: {
+                                appearance: ['list']
+                            }
                         },
                         {
                             type: 'choice',
@@ -240,7 +255,7 @@ const ChoiceExamples = () => {
                             type: 'choice',
                             propName: 'type',
                             value: 'checkbox-group',
-                            displayName: 'Checkbox group (one appearance only)',
+                            displayName: 'Checkbox group',
                         },
                     ],
                 }

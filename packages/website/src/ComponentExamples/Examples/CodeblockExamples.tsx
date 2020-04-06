@@ -203,18 +203,27 @@ const CodeblockExamples = () => {
                                 propName: 'language',
                                 value: 'js',
                                 displayName: 'JavaScript',
+                                disabledByProps: {
+                                    hasSuffixText: [true],
+                                }
                             },
                             {
                                 type: 'choice',
                                 propName: 'language',
                                 value: 'html',
                                 displayName: 'HTML',
+                                disabledByProps: {
+                                    hasSuffixText: [true],
+                                }
                             },
                             {
                                 type: 'choice',
                                 propName: 'language',
                                 value: 'css',
                                 displayName: 'CSS',
+                                disabledByProps: {
+                                    hasSuffixText: [true],
+                                }
                             },
                             {
                                 type: 'choice',
@@ -228,7 +237,10 @@ const CodeblockExamples = () => {
                                 type: 'boolean',
                                 propName: 'hasSuffixText',
                                 value: false,
-                                displayName: 'Appended text (for no language only)',
+                                displayName: 'Appended text',
+                                disabledByProps: {
+                                    language: ['js', 'html', 'css'],
+                                }
                             },
                             {
                                 type: 'boolean',

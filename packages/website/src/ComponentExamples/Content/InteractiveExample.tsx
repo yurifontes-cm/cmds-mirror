@@ -96,8 +96,6 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
         const {onPropChange} = this.props;
         const {componentProps} = this.state;
 
-        console.log('componentProps', componentProps);
-
         setQueryFromState({
             state: componentProps,
             filterKeys: ['errorMessage', 'label', 'placeholderText', 'description', 'placeholder'],
@@ -172,9 +170,18 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                 const generateId = `${id}-${generateName}-${generateDisplayName}`;
                                 const generateGroupName = `interactive-${id}-${item.propName}`;
 
+                                const isPropertyDisabled = item.disabledByProps && (
+                                    Object.keys(item.disabledByProps).some((disabledKey) => {
+                                        const disabledArray = item.disabledByProps[disabledKey];
+
+                                        return disabledArray.some((disabledValue) => componentProps[disabledKey] === disabledValue);
+                                    }
+                                ));
+
                                 if (item.type === 'choice') {
                                     return (
                                         <Choice
+                                            disabled={isPropertyDisabled}
                                             checked={componentProps[item.propName] === item.value}
                                             type="radio"
                                             name={generateGroupName}
@@ -188,7 +195,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                 if (item.type === 'boolean') {
                                     return (
                                         <Choice
-                                            // disabled={item.isDisabled}
+                                            disabled={isPropertyDisabled}
                                             checked={componentProps[item.propName] === true}
                                             type="checkbox"
                                             name={generateGroupName}
