@@ -28,6 +28,27 @@ configure({
     ignoreTags: [],
 });
 
+const readQuery = () => {
+    const {location} = window;
+    const {href} = location;
+    const {hash} = location;
+
+    const queryString = hash.split('?')[1];
+
+    if (!queryString) {
+        return '';
+    }
+
+    return queryString;
+}
+
+const setQueryFromSearch = ({searchString = ''}: {searchString: string}) => {
+
+    const cleanHash = window.location.hash.split('?')[0];
+
+    window.history.replaceState({}, '', `${cleanHash}?search=${searchString}`);
+};
+
 /**
  * Feature additions:
  */
@@ -66,6 +87,19 @@ const SearchVariables = () => {
 
     useEffect(() => {
         setOutputValue(allValues);
+
+        const queryString = readQuery();
+
+        const searchValue = queryString.split('=')[1];
+
+        if (searchValue !== undefined && searchValue !== '') {
+            const encodedSearchValue = decodeURIComponent(searchValue);
+            // needs to be decoded
+            setInputValue(encodedSearchValue);
+            const valuesFound = searchValues(encodedSearchValue);
+
+            setOutputValue(valuesFound);
+        }
     }, []);
 
     const searchValues = (searchString) => {
@@ -115,6 +149,11 @@ const SearchVariables = () => {
 
     const outputLength = outputValue.length;
 
+    useEffect(() => {
+        setQueryFromSearch({searchString: inputValue});
+        
+    }, [inputValue]);
+
     return (
         <div className="c-content">
             <Spacing top="small">
@@ -162,10 +201,10 @@ const SearchVariables = () => {
                     <div className="c-props-table">
                         <Table id="variables" density="compact" hasBorderBottom={true} style={{minHeight: '100vh'}}>
                             <thead>
-                                <Th width="40%" textAlign="left">
+                                <Th width="50%" textAlign="left">
                                     Variable
                                 </Th>
-                                <Th textAlign="left" width="40%">
+                                <Th textAlign="left" width="25%">
                                     Value
                                 </Th>
                                 <Th textAlign="left" width="20%">
