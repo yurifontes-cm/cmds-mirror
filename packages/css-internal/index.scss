@@ -182,7 +182,9 @@ $cmds-g-grid-8-col-width: calc((100% / 12) * 8);
 $cmds-g-grid-9-col-width: 75%; 
 $cmds-g-grid-10-col-width: calc((100% / 12) * 10); 
 $cmds-g-grid-11-col-width: calc((100% / 12) * 11); 
-$cmds-g-grid-12-col-width: 100%;
+$cmds-g-grid-12-col-width: 100%; 
+$cmds-g-color-link: $cmds-g-color-blue-600; 
+$cmds-g-color-destructive: $cmds-g-color-red-700;
 
 
 /**

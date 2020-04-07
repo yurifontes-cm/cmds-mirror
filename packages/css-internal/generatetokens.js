@@ -9,6 +9,7 @@ import {opacity} from './opacity';
 import {base} from './base';
 import {form} from './form';
 import {grid} from './grid';
+import {globalTokens} from './globaltokens';
 
 const allTokens = [
     spacing,
@@ -25,6 +26,7 @@ const allTokens = [
     base,
     form,
     grid,
+    globalTokens,
 ].flat();
 
 const introPrefix = `
