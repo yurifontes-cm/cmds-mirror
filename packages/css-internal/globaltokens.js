@@ -12,7 +12,9 @@ const colorMap = color.reduce((colorHash, colorItem) => {
 
 // wishing for typescript enums here
 const categories = {
-    'Text color': 'Text color',
+    text: 'Text',
+    background: 'Background',
+
 }
 
 const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, description}) => {
@@ -38,46 +40,49 @@ export const globalTokens = [
         id: '$cmds-g-color-link-destructive',
         value: '$cmds-g-color-red-700',
         description: 'The text colour for a destructive action',
-        category: categories['Text color'],
+        category: categories.text,
     }),
+
     // green
     createGlobalToken({
         id: '$cmds-g-color-link',
         value: '$cmds-g-color-blue-600',
         description: 'The main link colour for our application',
-        category: categories['Text color'],
+        category: categories.text,
     }),
+
     // default grey
     createGlobalToken({
-        id: '$cmds-g-color-text-default',
+        id: '$cmds-g-color-text-primary',
         value: '$cmds-g-color-grey-900',
         description: 'Default text colour used everywhere in our application',
-        category: categories['Text color'],
+        category: categories.text,
     }),
+
     // greys
     createGlobalToken({
-        id: '$cmds-g-color-text-dark',
+        id: '$cmds-g-color-text-secondary-dark',
         value: '$cmds-g-color-grey-800',
         description: 'Darker alternative text colour',
-        category: categories['Text color'],
+        category: categories.text,
     }),
     createGlobalToken({
-        id: '$cmds-g-color-text-medium',
+        id: '$cmds-g-color-text-secondary-medium',
         value: '$cmds-g-color-grey-700',
         description: 'Medium alternative text colour',
-        category: categories['Text color'],
+        category: categories.text,
     }),
     createGlobalToken({
-        id: '$cmds-g-color-text-light',
+        id: '$cmds-g-color-text-secondary-light',
         value: '$cmds-g-color-grey-600',
         description: 'Light alternative text colour',
-        category: categories['Text color'],
+        category: categories.text,
     }),
     createGlobalToken({
         id: '$cmds-g-color-text-inactive',
         value: '$cmds-g-color-grey-500',
         description: 'Inactive text colour',
-        category: categories['Text color'],
+        category: categories.text,
     }),
 
     // component - status badge
@@ -85,15 +90,66 @@ export const globalTokens = [
         id: '$cmds-g-color-text-status-badge-positive',
         value: '$cmds-g-color-green-900',
         hidden: true,
-        description: 'Colour for status badge text on a green background',
-        category: categories['Text color'],
+        description: 'Colour for positive status badge text on a green background',
+        category: categories.text,
     }),
 
     createGlobalToken({
         id: '$cmds-g-color-text-status-badge-negative',
         value: '$cmds-g-color-red-900',
         hidden: true,
-        description: 'Colour for status badge text on a green background',
-        category: categories['Text color'],
+        description: 'Colour for negative status badge text on a red background',
+        category: categories.text,
+    }),
+
+    // section - backgrounds
+    createGlobalToken({
+        id: '$cmds-g-color-bg-light',
+        value: '$cmds-g-color-grey-100',
+        description: 'Light background colour',
+        category: categories.background,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-bg-medium',
+        value: '$cmds-g-color-grey-200',
+        description: 'Medium background colour',
+        category: categories.background,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-bg-dark',
+        value: '$cmds-g-color-grey-900',
+        description: 'Dark background colour',
+        category: categories.background,
+    }),
+
+    // status colours
+    createGlobalToken({
+        id: '$cmds-g-color-bg-status-success',
+        value: '$cmds-g-legacy-color-green-700',
+        description: 'Status colour for success',
+        category: categories.background,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-bg-status-info',
+        value: '$cmds-g-color-blue-900',
+        description: 'Status colour for information',
+        category: categories.background,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-bg-status-error',
+        value: '$cmds-g-color-red-600',
+        description: 'Status colour for error',
+        category: categories.background,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-bg-status-warning',
+        value: '$cmds-g-color-orange-400',
+        description: 'Status colour for warning',
+        category: categories.background,
     }),
 ];
