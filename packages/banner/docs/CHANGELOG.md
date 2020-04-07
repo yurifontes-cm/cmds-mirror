@@ -1,10 +1,7 @@
-#### 9.2.0 (07 Apr 2020)
+#### 9.1.0 (07 Apr 2020)
 
 -   Add: `hasIcon` prop to show/hide the icon.
-
-#### 9.1.0 (10 Mar 2020)
-
--   Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+-   (Seems this update was missing on 10 Mar 2020) Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 9.0.0 (18 Nov 2019)
 
