@@ -14,6 +14,7 @@ const colorMap = color.reduce((colorHash, colorItem) => {
 const categories = {
     text: 'Text',
     background: 'Background',
+    border: 'Border',
 
 }
 
@@ -34,7 +35,7 @@ const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, 
     }
 }
 
-export const globalTokens = [
+const textTokens = [
     // red
     createGlobalToken({
         id: '$cmds-g-color-link-destructive',
@@ -84,7 +85,9 @@ export const globalTokens = [
         description: 'Inactive text colour',
         category: categories.text,
     }),
+]
 
+const statusBadgeTokens = [
     // component - status badge
     createGlobalToken({
         id: '$cmds-g-color-text-status-badge-positive',
@@ -101,8 +104,10 @@ export const globalTokens = [
         description: 'Colour for negative status badge text on a red background',
         category: categories.text,
     }),
+];
 
-    // section - backgrounds
+const primaryBackgrounds = [
+     // section - backgrounds
     createGlobalToken({
         id: '$cmds-g-color-bg-light',
         value: '$cmds-g-color-grey-100',
@@ -123,7 +128,9 @@ export const globalTokens = [
         description: 'Dark background colour',
         category: categories.background,
     }),
+];
 
+const statusBackgrounds = [
     // status colours
     createGlobalToken({
         id: '$cmds-g-color-bg-status-success',
@@ -152,4 +159,37 @@ export const globalTokens = [
         description: 'Status colour for warning',
         category: categories.background,
     }),
+
+];
+
+const borders = [
+    // borders
+    createGlobalToken({
+        id: '$cmds-g-color-border-primary',
+        value: '$cmds-g-color-grey-300',
+        description: 'Primary border colour',
+        category: categories.border,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-border-primary-dark',
+        value: '$cmds-g-color-grey-400',
+        description: 'Primary border colour',
+        category: categories.border,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-color-border-primary-light',
+        value: '$cmds-g-color-grey-200',
+        description: 'Primary border colour',
+        category: categories.border,
+    }),
+]
+
+export const globalTokens = [
+    ...textTokens,
+    ...statusBadgeTokens,
+    ...primaryBackgrounds,
+    ...statusBackgrounds,
+    ...borders,
 ];
