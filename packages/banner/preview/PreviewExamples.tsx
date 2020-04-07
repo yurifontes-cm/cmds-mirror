@@ -16,12 +16,11 @@ type RenderProps = {
 
 type RenderCallback = (args: RenderProps) => JSX.Element;
 
-
 class BannerContainer extends PureComponent<Props, State> {
     constructor(props) {
         super(props);
         this.state = {
-            isActive: true
+            isActive: true,
         };
     }
 
@@ -34,7 +33,7 @@ class BannerContainer extends PureComponent<Props, State> {
 
         return render({
             isActive: this.state.isActive,
-            onClose: this.onClose
+            onClose: this.onClose,
         });
     }
 }
@@ -151,25 +150,57 @@ const cautionBanner = () => (
     </BannerContainer>
 );
 
+const noIcon = () => (
+    <BannerContainer>
+        {({isActive, onClose}) => (
+            <div>
+                {isActive && (
+                    <Banner hasIcon={false} heading="Error" onClose={onClose}>
+                        <p>Oh no, something has gone wrong.</p>
+                    </Banner>
+                )}
+
+                <br />
+                <br />
+                <br />
+
+                <Banner appearance="success" heading="With Icon" />
+
+                <br />
+                <br />
+                <br />
+
+                <Banner hasIcon={false} appearance="caution">
+                    <p>Oh no, something has gone wrong.</p>
+                </Banner>
+            </div>
+        )}
+    </BannerContainer>
+);
+
 export const examples = [
     {
         name: 'Default',
-        component: () => <Banner>Good morning.</Banner>
+        component: () => <Banner>Good morning.</Banner>,
     },
     {
         name: 'Info',
-        component: infoBanner
+        component: infoBanner,
     },
     {
         name: 'Success',
-        component: successBanner
+        component: successBanner,
     },
     {
         name: 'Error',
-        component: errorBanner
+        component: errorBanner,
     },
     {
         name: 'Caution',
-        component: cautionBanner
-    }
+        component: cautionBanner,
+    },
+    {
+        name: 'No Icon',
+        component: noIcon,
+    },
 ];

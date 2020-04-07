@@ -11,6 +11,7 @@ const closeSVGPath =
 export interface Props {
     appearance: 'error' | 'info' | 'caution' | 'success';
     children?: React.ReactNode | React.ReactNode[];
+    hasIcon?: boolean;
     heading?: string;
     id: string;
     onClose?: () => void;
@@ -40,6 +41,10 @@ class Banner extends PureComponent<Props, {}> {
          */
         children: PropTypes.node.isRequired,
         /**
+         * Display an icon. (Default: true)
+         */
+        hasIcon: PropTypes.bool,
+        /**
          * Heading.
          */
         heading: PropTypes.string,
@@ -59,21 +64,20 @@ class Banner extends PureComponent<Props, {}> {
 
     static defaultProps = {
         appearance: 'info',
-    }
+        hasIcon: true,
+    };
 
     render() {
-        const {appearance, children, heading, id, onClose, toggleActive, qaOverride} = this.props;
+        const {appearance, children, hasIcon, heading, id, onClose, toggleActive, qaOverride} = this.props;
 
         const callBackFn = onClose || toggleActive;
 
-        const classList = classNames(
-            {
-                'cmds-banner': true,
-                [`cmds-banner--${appearance}`]: appearance,
-                [`qa-banner--${id}`]: id && !qaOverride,
-                [`qa-${qaOverride}`]: qaOverride,
-            }
-        );
+        const classList = classNames({
+            'cmds-banner': true,
+            [`cmds-banner--${appearance}`]: appearance,
+            [`qa-banner--${id}`]: id && !qaOverride,
+            [`qa-${qaOverride}`]: qaOverride,
+        });
 
         const iconAppearanceTypes: AppearanceDictionary = {
             info: InfoIcon,
@@ -87,7 +91,7 @@ class Banner extends PureComponent<Props, {}> {
         return (
             <div className={classList} role="alert">
                 <div className="cmds-banner__inner">
-                    {appearance && (
+                    {appearance && hasIcon && (
                         <div className="cmds-banner__icon">
                             <AppearanceIcon isActive={true} size="28" />
                         </div>
