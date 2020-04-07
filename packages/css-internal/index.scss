@@ -183,8 +183,15 @@ $cmds-g-grid-9-col-width: 75%;
 $cmds-g-grid-10-col-width: calc((100% / 12) * 10); 
 $cmds-g-grid-11-col-width: calc((100% / 12) * 11); 
 $cmds-g-grid-12-col-width: 100%; 
+$cmds-g-color-link-destructive: $cmds-g-color-red-700; 
 $cmds-g-color-link: $cmds-g-color-blue-600; 
-$cmds-g-color-destructive: $cmds-g-color-red-700;
+$cmds-g-color-text-default: $cmds-g-color-grey-900; 
+$cmds-g-color-text-dark: $cmds-g-color-grey-800; 
+$cmds-g-color-text-medium: $cmds-g-color-grey-700; 
+$cmds-g-color-text-light: $cmds-g-color-grey-600; 
+$cmds-g-color-text-inactive: $cmds-g-color-grey-500; 
+$cmds-g-color-text-status-badge-positive: $cmds-g-color-green-900; 
+$cmds-g-color-text-status-badge-negative: $cmds-g-color-red-900;
 
 
 /**
