@@ -29,7 +29,8 @@
     width: rem(24);
 }
 
-.cmds-icon--size-28 { // [1]
+// [1]
+.cmds-icon--size-28 {
     height: rem(28);
     width: rem(28);
 }
@@ -44,4 +45,9 @@
 .cmds-icon--size-x-large {
     height: rem(64);
     width: rem(64);
+}
+
+// HorizontalArrowIcon
+.cmds-icon-wrapper--left {
+    transform: rotate(180deg);
 }
