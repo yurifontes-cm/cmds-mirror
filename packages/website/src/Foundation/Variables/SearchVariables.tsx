@@ -10,7 +10,7 @@ import {pluralize} from '@cm-utils/pluralize';
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
 
 import {
-    color as variableColours, 
+    color as variableColours,
     animation as variableAnimation,
     easing as variableAnimationEasing,
     timing as variableAnimationTiming,
@@ -20,7 +20,7 @@ import {
     border as variableBorder,
     fontFamily as variableFont,
     fontWeight as variableFontWeight,
-    fontSize as variableFontSize
+    fontSize as variableFontSize,
 } from '@cmds/css-internal';
 
 configure({
@@ -31,17 +31,18 @@ configure({
  * Feature additions:
  */
 
- // in order to simplify the search for keywords we concat them into a massive string since we're searching within each string anyway.
-const createContainsString = arr => arr && arr.length > 0 ? arr.join(' ') : undefined;
+// in order to simplify the search for keywords we concat them into a massive string since we're searching within each string anyway.
+const createContainsString = (arr) => (arr && arr.length > 0 ? arr.join(' ') : undefined);
 
 const SearchVariables = () => {
-
     const allValues = [
         variableColours.reduce((acc, curr) => {
             // check if current id is in the existing objects
-            return acc.some(existing => {
+            return acc.some((existing) => {
                 return existing.id === curr.id;
-            }) ? acc : [...acc, curr];
+            })
+                ? acc
+                : [...acc, curr];
         }, []),
         variableAnimationEasing,
         variableAnimationTiming,
@@ -52,9 +53,14 @@ const SearchVariables = () => {
         variableLayering,
         variableSpacing,
         variableOpacity,
-    ].flat();
+    ]
 
-    const normalizeString = str => str.toLowerCase().trim();
+        .flat()
+        .filter((variable) => {
+            return !variable.hidden;
+        });
+
+    const normalizeString = (str) => str.toLowerCase().trim();
 
     useEffect(() => {
         setOutputValue(allValues);
@@ -69,7 +75,6 @@ const SearchVariables = () => {
         }
 
         const valuesMatching = allValues.filter((el) => {
-
             const {value, id, aliasIds, keywords} = el;
 
             const aliasIdAggregate = createContainsString(aliasIds);
@@ -89,22 +94,21 @@ const SearchVariables = () => {
         const allMatching = valuesMatching;
 
         return allMatching;
-
-    }
+    };
 
     const [inputValue, setInputValue] = useState('');
 
     const [outputValue, setOutputValue] = useState([]);
 
     const keyMap = {
-        CANCEL: "escape",
+        CANCEL: 'escape',
     };
 
     const handlers = {
         CANCEL: () => {
             setOutputValue(allValues);
             setInputValue('');
-        }
+        },
     };
 
     const outputLength = outputValue.length;
@@ -159,15 +163,25 @@ const SearchVariables = () => {
                                 <Th width="40%" textAlign="left">
                                     Variable
                                 </Th>
-                                <Th textAlign="left" width="40%">Value</Th>
-                                <Th textAlign="left" width="20%">Type</Th>
+                                <Th textAlign="left" width="40%">
+                                    Value
+                                </Th>
+                                <Th textAlign="left" width="20%">
+                                    Type
+                                </Th>
                             </thead>
                             <tbody>
                                 {outputValue.length > 0 && (
                                     <React.Fragment>
                                         {outputValue.map(({id, type, value, aliasIds}) => {
                                             return (
-                                                <VariableRow type={type} key={id} variableId={id} aliasIds={aliasIds} value={value} />
+                                                <VariableRow
+                                                    type={type}
+                                                    key={id}
+                                                    variableId={id}
+                                                    aliasIds={aliasIds}
+                                                    value={value}
+                                                />
                                             );
                                         })}
                                     </React.Fragment>
@@ -179,6 +193,6 @@ const SearchVariables = () => {
             </div>
         </div>
     );
-}
+};
 
 export {SearchVariables};
