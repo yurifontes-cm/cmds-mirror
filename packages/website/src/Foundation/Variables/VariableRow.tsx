@@ -34,13 +34,13 @@ const VariableRow = ({variableId, aliasIds, value, type, description, category, 
                                 )}
 
                             </React.Fragment>
-                            {/* {aliasIds.map((alias) => (
+                            {aliasIds.map((alias) => (
                                 <div>
                                     <button onClick={copyCode}>
                                         <code>{alias}</code>
                                     </button>
                                 </div>
-                            ))} */}
+                            ))}
                         </div>
                     </Spacing>
                 </th>
