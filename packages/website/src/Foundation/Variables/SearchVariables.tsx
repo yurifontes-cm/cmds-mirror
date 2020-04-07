@@ -21,6 +21,7 @@ import {
     fontFamily as variableFont,
     fontWeight as variableFontWeight,
     fontSize as variableFontSize,
+    globalTokens,
 } from '@cmds/css-internal';
 
 configure({
@@ -36,6 +37,7 @@ const createContainsString = (arr) => (arr && arr.length > 0 ? arr.join(' ') : u
 
 const SearchVariables = () => {
     const allValues = [
+               globalTokens,
         variableColours.reduce((acc, curr) => {
             // check if current id is in the existing objects
             return acc.some((existing) => {
@@ -167,15 +169,18 @@ const SearchVariables = () => {
                                     Value
                                 </Th>
                                 <Th textAlign="left" width="20%">
-                                    Type
+                                    Category
                                 </Th>
                             </thead>
                             <tbody>
                                 {outputValue.length > 0 && (
                                     <React.Fragment>
-                                        {outputValue.map(({id, type, value, aliasIds}) => {
+                                        {outputValue.map(({type, category, description, id, value, actualvalue, aliasIds}) => {
                                             return (
                                                 <VariableRow
+                                                    actualValue={actualvalue}
+                                                    category={category}
+                                                    description={description}
                                                     type={type}
                                                     key={id}
                                                     variableId={id}

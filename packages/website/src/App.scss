@@ -617,6 +617,10 @@ dd + dt {
     width: 1rem;
 }
 
+.c-props-table__description {
+    color: $cmds-g-color-text-secondary-dark;
+}
+
 .c-props-table td em {
     color: $cmds-g-color-tangerine;
 }
