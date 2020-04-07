@@ -57,7 +57,7 @@ class Color extends PureComponent {
     render() {
         return (
             <div className="c-content">
-                <Spacing below="xx-large">
+                <Spacing below="x-large">
                     <Spacing between="base">
                         <div className="cmds-grid cmds-grid--fluid cmds-grid--v-center cmds-grid--gutter-h">
                             <div className="cmds-grid__item">
@@ -80,33 +80,7 @@ class Color extends PureComponent {
                         </p>
                     </Spacing>
                 </Spacing>
-                <div className="doc-description">
-                    <h2 className="doc-h2">Accessibility - Contrast Ratio</h2>
-                    <p>
-                        <strong>
-                            <a
-                                href="https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html#larger-scaledef"
-                                target="_blank">
-                                WCAG 2.0
-                            </a>{' '}
-                            level AA
-                        </strong>{' '}
-                        requires a contrast ratio of at least <em>4.5:1</em> for normal text and <em>3:1</em> for large
-                        text.
-                    </p>
-                    <p>
-                        <strong>Level AAA</strong> requires a contrast ratio of at least <em>7:1</em> for normal text
-                        and <em>4.5:1</em> for large text.
-                    </p>
-                    <p>
-                        Large text is defined as 14 point (typically 18.66px) and bold or larger, or 18 point (typically
-                        24px) or larger.
-                    </p>
-                    <p>
-                        To switch the color between the background and foreground, click on the color area for each
-                        color palette.
-                    </p>
-                </div>
+                
                 <Spacing>
                     <h2 className="doc-h2">Colors by purpose</h2>
                     <Spacing between="base">
@@ -151,11 +125,35 @@ class Color extends PureComponent {
                         )
                     })}
                     </Spacing>
-
-
-                   
-
                 </Spacing>
+
+                <div className="doc-description">
+                    <h2 className="doc-h2">Accessibility - Contrast Ratio</h2>
+                    <p>
+                        <strong>
+                            <a
+                                href="https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html#larger-scaledef"
+                                target="_blank">
+                                WCAG 2.0
+                            </a>{' '}
+                            level AA
+                        </strong>{' '}
+                        requires a contrast ratio of at least <em>4.5:1</em> for normal text and <em>3:1</em> for large
+                        text.
+                    </p>
+                    <p>
+                        <strong>Level AAA</strong> requires a contrast ratio of at least <em>7:1</em> for normal text
+                        and <em>4.5:1</em> for large text.
+                    </p>
+                    <p>
+                        Large text is defined as 14 point (typically 18.66px) and bold or larger, or 18 point (typically
+                        24px) or larger.
+                    </p>
+                    <p>
+                        To switch the color between the background and foreground, click on the color area for each
+                        color palette.
+                    </p>
+                </div>
                 <Spacing below="large">
                     {Object.keys(colours).map((colour) => {
                         return (

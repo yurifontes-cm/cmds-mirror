@@ -38,7 +38,7 @@
     "@cmds/codeblock": "^0.5.1",
     "@cmds/colorpicker": "^2.1.3",
     "@cmds/css-global": "^13.1.2",
-    "@cmds/css-internal": "^5.2.2",
+    "@cmds/css-internal": "^5.2.3",
     "@cmds/datepicker": "^2.4.1",
     "@cmds/divider": "^3.1.0",
     "@cmds/drop-menu": "^1.0.1",
