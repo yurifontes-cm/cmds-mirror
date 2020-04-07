@@ -1,5 +1,16 @@
 import React, {PureComponent} from 'react';
 import tinycolor from 'tinycolor2';
+import copy from 'clipboard-copy';
+
+ const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
+
+        const {currentTarget} = event;
+
+        const targetText = currentTarget.textContent;
+
+        copy(targetText);
+
+    }
 
 class ColorPalette extends PureComponent {
     constructor(props) {
@@ -154,7 +165,7 @@ class ColorPalette extends PureComponent {
                         <li>
                             <div className="c-color__label">SASS Variable</div>
                             <div>
-                                {this.props.colorVal.name}
+                                <button onClick={copyCode}>{this.props.colorVal.name}</button>
                             </div>
                         </li>
                         <li>
