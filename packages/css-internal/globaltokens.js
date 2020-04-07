@@ -36,22 +36,6 @@ const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, 
 }
 
 const textTokens = [
-    // red
-    createGlobalToken({
-        id: '$cmds-g-color-link-destructive',
-        value: '$cmds-g-color-red-700',
-        description: 'The text colour for a destructive action',
-        category: categories.text,
-    }),
-
-    // green
-    createGlobalToken({
-        id: '$cmds-g-color-link',
-        value: '$cmds-g-color-blue-600',
-        description: 'The main link colour for our application',
-        category: categories.text,
-    }),
-
     // default grey
     createGlobalToken({
         id: '$cmds-g-color-text-primary',
@@ -83,6 +67,22 @@ const textTokens = [
         id: '$cmds-g-color-text-inactive',
         value: '$cmds-g-color-grey-500',
         description: 'Inactive text colour',
+        category: categories.text,
+    }),
+
+    // red
+    createGlobalToken({
+        id: '$cmds-g-color-link-destructive',
+        value: '$cmds-g-color-red-700',
+        description: 'The text colour for a destructive action',
+        category: categories.text,
+    }),
+
+    // green
+    createGlobalToken({
+        id: '$cmds-g-color-link',
+        value: '$cmds-g-color-blue-600',
+        description: 'The main link colour for our application',
         category: categories.text,
     }),
 ]
@@ -174,14 +174,14 @@ const borders = [
     createGlobalToken({
         id: '$cmds-g-color-border-primary-dark',
         value: '$cmds-g-color-grey-400',
-        description: 'Primary border colour',
+        description: 'Primary border colour dark',
         category: categories.border,
     }),
 
     createGlobalToken({
         id: '$cmds-g-color-border-primary-light',
         value: '$cmds-g-color-grey-200',
-        description: 'Primary border colour',
+        description: 'Primary border colour light',
         category: categories.border,
     }),
 ]
