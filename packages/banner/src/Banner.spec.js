@@ -82,4 +82,14 @@ describe('Banner', () => {
 
         expect(bannerInfo.find('.qa-banner--warning-campaign').length).toEqual(1);
     });
+
+    it('should not render the icon', () => {
+        const bannerInfo = mount(
+            <Banner appearance="caution" hasIcon={false}>
+                <p>Campaign Monitor</p>
+            </Banner>
+        );
+
+        expect(bannerInfo.find('.cmds-banner__icon').length).toEqual(0);
+    });
 });

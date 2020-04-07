@@ -1,61 +1,82 @@
-#### 9.1.0 (10 Mar 2020)
-* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+#### 9.1.0 (07 Apr 2020)
+
+-   Add: `hasIcon` prop to show/hide the icon.
+-   (Seems this update was missing on 10 Mar 2020) Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
 #### 9.0.0 (18 Nov 2019)
-* Change: Remove `className` from code.
-* Add: Defensive styling for heading margin.
+
+-   Change: Remove `className` from code.
+-   Add: Defensive styling for heading margin.
 
 #### 8.0.0 (29 Oct 2019)
-* Change: remove className Prop
+
+-   Change: remove className Prop
 
 #### 7.1.0 (2 Oct 2019)
-* Add: Optional `id` prop.
+
+-   Add: Optional `id` prop.
 
 #### 7.0.17 (18 Sep 2019)
-* Fix: Use CMDS icon for close button.
+
+-   Fix: Use CMDS icon for close button.
 
 #### 7.0.6 (20 Jun 2019)
-* Change: Move grid structure to Banner’s own CSS.
+
+-   Change: Move grid structure to Banner’s own CSS.
 
 #### 7.0.5 (19 Mar 2019)
-* Change: make banner content apply break-word to better handle email addresses.
+
+-   Change: make banner content apply break-word to better handle email addresses.
 
 #### 7.0.0 (18 Jan 2019)
-* Change: Rewrite component in Typescript with Type definitions.
+
+-   Change: Rewrite component in Typescript with Type definitions.
 
 #### 6.0.2 (29 Nov 2018)
-* Add `toggleActive` back to provide backward compatibility until next major version.
+
+-   Add `toggleActive` back to provide backward compatibility until next major version.
 
 #### 6.0.1 (27 Nov 2018)
-* Change `onClose` prop to not be required.
+
+-   Change `onClose` prop to not be required.
 
 #### 6.0.0 (26 Nov 2018)
-* Rename `toggleActive` to `onClose`.
+
+-   Rename `toggleActive` to `onClose`.
 
 #### 5.0.2
-* Fix the icon size having min-width so it will always have a proper size.
+
+-   Fix the icon size having min-width so it will always have a proper size.
 
 #### 5.0.0
-* Update the markup to make it eaiser for engineers to implement.
+
+-   Update the markup to make it eaiser for engineers to implement.
 
 #### 4.0.0
-* Add Caution banner
-* Update Success, Info and Error banners
+
+-   Add Caution banner
+-   Update Success, Info and Error banners
 
 #### 3.0.0
-* Banner spacing to match the case it originated from (Journeys)
+
+-   Banner spacing to match the case it originated from (Journeys)
 
 #### 2.0.0
-* Change the way the appearance prop works for Banner, instead of a boolean this now accepts a string.
+
+-   Change the way the appearance prop works for Banner, instead of a boolean this now accepts a string.
 
 #### 1.1.0 (1 Mar 2018)
-* Add `error` appearance styles to component.
+
+-   Add `error` appearance styles to component.
 
 #### 1.0.0 (12 Feb 2018)
-* Update to padding styles.
+
+-   Update to padding styles.
 
 #### 0.2.1 (23 Jan 2018)
-* Add snapshot test.
+
+-   Add snapshot test.
 
 #### 0.2.0 (22 Jan 2018)
-* 🎉 Initial Release
+
+-   🎉 Initial Release

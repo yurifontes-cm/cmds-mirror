@@ -1,19 +1,28 @@
+#### 8.1.2 (07 Apr 2020)
+
+-   Fix: Add the styles for left direction for `HorizontalArrowIcon`.
+
 #### 8.1.1 (17 Feb 2020)
-* Fix: Apply more defensive styling to `TickIcon`.
-* Fix: Remove unused CSS.
+
+-   Fix: Apply more defensive styling to `TickIcon`.
+-   Fix: Remove unused CSS.
 
 #### 8.1.0 (13 Feb 2020)
-* Add: `isActive` property to `StarIcon`.
+
+-   Add: `isActive` property to `StarIcon`.
 
 #### 8.0.0 (30 Dec 2019)
-* Change: Add non-numeric size props `tiny`, `small`, `base`, `medium`, `x-large` to correspond with existing spacing values.
-* Change: Remove size value `28`.
+
+-   Change: Add non-numeric size props `tiny`, `small`, `base`, `medium`, `x-large` to correspond with existing spacing values.
+-   Change: Remove size value `28`.
 
 #### 7.2.1 (6 Dec 2019)
-* Fix: Update CSS class for `HorizontalArrowIcon`.
+
+-   Fix: Update CSS class for `HorizontalArrowIcon`.
 
 #### 7.2.0 (6 Dec 2019)
-* Add: Add new icon, `HorizontalArrowIcon`, with `direction` prop (`left` is default; can also be specified as `right`).
+
+-   Add: Add new icon, `HorizontalArrowIcon`, with `direction` prop (`left` is default; can also be specified as `right`).
 
 #### 7.1.1 (25 Nov 2019)
 
