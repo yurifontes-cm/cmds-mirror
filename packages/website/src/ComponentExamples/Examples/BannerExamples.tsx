@@ -40,7 +40,7 @@ interface ComponentProps {
 const BannerExamplePreview = ({componentProps}: ComponentProps) => {
     const [isActive, setActive] = useState(true);
 
-    const {appearance, onClose} = componentProps;
+    const {appearance, hasIcon, onClose} = componentProps;
 
     const getBannerMessage = (appearance: string) => {
         let bannerHeading = '';
@@ -79,6 +79,7 @@ const BannerExamplePreview = ({componentProps}: ComponentProps) => {
             {isActive ? (
                 <Banner
                     appearance={appearance}
+                    hasIcon={hasIcon}
                     heading={getBannerMessage(appearance).bannerHeading}
                     onClose={onCloseFunction}>
                     {getBannerMessage(appearance).bannerText}
@@ -95,7 +96,7 @@ const BannerExamplePreview = ({componentProps}: ComponentProps) => {
             )}
         </React.Fragment>
     );
-}
+};
 
 interface BannerStateProps {
     appearance: 'info' | 'error' | 'caution' | 'success';
@@ -118,6 +119,7 @@ const BannerExamples = () => {
     const [isActive, setActive] = useState(true);`,
         implicitProperties: {
             onClose: false,
+            hasIcon: true,
         },
         conditionalProperties: {
             onClose: {
@@ -153,6 +155,10 @@ const BannerExamples = () => {
                 type: 'function',
                 disabledBy: {},
             },
+            hasIcon: {
+                type: 'boolean',
+                disabledBy: {},
+            },
         },
     };
 
@@ -166,6 +172,7 @@ const BannerExamples = () => {
                 appearance: BannerAppearanceKeys.info,
                 children: bannerMessages.info.text,
                 onClose: false,
+                hasIcon: true,
             }}
             attributesData={{
                 Appearance: [
@@ -173,26 +180,26 @@ const BannerExamples = () => {
                         type: 'choice',
                         propName: 'appearance',
                         value: BannerAppearanceKeys.info,
-                        displayName: 'Info'
+                        displayName: 'Info',
                     },
                     {
                         type: 'choice',
                         propName: 'appearance',
                         value: BannerAppearanceKeys.error,
-                        displayName: 'Error'
+                        displayName: 'Error',
                     },
                     {
                         type: 'choice',
                         propName: 'appearance',
                         value: BannerAppearanceKeys.caution,
-                        displayName: 'Caution'
+                        displayName: 'Caution',
                     },
                     {
                         type: 'choice',
                         propName: 'appearance',
                         value: BannerAppearanceKeys.success,
-                        displayName: 'Success'
-                    }
+                        displayName: 'Success',
+                    },
                 ],
                 Attributes: [
                     {
@@ -200,13 +207,19 @@ const BannerExamples = () => {
                         propName: 'onClose',
                         value: true,
                         displayName: 'Dismissible',
-                    }
-                ]
+                    },
+                    {
+                        type: 'boolean',
+                        propName: 'hasIcon',
+                        value: true,
+                        displayName: 'Has Icon',
+                    },
+                ],
             }}
             component={(componentProps) => <BannerExamplePreview {...componentProps} />}
             code={codeSample}
         />
     );
-}
+};
 
 export {BannerExamples};
