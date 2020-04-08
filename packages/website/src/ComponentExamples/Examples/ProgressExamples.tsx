@@ -1,4 +1,6 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
+import {InteractiveExample} from '../Content/InteractiveExample';
+import {generateCodeSample} from './exampleHelpers';
 import {Box} from '@cmds/box';
 import {Lozenge} from '@cmds/lozenge';
 import {Button} from '@cmds/button';
@@ -10,16 +12,6 @@ import {Codeblock} from '@cmds/codeblock';
 
 import {Progress} from '@cmds/progress';
 import {AddIcon, RemoveIcon} from '@cmds/icon';
-
-interface ProgressExampleConfigState {
-    appearance: 'line' | 'line-top';
-    color: 'green' | 'yellow';
-    hasText: boolean;
-    percent: number;
-    currentStep: number;
-    totalStep?: number;
-    [stateKey: string]: boolean | string | number;
-}
 
 enum ProgressAppearanceKeys {
     line = 'line',
@@ -35,222 +27,246 @@ enum ProgressAttributesKeys {
     hasText = 'hasText',
 }
 
-class ProgressExampleConfig extends Component<{}, ProgressExampleConfigState> {
-    constructor(props) {
-        super(props);
-
-        this.state = {
-            appearance: ProgressAppearanceKeys.line,
-            color: ProgressColorKeys.green,
-            hasText: true,
-            percent: 50.1,
-            currentStep: 3,
-            totalStep: 6,
-        }
-    }
-
-    setAppearanceChoice = (choiceKey: string) => () => {
-        this.setState(() => {
-            const {appearance} = this.state;
-
-            return {
-                appearance: choiceKey
-            }
-        });
-    }
-
-    setColorChoice = (choiceKey: string) => () => {
-        this.setState(() => {
-            const {color} = this.state;
-
-            return {
-                color: choiceKey
-            }
-        });
-    }
-
-    updateStep = progress => {
-        const {currentStep, totalStep} = this.state;
-
-        if (progress) {
-            if (currentStep < totalStep) {
-                this.setState(state => ({currentStep: state.currentStep + 1}));
-            }
-        } else if (currentStep > 0) {
-            this.setState(state => ({currentStep: state.currentStep - 1}));
-        }
-    };
-
-    updateProgress = progress => {
-        const {percent} = this.state;
-
-        if (progress) {
-            if (percent < 100) {
-                this.setState(state => ({percent: state.percent + 16.7}));
-            }
-        } else if (percent > 0.5) {
-            this.setState(state => ({percent: state.percent - 16.7}));
-        }
-
-        this.updateStep(progress);
-    };
-
-    toggleChoice = (stateKey: string) => () => {
-        this.setState((currentState) => {
-            const currentValue = currentState[stateKey];
-
-            return {
-                [stateKey]: !currentValue,
-            }
-        });
-    }
-
-    render() {
-        const {
-            appearance,
-            color,
-            hasText,
-            percent,
-            currentStep,
-            totalStep,
-        } = this.state;
-
-        const progressText = `You have completed ${currentStep} of ${totalStep} actions`;
-
-        return (
-            <div className="doc-example-config">
-                <Spacing between="large">
-                    <Box appearance="dark">
-                        <Spacing inside="base">
-                            <Spacing below="base">
-                                <h3 className="cmds-font-size--large">Component preview configuration</h3>
-                            </Spacing>
-                            <div className="cmds-grid cmds-grid--gutter-h-5x-large">
-                                <div className="cmds-grid__item cmds-grid-2">
-                                    <Spacing below="small">
-                                        <h4 className="cmds-font-size--base">Appearance</h4>
-                                    </Spacing>
-                                    <Choice
-                                        checked={appearance === ProgressAppearanceKeys.line}
-                                        type="radio"
-                                        name="interactive-progress-appearance"
-                                        label="Line"
-                                        id="line"
-                                        onChange={this.setAppearanceChoice(ProgressAppearanceKeys.line)}
-                                    />
-                                    <Choice
-                                        checked={appearance === ProgressAppearanceKeys.lineTop}
-                                        type="radio"
-                                        name="interactive-progress-appearance"
-                                        label="Line top"
-                                        id="line-top"
-                                        onChange={this.setAppearanceChoice(ProgressAppearanceKeys.lineTop)}
-                                    />
-                                </div>
-                                <div className="cmds-grid__item cmds-grid-2">
-                                    <Spacing below="small">
-                                        <h4 className="cmds-font-size--base">Color</h4>
-                                    </Spacing>
-                                    <Choice
-                                        checked={color === ProgressColorKeys.green}
-                                        type="radio"
-                                        name="interactive-progress-color"
-                                        label="Green"
-                                        id="green"
-                                        onChange={this.setColorChoice(ProgressColorKeys.green)}
-                                    />
-                                    <Choice
-                                        checked={color === ProgressColorKeys.yellow}
-                                        type="radio"
-                                        name="interactive-progress-color"
-                                        label="Yellow"
-                                        id="yellow"
-                                        onChange={this.setColorChoice(ProgressColorKeys.yellow)}
-                                    />
-                                </div>
-                                <div className="cmds-grid__item cmds-grid-2">
-                                    <Spacing below="small">
-                                        <h4 className="cmds-font-size--base">Attributes</h4>
-                                    </Spacing>
-                                    <Choice
-                                        disabled={appearance === ProgressAppearanceKeys.lineTop}
-                                        checked={hasText && appearance === ProgressAppearanceKeys.line}
-                                        type="checkbox"
-                                        name="interactive-progress-attribute"
-                                        label="Has text"
-                                        id="has-text"
-                                        onChange={this.toggleChoice(ProgressAttributesKeys.hasText)}
-                                    />
-                                </div>
-                            </div>
-                            <Divider spacing="base" />
-                            <div className="cmds-g-layout-grouping">
-                                <Button
-                                    appearance="secondary"
-                                    size="small"
-                                    onClick={() => this.updateProgress(false)}
-                                >
-                                    <div className="cmds-g-layout-vertical-center cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
-                                        <RemoveIcon size="8" />
-                                        <span>Decrement</span>
-                                    </div>
-                                </Button>
-                                <Button
-                                    appearance="secondary"
-                                    size="small"
-                                    onClick={() => this.updateProgress(true)}
-                                >
-                                    <div className="cmds-g-layout-vertical-center cmds-g-layout-grouping cmds-g-layout-grouping--tiny">
-                                        <AddIcon size="8" />
-                                        <span>Increment</span>
-                                    </div>
-                                </Button>
-                            </div>
-                            <Divider spacing="base" />
-                            <div className="doc-component-preview doc-component-preview--no-border">
-                                <div className="doc-component-preview__label">
-                                    <Lozenge>Preview</Lozenge>
-                                </div>
-                                <Progress
-                                    appearance={appearance}
-                                    color={color}
-                                    percent={percent}
-                                    stepMax={totalStep}
-                                    stepNow={currentStep}
-                                >
-                                    {(hasText && appearance === ProgressAppearanceKeys.line) && progressText}
-                                </Progress>
-                                {appearance === ProgressAppearanceKeys.lineTop && (
-                                    <div>(component should now be visible as a line at the top of the screen)</div>
-                                )}
-                            </div>
-                        </Spacing>
-                    </Box>
-                </Spacing>
-            </div>
-        )
-    }
+interface ComponentProps {
+    [key: string]: any;
 }
 
-const ProgressExamples = () => (
-    <React.Fragment>
-        <Spacing below="large">
-            <ProgressExampleConfig />
-        </Spacing>
-        <h3 className="doc-h3">Code sample</h3>
-        <Codeblock>
-{`<Progress percent={completedActions / totalActions * 100}>
-    You have completed {completedActions} of {totalActions} actions
-</Progress>
+const ProgressExamplePreview = ({componentProps}: ComponentProps) => {
+    const {
+        appearance,
+        color,
+        percent,
+        totalStep,
+        currentStep,
+        hasText,
+    } = componentProps;
+
+    const progressText = `You have completed ${currentStep} of ${totalStep} actions`;
+
+    return (
+        <React.Fragment>
+            <Progress
+                appearance={appearance}
+                color={color}
+                percent={percent}
+                stepMax={totalStep}
+                stepNow={currentStep}
+            >
+                {(hasText && appearance === ProgressAppearanceKeys.line) && progressText}
+            </Progress>
+            {appearance === ProgressAppearanceKeys.lineTop && (
+                <div>(component should now be visible as a line at the top of the screen)</div>
+            )}
+        </React.Fragment>
+    )
+}
+
+// class ProgressExamples extends Component<{}, ProgressExampleConfigState> {
+//     constructor(props) {
+//         super(props);
+
+//         this.state = {
+//             appearance: ProgressAppearanceKeys.line,
+//             color: ProgressColorKeys.green,
+//             hasText: true,
+//             percent: 50.1,
+//             currentStep: 3,
+//             totalStep: 6,
+//         }
+//     }
+
+//     updateStep = progress => {
+//         const {currentStep, totalStep} = this.state;
+
+//         if (progress) {
+//             if (currentStep < totalStep) {
+//                 this.setState(state => ({currentStep: state.currentStep + 1}));
+//             }
+//         } else if (currentStep > 0) {
+//             this.setState(state => ({currentStep: state.currentStep - 1}));
+//         }
+//     };
+
+//     updateProgress = progress => {
+//         const {percent} = this.state;
+
+//         if (progress) {
+//             if (percent < 100) {
+//                 this.setState(state => ({percent: state.percent + 16.7}));
+//             }
+//         } else if (percent > 0.5) {
+//             this.setState(state => ({percent: state.percent - 16.7}));
+//         }
+
+//         this.updateStep(progress);
+//     };
+
+//     render() {
+//         const {
+//             appearance,
+//             color,
+//             hasText,
+//             percent,
+//             currentStep,
+//             totalStep,
+//         } = this.state;
+
+//         const progressText = `You have completed ${currentStep} of ${totalStep} actions`;
 
 
-<Progress appearance="line-top"
-    percent={completedActions / totalActions * 100}
+interface ProgressStateProps {
+    appearance: 'line' | 'line-top';
+    color: 'green' | 'yellow';
+    hasText: boolean;
+    percent: number;
+    currentStep: number;
+    totalStep?: number;
+    [stateKey: string]: boolean | string | number;
+}
+
+const ProgressExamples = () => {
+    const [stateProps, onSetStateProps] = useState({});
+
+    const {appearance, color, hasText, percent, currentStep, totalStep} = stateProps as ProgressStateProps;
+
+    // const updateStep = (progress) => {
+    //     const {currentStep, totalStep} = stateProps as ProgressStateProps;
+
+    //     if (progress) {
+    //         if (currentStep < totalStep) {
+    //             this.setState(state => ({currentStep: state.currentStep + 1}));
+    //         }
+    //     } else if (currentStep > 0) {
+    //         this.setState(state => ({currentStep: state.currentStep - 1}));
+    //         currentStep: currentStep - 1
+    //     }
+    // };
+
+    // const updateProgress = (progress) => {
+    //     const {percent} = stateProps as ProgressStateProps;
+    //     console.log('hihih')
+
+    //     if (progress) {
+    //         if (percent < 100) {
+    //             this.setState(state => ({percent: state.percent + 16.7}));
+    //         }
+    //     } else if (percent > 0.5) {
+    //         this.setState(state => ({percent: state.percent - 16.7}));
+    //         percent: percent - 16.7
+    //     }
+
+    //     this.updateStep(progress);
+    // };
+
+    const bridgingStateProps = {
+        ...stateProps,
+    };
+
+    const codeSampleConfig = {
+        componentName: `Progress`,
+        children: ' ',
+        defaultProperties: `percent={completedActions / totalActions * 100}
     stepMax={totalActions}
-    stepNow={currentAction}
-/>`}
-        </Codeblock>
-    </React.Fragment>
-);
+    stepNow={currentAction}`,
+        implicitProperties: {
+            hasText: false,
+        },
+        conditionalProperties: {
+            hasText: {
+                true: {
+                    children: 'You have completed {completedActions} of {totalActions} actions',
+                },
+            },
+        },
+        properties: {
+            appearance: {
+                type: 'string',
+                disabledBy: {
+                    appearance: ['line']
+                },
+            },
+            color: {
+                type: 'string',
+                disabledBy: {
+                    color: ['green']
+                }
+            },
+            hasText: {
+                type: 'boolean',
+                disabledBy: {
+                    appearance: ['line-top'],
+                    hasText: [true],
+                }
+            },
+        },
+    };
+
+    const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
+
+    return (
+        <InteractiveExample
+            onPropChange={(change) => onSetStateProps(change)}
+            id="progress"
+            defaultProps={{
+                appearance: ProgressAppearanceKeys.line,
+                color: ProgressColorKeys.green,
+                hasText: true,
+                currentStep: 3,
+                totalStep: 6,
+                percent: 50.1,
+            }}
+            attributesData={{
+                Appearance: [
+                    {
+                        type: 'choice',
+                        propName: 'appearance',
+                        value: ProgressAppearanceKeys.line,
+                        displayName: 'Line',
+                    },
+                    {
+                        type: 'choice',
+                        propName: 'appearance',
+                        value: ProgressAppearanceKeys.lineTop,
+                        displayName: 'Line top',
+                    },
+                ],
+                Color: [
+                    {
+                        type: 'choice',
+                        propName: 'color',
+                        value: ProgressColorKeys.green,
+                        displayName: 'Green',
+                    },
+                    {
+                        type: 'choice',
+                        propName: 'color',
+                        value: ProgressColorKeys.yellow,
+                        displayName: 'Yellow',
+                    },
+                ],
+                Attributes: [
+                    {
+                        type: 'boolean',
+                        propName: 'hasText',
+                        value: true,
+                        displayName: 'Has text',
+                        disabledByProps: {
+                            appearance: ['line-top']
+                        }
+                    },
+                ],
+            }}
+            // controlsData={[
+            //     {
+            //         type: 'button',
+            //         displayName: 'Decrement',
+            //         onClick: (change) => {updateProgress(false)},
+            //     },
+            // ]}
+            component={(componentProps) => <ProgressExamplePreview {...componentProps} />}
+            code={codeSample}
+        />
+    )
+}
 
 export {ProgressExamples};

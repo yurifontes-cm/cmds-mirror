@@ -247,6 +247,54 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
         });
     };
 
+    displayButtonControls = (id, controlsData, componentProps) => {
+        return (
+            Object.keys(controlsData).map((controlType, index) => {
+                const item = controlsData[index];
+                const generateDisplayName = item.displayName
+                    .toLowerCase()
+                    .replace(/\s+/g, '-');
+                const generateId = `${id}-${generateDisplayName}`;
+
+                if (item.type === 'button') {
+                    return (
+                        <Button
+                            id={generateId}
+                            appearance="secondary"
+                            size="small"
+                            onClick={item.onClick}
+                        >
+                            {item.displayName}
+                        </Button>
+                    );
+                }
+            })
+        );
+    }
+
+    displayToggleControls = (id, controlsData, componentProps) => {
+        return (
+            Object.keys(controlsData).map((controlType, index) => {
+                const item = controlsData[index];
+                const generateDisplayName = item.displayName
+                    .toLowerCase()
+                    .replace(/\s+/g, '-');
+                const generateId = `${id}-${generateDisplayName}`;
+
+                if (item.type === 'toggle') {
+                    return (
+                        <Toggle
+                            checked={componentProps[item.propName] === true}
+                            id={generateId}
+                            label={item.displayName}
+                            onChange={this.toggleChoice(item.propName)}
+                        />
+                    );
+                }
+            })
+        );
+    }
+
     render() {
         const {
             children,
@@ -269,8 +317,6 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                 {ComponentPreview({componentProps})}
             </div>
         );
-
-        // this one displays the code but it also knows a bit about the component
 
         return (
             <React.Fragment>
@@ -316,25 +362,12 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                     {controlsData && (
                                         <React.Fragment>
                                             <div className="cmds-g-layout-pinned">
-                                                <div></div>
-                                                {Object.keys(controlsData).map((key, index) => {
-                                                    const item = controlsData[key];
-                                                    const generateDisplayName = item.displayName
-                                                        .toLowerCase()
-                                                        .replace(/\s+/g, '-');
-                                                    const generateId = `${id}-${generateDisplayName}`;
-
-                                                    if (item.type === 'toggle') {
-                                                        return (
-                                                            <Toggle
-                                                                checked={componentProps[item.propName] === true}
-                                                                id={generateId}
-                                                                label={item.displayName}
-                                                                onChange={this.toggleChoice(item.propName)}
-                                                            />
-                                                        );
-                                                    }
-                                                })}
+                                                <div className="cmds-g-layout-grouping cmds-g-layout-grouping--small">
+                                                    {this.displayButtonControls(id, controlsData, componentProps)}
+                                                </div>
+                                                <Spacing between="small">
+                                                    {this.displayToggleControls(id, controlsData, componentProps)}
+                                                </Spacing>
                                             </div>
                                             <Divider spacing="base" />
                                         </React.Fragment>
