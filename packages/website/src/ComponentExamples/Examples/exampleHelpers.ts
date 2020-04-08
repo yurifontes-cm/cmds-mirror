@@ -176,9 +176,13 @@ export const generateCodeSample = (config, stateProps) => {
         : `<${openingTagWithWrapper}
         />`;
 
-    if (!wrapper) {
+    if (!componentName) {
+        return `${generateChildrenCode(config, stateProps, propObjChildren || children)}`;
+    }
+    else if (!wrapper) {
         return tagString;
     }
+
     return `${wrapper}
 
     return (

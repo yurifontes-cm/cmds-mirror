@@ -1,5 +1,6 @@
 import React, {Component, useState} from 'react';
 import {InteractiveExample} from '../Content/InteractiveExample';
+import {generateCodeSample} from './exampleHelpers';
 import {Choice, ChoiceGroup} from '@cmds/choice';
 
 interface ChoiceExamplePreviewWrapperProps {
@@ -186,8 +187,102 @@ const ChoiceExamplePreview = ({componentProps}: ComponentProps) => {
 }
 
 const ChoiceExamples = () => {
+    const [stateProps, onSetStateProps] = useState({});
+
+    const bridgingStateProps = {
+        ...stateProps,
+    }
+
+    const codeSampleConfig = {
+        componentName: `Choice`,
+        wrapper: `// Guidelines:
+// * Give each Choice a unique id.
+// * Use the same \`name\` for each group of Choices.
+// * Use the <form> element to wrap Choices.
+
+// useState for radio type:
+// const [currentChoice, setChoice] = useState('');
+
+// Create wrapper for checkbox type:
+// <StateWrapper>
+//     {({handleCheckboxChange, checked}) => {
+//         [...]
+//     })}
+// </StateWrapper>
+
+// ChoiceGroup for wrapping indeterminate checkbox group:
+// <ChoiceGroup
+//     id="unique-id"
+//     label="Supposedly unique foods"
+//     onChange={this.onChange}
+// >
+//     [...]
+// </ChoiceGroup>`,
+        defaultProperties: `id="choice-1"
+            name="choice-group"
+            // checked={currentChoice === 'choice-1'} // radio
+            // onChange={() => {setChoice('choice-1')} // radio
+            // onChange={handleCheckboxChange} // checkbox, and add state wrapper`,
+        implicitProperties: {},
+        conditionalProperties: {
+            appearance: {
+                none: {
+                    label: 'Christopher Wright'
+                },
+                list: {
+                    appearance: 'list',
+                    label: 'Christopher Wright'
+                },
+                panel: {
+                    appearance: 'panel',
+                    heading: 'Christopher Wright',
+                    label: 'Avocado enthusiast'
+                },
+                'compact-panel': {
+                    appearance: 'compact-panel',
+                    heading: 'Christopher Wright',
+                    label: 'Avocado enthusiast',
+                },
+            },
+            type: {
+                checkbox: {
+                    type: 'checkbox',
+                },
+                'checkbox-group': {
+                    type: 'checkbox',
+                },
+            },
+        },
+        properties: {
+            appearance: {
+                type: 'string',
+                disabledBy: {
+                    appearance: ['none'],
+                    type: ['checkbox-group'],
+                },
+            },
+            type: {
+                type: 'string',
+                disabledBy: {
+                    type: ['radio', 'checkbox-group']
+                }
+            },
+            onChange: {
+                type: 'function',
+                disabledBy: {}
+            },
+            checked: {
+                type: 'boolean',
+                disabledBy: {}
+            }
+        }
+    }
+
+    const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
+
     return (
         <InteractiveExample
+            onPropChange={(change) => onSetStateProps(change)}
             id="choice"
             defaultProps={
                 {
@@ -256,110 +351,15 @@ const ChoiceExamples = () => {
                             propName: 'type',
                             value: 'checkbox-group',
                             displayName: 'Checkbox group',
+                            disabledByProps: {
+                                appearance: ['list', 'panel', 'compact-panel']
+                            }
                         },
                     ],
                 }
             }
             component={(componentProps) => <ChoiceExamplePreview {...componentProps} />}
-            code={`// Radio group
-const [currentChoice, setChoice] = useState('');
-return (
-    <form>
-        <Choice
-            checked={currentChoice === '1'}
-            onChange={() => {setChoice('1')}}
-            id="songs_1"
-            label="Island in the Sun 🌴"
-            name="songs"
-        />
-        <Choice
-            checked={currentChoice === '2'}
-            onChange={() => {setChoice('2')}}
-            id="songs_2"
-            label="Video Killed the Radio Star 📼"
-            name="songs"
-        />
-        <Choice
-            checked={currentChoice === '3'}
-            onChange={() => {setChoice('3')}}
-            id="songs_3"
-            label="Lightning Crashes 🌩"
-            name="songs"
-        />
-        <Choice
-            checked={currentChoice === '4'}
-            onChange={() => {setChoice('4')}}
-            id="songs_4"
-            label="The Ballad of John and Yoko 🎶"
-            name="songs"
-        />
-    </form>
-);
-
-// Checkbox with state container
-<StateContainer>
-    {({handleCheckboxChange, checked}) => {
-        return (
-            <form>
-                <Choice
-                    type="checkbox"
-                    name="checkboxes"
-                    label="Ur Life One Night"
-                    id="checkbox-1"
-                    onChange={handleCheckboxChange}
-                />
-                <Choice
-                    type="checkbox"
-                    name="checkboxes"
-                    label="Can’t Keep Checking My Phone"
-                    id="checkbox-2"
-                    onChange={handleCheckboxChange}
-                />
-                <Choice
-                    type="checkbox"
-                    name="checkboxes"
-                    label="Extreme Wealth and Casual Cruelty"
-                    id="checkbox-3"
-                    onChange={handleCheckboxChange}
-                />
-                <Choice
-                    type="checkbox"
-                    name="checkboxes"
-                    label="The World Is Crowded"
-                    id="checkbox-4"
-                    onChange={handleCheckboxChange}
-                />
-            </form>
-        );
-    }}
-</StateContainer>
-
-// Indeterminate checkbox group using <CheckboxGroup />
-<ChoiceGroup
-    id="parent1"
-    label="Supposedly unique foods"
-    onChange={this.onChange}
->
-    <Choice type="checkbox" id="child1" label="Potato" defaultChecked={true} />
-    <Choice type="checkbox" id="child2" label="Green eggs" defaultChecked={true} />
-    <Choice type="checkbox" id="child3" label="Ham" />
-    <Choice type="checkbox" id="child4" label="Proscuitto Chilli Eggs" defaultChecked={true} />
-    <Choice type="checkbox" id="child5" label="Vegan Matcha Bowl" defaultChecked={true} />
-    <Choice type="checkbox" id="child6" label="Tonkotsu Ramen" />
-    <Choice type="checkbox" id="child7" label="Passionfruit and Mango Smoothie" defaultChecked={true} />
-    <Choice type="checkbox" id="child8" label="Spaghetti carbonara" />
-    <Choice type="checkbox" id="child9" label="Supreme pizza" defaultChecked={true} />
-    <Choice type="checkbox" id="child10" label="Nasi goreng" defaultChecked={true} />
-</ChoiceGroup>
-<ChoiceGroup
-    id="parent2"
-    label="Drinks"
-    onChange={this.onChange}
->
-    <Choice type="checkbox" id="child11" label="Slurm" />
-    <Choice type="checkbox" id="child12" label="Coca Cola" />
-    <Choice type="checkbox" id="child13" label="Boba" defaultChecked={true} />
-</ChoiceGroup>`}
+            code={codeSample}
         />
     );
 }
