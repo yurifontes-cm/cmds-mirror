@@ -81,7 +81,7 @@ const BannerExamplePreview = ({componentProps}: ComponentProps) => {
                     appearance={appearance}
                     hasIcon={hasIcon}
                     heading={getBannerMessage(appearance).bannerHeading}
-                    onClose={onCloseFunction}>
+                    onClose={onClose && onCloseFunction}>
                     {getBannerMessage(appearance).bannerText}
                 </Banner>
             ) : (
