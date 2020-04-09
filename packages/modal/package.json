@@ -1,60 +1,60 @@
 {
-    "name": "@cmds/modal",
-    "version": "14.2.0",
-    "description": "",
-    "main": "dist",
-    "module": "dist/esm/index.js",
-    "typings": "dist/index.d.ts",
-    "scripts": {
-        "define": "tsc",
-        "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
-        "typescript:watch": "tsc --watch --noEmit",
-        "lint:css": "cd ../.. && yarn run lint:css",
-        "lint:js": "cd ../.. && yarn run lint:js",
-        "lint": "cd ../.. && yarn run lint && yarn run typecheck",
-        "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "prepublish": "cd ../.. && npm run prepub @cmds/modal",
-        "preview": "cd ../.. && npm run preview @cmds/modal react",
-        "tagreset": "node ../../build/tagreset.js --tagversion",
-        "start": "npm run preview"
-    },
-    "keywords": [
-        "overlays",
-        "takeover",
-        "popup"
-    ],
-    "files": [
-        "dist"
-    ],
-    "category": "overlays",
-    "cmds:status": "stable",
-    "cmds:qahook": "qa-modal-${id}",
-    "cmds:component": "modal",
-    "cmds:menuname": "Modal",
-    "cmds:shortdesc": "A secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.",
-    "webpack:entry": "src/index.ts",
-    "publishConfig": {
-        "access": "public",
-        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-    },
-    "private": false,
-    "license": "ISC",
-    "dependencies": {
-        "@cm-utils/react-click-outside": "^2.3.0",
-        "prop-types": "^15.6.2",
-        "react-focus-lock": "1.19.1"
-    },
-    "devDependencies": {
-        "@cm-utils/react-preview-app": "^3.3.9",
-        "@cmds/button": "^9.2.0",
-        "@cmds/choice": "^2.0.6",
-        "@cmds/css-internal": "*",
-        "@cmds/input": "^9.1.1",
-        "cross-env": "^6.0.3"
-    },
-    "peerDependencies": {
-        "@cmds/button": "^9.2.0",
-        "react": "^16.9.0"
-    },
-    "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
+  "name": "@cmds/modal",
+  "version": "14.2.0",
+  "description": "",
+  "main": "dist",
+  "module": "dist/esm/index.js",
+  "typings": "dist/index.d.ts",
+  "scripts": {
+    "define": "tsc",
+    "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+    "typescript:watch": "tsc --watch --noEmit",
+    "lint:css": "cd ../.. && yarn run lint:css",
+    "lint:js": "cd ../.. && yarn run lint:js",
+    "lint": "cd ../.. && yarn run lint && yarn run typecheck",
+    "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "prepublish": "cd ../.. && npm run prepub @cmds/modal",
+    "preview": "cd ../.. && npm run preview @cmds/modal react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
+    "start": "npm run preview"
+  },
+  "keywords": [
+    "overlays",
+    "takeover",
+    "popup"
+  ],
+  "files": [
+    "dist"
+  ],
+  "category": "overlays",
+  "cmds:status": "stable",
+  "cmds:qahook": "qa-modal-${id}",
+  "cmds:component": "modal",
+  "cmds:menuname": "Modal",
+  "cmds:shortdesc": "A secondary window with information that catches the attention of the user and temporarily covers the content of the page, but is still within the context of the task.",
+  "webpack:entry": "src/index.ts",
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "private": false,
+  "license": "ISC",
+  "dependencies": {
+    "@cm-utils/react-click-outside": "^2.3.0",
+    "prop-types": "^15.7.2",
+    "react-focus-lock": "1.19.1"
+  },
+  "devDependencies": {
+    "@cm-utils/react-preview-app": "^3.3.9",
+    "@cmds/button": "^9.3.2",
+    "@cmds/choice": "^2.2.0",
+    "@cmds/css-internal": "*",
+    "@cmds/input": "^9.2.0",
+    "cross-env": "^7.0.2"
+  },
+  "peerDependencies": {
+    "@cmds/button": "^9.3.2",
+    "react": "^16.12.0"
+  },
+  "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

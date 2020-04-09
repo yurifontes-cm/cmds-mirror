@@ -1,46 +1,46 @@
 {
-    "name": "@cmds/meter",
-    "version": "0.3.4",
-    "description": "",
-    "main": "dist",
-    "module": "dist/esm/index.js",
-    "typings": "dist/index.d.ts",
-    "scripts": {
-        "define": "tsc",
-        "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
-        "typescript:watch": "tsc --watch --noEmit",
-        "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
-        "test:watch": "yarn run test -- --watch",
-        "lint:css": "cd ../.. && yarn run lint:css",
-        "lint:js": "cd ../.. && yarn run lint:js",
-        "lint": "cd ../.. && yarn run lint && yarn run typecheck",
-        "prepublish": "cd ../.. && npm run prepub @cmds/meter",
-        "preview": "cd ../.. && npm run preview @cmds/meter react",
-        "tagreset": "node ../../build/tagreset.js --tagversion",
-        "start": "npm run preview"
-    },
-    "category": "data-visualization",
-    "files": [
-        "dist"
-    ],
-    "cmds:status": "stable",
-    "cmdscomponent": "meter",
-    "cmds:menuname": "Meter",
-    "cmds:shortdesc": "A short description goes here",
-    "webpack:entry": "src/index.ts",
-    "publishConfig": {
-        "access": "public",
-        "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
-    },
-    "private": false,
-    "license": "ISC",
-    "dependencies": {
-        "@cmds/css-internal": "*"
-    },
-    "devDependencies": {
-        "cross-env": "^5.2.0"
-    },
-    "peerDependencies": {
-        "react": ">=16.0.0"
-    }
+  "name": "@cmds/meter",
+  "version": "0.3.4",
+  "description": "",
+  "main": "dist",
+  "module": "dist/esm/index.js",
+  "typings": "dist/index.d.ts",
+  "scripts": {
+    "define": "tsc",
+    "release": "npm run test && cross-env-shell ../../node_modules/.bin/release-it",
+    "typescript:watch": "tsc --watch --noEmit",
+    "test": "cross-env-shell ../../node_modules/.bin/jest -c ../../test/jest.config.js",
+    "test:watch": "yarn run test -- --watch",
+    "lint:css": "cd ../.. && yarn run lint:css",
+    "lint:js": "cd ../.. && yarn run lint:js",
+    "lint": "cd ../.. && yarn run lint && yarn run typecheck",
+    "prepublish": "cd ../.. && npm run prepub @cmds/meter",
+    "preview": "cd ../.. && npm run preview @cmds/meter react",
+    "tagreset": "node ../../build/tagreset.js --tagversion",
+    "start": "npm run preview"
+  },
+  "category": "data-visualization",
+  "files": [
+    "dist"
+  ],
+  "cmds:status": "stable",
+  "cmdscomponent": "meter",
+  "cmds:menuname": "Meter",
+  "cmds:shortdesc": "A short description goes here",
+  "webpack:entry": "src/index.ts",
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://nexus.dev.engr.cm/nexus/repository/cmds-components/"
+  },
+  "private": false,
+  "license": "ISC",
+  "dependencies": {
+    "@cmds/css-internal": "*"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.2"
+  },
+  "peerDependencies": {
+    "react": "^16.12.0"
+  }
 }

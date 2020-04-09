@@ -46,19 +46,19 @@
   "private": false,
   "license": "ISC",
   "peerDependencies": {
-    "@cmds/icon": "^7.2.1",
-    "@cmds/spinner": "^4.0.1",
-    "react": "^16.9.0"
+    "@cmds/icon": "^8.1.2",
+    "@cmds/spinner": "^5.0.1",
+    "react": "^16.12.0"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.8",
-    "@cmds/icon": "^7.2.1",
-    "@cmds/spinner": "^4.0.1",
-    "cross-env": "^6.0.3"
+    "@cm-utils/react-preview-app": "^3.3.9",
+    "@cmds/icon": "^8.1.2",
+    "@cmds/spinner": "^5.0.1",
+    "cross-env": "^7.0.2"
   },
   "dependencies": {
     "@cmds/css-internal": "*",
-    "prop-types": "^15.6.2"
+    "prop-types": "^15.7.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

@@ -45,9 +45,9 @@
     "@cmds/css-internal": "*"
   },
   "devDependencies": {
-    "cross-env": "^6.0.3"
+    "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "react": "^16.9.0"
+    "react": "^16.12.0"
   }
 }

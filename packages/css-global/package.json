@@ -36,8 +36,8 @@
     "@cmds/css-internal": "*"
   },
   "devDependencies": {
-    "@cm-utils/react-preview-app": "^3.3.8",
-    "cross-env": "^6.0.3"
+    "@cm-utils/react-preview-app": "^3.3.9",
+    "cross-env": "^7.0.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }
