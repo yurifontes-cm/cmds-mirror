@@ -1,20 +1,44 @@
 @import '@cmds/css-internal/index.scss';
 
+// Activity gauge heading heading
+$cmds-activity-gauge-heading-text-color: $cmds-g-color-text-secondary-medium;
+$cmds-activity-gauge-heading-font-size: $cmds-g-font-size-small;
+$cmds-acitivty-gauge-heading-font-weight: $cmds-g-font-weight-normal;
+
+$cmds-activity-gauge-inner-size: 160;
+$cmds-activity-gauge-info-size: 144;
+
+$cmds-activity-gauge-percentage-value-font-size: $cmds-g-font-size-large + 2;
+
+// Activity gauge tooltip
+$cmds-activity-gauge-tooltip-label-color: $cmds-g-color-text-secondary-medium; 
+$cmds-activity-gauge-tooltip-label-font-size: $cmds-g-font-size-2x-small;
+$cmds-activity-gauge-tooltip-text-size: $cmds-g-font-size-large + 2;
+$cmds-activity-gauge-tooltip-condensed-text-size: $cmds-g-font-size;
+
+// ring
+$cmds-activity-gauge-ring-inner-color: $cmds-g-color-bg-light;
+// needs alias value
+$cmds-activity-gauge-ring-outer-color: $cmds-g-color-blue-500;
+// needs alias value
+$cmds-activity-gauge-ring-comparison-color: $cmds-g-color-blue-100;
+
+
 /**
  * Activity gauge
  */
 
 .cmds-activity-gauge__heading {
-    color: $cmds-g-color-grey-700;
-    font-size: rem($cmds-g-font-size-small);
-    font-weight: $cmds-g-font-weight-normal;
+    color: $cmds-activity-gauge-heading-text-color;
+    font-size: rem($cmds-activity-gauge-heading-font-size);
+    font-weight: $cmds-acitivty-gauge-heading-font-weight;
     margin-bottom: rem($cmds-g-spacing-large);
 }
 
 .cmds-activity-gauge__inner {
-    height: rem(160);
+    height: rem($cmds-activity-gauge-inner-size);
     position: relative;
-    width: rem(160);
+    width: rem($cmds-activity-gauge-inner-size);
 }
 
 /**
@@ -35,43 +59,42 @@
     align-items: center;
     display: flex;
     flex-flow: column;
-    height: rem(144);
+    height: rem($cmds-activity-gauge-info-size);
     justify-content: center;
     text-align: center;
-    width: rem(144);
+    width: rem($cmds-activity-gauge-info-size);
 }
 
 .cmds-activity-gauge__info .cmds-tooltip__popup {
-    min-width: rem($cmds-g-spacing * 9); // 144
+    min-width: rem($cmds-activity-gauge-info-size); // 144
 }
 
 .cmds-activity-gauge__info-value {
     display: block;
-    font-size: rem($cmds-g-font-size-large + 2);
+    font-size: rem($cmds-activity-gauge-percentage-value-font-size);
     line-height: 1.25;
     margin-bottom: rem($cmds-g-spacing-2x-small);
 }
 
 .cmds-activity-gauge__additional-info-label {
-    color: $cmds-g-color-grey-700;
-    font-size: rem($cmds-g-font-size-2x-small);
+    color: $cmds-activity-gauge-tooltip-label-color;
+    font-size: rem($cmds-activity-gauge-tooltip-label-font-size);
     margin-bottom: rem($cmds-g-spacing-2x-small);
 }
 
 .cmds-activity-gauge__additional-info-value {
-    font-size: rem($cmds-g-font-size-large + 2);
+    font-size: rem($cmds-activity-gauge-tooltip-text-size);
 }
 
-.cmds-activity-gauge__additional-info-condensed {
-    .cmds-activity-gauge__additional-info-label {
-        line-height: 1.2;
-        margin-bottom: 0;
-    }
-
-    .cmds-activity-gauge__additional-info-value {
-        font-size: rem($cmds-g-font-size);
-    }
+.cmds-activity-gauge__additional-info-condensed .cmds-activity-gauge__additional-info-value {
+    font-size: rem($cmds-activity-gauge-tooltip-condensed-text-size);
 }
+
+.cmds-activity-gauge__additional-info-condensed .cmds-activity-gauge__additional-info-label {
+    line-height: 1.2;
+    margin-bottom: 0;
+}
+
 
 /**
  * 1. Fixes the rings being incorrectly offsetted by 90°.
@@ -98,17 +121,17 @@
 }
 
 .cmds-activity-gauge__ring-meter {
-    stroke: $cmds-g-color-grey-100;
+    stroke: $cmds-activity-gauge-ring-inner-color;
 }
 
 .cmds-activity-gauge__ring-value {
     animation: fillRing $cmds-g-transition-base linear;
-    stroke: $cmds-g-color-blue-500;
+    stroke: $cmds-activity-gauge-ring-outer-color;
 }
 
 .cmds-activity-gauge__ring--compared-to .cmds-activity-gauge__ring-value {
     animation: fillRingComparedTo $cmds-g-transition-base linear $cmds-g-transition-instant;
-    stroke: $cmds-g-color-blue-100;
+    stroke: $cmds-activity-gauge-ring-comparison-color;
 }
 
 /**
