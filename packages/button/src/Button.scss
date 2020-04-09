@@ -1,8 +1,25 @@
 @import '@cmds/css-internal/index.scss';
 
 /**
- * Tokens.
+ * Variables.
  */
+
+$cmds-button-border-radius: 3;
+
+// button small
+$cmds-button-small-font-size: $cmds-g-font-size-x-small;
+
+// button none
+$cmds-button-none-color: $cmds-g-color-grey-700;
+$cmds-button-none-hover-color: $cmds-g-color-grey-900;
+
+// link destructive
+$cmds-button-link-destructive-color: $cmds-g-color-red-700;
+$cmds-button-link-destructive-font-weight: $cmds-g-font-weight-normal;
+
+// link secondary
+$cmds-button-link-secondary-color: $cmds-g-color-grey-700;
+$cmds-button-link-secondary-font-weight: $cmds-g-font-weight-normal;;
 
 // Primary colours
 $cmds-button-primary-foreground-color: $cmds-g-color-white;
@@ -84,7 +101,7 @@ $cmds-button-transition: 0.1s;
 
 .cmds-button {
     border: 1px solid transparent;
-    border-radius: rem(3);
+    border-radius: rem($cmds-button-border-radius);
     display: inline-block;
     font-weight: $cmds-g-font-weight-bold;
     line-height: 1; // [1]
@@ -207,7 +224,7 @@ $cmds-button-transition: 0.1s;
  */
 
 .cmds-button--small {
-    font-size: rem($cmds-g-font-size-x-small);
+    font-size: rem($cmds-button-small-font-size);
     // stylelint-disable-next-line max-line-length
     padding: rem($cmds-button-small-padding-ends) rem($cmds-button-small-padding-sides);
 }
@@ -270,8 +287,8 @@ $cmds-button-transition: 0.1s;
 }
 
 .cmds-button.cmds-button--link-secondary {
-    color: $cmds-g-color-grey-700;
-    font-weight: $cmds-g-font-weight-normal;
+    color: $cmds-button-link-secondary-color;
+    font-weight: $cmds-button-link-secondary-font-weight;
     padding: 0;
 
     .cmds-button__text {
@@ -289,8 +306,8 @@ $cmds-button-transition: 0.1s;
 }
 
 .cmds-button.cmds-button--link-destructive {
-    color: $cmds-g-color-red-700;
-    font-weight: $cmds-g-font-weight-normal;
+    color: $cmds-button-link-destructive-color;
+    font-weight: $cmds-button-link-destructive-font-weight;
     padding: 0;
     text-decoration: underline;
 
@@ -395,12 +412,12 @@ $cmds-button-transition: 0.1s;
  */
 
 .cmds-button--none {
-    color: $cmds-g-color-grey-700;
+    color: $cmds-button-none-color;
     padding: 0;
     transition: color $cmds-g-transition-fast;
 
     &:hover {
-        color: $cmds-g-color-grey-900;
+        color: $cmds-button-none-hover-color;
     }
 }
 
