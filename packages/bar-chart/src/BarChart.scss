@@ -1,13 +1,22 @@
 @import '@cmds/css-internal/index.scss';
 
+$cmds-bar-chart-background-default: $cmds-g-color-grey-200;
+$cmds-bar-chart-height: 8;
+
+// bar chart backgrounds (specifically coloured)
+$cmds-bar-chart-background-green: $cmds-g-color-green-300;
+$cmds-bar-chart-background-blue: $cmds-g-color-blue-500;
+$cmds-bar-chart-background-dark-grey: $cmds-g-color-grey-900;
+$cmds-bar-chart-background-orange: $cmds-g-color-orange-400;
+
 /**
  *  BarChart
  */
 
 .cmds-bar-chart__item {
-    background-color: $cmds-g-color-grey-200;
+    background-color: $cmds-bar-chart-background-default;
     display: block;
-    height: rem($cmds-g-spacing-x-small);
+    height: rem($cmds-bar-chart-height);
     position: relative; // [1]
 }
 
@@ -28,17 +37,17 @@
 }
 
 .cmds-bar-chart__item-value--green-300 {
-    background-color: $cmds-g-color-green-300;
+    background-color: $cmds-bar-chart-background-green;
 }
 
 .cmds-bar-chart__item-value--blue-500 {
-    background-color: $cmds-g-color-blue-500;
+    background-color: $cmds-bar-chart-background-blue;
 }
 
 .cmds-bar-chart__item-value--grey-900 {
-    background-color: $cmds-g-color-grey-900;
+    background-color: $cmds-bar-chart-background-dark-grey;
 }
 
 .cmds-bar-chart__item-value--orange-400 {
-    background-color: $cmds-g-color-orange-400;
+    background-color: $cmds-bar-chart-background-orange;
 }
