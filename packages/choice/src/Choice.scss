@@ -1,5 +1,70 @@
 @import '@cmds/css-internal/index.scss';
 
+
+$cmds-choice-input-size: 16; 
+$cmds-choice-label-color: $cmds-g-color-grey-900;
+$cmds-choice-label-font-size: $cmds-g-font-size-small;
+
+$cmds-choice-heading-color: $cmds-g-color-grey-800;
+$cmds-choice-heading-font-size: $cmds-g-font-size;
+$cmds-choice-heading-font-weight: $cmds-g-font-weight-bold;
+
+$cmds-choice-description-color: $cmds-g-color-grey-500;
+$cmds-choice-description-font-size: $cmds-g-font-size-small;
+
+$cmds-choice-icon-color: $cmds-g-color-blue-400;
+
+
+// choice styled
+$cmds-choice-styled-size: 16;
+$cmds-choice-styled-border-color: $cmds-g-color-medium-grey;
+
+$cmds-choice-styled-checked-background-color: $cmds-g-color-blue-400;
+
+$cmds-choice-styled-indeterminate-border-color: $cmds-g-color-medium-grey;
+
+
+ // choice styled radio
+$cmds-choice-styled-radio-background: $cmds-g-color-white;
+$cmds-choice-styled-radio-size: 6;
+
+
+// choice panel
+$cmds-choice-panel-label-background-color: $cmds-g-color-white;
+$cmds-choice-panel-label-border-color: $cmds-g-color-grey-300;
+$cmds-choice-panel-label-border-radius: 3px;
+$cmds-choice-panel-label-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3);
+
+// choice panel states
+$cmds-choice-panel-label-checked-border-color: $cmds-g-color-blue-400;
+$cmds-choice-panel-label-focus-border-color: $cmds-g-color-blue-400;
+$cmds-choice-panel-label-focus-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3), 0 0 2px rgba($cmds-g-color-blue-500, 0.5);
+
+$cmds-choice-panel-label-checked-heading-color: $cmds-g-color-grey-900;
+$cmds-choice-panel-label-checked-description-color: $cmds-g-color-grey-700;
+
+// compact
+$cmds-choice-compact-panel-font-size: $cmds-g-font-size-small;
+$cmds-choice-compact-panel-font-weight: $cmds-g-font-weight-normal;
+
+
+// envelope bridge checkbox
+$cmds-choice-envelope-bridge-checkbox-size: 24;
+$cmds-choice-envelope-bridge-checkbox-inner-horizontal-size: 12;
+$cmds-choice-envelope-bridge-checkbox-inner-vertical-size: 8;
+
+$cmds-choice-envelope-bridge-checkbox-inner-border-width: 3;
+$cmds-choice-envelope-bridge-checkbox-border-radius: $cmds-g-border-radius-small;
+$cmds-choice-envelope-bridge-checkbox-border-width: 2;
+$cmds-choice-envelope-bridge-checkbox-label-font-size: $cmds-g-font-size;
+$cmds-choice-envelope-bridge-checkbox-label-spacing: $cmds-g-space-base;
+
+// envelope bridge radio
+$cmds-choice-envelope-bridge-radio-checked-background: $cmds-g-color-white;
+$cmds-choice-envelope-bridge-radio-size: 24;
+$cmds-choice-envelope-bridge-radio-inner-size: 16;
+$cmds-choice-envelope-bridge-radio-inner-background: $cmds-g-color-blue-400;
+
 /**
  * Choice
  *
@@ -35,8 +100,8 @@
 
 .cmds-choice-input {
     flex: 0 0 auto;
-    height: rem($cmds-g-font-size);
-    width: rem($cmds-g-font-size);
+    height: rem($cmds-choice-input-size);
+    width: rem($cmds-choice-input-size);
 }
 
 .cmds-choice--none .cmds-choice-input {
@@ -45,22 +110,22 @@
 }
 
 .cmds-choice-label {
-    color: $cmds-g-color-grey-900;
+    color: $cmds-choice-label-color;
     flex: 1 1 auto;
-    font-size: rem($cmds-g-font-size-small);
+    font-size: rem($cmds-choice-label-font-size);
     padding-left: rem($cmds-g-space-tiny);
 }
 
 .cmds-choice-heading {
-    color: $cmds-g-color-grey-800;
-    font-size: rem($cmds-g-font-size);
-    font-weight: $cmds-g-font-weight-bold;
+    color: $cmds-choice-heading-color;
+    font-size: rem($cmds-choice-heading-font-size);
+    font-weight: $cmds-choice-heading-font-weight;
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
 
 .cmds-choice-description {
-    color: $cmds-g-color-grey-500;
-    font-size: rem($cmds-g-font-size-small);
+    color: $cmds-choice-description-color;
+    font-size: rem($cmds-choice-description-font-size);
     transition: color $cmds-g-transition-base $cmds-g-transition-ease;
 }
 
@@ -79,7 +144,7 @@
 }
 
 .cmds-choice-icon > svg {
-    fill: $cmds-g-color-blue-400;
+    fill: $cmds-choice-icon-color;
 }
 
 /**
@@ -100,13 +165,13 @@
 
     .cmds-choice-styled {
         align-items: center;
-        border: 1px solid $cmds-g-color-medium-grey;
+        border: 1px solid $cmds-choice-styled-border-color;
         display: flex;
-        height: rem($cmds-g-space-small);
+        height: rem($cmds-choice-styled-size);
         justify-content: center;
         position: absolute;
         transition: background 200ms ease 0s, box-shadow 150ms ease-out 0s;
-        width: rem($cmds-g-space-small);
+        width: rem($cmds-choice-styled-size);
     }
 
     .cmds-choice-styled__inner {
@@ -116,8 +181,8 @@
 
     .cmds-choice-input:checked {
         & + .cmds-choice-styled {
-            background: $cmds-g-color-blue-400;
-            border-color: $cmds-g-color-blue-400;
+            background: $cmds-choice-styled-checked-background-color;
+            border-color: $cmds-choice-styled-checked-background-color;
         }
 
         & + .cmds-choice-styled .cmds-choice-styled__inner {
@@ -129,7 +194,7 @@
     .cmds-choice-input:checked {
         & + .cmds-choice-styled.is-indeterminate {
             background: none;
-            border-color: $cmds-g-color-medium-grey;
+            border-color: $cmds-choice-styled-indeterminate-border-color;
         }
 
         & + .cmds-choice-styled.is-indeterminate .cmds-choice-styled__inner {
@@ -140,8 +205,8 @@
     // Indeterminate visually on
     .cmds-choice-input:not(:checked) {
         & + .cmds-choice-styled.is-indeterminate {
-            background: $cmds-g-color-blue-400;
-            border-color: $cmds-g-color-blue-400;
+            background: $cmds-choice-styled-checked-background-color;
+            border-color: $cmds-choice-styled-checked-background-color;
         }
 
         & + .cmds-choice-styled.is-indeterminate .cmds-choice-styled__inner {
@@ -164,6 +229,7 @@
  * appearance: none
  */
 
+
 @supports (-webkit-appearance: none) {
     .cmds-choice-styled--radio {
         border-radius: 50%;
@@ -171,10 +237,10 @@
     }
 
     .cmds-choice-styled--radio .cmds-choice-styled__inner {
-        background-color: $cmds-g-color-white;
+        background-color: $cmds-choice-styled-radio-background;
         border-radius: 50%;
-        height: rem(6);
-        width: rem(6);
+        height: rem($cmds-choice-styled-radio-size);
+        width: rem($cmds-choice-styled-radio-size);
     }
 }
 
@@ -228,13 +294,14 @@
     width: 100%;
 }
 
+
 .cmds-choice--panel .cmds-choice-label {
-    background-color: $cmds-g-color-white;
-    border: 1px solid $cmds-g-color-grey-300;
-    border-radius: 3px;
-    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3);
+    background-color: $cmds-choice-panel-label-background-color;
+    border: 1px solid $cmds-choice-panel-label-border-color;
+    border-radius: $cmds-choice-panel-label-border-radius;
+    box-shadow: $cmds-choice-panel-label-shadow;
     display: block;
-    padding: 23px 32px;
+    padding: rem(23) rem(32);
     transition: border-color $cmds-g-transition-base $cmds-g-transition-ease;
     width: 100%;
 
@@ -248,20 +315,20 @@
 }
 
 .cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label {
-    border-color: $cmds-g-color-blue-400;
+    border-color: $cmds-choice-panel-label-checked-border-color;
 }
 
 .cmds-choice--panel .cmds-choice-input:focus + .cmds-choice-label {
-    border: 1px solid $cmds-g-color-blue-400;
-    box-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3), 0 0 2px rgba($cmds-g-color-blue-500, 0.5);
+    border: 1px solid $cmds-choice-panel-label-focus-border-color;
+    box-shadow: $cmds-choice-panel-label-focus-shadow;
 }
 
 .cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-heading {
-    color: $cmds-g-color-grey-900;
+    color: $cmds-choice-panel-label-checked-heading-color;
 }
 
 .cmds-choice--panel .cmds-choice-input:checked + .cmds-choice-label > .cmds-choice-description {
-    color: $cmds-g-color-grey-700;
+    color: $cmds-choice-panel-label-checked-description-color;
 }
 
 .cmds-choice--panel .cmds-choice-input:checked ~ .cmds-choice-icon {
@@ -280,8 +347,8 @@
 }
 
 .cmds-choice--compact-panel .cmds-choice-heading {
-    font-size: rem($cmds-g-font-size-small);
-    font-weight: $cmds-g-font-weight-normal;
+    font-size: rem($cmds-choice-compact-panel-font-size);
+    font-weight: $cmds-choice-compact-panel-font-weight;
 }
 
 .cmds-choice--compact-panel .cmds-choice-icon {
@@ -313,8 +380,11 @@
  * appearance: list
  */
 
+$cmds-choice-list-border-color: $cmds-g-color-medium-grey;
+$cmds-choice-list-label-font-size: $cmds-g-font-size;
+
 .cmds-choice--list {
-    border-bottom: 1px solid $cmds-g-color-medium-grey;
+    border-bottom: 1px solid $cmds-choice-list-border-color;
     margin-bottom: 0;
 
     &:last-child {
@@ -323,7 +393,7 @@
 }
 
 .cmds-choice--list .cmds-choice-label {
-    font-size: rem($cmds-g-font-size);
+    font-size: rem($cmds-choice-list-label-font-size);
     padding: rem($cmds-g-space-small) 0 rem($cmds-g-space-small) rem($cmds-g-space-regular);
 }
 
@@ -354,43 +424,43 @@
  */
 
 .cmds-theme-envelope-bridge .cmds-choice-input.cmds-choice-input--checkbox {
-    height: rem($cmds-g-space-base);
-    width: rem($cmds-g-space-base);
+    height: rem($cmds-choice-envelope-bridge-checkbox-size);
+    width: rem($cmds-choice-envelope-bridge-checkbox-size);
 }
 
 .cmds-theme-envelope-bridge .cmds-choice-styled.cmds-choice-styled--checkbox {
-    border-radius: rem($cmds-g-border-radius-small);
-    border-width: rem(2);
-    height: rem($cmds-g-space-base);
-    width: rem($cmds-g-space-base);
+    border-radius: rem($cmds-choice-envelope-bridge-checkbox-border-radius);
+    border-width: rem($cmds-choice-envelope-bridge-checkbox-border-width);
+    height: rem($cmds-choice-envelope-bridge-checkbox-size);
+    width: rem($cmds-choice-envelope-bridge-checkbox-size);
 }
 
 .cmds-theme-envelope-bridge .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
-    border-width: rem(3);
-    height: rem($cmds-g-space-tiny);
+    border-width: rem($cmds-choice-envelope-bridge-checkbox-inner-border-width);
+    height: rem($cmds-choice-envelope-bridge-checkbox-inner-vertical-size);
     top: rem(4);
-    width: rem($cmds-g-space-small);
+    width: rem($cmds-choice-envelope-bridge-checkbox-inner-horizontal-size);
 }
 
 .cmds-theme-envelope-bridge .cmds-choice-styled + .cmds-choice-label {
-    font-size: rem($cmds-g-font-size);
-    padding-left: rem($cmds-g-space-base);
+    font-size: rem($cmds-choice-envelope-bridge-checkbox-label-font-size);
+    padding-left: rem($cmds-choice-envelope-bridge-checkbox-label-spacing);
     position: relative;
     top: rem(3);
 }
 
 .cmds-theme-envelope-bridge .cmds-choice-input:checked + .cmds-choice-styled--radio {
-    background: $cmds-g-color-white;
+    background: $cmds-choice-envelope-bridge-radio-checked-background;
 }
 
 .cmds-theme-envelope-bridge .cmds-choice-styled--radio {
     border-width: rem(2);
-    height: rem($cmds-g-space-base);
-    width: rem($cmds-g-space-base);
+    height: rem($cmds-choice-envelope-bridge-radio-size);
+    width: rem($cmds-choice-envelope-bridge-radio-size);
 }
 
 .cmds-theme-envelope-bridge .cmds-choice-styled--radio .cmds-choice-styled__inner {
-    background: $cmds-g-color-blue-400;
-    height: rem($cmds-g-space-small);
-    width: rem($cmds-g-space-small);
+    background: $cmds-choice-envelope-bridge-radio-inner-background;
+    height: rem($cmds-choice-envelope-bridge-radio-inner-size);
+    width: rem($cmds-choice-envelope-bridge-radio-inner-size);
 }
