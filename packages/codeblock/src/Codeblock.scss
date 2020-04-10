@@ -12,6 +12,34 @@ $cmds-button-padding-sides: $cmds-g-spacing-large;
 $cmds-button-transform-pressed: translateY(rem(1));
 $cmds-button-transition: 0.1s;
 
+$cmds-codeblock-background-color: $cmds-g-color-white;
+$cmds-codeblock-border-color: $cmds-g-color-grey-200;
+$cmds-codeblock-border-radius: $cmds-g-border-radius-small;
+$cmds-codeblock-font-family: $cmds-codeblock-font-family;
+$cmds-codeblock-font-size: $cmds-g-font-size;
+$cmds-codeblock-line-height: 1.1875;
+
+$cmds-codeblock-no-syntax-color: $cmds-g-color-grey-900;
+$cmds-codeblock-suffix-text-color: $cmds-g-color-grey-600;
+
+// css
+$cmds-codeblock-css-attribute-value-color: $cmds-g-color-periwinkle;
+$cmds-codeblock-css-property-color: $cmds-g-color-tangerine;
+$cmds-codeblock-css-attribute-name-color: $cmds-g-color-grey;
+
+// codeblock button
+$cmds-codeblock-button-background-color: $cmds-g-color-white;
+$cmds-codeblock-button-hover-background-color: $cmds-g-color-grey-50;
+$cmds-codeblock-button-focus-background-color: $cmds-g-color-grey-200;
+$cmds-codeblock-button-border-color: $cmds-g-color-grey-300;
+$cmds-codeblock-button-border-radius: $cmds-g-border-radius-small;
+$cmds-codeblock-button-shadow: inset 0 1px 0 0 $cmds-g-color-white;
+$cmds-codeblock-button-color: $cmds-g-color-grey-900;
+$cmds-codeblock-button-font-family: $cmds-g-font-family;
+$cmds-codeblock-button-font-size: $cmds-g-font-size;
+$cmds-codeblock-button-font-weight: $cmds-g-font-weight-bold;
+
+
 /**
  * 1. Allows non-code text to wrap when it is really long (e.g. TXT records).
  * 2. Custom line height to match design. Specific to Codeblock component only.
@@ -21,9 +49,9 @@ $cmds-button-transition: 0.1s;
     position: relative;
 
     .cmds-codeblock__inner {
-        background-color: $cmds-g-color-white;
-        border: 1px solid $cmds-g-color-grey-200;
-        border-radius: rem($cmds-g-border-radius-small);
+        background-color: $cmds-codeblock-background-color;
+        border: 1px solid $cmds-codeblock-border-color;
+        border-radius: rem($cmds-codeblock-border-radius);
         font-family: $cmds-codeblock-font-family;
         margin: 0;
         padding: rem($cmds-g-space-base);
@@ -31,23 +59,23 @@ $cmds-button-transition: 0.1s;
     }
 
     .cmds-codeblock__code {
-        background-color: $cmds-g-color-white;
+        background-color: $cmds-codeblock-background-color;
         font-size: rem($cmds-g-font-size);
-        line-height: 1.1875; // [2]
+        line-height: $cmds-codeblock-line-height; // [2]
         transition: background-color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
     }
 
     code[class*="language-css"],
     .token.attr-value {
-        color: $cmds-g-color-periwinkle;
+        color: $cmds-codeblock-css-attribute-value-color;
     }
 
     .token.property {
-        color: $cmds-g-color-tangerine;
+        color: $cmds-codeblock-css-property-color;
     }
 
     .token.attr-name {
-        color: $cmds-g-color-grey;
+        color: $cmds-codeblock-css-attribute-name-color;
     }
 }
 
@@ -57,7 +85,7 @@ $cmds-button-transition: 0.1s;
 }
 
 .cmds-codeblock.cmds-codeblock--no-syntax .cmds-codeblock__inner {
-    color: $cmds-g-color-grey-900;
+    color: $cmds-codeblock-no-syntax-color;
 }
 
 .cmds-codeblock__code.is-selected {
@@ -65,7 +93,7 @@ $cmds-button-transition: 0.1s;
 }
 
 .cmds-codeblock__suffix-text {
-    color: $cmds-g-color-grey-600;
+    color: $cmds-codeblock-suffix-text-color;
 }
 
 /**
@@ -73,15 +101,15 @@ $cmds-button-transition: 0.1s;
  */
 
 .cmds-codeblock-button {
-    background-color: $cmds-g-color-white;
-    border: 1px solid $cmds-g-color-grey-300;
-    border-radius: rem($cmds-g-border-radius-small);
-    box-shadow: inset 0 1px 0 0 $cmds-g-color-white;
-    color: $cmds-g-color-grey-900;
+    background-color: $cmds-codeblock-button-background-color;
+    border: 1px solid $cmds-codeblock-button-border-color;
+    border-radius: rem($cmds-codeblock-button-border-radius);
+    box-shadow: $cmds-codeblock-button-shadow;
+    color: $cmds-codeblock-button-color;
     display: inline-block;
-    font-family: $cmds-g-font-family;
-    font-size: rem($cmds-g-font-size);
-    font-weight: $cmds-g-font-weight-bold;
+    font-family: $cmds-codeblock-button-font-family;
+    font-size: rem($cmds-codeblock-button-font-size);
+    font-weight: $cmds-codeblock-button-font-weight;
     line-height: 1;
     opacity: 0;
     outline: 0;
@@ -97,11 +125,11 @@ $cmds-button-transition: 0.1s;
                 opacity $cmds-button-transition;
 
     &:hover {
-        background-color: $cmds-g-color-grey-50;
+        background-color: $cmds-codeblock-button-hover-background-color;
     }
 
     &:focus {
-        background-color: $cmds-g-color-grey-200;
+        background-color: $cmds-codeblock-button-focus-background-color;
         box-shadow: none;
     }
 
