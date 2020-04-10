@@ -3,6 +3,8 @@
 $cmds-card-title-font-size: 20; // font size specific to card; is not from Envelope/CMDS
 $cmds-card-favorite-icon-dimensions: 40;
 
+
+
 /**
  * Line clamp utility
  *
@@ -30,27 +32,80 @@ $cmds-card-favorite-icon-dimensions: 40;
  *
  */
 
+$cmds-card-background-color: $cmds-g-color-white;
+$cmds-card-border-color: $cmds-g-color-grey-300;
+// investigate whether we should capture the full shadow or just the colour
+$cmds-card-shadow-color: rgba(142, 154, 173, 0.1); 
+$cmds-card-border-radius: 3px;
+$cmds-card-width: 300;
+
+// active / selected
+$cmds-card-active-border-color: $cmds-g-color-blue-600;
+$cmds-card-selected-border-color: $cmds-g-color-blue-600;
+
+
+$cmds-card-subtitle-font-size: $cmds-g-font-size-small;
+
+// thumbnail
+$cmds-card-thumbnail-background-color: rgba($cmds-g-color-light-grey, 0.5);
+$cmds-card-thumbnail-border-color: $cmds-g-color-grey-300;
+$cmds-card-thumbnail-height: 200;
+$cmds-card-thumbnail-slot-text-color: $cmds-g-color-grey-700;
+$cmds-card-thumbnail-slot-font-size: $cmds-g-font-size--small;
+$cmds-card-thumbnail-link-focus-opacity: 0.85;
+
+// title link
+$cmds-card-title-link-color: $cmds-g-color-blue-600;
+$cmds-card-title-link-hover-color: rgba($cmds-g-color-almost-black, 0.8);
+$cmds-card-title-link-focus-color: rgba($cmds-g-color-almost-black, 0.8);
+
+$cmds-card-overflow-menu-trigger-color: $cmds-g-color-grey-300;
+
+
+$cmds-card-icon-spacing-right: $cmds-g-space-tiny;
+$cmds-card-title-spacing-bottom: $cmds-g-space-tiny;
+
+$cmds-card-content-spacing: $cmds-g-space-base;
+$cmds-card-content-spacing-bottom: $cmds-g-space-medium;
+
+$cmds-card-actions-hidden-offset-height: 32;
+
+// favourite variables
+$cmds-card-favourite-border-radius: $cmds-g-border-radius-small;
+$cmds-card-favourite-color: $cmds-g-color-medium-grey;
+$cmds-card-favourite-hover-background-color: rgba($cmds-g-color-grey-200, 0.6);
+$cmds-card-favourite-focus-background-color: rgba($cmds-g-color-blue-500, 0.16);
+
+// checkbox
+$cmds-card-choice-checkbox-size: 24;
+$cmds-card-choice-border-radius: $cmds-g-border-radius-small;
+$cmds-card-choice-checkbox-inner-height: 8;
+$cmds-card-choice-checkbox-inner-width: 16;
+$cmds-card-choice-checkbox-border-width: 2px;
+$cmds-card-choice-checkbox-inner-border-width: 3px;
+
+
 .cmds-card {
-    background-color: $cmds-g-color-white;
-    border: 1px solid $cmds-g-color-grey-300;
-    border-radius: 3px;
-    box-shadow: 0 2px 0 0 rgba(142, 154, 173, 0.1);
+    background-color: $cmds-card-background-color;
+    border: 1px solid $cmds-card-border-color;
+    border-radius: $cmds-card-border-radius;
+    box-shadow: 0 2px 0 0 $cmds-card-shadow-color;
     display: flex;
     flex-direction: column;
     transition: border $cmds-g-transition-instant $cmds-g-transition-ease-in-out,
                 box-shadow $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
-    width: rem(300);
+    width: rem($cmds-card-width);
 }
 
 .cmds-card.is-active,
 .cmds-card:hover {
     .cmds-card__title-link {
-        color: $cmds-g-color-blue-600;
+        color: $cmds-card-title-link-color;
         text-decoration: underline;
     }
 
     .cmds-overflow-menu__trigger {
-        border-color: $cmds-g-color-grey-300;
+        border-color: $cmds-card-overflow-menu-trigger-color;
     }
 
     .cmds-overflow-menu__trigger.is-active,
@@ -60,18 +115,18 @@ $cmds-card-favorite-icon-dimensions: 40;
 }
 
 .cmds-card.is-active {
-    border-color: $cmds-g-color-blue-600;
+    border-color: $cmds-card-active-border-color;
 }
 
 .cmds-card.is-selected {
-    border-color: $cmds-g-color-blue-600;
+    border-color: $cmds-card-selected-border-color;
     box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
 }
 
 .cmds-card__title {
     font-size: rem($cmds-card-title-font-size);
     line-height: 1.4; // design has 28px line height
-    margin-bottom: rem($cmds-g-space-tiny); // same margin as .cmds-title
+    margin-bottom: rem($cmds-card-title-spacing-bottom); // same margin as .cmds-title
     margin-top: 0;
     max-height: calc(1.4 * 2em);
     overflow: hidden;
@@ -80,7 +135,7 @@ $cmds-card-favorite-icon-dimensions: 40;
 
 .cmds-card__title-icon {
     display: inline-block;
-    margin-right: rem($cmds-g-space-tiny);
+    margin-right: rem($cmds-card-icon-spacing-right);
     vertical-align: middle;
 }
 
@@ -107,11 +162,11 @@ $cmds-card-favorite-icon-dimensions: 40;
 .cmds-card__thumbnail {
     align-items: flex-start;
     background-color: rgba($cmds-g-color-light-grey, 0.5);
-    border-bottom: 1px solid $cmds-g-color-grey-300;
+    border-bottom: 1px solid $cmds-card-thumbnail-border-color;
     border-top-left-radius: inherit;
     border-top-right-radius: inherit;
     display: flex;
-    height: rem(200);
+    height: rem($cmds-card-thumbnail-height);
     justify-content: center;
     max-width: 100%;
     overflow: hidden;
@@ -120,7 +175,7 @@ $cmds-card-favorite-icon-dimensions: 40;
 .cmds-card__thumbnail-link {
     align-items: flex-start;
     display: flex;
-    height: rem(200);
+    height: rem($cmds-card-thumbnail-height);
     justify-content: center;
     text-decoration: none;
     width: 100%;
@@ -128,13 +183,13 @@ $cmds-card-favorite-icon-dimensions: 40;
 
 .cmds-card__thumbnail-slot {
     align-self: center;
-    color: $cmds-g-color-grey-700;
+    color: $cmds-card-thumbnail-slot-text-color;
     display: flex;
-    font-size: rem($cmds-g-font-size--small);
+    font-size: rem($cmds-card-thumbnail-slot-font-size);
 }
 
 .cmds-card__thumbnail-link:focus {
-    opacity: 0.85;
+    opacity: $cmds-card-thumbnail-link-focus-opacity;
     outline: 0;
 }
 
@@ -159,7 +214,7 @@ $cmds-card-favorite-icon-dimensions: 40;
 
 .cmds-card__thumbnail img {
     height: auto;
-    max-width: rem(300); // [1]
+    max-width: rem($cmds-card-width); // [1]
     width: auto;
 }
 
@@ -168,33 +223,33 @@ $cmds-card-favorite-icon-dimensions: 40;
     text-decoration: none;
 
     &:hover {
-        color: rgba($cmds-g-color-almost-black, 0.8);
+        color: $cmds-card-title-link-hover-color;
     }
 
     &:focus {
-        color: rgba($cmds-g-color-almost-black, 0.8);
+        color: $cmds-card-title-link-focus-color;
         outline: 0;
         text-decoration: underline;
     }
 }
 
 .cmds-card__subtitle {
-    font-size: rem($cmds-g-font-size-small);
+    font-size: rem($cmds-card-subtitle-font-size);
 }
 
 .cmds-card__subtitle + .cmds-card__supporting-text {
-    font-size: rem($cmds-g-font-size-small);
+    font-size: rem($cmds-card-subtitle-font-size);
     margin-top: rem($cmds-g-space-base);
 }
 
 .cmds-card__content {
-    padding-left: rem($cmds-g-space-base);
-    padding-right: rem($cmds-g-space-base);
-    padding-top: rem($cmds-g-space-base);
+    padding-left: rem($cmds-card-content-spacing);
+    padding-right: rem($cmds-card-content-spacing);
+    padding-top: rem($cmds-card-content-spacing);
 }
 
 .cmds-card__content:last-child {
-    padding-bottom: rem($cmds-g-space-medium);
+    padding-bottom: rem($cmds-card-content-spacing-bottom);
 }
 
 .cmds-card__above-title-slot {
@@ -213,7 +268,7 @@ $cmds-card-favorite-icon-dimensions: 40;
 }
 
 .cmds-card__actions-hidden {
-    min-height: rem($cmds-g-space-medium); // [2]
+    min-height: rem($cmds-card-actions-hidden-offset-height); // [2]
 }
 
 /**
@@ -243,17 +298,17 @@ $cmds-card-favorite-icon-dimensions: 40;
 }
 
 .cmds-card__favorite-input:hover + .cmds-card__favorite-styled {
-    background-color: rgba($cmds-g-color-grey-200, 0.6);
+    background-color: $cmds-card-favourite-hover-background-color;
 }
 
 .cmds-card__favorite-input:focus + .cmds-card__favorite-styled {
-    background-color: rgba($cmds-g-color-blue-500, 0.16);
+    background-color: $cmds-card-favourite-focus-background-color;
 }
 
 .cmds-card__favorite-styled {
     align-items: center;
-    border-radius: rem($cmds-g-border-radius-small);
-    color: $cmds-g-color-medium-grey;
+    border-radius: rem($cmds-card-favourite-border-radius);
+    color: $cmds-card-favourite-color;
     display: flex;
     height: rem($cmds-card-favorite-icon-dimensions);
     justify-content: center;
@@ -367,21 +422,21 @@ $cmds-card-favorite-icon-dimensions: 40;
     }
 
     .cmds-choice-input.cmds-choice-input--checkbox {
-        height: rem($cmds-g-space-base);
-        width: rem($cmds-g-space-base);
+        height: rem($cmds-card-choice-checkbox-size);
+        width: rem($cmds-card-choice-checkbox-size);
     }
 
     .cmds-choice-styled.cmds-choice-styled--checkbox {
-        border-radius: rem($cmds-g-border-radius-small);
-        border-width: 2px;
-        height: rem($cmds-g-space-base);
-        width: rem($cmds-g-space-base);
+        border-radius: rem($cmds-card-choice-border-radius);
+        border-width: $cmds-card-choice-checkbox-border-width;
+        height: rem($cmds-card-choice-checkbox-size);
+        width: rem($cmds-card-choice-checkbox-size);
     }
 
     .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
-        border-width: 3px;
-        height: rem($cmds-g-space-tiny);
+        border-width: $cmds-card-choice-checkbox-inner-border-width;
+        height: rem($cmds-card-choice-checkbox-inner-height);
         top: rem(4);
-        width: rem($cmds-g-space-small);
+        width: rem($cmds-card-choice-checkbox-inner-width);
     }
 }
