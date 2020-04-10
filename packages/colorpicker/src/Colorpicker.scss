@@ -4,37 +4,62 @@
  *  Colorpicker
  */
 
+
+$cmds-colorpicker-width: 304;
+$cmds-colorpicker-height: 338;
+$cmds-colorpicker-spacing: 20;
+$cmds-colorpicker-background: $cmds-g-color-white;
+$cmds-colorpicker-border-radius: 0.25em;
+$cmds-colorpicker-border-color: rgba(0, 0, 0, 0.2);
+$cmds-colorpicker-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+// this appears not to follow our z-index layer guide
+$cmds-colorpicker-zindex-layer: 10;
+
+// inner
+$cmds-colorpicker-inner-border-color: $cmds-g-color-grey-300;
+$cmds-colorpicker-inner-border-radius: 3;
+$cmds-colorpicker-inner-focus-within-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-g-color-blue,
+            0 0 0 2px rgba($cmds-g-color-periwinkle, 0.25);
+
+// preview text
+$cmds-colorpicker-preview-text-color: #434d5d;
+$cmds-colorpicker-preview-text-width: 84;
+
+// output
+$cmds-colorpicker-output-border-color: $cmds-g-color-light-grey;
+$cmds-colorpicker-output-border-radius: 3;
+$cmds-colorpicker-output-size: 32;
+
 .cmds-colorpicker-wrapper {
     display: inline-block;
     position: relative;
 }
 
 .cmds-colorpicker-inner {
-    background: #fff;
-    border: 1px solid $cmds-g-color-grey-300;
-    border-radius: 3px;
+    background: $cmds-colorpicker-background;
+    border: 1px solid $cmds-colorpicker-inner-border-color;
+    border-radius: rem($cmds-colorpicker-inner-border-radius);
     display: flex;
-    padding: 6px 7px;
+    padding: rem(6) rem(7);
 
     &:focus-within {
-        box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-g-color-blue,
-            0 0 0 2px rgba($cmds-g-color-periwinkle, 0.25);
+        box-shadow: $cmds-colorpicker-inner-focus-within-shadow;
     }
 }
 
 .cmds-colorpicker {
-    background-color: #fff;
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 0.25em;
-    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
-    height: 338px;
+    background-color: $cmds-colorpicker-background;
+    border: 1px solid $cmds-colorpicker-border-color;
+    border-radius: $cmds-colorpicker-border-radius;
+    box-shadow: $cmds-colorpicker-shadow;
+    height: rem($cmds-colorpicker-height);
     left: 0;
-    margin-top: 8px;
-    padding: 20px;
+    margin-top: rem(8);
+    padding: rem($cmds-colorpicker-spacing);
     position: absolute;
     top: 47px;
-    width: 304px;
-    z-index: 10;
+    width: rem($cmds-colorpicker-width);
+    z-index: $cmds-colorpicker-zindex-layer;
 
     .cmds-label:not(.cmds-g-visuallyhidden) + .cmds-colorpicker-inner & {
         top: 76px;
@@ -43,20 +68,20 @@
 
 .cmds-colorpicker__preview-text {
     border: 0;
-    color: #434d5d;
+    color: $cmds-colorpicker-preview-text-color;
     line-height: 1.5;
     outline: 0;
-    padding: 4px 0;
-    width: 84px;
+    padding: rem(4) 0;
+    width: rem($cmds-colorpicker-preview-text-width);
 }
 
 .cmds-colorpicker__output {
-    border: 1px solid $cmds-g-color-light-grey;
-    border-radius: 3px;
-    height: 32px;
+    border: 1px solid $cmds-colorpicker-output-border-color;
+    border-radius: rem($cmds-colorpicker-output-border-radius);
+    height: rem($cmds-colorpicker-output-size);
     margin-right: 1rem;
     position: relative;
-    width: 32px;
+    width: rem($cmds-colorpicker-output-size);
 }
 
 .cmds-colorpicker__output-icon {
