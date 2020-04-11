@@ -3,12 +3,17 @@
    ========================================================================= */
 
 
+$cmds-g-label-color: $cmds-g-color-dark-grey;
+$cmds-g-label-font-size: $cmds-g-font-size-small;
+$cmds-g-label-font-weight: $cmds-g-font-weight-normal;
+$cmds-g-label-spacing-below: $cmds-g-spacing-x-small;
+
 .cmds-label {
-    color: $cmds-g-color-dark-grey;
+    color: $cmds-g-label-color;
     display: block;
-    font-size: rem($cmds-g-font-size-small);
-    font-weight: $cmds-g-font-weight-normal;
-    margin-bottom: rem($cmds-g-spacing-x-small);
+    font-size: rem($cmds-g-label-font-size);
+    font-weight: $cmds-g-label-font-weight;
+    margin-bottom: rem($cmds-g-label-spacing-below);
 }
 
 .cmds-label--hidden {

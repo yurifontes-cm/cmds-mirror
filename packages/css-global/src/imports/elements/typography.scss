@@ -6,9 +6,9 @@
    ========================================================================= */
 
 html {
-    color: $cmds-g-color-text;
+    color: $cmds-g-color-text-primary;
     font-family: $cmds-g-font-family;
-    font-size: 16px;
+    font-size: rem($cmds-g-font-size--base);
     font-weight: $cmds-g-font-weight-normal;
     line-height: $cmds-g-line-height;
 }
