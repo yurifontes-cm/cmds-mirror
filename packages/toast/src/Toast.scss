@@ -4,8 +4,32 @@
  *  Toast
  */
 
-$cmds-toast-color-success: #70a438;
 $cmds-toast-padding: rem($cmds-g-space-base);
+$cmds-toast-background-color: $cmds-g-color-white;
+$cmds-toast-border-color: $cmds-g-color-grey-300;
+$cmds-toast-border-radius: $cmds-g-border-radius-large;
+$cmds-toast-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
+$cmds-toast-max-width: 344;
+
+// status line
+$cmds-toast-status-line-border-radius: $cmds-g-border-radius-large;
+$cmds-toast-status-line-width: 11;
+
+// status colours
+$cmds-toast-status-caution-background-color: $cmds-g-color-orange-400;
+$cmds-toast-status-success-background-color: #70a438;
+$cmds-toast-status-error-background-color: $cmds-g-color-red-700;
+
+// close icon
+$cmds-toast-close-icon-color: $cmds-g-color-grey-700;
+$cmds-toast-close-icon-hover-color: $cmds-g-color-grey-500;
+$cmds-toast-close-icon-spacing: 16;
+
+// toaster
+$cmds-toaster-zindex-layer: $cmds-g-layer-notification;
+$cmds-toaster-spacing-between: $cmds-g-space-base;
+$cmds-toaster-position-offset-size: 24;
+
 
 /**
  * 1. Defensive line-height for when parent is aligned center, e.g. Journeys.
@@ -13,70 +37,78 @@ $cmds-toast-padding: rem($cmds-g-space-base);
 
 .cmds-toast {
     animation: cmds-slightfade $cmds-g-transition-slow;
-    background: $cmds-g-color-white;
-    border: 1px solid $cmds-g-color-grey-300;
-    border-radius: rem($cmds-g-border-radius-large);
-    box-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
-    max-width: rem(344);
+    background: $cmds-toast-background-color;
+    border: 1px solid $cmds-toast-border-color;
+    border-radius: rem($cmds-toast-border-radius);
+    box-shadow: $cmds-toast-shadow;
+    max-width: rem($cmds-toast-max-width);
     text-align: left; // [1]
     width: 100%;
 }
 
 .cmds-toast__inner::before {
-    border-bottom-left-radius: rem($cmds-g-border-radius-large);
-    border-top-left-radius: rem($cmds-g-border-radius-large);
+    border-bottom-left-radius: rem($cmds-toast-status-line-border-radius);
+    border-top-left-radius: rem($cmds-toast-status-line-border-radius);
     content: '';
     height: 100%;
     left: 0;
     position: absolute;
     top: 0;
-    width: rem(11);
+    width: rem($cmds-toast-status-line-width);
 }
 
 .cmds-toast--caution .cmds-toast__inner::before {
-    background-color: $cmds-g-color-orange-400;
+    background-color: $cmds-toast-status-caution-background-color;
 }
 
 .cmds-toast--success .cmds-toast__inner::before {
-    background-color: $cmds-toast-color-success;
+    background-color: $cmds-toast-status-success-background-color;
 }
 
 .cmds-toast--error .cmds-toast__inner::before {
-    background-color: $cmds-g-color-red-700;
+    background-color: $cmds-toast-status-error-background-color;
 }
 
 .cmds-toast__inner {
     padding-bottom: $cmds-toast-padding;
-    padding-left: calc($cmds-toast-padding + 11px);
+    padding-left: calc($cmds-toast-padding + 11px); // status line size
     padding-right: rem($cmds-g-space-large);
     padding-top: $cmds-toast-padding;
     position: relative;
 }
 
+
+$cmds-toast-paragraph-font-size: $cmds-g-font-size;
+
+$cmds-toast-paragraph-spacing-below: $cmds-g-spacing-small;
+
+$cmds-toast-heading-font-weight: $cmds-g-font-weight-bold;
+$cmds-toast-heading-spacing-below: $cmds-g-spacing-x-small;
+
 .cmds-toast__inner > p {
-    font-size: rem($cmds-g-font-size);
+    font-size: rem($cmds-toast-paragraph-font-size);
 }
 
 .cmds-toast__inner > p:not(:last-child) {
-    margin-bottom: rem($cmds-g-spacing-small);
+    margin-bottom: rem($cmds-toast-paragraph-spacing-below);
 }
 
 .cmds-toast__heading {
-    font-weight: $cmds-g-font-weight-bold;
-    margin-bottom: rem($cmds-g-spacing-x-small);
+    font-weight: $cmds-toast-heading-font-weight;
+    margin-bottom: rem($cmds-toast-heading-spacing-below);
 }
 
 .cmds-toast__close {
-    color: $cmds-g-color-grey-700;
+    color: $cmds-toast-close-icon-color;
     line-height: 0;
-    padding: rem(16);
+    padding: rem($cmds-toast-close-icon-spacing);
     position: absolute;
     right: 0;
     top: 0;
     transition: color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
 
     &:hover {
-        color: $cmds-g-color-grey-500;
+        color: $cmds-toast-close-icon-hover-color;
     }
 }
 
@@ -85,7 +117,7 @@ $cmds-toast-padding: rem($cmds-g-space-base);
  */
 
 .cmds-toaster > .cmds-toast + .cmds-toast {
-    margin-top: rem($cmds-g-space-base);
+    margin-top: rem($cmds-toaster-spacing-between);
 }
 
 .cmds-toaster {
@@ -94,21 +126,21 @@ $cmds-toast-padding: rem($cmds-g-space-base);
 }
 
 .cmds-toaster--bottom-left {
-    bottom: rem($cmds-g-space-base);
-    left: rem($cmds-g-space-base);
+    bottom: rem($cmds-toaster-position-offset-size);
+    left: rem($cmds-toaster-position-offset-size);
 }
 
 .cmds-toaster--bottom-right {
-    bottom: rem($cmds-g-space-base);
-    right: rem($cmds-g-space-base);
+    bottom: rem($cmds-toaster-position-offset-size);
+    right: rem($cmds-toaster-position-offset-size);
 }
 
 .cmds-toaster--top-left {
-    left: rem($cmds-g-space-base);
-    top: rem($cmds-g-space-base);
+    left: rem($cmds-toaster-position-offset-size);
+    top: rem($cmds-toaster-position-offset-size);
 }
 
 .cmds-toaster--top-right {
-    right: rem($cmds-g-space-base);
-    top: rem($cmds-g-space-base);
+    right: rem($cmds-toaster-position-offset-size);
+    top: rem($cmds-toaster-position-offset-size);
 }
