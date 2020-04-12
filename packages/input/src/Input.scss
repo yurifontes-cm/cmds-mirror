@@ -13,21 +13,59 @@ $cmds-input-padding-horizontal: $cmds-g-space-small;
 $cmds-input-box-shadow: inset 0 0 0 1px $cmds-g-color-grey-300;
 $cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
 
+$cmds-input-background-color: $cmds-g-color-white;
+$cmds-input-border-radius: $cmds-g-border-radius-small;
+
+$cmds-input-text-color: $cmds-g-color-text;
+$cmds-input-font-size: $cmds-g-font-size--small;
+$cmds-input-line-height: 1.5;
+$cmds-input-min-height: $cmds-g-input-min-height;
+
+$cmds-input-focus-shadow: inset 0 0 0 1px $cmds-g-color-blue-500,
+                    0 0 0 3px rgba($cmds-g-color-blue-500, 0.25);
+
+$cmds-input-invalid-shadow: inset 0 0 0 1px $cmds-g-color-status-error,
+                    0 0 4px 0 $cmds-g-color-red-500,
+                    0 0 2px -2px $cmds-g-color-red-500;
+
+$cmds-input-invalid-focus-shadow: inset 0 0 0 1px $cmds-g-color-status-error,
+                    0 0 4px 0 $cmds-g-color-red-500,
+                    0 0 11px -2px $cmds-g-color-red-500;
+
+// help text
+$cmds-input-description-text-color: $cmds-g-color-grey-700;
+$cmds-input-description-font-size: $cmds-g-font-size--small;
+$cmds-input-description-font-style: italic;
+$cmds-input-description-spacing-above: $cmds-g-space-tiny;
+
+$cmds-input-help-text-error-color: $cmds-g-color-form-validation-error;
+$cmds-input-help-text-error-font-style: normal;
+// input icon
+$cmds-input-icon-position-left-spacing: 40;
+$cmds-input-icon-position-right-spacing: $cmds-g-space-large;
+$cmds-input-icon-color: $cmds-g-color-grey-700;
+$cmds-input-icon-zindex-layer: $cmds-g-layer-2;
+$cmds-input-icon-position-offset: $cmds-g-space-small;
+// input connect right
+$cmds-input-connect-right-font-size: 14;
+$cmds-input-connect-right-focus-zindex-layer: $cmds-g-layer-1;
+
+
 /**
  * Styles
  */
 
 .cmds-input {
     -webkit-appearance: none;
-    background-color: $cmds-g-color-white;
+    background-color: $cmds-input-background-color;
     border: 0;
-    border-radius: rem($cmds-g-border-radius-small);
+    border-radius: rem($cmds-input-border-radius);
     box-shadow: $cmds-input-box-shadow;
     box-sizing: border-box;
-    color: $cmds-g-color-text;
+    color: $cmds-input-text-color;
     font-size: rem($cmds-g-font-size--small);
-    line-height: 1.5;
-    min-height: rem($cmds-g-input-min-height);
+    line-height: $cmds-input-line-height;
+    min-height: rem($cmds-input-min-height);
     outline: 0;
     padding: rem($cmds-input-padding-vertical)
              rem($cmds-input-padding-horizontal);
@@ -35,8 +73,7 @@ $cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
     width: 100%;
 
     &:focus {
-        box-shadow: inset 0 0 0 1px $cmds-g-color-blue-500,
-                    0 0 0 3px rgba($cmds-g-color-blue-500, 0.25);
+        box-shadow: $cmds-input-focus-shadow;
     }
 
     &:disabled {
@@ -44,35 +81,32 @@ $cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
     }
 
     &.is-invalid {
-        box-shadow: inset 0 0 0 1px $cmds-g-color-status-error,
-                    0 0 4px 0 $cmds-g-color-red-500,
-                    0 0 2px -2px $cmds-g-color-red-500;
+        box-shadow: $cmds-input-invalid-shadow;
     }
 
     &.is-invalid:focus {
-        box-shadow: inset 0 0 0 1px $cmds-g-color-status-error,
-                    0 0 4px 0 $cmds-g-color-red-500,
-                    0 0 11px -2px $cmds-g-color-red-500;
+        box-shadow: $cmds-input-invalid-focus-shadow;
     }
 }
 
+// these two are identical. hmm
 .cmds-input-description {
-    color: $cmds-g-color-grey-700;
-    font-size: rem($cmds-g-font-size--small);
-    font-style: italic;
-    margin-top: rem($cmds-g-space-tiny);
+    color: $cmds-input-description-text-color;
+    font-size: rem($cmds-input-description-font-size);
+    font-style: $cmds-input-description-font-style;
+    margin-top: rem($cmds-input-description-spacing-above);
 }
 
 .cmds-input-help-text {
-    color: $cmds-g-color-grey-700;
-    font-size: rem($cmds-g-font-size--small);
-    font-style: italic;
-    margin-top: rem($cmds-g-space-tiny);
+    color: $cmds-input-description-text-color;
+    font-size: rem($cmds-input-description-font-size);
+    font-style: $cmds-input-description-font-style;
+    margin-top: rem($cmds-input-description-spacing-above);
 }
 
 .cmds-input-help-text--error {
-    color: $cmds-g-color-form-validation-error;
-    font-style: normal;
+    color: $cmds-input-help-text-error-color;
+    font-style: $cmds-input-help-text-error-font-style;
 }
 
 /**
@@ -86,7 +120,7 @@ $cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
 }
 
 .cmds-input-icon-wrapper.cmds-input-icon-wrapper--position-left .cmds-input {
-    padding-left: rem(40);
+    padding-left: rem($cmds-input-icon-position-left-spacing);
     padding-right: rem($cmds-g-spacing);
 }
 
@@ -96,18 +130,18 @@ $cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
 }
 
 .cmds-input__icon {
-    color: $cmds-g-color-grey-700;
-    left: rem($cmds-g-space-small);
+    color: $cmds-input-icon-color;
+    left: rem($cmds-input-icon-position-offset);
     line-height: 1;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    z-index: $cmds-g-layer-2; // [1]
+    z-index: $cmds-input-icon-zindex-layer; // [1]
 }
 
 .cmds-input__icon.cmds-input-icon--position-right {
     left: auto;
-    right: rem($cmds-g-space-small);
+    right: rem($cmds-input-icon-position-offset);
 }
 
 .cmds-input__icon svg {
@@ -133,11 +167,11 @@ $cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
  */
 
 .cmds-input__connect-right > .cmds-input {
-    font-size: rem(14);
+    font-size: rem($cmds-input-connect-right-font-size);
 
     &:focus {
         position: relative;
-        z-index: $cmds-g-layer-1;
+        z-index: $cmds-input-connect-right-focus-zindex-layer;
     }
 }
 
