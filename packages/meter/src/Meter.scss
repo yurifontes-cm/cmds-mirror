@@ -5,6 +5,7 @@
  */
 
 $cmds-meter-length: 65px;
+$cmds-meter-stroke-width: 10px;
 
 .cmds-meter {
     display: inline-block;
@@ -15,7 +16,7 @@ $cmds-meter-length: 65px;
 .cmds-meter-gauge {
     stroke-dasharray: $cmds-meter-length;
     stroke-dashoffset: calc(-1 * ($cmds-meter-length / 2));
-    stroke-width: 10px;
+    stroke-width: $cmds-meter-stroke-width;
     transition: all 0.8s cubic-bezier(0.86, 0, 0.07, 1);
 }
 
