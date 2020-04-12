@@ -4,24 +4,37 @@
  *  Lozenge
  */
 
+$cmds-lozenge-border-radius: 2;
+$cmds-lozenge-font-size: $cmds-g-font-size-2x-small;
+$cmds-lozenge-font-weight: $cmds-g-font-weight-bold;
+$cmds-lozenge-line-height: 1.2;
+$cmds-lozenge-vertical-spacing: $cmds-g-spacing-2x-small;
+$cmds-lozenge-horizontal-spacing: $cmds-g-spacing-small;
+
+$cmds-lozenge-light-background-color: $cmds-g-color-grey-100;
+$cmds-lozenge-light-text-color: $cmds-g-color-grey-700;
+
+$cmds-lozenge-dark-background-color: $cmds-g-color-grey-900;
+$cmds-lozenge-dark-text-color: $cmds-g-color-white;
+
 .cmds-lozenge {
-    border-radius: 2px;
+    border-radius: rem($cmds-lozenge-border-radius);
     display: inline-block;
-    font-size: rem($cmds-g-font-size-2x-small);
-    font-weight: $cmds-g-font-weight-bold;
-    line-height: 1.2;
-    padding: rem($cmds-g-spacing-2x-small) rem($cmds-g-spacing-small);
+    font-size: rem($cmds-lozenge-font-size);
+    font-weight: $cmds-lozenge-font-weight;
+    line-height: $cmds-lozenge-line-height;
+    padding: rem($cmds-lozenge-vertical-spacing) rem($cmds-lozenge-horizontal-spacing);
     vertical-align: middle;
 }
 
 .cmds-lozenge--light {
-    background-color: $cmds-g-color-grey-100;
-    color: $cmds-g-color-grey-700;
+    background-color: $cmds-lozenge-light-background-color;
+    color: $cmds-lozenge-light-text-color;
 }
 
 .cmds-lozenge--dark {
-    background-color: $cmds-g-color-grey-900;
-    color: $cmds-g-color-white;
+    background-color: $cmds-lozenge-dark-background-color;
+    color: $cmds-lozenge-dark-text-color;
 }
 
 .cmds-lozenge--uppercase {
