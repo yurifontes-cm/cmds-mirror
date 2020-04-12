@@ -1,7 +1,65 @@
 @import '@cmds/css-internal/index.scss';
 
+$cmds-select-line-height: 1.5;
+
+$cmds-select-control-background-color: $cmds-g-color-white;
+$cmds-select-control-border-radius: $cmds-g-border-radius-small;
+$cmds-select-control-border-color: $cmds-g-color-grey-300;
+
+$cmds-select-control-text-color: $cmds-g-color-text;
+$cmds-select-control-font-size: $cmds-g-font-size-small;
+
+$cmds-select-control-min-height: $cmds-g-input-min-height;
+
+// spacing
+$cmds-select-control-spacing-bottom: $cmds-g-spacing-small;
+$cmds-select-control-spacing-left: $cmds-g-spacing;
+$cmds-select-control-spacing-right: $cmds-g-spacing-2x-large;
+$cmds-select-control-spacing-top: $cmds-g-spacing-small;
+
+// focus states
+$cmds-select-control-focus-border-color: $cmds-g-color-blue-500;
+$cmds-select-control-focus-glow-color: rgba($cmds-g-color-blue-500, 0.25);
+$cmds-select-control-focus-shadow: inset 0 0 0 1px $cmds-select-control-focus-border-color,
+                    0 0 0 3px rgba($cmds-g-color-blue-500, 0.25);
+
+$cmds-select-control-invalid-focus-border-color: $cmds-g-color-status-error;
+$cmds-select-control-invalid-focus-glow-color: $cmds-g-color-red-500;
+
+$cmds-select-control-invalid-shadow: inset 0 0 0 1px $cmds-select-control-invalid-focus-border-color,
+                    0 0 4px 0 $cmds-select-control-invalid-focus-glow-color,
+                    0 0 2px -2px $cmds-select-control-invalid-focus-glow-color;
+
+$cmds-select-control-invalid-focus-shadow: inset 0 0 0 1px $cmds-select-control-invalid-focus-border-color,
+                    0 0 4px 0 $cmds-select-control-invalid-focus-glow-color,
+                    0 0 11px -2px $cmds-select-control-invalid-focus-glow-color;
+
+
+// caret icon
+$cmds-select-caret-color: $cmds-g-color-grey-700;
+$cmds-select-caret-spacing-right: $cmds-g-spacing;
+
+// connect right
+$cmds-select-connect-right-spacing: $cmds-g-space-tiny;
+
+// input help text
+$cmds-select-input-help-text-color: $cmds-g-color-grey-700;
+$cmds-select-input-help-text-font-size: $cmds-g-font-size-small;
+$cmds-select-input-help-text-font-style: italic;
+$cmds-select-input-help-text-spacing-above: $cmds-g-spacing-x-small;
+
+$cmds-select-input-help-text-error-text-color: $cmds-g-color-form-validation-error;
+$cmds-select-input-help-text-error-font-style: normal;
+
+// envelope bridge theme
+$cmds-select-theme-envelope-bridge-label-font-size: $cmds-g-font-size;
+$cmds-select-theme-envelope-bridge-label-spacing-below: $cmds-g-space-small;
+
+$cmds-select-theme-envelope-bridge-control-font-size: $cmds-g-font-size;
+
+
 .cmds-select {
-    line-height: 1.5;
+    line-height: $cmds-select-line-height;
 }
 
 .cmds-select-inner {
@@ -20,21 +78,21 @@
 .cmds-select__control {
     appearance: none; // [1]
     background: none; // [1]
-    background-color: $cmds-g-color-white; // [2]
+    background-color: $cmds-select-control-background-color; // [2]
     border: 0; // [1]
-    border-radius: rem($cmds-g-border-radius-small);
-    box-shadow: inset 0 0 0 1px $cmds-g-color-grey-300;
+    border-radius: rem($cmds-select-control-border-radius);
+    box-shadow: inset 0 0 0 1px $cmds-select-control-border-color;
     box-sizing: border-box;
-    color: $cmds-g-color-text;
+    color: $cmds-select-control-text-color;
     cursor: pointer;
     display: block;
-    font-size: rem($cmds-g-font-size-small);
-    min-height: rem($cmds-g-input-min-height);
+    font-size: rem($cmds-select-control-font-size);
+    min-height: rem($cmds-select-control-min-height);
     outline: 0; // [1]
-    padding-bottom: rem($cmds-g-spacing-small);
-    padding-left: rem($cmds-g-spacing);
-    padding-right: rem($cmds-g-spacing-2x-large);
-    padding-top: rem($cmds-g-spacing-small);
+    padding-bottom: rem($cmds-select-control-spacing-bottom);
+    padding-left: rem($cmds-select-control-spacing-left);
+    padding-right: rem($cmds-select-control-spacing-right);
+    padding-top: rem($cmds-select-control-spacing-top);
     text-align: left;
     transition: box-shadow $cmds-g-transition-instant ease;
     width: 100%;
@@ -49,28 +107,24 @@
     }
 
     &:focus {
-        box-shadow: inset 0 0 0 1px $cmds-g-color-blue-500,
-                    0 0 0 3px rgba($cmds-g-color-blue-500, 0.25);
+        box-shadow: $cmds-select-control-focus-shadow;
     }
 
     &.is-invalid {
-        box-shadow: inset 0 0 0 1px $cmds-g-color-status-error,
-                    0 0 4px 0 $cmds-g-color-red-500,
-                    0 0 2px -2px $cmds-g-color-red-500;
+        box-shadow: $cmds-select-control-invalid-shadow;
     }
 
     &.is-invalid:focus {
-        box-shadow: inset 0 0 0 1px $cmds-g-color-status-error,
-                    0 0 4px 0 $cmds-g-color-red-500,
-                    0 0 11px -2px $cmds-g-color-red-500;
+        box-shadow: $cmds-select-control-invalid-focus-shadow;
     }
 }
 
+
 .cmds-select__icon {
-    color: $cmds-g-color-grey-700;
+    color: $cmds-select-caret-color;
     pointer-events: none;
     position: absolute;
-    right: rem($cmds-g-spacing);
+    right: rem($cmds-select-caret-spacing-right);
     top: 50%;
     transform: translateY(-50%);
 }
@@ -94,8 +148,8 @@
 
 .cmds-select__connect-right .cmds-button {
     align-self: flex-start;
-    height: rem($cmds-g-input-min-height);
-    margin-left: rem($cmds-g-space-tiny);
+    height: rem($cmds-select-control-min-height);
+    margin-left: rem($cmds-select-connect-right-spacing);
 }
 
 /**
@@ -103,30 +157,31 @@
  */
 
 .cmds-select__connect-right > .cmds-select {
-    margin-left: rem($cmds-g-space-tiny);
+    margin-left: rem($cmds-select-connect-right-spacing);
 }
 
 // TODO: Move help text to its own component
 .cmds-input-help-text {
-    color: $cmds-g-color-grey-700;
-    font-size: rem($cmds-g-font-size-small);
-    font-style: italic;
-    margin-top: rem($cmds-g-spacing-x-small);
+    color: $cmds-select-input-help-text-color;
+    font-size: rem($cmds-select-input-help-text-font-size);
+    font-style: $cmds-select-input-help-text-font-style;
+    margin-top: rem($cmds-select-input-help-text-spacing-above);
 }
 
 .cmds-input-help-text--error {
-    color: $cmds-g-color-form-validation-error;
-    font-style: normal;
+    color: $cmds-select-input-help-text-error-text-color;
+    font-style: $cmds-select-input-help-text-error-font-style;
 }
 
 /**
  * Envelope bridging theme, 16px font sizes, margin on select label to match
  */
+
 .cmds-theme-envelope-bridge .cmds-select .cmds-label {
-    font-size: rem($cmds-g-font-size);
-    margin-bottom: rem($cmds-g-space-small);
+    font-size: rem($cmds-select-theme-envelope-bridge-label-font-size);
+    margin-bottom: rem($cmds-select-theme-envelope-bridge-label-spacing-below);
 }
 
 .cmds-theme-envelope-bridge .cmds-select__control {
-    font-size: rem($cmds-g-font-size);
+    font-size: rem($cmds-select-theme-envelope-bridge-control-font-size);
 }
