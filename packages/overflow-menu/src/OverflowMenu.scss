@@ -5,6 +5,25 @@
  */
 
 $cmds-overflow-menu-icon-padding: calc(rem($cmds-g-space-tiny) - 1px);
+$cmds-overflow-menu-border-radius: 3;
+
+$cmds-overflow-menu-active-background-color: rgba($cmds-g-color-blue-600, 0.25);
+
+$cmds-overflow-menu-trigger-color: $cmds-g-color-grey-900;
+$cmds-overflow-menu-trigger-hover-focus-border-color: $cmds-g-color-grey-300;
+
+$cmds-overflow-menu-inner-zindex-layer: $cmds-g-layer-context-menu;
+
+// overflow menu box
+$cmds-overflow-menu-box-background-color: $cmds-g-color-white;
+$cmds-overflow-menu-box-border-color: $cmds-g-color-grey-300;
+$cmds-overflow-menu-box-border-radius: 6;
+$cmds-overflow-menu-box-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
+$cmds-overflow-menu-box-text-color: $cmds-g-color-grey-900;
+$cmds-overflow-menu-box-font-size: $cmds-g-font-size;
+$cmds-overflow-menu-box-min-width: 255;
+$cmds-overflow-menu-box-vertical-spacing: $cmds-g-space-tiny;
+
 
 .cmds-overflow-menu {
     display: inline-block;
@@ -13,40 +32,40 @@ $cmds-overflow-menu-icon-padding: calc(rem($cmds-g-space-tiny) - 1px);
 
 .cmds-overflow-menu__trigger {
     border: 1px solid transparent;
-    border-radius: rem(3);
-    color: $cmds-g-color-grey-900;
+    border-radius: rem($cmds-overflow-menu-border-radius);
+    color: $cmds-overflow-menu-trigger-color;
     padding: $cmds-overflow-menu-icon-padding;
 
     &.is-active,
     &.is-active:hover,
     &.is-active:focus {
-        background-color: rgba($cmds-g-color-blue-600, 0.25);
+        background-color: $cmds-overflow-menu-active-background-color;
         border-color: transparent;
     }
 }
 
 .cmds-overflow-menu__trigger:hover,
 .cmds-overflow-menu__trigger:focus {
-    border-color: $cmds-g-color-grey-300;
+    border-color: $cmds-overflow-menu-trigger-hover-focus-border-color;
     outline: 0;
 }
 
 .cmds-overflow-menu__inner {
     padding-top: rem($cmds-g-space-tiny);
     position: absolute;
-    z-index: $cmds-g-layer-context-menu;
+    z-index: $cmds-overflow-menu-inner-zindex-layer;
 }
 
 .cmds-overflow-menu__box {
     animation: $cmds-g-animation-slight-fade;
-    background-color: $cmds-g-color-white;
-    border: 1px solid $cmds-g-color-grey-300;
-    border-radius: rem(6);
-    box-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
-    color: $cmds-g-color-grey-900;
-    font-size: rem($cmds-g-font-size);
-    min-width: rem(255);
-    padding: rem($cmds-g-space-tiny) 0;
+    background-color: $cmds-overflow-menu-box-background-color;
+    border: 1px solid $cmds-overflow-menu-box-border-color;
+    border-radius: rem($cmds-overflow-menu-box-border-radius);
+    box-shadow: $cmds-overflow-menu-box-shadow;
+    color: $cmds-overflow-menu-box-text-color;
+    font-size: rem($cmds-overflow-menu-box-font-size);
+    min-width: rem($cmds-overflow-menu-box-min-width);
+    padding: rem($cmds-overflow-menu-box-vertical-spacing) 0;
 }
 
 /**
