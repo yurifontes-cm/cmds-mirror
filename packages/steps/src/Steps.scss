@@ -1,4 +1,4 @@
-@import '@cmds/css-internal/index';
+@import '@cmds/css-internal/index.scss';
 
 /**
  * Steps component.
@@ -6,19 +6,33 @@
  * 1. Prevents icons from shrinking.
  */
 
-$cmds-step-height: 28;
+$cmds-steps-step-height: 28;
+$cmds-steps-border-color: #d2d7df;
+$cmds-steps-inactive-color: $cmds-g-color-grey-700;
+$cmds-steps-step-color: #70a438;
+$cmds-steps-inner-left-spacing: 24;
+
+// title
+$cmds-steps-title-font-size: $cmds-g-font-size--large;
+$cmds-steps-title-font-weight: $cmds-g-font-weight--medium;
+$cmds-steps-title-spacing-below: $cmds-g-space-medium;
+$cmds-steps-title-inactive-color: $cmds-g-color-grey-700;
+
+// content
+$cmds-steps-content-spacing-below: $cmds-g-space-x-large;
+
 
 .cmds-steps {
     display: flex;
     position: relative;
 
     &::before {
-        border: rem(1) dashed #d2d7df;
+        border: rem(1) dashed $cmds-steps-border-color;
         content: '';
-        height: calc(100% - #{$cmds-step-height}px);
+        height: calc(100% - #{$cmds-steps-step-height}px);
         left: rem(13);
         position: absolute;
-        top: rem($cmds-step-height);
+        top: rem($cmds-steps-step-height);
     }
 
     &:last-child::before {
@@ -27,28 +41,28 @@ $cmds-step-height: 28;
 }
 
 .cmds-steps--inactive {
-    color: $cmds-g-color-grey-700;
+    color: $cmds-steps-inactive-color;
 }
 
 .cmds-steps__step {
-    color: #70a438;
+    color: $cmds-steps-step-color;
     flex-shrink: 0; // [1]
 }
 
 .cmds-steps__inner {
-    margin-left: rem($cmds-g-font-size--x-large);
+    margin-left: rem($cmds-steps-inner-left-spacing);
 }
 
 .cmds-steps__title {
-    font-size: rem($cmds-g-font-size--large);
-    font-weight: $cmds-g-font-weight--medium;
-    margin-bottom: rem($cmds-g-space-medium);
+    font-size: rem($cmds-steps-title-font-size);
+    font-weight: $cmds-steps-title-font-weight;
+    margin-bottom: rem($cmds-steps-title-spacing-below);
+}
 
-    .cmds-steps--inactive & {
-        color: $cmds-g-color-grey-700;
-    }
+.cmds-steps__title.cmds-steps--inactive {
+    color: $cmds-steps-title-inactive-color;
 }
 
 .cmds-steps__content {
-    margin-bottom: rem($cmds-g-space-x-large);
+    margin-bottom: rem($cmds-steps-content-spacing-below);
 }
