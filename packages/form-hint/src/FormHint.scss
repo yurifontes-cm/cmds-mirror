@@ -1,15 +1,24 @@
 @import '@cmds/css-internal/index.scss';
 
+$cmds-form-hint-text-color: $cmds-g-color-grey-700;
+$cmds-form-hint-font-size: $cmds-g-font-size-2x-small;
+$cmds-form-hint-font-style: italic;
+
+$cmds-form-hint-spacing-above: $cmds-g-spacing-2x-small;
+
+$cmds-form-hint-invalid-text-color: $cmds-g-color-form-validation-error;
+$cmds-form-hint-invalid-font-style: normal;
+
 .cmds-form-hint {
-    color: $cmds-g-color-grey-700;
-    font-size: rem($cmds-g-font-size-2x-small);
-    font-style: italic;
-    margin-top: rem($cmds-g-spacing-2x-small);
+    color: $cmds-form-hint-text-color;
+    font-size: rem($cmds-form-hint-font-size);
+    font-style: $cmds-form-hint-font-style;
+    margin-top: rem($cmds-form-hint-spacing-above);
 }
 
 .cmds-form-hint.is-invalid {
-    color: $cmds-g-color-form-validation-error;
-    font-style: normal;
+    color: $cmds-form-hint-invalid-text-color;
+    font-style: $cmds-form-hint-invalid-font-style;
 }
 
 .cmds-form-hint--no-block {
