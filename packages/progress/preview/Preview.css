@@ -5,3 +5,21 @@
 @import '@cmds/tooltip/dist/component.css';
 @import '@cmds/divider/dist/component.css';
 @import '@cmds/status-badge/dist/component.css';
+
+.c-progress-button {
+    display: flex;
+    justify-content: center;
+    padding: 30px 0;
+}
+
+.c-progress-button button {
+    background-color: #eee;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin: 0 20px;
+    padding: 10px 20px;
+}
+
+.c-progress-button button:active {
+    transform: translate(1px, 1px);
+}

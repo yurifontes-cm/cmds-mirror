@@ -1,29 +1,21 @@
 import React, {Component} from 'react';
 import {Progress} from '../src';
-import styled from 'styled-components';
 
-const ProgressInner = styled.div`
-    margin: 50px auto;
-    width: 50%;
-`;
+const ProgressInner = ({children}) => {
+    return (
+        <div style={{margin: '50px auto', width: '50%'}}>
+            {children}
+        </div>
+    )
+}
 
-const ProgressButton = styled.div`
-    display: flex;
-    justify-content: center;
-    padding: 30px 0;
-
-    button {
-        background-color: #eee;
-        border: 1px solid #ddd;
-        border-radius: 5px;
-        margin: 0 20px;
-        padding: 10px 20px;
-
-        &:active {
-            transform: translate(1px, 1px);
-        }
-    }
-`;
+const ProgressButton = ({children}) => {
+    return (
+        <div className="c-progress-button">
+            {children}
+        </div>
+    )
+}
 
 type State = {
     percent: number;
