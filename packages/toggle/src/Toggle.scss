@@ -4,6 +4,30 @@
  *  Toggle
  */
 
+$cmds-toggle-label-text-color: $cmds-g-color-dark-grey;
+$cmds-toggle-background-color: $cmds-g-color-grey-800;
+$cmds-toggle-border-radius: 10;
+$cmds-toggle-shadow: inset 0 1px 0 hsla(218, 10%, 49%, 0.5);
+$cmds-toggle-height: 20;
+$cmds-toggle-width: 56;
+
+$cmds-toggle-nib-background-color: $cmds-g-color-white;
+$cmds-toggle-nib-size: 16;
+$cmds-toggle-nib-inset: 2;
+
+$cmds-toggle-checked-background-color: $cmds-g-color-green-700;
+
+$cmds-toggle-text-indicator-text-color: $cmds-g-color-white;
+$cmds-toggle-text-indicator-font-size: 13;
+$cmds-toggle-text-indicator-line-height: 19.5;
+
+// focus states
+$cmds-toggle-focus-border-color: $cmds-g-color-blue-500;
+$cmds-toggle-focus-glow-color: rgba(63, 71, 80, 0.25);
+$cmds-toggle-focus-shadow: inset 0 0 0 0 transparent,
+                inset 0 0 0 1px $cmds-toggle-focus-border-color,
+                0 0 0 2px rgba($cmds-toggle-focus-glow-color, 0.25);
+
 .cmds-toggle.is-disabled .cmds-toggle__box {
     opacity: $cmds-g-opacity-disabled;
 }
@@ -22,6 +46,7 @@
  * Text-only label for the toggle.
  */
 
+// okay this is somewhat confusing that theres label and __label
 .cmds-toggle-label {
     color: $cmds-g-color-dark-grey;
 }
@@ -39,30 +64,30 @@
 }
 
 .cmds-toggle__label {
-    background-color: $cmds-g-color-grey-800;
-    border-radius: rem(10);
-    box-shadow: inset 0 1px 0 hsla(218, 10%, 49%, 0.5);
+    background-color: $cmds-toggle-background-color;
+    border-radius: rem($cmds-toggle-border-radius);
+    box-shadow: $cmds-toggle-shadow;
     display: block;
-    height: rem(20);
+    height: rem($cmds-toggle-height);
     position: relative;
     transition: background-color $cmds-g-transition-base $cmds-g-transition-ease;
-    width: rem(56);
+    width: rem($cmds-toggle-width);
 
     &::after {
         background-color: $cmds-g-color-white;
         border-radius: 50%;
         content: '';
-        height: 16px;
-        left: rem(2);
+        height: rem($cmds-toggle-nib-size);
+        left: rem($cmds-toggle-nib-inset);
         position: absolute;
-        top: rem(2);
+        top: rem($cmds-toggle-nib-inset);
         transition: transform $cmds-g-transition-fast;
-        width: 16px;
+        width: rem($cmds-toggle-nib-size);
     }
 }
 
 .cmds-toggle__checkbox:checked + .cmds-toggle__label {
-    background-color: $cmds-g-color-green-700;
+    background-color: $cmds-toggle-checked-background-color;
 }
 
 .cmds-toggle__checkbox:checked + .cmds-toggle__label::after {
@@ -70,9 +95,9 @@
 }
 
 .cmds-toggle__text {
-    color: $cmds-g-color-white;
-    font-size: rem(13);
-    line-height: rem(19.5);
+    color: $cmds-toggle-text-indicator-text-color;
+    font-size: rem($cmds-toggle-text-indicator-font-size);
+    line-height: rem($cmds-toggle-text-indicator-line-height);
     position: absolute;
     text-transform: uppercase;
     top: rem(1);
@@ -106,7 +131,5 @@
 }
 
 .cmds-toggle__checkbox:focus + .cmds-toggle__label {
-    box-shadow: inset 0 0 0 0 transparent,
-                inset 0 0 0 1px $cmds-g-color-blue-500,
-                0 0 0 2px rgba(63, 71, 80, 0.25);
+    box-shadow: $cmds-toggle-focus-shadow;
 }
