@@ -4,6 +4,23 @@
  *  Tooltip
  */
 
+$cmds-tooltip-background-color: $cmds-g-color-white;
+$cmds-tooltip-border-color: $cmds-g-color-grey-300;
+$cmds-tooltip-border-radius: 4;
+$cmds-tooltip-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
+$cmds-tooltip-text-color: $cmds-g-color-grey-900;
+$cmds-tooltip-font-size: $cmds-g-font-size-small;
+$cmds-tooltip-spacing-inside: $cmds-g-spacing;
+$cmds-tooltip-width: 268;
+$cmds-tooltip-inner-zindex-layer: 3;
+
+$cmds-tooltip-arrow-height: 14;
+$cmds-tooltip-arrow-width: 28;
+$cmds-tooltip-arrow-color: $cmds-g-color-white;
+$cmds-tooltip-arrow-border-color: $cmds-g-color-grey-300;
+$cmds-tooltip-arrow-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
+$cmds-tooltip-arrow-size: 14;
+
 .cmds-tooltip {
     display: inline-block;
     position: relative;
@@ -16,7 +33,7 @@
 .cmds-tooltip__inner {
     display: none;
     position: absolute;
-    z-index: 3;
+    z-index: $cmds-tooltip-inner-zindex-layer;
 }
 
 .cmds-tooltip__trigger:focus + .cmds-tooltip__inner {
@@ -28,48 +45,47 @@
 }
 
 .cmds-tooltip__box {
-    background-color: $cmds-g-color-white;
-    border: 1px solid $cmds-g-color-grey-300;
-    border-radius: rem(4);
-    box-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
-    color: $cmds-g-color-grey-900;
+    background-color: $cmds-tooltip-background-color;
+    border: 1px solid $cmds-tooltip-border-color;
+    border-radius: rem($cmds-tooltip-border-radius);
+    box-shadow: $cmds-tooltip-shadow;
+    color: $cmds-tooltip-text-color;
     display: block;
-    font-size: rem($cmds-g-font-size-small);
+    font-size: rem($cmds-tooltip-font-size);
     font-weight: normal;
-    padding: rem($cmds-g-spacing);
+    padding: rem($cmds-tooltip-spacing-inside);
     position: relative;
     text-align: left;
     text-transform: none;
-    width: rem(268);
+    width: rem($cmds-tooltip-width);
 }
-
 
 /**
  * Arrow for tooltip.
  */
 
 .cmds-tooltip__arrow {
-    height: rem(14);
+    height: rem($cmds-tooltip-arrow-height);
     pointer-events: none;
     position: absolute;
-    width: rem(28);
+    width: rem($cmds-tooltip-arrow-width);
 }
 
 .cmds-tooltip__arrow::before,
 .cmds-tooltip__arrow::after {
-    background-color: $cmds-g-color-white;
+    background-color: $cmds-tooltip-arrow-color;
     content: '';
     position: absolute;
 }
 
 .cmds-tooltip__arrow::before {
-    border: 1px solid $cmds-g-color-grey-300;
-    box-shadow: 0 2px 4px 0 rgba($cmds-g-color-grey-900, 0.2);
-    height: rem(14);
+    border: 1px solid $cmds-tooltip-arrow-border-color;
+    box-shadow: $cmds-tooltip-arrow-shadow;
+    height: rem($cmds-tooltip-arrow-size);
     left: 50%;
     transform: rotate(45deg) translateX(-50%);
     transform-origin: center left;
-    width: rem(14);
+    width: rem($cmds-tooltip-arrow-size);
 }
 
 .cmds-tooltip__arrow::after {
@@ -86,10 +102,10 @@
 
 .cmds-tooltip--left-middle .cmds-tooltip__arrow::after,
 .cmds-tooltip--right-middle .cmds-tooltip__arrow::after {
-    height: rem(28);
+    height: rem($cmds-tooltip-arrow-width); // inverted
     top: 50%;
     transform: translateY(-50%);
-    width: rem(14);
+    width: rem($cmds-tooltip-arrow-height); // inverted
 }
 
 
