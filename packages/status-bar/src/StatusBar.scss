@@ -4,8 +4,19 @@
  *  StatusBar
  */
 
+$cmds-status-bar-height: 4;
+$cmds-status-bar-gap-background-color: $cmds-g-color-white;
+$cmds-status-bar-gap-width: 4;
+$cmds-status-bar-gap-zindex-layer: 1;
+$cmds-status-bar-spacing-above: $cmds-g-space-tiny;
+
+$cmds-status-bar-step-unfinished-background-color: $cmds-g-color-grey-200;
+$cmds-status-bar-step-1-background-color: $cmds-g-color-red-700;
+$cmds-status-bar-step-2-background-color: $cmds-g-color-orange-400;
+$cmds-status-bar-step-3-background-color: $cmds-g-color-green-400;
+
 .cmds-status-bar {
-    height: rem(4);
+    height: rem($cmds-status-bar-height);
     margin-top: rem($cmds-g-space-tiny);
     overflow: hidden;
     position: relative;
@@ -14,14 +25,14 @@
 
     &::before,
     &::after {
-        background-color: $cmds-g-color-white;
+        background-color: $cmds-status-bar-gap-background-color;
         content: '';
         height: 100%;
         position: absolute;
         top: 0;
         transform: translate(-50%);
-        width: rem(4);
-        z-index: 1;
+        width: rem($cmds-status-bar-gap-width);
+        z-index: $cmds-status-bar-gap-zindex-layer;
     }
 
     &::before {
@@ -34,15 +45,15 @@
 }
 
 .cmds-status-bar--1 {
-    background-color: $cmds-g-color-red-700;
+    background-color: $cmds-status-bar-step-1-background-color;
 }
 
 .cmds-status-bar--2 {
-    background-color: $cmds-g-color-orange-400;
+    background-color: $cmds-status-bar-step-2-background-color;
 }
 
 .cmds-status-bar--3 {
-    background-color: $cmds-g-color-green-400;
+    background-color: $cmds-status-bar-step-3-background-color;
 }
 
 .cmds-status-bar__inner {
@@ -53,7 +64,7 @@
     width: 100%;
 
     &::after {
-        background-color: $cmds-g-color-grey-200;
+        background-color: $cmds-status-bar-step-unfinished-background-color;
         content: '';
         height: 100%;
         position: absolute;
