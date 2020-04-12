@@ -1,5 +1,12 @@
 @import '@cmds/css-internal/index.scss';
 
+$cmds-spinner-color: $cmds-g-color-grey-700;
+$cmds-spinner-full-zindex-layer: $cmds-g-layer-loader;
+$cmds-spinner-size: 24;
+$cmds-spinner-thickness: 2;
+$cmds-spinner-base-font-size: $cmds-g-font-size;
+$cmds-spinner-large-font-size: $cmds-g-font-size-4x-large;
+
 .cmds-spinner {
     line-height: 0;
     text-align: center;
@@ -15,27 +22,27 @@
     right: 0;
     top: 0;
     width: 100%;
-    z-index: $cmds-g-layer-loader;
+    z-index: $cmds-spinner-full-zindex-layer;
 }
 
 .cmds-spinner__indicator {
     animation: spin 1.1s infinite linear;
-    border-bottom: em(2) solid currentColor;
-    border-left: em(2) solid currentColor;
+    border-bottom: em($cmds-spinner-thickness) solid currentColor;
+    border-left: em($cmds-spinner-thickness) solid currentColor;
     border-radius: 50%;
-    border-right: em(2) solid transparent;
-    border-top: em(2) solid transparent;
-    color: $cmds-g-color-grey-700;
+    border-right: em($cmds-spinner-thickness) solid transparent;
+    border-top: em($cmds-spinner-thickness) solid transparent;
+    color: $cmds-spinner-color;
     display: inline-block;
-    font-size: rem($cmds-g-font-size);
-    height: em(24);
+    font-size: rem($cmds-spinner-base-font-size);
+    height: em($cmds-spinner-size);
     position: relative;
-    width: em(24);
+    width: em($cmds-spinner-size);
 }
 
 .cmds-spinner--large .cmds-spinner__indicator,
 .cmds-spinner--full .cmds-spinner__indicator {
-    font-size: em($cmds-g-font-size-4x-large);
+    font-size: em($cmds-spinner-large-font-size);
 }
 
 @keyframes spin {
