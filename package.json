@@ -51,7 +51,7 @@
     "@cmds/colorpicker": "^2.1.4",
     "@cmds/confetti": "^2.0.1",
     "@cmds/css-global": "^13.1.2",
-    "@cmds/css-internal": "^5.2.6",
+    "@cmds/css-internal": "*",
     "@cmds/date-picker": "^2.0.2",
     "@cmds/divider": "^3.1.0",
     "@cmds/drop-menu": "^1.0.3",
