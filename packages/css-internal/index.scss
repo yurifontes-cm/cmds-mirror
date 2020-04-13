@@ -188,6 +188,7 @@ $cmds-g-color-text-secondary-dark: $cmds-g-color-grey-800;
 $cmds-g-color-text-secondary-medium: $cmds-g-color-grey-700; 
 $cmds-g-color-text-secondary-light: $cmds-g-color-grey-600; 
 $cmds-g-color-text-inactive: $cmds-g-color-grey-500; 
+$cmds-g-label-color: $cmds-g-color-dark-grey; 
 $cmds-g-color-link-destructive: $cmds-g-color-red-700; 
 $cmds-g-color-link: $cmds-g-color-blue-600; 
 $cmds-g-color-text-status-badge-positive: $cmds-g-color-green-900; 
@@ -202,14 +203,20 @@ $cmds-g-color-bg-status-warning: $cmds-g-color-orange-400;
 $cmds-g-color-border-primary: $cmds-g-color-grey-300; 
 $cmds-g-color-border-primary-dark: $cmds-g-color-grey-400; 
 $cmds-g-color-border-primary-light: $cmds-g-color-grey-200; 
-$cmds-g-form-element-border-shadow: inset 0 0 0 1px $cmds-g-color-border-primary; 
+$cmds-g-form-border-shadow: inset 0 0 0 1px $cmds-g-color-border-primary; 
 $cmds-g-form-focus-border-color: $cmds-g-color-blue-500; 
 $cmds-g-form-focus-glow-color: rgba($cmds-g-color-blue-500, 0.25); 
-$cmds-g-form-element-focus-shadow: inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color; 
+$cmds-g-form-focus-shadow: inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color; 
 $cmds-g-form-invalid-focus-border-color: $cmds-g-color-status-error; 
 $cmds-g-form-invalid-glow-color: $cmds-g-color-red-500; 
-$cmds-g-form-invalid-element-shadow: inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color; 
-$cmds-g-form-invalid-focus-element-shadow: inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color 0 0 11px -2px $cmds-g-form-invalid-glow-color;
+$cmds-g-form-invalid-shadow: inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color; 
+$cmds-g-form-invalid-focus-shadow: inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color 0 0 11px -2px $cmds-g-form-invalid-glow-color; 
+$cmds-g-form-font-size: $cmds-g-font-size-small; 
+$cmds-g-form-label-font-size: $cmds-g-font-size-small; 
+$cmds-g-form-label-font-weight: $cmds-g-font-weight-normal; 
+$cmds-g-form-connect-right-spacing: $cmds-g-space-tiny; 
+$cmds-g-form-label-spacing-below: $cmds-g-spacing-x-small; 
+$cmds-g-form-min-height: 46;
 
 
 /**
