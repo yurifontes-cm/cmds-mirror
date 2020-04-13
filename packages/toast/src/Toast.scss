@@ -6,7 +6,7 @@
 
 $cmds-toast-padding: rem($cmds-g-space-base);
 $cmds-toast-background-color: $cmds-g-color-white;
-$cmds-toast-border-color: $cmds-g-color-grey-300;
+$cmds-toast-border-color: $cmds-g-color-border-primary;
 $cmds-toast-border-radius: $cmds-g-border-radius-large;
 $cmds-toast-shadow: 0 4px 8px -4px $cmds-g-color-medium-grey;
 $cmds-toast-max-width: 344;
@@ -16,9 +16,9 @@ $cmds-toast-status-line-border-radius: $cmds-g-border-radius-large;
 $cmds-toast-status-line-width: 11;
 
 // status colours
-$cmds-toast-status-caution-background-color: $cmds-g-color-orange-400;
-$cmds-toast-status-success-background-color: #70a438;
-$cmds-toast-status-error-background-color: $cmds-g-color-red-700;
+$cmds-toast-status-caution-background-color: $cmds-g-color-bg-status-warning;
+$cmds-toast-status-success-background-color: $cmds-g-legacy-color-green-600;
+$cmds-toast-status-error-background-color: $cmds-g-color-status-error;
 
 // close icon
 $cmds-toast-close-icon-color: $cmds-g-color-grey-700;
