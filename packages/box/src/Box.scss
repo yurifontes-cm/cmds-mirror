@@ -6,12 +6,12 @@
 
  // core styles
 $cmds-box-background-color: $cmds-g-color-white;
-$cmds-box-border-color: $cmds-g-color-grey-300;
+$cmds-box-border-color: $cmds-g-color-border-primary;
 $cmds-box-shadow-color: rgba(142, 154, 173, 0.1);
-$cmds-box-border-radius: 3px;
+$cmds-box-border-radius: $cmds-g-border-radius-small;
 
 // dark variant
-$cmds-box-dark-background-color: $cmds-g-color-grey-100;
+$cmds-box-dark-background-color: $cmds-g-color-bg-light;
 
 // close icon
 $cmds-box-close-icon-color: $cmds-g-color-grey-700;
@@ -22,7 +22,7 @@ $cmds-box-close-icon-horizontal-spacing: 20;
 .cmds-box {
     background-color: $cmds-box-background-color;
     border: 1px solid $cmds-box-border-color;
-    border-radius: $cmds-box-border-radius;
+    border-radius: rem($cmds-box-border-radius);
     box-shadow: 0 2px 0 0 $cmds-box-shadow-color;
     position: relative;
 }
