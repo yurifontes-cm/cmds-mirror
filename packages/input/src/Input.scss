@@ -16,48 +16,28 @@ $cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
 $cmds-input-background-color: $cmds-g-color-white;
 $cmds-input-border-radius: $cmds-g-border-radius-small;
 
-$cmds-input-text-color: $cmds-g-color-text;
-$cmds-input-font-size: $cmds-g-font-size--small;
+$cmds-input-text-color: $cmds-g-color-text-primary;
+$cmds-input-font-size: $cmds-g-font-size-small;
 $cmds-input-line-height: 1.5;
 
 $cmds-input-min-height: $cmds-g-input-min-height;
 
-$cmds-input-box-shadow: inset 0 0 0 1px $cmds-g-color-grey-300;
+$cmds-input-box-shadow: $cmds-g-form-element-border-shadow;
+$cmds-input-focus-shadow: $cmds-g-form-element-focus-shadow;
+$cmds-input-invalid-shadow: $cmds-g-form-invalid-element-shadow;
+$cmds-input-invalid-focus-shadow: $cmds-g-form-invalid-focus-element-shadow;
 
-$cmds-input-focus-border-color: $cmds-g-color-blue-500;
-$cmds-input-focus-glow-color: rgba($cmds-g-color-blue-500, 0.25);
-
-$cmds-input-focus-shadow: inset 0 0 0 1px $cmds-g-color-blue-500,
-                    0 0 0 3px $cmds-input-focus-glow-color;
-
-$cmds-input-invalid-focus-border-color: $cmds-g-color-status-error;
-$cmds-input-invalid-focus-glow-color: $cmds-g-color-red-500;
-$cmds-input-invalid-shadow: inset 0 0 0 1px $cmds-g-color-status-error,
-                    0 0 4px 0 $cmds-input-invalid-focus-glow-color,
-                    0 0 2px -2px $cmds-input-invalid-focus-glow-color;
-
-$cmds-input-invalid-focus-shadow: inset 0 0 0 1px $cmds-input-invalid-focus-border-color,
-                    0 0 4px 0 $cmds-input-invalid-focus-glow-color,
-                    0 0 11px -2px $cmds-input-invalid-focus-glow-color;
-
-// help text
-$cmds-input-description-text-color: $cmds-g-color-grey-700;
-$cmds-input-description-font-size: $cmds-g-font-size--small;
-$cmds-input-description-font-style: italic;
-$cmds-input-description-spacing-above: $cmds-g-space-tiny;
-
-$cmds-input-help-text-error-color: $cmds-g-color-form-validation-error;
-$cmds-input-help-text-error-font-style: normal;
 // input icon
 $cmds-input-icon-position-left-spacing: 40;
 $cmds-input-icon-position-right-spacing: $cmds-g-space-large;
 $cmds-input-icon-color: $cmds-g-color-grey-700;
 $cmds-input-icon-zindex-layer: $cmds-g-layer-2;
 $cmds-input-icon-position-offset: $cmds-g-space-small;
-// input connect right
-$cmds-input-connect-right-font-size: 14;
-$cmds-input-connect-right-focus-zindex-layer: $cmds-g-layer-1;
 
+// input connect right
+$cmds-input-connect-right-font-size: $cmds-g-font-size-small;
+$cmds-input-connect-right-focus-zindex-layer: $cmds-g-layer-1;
+$cmds-input-connect-right-spacing: $cmds-g-space-tiny;
 
 /**
  * Styles
@@ -71,7 +51,7 @@ $cmds-input-connect-right-focus-zindex-layer: $cmds-g-layer-1;
     box-shadow: $cmds-input-box-shadow;
     box-sizing: border-box;
     color: $cmds-input-text-color;
-    font-size: rem($cmds-g-font-size--small);
+    font-size: rem($cmds-input-font-size);
     line-height: $cmds-input-line-height;
     min-height: rem($cmds-input-min-height);
     outline: 0;
@@ -97,26 +77,6 @@ $cmds-input-connect-right-focus-zindex-layer: $cmds-g-layer-1;
     }
 }
 
-// these two are identical. hmm
-.cmds-input-description {
-    color: $cmds-input-description-text-color;
-    font-size: rem($cmds-input-description-font-size);
-    font-style: $cmds-input-description-font-style;
-    margin-top: rem($cmds-input-description-spacing-above);
-}
-
-.cmds-input-help-text {
-    color: $cmds-input-description-text-color;
-    font-size: rem($cmds-input-description-font-size);
-    font-style: $cmds-input-description-font-style;
-    margin-top: rem($cmds-input-description-spacing-above);
-}
-
-.cmds-input-help-text--error {
-    color: $cmds-input-help-text-error-color;
-    font-style: $cmds-input-help-text-error-font-style;
-}
-
 /**
  * Support for adding icon.
  * 1. Required so that the icon does not disappear when the Input is focused.
@@ -134,7 +94,7 @@ $cmds-input-connect-right-focus-zindex-layer: $cmds-g-layer-1;
 
 .cmds-input-icon-wrapper.cmds-input-icon-wrapper--position-right .cmds-input {
     padding-left: rem($cmds-g-spacing);
-    padding-right: rem($cmds-g-space-large);
+    padding-right: rem($cmds-input-icon-position-right-spacing);
 }
 
 .cmds-input__icon {
@@ -186,9 +146,9 @@ $cmds-input-connect-right-focus-zindex-layer: $cmds-g-layer-1;
 .cmds-input__connect-right > .cmds-button {
     align-self: flex-start;
     height: rem($cmds-g-input-min-height); // this could potentially be removed if it’s baked into the button
-    margin-left: rem($cmds-g-space-tiny);
+    margin-left: rem($cmds-input-connect-right-spacing);
 }
 
 .cmds-input__connect-right > .cmds-select {
-    margin-left: rem($cmds-g-space-tiny);
+    margin-left: rem($cmds-input-connect-right-spacing);
 }
