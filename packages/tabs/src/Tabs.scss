@@ -4,63 +4,85 @@
  * Tabs
  */
 
+$cmds-tabs-appearance-bright-color: $cmds-g-color-blue-500;
+$cmds-tabs-appearance-dark-color: $cmds-g-color-grey-900;
+$cmds-tabs-tab-list-border-color: $cmds-g-color-grey-400;
+$cmds-tabs-tab-spacing-right: $cmds-g-space-large;
+$cmds-tabs-tab-label-border-thickness: 5;
+$cmds-tabs-tab-label-font-size: $cmds-g-font-size;
+$cmds-tabs-tab-label-spacing-bottom: $cmds-g-space-tiny;
+
+$cmds-tabs-tab-label-focus-border-color: $cmds-g-color-blue-400;
+$cmds-tabs-tab-label-focus-glow-color-1: rgba($cmds-g-color-grey-400, 0.3);
+$cmds-tabs-tab-label-focus-glow-color-2: rgba($cmds-g-color-blue-500, 0.5);
+
+$cmds-tabs-tab-label-focus-shadow: 0 0 2px $cmds-tabs-tab-label-focus-border-color,
+                0 2px 0 $cmds-tabs-tab-label-focus-glow-color-1,
+                0 0 2px $cmds-tabs-tab-label-focus-glow-color-2;
+
+$cmds-tabs-tab-title-active-font-weight: $cmds-g-font-weight-bold;
+$cmds-tabs-tab-title-text-color: $cmds-g-color-grey-900;
+
+$cmds-tabs-panel-text-color: $cmds-g-color-grey-900;
+$cmds-tabs-panel-spacing-above: $cmds-g-space-small;
+$cmds-tabs-supplementary-text-color: $cmds-g-color-grey-900;
+
+
 .cmds-tabs {
     display: flex;
     flex-direction: column;
 }
 
 .cmds-tabs.cmds-tabs--appearance-bright {
-    color: $cmds-g-color-blue-500;
+    color: $cmds-tabs-appearance-bright-color;
 }
 
 .cmds-tabs.cmds-tabs--appearance-dark {
-    color: $cmds-g-color-grey-900;
+    color: $cmds-tabs-appearance-dark-color;
 }
 
 .cmds-tabs__tab-list {
     align-items: flex-end;
-    border-bottom: 1px solid $cmds-g-color-grey-400;
+    border-bottom: 1px solid $cmds-tabs-tab-list-border-color;
     display: flex;
 }
 
 .cmds-tabs__tab {
     cursor: pointer;
-    margin-right: rem($cmds-g-space-large);
+    margin-right: rem($cmds-tabs-tab-spacing-right);
 }
 
 .cmds-tabs__label {
-    border-bottom: 5px solid transparent;
+    border-bottom: rem($cmds-tabs-tab-label-border-thickness) solid transparent;
     display: block;
-    font-size: rem($cmds-g-font-size);
-    padding-bottom: rem($cmds-g-space-tiny);
+    font-size: rem($cmds-tabs-tab-label-font-size);
+    padding-bottom: rem($cmds-tabs-tab-label-spacing-bottom);
 }
 
 .cmds-tabs__input:focus + .cmds-tabs__label {
-    box-shadow: 0 0 2px $cmds-g-color-blue-400,
-                0 2px 0 rgba($cmds-g-color-grey-400, 0.3),
-                0 0 2px rgba($cmds-g-color-blue-500, 0.5);
+    box-shadow: $cmds-tabs-tab-label-focus-shadow;
 }
 
 .cmds-tabs__tab.is-active .cmds-tabs__label {
-    border-bottom: 5px solid currentColor;
+    border-bottom: rem($cmds-tabs-tab-label-border-thickness) solid currentColor;
 }
 
 .cmds-tabs__tab.is-active .cmds-tabs__title {
     color: currentColor;
-    font-weight: $cmds-g-font-weight-bold;
+    font-weight: $cmds-tabs-tab-title-active-font-weight;
 }
 
 .cmds-tabs__title {
-    color: $cmds-g-color-grey-900;
+    color: $cmds-tabs-tab-title-text-color;
 }
 
 .cmds-tabs__panel {
-    color: $cmds-g-color-grey-900;
-    padding-top: rem($cmds-g-space-small);
+    color: $cmds-tabs-panel-text-color;
+    padding-top: rem($cmds-tabs-panel-spacing-above);
 }
 
 .cmds-tabs__supplementary {
-    color: $cmds-g-color-grey-900;
+    color: $cmds-tabs-supplementary-text-color;
 }
 
 /**
@@ -68,10 +90,10 @@
  */
 
 .cmds-tabs__title::after {
-    color: $cmds-g-color-blue-500;
+    color: $cmds-tabs-appearance-bright-color;
     content: attr(title);
     display: block;
-    font-weight: $cmds-g-font-weight-bold;
+    font-weight: $cmds-tabs-tab-title-active-font-weight;
     height: 0;
     overflow: hidden;
     visibility: hidden;
