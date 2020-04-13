@@ -48,7 +48,7 @@
     "@cm-utils/react-preview-app": "^3.3.9",
     "@cmds/button": "^9.3.2",
     "@cmds/choice": "^2.2.0",
-    "@cmds/css-internal": "*",
+    "@cmds/css-internal": "^5.2.6",
     "@cmds/input": "^9.2.0",
     "cross-env": "^7.0.2"
   },
