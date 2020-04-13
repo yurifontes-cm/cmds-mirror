@@ -3,17 +3,17 @@
    ========================================================================= */
 
 
-$cmds-g-label-color: $cmds-g-color-dark-grey;
-$cmds-g-label-font-size: $cmds-g-font-size-small;
-$cmds-g-label-font-weight: $cmds-g-font-weight-normal;
-$cmds-g-label-spacing-below: $cmds-g-spacing-x-small;
+$cmds-label-color: $cmds-g-label-color;
+$cmds-label-font-size: $cmds-g-form-label-font-size;
+$cmds-label-font-weight: $cmds-g-form-label-font-weight;
+$cmds-label-spacing-below: $cmds-g-form-label-spacing-below;
 
 .cmds-label {
-    color: $cmds-g-label-color;
+    color: $cmds-label-color;
     display: block;
-    font-size: rem($cmds-g-label-font-size);
-    font-weight: $cmds-g-label-font-weight;
-    margin-bottom: rem($cmds-g-label-spacing-below);
+    font-size: rem($cmds-label-font-size);
+    font-weight: $cmds-label-font-weight;
+    margin-bottom: rem($cmds-label-spacing-below:);
 }
 
 .cmds-label--hidden {
