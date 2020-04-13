@@ -3,7 +3,7 @@
 // Activity gauge heading heading
 $cmds-activity-gauge-heading-text-color: $cmds-g-color-text-secondary-medium;
 $cmds-activity-gauge-heading-font-size: $cmds-g-font-size-small;
-$cmds-acitivty-gauge-heading-font-weight: $cmds-g-font-weight-normal;
+$cmds-activity-gauge-heading-font-weight: $cmds-g-font-weight-normal;
 
 $cmds-activity-gauge-inner-size: 160;
 $cmds-activity-gauge-info-size: 144;
@@ -31,7 +31,7 @@ $cmds-activity-gauge-ring-comparison-color: $cmds-g-color-blue-100;
 .cmds-activity-gauge__heading {
     color: $cmds-activity-gauge-heading-text-color;
     font-size: rem($cmds-activity-gauge-heading-font-size);
-    font-weight: $cmds-acitivty-gauge-heading-font-weight;
+    font-weight: $cmds-activity-gauge-heading-font-weight;
     margin-bottom: rem($cmds-g-spacing-large);
 }
 
