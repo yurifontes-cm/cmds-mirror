@@ -11,16 +11,24 @@ const colorMap = color.reduce((colorHash, colorItem) => {
 }, {});
 
 // wishing for typescript enums here
-const categories = {
+
+const colorCategories = {
     text: 'Text',
     background: 'Background',
     border: 'Border',
-
+    shadow: 'Shadow',
 }
 
-const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, description}) => {
+const categories = {
+    ...colorCategories,
+}
+
+
+const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, description, actualValue}) => {
 
     const colorMapValue = colorMap[value];
+
+    const actualvalue = actualValue || colorMapValue;
 
     return {
         aliasIds,
@@ -31,7 +39,7 @@ const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, 
         value,
         description,
         keywords: colorMapValue.keywords,
-        actualvalue: colorMapValue.value,
+        actualvalue,
     }
 }
 
@@ -184,6 +192,64 @@ const borders = [
         description: 'Primary border colour light',
         category: categories.border,
     }),
+
+    // shadows
+    createGlobalToken({
+        id: '$form-element-border-shadow',
+        value: 'inset 0 0 0 1px $cmds-g-color-border-primary',
+        actualvalue: 'inset 0 0 0 1px $cmds-g-color-grey-300', // not sure what to do here
+        category: categories.shadow,
+        description: 'Box shadow to create a faux-border around form elements',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-focus-border-color',
+        value: '$cmds-g-color-blue-500',
+        category: categories.shadow,
+        description: 'Focus colour used on the inner ring of the box shadow of form focus',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-focus-glow-color',
+        value: 'rgba($cmds-g-color-blue-500, 0.25)',
+        category: categories.shadow,
+        description: 'Focus colour used on the outter ring of the box shadow of form focus',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-element-focus-shadow',
+        value: 'inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color',
+        category: categories.shadow,
+        description: 'Box shadow to create a faux-border around form elements',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-invalid-focus-border-color',
+        value: '$cmds-g-color-status-error',
+        category: categories.shadow,
+        description: 'Focus colour used on the inner ring of the box shadow of invalid form focus',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-invalid-glow-color',
+        value: '$cmds-g-color-red-500',
+        category: categories.shadow,
+        description: 'Focus colour used on the outer ring of the box shadow of invalid form focus',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-invalid-element-shadow',
+        value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color',
+        category: categories.shadow,
+        description: 'Box shadow to create an invalid state around a form element',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-invalid-focus-element-shadow',
+        value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color 0 0 11px -2px $cmds-g-form-invalid-glow-color',
+        category: categories.shadow,
+        description: 'Box shadow to create an invalid state around a form element while focused',
+    }),
 ]
 
 export const globalTokens = [
@@ -193,3 +259,11 @@ export const globalTokens = [
     ...statusBackgrounds,
     ...borders,
 ];
+
+
+/**
+ *
+ *
+$cmds-input-min-height: $cmds-g-input-min-height;
+
+ */

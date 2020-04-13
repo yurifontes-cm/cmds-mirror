@@ -10,7 +10,7 @@
 
 $cmds-input-padding-vertical: $cmds-g-spacing-small;
 $cmds-input-padding-horizontal: $cmds-g-space-small;
-$cmds-input-box-shadow: inset 0 0 0 1px $cmds-g-color-grey-300;
+
 $cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
 
 $cmds-input-background-color: $cmds-g-color-white;
@@ -21,6 +21,8 @@ $cmds-input-font-size: $cmds-g-font-size--small;
 $cmds-input-line-height: 1.5;
 
 $cmds-input-min-height: $cmds-g-input-min-height;
+
+$cmds-input-box-shadow: inset 0 0 0 1px $cmds-g-color-grey-300;
 
 $cmds-input-focus-border-color: $cmds-g-color-blue-500;
 $cmds-input-focus-glow-color: rgba($cmds-g-color-blue-500, 0.25);
