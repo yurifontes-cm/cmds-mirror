@@ -1,6 +1,6 @@
 {
   "name": "@cmds/modal",
-  "version": "14.2.0",
+  "version": "14.2.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
