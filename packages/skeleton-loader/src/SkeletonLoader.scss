@@ -4,29 +4,37 @@
  * New Skeleton loader classes.
  */
 
-.cmds-skeleton-loader__row {
-    display: flex;
-}
-
-.cmds-skeleton-loader__row > * + * {
-    margin-left: rem($cmds-g-space-small);
-}
-
-.cmds-skeleton-loader__row-item::after {
-    animation: shimmer 1s forwards infinite linear;
-    background-color: $cmds-g-color-grey-200;
-    background-image: linear-gradient(
+$cmds-skeleton-loader-row-left-spacing: $cmds-g-space-small;
+$cmds-skeleton-loader-row-item-background-color: $cmds-g-color-grey-200;
+$cmds-skeleton-loader-row-item-height: 12;
+$cmds-skeleton-loader-row-item-gradient: linear-gradient(
         to right,
         $cmds-g-color-grey-100 0%,
         $cmds-g-color-grey-200 20%,
         $cmds-g-color-grey-100 40%,
         $cmds-g-color-grey-100 100%
     );
+$cmds-skeleton-loader-row-item-spacing-below: $cmds-g-space-tiny;
+
+// did not include legacy skeleton loader in variables
+
+.cmds-skeleton-loader__row {
+    display: flex;
+}
+
+.cmds-skeleton-loader__row > * + * {
+    margin-left: rem($cmds-skeleton-loader-row-left-spacing);
+}
+
+.cmds-skeleton-loader__row-item::after {
+    animation: shimmer 1s forwards infinite linear;
+    background-color: $cmds-skeleton-loader-row-item-background-color;
+    background-image: $cmds-skeleton-loader-row-item-gradient;
     background-size: 300% 100%;
     content: '';
     display: flex;
-    height: rem($cmds-g-spacing-small); // 12px – needs to be phased out
-    margin-bottom: rem($cmds-g-space-tiny);
+    height: rem($cmds-skeleton-loader-row-item-height); // 12px – needs to be phased out
+    margin-bottom: rem($cmds-skeleton-loader-row-item-spacing-below);
 }
 
 @keyframes shimmer {
@@ -49,6 +57,7 @@
  *
  * ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️ ⤵️
  */
+
 
 .cmds-skeleton-loader__section:not(:last-child) {
     border-bottom: 1px solid $cmds-g-color-grey-200;
