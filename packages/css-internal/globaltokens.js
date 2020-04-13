@@ -16,19 +16,26 @@ const colorCategories = {
     text: 'Text',
     background: 'Background',
     border: 'Border',
-    shadow: 'Shadow',
+}
+
+const colorCategoryKeys = Object.keys(colorCategories);
+
+const formCategories = {
+    formBorder: 'Form border',
+    formFocus: 'Form focus',
+    formError: 'Form error',
 }
 
 const categories = {
+    ...formCategories,
     ...colorCategories,
 }
 
+const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, description, actualValue = '', keywords = []}) => {
 
-const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, description, actualValue}) => {
+    const isCategoryColor = colorCategoryKeys.includes(category);
 
     const colorMapValue = colorMap[value];
-
-    const actualvalue = actualValue || colorMapValue;
 
     return {
         aliasIds,
@@ -38,8 +45,8 @@ const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, 
         category,
         value,
         description,
-        keywords: colorMapValue.keywords,
-        actualvalue,
+        keywords: isCategoryColor ? colorMapValue.keywords : keywords,
+        actualvalue: isCategoryColor ? colorMapValue : actualValue,
     }
 }
 
@@ -193,61 +200,73 @@ const borders = [
         category: categories.border,
     }),
 
+];
+
+const form = [
+
     // shadows
     createGlobalToken({
-        id: '$form-element-border-shadow',
+        id: '$cmds-g-form-element-border-shadow',
         value: 'inset 0 0 0 1px $cmds-g-color-border-primary',
         actualvalue: 'inset 0 0 0 1px $cmds-g-color-grey-300', // not sure what to do here
-        category: categories.shadow,
+        category: categories.form,
+        keywords: ['form'],
         description: 'Box shadow to create a faux-border around form elements',
     }),
 
     createGlobalToken({
         id: '$cmds-g-form-focus-border-color',
         value: '$cmds-g-color-blue-500',
-        category: categories.shadow,
+        category: categories.formFocus,
+        keywords: ['form focus'],
         description: 'Focus colour used on the inner ring of the box shadow of form focus',
     }),
 
     createGlobalToken({
         id: '$cmds-g-form-focus-glow-color',
         value: 'rgba($cmds-g-color-blue-500, 0.25)',
-        category: categories.shadow,
+        category: categories.formFocus,
+        keywords: ['form focus'],
         description: 'Focus colour used on the outter ring of the box shadow of form focus',
     }),
 
     createGlobalToken({
         id: '$cmds-g-form-element-focus-shadow',
         value: 'inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color',
-        category: categories.shadow,
+        category: categories.formFocus,
+        keywords: ['form focus'],
         description: 'Box shadow to create a faux-border around form elements',
     }),
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-focus-border-color',
         value: '$cmds-g-color-status-error',
-        category: categories.shadow,
+        keywords: ['form error'],
+        category: categories.formFocus,
         description: 'Focus colour used on the inner ring of the box shadow of invalid form focus',
     }),
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-glow-color',
         value: '$cmds-g-color-red-500',
-        category: categories.shadow,
+        category: categories.formError,
+        keywords: ['form error'],
         description: 'Focus colour used on the outer ring of the box shadow of invalid form focus',
     }),
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-element-shadow',
         value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color',
-        category: categories.shadow,
+        keywords: ['form error'],
+        category: categories.formError,
         description: 'Box shadow to create an invalid state around a form element',
     }),
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-focus-element-shadow',
         value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color 0 0 11px -2px $cmds-g-form-invalid-glow-color',
-        category: categories.shadow,
+        keywords: ['form error'],
+        category: categories.formError,
         description: 'Box shadow to create an invalid state around a form element while focused',
     }),
 ]
@@ -258,6 +277,7 @@ export const globalTokens = [
     ...primaryBackgrounds,
     ...statusBackgrounds,
     ...borders,
+    ...form,
 ];
 
 
