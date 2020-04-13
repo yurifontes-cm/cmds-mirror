@@ -2,7 +2,7 @@
 
 $cmds-textarea-padding-vertical: $cmds-g-spacing-small;
 $cmds-textarea-padding-horizontal: $cmds-g-spacing;
-$cmds-textarea-border-color: $cmds-g-color-grey-300;
+$cmds-textarea-border-color: $cmds-g-color-border-primary;
 $cmds-textarea-box-shadow: inset 0 0 0 1px $cmds-textarea-border-color;
 $cmds-textarea-background-color: $cmds-g-color-white;
 $cmds-textarea-border-radius: $cmds-g-border-radius-small;
@@ -10,29 +10,9 @@ $cmds-textarea-text-color: $cmds-g-color-text;
 $cmds-textarea-font-size: $cmds-g-font-size-small;
 
 // focus states
-$cmds-textarea-focus-border-color: $cmds-g-color-blue-500;
-$cmds-textarea-focus-glow-color: rgba($cmds-g-color-blue-500, 0.25);
-
-$cmds-textarea-focus-shadow: inset 0 0 0 1px $cmds-textarea-focus-border-color,
-                    0 0 0 3px $cmds-textarea-focus-glow-color;
-
-$cmds-textarea-invalid-border-color: $cmds-g-color-status-error;
-$cmds-textarea-invalid-glow-color: $cmds-g-color-red-500;
-$cmds-textarea-invalid-shadow: inset 0 0 0 1px $cmds-textarea-invalid-border-color,
-                    0 0 4px 0 $cmds-textarea-invalid-glow-color,
-                    0 0 2px -2px $cmds-textarea-invalid-glow-color;
-
-$cmds-textarea-invalid-focus-shadow: inset 0 0 0 1px $cmds-textarea-invalid-border-color,
-                    0 0 4px 0 $cmds-textarea-invalid-glow-color,
-                    0 0 11px -2px $cmds-textarea-invalid-glow-color;
-
-// description/help text to be replaced with component
-$cmds-textarea-description-text-color: $cmds-g-color-grey-700;
-$cmds-textarea-description-font-size: $cmds-g-font-size-small;
-$cmds-textarea-description-font-style: italic;
-$cmds-textarea-description-spacing-above: $cmds-g-spacing-x-small;
-$cmds-textarea-help-text-error-text-color: $cmds-g-color-form-validation-error;
-$cmds-textarea-help-text-error-font-style: normal;
+$cmds-textarea-focus-shadow: $cmds-g-form-focus-shadow;
+$cmds-textarea-invalid-shadow: $cmds-g-form-invalid-shadow;
+$cmds-textarea-invalid-focus-shadow: $cmds-g-form-invalid-focus-shadow;
 
 .cmds-textarea {
     background-color: $cmds-textarea-background-color;
@@ -61,25 +41,6 @@ $cmds-textarea-help-text-error-font-style: normal;
     &.is-invalid:focus {
         box-shadow: $cmds-textarea-invalid-focus-shadow;
     }
-}
-
-.cmds-textarea-description {
-    color: $cmds-textarea-description-text-color;
-    font-size: rem($cmds-textarea-description-font-size);
-    font-style: $cmds-textarea-description-font-style;
-    margin-top: rem($cmds-textarea-description-spacing-above);
-}
-
-.cmds-textarea-help-text {
-    color: $cmds-textarea-description-text-color;
-    font-size: rem($cmds-textarea-description-font-size);
-    font-style: $cmds-textarea-description-font-style;
-    margin-top: rem($cmds-textarea-description-spacing-above);
-}
-
-.cmds-textarea-help-text--error {
-    color: $cmds-textarea-help-text-error-text-color;
-    font-style: $cmds-textarea-help-text-error-font-style;
 }
 
 .cmds-textarea--resize-none {
