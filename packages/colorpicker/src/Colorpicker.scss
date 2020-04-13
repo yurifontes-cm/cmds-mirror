@@ -16,18 +16,18 @@ $cmds-colorpicker-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
 $cmds-colorpicker-zindex-layer: 10;
 
 // inner
-$cmds-colorpicker-inner-border-color: $cmds-g-color-grey-300;
-$cmds-colorpicker-inner-border-radius: 3;
+$cmds-colorpicker-inner-border-color: $cmds-g-color-border-primary;
+$cmds-colorpicker-inner-border-radius: $cmds-g-border-radius-small;
 $cmds-colorpicker-inner-focus-within-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-g-color-blue,
             0 0 0 2px rgba($cmds-g-color-periwinkle, 0.25);
 
 // preview text
-$cmds-colorpicker-preview-text-color: #434d5d;
+$cmds-colorpicker-preview-text-color: $cmds-g-color-text-primary;
 $cmds-colorpicker-preview-text-width: 84;
 
 // output
 $cmds-colorpicker-output-border-color: $cmds-g-color-light-grey;
-$cmds-colorpicker-output-border-radius: 3;
+$cmds-colorpicker-output-border-radius: $cmds-g-border-radius-small;
 $cmds-colorpicker-output-size: 32;
 
 .cmds-colorpicker-wrapper {
