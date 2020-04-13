@@ -4,17 +4,67 @@
  *  Modal
  */
 
-/* =Placeholders
------------------------------------------------------------------------------ */
-%cmds-modal-padding-side {
-    padding: 0 rem($cmds-g-space-large);
-}
+
+$cmds-modal-vertical-spacing: $cmds-g-space-large;
+
+ // overlay
+$cmds-modal-overlay-background-color: rgba($cmds-g-color-white, 0.6);
+$cmds-modal-overlay-zindex-layer: $cmds-g-layer-8;
+
+// modal takeover
+$cmds-modal-takeover-background-color: $cmds-g-color-white;
+
+// modal inner
+$cmds-modal-inner-background-color: $cmds-g-color-white;
+$cmds-modal-inner-border-color: $cmds-g-color-grey-300;
+$cmds-modal-inner-border-radius: 4;
+$cmds-modal-inner-bottom-margin: 50;
+$cmds-modal-inner-zindex-layer: $cmds-g-layer-9;
+$cmds-modal-inner-inside-vertical-spacing: $cmds-g-space-large;
+
+// actions
+$cmds-modal-action-between-spacing: $cmds-g-space-base;
+
+// close icon
+$cmds-modal-close-icon-color: $cmds-g-color-grey-700;
+$cmds-modal-close-icon-hover-color: $cmds-g-color-grey-500;
+$cmds-modal-close-icon-offset: 15;
+
+// header
+$cmds-modal-header-bottom-spacing: $cmds-g-space-medium;
+
+// heading
+$cmds-modal-heading-font-size: $cmds-g-font-size-2x-large;
+$cmds-modal-heading-font-weight: $cmds-g-font-weight-semi-bold;
+
+// content
+$cmds-modal-content-text-color: $cmds-g-color-grey-700;
+
+// size large
+$cmds-modal-size-large-inner-max-width: 1314;
+$cmds-modal-size-large-inner-bottom-spacing: $cmds-g-space-base;
+$cmds-modal-size-large-inner-top-offset: 50;
+
+$cmds-modal-size-large-mq-large-height-screen-inner-min-max-height: 800;
+$cmds-modal-size-large-mq-large-height-screen-inner-top-offset: 100;
+
+$cmds-modal-size-large-border-color: $cmds-g-color-grey-200;
+$cmds-modal-size-large-header-bottom-spacing: $cmds-g-space-large;
+
+$cmds-modal-size-large-content-bottom-spacing: $cmds-g-space-large;
+
+$cmds-modal-size-large-heading-content-top-spacing: $cmds-g-space-large;
+$cmds-modal-size-large-footer: $cmds-g-space-base;
+
+// structured
+$cmds-modal-structured-header-top-spacing: $cmds-g-space-large;
+$cmds-modal-structured-border-color: $cmds-g-color-grey-200;
+$cmds-modal-structured-vertical-spacing: $cmds-g-space-base;
 
 /* =Styles
 ----------------------------------------------------------------------------- */
 .cmds-modal {
-    background-color: rgba($cmds-g-color-white, 0.6);
-    // backdrop-filter: blur(2px);
+    background-color: $cmds-modal-overlay-background-color;
     bottom: 0;
     box-sizing: border-box;
     left: 0;
@@ -23,12 +73,12 @@
     position: fixed;
     right: 0;
     top: 0;
-    z-index: $cmds-g-layer-8;
+    z-index: $cmds-modal-overlay-zindex-layer;
 }
 
 .cmds-modal.cmds-modal--appearance-takeover {
     align-items: center;
-    background: $cmds-g-color-white;
+    background: $cmds-modal-takeover-background-color;
     bottom: 1px;
     display: flex;
     justify-content: center;
@@ -68,56 +118,56 @@
 .cmds-modal__inner {
     align-items: stretch;
     animation: modal-animation $cmds-g-transition-base $cmds-g-transition-ease-in-out;
-    background-color: $cmds-g-color-white;
-    border: rem(1) solid $cmds-g-color-grey-300;
-    border-radius: rem(4);
+    background-color: $cmds-modal-inner-background-color;
+    border: rem(1) solid $cmds-modal-inner-border-color;
+    border-radius: rem($cmds-modal-inner-border-radius);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     left: 50%;
-    margin-bottom: rem(50);
+    margin-bottom: rem($cmds-modal-inner-bottom-margin);
     position: relative;
     top: rem(100);
     transform: translateX(-50%);
     will-change: transform;
-    z-index: $cmds-g-layer-9;
+    z-index: $cmds-modal-inner-zindex-layer;
 }
 
 .cmds-modal__inner-padding {
-    padding: rem($cmds-g-space-large) 0;
+    padding: rem($cmds-modal-inner-inside-vertical-spacing) 0;
 }
 
 .cmds-modal__action + .cmds-modal__action {
-    margin-left: rem($cmds-g-space-base);
+    margin-left: rem($cmds-modal-action-between-spacing);
 }
 
 .cmds-modal__header {
-    @extend %cmds-modal-padding-side;
-    padding-bottom: rem($cmds-g-space-medium);
+    padding: 0 rem($cmds-modal-vertical-spacing);
+    padding-bottom: rem($cmds-modal-header-bottom-spacing);
 }
 
 .cmds-modal__close {
-    color: $cmds-g-color-grey-700;
+    color: $cmds-modal-close-icon-color;
     line-height: 0;
     position: absolute;
-    right: rem(15);
-    top: rem(15);
+    right: rem($cmds-modal-close-icon-offset);
+    top: rem($cmds-modal-close-icon-offset);
     transition: color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
 
     &:hover {
-        color: $cmds-g-color-grey-500;
+        color: $cmds-modal-close-icon-hover-color;
     }
 }
 
 .cmds-modal__heading {
-    font-size: rem($cmds-g-font-size-2x-large);
-    font-weight: $cmds-g-font-weight-semi-bold;
+    font-size: rem($cmds-modal-heading-font-size);
+    font-weight: $cmds-modal-heading-font-weight;
     margin: 0;
 }
 
 .cmds-modal__content {
-    @extend %cmds-modal-padding-side;
-    color: $cmds-g-color-grey-700;
+    padding: 0 rem($cmds-modal-vertical-spacing);
+    color: $cmds-modal-content-text-color;
 
     > p:first-child {
         margin-top: 0;
@@ -156,7 +206,7 @@
 }
 
 .cmds-modal__footer {
-    @extend %cmds-modal-padding-side;
+    padding: 0 rem($cmds-modal-vertical-spacing);
     align-items: center;
     display: flex;
     padding-top: rem($cmds-g-space-medium);
@@ -175,11 +225,13 @@
 }
 
 .cmds-modal__footer-text {
-    @extend %cmds-modal-padding-side;
+    padding: 0 rem($cmds-modal-vertical-spacing);
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-x-small);
     padding-top: rem($cmds-g-space-medium);
 }
+
+// end legacy
 
 /* =Large modal
 ----------------------------------------------------------------------------- */
@@ -191,7 +243,7 @@
      */
 
     .cmds-modal__inner {
-        max-width: rem(1314); // [1]
+        max-width: rem($cmds-modal-size-large-inner-max-width); // [1]
         width: calc(100% - 20px) !important; // to override the inline style
     }
 
@@ -201,20 +253,20 @@
         height: calc(100vh - 100px);
         margin-left: 0;
         margin-right: 0;
-        padding-bottom: rem($cmds-g-space-base); // [2]
-        top: rem(50);
+        padding-bottom: rem($cmds-modal-size-large-inner-bottom-spacing); // [2]
+        top: rem($cmds-modal-size-large-inner-top-offset);
 
         // For height
         @media screen and (min-height: 1000px) {
-            max-height: rem(800);
-            min-height: rem(800);
-            top: rem(100);
+            max-height: rem($cmds-modal-size-large-mq-large-height-screen-inner-min-max-height);
+            min-height: rem($cmds-modal-size-large-mq-large-height-screen-inner-min-max-height);
+            top: rem($cmds-modal-size-large-mq-large-height-screen-inner-top-offset);
         }
     }
 
     .cmds-modal__header {
-        border-bottom: 1px solid $cmds-g-color-grey-200;
-        padding-bottom: rem($cmds-g-space-large);
+        border-bottom: 1px solid $cmds-modal-size-large-border-color;
+        padding-bottom: rem($cmds-modal-size-large-header-bottom-spacing);
     }
 
     .cmds-modal__heading {
@@ -222,17 +274,17 @@
     }
 
     .cmds-modal__content {
-        border-bottom: 1px solid $cmds-g-color-grey-200;
+        border-bottom: 1px solid $cmds-modal-size-large-border-color;
         flex-grow: 1;
-        padding-bottom: rem($cmds-g-space-large);
+        padding-bottom: rem($cmds-modal-size-large-content-bottom-spacing);
     }
 
     .cmds-modal__header + .cmds-modal__content {
-        padding-top: rem($cmds-g-space-large);
+        padding-top: rem($cmds-modal-size-large-heading-content-top-spacing);
     }
 
     .cmds-modal__footer {
-        padding-top: rem($cmds-g-space-base);
+        padding-top: rem($cmds-modal-size-large-footer);
     }
 }
 
@@ -245,7 +297,7 @@
  */
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__header {
-    padding-top: rem($cmds-g-space-large);
+    padding-top: rem($cmds-modal-structured-header-top-spacing);
 }
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__inner-padding {
@@ -258,9 +310,9 @@
 }
 
 .cmds-modal.cmds-modal--appearance-structured .cmds-modal__footer {
-    border-top: 1px solid $cmds-g-color-grey-200;
-    padding-bottom: rem($cmds-g-space-base);
-    padding-top: rem($cmds-g-space-base);
+    border-top: 1px solid $cmds-modal-structured-border-color;
+    padding-bottom: rem($cmds-modal-structured-vertical-spacing);
+    padding-top: rem($cmds-modal-structured-vertical-spacing);
 }
 
 /* =Animation
