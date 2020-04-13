@@ -4,12 +4,12 @@ $cmds-select-line-height: 1.5;
 
 $cmds-select-control-background-color: $cmds-g-color-white;
 $cmds-select-control-border-radius: $cmds-g-border-radius-small;
-$cmds-select-control-border-color: $cmds-g-color-grey-300;
+$cmds-select-control-border-color: $cmds-g-color-border-primary;
 
 $cmds-select-control-text-color: $cmds-g-color-text;
 $cmds-select-control-font-size: $cmds-g-font-size-small;
 
-$cmds-select-control-min-height: $cmds-g-input-min-height;
+$cmds-select-control-min-height: $cmds-g-form-min-height;
 
 // spacing
 $cmds-select-control-spacing-bottom: $cmds-g-spacing-small;
@@ -18,21 +18,9 @@ $cmds-select-control-spacing-right: $cmds-g-spacing-2x-large;
 $cmds-select-control-spacing-top: $cmds-g-spacing-small;
 
 // focus states
-$cmds-select-control-focus-border-color: $cmds-g-color-blue-500;
-$cmds-select-control-focus-glow-color: rgba($cmds-g-color-blue-500, 0.25);
-$cmds-select-control-focus-shadow: inset 0 0 0 1px $cmds-select-control-focus-border-color,
-                    0 0 0 3px rgba($cmds-g-color-blue-500, 0.25);
-
-$cmds-select-control-invalid-focus-border-color: $cmds-g-color-status-error;
-$cmds-select-control-invalid-focus-glow-color: $cmds-g-color-red-500;
-
-$cmds-select-control-invalid-shadow: inset 0 0 0 1px $cmds-select-control-invalid-focus-border-color,
-                    0 0 4px 0 $cmds-select-control-invalid-focus-glow-color,
-                    0 0 2px -2px $cmds-select-control-invalid-focus-glow-color;
-
-$cmds-select-control-invalid-focus-shadow: inset 0 0 0 1px $cmds-select-control-invalid-focus-border-color,
-                    0 0 4px 0 $cmds-select-control-invalid-focus-glow-color,
-                    0 0 11px -2px $cmds-select-control-invalid-focus-glow-color;
+$cmds-select-control-focus-shadow: $cmds-g-form-focus-shadow;
+$cmds-select-control-invalid-shadow: $cmds-g-form-invalid-shadow;
+$cmds-select-control-invalid-focus-shadow: $cmds-g-form-invalid-focus-shadow;
 
 
 // caret icon
@@ -40,16 +28,7 @@ $cmds-select-caret-color: $cmds-g-color-grey-700;
 $cmds-select-caret-spacing-right: $cmds-g-spacing;
 
 // connect right
-$cmds-select-connect-right-spacing: $cmds-g-space-tiny;
-
-// input help text
-$cmds-select-input-help-text-color: $cmds-g-color-grey-700;
-$cmds-select-input-help-text-font-size: $cmds-g-font-size-small;
-$cmds-select-input-help-text-font-style: italic;
-$cmds-select-input-help-text-spacing-above: $cmds-g-spacing-x-small;
-
-$cmds-select-input-help-text-error-text-color: $cmds-g-color-form-validation-error;
-$cmds-select-input-help-text-error-font-style: normal;
+$cmds-select-connect-right-spacing: $cmds-g-form-connect-right-spacing;
 
 // envelope bridge theme
 $cmds-select-theme-envelope-bridge-label-font-size: $cmds-g-font-size;
@@ -158,19 +137,6 @@ $cmds-select-theme-envelope-bridge-control-font-size: $cmds-g-font-size;
 
 .cmds-select__connect-right > .cmds-select {
     margin-left: rem($cmds-select-connect-right-spacing);
-}
-
-// TODO: Move help text to its own component
-.cmds-input-help-text {
-    color: $cmds-select-input-help-text-color;
-    font-size: rem($cmds-select-input-help-text-font-size);
-    font-style: $cmds-select-input-help-text-font-style;
-    margin-top: rem($cmds-select-input-help-text-spacing-above);
-}
-
-.cmds-input-help-text--error {
-    color: $cmds-select-input-help-text-error-text-color;
-    font-style: $cmds-select-input-help-text-error-font-style;
 }
 
 /**
