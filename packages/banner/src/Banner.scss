@@ -4,14 +4,16 @@
 $cmds-banner-background-color: $cmds-g-color-white;
 $cmds-banner-padding-horizontal: $cmds-g-spacing-x-large;
 $cmds-banner-padding-vertical: $cmds-g-spacing-large;
-$cmds-banner-border-radius: 3px;
-$cmds-banner-border-color: $cmds-g-color-grey-300;
+$cmds-banner-border-radius: $cmds-g-border-radius-small;
+$cmds-banner-border-color: $cmds-g-color-border-primary;
+
+$cmds-banner-color-inset-width: 11;
 
 // banner appearance styles
-$cmds-banner-appearance-success-color: $cmds-g-legacy-color-green-700;
-$cmds-banner-appearance-info-color: $cmds-g-color-blue-900;
-$cmds-banner-appearance-error-color: $cmds-g-color-red-600;
-$cmds-banner-appearance-caution-color: $cmds-g-color-orange-400;
+$cmds-banner-appearance-success-color: $cmds-g-color-bg-status-success;
+$cmds-banner-appearance-info-color: $cmds-g-color-bg-status-info;
+$cmds-banner-appearance-error-color: $cmds-g-color-bg-status-error;
+$cmds-banner-appearance-caution-color: $cmds-g-color-bg-status-warning;
 
 // banner heading
 $cmds-banner-heading-font-size: $cmds-g-font-size-large;
@@ -24,25 +26,26 @@ $cmds-banner-icon-min-width: 28;
 // banner close icon
 $cmds-banner-close-icon-color: $cmds-g-color-grey-700;
 $cmds-banner-close-icon-hover-color: $cmds-g-color-grey-500;
-$cmds-banner-close-icon-spacing-vertical: 16;
+$cmds-banner-close-icon-spacing-vertical: $cmds-g-space-small;
 $cmds-banner-close-icon-spacing-horizontal: 20;
+
 
 .cmds-banner {
     background-color: $cmds-banner-background-color;
     border: 1px solid transparent;
-    border-radius: $cmds-banner-border-radius;
+    border-radius: rem($cmds-banner-border-radius);
     padding: rem($cmds-banner-padding-vertical) rem($cmds-banner-padding-horizontal);
     position: relative;
 
     &::before {
-        border-bottom-left-radius: $cmds-banner-border-radius;
-        border-top-left-radius: $cmds-banner-border-radius;
+        border-bottom-left-radius: rem($cmds-banner-border-radius);
+        border-top-left-radius: rem($cmds-banner-border-radius);
         content: '';
         height: 100%;
         left: 0;
         position: absolute;
         top: 0;
-        width: rem(11);
+        width: rem($cmds-banner-color-inset-width);
     }
 
     svg {
