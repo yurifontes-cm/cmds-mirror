@@ -4,25 +4,40 @@
  *  StatusBadge
  */
 
+$cmds-status-badge-font-size: 12;
+$cmds-status-badge-line-height: 1;
+$cmds-status-badge-font-weight: $cmds-g-font-weight-normal;
+$cmds-status-badge-border-radius: 2;
+$cmds-status-badge-spacing-inside: 4;
+$cmds-status-badge-min-width: 55;
+
+$cmds-status-badge-background-color: $cmds-g-color-grey-200;
+$cmds-status-badge-text-color: $cmds-g-color-grey-900;
+
+// negative / positive states
+$cmds-status-badge-status-positive-background-color: $cmds-g-color-green-100;
+$cmds-status-badge-status-positive-text-color: $cmds-g-color-green-900;
+$cmds-status-badge-status-negative-background-color: $cmds-g-color-red-100;
+$cmds-status-badge-status-negative-text-color: $cmds-g-color-red-900;
 
 .cmds-status-badge {
-    font-size: rem(12);
-    font-weight: $cmds-g-font-weight-normal;
-    line-height: 1;
+    font-size: rem($cmds-status-badge-font-size);
+    font-weight: $cmds-status-badge-font-weight;
+    line-height: $cmds-status-badge-line-height;
 }
 
 .cmds-status-badge__inner {
     align-items: center;
-    border-radius: 2px;
+    border-radius: rem($cmds-status-badge-border-radius);
     display: inline-flex;
     justify-content: space-between;
-    min-width: rem(55);
-    padding: rem(4);
+    min-width: rem($cmds-status-badge-min-width);
+    padding: rem($cmds-status-badge-spacing-inside);
 }
 
 .cmds-status-badge__inner {
-    background-color: $cmds-g-color-grey-200;
-    color: $cmds-g-color-grey-900;
+    background-color: $cmds-status-badge-background-color;
+    color: $cmds-status-badge-text-color;
 }
 
 .cmds-status-badge--empty .cmds-status-badge__inner {
@@ -30,11 +45,11 @@
 }
 
 .cmds-status-badge--negative .cmds-status-badge__inner {
-    background-color: $cmds-g-color-red-100;
-    color: $cmds-g-color-red-900;
+    background-color: $cmds-status-badge-status-negative-background-color;
+    color: $cmds-status-badge-status-negative-text-color;
 }
 
 .cmds-status-badge--positive .cmds-status-badge__inner {
-    background-color: $cmds-g-color-green-100;
-    color: $cmds-g-color-green-900;
+    background-color: $cmds-status-badge-status-positive-background-color;
+    color: $cmds-status-badge-status-positive-text-color;
 }
