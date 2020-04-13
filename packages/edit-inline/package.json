@@ -44,7 +44,7 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/react-click-outside": "^2.3.0",
-    "@cmds/css-internal": "*"
+    "@cmds/css-internal": "^5.2.6"
   },
   "peerDependencies": {
     "@cmds/button": "^9.3.2",
