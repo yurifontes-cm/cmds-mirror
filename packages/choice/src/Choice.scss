@@ -3,7 +3,7 @@
 
 $cmds-choice-input-size: 16; 
 $cmds-choice-label-color: $cmds-g-color-grey-900;
-$cmds-choice-label-font-size: $cmds-g-font-size-small;
+$cmds-choice-label-font-size: $cmds-g-form-label-font-size;
 
 $cmds-choice-heading-color: $cmds-g-color-grey-800;
 $cmds-choice-heading-font-size: $cmds-g-font-size;
@@ -31,8 +31,8 @@ $cmds-choice-styled-radio-size: 6;
 
 // choice panel
 $cmds-choice-panel-label-background-color: $cmds-g-color-white;
-$cmds-choice-panel-label-border-color: $cmds-g-color-grey-300;
-$cmds-choice-panel-label-border-radius: 3px;
+$cmds-choice-panel-label-border-color: $cmds-g-color-border-primary;
+$cmds-choice-panel-label-border-radius: $cmds-g-border-radius-small;
 $cmds-choice-panel-label-shadow: 0 2px 0 rgba($cmds-g-color-grey-400, 0.3);
 
 // choice panel states
@@ -298,7 +298,7 @@ $cmds-choice-envelope-bridge-radio-inner-background: $cmds-g-color-blue-400;
 .cmds-choice--panel .cmds-choice-label {
     background-color: $cmds-choice-panel-label-background-color;
     border: 1px solid $cmds-choice-panel-label-border-color;
-    border-radius: $cmds-choice-panel-label-border-radius;
+    border-radius: rem($cmds-choice-panel-label-border-radius);
     box-shadow: $cmds-choice-panel-label-shadow;
     display: block;
     padding: rem(23) rem(32);
