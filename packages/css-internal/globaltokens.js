@@ -24,6 +24,9 @@ const formCategories = {
     formBorder: 'Form border',
     formFocus: 'Form focus',
     formError: 'Form error',
+    formFont: 'Form font size',
+    formSpacing: 'Form spacing',
+    formSizing: 'Form sizing',
 }
 
 const categories = {
@@ -45,7 +48,7 @@ const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, 
         category,
         value,
         description,
-        keywords: isCategoryColor ? colorMapValue.keywords : keywords,
+        keywords: isCategoryColor ? [...colorMapValue.keywords, ...keywords] : keywords,
         actualvalue: isCategoryColor ? colorMapValue : actualValue,
     }
 }
@@ -55,6 +58,7 @@ const textTokens = [
     createGlobalToken({
         id: '$cmds-g-color-text-primary',
         value: '$cmds-g-color-grey-900',
+        keywords: ['form'],
         description: 'Default text colour used everywhere in our application',
         category: categories.text,
     }),
@@ -82,6 +86,14 @@ const textTokens = [
         id: '$cmds-g-color-text-inactive',
         value: '$cmds-g-color-grey-500',
         description: 'Inactive text colour',
+        category: categories.text,
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-label-color',
+        value: '$cmds-g-color-dark-grey',
+        description: 'Form label color',
+        keywords: ['form'],
         category: categories.text,
     }),
 
@@ -206,7 +218,7 @@ const form = [
 
     // shadows
     createGlobalToken({
-        id: '$cmds-g-form-element-border-shadow',
+        id: '$cmds-g-form-border-shadow',
         value: 'inset 0 0 0 1px $cmds-g-color-border-primary',
         actualvalue: 'inset 0 0 0 1px $cmds-g-color-grey-300', // not sure what to do here
         category: categories.form,
@@ -231,7 +243,7 @@ const form = [
     }),
 
     createGlobalToken({
-        id: '$cmds-g-form-element-focus-shadow',
+        id: '$cmds-g-form-focus-shadow',
         value: 'inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color',
         category: categories.formFocus,
         keywords: ['form focus'],
@@ -255,7 +267,7 @@ const form = [
     }),
 
     createGlobalToken({
-        id: '$cmds-g-form-invalid-element-shadow',
+        id: '$cmds-g-form-invalid-shadow',
         value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color',
         keywords: ['form error'],
         category: categories.formError,
@@ -263,13 +275,66 @@ const form = [
     }),
 
     createGlobalToken({
-        id: '$cmds-g-form-invalid-focus-element-shadow',
+        id: '$cmds-g-form-invalid-focus-shadow',
         value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color 0 0 11px -2px $cmds-g-form-invalid-glow-color',
         keywords: ['form error'],
         category: categories.formError,
         description: 'Box shadow to create an invalid state around a form element while focused',
     }),
-]
+
+    // form font
+    createGlobalToken({
+        id: '$cmds-g-form-font-size',
+        value: '$cmds-g-font-size-small',
+        keywords: ['font size', 'form'],
+        category: categories.formFont,
+        description: 'Standard font size on all form elements',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-label-font-size',
+        value: '$cmds-g-font-size-small',
+        keywords: ['font size', 'form', 'label'],
+        category: categories.formFont,
+        description: 'Font size for form label elements',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-label-font-weight',
+        value: '$cmds-g-font-weight-normal',
+        keywords: ['font size', 'form', 'label'],
+        category: categories.formFont,
+        description: 'Font size for form label elements',
+    }),
+
+    // form spacing
+    createGlobalToken({
+        id: '$cmds-g-form-connect-right-spacing',
+        value: '$cmds-g-space-tiny',
+        keywords: ['font size', 'form'],
+        category: categories.formSpacing,
+        description: 'Space between a form element and its connected element',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-label-spacing-below',
+        value: '$cmds-g-spacing-x-small',
+        keywords: ['font size', 'form', 'label'],
+        category: categories.formSpacing,
+        description: 'Space between a form element and its connected element',
+    }),
+
+    // form sizing
+    createGlobalToken({
+        id: '$cmds-g-form-min-height',
+        value: '46',
+        keywords: ['min height', 'height', 'form'],
+        category: categories.formSizing,
+        description: 'Minimum height for elements like select and input',
+    }),
+
+
+];
 
 export const globalTokens = [
     ...textTokens,
@@ -279,11 +344,3 @@ export const globalTokens = [
     ...borders,
     ...form,
 ];
-
-
-/**
- *
- *
-$cmds-input-min-height: $cmds-g-input-min-height;
-
- */
