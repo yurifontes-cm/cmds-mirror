@@ -46,7 +46,7 @@
   "peerDependencies": {
     "@cmds/status-badge": "^4.0.1",
     "@cmds/tooltip": "^4.0.2",
-    "react": "^16.12.0"
+    "react": "^16.13.1"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }

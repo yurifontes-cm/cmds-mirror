@@ -56,6 +56,6 @@
   },
   "peerDependencies": {
     "@cmds/overflow-menu": "^4.1.0",
-    "react": "^16.12.0"
+    "react": "^16.13.1"
   }
 }

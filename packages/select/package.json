@@ -46,7 +46,7 @@
   "peerDependencies": {
     "@cmds/form-hint": "^3.1.0",
     "@cmds/icon": "^8.1.2",
-    "react": "^16.12.0"
+    "react": "^16.13.1"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.9",
