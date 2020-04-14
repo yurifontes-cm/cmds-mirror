@@ -51,7 +51,7 @@ const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, 
         value,
         description,
         keywords: isCategoryColor && colorMapValue ? [...colorMapValue.keywords, ...keywords] : keywords,
-        actualvalue: isCategoryColor ? colorMapValue : actualValue,
+        actualvalue: isCategoryColor && colorMapValue ? colorMapValue.value : actualValue,
     }
 }
 
