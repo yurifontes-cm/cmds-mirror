@@ -50,11 +50,14 @@ $cmds-typeahead-invalid-glow-color: $cmds-g-color-red-500;
 $cmds-typeahead-invalid-control-shadow: 0 0 0 1px $cmds-typeahead-invalid-border-color, 
     0 0 4px 0 $cmds-typeahead-invalid-glow-color,
     0 0 2px -2px $cmds-typeahead-invalid-glow-color;
-$cmds-typeahead-invalid-control-focused-shadow: 0 0 0 1px $cmds-typeahead-invalid-border-color, 0 0 4px 0 $cmds-typeahead-invalid-glow-color,
-            0 0 11px -2px $cmds-typeahead-invalid-glow-color;
-$cmds-typeahead-select-invalid-control-shadow: 0 0 0 1px $cmds-typeahead-invalid-border-color, 0 0 4px 0 $cmds-typeahead-invalid-glow-color,
+$cmds-typeahead-invalid-control-focused-shadow: 0 0 0 1px $cmds-typeahead-invalid-border-color, 
+0 0 4px 0 $cmds-typeahead-invalid-glow-color,
+0 0 11px -2px $cmds-typeahead-invalid-glow-color;
+$cmds-typeahead-select-invalid-control-shadow: 0 0 0 1px $cmds-typeahead-invalid-border-color, 
+0 0 4px 0 $cmds-typeahead-invalid-glow-color,
         0 0 2px -2px $cmds-typeahead-invalid-glow-color;
-$cmds-typeahead-select-invalid-control-focus-shadow: 0 0 0 1px $cmds-typeahead-invalid-border-color, 0 0 4px 0 $cmds-typeahead-invalid-glow-color,
+$cmds-typeahead-select-invalid-control-focus-shadow: 0 0 0 1px $cmds-typeahead-invalid-border-color, 
+0 0 4px 0 $cmds-typeahead-invalid-glow-color,
         0 0 11px -2px $cmds-typeahead-invalid-glow-color;
 
 $cmds-typeahead-connect-right-spacing: $cmds-g-space-tiny;

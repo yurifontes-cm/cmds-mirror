@@ -166,8 +166,8 @@ $cmds-modal-structured-vertical-spacing: $cmds-g-space-base;
 }
 
 .cmds-modal__content {
-    padding: 0 rem($cmds-modal-vertical-spacing);
     color: $cmds-modal-content-text-color;
+    padding: 0 rem($cmds-modal-vertical-spacing);
 
     > p:first-child {
         margin-top: 0;
@@ -206,9 +206,9 @@ $cmds-modal-structured-vertical-spacing: $cmds-g-space-base;
 }
 
 .cmds-modal__footer {
-    padding: 0 rem($cmds-modal-vertical-spacing);
     align-items: center;
     display: flex;
+    padding: 0 rem($cmds-modal-vertical-spacing);
     padding-top: rem($cmds-g-space-medium);
     width: 100%;
 
@@ -225,9 +225,9 @@ $cmds-modal-structured-vertical-spacing: $cmds-g-space-base;
 }
 
 .cmds-modal__footer-text {
-    padding: 0 rem($cmds-modal-vertical-spacing);
     color: $cmds-g-color-grey-700;
     font-size: rem($cmds-g-font-size-x-small);
+    padding: 0 rem($cmds-modal-vertical-spacing);
     padding-top: rem($cmds-g-space-medium);
 }
 
