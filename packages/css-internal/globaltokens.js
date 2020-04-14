@@ -4,6 +4,41 @@ import {layers} from './layers';
 import {spacing} from './spacing';
 import {fontFamily, fontSize, fontWeight} from './typography';
 
+/**
+ * const valueMap = {
+  '$white': '#fff',
+}
+
+const values = Object.keys(valueMap);
+
+const testValue = `rgba($white, 0.5)`;
+
+const replacementsExample = values.map(value => {
+  return {
+    target: new RegExp('\\' + value),
+    replacement: valueMap[value],
+  }
+})
+
+
+const stringReplace = (str, replacements) => {
+    const newString = str.slice(0);
+
+    return replacements.length > 0 ?
+        replacements.reduce((acc, curr) => {
+            const targetIntercept = curr.target;
+
+            const targetReplace = curr.replacement;
+
+            return acc.replace(targetIntercept, targetReplace);
+        }, newString) :
+        newString;
+};
+
+
+console.log(stringReplace(testValue, replacementsExample));
+ */
+
 const valueMap = [color, border, layers, spacing, fontFamily, fontSize, fontWeight].flat().reduce((acc, curr) => {
     const {id, value} = curr;
 
@@ -12,6 +47,8 @@ const valueMap = [color, border, layers, spacing, fontFamily, fontSize, fontWeig
         [id]: value,
     }
 }, {});
+
+
 
 // need to interpolate any string values to create actual values
 

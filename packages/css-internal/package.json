@@ -11,6 +11,7 @@
     "lint:js": "cd ../.. && yarn run lint:js",
     "lint": "cd ../.. && yarn run lint && yarn run typecheck",
     "tokens": "node -r esm generatetokens.js",
+    "globaltokens": "node -r esm generateglobaltokens.js",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "release": "cross-env-shell ../../node_modules/.bin/release-it"
   },
