@@ -1,4 +1,19 @@
 import {color} from './color';
+import {border} from './border';
+import {layers} from './layers';
+import {spacing} from './spacing';
+import {fontFamily, fontSize, fontWeight} from './typography';
+
+const valueMap = [color, border, layers, spacing, fontFamily, fontSize, fontWeight].flat().reduce((acc, curr) => {
+    const {id, value} = curr;
+
+    return {
+        ...acc,
+        [id]: value,
+    }
+}, {});
+
+// need to interpolate any string values to create actual values
 
 const colorMap = color.reduce((colorHash, colorItem) => {
     const {id} = colorItem;
@@ -40,6 +55,8 @@ const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, 
         return colorCategories[categoryKey] !== undefined;
     });
 
+    const valueItem = valueMap[value];
+
     const colorMapValue = colorMap[value];
 
     return {
@@ -51,7 +68,7 @@ const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, 
         value,
         description,
         keywords: isCategoryColor && colorMapValue ? [...colorMapValue.keywords, ...keywords] : keywords,
-        actualvalue: isCategoryColor && colorMapValue ? colorMapValue.value : actualValue,
+        actualvalue: valueItem || actualValue,
     }
 }
 
