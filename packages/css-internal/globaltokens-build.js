@@ -356,8 +356,8 @@ const form = [
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-focus-shadow',
-        value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color 0 0 11px -2px $cmds-g-form-invalid-glow-color',
-        actualValue: `inset 0 0 0 1px ${extractTokenValue(formBase, '$cmds-g-form-invalid-focus-border-color')}, 0 0 4px 0 ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')} 0 0 11px -2px ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}`,
+        value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 11px -2px $cmds-g-form-invalid-glow-color',
+        actualValue: `inset 0 0 0 1px ${extractTokenValue(formBase, '$cmds-g-form-invalid-focus-border-color')}, 0 0 4px 0 ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}, 0 0 11px -2px ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}`,
         keywords: ['form error'],
         category: categories.formError,
         description: 'Box shadow to create an invalid state around a form element while focused',

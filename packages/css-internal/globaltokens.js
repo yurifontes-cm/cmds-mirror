@@ -475,12 +475,12 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Form error",
-		"value": "inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color 0 0 11px -2px $cmds-g-form-invalid-glow-color",
+		"value": "inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 11px -2px $cmds-g-form-invalid-glow-color",
 		"description": "Box shadow to create an invalid state around a form element while focused",
 		"keywords": [
 			"form error"
 		],
-		"actualvalue": "inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color 0 0 11px -2px $cmds-g-form-invalid-glow-color"
+		"actualvalue": "inset 0 0 0 1px #dd362a, 0 0 4px 0 #e85244, 0 0 11px -2px #e85244"
 	},
 	{
 		"aliasIds": [],
