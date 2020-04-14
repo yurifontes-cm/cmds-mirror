@@ -1,3 +1,6 @@
+#### 9.0.8 (14 Apr 2020)
+* Fix: Reduce sticky header `z-index` level so that action menu will always sit on top.
+
 #### 9.0.7 (3 Apr 2020)
 * Fix: Remove sticky header support for Edge 18 browsers and older.
 
