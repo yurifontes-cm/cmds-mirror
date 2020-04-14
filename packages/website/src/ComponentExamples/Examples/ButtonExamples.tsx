@@ -1,32 +1,13 @@
 import React, {Component, useState} from 'react';
-import {Box} from '@cmds/box';
-import {Lozenge} from '@cmds/lozenge';
 import {Button} from '@cmds/button';
-import {Choice} from '@cmds/choice';
-import {Divider} from '@cmds/divider';
-import {Spacing} from '@cmds/spacing';
-import {AddIcon, ArrowRightIcon, CloseCircleIcon} from '@cmds/icon';
-import {Codeblock} from '@cmds/codeblock';
+import {AddIcon, CloseCircleIcon} from '@cmds/icon';
 
-import {generateCodeSample, getPropsFromQueryString, setQueryFromState} from './exampleHelpers';
-
-interface ButtonExampleConfigState {
-    appearance: string;
-    buttonText: string;
-    isDisabled: boolean;
-    isIconButton: boolean;
-    isLoading: boolean;
-    size: string;
-    [stateKey: string]: boolean | string;
-}
-
-interface ButtonConfigExampleProps {
-    setExampleCode: (code: string) => void;
-}
+import {InteractiveExample} from '../Content/InteractiveExample';
+import {generateCodeSample} from './exampleHelpers';
 
 enum ButtonAttributesKeys {
     hasIcon = 'hasIcon',
-    isDisabled = 'isDisabled',
+    disabled = 'disabled',
     isIconButton = 'isIconButton',
     isLoading = 'isLoading',
 }
@@ -45,13 +26,61 @@ enum ButtonSizeKeys {
     full = 'full',
 }
 
+interface ComponentProps {
+    [key: string]: any;
+}
+
+const ButtonExamplePreview = ({componentProps}: ComponentProps) => {
+    const {
+        appearance,
+        isIconButton,
+        disabled,
+        isLoading,
+        size,
+        hasIcon
+    } = componentProps;
+
+    const buttonText = (appearance: string) => {
+        let buttonText = '';
+        switch (appearance) {
+            case 'primary':
+                buttonText = 'Send a test campaign';
+                break;
+            case 'secondary':
+                buttonText = 'Add new field';
+                break;
+            case 'danger':
+                buttonText = 'Delete this campaign';
+                break;
+            default:
+                buttonText = 'Send a test campaign';
+        }
+
+        return buttonText;
+    };
+
+    return (
+        <Button
+            id="button-example-config-preview"
+            appearance={appearance}
+            disabled={disabled}
+            isIconOnly={isIconButton}
+            isLoading={isLoading}
+            size={size}>
+            {isIconButton && <CloseCircleIcon size="32" />}
+            {hasIcon && <AddIcon size="16" />}
+            {hasIcon && 'Manage tags'}
+            {!isIconButton && !hasIcon && buttonText(appearance)}
+        </Button>
+    )
+}
+
 const codeSampleConfig = {
     componentName: `Button`,
-    // boolean based for now
     children: 'Send a test campaign',
     implicitProperties: {
         hasIcon: false,
-        isDisabled: false,
+        disabled: false,
         isIconOnly: false,
         isLoading: false,
     },
@@ -98,7 +127,7 @@ const codeSampleConfig = {
                 appearance: ['link', 'link-secondary'],
             },
         },
-        isDisabled: {
+        disabled: {
             type: 'boolean',
             disabledBy: {
                 isLoading: [true],
@@ -123,287 +152,171 @@ const codeSampleConfig = {
     },
 };
 
-class ButtonExampleConfig extends Component<ButtonConfigExampleProps, ButtonExampleConfigState> {
-    constructor(props) {
-        super(props);
-
-        this.state = {
-            appearance: 'primary',
-            buttonText: 'Send a test campaign',
-            isDisabled: false,
-            hasIcon: false,
-            isIconButton: false,
-            isLoading: false,
-            size: ButtonSizeKeys.large,
-        };
-    }
-
-    componentDidMount() {
-        const queryProps = getPropsFromQueryString();
-
-        // TODO: need validation
-        // protect against state values that shouldnt exist
-        // set query string when options are selected
-
-        this.setState(() => {
-            return {
-                ...queryProps,
-            };
-        });
-    }
-
-    componentDidUpdate(prevProps, prevState) {
-        setQueryFromState({state: this.state, filterKeys: ['buttonText']});
-    }
-
-    setAppearanceChoice = (choiceKey: string) => () => {
-        this.setState(() => {
-            return {
-                appearance: choiceKey,
-            };
-        });
-    };
-
-    setSizeChoice = (choiceKey: string) => () => {
-        this.setState(() => {
-            return {
-                size: choiceKey,
-            };
-        });
-    };
-
-    toggleChoice = (stateKey: string) => () => {
-        this.setState((currentState) => {
-            const currentValue = currentState[stateKey];
-
-            return {
-                [stateKey]: !currentValue,
-            };
-        });
-    };
-
-    render() {
-        const {setExampleCode} = this.props;
-
-        const {appearance, hasIcon, isDisabled, isIconButton, isLoading, size} = this.state;
-
-        // this is here because we need the props to match up to their configured props
-        const bridgingStateProps = {
-            appearance,
-            hasIcon,
-            isDisabled,
-            isIconOnly: isIconButton,
-            isLoading,
-            size,
-        };
-
-        const buttonIsLink =
-            this.state.appearance === ButtonAppearanceKeys.link ||
-            this.state.appearance === ButtonAppearanceKeys.linkSecondary;
-        const buttonIsSmall = this.state.size === ButtonSizeKeys.small;
-        const buttonIsFull = this.state.size === ButtonSizeKeys.full;
-
-        const buttonText = (appearance: string) => {
-            let buttonText = '';
-            switch (appearance) {
-                case 'primary':
-                    buttonText = 'Send a test campaign';
-                    break;
-                case 'secondary':
-                    buttonText = 'Add new field';
-                    break;
-                case 'danger':
-                    buttonText = 'Delete this campaign';
-                    break;
-                default:
-                    buttonText = 'Send a test campaign';
-            }
-
-            return buttonText;
-        };
-
-        // we will probably need to type this
-
-        const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
-
-        setExampleCode(codeSample);
-
-        return (
-            <div className="doc-example-config">
-                <Spacing between="large">
-                    <Box appearance="dark">
-                        <Spacing inside="base">
-                            <Spacing below="base">
-                                <h3 className="cmds-font-size--large">Component preview configuration</h3>
-                            </Spacing>
-                            <div className="cmds-grid cmds-grid--gutter-h-5x-large">
-                                <div className="cmds-grid__item cmds-grid-2">
-                                    <Spacing below="small">
-                                        <h4 className="cmds-font-size--base">Appearance</h4>
-                                    </Spacing>
-                                    <Choice
-                                        disabled={isIconButton}
-                                        checked={appearance === ButtonAppearanceKeys.primary}
-                                        type="radio"
-                                        name="interactive-button-appearance"
-                                        label="Primary"
-                                        id="primary"
-                                        onChange={this.setAppearanceChoice(ButtonAppearanceKeys.primary)}
-                                    />
-                                    <Choice
-                                        disabled={isIconButton}
-                                        checked={appearance === ButtonAppearanceKeys.secondary}
-                                        type="radio"
-                                        name="interactive-button-appearance"
-                                        label="Secondary"
-                                        id="secondary"
-                                        onChange={this.setAppearanceChoice(ButtonAppearanceKeys.secondary)}
-                                    />
-                                    <Choice
-                                        disabled={isIconButton}
-                                        checked={appearance === ButtonAppearanceKeys.danger}
-                                        type="radio"
-                                        name="interactive-button-appearance"
-                                        label="Danger"
-                                        id="danger"
-                                        onChange={this.setAppearanceChoice(ButtonAppearanceKeys.danger)}
-                                    />
-                                    <Choice
-                                        disabled={isIconButton || this.state.size !== ButtonSizeKeys.large}
-                                        checked={appearance === ButtonAppearanceKeys.link}
-                                        type="radio"
-                                        name="interactive-button-appearance"
-                                        label="Link"
-                                        id="link"
-                                        onChange={this.setAppearanceChoice(ButtonAppearanceKeys.link)}
-                                    />
-                                    <Choice
-                                        disabled={isIconButton || this.state.size !== ButtonSizeKeys.large}
-                                        checked={appearance === ButtonAppearanceKeys.linkSecondary}
-                                        type="radio"
-                                        name="interactive-button-appearance"
-                                        label="Link secondary"
-                                        id="link-secondary"
-                                        onChange={this.setAppearanceChoice(ButtonAppearanceKeys.linkSecondary)}
-                                    />
-                                </div>
-                                <div className="cmds-grid__item cmds-grid-2">
-                                    <Spacing below="small">
-                                        <h4 className="cmds-font-size--base">Size</h4>
-                                    </Spacing>
-                                    <Choice
-                                        disabled={isIconButton || buttonIsLink || hasIcon}
-                                        checked={size === ButtonSizeKeys.small}
-                                        type="radio"
-                                        name="interactive-button-size"
-                                        label="Small"
-                                        id="small"
-                                        onChange={this.setSizeChoice(ButtonSizeKeys.small)}
-                                    />
-                                    <Choice
-                                        disabled={isIconButton}
-                                        checked={size === ButtonSizeKeys.large}
-                                        type="radio"
-                                        name="interactive-button-size"
-                                        label="Large"
-                                        id="large"
-                                        onChange={this.setSizeChoice(ButtonSizeKeys.large)}
-                                    />
-                                    <Choice
-                                        disabled={isIconButton || buttonIsLink || hasIcon}
-                                        checked={size === ButtonSizeKeys.full}
-                                        type="radio"
-                                        name="interactive-button-size"
-                                        label="Full"
-                                        id="full"
-                                        onChange={this.setSizeChoice(ButtonSizeKeys.full)}
-                                    />
-                                </div>
-                                <div className="cmds-grid__item cmds-grid-2">
-                                    <Spacing below="small">
-                                        <h4 className="cmds-font-size--base">Attributes</h4>
-                                    </Spacing>
-                                    <Choice
-                                        disabled={isIconButton || this.state.isLoading || buttonIsLink}
-                                        checked={
-                                            (this.state.isDisabled || this.state.isLoading) &&
-                                            !buttonIsLink &&
-                                            !isIconButton
-                                        }
-                                        type="checkbox"
-                                        name="interactive-button-attribute"
-                                        label="Disabled"
-                                        id="disabled"
-                                        onChange={this.toggleChoice(ButtonAttributesKeys.isDisabled)}
-                                    />
-                                    <Choice
-                                        disabled={isIconButton || buttonIsLink || buttonIsSmall}
-                                        checked={
-                                            this.state.isLoading && !buttonIsLink && !buttonIsSmall && !isIconButton
-                                        }
-                                        type="checkbox"
-                                        name="interactive-button-attribute"
-                                        label="Loading"
-                                        id="loading"
-                                        onChange={this.toggleChoice(ButtonAttributesKeys.isLoading)}
-                                    />
-                                    <Choice
-                                        disabled={isIconButton || buttonIsLink || buttonIsSmall || buttonIsFull}
-                                        checked={this.state.hasIcon && !isIconButton}
-                                        type="checkbox"
-                                        name="interactive-button-attribute"
-                                        label="Has icon with text"
-                                        id="icon-text-button"
-                                        onChange={this.toggleChoice(ButtonAttributesKeys.hasIcon)}
-                                    />
-                                    <Choice
-                                        disabled={hasIcon}
-                                        checked={this.state.isIconButton}
-                                        type="checkbox"
-                                        name="interactive-button-attribute"
-                                        label="Icon button"
-                                        id="icon-button"
-                                        onChange={this.toggleChoice(ButtonAttributesKeys.isIconButton)}
-                                    />
-                                </div>
-                            </div>
-                            <Divider spacing="base" />
-                            <div className="doc-component-preview doc-component-preview--no-border">
-                                <div className="doc-component-preview__label">
-                                    <Lozenge>Preview</Lozenge>
-                                </div>
-                                <Button
-                                    id="button-example-config-preview"
-                                    appearance={!isIconButton && appearance}
-                                    isDisabled={isDisabled && !buttonIsLink && !isIconButton}
-                                    isIconOnly={isIconButton}
-                                    isLoading={isLoading && !buttonIsLink && !buttonIsSmall && !isIconButton}
-                                    size={size}>
-                                    {isIconButton && <CloseCircleIcon size="32" />}
-                                    {!isIconButton && hasIcon && <AddIcon size="16" />}
-                                    {!isIconButton && hasIcon && 'Manage tags'}
-                                    {!isIconButton && !hasIcon && buttonText(appearance)}
-                                </Button>
-                            </div>
-                        </Spacing>
-                    </Box>
-                </Spacing>
-            </div>
-        );
-    }
+interface ButtonStateProps {
+    appearance: ButtonAppearanceKeys.primary | ButtonAppearanceKeys.secondary | ButtonAppearanceKeys.link | ButtonAppearanceKeys.linkSecondary;
+    buttonText: string;
+    hasIcon: boolean;
+    disabled: boolean;
+    isIconButton: boolean;
+    isLoading: boolean;
+    size: string;
 }
 
 const ButtonExamples = () => {
-    const [exampleCode, setExampleCode] = useState('');
+    const [stateProps, onSetStateProps] = useState({});
+
+    const {appearance, hasIcon, disabled, isIconButton, isLoading, size} = stateProps as ButtonStateProps;
+
+    const bridgingStateProps = {
+        ...stateProps,
+        isIconOnly: isIconButton,
+    };
+
+    const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
+
     return (
-        <React.Fragment>
-            <Spacing below="large">
-                <ButtonExampleConfig setExampleCode={setExampleCode} />
-            </Spacing>
-            <h3 className="doc-h3">Code sample</h3>
-            <Codeblock>{exampleCode}</Codeblock>
-        </React.Fragment>
+        <InteractiveExample
+            id="ffffbutton"
+            onPropChange={(change) => onSetStateProps(change)}
+            defaultProps={{
+                appearance: ButtonAppearanceKeys.primary,
+                size: ButtonSizeKeys.large,
+                children: 'Send a test campaign',
+                isIconOnly: false,
+            }}
+            attributesData={{
+                Appearance: [
+                    {
+                        type: 'choice',
+                        propName: 'appearance',
+                        value: ButtonAppearanceKeys.primary,
+                        displayName: 'Primary',
+                        disabledByProps: {
+                            isIconButton: [true],
+                        }
+                    },
+                    {
+                        type: 'choice',
+                        propName: 'appearance',
+                        value: ButtonAppearanceKeys.secondary,
+                        displayName: 'Secondary',
+                        disabledByProps: {
+                            isIconButton: [true],
+                        }
+                    },
+                    {
+                        type: 'choice',
+                        propName: 'appearance',
+                        value: ButtonAppearanceKeys.danger,
+                        displayName: 'Danger',
+                        disabledByProps: {
+                            isIconButton: [true],
+                        }
+                    },
+                    {
+                        type: 'choice',
+                        propName: 'appearance',
+                        value: ButtonAppearanceKeys.link,
+                        displayName: 'Link',
+                        disabledByProps: {
+                            size: [ButtonSizeKeys.small, ButtonSizeKeys.full],
+                            isIconButton: [true],
+                        }
+                    },
+                    {
+                        type: 'choice',
+                        propName: 'appearance',
+                        value: ButtonAppearanceKeys.linkSecondary,
+                        displayName: 'Link secondary',
+                        disabledByProps: {
+                            size: [ButtonSizeKeys.small, ButtonSizeKeys.full],
+                            isIconButton: [true],
+                        }
+                    },
+                ],
+                Size: [
+                    {
+                        type: 'choice',
+                        propName: 'size',
+                        value: ButtonSizeKeys.small,
+                        displayName: 'Small',
+                        disabledByProps: {
+                            appearance: [ButtonAppearanceKeys.link, ButtonAppearanceKeys.linkSecondary],
+                            isIconButton: [true],
+                            hasIcon: [true],
+                        }
+                    },
+                    {
+                        type: 'choice',
+                        propName: 'size',
+                        value: ButtonSizeKeys.large,
+                        displayName: 'Large',
+                        disabledByProps: {
+                            isIconButton: [true],
+                        }
+                    },
+                    {
+                        type: 'choice',
+                        propName: 'size',
+                        value: ButtonSizeKeys.full,
+                        displayName: 'Full',
+                        disabledByProps: {
+                            appearance: [ButtonAppearanceKeys.link, ButtonAppearanceKeys.linkSecondary],
+                            isIconButton: [true],
+                            hasIcon: [true],
+                        }
+                    },
+                ],
+                Attributes: [
+                    {
+                        type: 'boolean',
+                        propName: 'disabled',
+                        value: false,
+                        displayName: 'Disabled',
+                        disabledByProps: {
+                            appearance: [ButtonAppearanceKeys.link, ButtonAppearanceKeys.linkSecondary],
+                            isLoading: [true],
+                            isIconButton: [true],
+                        }
+                    },
+                    {
+                        type: 'boolean',
+                        propName: 'isLoading',
+                        value: false,
+                        displayName: 'Loading',
+                        disabledByProps: {
+                            appearance: [ButtonAppearanceKeys.link, ButtonAppearanceKeys.linkSecondary],
+                            size: [ButtonSizeKeys.small],
+                            isIconButton: [true],
+                        }
+                    },
+                    {
+                        type: 'boolean',
+                        propName: 'hasIcon',
+                        value: false,
+                        displayName: 'Has icon with text',
+                        disabledByProps: {
+                            appearance: [ButtonAppearanceKeys.link, ButtonAppearanceKeys.linkSecondary],
+                            size: [ButtonSizeKeys.small, ButtonSizeKeys.full],
+                            isIconButton: [true],
+                        }
+                    },
+                    {
+                        type: 'boolean',
+                        propName: 'isIconButton',
+                        value: false,
+                        displayName: 'Icon button',
+                        disabledByProps: {
+                            hasIcon: [true]
+                        }
+                    },
+                ],
+            }}
+            component={(componentProps) => <ButtonExamplePreview {...componentProps} />}
+            code={codeSample}
+        />
     );
-};
+}
+
 
 export {ButtonExamples};
