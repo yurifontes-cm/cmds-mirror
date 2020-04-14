@@ -393,7 +393,7 @@ const globalTokens = [
 		"keywords": [
 			"form focus"
 		],
-		"actualvalue": "rgba(#eef5ff0, 0.25)"
+		"actualvalue": "rgba($cmds-g-color-blue-500, 0.25)"
 	},
 	{
 		"aliasIds": [],
@@ -401,12 +401,17 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Form focus",
-		"value": "$cmds-g-color-status-error",
+		"value": "$cmds-g-color-red-700",
 		"description": "Focus colour used on the inner ring of the box shadow of invalid form focus",
 		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"red",
+			"reds",
 			"form error"
 		],
-		"actualvalue": "$cmds-g-color-status-error"
+		"actualvalue": "#dd362a"
 	},
 	{
 		"aliasIds": [],
@@ -449,7 +454,7 @@ const globalTokens = [
 		"keywords": [
 			"form focus"
 		],
-		"actualvalue": "inset 0 0 0 1px #eef5ff0, 0 0 0 3px rgba(#509cf6, 0.25)"
+		"actualvalue": "inset 0 0 0 1px $cmds-g-color-blue-500, 0 0 0 3px rgba($cmds-g-color-blue-500, 0.25)"
 	},
 	{
 		"aliasIds": [],

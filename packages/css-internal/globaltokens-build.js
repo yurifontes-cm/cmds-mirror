@@ -5,7 +5,16 @@ import {spacing} from './spacing';
 import {fontFamily, fontSize, fontWeight} from './typography';
 import {stringReplace} from '@cm-utils/string-replace';
 
-const valueMap = [color, border, layers, spacing, fontFamily, fontSize, fontWeight].flat().reduce((acc, curr) => {
+
+const valueMap = [
+    color,
+    border,
+    layers,
+    spacing,
+    fontFamily,
+    fontSize,
+    fontWeight,
+].flat().reduce((acc, curr) => {
     const {id, value} = curr;
 
     return {
@@ -16,14 +25,16 @@ const valueMap = [color, border, layers, spacing, fontFamily, fontSize, fontWeig
 
 const values = Object.keys(valueMap);
 
-const replacements = values.map(value => {
+const replacements = values.sort((a, b) => {
+    return b.localeCompare(a);
+}).map(value => {
+    console.log('value', value);
     return {
-        target: new RegExp('\\' + value),
+        target: new RegExp(`\\${value}$`),
         replacement: valueMap[value],
     }
 });
 
-console.log('replacements', replacements);
 
 
 
@@ -63,7 +74,7 @@ const categories = {
     ...colorCategories,
 }
 
-const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, description, keywords = []}) => {
+const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, description, keywords = [], actualValue}) => {
 
     const isCategoryColor = colorCategoryKeys.some(categoryKey => {
         return colorCategories[categoryKey] !== undefined;
@@ -82,7 +93,7 @@ const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, 
         value,
         description,
         keywords: isCategoryColor && colorMapValue ? [...colorMapValue.keywords, ...keywords] : keywords,
-        actualvalue: valueItem,
+        actualvalue: actualValue || valueItem,
     }
 }
 
@@ -277,7 +288,7 @@ const formBase = [
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-focus-border-color',
-        value: '$cmds-g-color-status-error',
+        value: '$cmds-g-color-red-700',
         keywords: ['form error'],
         category: categories.formFocus,
         description: 'Focus colour used on the inner ring of the box shadow of invalid form focus',
