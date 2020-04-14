@@ -394,6 +394,7 @@ const IconExamples = () => {
 
     const codeSampleConfig = {
         componentName: iconName,
+        children: ``,
         wrapper: `import {` + iconName + `} from '@cmds/icon';
 
 const IconExample = () => { // your app or wrapper component`,
