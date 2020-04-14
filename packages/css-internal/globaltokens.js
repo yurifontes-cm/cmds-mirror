@@ -393,7 +393,7 @@ const globalTokens = [
 		"keywords": [
 			"form focus"
 		],
-		"actualvalue": "rgba($cmds-g-color-blue-500, 0.25)"
+		"actualvalue": "rgba(#509cf6, 0.25)"
 	},
 	{
 		"aliasIds": [],
@@ -436,7 +436,7 @@ const globalTokens = [
 		"id": "$cmds-g-form-border-shadow",
 		"hidden": false,
 		"type": "global-token",
-		"value": "inset 0 0 0 1px $cmds-g-color-grey-300",
+		"value": "inset 0 0 0 1px $cmds-g-color-border-primary",
 		"description": "Box shadow to create a faux-border around form elements",
 		"keywords": [
 			"form"
@@ -449,12 +449,12 @@ const globalTokens = [
 		"hidden": false,
 		"type": "global-token",
 		"category": "Form focus",
-		"value": "inset 0 0 0 1px $cmds-g-color-blue-500, 0 0 0 3px rgba($cmds-g-color-blue-500, 0.25)",
+		"value": "inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color",
 		"description": "Box shadow to create a faux-border around form elements",
 		"keywords": [
 			"form focus"
 		],
-		"actualvalue": "inset 0 0 0 1px $cmds-g-color-blue-500, 0 0 0 3px rgba($cmds-g-color-blue-500, 0.25)"
+		"actualvalue": "inset 0 0 0 1px #509cf6, 0 0 0 3px rgba(#509cf6, 0.25)"
 	},
 	{
 		"aliasIds": [],
@@ -467,7 +467,7 @@ const globalTokens = [
 		"keywords": [
 			"form error"
 		],
-		"actualvalue": "inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color"
+		"actualvalue": "inset 0 0 0 1px #dd362a, 0 0 4px 0 #e85244, 0 0 2px -2px #e85244"
 	},
 	{
 		"aliasIds": [],

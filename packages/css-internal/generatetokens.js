@@ -9,7 +9,7 @@ import {opacity} from './opacity';
 import {base} from './base';
 import {form} from './form';
 import {grid} from './grid';
-import {globalTokens} from './globaltokens';
+import {globalTokens} from './globaltokens-build';
 
 const allTokens = [
     spacing,
