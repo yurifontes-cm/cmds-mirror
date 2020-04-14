@@ -36,7 +36,9 @@ const categories = {
 
 const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, description, actualValue = '', keywords = []}) => {
 
-    const isCategoryColor = colorCategoryKeys.includes(category);
+    const isCategoryColor = colorCategoryKeys.some(categoryKey => {
+        return colorCategories[categoryKey] !== undefined;
+    });
 
     const colorMapValue = colorMap[value];
 
