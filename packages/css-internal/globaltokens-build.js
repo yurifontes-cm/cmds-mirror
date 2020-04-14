@@ -3,41 +3,7 @@ import {border} from './border';
 import {layers} from './layers';
 import {spacing} from './spacing';
 import {fontFamily, fontSize, fontWeight} from './typography';
-
-/**
- * const valueMap = {
-  '$white': '#fff',
-}
-
-const values = Object.keys(valueMap);
-
-const testValue = `rgba($white, 0.5)`;
-
-const replacementsExample = values.map(value => {
-  return {
-    target: new RegExp('\\' + value),
-    replacement: valueMap[value],
-  }
-})
-
-
-const stringReplace = (str, replacements) => {
-    const newString = str.slice(0);
-
-    return replacements.length > 0 ?
-        replacements.reduce((acc, curr) => {
-            const targetIntercept = curr.target;
-
-            const targetReplace = curr.replacement;
-
-            return acc.replace(targetIntercept, targetReplace);
-        }, newString) :
-        newString;
-};
-
-
-console.log(stringReplace(testValue, replacementsExample));
- */
+import {stringReplace} from '@cm-utils/string-replace';
 
 const valueMap = [color, border, layers, spacing, fontFamily, fontSize, fontWeight].flat().reduce((acc, curr) => {
     const {id, value} = curr;
@@ -47,6 +13,17 @@ const valueMap = [color, border, layers, spacing, fontFamily, fontSize, fontWeig
         [id]: value,
     }
 }, {});
+
+const values = Object.keys(valueMap);
+
+const replacements = values.map(value => {
+    return {
+        target: new RegExp('\\' + value),
+        replacement: valueMap[value],
+    }
+});
+
+console.log('replacements', replacements);
 
 
 
@@ -86,13 +63,13 @@ const categories = {
     ...colorCategories,
 }
 
-const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, description, actualValue = '', keywords = []}) => {
+const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, description, keywords = []}) => {
 
     const isCategoryColor = colorCategoryKeys.some(categoryKey => {
         return colorCategories[categoryKey] !== undefined;
     });
 
-    const valueItem = valueMap[value];
+    const valueItem = valueMap[value] || stringReplace(value, replacements);
 
     const colorMapValue = colorMap[value];
 
@@ -105,8 +82,17 @@ const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, 
         value,
         description,
         keywords: isCategoryColor && colorMapValue ? [...colorMapValue.keywords, ...keywords] : keywords,
-        actualvalue: valueItem || actualValue,
+        actualvalue: valueItem,
     }
+}
+
+const extractTokenValue = (tokenSet, tokenId) => {
+
+    const tokenMatch = tokenSet.find(tokenObject => {
+        return tokenObject.id === tokenId;
+    });
+
+    return tokenMatch.value;
 }
 
 const textTokens = [
@@ -270,17 +256,7 @@ const borders = [
 
 ];
 
-const form = [
-
-    // shadows
-    createGlobalToken({
-        id: '$cmds-g-form-border-shadow',
-        value: 'inset 0 0 0 1px $cmds-g-color-border-primary',
-        actualvalue: 'inset 0 0 0 1px $cmds-g-color-grey-300', // not sure what to do here
-        category: categories.form,
-        keywords: ['form'],
-        description: 'Box shadow to create a faux-border around form elements',
-    }),
+const formBase = [
 
     createGlobalToken({
         id: '$cmds-g-form-focus-border-color',
@@ -298,13 +274,6 @@ const form = [
         description: 'Focus colour used on the outter ring of the box shadow of form focus',
     }),
 
-    createGlobalToken({
-        id: '$cmds-g-form-focus-shadow',
-        value: 'inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color',
-        category: categories.formFocus,
-        keywords: ['form focus'],
-        description: 'Box shadow to create a faux-border around form elements',
-    }),
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-focus-border-color',
@@ -320,6 +289,26 @@ const form = [
         category: categories.formError,
         keywords: ['form error'],
         description: 'Focus colour used on the outer ring of the box shadow of invalid form focus',
+    }),
+]
+
+const form = [
+
+    // shadows
+    createGlobalToken({
+        id: '$cmds-g-form-border-shadow',
+        value: `inset 0 0 0 1px ${extractTokenValue(borders, '$cmds-g-color-border-primary')}`,
+        category: categories.form,
+        keywords: ['form'],
+        description: 'Box shadow to create a faux-border around form elements',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-form-focus-shadow',
+        value: `inset 0 0 0 1px ${extractTokenValue(formBase, '$cmds-g-form-focus-border-color')}, 0 0 0 3px ${extractTokenValue(formBase, '$cmds-g-form-focus-glow-color')}`,
+        category: categories.formFocus,
+        keywords: ['form focus'],
+        description: 'Box shadow to create a faux-border around form elements',
     }),
 
     createGlobalToken({
@@ -398,5 +387,6 @@ export const globalTokens = [
     ...primaryBackgrounds,
     ...statusBackgrounds,
     ...borders,
+    ...formBase,
     ...form,
 ];

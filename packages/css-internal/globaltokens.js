@@ -366,18 +366,6 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
-		"id": "$cmds-g-form-border-shadow",
-		"hidden": false,
-		"type": "global-token",
-		"value": "inset 0 0 0 1px $cmds-g-color-border-primary",
-		"description": "Box shadow to create a faux-border around form elements",
-		"keywords": [
-			"form"
-		],
-		"actualvalue": ""
-	},
-	{
-		"aliasIds": [],
 		"id": "$cmds-g-form-focus-border-color",
 		"hidden": false,
 		"type": "global-token",
@@ -405,20 +393,7 @@ const globalTokens = [
 		"keywords": [
 			"form focus"
 		],
-		"actualvalue": ""
-	},
-	{
-		"aliasIds": [],
-		"id": "$cmds-g-form-focus-shadow",
-		"hidden": false,
-		"type": "global-token",
-		"category": "Form focus",
-		"value": "inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color",
-		"description": "Box shadow to create a faux-border around form elements",
-		"keywords": [
-			"form focus"
-		],
-		"actualvalue": ""
+		"actualvalue": "rgba(#eef5ff0, 0.25)"
 	},
 	{
 		"aliasIds": [],
@@ -431,7 +406,7 @@ const globalTokens = [
 		"keywords": [
 			"form error"
 		],
-		"actualvalue": ""
+		"actualvalue": "$cmds-g-color-status-error"
 	},
 	{
 		"aliasIds": [],
@@ -453,6 +428,31 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
+		"id": "$cmds-g-form-border-shadow",
+		"hidden": false,
+		"type": "global-token",
+		"value": "inset 0 0 0 1px $cmds-g-color-grey-300",
+		"description": "Box shadow to create a faux-border around form elements",
+		"keywords": [
+			"form"
+		],
+		"actualvalue": "inset 0 0 0 1px #d2d7df"
+	},
+	{
+		"aliasIds": [],
+		"id": "$cmds-g-form-focus-shadow",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Form focus",
+		"value": "inset 0 0 0 1px $cmds-g-color-blue-500, 0 0 0 3px rgba($cmds-g-color-blue-500, 0.25)",
+		"description": "Box shadow to create a faux-border around form elements",
+		"keywords": [
+			"form focus"
+		],
+		"actualvalue": "inset 0 0 0 1px #eef5ff0, 0 0 0 3px rgba(#509cf6, 0.25)"
+	},
+	{
+		"aliasIds": [],
 		"id": "$cmds-g-form-invalid-shadow",
 		"hidden": false,
 		"type": "global-token",
@@ -462,7 +462,7 @@ const globalTokens = [
 		"keywords": [
 			"form error"
 		],
-		"actualvalue": ""
+		"actualvalue": "inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color"
 	},
 	{
 		"aliasIds": [],
@@ -475,7 +475,7 @@ const globalTokens = [
 		"keywords": [
 			"form error"
 		],
-		"actualvalue": ""
+		"actualvalue": "inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color 0 0 11px -2px $cmds-g-form-invalid-glow-color"
 	},
 	{
 		"aliasIds": [],
@@ -563,7 +563,7 @@ const globalTokens = [
 			"height",
 			"form"
 		],
-		"actualvalue": ""
+		"actualvalue": "46"
 	}
 ];
 
