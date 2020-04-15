@@ -18,21 +18,16 @@ const convertSassToJs = (sass) => {
 
         const valueParsed = value.trim().replace(';', '');
 
-        // trim both
-        // strip semi colon
-
         return [
             ...acc,
             {
-                [key.trim()]: valueParsed,
+                id: key.trim(),
+                value: valueParsed,
             }
         ];
     }, []);
     return newJson;
 }
-
-// // input stream
-// const input = fs.createReadStream(variableInputPath);
 
 const input = fs.readFileSync(variableInputPath, 'utf8');
 
@@ -41,14 +36,13 @@ const inputConverted = convertSassToJs(input);
 console.log('inputConverted: ', inputConverted);
 
 const createJSVariableFile = () => {
-    fs.writeFileSync(variableOutputPath, inputConverted);
+
+    const preparedFile = `const variables = ${JSON.stringify(inputConverted, null, '\t')};
+    
+export {variables};`;
+    fs.writeFileSync(variableOutputPath, preparedFile);
      console.log('Variables JS file created!');
 }
 
 createJSVariableFile();
-
-
-// // output stream
-// const output = fs.createWriteStream(variableOutputPath);
-
 
