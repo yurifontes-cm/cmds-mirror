@@ -49,7 +49,7 @@
     "@cm-utils/rgb-to-hex": "^3.2.0",
     "@cm-utils/rgb-to-hsv": "^3.2.0",
     "@cm-utils/rgb-to-string": "^3.2.0",
-    "@cmds/css-internal": "*"
+    "@cmds/css-internal": "^5.2.14"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.9",
