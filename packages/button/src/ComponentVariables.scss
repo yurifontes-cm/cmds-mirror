@@ -1,0 +1,92 @@
+@import '@cmds/css-internal/index.scss';
+
+/**
+ * Variables.
+ */
+
+$cmds-button-border-radius: $cmds-g-border-radius-small;
+
+// button small
+$cmds-button-small-font-size: $cmds-g-font-size-x-small;
+
+// button none
+$cmds-button-none-color: $cmds-g-color-grey-700;
+$cmds-button-none-hover-color: $cmds-g-color-grey-900;
+
+// link destructive
+$cmds-button-link-destructive-color: $cmds-g-color-red-700;
+$cmds-button-link-destructive-font-weight: $cmds-g-font-weight-normal;
+
+// link secondary
+$cmds-button-link-secondary-color: $cmds-g-color-grey-700;
+$cmds-button-link-secondary-font-weight: $cmds-g-font-weight-normal;
+
+// Primary colours
+$cmds-button-primary-foreground-color: $cmds-g-color-white;
+$cmds-button-primary-background-color: $cmds-g-legacy-color-green-700;
+$cmds-button-primary-background-color-hover: $cmds-g-legacy-color-green-400;
+$cmds-button-primary-gradient-top-color: $cmds-g-legacy-color-green-500;
+$cmds-button-primary-gradient-top-color-hover: $cmds-button-primary-gradient-top-color;
+$cmds-button-primary-gradient-bottom-color: $cmds-button-primary-background-color;
+$cmds-button-primary-gradient-bottom-color-hover: $cmds-button-primary-background-color-hover;
+$cmds-button-primary-border-color: $cmds-button-primary-background-color;
+$cmds-button-primary-border-bottom-color: $cmds-g-legacy-color-green-900;
+$cmds-button-primary-box-shadow-color: $cmds-button-primary-background-color-hover;
+$cmds-button-primary-box-shadow-color-active: $cmds-g-color-black;
+$cmds-button-primary-text-shadow-color: $cmds-g-legacy-color-green-800;
+
+// Secondary colours
+$cmds-button-secondary-foreground-color: $cmds-g-color-grey-900;
+$cmds-button-secondary-background-color: $cmds-g-color-white;
+$cmds-button-secondary-background-hover-color: $cmds-g-color-grey-50;
+$cmds-button-secondary-background-focus-color: $cmds-g-color-grey-200;
+$cmds-button-secondary-gradient-top-color: $cmds-button-secondary-background-color;
+$cmds-button-secondary-gradient-bottom-color: $cmds-g-color-grey-100;
+$cmds-button-secondary-border-color: $cmds-g-color-grey-300;
+$cmds-button-secondary-box-shadow-color: $cmds-g-color-white;
+
+// Danger colours
+$cmds-button-danger-foreground-color: $cmds-g-color-white;
+$cmds-button-danger-background-color: $cmds-g-color-red-700;
+$cmds-button-danger-background-color-hover: $cmds-g-color-red-400;
+$cmds-button-danger-gradient-top-color: $cmds-g-color-red-500;
+$cmds-button-danger-gradient-top-color-hover: $cmds-button-danger-gradient-top-color;
+$cmds-button-danger-gradient-bottom-color: $cmds-button-danger-background-color;
+
+// Link colours
+$cmds-button-link-foreground-color: $cmds-g-color-blue-600;
+$cmds-button-link-focus-color: $cmds-g-color-grey-900;
+
+// stylelint-disable-next-line max-line-length
+$cmds-button-danger-gradient-bottom-color-hover: $cmds-button-danger-background-color-hover;
+$cmds-button-danger-border-color: $cmds-button-danger-background-color;
+$cmds-button-danger-border-bottom-color: $cmds-g-color-red-900;
+$cmds-button-danger-box-shadow-color: $cmds-button-danger-background-color-hover;
+$cmds-button-danger-text-shadow-color: $cmds-g-color-red-800;
+
+// Disabled state colours
+$cmds-button-disabled-foreground-color: $cmds-g-color-disabled;
+$cmds-button-disabled-background-color: $cmds-g-color-grey-100;
+$cmds-button-disabled-box-shadow-color: $cmds-g-color-white;
+$cmds-button-disabled-box-shadow-color-inset: $cmds-button-disabled-foreground-color;
+$cmds-button-disabled-text-shadow-color: $cmds-button-disabled-box-shadow-color;
+
+// Paddings
+$cmds-button-padding-ends: $cmds-g-spacing-small;
+$cmds-button-padding-sides: $cmds-g-spacing-large;
+$cmds-button-small-padding-ends: $cmds-g-spacing-x-small;
+$cmds-button-small-padding-sides: $cmds-g-spacing-small;
+
+// Box and text shadow props
+$cmds-button-box-shadow-props: 0 1px 0 0;
+$cmds-button-text-shadow-props: 0 1px 1px;
+$cmds-button-text-shadow-props-active: 0 -1px 1px;
+$cmds-button-transform-pressed: translateY(rem(1));
+
+// Icon
+$cmds-button-icon-left-margin: $cmds-button-padding-ends;
+$cmds-button-icon-dimensions: 16;
+$cmds-button-icon-margin: 12;
+
+// Animation speed
+$cmds-button-transition: 0.1s;
