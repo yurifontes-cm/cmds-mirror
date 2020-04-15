@@ -1,29 +1,19 @@
 @import '@cmds/css-internal/index.scss';
 
-// banner core
 $cmds-banner-background-color: $cmds-g-color-white;
 $cmds-banner-padding-horizontal: $cmds-g-spacing-x-large;
 $cmds-banner-padding-vertical: $cmds-g-spacing-large;
 $cmds-banner-border-radius: $cmds-g-border-radius-small;
 $cmds-banner-border-color: $cmds-g-color-border-primary;
-
 $cmds-banner-color-inset-width: 11;
-
-// banner appearance styles
 $cmds-banner-appearance-success-color: $cmds-g-color-bg-status-success;
 $cmds-banner-appearance-info-color: $cmds-g-color-bg-status-info;
 $cmds-banner-appearance-error-color: $cmds-g-color-bg-status-error;
 $cmds-banner-appearance-caution-color: $cmds-g-color-bg-status-warning;
-
-// banner heading
 $cmds-banner-heading-font-size: $cmds-g-font-size-large;
 $cmds-banner-heading-font-weight: $cmds-g-font-weight-semi-bold;
-
-// banner content
 $cmds-banner-content-spacing-left: $cmds-g-spacing-large;
 $cmds-banner-icon-min-width: 28;
-
-// banner close icon
 $cmds-banner-close-icon-color: $cmds-g-color-grey-700;
 $cmds-banner-close-icon-hover-color: $cmds-g-color-grey-500;
 $cmds-banner-close-icon-spacing-vertical: $cmds-g-space-small;
