@@ -16,7 +16,8 @@
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "prepublish": "cd ../.. && npm run prepub @cmds/steps",
     "preview": "cd ../.. && npm run preview @cmds/steps react",
-    "start": "npm run preview"
+    "start": "npm run preview",
+        "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "feedback",

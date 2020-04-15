@@ -16,7 +16,8 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/box",
     "preview": "cd ../.. && npm run preview @cmds/box react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
-    "start": "npm run preview"
+    "start": "npm run preview",
+        "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "frame",

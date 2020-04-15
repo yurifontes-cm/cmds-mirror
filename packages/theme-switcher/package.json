@@ -12,7 +12,8 @@
     "test": "node noop.js",
     "prepublish": "cd ../.. && npm run prepub @cmds/theme-switcher",
     "preview": "cd ../.. && npm run preview @cmds/theme-switcher react",
-    "start": "npm run preview"
+    "start": "npm run preview",
+        "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "files": [
     "dist"

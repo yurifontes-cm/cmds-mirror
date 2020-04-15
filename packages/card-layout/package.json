@@ -17,7 +17,8 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/card-layout",
     "preview": "cd ../.. && npm run preview @cmds/card-layout react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
-    "start": "npm run preview"
+    "start": "npm run preview",
+        "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "structure",

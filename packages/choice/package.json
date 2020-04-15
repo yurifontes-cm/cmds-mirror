@@ -16,7 +16,8 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/choice",
     "preview": "cd ../.. && npm run preview @cmds/choice react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
-    "start": "npm run preview"
+    "start": "npm run preview",
+        "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "form",

@@ -17,7 +17,8 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/status-bar",
     "preview": "cd ../.. && npm run preview @cmds/status-bar react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
-    "start": "npm run preview"
+    "start": "npm run preview",
+        "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "files": [
     "dist"

@@ -17,7 +17,8 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/meter",
     "preview": "cd ../.. && npm run preview @cmds/meter react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
-    "start": "npm run preview"
+    "start": "npm run preview",
+        "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "category": "data-visualization",
   "files": [

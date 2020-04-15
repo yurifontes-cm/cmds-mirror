@@ -17,7 +17,7 @@
     "preview": "cd ../.. && npm run preview @cmds/activity-gauge react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
-    "vars": "node -r esm ../../scripts/createvariables.js"
+            "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "data",
