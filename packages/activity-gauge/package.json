@@ -1,6 +1,6 @@
 {
   "name": "@cmds/activity-gauge",
-  "version": "4.1.0",
+  "version": "4.1.1",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -17,7 +17,7 @@
     "preview": "cd ../.. && npm run preview @cmds/activity-gauge react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
-            "vars": "node -r esm ../../scripts/createvariables.js"
+    "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "data",
