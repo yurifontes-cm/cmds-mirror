@@ -1,3 +1,6 @@
+#### 3.0.0 (20 January 2020)
+* Change: Replace all spacing values with shorter names with implied size. `between`, `top`, `bottom`, `left`, `right`, `inside`, `vertical`, `horizontal`.
+
 #### 2.2.0 (21 Nov 2019)
 * Add: single sided inside spacing values. `topSize`, `rightSize`, `leftSize`, `bottomSize`, these values will replace the others going forward. There will be a priority set based on how specific the property is set. Single side -> both directions -> all directions.
 * Add: console.warn for soon to be deprecated type/size values.
