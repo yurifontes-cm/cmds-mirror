@@ -216,9 +216,10 @@ const SearchVariables = () => {
                             <tbody>
                                 {outputValue.length > 0 && (
                                     <React.Fragment>
-                                        {outputValue.map(({type, category, description, id, value, actualvalue, aliasIds}) => {
+                                        {outputValue.map(({type, category, description, id, value, actualvalue, aliasIds, displayProperty}) => {
                                             return (
                                                 <VariableRow
+                                                    displayProperty={displayProperty}
                                                     actualValue={actualvalue}
                                                     category={category}
                                                     description={description}
