@@ -1,3 +1,6 @@
+#### 5.2.14 (15 Apr 2020)
+- Add: Create the concept of global tokens which can be generated as aliases to other colours and shared with the CMDS documentation.
+
 #### 5.1.1 (3 Apr 2020)
 
 -   Add: Generate the CSS.
