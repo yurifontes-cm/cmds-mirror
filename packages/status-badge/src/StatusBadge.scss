@@ -1,24 +1,5 @@
 @import '@cmds/css-internal/index.scss';
-
-/**
- *  StatusBadge
- */
-
-$cmds-status-badge-font-size: 12;
-$cmds-status-badge-line-height: 1;
-$cmds-status-badge-font-weight: $cmds-g-font-weight-normal;
-$cmds-status-badge-border-radius: 2;
-$cmds-status-badge-spacing-inside: 4;
-$cmds-status-badge-min-width: 55;
-
-$cmds-status-badge-background-color: $cmds-g-color-grey-200;
-$cmds-status-badge-text-color: $cmds-g-color-grey-900;
-
-// negative / positive states
-$cmds-status-badge-status-positive-background-color: $cmds-g-color-green-100;
-$cmds-status-badge-status-positive-text-color: $cmds-g-color-green-900;
-$cmds-status-badge-status-negative-background-color: $cmds-g-color-red-100;
-$cmds-status-badge-status-negative-text-color: $cmds-g-color-red-900;
+@import './ComponentVariables.scss';
 
 .cmds-status-badge {
     font-size: rem($cmds-status-badge-font-size);

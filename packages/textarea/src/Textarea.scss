@@ -1,18 +1,5 @@
 @import '@cmds/css-internal/index.scss';
-
-$cmds-textarea-padding-vertical: $cmds-g-spacing-small;
-$cmds-textarea-padding-horizontal: $cmds-g-spacing;
-$cmds-textarea-border-color: $cmds-g-color-border-primary;
-$cmds-textarea-box-shadow: inset 0 0 0 1px $cmds-textarea-border-color;
-$cmds-textarea-background-color: $cmds-g-color-white;
-$cmds-textarea-border-radius: $cmds-g-border-radius-small;
-$cmds-textarea-text-color: $cmds-g-color-text;
-$cmds-textarea-font-size: $cmds-g-font-size-small;
-
-// focus states
-$cmds-textarea-focus-shadow: $cmds-g-form-focus-shadow;
-$cmds-textarea-invalid-shadow: $cmds-g-form-invalid-shadow;
-$cmds-textarea-invalid-focus-shadow: $cmds-g-form-invalid-focus-shadow;
+@import './ComponentVariables.scss';
 
 .cmds-textarea {
     background-color: $cmds-textarea-background-color;
