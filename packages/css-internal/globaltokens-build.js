@@ -78,8 +78,20 @@ const categories = {
     ...formCategories,
     ...colorCategories,
 }
+/**
+ * Interface
+ * hidden - can hide it from the variables page
+ * displayProperty - communicates for an example what property it uses
+ * aliasIds - this is legacy from before tokens, not needed
+ * category - a way to organise where it belongs
+ * value - the value of the variable
+ * id - the key of the variable
+ * keywords - optional keywords to search by
+ * actualValue - we automatically generate this, but sometimes if you reference variables within variables it can help
+ *  to set this manually
+ */
 
-const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, description, keywords = [], actualValue}) => {
+const createGlobalToken = ({hidden = false, displayProperty = 'background', aliasIds = [], id, category, value, description, keywords = [], actualValue}) => {
 
     const isCategoryColor = colorCategoryKeys.some(categoryKey => {
         return colorCategories[categoryKey] !== undefined;
@@ -91,6 +103,7 @@ const createGlobalToken = ({hidden = false, aliasIds = [], id, category, value, 
 
     return {
         aliasIds,
+        displayProperty,
         id,
         hidden,
         type: 'global-token',
@@ -267,6 +280,7 @@ const borders = [
     // borders
     createGlobalToken({
         id: '$cmds-g-color-border-primary',
+        displayProperty: 'border-color',
         value: '$cmds-g-color-grey-300',
         description: 'Primary border colour',
         category: categories.border,
@@ -274,6 +288,7 @@ const borders = [
 
     createGlobalToken({
         id: '$cmds-g-color-border-primary-dark',
+        displayProperty: 'border-color',
         value: '$cmds-g-color-grey-400',
         description: 'Primary border colour dark',
         category: categories.border,
@@ -281,6 +296,7 @@ const borders = [
 
     createGlobalToken({
         id: '$cmds-g-color-border-primary-light',
+        displayProperty: 'border-color',
         value: '$cmds-g-color-grey-200',
         description: 'Primary border colour light',
         category: categories.border,
@@ -292,6 +308,7 @@ const formBase = [
 
     createGlobalToken({
         id: '$cmds-g-form-focus-border-color',
+        displayProperty: 'border-color',
         value: '$cmds-g-color-blue-500',
         category: categories.formFocus,
         keywords: ['form focus'],
@@ -300,6 +317,7 @@ const formBase = [
 
     createGlobalToken({
         id: '$cmds-g-form-focus-glow-color',
+        displayProperty: 'border-color',
         value: 'rgba($cmds-g-color-blue-500, 0.25)',
         category: categories.formFocus,
         keywords: ['form focus'],
@@ -309,6 +327,7 @@ const formBase = [
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-focus-border-color',
+        displayProperty: 'border-color',
         value: '$cmds-g-color-red-700',
         keywords: ['form error'],
         category: categories.formFocus,
@@ -317,6 +336,7 @@ const formBase = [
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-glow-color',
+        displayProperty: 'border-color',
         value: '$cmds-g-color-red-500',
         category: categories.formError,
         keywords: ['form error'],
@@ -330,6 +350,7 @@ const form = [
     createGlobalToken({
         id: '$cmds-g-form-border-shadow',
         value: `inset 0 0 0 1px $cmds-g-color-border-primary`,
+        displayProperty: 'box-shadow',
         category: categories.form,
         keywords: ['form'],
         actualValue: `inset 0 0 0 1px ${extractTokenValue(borders, '$cmds-g-color-border-primary')}`,
@@ -338,6 +359,7 @@ const form = [
 
     createGlobalToken({
         id: '$cmds-g-form-focus-shadow',
+        displayProperty: 'box-shadow',
         value: `inset 0 0 0 1px $cmds-g-form-focus-border-color, 0 0 0 3px $cmds-g-form-focus-glow-color`,
         actualValue: `inset 0 0 0 1px ${extractTokenValue(formBase, '$cmds-g-form-focus-border-color')}, 0 0 0 3px ${extractTokenValue(formBase, '$cmds-g-form-focus-glow-color')}`,
         category: categories.formFocus,
@@ -347,6 +369,7 @@ const form = [
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-shadow',
+        displayProperty: 'box-shadow',
         value: `inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 2px -2px $cmds-g-form-invalid-glow-color`,
         keywords: ['form error'],
         actualValue: `inset 0 0 0 1px ${extractTokenValue(formBase, '$cmds-g-form-invalid-focus-border-color')}, 0 0 4px 0 ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}, 0 0 2px -2px ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}`,
@@ -356,6 +379,7 @@ const form = [
 
     createGlobalToken({
         id: '$cmds-g-form-invalid-focus-shadow',
+        displayProperty: 'box-shadow',
         value: 'inset 0 0 0 1px $cmds-g-form-invalid-focus-border-color, 0 0 4px 0 $cmds-g-form-invalid-glow-color, 0 0 11px -2px $cmds-g-form-invalid-glow-color',
         actualValue: `inset 0 0 0 1px ${extractTokenValue(formBase, '$cmds-g-form-invalid-focus-border-color')}, 0 0 4px 0 ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}, 0 0 11px -2px ${extractTokenValue(formBase, '$cmds-g-form-invalid-glow-color')}`,
         keywords: ['form error'],
@@ -366,6 +390,7 @@ const form = [
     // form font
     createGlobalToken({
         id: '$cmds-g-form-font-size',
+        displayProperty: 'font-size',
         value: '$cmds-g-font-size-small',
         keywords: ['font size', 'form'],
         category: categories.formFont,
@@ -374,6 +399,7 @@ const form = [
 
     createGlobalToken({
         id: '$cmds-g-form-label-font-size',
+        displayProperty: 'font-size',
         value: '$cmds-g-font-size-small',
         keywords: ['font size', 'form', 'label'],
         category: categories.formFont,
@@ -382,6 +408,7 @@ const form = [
 
     createGlobalToken({
         id: '$cmds-g-form-label-font-weight',
+        displayProperty: 'font-size',
         value: '$cmds-g-font-weight-normal',
         keywords: ['font size', 'form', 'label'],
         category: categories.formFont,
@@ -391,6 +418,7 @@ const form = [
     // form spacing
     createGlobalToken({
         id: '$cmds-g-form-connect-right-spacing',
+        displayPropety: 'padding',
         value: '$cmds-g-space-tiny',
         keywords: ['font size', 'form'],
         category: categories.formSpacing,
@@ -399,6 +427,7 @@ const form = [
 
     createGlobalToken({
         id: '$cmds-g-form-label-spacing-below',
+        displayPropety: 'padding',
         value: '$cmds-g-spacing-x-small',
         keywords: ['font size', 'form', 'label'],
         category: categories.formSpacing,
@@ -408,6 +437,7 @@ const form = [
     // form sizing
     createGlobalToken({
         id: '$cmds-g-form-min-height',
+        displayPropety: 'padding',
         value: '46',
         keywords: ['min height', 'height', 'form'],
         category: categories.formSizing,
