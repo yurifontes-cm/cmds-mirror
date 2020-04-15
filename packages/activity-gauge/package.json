@@ -16,7 +16,8 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/activity-gauge",
     "preview": "cd ../.. && npm run preview @cmds/activity-gauge react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
-    "start": "npm run preview"
+    "start": "npm run preview",
+    "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "data",
@@ -46,6 +47,7 @@
     "@cmds/status-badge": "^4.0.1",
     "@cmds/tooltip": "^4.0.2",
     "cross-env": "^7.0.2",
+    "esm": "^3.2.25",
     "prop-types": "^15.7.2"
   },
   "peerDependencies": {

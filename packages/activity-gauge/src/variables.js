@@ -59,3 +59,5 @@ const variables = [
         value: '$cmds-g-color-blue-100',
     },
 ]
+
+export {variables};
