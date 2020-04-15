@@ -8,6 +8,10 @@ class AddressingUsers extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Addressing users | CMDS Website';
+    }
+
     handleClick = targetId => () => {
         const scrollPos = document.querySelector(targetId).offsetTop;
         const scrollPad = 50;

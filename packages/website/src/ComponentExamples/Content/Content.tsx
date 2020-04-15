@@ -64,7 +64,10 @@ const Content = ({data}) => {
     const [currentTab, setActiveTab] = useState(0);
 
     useEffect(() => {
-        // on  first load, set the active tab
+        const componentTitle = exampleRegister[name].name;
+        document.title = componentTitle ? componentTitle + ` component | CMDS Website` : `CMDS Website`;
+
+        // on first load, set the active tab
 
         if (topic === undefined) {
             setActiveTab(0);

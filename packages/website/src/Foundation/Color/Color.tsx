@@ -54,6 +54,11 @@ const colorTokensByCategory = colorTokens.reduce((tokenGroups, token) => {
 }, {});
 
 class Color extends PureComponent {
+
+    componentDidMount() {
+        document.title = 'Color | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">
@@ -80,7 +85,7 @@ class Color extends PureComponent {
                         </p>
                     </Spacing>
                 </Spacing>
-                
+
                 <Spacing>
                     <h2 className="doc-h2">Colors by purpose</h2>
                     <Spacing between="base">
@@ -90,7 +95,7 @@ class Color extends PureComponent {
                                 <Spacing bottom="small">
                                     <h3 style={{fontSize: '24px'}}>{tokenCategory}</h3>
                                 </Spacing>
-                            
+
                             <Table id="color-purpose-table">
                                 <thead>
                                     <Th width="75px" textAlign="left">Color</Th>
@@ -106,17 +111,17 @@ class Color extends PureComponent {
                                                     <div className="c-props-table__swatch" style={{width: '32px', height: '32px', backgroundColor: token.actualvalue}}>
 
                                                     </div>
-                                                    
+
                                                 </Td>
                                                 <Td verticalAlign="middle">{token.description}</Td>
-                                                
+
                                                 <Td verticalAlign="middle">
                                                     <button onClick={copyCode}>{token.id}</button>
                                                 </Td>
                                                 <Td verticalAlign="middle">
                                                     {token.actualvalue}
                                                 </Td>
-                                                
+
                                             </tr>
                                         )})}
                                 </tbody>

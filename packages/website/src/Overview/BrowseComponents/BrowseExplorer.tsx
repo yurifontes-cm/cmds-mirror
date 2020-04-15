@@ -46,6 +46,10 @@ const createContainsString = (arr) => (arr && arr.length > 0 ? arr.join(' ') : u
 
 const BrowseExplorer = () => {
 
+    useEffect(() => {
+        document.title = `Browse components | CMDS Website`;
+    }, []);
+
     const [searchText, setSearchText] = useState('');
 
     // filter out child components, re map objects to label/value
@@ -89,7 +93,7 @@ const BrowseExplorer = () => {
                     <Spacing top="small">
                         <Lozenge>Beta</Lozenge>
                     </Spacing>
-                        
+
                 </div>
             </Spacing>
             <div

@@ -8,6 +8,10 @@ class Errors extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Errors | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

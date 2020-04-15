@@ -9,6 +9,10 @@ class UIElements extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'UI Elements | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

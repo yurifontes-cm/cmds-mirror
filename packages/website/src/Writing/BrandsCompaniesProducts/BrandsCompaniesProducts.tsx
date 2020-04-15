@@ -5,6 +5,10 @@ import {Feedback} from '~components/Feedback';
 
 class BrandsCompaniesProducts extends PureComponent {
 
+    componentDidMount() {
+        document.title = 'Brands, companies, and products | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

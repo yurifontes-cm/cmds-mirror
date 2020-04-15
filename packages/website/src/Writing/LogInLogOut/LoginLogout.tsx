@@ -9,6 +9,10 @@ class LogInLogOut extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Log in, log out, sign up | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

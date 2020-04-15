@@ -1,10 +1,14 @@
-import React, {PureComponent} from 'react';
+import React, {PureComponent, useEffect} from 'react';
 import changelog from './changelog.md';
 import ReactMarkdown from 'react-markdown';
 import {Feedback} from '~components/Feedback';
 class DatesTimes extends PureComponent {
     constructor(props) {
         super(props);
+    }
+
+    componentDidMount() {
+        document.title = 'Dates and times | CMDS Website';
     }
 
     render() {

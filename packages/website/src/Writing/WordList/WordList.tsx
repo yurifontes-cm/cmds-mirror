@@ -10,6 +10,10 @@ class WordList extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Word list | CMDS Website';
+    }
+
     handleClick = targetId => () => {
         const scrollPos = document.querySelector(targetId).offsetTop;
         const scrollPad = 50;

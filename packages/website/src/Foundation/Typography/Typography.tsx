@@ -11,6 +11,10 @@ const cmdsFontStack = '$cmds-g-font-family: \'Helvetica Neue\', sans-serif;';
 const cmdsRemFontSize = 'font-size: rem($cmds-g-font-size--x-large);';
 
 class Typography extends PureComponent {
+    componentDidMount() {
+        document.title = 'Typography | CMDS Website';
+    }
+
     constructor(props) {
         super(props);
 
@@ -79,9 +83,9 @@ class Typography extends PureComponent {
                                 </div>
                             </div>
                         </Spacing>
-                        
+
                         <p className="doc-shortdesc">Typography consists of heading sizes, font sizes, and font weights. Where possible, an existing heading class should be used.</p>
-                        
+
                     </Spacing>
                 </Spacing>
                 <div className="doc-description">

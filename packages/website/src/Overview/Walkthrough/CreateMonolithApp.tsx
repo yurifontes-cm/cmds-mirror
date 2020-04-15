@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {WalkthroughIntroduction} from './WalkthroughIntroduction';
 import {Highlight} from './Highlight';
 import {Spacing} from '@cmds/spacing';
@@ -10,6 +10,10 @@ import createdapp from './created-app.png';
 import {Codeblock} from '@cmds/codeblock';
 
 const CreateMonolithApp = () => {
+    useEffect(() => {
+        document.title = `Create a monolith app | CMDS Website`;
+    }, []);
+
     return (
         <React.Fragment>
             <WalkthroughIntroduction heading="Create a monolith app">

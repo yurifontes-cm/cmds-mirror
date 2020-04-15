@@ -1,10 +1,14 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {WalkthroughIntroduction} from './WalkthroughIntroduction';
 import {Highlight} from './Highlight';
 import {Spacing} from '@cmds/spacing';
 import {Link} from 'react-router-dom';
 
 const WalkthroughHome = () => {
+    useEffect(() => {
+        document.title = `Getting started | CMDS Website`;
+    }, []);
+
     return (
         <React.Fragment>
             <WalkthroughIntroduction heading="Getting started">

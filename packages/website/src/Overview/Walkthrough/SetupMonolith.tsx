@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {Spacing} from '@cmds/spacing';
 import {Highlight} from './Highlight';
 import yarnruntest from './yarnruntest.png';
@@ -7,6 +7,10 @@ import {WalkthroughIntroduction} from './WalkthroughIntroduction';
 const CURRENT_NODE_VERSION = '12.16.0';
 
 const SetupMonolith = () => {
+    useEffect(() => {
+        document.title = `Set up monolith front-end | CMDS Website`;
+    }, []);
+
     return (
         <React.Fragment>
 

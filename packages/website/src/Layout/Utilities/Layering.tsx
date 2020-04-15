@@ -7,6 +7,10 @@ class Layering extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Layering | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

@@ -10,6 +10,10 @@ class Currency extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Currency | CMDS Website';
+    }
+
     handleClick = targetId => () => {
         const scrollPos = document.querySelector(targetId).offsetTop;
         const scrollPad = 50;

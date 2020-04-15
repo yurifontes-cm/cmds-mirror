@@ -12,6 +12,10 @@ class ComponentStatus extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Component status | CMDS Website';
+    }
+
     render() {
         // const {docs} = this.props;
         const components = [...docs];

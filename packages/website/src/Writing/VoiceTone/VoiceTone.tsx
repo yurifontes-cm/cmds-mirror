@@ -7,6 +7,10 @@ class VoiceTone extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Voice and tone | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

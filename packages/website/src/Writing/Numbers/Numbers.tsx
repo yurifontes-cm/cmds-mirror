@@ -7,6 +7,10 @@ class Numbers extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Numbers | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

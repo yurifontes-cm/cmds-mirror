@@ -10,6 +10,10 @@ class Capitalization extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Capitalization | CMDS Website';
+    }
+
     handleClick = targetId => () => {
         const scrollPos = document.querySelector(targetId).offsetTop;
         const scrollPad = 50;

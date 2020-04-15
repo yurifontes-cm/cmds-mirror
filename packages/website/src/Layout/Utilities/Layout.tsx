@@ -48,6 +48,8 @@ const Layout = ({routeParams}) => {
         const {topic} = params;
 
         useEffect(() => {
+            document.title = `Layout utilities | CMDS Website`;
+
             // on  first load, set the active tab, if there is no param, set to default (0)
             if (topic === undefined) {
                 setActiveTab(0);
@@ -58,9 +60,9 @@ const Layout = ({routeParams}) => {
             const activeTab = layoutTabs.findIndex(section => {
                 return section.id === topic;
             });
-    
+
             setActiveTab(activeTab);
-    
+
         }, []);
 
 

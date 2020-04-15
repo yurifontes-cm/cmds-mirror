@@ -11,6 +11,10 @@ class BreakWord extends PureComponent {
         };
     }
 
+    componentDidMount() {
+        document.title = 'Break word | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

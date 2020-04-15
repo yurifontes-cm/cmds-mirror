@@ -11,6 +11,10 @@ class Visibility extends PureComponent {
         };
     }
 
+    componentDidMount() {
+        document.title = 'Visibility utilities | CMDS Website';
+    }
+
     render() {
 
         return (

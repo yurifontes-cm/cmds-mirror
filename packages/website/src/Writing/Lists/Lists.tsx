@@ -8,6 +8,10 @@ class Lists extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Lists | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

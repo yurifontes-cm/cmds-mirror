@@ -8,6 +8,10 @@ class Validation extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Validation | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

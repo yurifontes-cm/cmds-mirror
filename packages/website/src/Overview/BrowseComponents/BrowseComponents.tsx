@@ -4,11 +4,11 @@ import {Spacing} from '@cmds/spacing';
 
 /**
  * Version 1: they make a selection, we navigate - Done
- * Version 2: map keywords from package.json to compnoent name, 
- * if it's possible with our typeahead, 
+ * Version 2: map keywords from package.json to compnoent name,
+ * if it's possible with our typeahead,
  * we filter based on keywords rather than name
  * In version 2 we should also put foundation and utilities
- * Version 3: We replace the typeahead with an input and show matches 
+ * Version 3: We replace the typeahead with an input and show matches
  */
 
 const BrowseComponents = ({docs}) => {
@@ -35,7 +35,7 @@ const BrowseComponents = ({docs}) => {
                     hideLabel={true}
                     onChange={(selected) => {
                         const {value} = selected;
-    
+
                         // navigate too the folder name
                         window.location.assign(`/#/${value}`);
                     }}

@@ -5,6 +5,10 @@ import {Feedback} from '~components/Feedback';
 
 class AcronymsInitialisms extends PureComponent {
 
+    componentDidMount() {
+        document.title = 'Acronyms and initialisms | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

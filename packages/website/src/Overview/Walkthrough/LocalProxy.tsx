@@ -15,7 +15,9 @@ import yarnrunwatch from './yarnrunwatch.png';
 import {Link} from 'react-router-dom';
 
 const LocalProxy = () => {
-    
+    useEffect(() => {
+        document.title = `Set up local proxy | CMDS Website`;
+    }, []);
 
 return (
     <React.Fragment>

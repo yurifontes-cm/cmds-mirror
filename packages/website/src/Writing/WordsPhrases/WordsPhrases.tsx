@@ -7,6 +7,10 @@ class WordsPhrases extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Words and phrases to avoid | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

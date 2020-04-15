@@ -9,6 +9,10 @@ class Grid extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'CMDS Grid | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

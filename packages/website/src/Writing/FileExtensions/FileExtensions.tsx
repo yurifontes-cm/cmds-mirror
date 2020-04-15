@@ -7,6 +7,10 @@ class FileExtensions extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'File extensions | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">

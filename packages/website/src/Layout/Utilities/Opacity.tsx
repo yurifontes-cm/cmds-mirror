@@ -7,6 +7,10 @@ class Opacity extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Opacity utilities | CMDS Website';
+    }
+
     render() {
 
         return (

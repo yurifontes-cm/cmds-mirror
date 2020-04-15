@@ -86,6 +86,8 @@ const SearchVariables = () => {
     const normalizeString = (str) => str.toLowerCase().trim();
 
     useEffect(() => {
+        document.title = `Search variables | CMDS Website`;
+
         setOutputValue(allValues);
 
         const queryString = readQuery();
@@ -151,7 +153,7 @@ const SearchVariables = () => {
 
     useEffect(() => {
         setQueryFromSearch({searchString: inputValue});
-        
+
     }, [inputValue]);
 
     return (

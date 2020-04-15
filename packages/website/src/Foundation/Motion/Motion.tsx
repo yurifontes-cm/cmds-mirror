@@ -9,6 +9,10 @@ class Motion extends PureComponent {
         super(props);
     }
 
+    componentDidMount() {
+        document.title = 'Motion | CMDS Website';
+    }
+
     render() {
         return (
             <div className="c-content">
