@@ -1,0 +1,58 @@
+@import '@cmds/css-internal/index.scss';
+
+$cmds-card-title-font-size: 20; // font size specific to card; is not from Envelope/CMDS
+$cmds-card-favorite-icon-dimensions: 40;
+
+
+$cmds-card-background-color: $cmds-g-color-white;
+$cmds-card-border-color: $cmds-g-color-border-primary;
+// investigate whether we should capture the full shadow or just the colour
+$cmds-card-shadow-color: rgba(142, 154, 173, 0.1); 
+$cmds-card-border-radius: $cmds-g-border-radius-small;
+$cmds-card-width: 300;
+
+// active / selected
+$cmds-card-active-border-color: $cmds-g-color-blue-600;
+$cmds-card-selected-border-color: $cmds-g-color-blue-600;
+
+
+$cmds-card-subtitle-font-size: $cmds-g-font-size-small;
+
+// thumbnail
+$cmds-card-thumbnail-background-color: rgba($cmds-g-color-light-grey, 0.5);
+$cmds-card-thumbnail-border-color: $cmds-g-color-border-primary;
+$cmds-card-thumbnail-height: 200;
+$cmds-card-thumbnail-slot-text-color: $cmds-g-color-grey-700;
+$cmds-card-thumbnail-slot-font-size: $cmds-g-font-size--small;
+$cmds-card-thumbnail-link-focus-opacity: 0.85;
+
+// title link
+$cmds-card-title-link-color: $cmds-g-color-blue-600;
+$cmds-card-title-link-hover-color: rgba($cmds-g-color-almost-black, 0.8);
+$cmds-card-title-link-focus-color: rgba($cmds-g-color-almost-black, 0.8);
+
+$cmds-card-overflow-menu-trigger-color: $cmds-g-color-border-primary;
+
+
+$cmds-card-icon-spacing-right: $cmds-g-space-tiny;
+$cmds-card-title-spacing-bottom: $cmds-g-space-tiny;
+
+$cmds-card-content-spacing: $cmds-g-space-base;
+$cmds-card-content-spacing-bottom: $cmds-g-space-medium;
+
+$cmds-card-actions-hidden-offset-height: 32;
+
+// favourite variables
+$cmds-card-favourite-border-radius: $cmds-g-border-radius-small;
+$cmds-card-favourite-color: $cmds-g-color-medium-grey;
+$cmds-card-favourite-hover-background-color: rgba($cmds-g-color-grey-200, 0.6);
+$cmds-card-favourite-focus-background-color: rgba($cmds-g-color-blue-500, 0.16);
+
+// checkbox
+$cmds-card-choice-checkbox-size: 24;
+$cmds-card-choice-border-radius: $cmds-g-border-radius-small;
+$cmds-card-choice-checkbox-inner-height: 8;
+$cmds-card-choice-checkbox-inner-width: 16;
+$cmds-card-choice-checkbox-border-width: 2px;
+$cmds-card-choice-checkbox-inner-border-width: 3px;
+
