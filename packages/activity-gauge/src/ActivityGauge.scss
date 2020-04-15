@@ -1,28 +1,5 @@
 @import '@cmds/css-internal/index.scss';
-
-// Activity gauge heading heading
-$cmds-activity-gauge-heading-text-color: $cmds-g-color-text-secondary-medium;
-$cmds-activity-gauge-heading-font-size: $cmds-g-font-size-small;
-$cmds-activity-gauge-heading-font-weight: $cmds-g-font-weight-normal;
-
-$cmds-activity-gauge-inner-size: 160;
-$cmds-activity-gauge-info-size: 144;
-
-$cmds-activity-gauge-percentage-value-font-size: $cmds-g-font-size-large + 2;
-
-// Activity gauge tooltip
-$cmds-activity-gauge-tooltip-label-color: $cmds-g-color-text-secondary-medium; 
-$cmds-activity-gauge-tooltip-label-font-size: $cmds-g-font-size-2x-small;
-$cmds-activity-gauge-tooltip-text-size: $cmds-g-font-size-large + 2;
-$cmds-activity-gauge-tooltip-condensed-text-size: $cmds-g-font-size;
-
-// ring
-$cmds-activity-gauge-ring-inner-color: $cmds-g-color-bg-light;
-// needs alias value
-$cmds-activity-gauge-ring-outer-color: $cmds-g-color-blue-500;
-// needs alias value
-$cmds-activity-gauge-ring-comparison-color: $cmds-g-color-blue-100;
-
+@import './ComponentVariables.scss';
 
 /**
  * Activity gauge
