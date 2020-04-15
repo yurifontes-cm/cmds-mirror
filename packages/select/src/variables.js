@@ -1,0 +1,84 @@
+const variables = [
+	{
+		"id": "$cmds-select-line-height",
+		"value": "1.5"
+	},
+	{
+		"id": "$cmds-select-control-background-color",
+		"value": "$cmds-g-color-white"
+	},
+	{
+		"id": "$cmds-select-control-border-radius",
+		"value": "$cmds-g-border-radius-small"
+	},
+	{
+		"id": "$cmds-select-control-border-color",
+		"value": "$cmds-g-color-border-primary"
+	},
+	{
+		"id": "$cmds-select-control-text-color",
+		"value": "$cmds-g-color-text"
+	},
+	{
+		"id": "$cmds-select-control-font-size",
+		"value": "$cmds-g-font-size-small"
+	},
+	{
+		"id": "$cmds-select-control-min-height",
+		"value": "$cmds-g-form-min-height"
+	},
+	{
+		"id": "$cmds-select-control-spacing-bottom",
+		"value": "$cmds-g-spacing-small"
+	},
+	{
+		"id": "$cmds-select-control-spacing-left",
+		"value": "$cmds-g-spacing"
+	},
+	{
+		"id": "$cmds-select-control-spacing-right",
+		"value": "$cmds-g-spacing-2x-large"
+	},
+	{
+		"id": "$cmds-select-control-spacing-top",
+		"value": "$cmds-g-spacing-small"
+	},
+	{
+		"id": "$cmds-select-control-focus-shadow",
+		"value": "$cmds-g-form-focus-shadow"
+	},
+	{
+		"id": "$cmds-select-control-invalid-shadow",
+		"value": "$cmds-g-form-invalid-shadow"
+	},
+	{
+		"id": "$cmds-select-control-invalid-focus-shadow",
+		"value": "$cmds-g-form-invalid-focus-shadow"
+	},
+	{
+		"id": "$cmds-select-caret-color",
+		"value": "$cmds-g-color-grey-700"
+	},
+	{
+		"id": "$cmds-select-caret-spacing-right",
+		"value": "$cmds-g-spacing"
+	},
+	{
+		"id": "$cmds-select-connect-right-spacing",
+		"value": "$cmds-g-form-connect-right-spacing"
+	},
+	{
+		"id": "$cmds-select-theme-envelope-bridge-label-font-size",
+		"value": "$cmds-g-font-size"
+	},
+	{
+		"id": "$cmds-select-theme-envelope-bridge-label-spacing-below",
+		"value": "$cmds-g-space-small"
+	},
+	{
+		"id": "$cmds-select-theme-envelope-bridge-control-font-size",
+		"value": "$cmds-g-font-size"
+	}
+];
+    
+export {variables};
