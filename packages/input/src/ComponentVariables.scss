@@ -1,0 +1,36 @@
+@import '@cmds/css-internal/index.scss';
+
+/**
+ * Variables
+ */
+
+$cmds-input-padding-vertical: $cmds-g-spacing-small;
+$cmds-input-padding-horizontal: $cmds-g-space-small;
+
+$cmds-input-transition: box-shadow $cmds-g-transition-instant ease;
+
+$cmds-input-background-color: $cmds-g-color-white;
+$cmds-input-border-radius: $cmds-g-border-radius-small;
+
+$cmds-input-text-color: $cmds-g-color-text-primary;
+$cmds-input-font-size: $cmds-g-form-font-size;
+$cmds-input-line-height: 1.5;
+
+$cmds-input-min-height: $cmds-g-form-min-height;
+
+$cmds-input-box-shadow: $cmds-g-form-border-shadow;
+$cmds-input-focus-shadow: $cmds-g-form-focus-shadow;
+$cmds-input-invalid-shadow: $cmds-g-form-invalid-shadow;
+$cmds-input-invalid-focus-shadow: $cmds-g-form-invalid-focus-shadow;
+
+// input icon
+$cmds-input-icon-position-left-spacing: 40;
+$cmds-input-icon-position-right-spacing: $cmds-g-space-large;
+$cmds-input-icon-color: $cmds-g-color-grey-700;
+$cmds-input-icon-zindex-layer: $cmds-g-layer-2;
+$cmds-input-icon-position-offset: $cmds-g-space-small;
+
+// input connect right
+$cmds-input-connect-right-font-size: $cmds-g-form-font-size;
+$cmds-input-connect-right-focus-zindex-layer: $cmds-g-layer-1;
+$cmds-input-connect-right-spacing: $cmds-g-form-connect-right-spacing;

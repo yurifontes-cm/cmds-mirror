@@ -1,6 +1,5 @@
 @import '@cmds/css-internal/index.scss';
-
-$cmds-overflow-menu-item-vertical-padding: 12;
+@import './ComponentVariables.scss';
 
 /**
  * Overflow menu Item

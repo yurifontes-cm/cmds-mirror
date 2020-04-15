@@ -1,11 +1,5 @@
 @import '@cmds/css-internal/index.scss';
-
-/**
- *  Meter
- */
-
-$cmds-meter-length: 65px;
-$cmds-meter-stroke-width: 10px;
+@import './ComponentVariables.scss';
 
 .cmds-meter {
     display: inline-block;

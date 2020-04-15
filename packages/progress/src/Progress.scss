@@ -1,20 +1,5 @@
 @import '@cmds/css-internal/index.scss';
-
-/**
- *  Progress
- */
-
-$cmds-progress-heading-font-size: $cmds-g-font-size;
-$cmds-progress-heading-font-weight: $cmds-g-font-weight-semi-bold;
-$cmds-progress-heading-spacing-below: $cmds-g-spacing-x-small;
-
-$cmds-progress-svg-border-radius: 15;
-
-$cmds-progress-background-stroke: $cmds-g-color-grey-200;
-$cmds-progress-green-background-color: $cmds-g-legacy-color-green-600;
-$cmds-progress-yellow-background-color: $cmds-g-color-yellow;
-
-$cmds-progress-path-stroke-width: 4;
+@import './ComponentVariables.scss';
 
 .cmds-progress {
     &.cmds-progress--line-top {

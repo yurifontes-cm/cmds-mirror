@@ -1,25 +1,5 @@
 @import '@cmds/css-internal/index.scss';
-
-/**
- *  Statistic
- */
-
-$cmds-statistic-text-color: $cmds-g-color-text-secondary-medium;
-// label
-$cmds-statistic-label-font-size: $cmds-g-font-size-small;
-$cmds-statistic-label-font-weight: $cmds-g-font-weight-normal;
-
-// value
-$cmds-statistic-value-spacing-above: $cmds-g-spacing-x-small;
-$cmds-statistic-value-font-size: $cmds-g-font-size-large + 2;
-
-// status badge
-$cmds-statistic-status-badge-spacing: $cmds-g-spacing-x-small;
-
-// supplementary label
-$cmds-statistic-supplementary-label-font-size: $cmds-g-font-size-x-small;
-$cmds-statistic-supplementary-label-spacing-above: $cmds-g-spacing-2x-small;
-
+@import './ComponentVariables.scss';
 
 .cmds-statistic--empty {
     color: $cmds-statistic-text-color;
