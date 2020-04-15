@@ -6,7 +6,7 @@ const cwd = process.cwd();
 
 const variableInputPath = path.join(cwd, `./src/variables.js`);
 
-const variableOutputPath = path.join(cwd, `./src/ComponentVariables.scss`)
+const variableOutputPath = path.join(cwd, `./src/ComponentVariables.scss`);
 
 import(variableInputPath).then(module => {
 
