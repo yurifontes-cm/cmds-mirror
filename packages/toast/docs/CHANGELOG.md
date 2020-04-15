@@ -1,4 +1,4 @@
-#### 6.1.0 (10 Mar 2020)
+#### 6.0.3 (13 Apr 2020)
 
 * Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
