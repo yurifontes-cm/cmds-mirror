@@ -34,9 +34,6 @@ const ButtonExamplePreview = ({componentProps}: ComponentProps) => {
     const {
         appearance,
         isIconButton,
-        disabled,
-        isLoading,
-        size,
         hasIcon
     } = componentProps;
 
@@ -62,11 +59,8 @@ const ButtonExamplePreview = ({componentProps}: ComponentProps) => {
     return (
         <Button
             id="button-example-config-preview"
-            appearance={appearance}
-            disabled={disabled}
-            isIconOnly={isIconButton}
-            isLoading={isLoading}
-            size={size}>
+            {...componentProps}
+        >
             {isIconButton && <CloseCircleIcon size="32" />}
             {hasIcon && <AddIcon size="16" />}
             {hasIcon && 'Manage tags'}
@@ -176,7 +170,7 @@ const ButtonExamples = () => {
 
     return (
         <InteractiveExample
-            id="ffffbutton"
+            id="button"
             onPropChange={(change) => onSetStateProps(change)}
             defaultProps={{
                 appearance: ButtonAppearanceKeys.primary,
