@@ -1,10 +1,9 @@
 @import '@cmds/css-internal/index.scss';
+@import './ComponentVariables.scss';
 
 /**
  *  Divider
  */
-
-$cmds-divider-border-color: $cmds-g-color-light-grey;
 
 .cmds-divider,
 .cmds-divider.cmds-divider--spacing-none {
