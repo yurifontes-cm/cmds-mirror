@@ -6,7 +6,6 @@
         "no-duplicate-at-import-rules": true,
         "color-no-invalid-hex": true,
         "no-extra-semicolons": true,
-        "max-line-length": 140,
         "declaration-colon-space-after": "always",
         "number-leading-zero": "always",
         "scss/dollar-variable-pattern": "^cmds-|^envelope-",
