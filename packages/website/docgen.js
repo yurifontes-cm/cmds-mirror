@@ -52,11 +52,9 @@ const packages = fs.readdirSync('..').map((key) => {
         // read in the code as a string
         const code = fs.readFileSync(file).toString();
 
+        const variablesData = variables ? require(variableFile) : [];
+
         const changelogData = changelog ? fs.readFileSync(changelogFile).toString() : '';
-
-        const variableData = variables ? fs.readFileSync(variableFile, 'utf8').toString() : '';
-
-        console.log('varibaleData', variableData);
 
         const gen = docGen.parse(code);
 
@@ -73,7 +71,7 @@ const packages = fs.readdirSync('..').map((key) => {
             imports,
             changelog,
             changelogData,
-            variableData,
+            variablesData,
             status,
             version,
             qaHook,
@@ -165,6 +163,15 @@ const docsByName = docs.filter(filterChildComponents).reduce((acc, curr) => {
     };
 }, {});
 
+const docsVariablesByName = docs.filter(filterChildComponents).reduce((acc, curr) => {
+    const {variablesData, name: keyVal} = curr;
+
+    return {
+        ...acc,
+        [keyVal]: variablesData,
+    };
+}, {});
+
 const browseComponentsByCategory = groupByCategory(browseComponentsData);
 
 const folderNameByCategory = docs.reduce((acc, curr) => {
@@ -189,6 +196,12 @@ const navigationData = docs.filter(filterChildComponents).map((component) => {
         folderName,
     };
 });
+
+fs.writeFileSync(
+    path.resolve('src', 'docsVariablesByName.js'),
+    `export const docsVariablesByName = ${JSON.stringify(docsVariablesByName)};`,
+    'utf8'
+);
 
 fs.writeFileSync(
     path.resolve('src', 'browseComponentsData.js'),
