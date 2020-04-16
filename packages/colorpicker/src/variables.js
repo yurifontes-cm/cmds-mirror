@@ -5,74 +5,90 @@ const categories = {
 	spacing: 'Spacing',
 	border: 'Border',
 	shadow: 'Shadow',
-layer: 'Layers',
-motion: 'Motion',
+	layer: 'Layers',
+	motion: 'Motion',
 }
 
 const variables = [
 	{
 		'id': '$cmds-colorpicker-width',
 		'value': '304',
+		category: categories.size,
 	},
 	{
 		'id': '$cmds-colorpicker-height',
 		'value': '338',
+		category: categories.size,
 	},
 	{
 		'id': '$cmds-colorpicker-spacing',
 		'value': '20',
+		category: categories.spacing,
 	},
 	{
 		'id': '$cmds-colorpicker-background',
 		'value': '$cmds-g-color-white',
+		category: categories.color,
 	},
 	{
 		'id': '$cmds-colorpicker-border-radius',
 		'value': '0.25em',
+		category: categories.border,
 	},
 	{
 		'id': '$cmds-colorpicker-border-color',
 		'value': 'rgba(0, 0, 0, 0.2)',
+		category: categories.border,
 	},
 	{
 		'id': '$cmds-colorpicker-shadow',
 		'value': '0 2px 3px rgba(0, 0, 0, 0.1)',
+		category: categories.shadow,
 	},
 	{
 		'id': '$cmds-colorpicker-zindex-layer',
 		'value': '10',
+		category: categories.layer,
 	},
 	{
 		'id': '$cmds-colorpicker-inner-border-color',
 		'value': '$cmds-g-color-border-primary',
+		category: categories.border,
 	},
 	{
 		'id': '$cmds-colorpicker-inner-border-radius',
 		'value': '$cmds-g-border-radius-small',
+		category: categories.border,
 	},
 	{
 		'id': '$cmds-colorpicker-inner-focus-within-shadow',
 		'value': 'inset 0 0 0 0 transparent, inset 0 0 0 1px $cmds-g-color-blue, 0 0 0 2px rgba($cmds-g-color-periwinkle, 0.25)',
+		category: categories.shadow,
 	},
 	{
 		'id': '$cmds-colorpicker-preview-text-color',
 		'value': '$cmds-g-color-text-primary',
+		category: categories.color,
 	},
 	{
 		'id': '$cmds-colorpicker-preview-text-width',
 		'value': '84',
+		category: categories.size,
 	},
 	{
 		'id': '$cmds-colorpicker-output-border-color',
 		'value': '$cmds-g-color-light-grey',
+		category: categories.border,
 	},
 	{
 		'id': '$cmds-colorpicker-output-border-radius',
 		'value': '$cmds-g-border-radius-small',
+		category: categories.border,
 	},
 	{
 		'id': '$cmds-colorpicker-output-size',
 		'value': '32',
+		category: categories.size,
 	},
 ];
 

@@ -5,14 +5,15 @@ const categories = {
 	spacing: 'Spacing',
 	border: 'Border',
 	shadow: 'Shadow',
-layer: 'Layers',
-motion: 'Motion',
+	layer: 'Layers',
+	motion: 'Motion',
 }
 
 const variables = [
 	{
 		'id': '$cmds-divider-border-color',
 		'value': '$cmds-g-color-light-grey',
+		category: categories.color,
 	},
 ];
 
