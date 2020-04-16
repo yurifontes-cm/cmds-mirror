@@ -1,5 +1,6 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {InteractiveExample} from '../Content/InteractiveExample';
+import {generateCodeSample} from './exampleHelpers';
 import {Textarea} from '@cmds/textarea';
 
 interface ComponentProps {
@@ -26,93 +27,182 @@ const TextareaExamplePreview = ({componentProps}: ComponentProps) => {
     );
 }
 
-const TextareaExamples = () => (
-    <React.Fragment>
-        <InteractiveExample
-            id="input"
-            defaultProps={
-                {
-                    description: 'This can give us ideas on how to improve',
-                    errorMessage: 'Sorry, you need a better description',
-                    label: 'Favourite CMDS component and why',
-                    placeholder: 'The Button! It’s easy to use',
-                    hasLabel: true,
-                    hasPlaceholder: true,
-                    hasDescription: true,
-                    required: false,
-                    isInvalid: false,
-                    disabled: false,
-                }
+const codeSampleConfig = {
+    componentName: `Textarea`,
+    defaultProperties: `label="Favourite CMDS component and why"`,
+    implicitProperties: {
+        disabled: false,
+        hasDescription: true,
+        hasPlaceholder: true,
+        hideLabel: false,
+        isInvalid: false,
+        required: false,
+    },
+    conditionalProperties: {
+        hasDescription: {
+            true: {
+                description: 'This can give us ideas on how to improve',
             }
-            attributesData={
-                {
-                    'Attributes': [
-                        {
-                            type: 'boolean',
-                            propName: 'required',
-                            value: false,
-                            displayName: 'Required',
-                        },
-                        {
-                            type: 'boolean',
-                            propName: 'hasLabel',
-                            value: true,
-                            displayName: 'Label',
-                        },
-                        {
-                            type: 'boolean',
-                            propName: 'hasPlaceholder',
-                            value: true,
-                            displayName: 'Placeholder',
-                        },
-                        {
-                            type: 'boolean',
-                            propName: 'hasDescription',
-                            value: true,
-                            displayName: 'Description',
-                        },
-                        {
-                            type: 'boolean',
-                            propName: 'isInvalid',
-                            value: false,
-                            displayName: 'Error state',
-                        },
-                        {
-                            type: 'boolean',
-                            propName: 'disabled',
-                            value: false,
-                            displayName: 'Disabled',
-                        },
-                    ],
-                }
+        },
+        hasPlaceholder: {
+            true: {
+                placeholder: 'The Button! It’s easy to use',
             }
-            component={(componentProps) => <TextareaExamplePreview {...componentProps} />}
-            code={
-`<Textarea
-    description="This can give us ideas on how to improve"
-    id="textarea-description"
-    label="Favourite CMDS component and why"
-    placeholder="The Button! It’s easy to use"
-/>
+        },
+        hideLabel: {
+            true: {
+                hideLabel: true,
+            },
+        },
+    },
+    properties: {
+        disabled: {
+            type: 'boolean',
+            disabledBy: {},
+        },
+        hasDescription: {
+            type: 'string',
+            disabledBy: {
+                hasDescription: [false]
+            },
+        },
+        hideLabel: {
+            type: 'boolean',
+            disabledBy: {},
+        },
+        hasPlaceholder: {
+            type: 'string',
+            disabledBy: {
+                hasPlaceholder: [false]
+            },
+        },
+        errorMessage: {
+            type: 'string',
+            disabledBy: {
+                isInvalid: [false],
+            },
+        },
+        isInvalid: {
+            type: 'boolean',
+            disabledBy: {},
+        },
+        required: {
+            type: 'boolean',
+            disabledBy: {},
+        },
+    },
+};
 
-// Autofocus (should only be applied on one element per page)
-<Textarea
-    isFocused={true}
-    id="textarea-description-focus"
-    label="Favourite CMDS component and why"
-/>
+interface TextareaStateProps {
+    hasLabel?: boolean;
+    hasDescription?: boolean;
+    hasPlaceholder?: boolean;
+}
 
-// Pre-filled
-<Textarea
-    isFocused={true}
-    id="textarea-description-focus"
-    label="Favourite CMDS component and why"
->
-    The Card; it’s rather complex and has many features but is easy to use.
-</Textarea>`
-            }
-        />
-    </React.Fragment>
-);
+const TextareaExamples = () => {
+    const [stateProps, onSetStateProps] = useState({});
+
+    const {hasLabel, hasDescription, hasPlaceholder} = stateProps as TextareaStateProps;
+
+    const bridgingStateProps = {
+        ...stateProps,
+        hideLabel: !hasLabel,
+        description: hasDescription,
+        placeholder: hasPlaceholder,
+    };
+
+    const codeSample = generateCodeSample(codeSampleConfig, bridgingStateProps);
+
+    return (
+        <React.Fragment>
+            <InteractiveExample
+                onPropChange={(change) => onSetStateProps(change)}
+                id="textarea"
+                defaultProps={
+                    {
+                        description: 'This can give us ideas on how to improve',
+                        errorMessage: 'Sorry, you need a better description',
+                        label: 'Favourite CMDS component and why',
+                        placeholder: 'The Button! It’s easy to use',
+                        hasLabel: true,
+                        hasPlaceholder: true,
+                        hasDescription: true,
+                        required: false,
+                        isInvalid: false,
+                        disabled: false,
+                    }
+                }
+                attributesData={
+                    {
+                        'Attributes': [
+                            {
+                                type: 'boolean',
+                                propName: 'required',
+                                value: false,
+                                displayName: 'Required',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'hasLabel',
+                                value: true,
+                                displayName: 'Label',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'hasPlaceholder',
+                                value: true,
+                                displayName: 'Placeholder',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'hasDescription',
+                                value: true,
+                                displayName: 'Description',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'isInvalid',
+                                value: false,
+                                displayName: 'Error state',
+                            },
+                            {
+                                type: 'boolean',
+                                propName: 'disabled',
+                                value: false,
+                                displayName: 'Disabled',
+                            },
+                        ],
+                    }
+                }
+                component={(componentProps) => <TextareaExamplePreview {...componentProps} />}
+                code={codeSample}
+    //             code={
+    // `<Textarea
+    //     description="This can give us ideas on how to improve"
+    //     id="textarea-description"
+    //     label="Favourite CMDS component and why"
+    //     placeholder="The Button! It’s easy to use"
+    // />
+
+    // // Autofocus (should only be applied on one element per page)
+    // <Textarea
+    //     isFocused={true}
+    //     id="textarea-description-focus"
+    //     label="Favourite CMDS component and why"
+    // />
+
+    // // Pre-filled
+    // <Textarea
+    //     isFocused={true}
+    //     id="textarea-description-focus"
+    //     label="Favourite CMDS component and why"
+    // >
+    //     The Card; it’s rather complex and has many features but is easy to use.
+    // </Textarea>`
+    //             }
+            />
+        </React.Fragment>
+    );
+}
 
 export {TextareaExamples};
