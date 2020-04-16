@@ -37,10 +37,14 @@ const packages = fs.readdirSync('..').map((key) => {
         : null;
     const folderName = key;
     const docPath = path.resolve(__dirname, '../../packages/', key, 'docs');
+    const srcPath = path.resolve(__dirname, '../../packages/', key, 'src');
     const sources = path.join(docPath, 'sources.js');
+    // what will happen if it doesn't find one
+    const variableFile = path.join(srcPath, 'variables.js');
     const changelogFile = path.join(docPath, 'CHANGELOG.md');
     const changelog = fs.existsSync(changelogFile) && fs.statSync(changelogFile).isFile();
 
+    const variables = fs.existsSync(variableFile) && fs.statSync(variableFile).isFile();
     // sources come as an array, we'll map over what we have
     const docs = require(sources).map((src) => {
         const {file} = src;
@@ -50,13 +54,13 @@ const packages = fs.readdirSync('..').map((key) => {
 
         const changelogData = changelog ? fs.readFileSync(changelogFile).toString() : '';
 
-        // const gen = docGen.parse(stripTypescript(code));
+        const variableData = variables ? fs.readFileSync(variableFile, 'utf8').toString() : '';
+
+        console.log('varibaleData', variableData);
 
         const gen = docGen.parse(code);
 
         const isChildComponent = !!src.child;
-
-        // console.log('what is gen: ', gen);
 
         return Object.assign(gen, {
             name: isChildComponent ? src.id : menuName,
@@ -69,6 +73,7 @@ const packages = fs.readdirSync('..').map((key) => {
             imports,
             changelog,
             changelogData,
+            variableData,
             status,
             version,
             qaHook,
@@ -152,13 +157,12 @@ const filterChildComponents = (component) => !component.isChildComponent;
 const groupByCategory = groupBy('category');
 
 const docsByName = docs.filter(filterChildComponents).reduce((acc, curr) => {
-
     const keyVal = curr.name;
 
     return {
         ...acc,
         [keyVal]: curr,
-    }
+    };
 }, {});
 
 const browseComponentsByCategory = groupByCategory(browseComponentsData);
@@ -178,15 +182,13 @@ const categories = docs.reduce((acc, curr) => {
     return acc.includes(category) ? acc : [...acc, category];
 }, []);
 
-const navigationData = docs
-    .filter(filterChildComponents)
-    .map((component) => {
-        const {name, folderName} = component;
-        return {
-            name,
-            folderName,
-        };
-    });
+const navigationData = docs.filter(filterChildComponents).map((component) => {
+    const {name, folderName} = component;
+    return {
+        name,
+        folderName,
+    };
+});
 
 fs.writeFileSync(
     path.resolve('src', 'browseComponentsData.js'),
@@ -220,6 +222,10 @@ fs.writeFileSync(
 
 fs.writeFileSync(path.resolve('src', 'docs.js'), `export const docs = ${JSON.stringify(docs)};`, 'utf8');
 
-fs.writeFileSync(path.resolve('src', 'docsByName.js'), `export const docsByName = ${JSON.stringify(docsByName)};`, 'utf8');
+fs.writeFileSync(
+    path.resolve('src', 'docsByName.js'),
+    `export const docsByName = ${JSON.stringify(docsByName)};`,
+    'utf8'
+);
 
 console.log('Docs generated!');

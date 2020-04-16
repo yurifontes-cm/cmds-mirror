@@ -57,4 +57,4 @@ const variables = [
 	},
 ];
 
-export {variables};
+module.exports = variables;
