@@ -1,44 +1,44 @@
 const variables = [
 	{
-		"id": "$cmds-lozenge-border-radius",
-		"value": "2"
+		'id': '$cmds-lozenge-border-radius',
+		'value': '2',
 	},
 	{
-		"id": "$cmds-lozenge-font-size",
-		"value": "$cmds-g-font-size-2x-small"
+		'id': '$cmds-lozenge-font-size',
+		'value': '$cmds-g-font-size-2x-small',
 	},
 	{
-		"id": "$cmds-lozenge-font-weight",
-		"value": "$cmds-g-font-weight-bold"
+		'id': '$cmds-lozenge-font-weight',
+		'value': '$cmds-g-font-weight-bold',
 	},
 	{
-		"id": "$cmds-lozenge-line-height",
-		"value": "1.2"
+		'id': '$cmds-lozenge-line-height',
+		'value': '1.2',
 	},
 	{
-		"id": "$cmds-lozenge-vertical-spacing",
-		"value": "$cmds-g-spacing-2x-small"
+		'id': '$cmds-lozenge-vertical-spacing',
+		'value': '$cmds-g-spacing-2x-small',
 	},
 	{
-		"id": "$cmds-lozenge-horizontal-spacing",
-		"value": "$cmds-g-spacing-small"
+		'id': '$cmds-lozenge-horizontal-spacing',
+		'value': '$cmds-g-spacing-small',
 	},
 	{
-		"id": "$cmds-lozenge-light-background-color",
-		"value": "$cmds-g-color-grey-100"
+		'id': '$cmds-lozenge-light-background-color',
+		'value': '$cmds-g-color-grey-100',
 	},
 	{
-		"id": "$cmds-lozenge-light-text-color",
-		"value": "$cmds-g-color-grey-700"
+		'id': '$cmds-lozenge-light-text-color',
+		'value': '$cmds-g-color-grey-700',
 	},
 	{
-		"id": "$cmds-lozenge-dark-background-color",
-		"value": "$cmds-g-color-grey-900"
+		'id': '$cmds-lozenge-dark-background-color',
+		'value': '$cmds-g-color-grey-900',
 	},
 	{
-		"id": "$cmds-lozenge-dark-text-color",
-		"value": "$cmds-g-color-white"
-	}
+		'id': '$cmds-lozenge-dark-text-color',
+		'value': '$cmds-g-color-white',
+	},
 ];
-    
+
 export {variables};
