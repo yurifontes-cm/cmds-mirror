@@ -1,9 +1,8 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {InteractiveExample} from '../Content/InteractiveExample';
+import {generateCodeSample} from './exampleHelpers';
 
 import {Tabs, Tab} from '@cmds/tabs';
-import {Spacing} from '@cmds/spacing';
-import {Codeblock} from '@cmds/codeblock';
 
 interface ComponentProps {
     [key: string]: any;
@@ -81,66 +80,135 @@ const TabsExamplePreview = ({componentProps}: ComponentProps) => {
     );
 }
 
-const TabsExamples = () => (
-    <React.Fragment>
-        <InteractiveExample
-            id="tabs"
-            defaultProps={
-                {
-                    appearance: 'dark',
+const codeSampleConfig = {
+    componentName: `Tabs`,
+    children: `<Tab
+        id="tab-1"
+        title="Ryan Yu"
+    >
+        Ryan likes basketball
+    </Tab>
+    <Tab
+        id="tab-2"
+        title="Chris Wright"
+    >
+        Chris likes avocado
+    </Tab>
+    <Tab
+        id="tab-3"
+        title="Georgie Cooke"
+    >
+        Georgie likes orange
+    </Tab>`,
+    implicitProperties: {
+        supplementaryText: true,
+    },
+    defaultProperties: `id="tabs-1"
+    label="UI Services"`,
+    conditionalProperties: {
+        appearance: {
+            dark: {
+                appearance: 'dark',
+            },
+            bright: {
+                appearance: 'bright',
+            },
+        },
+        supplementaryText: {
+            true: {
+                children: `<Tab
+        id="tab-1"
+        title="Ryan Yu"
+        supplementaryText="2017"
+    >
+        Ryan likes basketball
+    </Tab>
+    <Tab
+        id="tab-2"
+        title="Chris Wright"
+        supplementaryText="2015"
+    >
+        Chris likes avocado
+    </Tab>
+    <Tab
+        id="tab-3"
+        title="Georgie Cooke"
+        supplementaryText="2015"
+    >
+        Georgie likes orange
+    </Tab>`
+            },
+        },
+        children: {
+            children: 'ergdd'
+        }
+    },
+    properties: {
+        appearance: {
+            type: 'string',
+            disabledBy: {},
+        },
+        supplementaryText: {
+            type: true,
+            disabledBy: {
+                supplementaryText: [false],
+            }
+        },
+        children: {
+            type: 'string',
+            disabledBy: {
+                appearance: ['bright']
+            }
+        }
+    },
+};
+
+const TabsExamples = () => {
+    const [stateProps, onSetStateProps] = useState({});
+
+    const codeSample = generateCodeSample(codeSampleConfig, stateProps);
+
+    return (
+        <React.Fragment>
+            <InteractiveExample
+                onPropChange={(change) => onSetStateProps(change)}
+                id="tabs"
+                defaultProps={
+                    {
+                        appearance: 'dark',
+                    }
                 }
-            }
-            attributesData={
-                {
-                    'Appearance': [
-                        {
-                            type: 'choice',
-                            propName: 'appearance',
-                            value: 'dark',
-                            displayName: 'Dark',
-                        },
-                        {
-                            type: 'choice',
-                            propName: 'appearance',
-                            value: 'bright',
-                            displayName: 'Bright',
-                        },
-                    ],
-                    'Attributes': [
-                        {
-                            type: 'boolean',
-                            propName: 'supplementaryText',
-                            value: true,
-                            displayName: 'Supplementary text',
-                        },
-                    ]
+                attributesData={
+                    {
+                        'Appearance': [
+                            {
+                                type: 'choice',
+                                propName: 'appearance',
+                                value: 'dark',
+                                displayName: 'Dark',
+                            },
+                            {
+                                type: 'choice',
+                                propName: 'appearance',
+                                value: 'bright',
+                                displayName: 'Bright',
+                            },
+                        ],
+                        'Attributes': [
+                            {
+                                type: 'boolean',
+                                propName: 'supplementaryText',
+                                value: true,
+                                displayName: 'Supplementary text',
+                            },
+                        ]
+                    }
                 }
-            }
-            component={(componentProps) => <TabsExamplePreview {...componentProps} />}
-            code={
-`<Tabs label="Label for tab group">
-    <Tab
-        id="tab-id-1"
-        title="Tab text"
-    >
-        Tab content
-    </Tab>
-    <Tab
-        id="tab-id-2"
-        title="Tab text"
-    >
-        Tab content
-    </Tab>
-    <Tab
-        id="tab-id-3"
-        title="Tab text"
-    >
-        Tab content
-    </Tab>
-</Tabs>`
-            }
-        />
-    </React.Fragment>
-);
+                component={(componentProps) => <TabsExamplePreview {...componentProps} />}
+                code={codeSample}
+            />
+        </React.Fragment>
+    );
+}
 
 export {TabsExamples};
