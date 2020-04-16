@@ -1,6 +1,6 @@
 {
   "name": "@cmds/toast",
-  "version": "6.0.3",
+  "version": "6.0.4",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -17,7 +17,7 @@
     "preview": "cd ../.. && npm run preview @cmds/toast react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
-        "vars": "node -r esm ../../scripts/createvariables.js"
+    "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "notification",
