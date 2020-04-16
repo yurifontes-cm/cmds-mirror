@@ -1,6 +1,6 @@
 {
   "name": "@cmds/meter",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -18,7 +18,7 @@
     "preview": "cd ../.. && npm run preview @cmds/meter react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
-        "vars": "node -r esm ../../scripts/createvariables.js"
+    "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "category": "data-visualization",
   "files": [
