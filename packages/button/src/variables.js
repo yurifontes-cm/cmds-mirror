@@ -13,10 +13,12 @@ const variables = [
 	{
 		'id': '$cmds-button-border-radius',
 		'value': '$cmds-g-border-radius-small',
+		category: categories.border,
 	},
 	{
 		'id': '$cmds-button-small-font-size',
 		'value': '$cmds-g-font-size-x-small',
+		category: categories.type,
 	},
 	{
 		'id': '$cmds-button-none-color',
@@ -36,6 +38,7 @@ const variables = [
 	{
 		'id': '$cmds-button-link-destructive-font-weight',
 		'value': '$cmds-g-font-weight-normal',
+		category: categories.type,
 	},
 	{
 		'id': '$cmds-button-link-secondary-color',
@@ -45,6 +48,7 @@ const variables = [
 	{
 		'id': '$cmds-button-link-secondary-font-weight',
 		'value': '$cmds-g-font-weight-normal',
+		category: categories.type,
 	},
 	{
 		'id': '$cmds-button-primary-foreground-color',
