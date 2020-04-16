@@ -1,6 +1,6 @@
 {
   "name": "@cmds/input",
-  "version": "9.2.4",
+  "version": "9.2.5",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -17,7 +17,7 @@
     "preview": "cd ../.. && npm run preview @cmds/input react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
-        "vars": "node -r esm ../../scripts/createvariables.js"
+    "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "input",
