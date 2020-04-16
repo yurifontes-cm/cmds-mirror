@@ -1,17 +1,11 @@
 @import '@cmds/css-internal/index.scss';
 
-
 $cmds-overflow-menu-icon-padding: calc(rem($cmds-g-space-tiny) - 1px);
 $cmds-overflow-menu-border-radius: $cmds-g-border-radius-small;
-
 $cmds-overflow-menu-active-background-color: rgba($cmds-g-color-blue-600, 0.25);
-
 $cmds-overflow-menu-trigger-color: $cmds-g-color-text-primary;
 $cmds-overflow-menu-trigger-hover-focus-border-color: $cmds-g-color-grey-300;
-
 $cmds-overflow-menu-inner-zindex-layer: $cmds-g-layer-context-menu;
-
-// overflow menu box
 $cmds-overflow-menu-box-background-color: $cmds-g-color-white;
 $cmds-overflow-menu-box-border-color: $cmds-g-color-border-primary;
 $cmds-overflow-menu-box-border-radius: $cmds-g-border-radius-large;
@@ -21,4 +15,3 @@ $cmds-overflow-menu-box-font-size: $cmds-g-font-size;
 $cmds-overflow-menu-box-min-width: 255;
 $cmds-overflow-menu-box-vertical-spacing: $cmds-g-space-tiny;
 $cmds-overflow-menu-item-vertical-padding: 12;
-

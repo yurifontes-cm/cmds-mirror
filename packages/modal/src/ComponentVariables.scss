@@ -1,57 +1,33 @@
 @import '@cmds/css-internal/index.scss';
 
 $cmds-modal-vertical-spacing: $cmds-g-space-large;
-
- // overlay
 $cmds-modal-overlay-background-color: rgba($cmds-g-color-white, 0.6);
 $cmds-modal-overlay-zindex-layer: $cmds-g-layer-8;
-
-// modal takeover
 $cmds-modal-takeover-background-color: $cmds-g-color-white;
-
-// modal inner
 $cmds-modal-inner-background-color: $cmds-g-color-white;
 $cmds-modal-inner-border-color: $cmds-g-color-border-primary;
 $cmds-modal-inner-border-radius: 4;
 $cmds-modal-inner-bottom-margin: 50;
 $cmds-modal-inner-zindex-layer: $cmds-g-layer-9;
 $cmds-modal-inner-inside-vertical-spacing: $cmds-g-space-large;
-
-// actions
 $cmds-modal-action-between-spacing: $cmds-g-space-base;
-
-// close icon
 $cmds-modal-close-icon-color: $cmds-g-color-grey-700;
 $cmds-modal-close-icon-hover-color: $cmds-g-color-grey-500;
 $cmds-modal-close-icon-offset: 15;
-
-// header
 $cmds-modal-header-bottom-spacing: $cmds-g-space-medium;
-
-// heading
 $cmds-modal-heading-font-size: $cmds-g-font-size-2x-large;
 $cmds-modal-heading-font-weight: $cmds-g-font-weight-semi-bold;
-
-// content
 $cmds-modal-content-text-color: $cmds-g-color-grey-700;
-
-// size large
 $cmds-modal-size-large-inner-max-width: 1314;
 $cmds-modal-size-large-inner-bottom-spacing: $cmds-g-space-base;
 $cmds-modal-size-large-inner-top-offset: 50;
-
 $cmds-modal-size-large-mq-large-height-screen-inner-min-max-height: 800;
 $cmds-modal-size-large-mq-large-height-screen-inner-top-offset: 100;
-
 $cmds-modal-size-large-border-color: $cmds-g-color-grey-200;
 $cmds-modal-size-large-header-bottom-spacing: $cmds-g-space-large;
-
 $cmds-modal-size-large-content-bottom-spacing: $cmds-g-space-large;
-
 $cmds-modal-size-large-heading-content-top-spacing: $cmds-g-space-large;
 $cmds-modal-size-large-footer: $cmds-g-space-base;
-
-// structured
 $cmds-modal-structured-header-top-spacing: $cmds-g-space-large;
 $cmds-modal-structured-border-color: $cmds-g-color-grey-200;
 $cmds-modal-structured-vertical-spacing: $cmds-g-space-base;
