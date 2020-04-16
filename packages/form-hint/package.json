@@ -1,6 +1,6 @@
 {
   "name": "@cmds/form-hint",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "description": "An additional piece of text to help describe form elements, or their error states",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -17,7 +17,7 @@
     "preview": "cd ../.. && npm run preview @cmds/form-hint react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
-        "vars": "node -r esm ../../scripts/createvariables.js"
+    "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "forms",
