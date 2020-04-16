@@ -1,6 +1,6 @@
 {
   "name": "@cmds/overflow-menu",
-  "version": "4.1.2",
+  "version": "4.1.3",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -17,7 +17,7 @@
     "preview": "cd ../.. && npm run preview @cmds/overflow-menu react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
-        "vars": "node -r esm ../../scripts/createvariables.js"
+    "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "menu",
