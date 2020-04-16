@@ -63,6 +63,10 @@ const colorCategories = {
     border: 'Border',
 }
 
+const generalCategories = {
+    layers: 'Layers',
+}
+
 const colorCategoryKeys = Object.keys(colorCategories);
 
 const formCategories = {
@@ -77,6 +81,7 @@ const formCategories = {
 const categories = {
     ...formCategories,
     ...colorCategories,
+    ...generalCategories,
 }
 /**
  * Interface
@@ -184,6 +189,13 @@ const textTokens = [
         category: categories.text,
     }),
 
+    createGlobalToken({
+        id: '$cmds-g-color-link',
+        value: '$cmds-g-color-blue-600',
+        description: 'The main link colour for our application',
+        category: categories.text,
+    }),
+
     // red
     createGlobalToken({
         id: '$cmds-g-color-link-destructive',
@@ -192,10 +204,9 @@ const textTokens = [
         category: categories.text,
     }),
 
-    // green
     createGlobalToken({
-        id: '$cmds-g-color-link',
-        value: '$cmds-g-color-blue-600',
+        id: '$cmds-g-color-link-secondary',
+        value: '$cmds-g-color-grey-800',
         description: 'The main link colour for our application',
         category: categories.text,
     }),
@@ -418,7 +429,7 @@ const form = [
     // form spacing
     createGlobalToken({
         id: '$cmds-g-form-connect-right-spacing',
-        displayPropety: 'padding',
+        displayProperty: 'padding',
         value: '$cmds-g-space-tiny',
         keywords: ['font size', 'form'],
         category: categories.formSpacing,
@@ -427,7 +438,7 @@ const form = [
 
     createGlobalToken({
         id: '$cmds-g-form-label-spacing-below',
-        displayPropety: 'padding',
+        displayProperty: 'padding',
         value: '$cmds-g-spacing-x-small',
         keywords: ['font size', 'form', 'label'],
         category: categories.formSpacing,
@@ -437,7 +448,7 @@ const form = [
     // form sizing
     createGlobalToken({
         id: '$cmds-g-form-min-height',
-        displayPropety: 'padding',
+        displayProperty: 'padding',
         value: '46',
         keywords: ['min height', 'height', 'form'],
         category: categories.formSizing,
@@ -445,6 +456,71 @@ const form = [
     }),
 
 
+];
+
+const layerTokens = [
+    createGlobalToken({
+        id: '$cmds-g-layer-loader',
+        displayProperty: 'z-index',
+        value: '$cmds-g-layer-2',
+        keywords: ['layers'],
+        category: categories.layers,
+        description: 'Layer for loaders',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-layer-sticky',
+        displayProperty: 'z-index',
+        value: '$cmds-g-layer-3',
+        keywords: ['layers'],
+        category: categories.layers,
+        description: 'Layer for sticky headers',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-layer-popover',
+        displayProperty: 'z-index',
+        value: '$cmds-g-layer-4',
+        keywords: ['layers'],
+        category: categories.layers,
+        description: 'Layer for pop overs like inline dialogs',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-layer-context-menu',
+        displayProperty: 'z-index',
+        value: '$cmds-g-layer-5',
+        keywords: ['layers'],
+        category: categories.layers,
+        description: 'Layer for context menu',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-layer-page-progress',
+        displayProperty: 'z-index',
+        value: '$cmds-g-layer-7',
+        keywords: ['layers'],
+        category: categories.layers,
+        description: 'Layer for progress elements',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-layer-overlay',
+        displayProperty: 'z-index',
+        value: '$cmds-g-layer-8',
+        keywords: ['layers'],
+        category: categories.layers,
+        description: 'Layer for overlays',
+    }),
+
+    createGlobalToken({
+        id: '$cmds-g-layer-notification',
+        displayProperty: 'z-index',
+        value: '$cmds-g-layer-9',
+        keywords: ['layers'],
+        category: categories.layers,
+        description: 'Layer for system notifications',
+    }),
 ];
 
 export const globalTokens = [
@@ -455,4 +531,5 @@ export const globalTokens = [
     ...borders,
     ...formBase,
     ...form,
+    ...layerTokens,
 ];

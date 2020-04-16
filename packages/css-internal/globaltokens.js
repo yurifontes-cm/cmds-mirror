@@ -123,6 +123,24 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
+		"id": "$cmds-g-color-link",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Text",
+		"value": "$cmds-g-color-blue-600",
+		"description": "The main link colour for our application",
+		"keywords": [
+			"colors",
+			"colours",
+			"legacy",
+			"blue",
+			"blues"
+		],
+		"actualvalue": "#428cf4"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "background",
 		"id": "$cmds-g-color-link-destructive",
 		"hidden": false,
 		"type": "global-token",
@@ -141,20 +159,22 @@ const globalTokens = [
 	{
 		"aliasIds": [],
 		"displayProperty": "background",
-		"id": "$cmds-g-color-link",
+		"id": "$cmds-g-color-link-secondary",
 		"hidden": false,
 		"type": "global-token",
 		"category": "Text",
-		"value": "$cmds-g-color-blue-600",
+		"value": "$cmds-g-color-grey-800",
 		"description": "The main link colour for our application",
 		"keywords": [
 			"colors",
 			"colours",
 			"legacy",
-			"blue",
-			"blues"
+			"grey",
+			"greys",
+			"gray",
+			"grays"
 		],
-		"actualvalue": "#428cf4"
+		"actualvalue": "#717a8a"
 	},
 	{
 		"aliasIds": [],
@@ -559,7 +579,7 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
-		"displayProperty": "background",
+		"displayProperty": "padding",
 		"id": "$cmds-g-form-connect-right-spacing",
 		"hidden": false,
 		"type": "global-token",
@@ -574,7 +594,7 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
-		"displayProperty": "background",
+		"displayProperty": "padding",
 		"id": "$cmds-g-form-label-spacing-below",
 		"hidden": false,
 		"type": "global-token",
@@ -590,7 +610,7 @@ const globalTokens = [
 	},
 	{
 		"aliasIds": [],
-		"displayProperty": "background",
+		"displayProperty": "padding",
 		"id": "$cmds-g-form-min-height",
 		"hidden": false,
 		"type": "global-token",
@@ -603,6 +623,104 @@ const globalTokens = [
 			"form"
 		],
 		"actualvalue": "46"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "z-index",
+		"id": "$cmds-g-layer-loader",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Layers",
+		"value": "$cmds-g-layer-2",
+		"description": "Layer for loaders",
+		"keywords": [
+			"layers"
+		],
+		"actualvalue": "2"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "z-index",
+		"id": "$cmds-g-layer-sticky",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Layers",
+		"value": "$cmds-g-layer-3",
+		"description": "Layer for sticky headers",
+		"keywords": [
+			"layers"
+		],
+		"actualvalue": "3"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "z-index",
+		"id": "$cmds-g-layer-popover",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Layers",
+		"value": "$cmds-g-layer-4",
+		"description": "Layer for pop overs like inline dialogs",
+		"keywords": [
+			"layers"
+		],
+		"actualvalue": "4"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "z-index",
+		"id": "$cmds-g-layer-context-menu",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Layers",
+		"value": "$cmds-g-layer-5",
+		"description": "Layer for context menu",
+		"keywords": [
+			"layers"
+		],
+		"actualvalue": "5"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "z-index",
+		"id": "$cmds-g-layer-page-progress",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Layers",
+		"value": "$cmds-g-layer-7",
+		"description": "Layer for progress elements",
+		"keywords": [
+			"layers"
+		],
+		"actualvalue": "7"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "z-index",
+		"id": "$cmds-g-layer-overlay",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Layers",
+		"value": "$cmds-g-layer-8",
+		"description": "Layer for overlays",
+		"keywords": [
+			"layers"
+		],
+		"actualvalue": "8"
+	},
+	{
+		"aliasIds": [],
+		"displayProperty": "z-index",
+		"id": "$cmds-g-layer-notification",
+		"hidden": false,
+		"type": "global-token",
+		"category": "Layers",
+		"value": "$cmds-g-layer-9",
+		"description": "Layer for system notifications",
+		"keywords": [
+			"layers"
+		],
+		"actualvalue": "9"
 	}
 ];
 
