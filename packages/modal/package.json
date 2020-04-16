@@ -1,6 +1,6 @@
 {
   "name": "@cmds/modal",
-  "version": "14.2.2",
+  "version": "14.2.3",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -17,7 +17,7 @@
     "preview": "cd ../.. && npm run preview @cmds/modal react",
     "tagreset": "node ../../build/tagreset.js --tagversion",
     "start": "npm run preview",
-        "vars": "node -r esm ../../scripts/createvariables.js"
+    "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "overlays",
