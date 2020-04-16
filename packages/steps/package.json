@@ -1,6 +1,6 @@
 {
   "name": "@cmds/steps",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",
@@ -17,7 +17,7 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/steps",
     "preview": "cd ../.. && npm run preview @cmds/steps react",
     "start": "npm run preview",
-        "vars": "node -r esm ../../scripts/createvariables.js"
+    "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "keywords": [
     "feedback",
