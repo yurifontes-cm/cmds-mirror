@@ -6,7 +6,8 @@ const categories = {
 	spacing: 'Spacing',
 	border: 'Border',
 	shadow: 'Shadow',
-layer: 'Layers',
+	layer: 'Layers',
+motion: 'Motion',
 }
 
 const variables = [
