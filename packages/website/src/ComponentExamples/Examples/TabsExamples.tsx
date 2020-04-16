@@ -139,9 +139,6 @@ const codeSampleConfig = {
     </Tab>`
             },
         },
-        children: {
-            children: 'ergdd'
-        }
     },
     properties: {
         appearance: {
@@ -149,17 +146,11 @@ const codeSampleConfig = {
             disabledBy: {},
         },
         supplementaryText: {
-            type: true,
+            type: 'boolean',
             disabledBy: {
                 supplementaryText: [false],
             }
         },
-        children: {
-            type: 'string',
-            disabledBy: {
-                appearance: ['bright']
-            }
-        }
     },
 };
 
