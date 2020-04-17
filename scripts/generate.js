@@ -68,7 +68,10 @@ inquirer
             {
                 root: COMPONENT_DIR,
                 rules: templateRenameRules,
-                files: ['package.json', 'babel.config.js', 'tsconfig.json'],
+                files: ['package.json', 'babel.config.js', 'tsconfig.json', {
+                    input: 'yarnrc.txt',
+                    output: '.yarnrc',
+                }],
                 outputDir: `${outputDir}`
             },
             // website examples
