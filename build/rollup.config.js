@@ -43,6 +43,7 @@ export default [
             '@cmds/input',
             '@cmds/select',
             '@cmds/tooltip',
+            '@cmds/close-button',
             '@cm-utils/hex-to-rgb',
             '@cm-utils/is-color-dark',
             '@cm-utils/react-click-outside',

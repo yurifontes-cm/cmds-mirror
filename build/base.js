@@ -121,6 +121,7 @@ module.exports = function(env = 'dev') {
             // add internally required dependencies
             // to reduce file size
             '@cmds/datepicker': '@cmds/datepicker',
+            '@cmds/close-button': '@cmds/close-button',
             '@cmds/overflow-menu': '@cmds/overflow-menu',
             '@cmds/divider': '@cmds/divider',
             '@cmds/lozenge': '@cmds/lozenge',
