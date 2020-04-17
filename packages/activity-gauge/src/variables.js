@@ -29,12 +29,12 @@ const variables = [
 	{
 		'id': '$cmds-activity-gauge-inner-size',
 		'value': '160',
-		category: category.size,
+		category: categories.size,
 	},
 	{
 		'id': '$cmds-activity-gauge-info-size',
 		'value': '144',
-		category: category.size,
+		category: categories.size,
 	},
 	{
 		'id': '$cmds-activity-gauge-percentage-value-font-size',
