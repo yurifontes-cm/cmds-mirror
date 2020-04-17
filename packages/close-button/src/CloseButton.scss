@@ -1,0 +1,28 @@
+@import '@cmds/css-internal/index.scss';
+
+$cmds-close-button-color: $cmds-g-color-grey-700;
+$cmds-close-button-hover-color: $cmds-g-color-grey-500;
+
+$cmds-close-button-default-spacing: $cmds-g-space-small;
+$cmds-close-button-spacing-wide: 20;
+
+ .cmds-close-button {
+    color: $cmds-close-button-color;
+    padding: rem($cmds-close-button-default-spacing);
+    position: absolute;
+    right: 0;
+    top: 0;
+
+    &:hover {
+        color: $cmds-close-button-hover-color;
+    }
+
+    &:focus {
+        color: $cmds-close-button-hover-color;
+    }
+}
+
+ .cmds-close-button.cmds-close-button--wide {
+    padding-left: rem($cmds-close-button-spacing-wide);
+    padding-right: rem($cmds-close-button-spacing-wide);
+ }

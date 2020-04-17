@@ -1,0 +1,10 @@
+
+@import '@cmds/css-global/dist/cmds.css';
+@import '@cmds/icon/dist/component.css';
+
+.c-border-example {
+    position: relative;
+    border: 1px solid #ddd;
+    width: 100px;
+    height: 100px;
+}
