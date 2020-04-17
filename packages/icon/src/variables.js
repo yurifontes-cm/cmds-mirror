@@ -5,30 +5,35 @@ const categories = {
 	spacing: 'Spacing',
 	border: 'Border',
 	shadow: 'Shadow',
-layer: 'Layers',
-motion: 'Motion',
+	layer: 'Layers',
+	motion: 'Motion',
 }
 
 const variables = [
 	{
 		'id': '$cmds-icon-size-tiny',
 		'value': '8',
+		category: categories.size,
 	},
 	{
 		'id': '$cmds-icon-size-small',
 		'value': '16',
+		category: categories.size,
 	},
 	{
 		'id': '$cmds-icon-size-base',
 		'value': '24',
+		category: categories.size,
 	},
 	{
 		'id': '$cmds-icon-size-medium',
 		'value': '32',
+		category: categories.size,
 	},
 	{
 		'id': '$cmds-icon-size-x-large',
 		'value': '64',
+		category: categories.size,
 	},
 ];
 
