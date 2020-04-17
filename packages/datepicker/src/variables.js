@@ -26,11 +26,6 @@ const variables = [
 		category: categories.color,
 	},
 	{
-		"id": "$cmds-datepicker-calendar-background",
-		"value": "$cmds-g-color-medium-grey",
-		category: categories.color,
-	},
-	{
 		"id": "$cmds-datepicker-calendar-border-radius",
 		"value": "$cmds-g-border-radius-small",
 		category: categories.border,

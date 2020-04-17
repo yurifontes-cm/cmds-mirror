@@ -46,6 +46,7 @@
     "@cmds/css-internal": "*"
   },
   "devDependencies": {
+    "@cm-utils/react-preview-app": "^3.3.9",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
