@@ -17,7 +17,7 @@ packages/**/stories/
 packages/**/.storybook/
 packages/**/src/**/*.spec.js
 packages/website/**/*
-packages/datepicker
+packages/datepicker/**/*
 coverage
 packages/**/preview/
 proxyrep.config.js
