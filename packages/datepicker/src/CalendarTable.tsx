@@ -41,7 +41,8 @@ const CalendarTable = ({
 }: CalendarTableProps) => {
     const checkDisabled = ({day, selectedMonth: month, selectedYear: year}: SelectedDateType) => {
         if (disableDates !== null) {
-            const {past, future} = disableDates;
+            const {past, future} = disableDates as DisableDateTypes;
+    
             const currentDate = new Date(year, month + 1, parseInt(displayDate(day) as any), 10);
 
             // disable past dates
