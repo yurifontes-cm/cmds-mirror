@@ -47,14 +47,6 @@
     position: relative;
 }
 
-
-$cmds-toast-paragraph-font-size: $cmds-g-font-size;
-
-$cmds-toast-paragraph-spacing-below: $cmds-g-spacing-small;
-
-$cmds-toast-heading-font-weight: $cmds-g-font-weight-bold;
-$cmds-toast-heading-spacing-below: $cmds-g-spacing-x-small;
-
 .cmds-toast__inner > p {
     font-size: rem($cmds-toast-paragraph-font-size);
 }
