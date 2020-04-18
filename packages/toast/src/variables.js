@@ -11,6 +11,26 @@ const categories = {
 
 const variables = [
 	{
+		'id': '$cmds-toast-heading-font-weight',
+		'value': '$cmds-g-font-weight-bold',
+		category: categories.type,
+	},
+	{
+		'id': '$cmds-toast-heading-spacing-below',
+		'value': '$cmds-g-spacing-x-small',
+		category: categories.spacing,
+	},
+	{
+		'id': '$cmds-toast-paragraph-spacing-below',
+		'value': '$cmds-g-spacing-small',
+		category: categories.spacing,
+	},
+	{
+		'id': '$cmds-toast-paragraph-font-size',
+		'value': '$cmds-g-font-size',
+		category: categories.type,
+	},
+	{
 		'id': '$cmds-toast-padding',
 		'value': 'rem($cmds-g-space-base)',
 		category: categories.spacing,
