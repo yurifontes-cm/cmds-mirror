@@ -11,5 +11,6 @@ export {base} from './base';
 export {form} from './form';
 export {grid} from './grid';
 
+export {tokenMap} from './tokenmap';
 export {globalTokenMap} from './globaltokenmap';
 export {globalTokens} from './globaltokens';

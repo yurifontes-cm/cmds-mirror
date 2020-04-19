@@ -114,3 +114,4 @@ const createTokenFile = () => {
 }
 
 createTokenFile();
+createTokenMap();
