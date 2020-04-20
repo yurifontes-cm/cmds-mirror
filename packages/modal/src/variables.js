@@ -23,6 +23,7 @@ const variables = [
 	{
 		'id': '$cmds-modal-overlay-zindex-layer',
 		'value': '$cmds-g-layer-8',
+		category: categories.layer,
 	},
 	{
 		'id': '$cmds-modal-takeover-background-color',

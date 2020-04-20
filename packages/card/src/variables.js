@@ -88,7 +88,7 @@ const variables = [
 	{
 		'id': '$cmds-card-thumbnail-link-focus-opacity',
 		'value': '0.85',
-		categories: 'none',
+		category: 'none',
 	},
 	{
 		'id': '$cmds-card-title-link-color',
