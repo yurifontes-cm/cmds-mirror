@@ -6,7 +6,6 @@ import {DisplayVariable} from './DisplayVariable';
 
 // actualValue, description, category
 const VariableRow = ({variableId, aliasIds, value, type, description, category, actualValue, displayProperty}) => {
-    
     const copyCode = (event: React.FormEvent<HTMLButtonElement>) => {
         const {currentTarget} = event;
 
@@ -14,8 +13,6 @@ const VariableRow = ({variableId, aliasIds, value, type, description, category, 
 
         copy(targetText);
     };
-
-
 
     return (
         <tr>
@@ -36,21 +33,25 @@ const VariableRow = ({variableId, aliasIds, value, type, description, category, 
                                     </div>
                                 )}
                             </React.Fragment>
-                            {aliasIds.map((alias) => (
+                            {/* {aliasIds.map((alias) => (
                                 <div>
                                     <button onClick={copyCode}>
                                         <code>{alias}</code>
                                     </button>
                                 </div>
-                            ))}
+                            ))} */}
                         </div>
                     </Spacing>
                 </th>
                 {type === 'global-token' ? (
                     <React.Fragment>
-                            <Td verticalAlign="middle">
-                                <DisplayVariable variable={actualValue} displayProperty={displayProperty} copyCode={copyCode} />
-                            </Td>
+                        <Td verticalAlign="middle">
+                            <DisplayVariable
+                                variable={actualValue}
+                                displayProperty={displayProperty}
+                                copyCode={copyCode}
+                            />
+                        </Td>
                         <Td verticalAlign="middle">{category}</Td>
                     </React.Fragment>
                 ) : (
