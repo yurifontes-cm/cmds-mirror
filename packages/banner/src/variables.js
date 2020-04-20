@@ -95,31 +95,6 @@ const variables = [
 		category: categories.size,
 		displayProperty: 'padding',
 	},
-	{
-		'id': '$cmds-banner-close-icon-color',
-		'value': '$cmds-g-color-grey-700',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-banner-close-icon-hover-color',
-		'value': '$cmds-g-color-grey-500',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-banner-close-icon-spacing-vertical',
-		'value': '$cmds-g-space-small',
-		category: categories.spacing,
-		displayProperty: 'padding',
-
-	},
-	{
-		'id': '$cmds-banner-close-icon-spacing-horizontal',
-		'value': '20',
-		category: categories.size,
-		displayProperty: 'padding',
-	},
 ];
 
 module.exports = variables;

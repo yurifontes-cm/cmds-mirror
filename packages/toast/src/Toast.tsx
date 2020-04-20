@@ -1,7 +1,7 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {CloseIcon} from '@cmds/icon';
+import {CloseButton} from '@cmds/close-button';
 import './Toast.scss';
 
 interface Props {
@@ -70,9 +70,7 @@ class Toast extends PureComponent<Props> {
             <div className={toastClassList} role="alert">
                 <div className="cmds-toast__inner">
                     {onClose && (
-                        <button className={toastCloseClassList} onClick={onClose}>
-                            <CloseIcon size="16" />
-                        </button>
+                        <CloseButton spacing="even" className={toastCloseClassList} onClick={onClose} />
                     )}
                     {children}
                 </div>

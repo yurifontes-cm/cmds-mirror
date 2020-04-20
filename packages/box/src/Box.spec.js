@@ -1,4 +1,4 @@
-import {mount} from 'enzyme';
+import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {Box} from './Box';
 
@@ -71,7 +71,7 @@ describe('Box', () => {
     });
 
     it('should render a close button when `onClose` is defined', () => {
-        const wrapper = mount(
+        const wrapper = shallow(
             <Box onClose={() => {}}>
                 <p>Campaign Monitor</p>
             </Box>

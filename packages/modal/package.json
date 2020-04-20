@@ -42,6 +42,7 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/react-click-outside": "^2.3.0",
+    "@cmds/close-button": "^1.0.0",
     "prop-types": "^15.7.2",
     "react-focus-lock": "1.19.1"
   },

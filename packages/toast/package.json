@@ -45,11 +45,13 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
+    "@cmds/close-button": "^1.0.0",
     "@cmds/css-internal": "*",
     "prop-types": "^15.7.2"
   },
   "peerDependencies": {
-    "react": "^16.13.1"
+    "react": "^16.13.1",
+    "@cmds/close-button": "^1.0.0"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.9",

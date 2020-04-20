@@ -66,21 +66,6 @@ const variables = [
 		category: categories.spacing,
 	},
 	{
-		'id': '$cmds-modal-close-icon-color',
-		'value': '$cmds-g-color-grey-700',
-		category: categories.color,
-	},
-	{
-		'id': '$cmds-modal-close-icon-hover-color',
-		'value': '$cmds-g-color-grey-500',
-		category: categories.color,
-	},
-	{
-		'id': '$cmds-modal-close-icon-offset',
-		'value': '15',
-		category: categories.spacing,
-	},
-	{
 		'id': '$cmds-modal-header-bottom-spacing',
 		'value': '$cmds-g-space-medium',
 		category: categories.spacing,

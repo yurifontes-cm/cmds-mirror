@@ -40,29 +40,6 @@ const variables = [
 		category: categories.color,
 		displayProperty: 'background',
 	},
-	{
-		'id': '$cmds-box-close-icon-color',
-		'value': '$cmds-g-color-grey-700',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-box-close-icon-hover-color',
-		'value': '$cmds-g-color-grey-500',
-		category: categories.color,
-		displayProperty: 'background',
-	},
-	{
-		'id': '$cmds-box-close-icon-vertical-spacing',
-		'value': '16',
-		category: categories.spacing,
-		displayProperty: 'padding',
-	},
-	{
-		'id': '$cmds-box-close-icon-horizontal-spacing',
-		'value': '20',
-		category: categories.spacing,
-	},
 ];
 
 module.exports = variables;

@@ -1,12 +1,9 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import {CautionIcon, CloseCircleIcon, CloseIcon, InfoIcon, TickIcon} from '@cmds/icon';
+import {CautionIcon, CloseCircleIcon, InfoIcon, TickIcon} from '@cmds/icon';
 import './Banner.scss';
-
-// eslint-disable-next-line max-len
-const closeSVGPath =
-    'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
+import {CloseButton} from '@cmds/close-button';
 
 export interface Props {
     appearance: 'error' | 'info' | 'caution' | 'success';
@@ -102,9 +99,7 @@ class Banner extends PureComponent<Props, {}> {
                     </div>
                 </div>
                 {callBackFn && (
-                    <button aria-label="Close the banner" className="cmds-banner__close" onClick={callBackFn}>
-                        <CloseIcon size="16" />
-                    </button>
+                    <CloseButton className="cmds-banner__close" ariaLabel="Close the banner" onClick={callBackFn} size="small" spacing="wide" />
                 )}
             </div>
         );

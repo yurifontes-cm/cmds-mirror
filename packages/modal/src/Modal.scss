@@ -86,19 +86,6 @@
     padding-bottom: rem($cmds-modal-header-bottom-spacing);
 }
 
-.cmds-modal__close {
-    color: $cmds-modal-close-icon-color;
-    line-height: 0;
-    position: absolute;
-    right: rem($cmds-modal-close-icon-offset);
-    top: rem($cmds-modal-close-icon-offset);
-    transition: color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
-
-    &:hover {
-        color: $cmds-modal-close-icon-hover-color;
-    }
-}
-
 .cmds-modal__heading {
     font-size: rem($cmds-modal-heading-font-size);
     font-weight: $cmds-modal-heading-font-weight;

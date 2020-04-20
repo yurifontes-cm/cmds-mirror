@@ -18,18 +18,6 @@
     box-shadow: none;
 }
 
-.cmds-box__close {
-    color: $cmds-box-close-icon-color;
-    padding: rem($cmds-box-close-icon-vertical-spacing) rem($cmds-box-close-icon-horizontal-spacing);
-    position: absolute;
-    right: 0;
-    top: 0;
-
-    &:hover {
-        color: $cmds-box-close-icon-hover-color;
-    }
-}
-
 /**
  * Spacing.
  *

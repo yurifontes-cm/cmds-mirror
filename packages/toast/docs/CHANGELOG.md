@@ -1,3 +1,6 @@
+#### 7.0.0 (20 Apr 2020)
+* Change: Introduce a better way to manage consistency between our close buttons. This now brings in a dependency which will need its css brought to any app using it. (we'll need to import `@cmds/close-button/dist/component.css`)
+
 #### 6.0.3 (13 Apr 2020)
 
 * Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.

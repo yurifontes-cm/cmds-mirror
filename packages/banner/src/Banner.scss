@@ -83,18 +83,6 @@
     }
 }
 
-.cmds-banner__close {
-    color: $cmds-banner-close-icon-color;
-    padding: rem($cmds-banner-close-icon-spacing-vertical) rem($cmds-banner-close-icon-spacing-horizontal);
-    position: absolute;
-    right: 0;
-    top: 0;
-
-    &:hover {
-        color: $cmds-banner-close-icon-hover-color;
-    }
-}
-
 .cmds-banner__icon {
     min-width: rem($cmds-banner-icon-min-width);
 
