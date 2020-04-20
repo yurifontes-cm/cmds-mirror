@@ -340,19 +340,19 @@ const variables = [
 		'id': '$cmds-button-icon-left-margin',
 		'value': '$cmds-button-padding-ends',
 		category: categories.spacing,
-		displayPropety: 'padding',
+		displayProperty: 'padding',
 	},
 	{
 		'id': '$cmds-button-icon-dimensions',
 		'value': '16',
 		category: categories.size,
-		displayPropety: 'padding',
+		displayProperty: 'padding',
 	},
 	{
 		'id': '$cmds-button-icon-margin',
 		'value': '12',
 		category: categories.spacing,
-		displayPropety: 'padding',
+		displayProperty: 'padding',
 	},
 	{
 		'id': '$cmds-button-transition',
