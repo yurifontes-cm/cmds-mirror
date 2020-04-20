@@ -1,3 +1,6 @@
+#### 9.0.10 (20 Apr 2020)
+* Fix: Decrease sticky header left padding area to be flush with checkbox size.
+
 #### 9.0.9 (14 Apr 2020)
 * Fix: Reduce sticky header `z-index` level so that action menu will always sit on top.
 
