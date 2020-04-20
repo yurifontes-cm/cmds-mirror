@@ -1,4 +1,4 @@
-#### 9.0.10 (20 Apr 2020)
+#### 9.0.11 (20 Apr 2020)
 * Fix: Decrease sticky header left padding area to be flush with checkbox size.
 
 #### 9.0.9 (14 Apr 2020)
