@@ -1,6 +1,6 @@
 {
   "name": "@cmds/toast",
-  "version": "6.0.4",
+  "version": "7.0.0",
   "description": "",
   "main": "dist",
   "typings": "dist/index.d.ts",
@@ -50,8 +50,8 @@
     "prop-types": "^15.7.2"
   },
   "peerDependencies": {
-    "react": "^16.13.1",
-    "@cmds/close-button": "^1.0.0"
+    "@cmds/close-button": "^1.0.0",
+    "react": "^16.13.1"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.9",
