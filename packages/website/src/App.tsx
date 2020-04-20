@@ -56,43 +56,45 @@ import {Toggle} from '@cmds/toggle';
 import './App.scss';
 
 const ContentRoute = ({routeProps, name}) => {
-
     const libraryComponent = docsByName[name];
 
     return (
         <ContentErrorBoundary>
-            <Content data={{
-                ...routeProps,
-                ...libraryComponent,
-            }} />
+            <Content
+                data={{
+                    ...routeProps,
+                    ...libraryComponent,
+                }}
+            />
         </ContentErrorBoundary>
     );
 };
 
 const App = () => {
-    const lolTheme = (event) => {
-        const appWrapper = document.querySelector('.c-docs-app');
+    // april fools
+    // const lolTheme = (event) => {
+    //     const appWrapper = document.querySelector('.c-docs-app');
 
-        if (event.target.checked) {
-            appWrapper.classList.add('lol-dark');
-        }
-        else {
-            appWrapper.classList.remove('lol-dark');
-        }
-    }
+    //     if (event.target.checked) {
+    //         appWrapper.classList.add('lol-dark');
+    //     } else {
+    //         appWrapper.classList.remove('lol-dark');
+    //     }
+    // };
 
     return (
         <Router>
             <ScrollToTop />
             <div className="l-docs-app c-docs-app">
-                <div style={{position: 'absolute', right: '1rem', top: '1rem'}}>
+                {/* April fools */}
+                {/* <div style={{position: 'absolute', right: '1rem', top: '1rem'}}>
                     <Toggle
                         id="toggle-theme"
                         label="Toggle lol mode"
                         onChange={lolTheme}
                         hideLabel={true}
                     />
-                </div>
+                </div> */}
                 <Sidebar />
                 {/** Overview routes  */}
                 <Route exact={true} path="/browse" render={() => <BrowseExplorer />} />/
@@ -142,22 +144,21 @@ const App = () => {
                 <Route exact={true} path="/words" render={() => <WordList />} />
                 <Route exact={true} path="/words-phrases" render={() => <WordsPhrases />} />
                 {/** End: Writing routes */}
-                {navigationData
-                    .map((x, index) => {
-                        return (
-                            <React.Fragment>
-                                <Route
-                                    exact={true}
-                                    key={`route-${index}`}
-                                    path={`/${x.folderName}/:topic?`}
-                                    render={(routeProps) => <ContentRoute name={x.name} routeProps={routeProps} />}
-                                />
-                            </React.Fragment>
-                        );
-                    })}
+                {navigationData.map((x, index) => {
+                    return (
+                        <React.Fragment>
+                            <Route
+                                exact={true}
+                                key={`route-${index}`}
+                                path={`/${x.folderName}/:topic?`}
+                                render={(routeProps) => <ContentRoute name={x.name} routeProps={routeProps} />}
+                            />
+                        </React.Fragment>
+                    );
+                })}
             </div>
         </Router>
     );
-}
+};
 
 export default App;
