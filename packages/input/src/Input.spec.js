@@ -124,4 +124,19 @@ describe('Input', () => {
 
         expect(wrapper.find('.cmds-form-hint').text()).toEqual('this is an input');
     });
+
+    it('should render the counter', () => {
+        const wrapper = mount(
+            <Input
+                description="this is an input"
+                id="yep"
+                label="Place"
+                placeholder="this is one"
+                maxLength={30}
+                isCounterVisible={true}
+            />
+        );
+
+        expect(wrapper.find('.cmds-input__counter-number').length).toEqual(1);
+    });
 });

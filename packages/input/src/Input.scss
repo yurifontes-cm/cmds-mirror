@@ -17,8 +17,7 @@
     line-height: $cmds-input-line-height;
     min-height: rem($cmds-input-min-height);
     outline: 0;
-    padding: rem($cmds-input-padding-vertical)
-             rem($cmds-input-padding-horizontal);
+    padding: rem($cmds-input-padding-vertical) rem($cmds-input-padding-horizontal);
     transition: $cmds-input-transition;
     width: 100%;
 
@@ -113,4 +112,21 @@
 
 .cmds-input__connect-right > .cmds-select {
     margin-left: rem($cmds-input-connect-right-spacing);
+}
+
+/**
+ * Character counter
+ */
+
+.cmds-input__counter {
+    display: flex;
+    justify-content: space-between;
+}
+
+.cmds-input__counter-number {
+    color: $cmds-g-color-text-secondary-medium;
+    font-size: rem(12);
+    margin-left: rem(20);
+    margin-top: rem(4);
+    white-space: nowrap;
 }
