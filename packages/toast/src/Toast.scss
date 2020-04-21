@@ -60,20 +60,6 @@
     margin-bottom: rem($cmds-toast-heading-spacing-below);
 }
 
-.cmds-toast__close {
-    color: $cmds-toast-close-icon-color;
-    line-height: 0;
-    padding: rem($cmds-toast-close-icon-spacing);
-    position: absolute;
-    right: 0;
-    top: 0;
-    transition: color $cmds-g-transition-instant $cmds-g-transition-ease-in-out;
-
-    &:hover {
-        color: $cmds-toast-close-icon-hover-color;
-    }
-}
-
 /**
  * Toaster styles.
  */

@@ -4,13 +4,8 @@ import classNames from 'classnames';
 import './Modal.scss';
 import FocusLock from 'react-focus-lock';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
-
+import {CloseButton} from '@cmds/close-button';
 import {Button} from '@cmds/button';
-
-// eslint-disable-next-line max-len
-const closeSVGPath =
-    // eslint-disable-next-line max-len
-    'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
 
 interface ActionObject {
     [key: string]: any;
@@ -268,11 +263,7 @@ class Modal extends PureComponent<Props> {
                                 {footerText && <p className="cmds-modal__footer-text">{footerText}</p>}
 
                                 {closeButton && (
-                                    <button className="cmds-modal__close" onClick={onClose}>
-                                        <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24">
-                                            <path d={closeSVGPath} fill="currentColor" />
-                                        </svg>
-                                    </button>
+                                    <CloseButton className="cmds-modal__close" onClick={onClose} size="large" spacing="even" />
                                 )}
                             </div>
                         </ReactClickOutside>
