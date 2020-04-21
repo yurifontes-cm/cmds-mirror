@@ -24,3 +24,5 @@ proxyrep.config.js
 lib/
 generatetokens.js
 globaltokens.js
+globaltokenmap.js
+tokenmap.js
