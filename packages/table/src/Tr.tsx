@@ -21,6 +21,7 @@ interface TrProps {
     id: string;
     isActive?: boolean;
     isActionsHidden?: boolean;
+    isDisabled?: boolean;
     isFavoriteEnabled?: boolean;
     isFavorited?: boolean;
     isSelectable?: boolean;
@@ -77,7 +78,10 @@ class Tr extends PureComponent<TrProps> {
         /**
          * Signals if the component is in an active state. Will apply to `data-table` appearance only.
          */
-        isActive: PropTypes.bool,
+        isDisabled: PropTypes.bool,
+        /**
+         * Signals if the component is in an disabled state.
+         */
         /**
          * Signals if the component has the ability to be favorited.
          */
@@ -118,6 +122,7 @@ class Tr extends PureComponent<TrProps> {
             children,
             href,
             isActionsHidden,
+            isDisabled,
             isFavoriteEnabled,
             isFavorited,
             isSelectable,
@@ -137,9 +142,10 @@ class Tr extends PureComponent<TrProps> {
                     {
                         'cmds-tr': true,
                         'is-active': isActive,
+                        'is-disabled': isDisabled,
                         'is-selectable': isSelectable,
-                        'is-selectable--visible': isSelectableVisible,
-                        'is-selectable--hidden': isSelectableVisible === false,
+                        'is-selectable--visible': !isDisabled && isSelectableVisible,
+                        'is-selectable--hidden': isDisabled || isSelectableVisible === false,
                         'is-selected': isSelected,
                         'is-favorite': isFavoriteEnabled,
                     }
@@ -204,7 +210,7 @@ class Tr extends PureComponent<TrProps> {
                                             Favorite {label}
                                         </label>
                                     </div>
-                                    {hasRowHref ? (
+                                    {(hasRowHref && !isDisabled) ? (
                                         <a href={href}>{cellContent}</a>
                                     ) : (
                                         cellContent
@@ -215,8 +221,10 @@ class Tr extends PureComponent<TrProps> {
                     }
 
                     return (
-                        <td className={classList}>
-                            {hasRowHref ? (
+                        <td
+                            className={classList}
+                        >
+                            {(hasRowHref && !isDisabled) ? (
                                 <a href={href}>{cellContent}</a>
                             ) : (
                                 cellContent
@@ -226,7 +234,7 @@ class Tr extends PureComponent<TrProps> {
                 })}
                 {actions && (
                     <td className="cmds-td cmds-td--actions cmds-td--vertical-align-middle">
-                        {!isActionsHidden ? (
+                        {(!isActionsHidden && !isDisabled) ? (
                             <div className="cmds-td__overflow-actions-menu">
                                 <OverflowMenu
                                     id={`tr-${id}`}
