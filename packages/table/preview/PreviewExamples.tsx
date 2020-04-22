@@ -3610,10 +3610,6 @@ const examples = [
         component: verticalAlignmentMiddle,
     },
     {
-        name: 'Campaigns table',
-        component: campaignsTable,
-    },
-    {
         name: 'Table with checkbox',
         component: checkboxTable,
     },
