@@ -438,6 +438,7 @@
     padding-top: rem($cmds-table-density-compact-td-vertical-spacing);
 }
 
+.cmds-table.cmds-table--density-compact .cmds-tr.is-favorite .cmds-td,
 .cmds-table.cmds-table--density-compact .cmds-tr.is-selectable .cmds-td {
     height: auto;
 }
