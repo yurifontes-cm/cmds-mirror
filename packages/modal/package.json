@@ -44,7 +44,7 @@
     "@cm-utils/react-click-outside": "^2.3.0",
     "@cmds/close-button": "^1.0.0",
     "prop-types": "^15.7.2",
-    "react-focus-lock": "1.19.1"
+    "react-focus-lock": "1.19.0"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.9",
