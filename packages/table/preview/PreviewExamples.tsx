@@ -797,7 +797,6 @@ const cellSpacingNone = () => (
     </Table>
 );
 
-
 const hasBorderBottom = () => (
     <Table hasBorderBottom={true}>
         <thead>
@@ -1323,7 +1322,7 @@ const selectableDataTableVisible = () => (
 
 const selectableDataTableHidden = () => (
     <React.Fragment>
-        <Spacing outsideSize="large">
+        <Spacing below="large">
             <Banner>
                 <p>You should not be able to click on or even keyboard focus on the checkbox in this table</p>
             </Banner>
@@ -1551,7 +1550,7 @@ const selectableDataTableHidden = () => (
 
 const selectableDataTableChoices = () => (
     <React.Fragment>
-        <Spacing outsideSize="large">
+        <Spacing below="large">
             <Banner>
                 <p>You should not be able to click on or even keyboard focus on the checkbox in this table</p>
             </Banner>
@@ -1837,12 +1836,14 @@ const selectableTableData = [
         href: 'https://cmds.campmon.com/',
         campaignName: 'I’ll Race You Home',
         lastEdited: '1 day ago',
+        isSelectable: false,
     },
     {
         id: '6',
         href: 'https://cmds.campmon.com/',
         campaignName: 'She Knows',
         lastEdited: '2 days ago',
+        isSelectable: false,
     },
     {
         id: '7',
@@ -1961,7 +1962,7 @@ class SelectableTable extends Component<SelectableTableProps, SelectableTableSta
 
         return (
             <React.Fragment>
-                <Spacing childrenSize="large">
+                <Spacing between="large">
                     <Banner>
                         <p>Behaviour for this table:</p>
                         <ul className="c-list">
@@ -2077,7 +2078,7 @@ class FavoriteTable extends Component<{}, FavoriteTableState> {
 
         return (
             <React.Fragment>
-                <Spacing outsideSize="large">
+                <Spacing below="large">
                     <Banner>
                         <p>Unfilled stars should be visible at all times</p>
                     </Banner>
@@ -2192,7 +2193,7 @@ class FavoriteSelectableTable extends Component<{}, FavoriteTableState> {
 
         return (
             <React.Fragment>
-                <Spacing outsideSize="large">
+                <Spacing below="large">
                     <Banner>
                         <p>Unfilled stars should be visible at all times</p>
                     </Banner>
@@ -3579,6 +3580,65 @@ const StickyCompactWithOffsetSelectable = () => {
     );
 }
 
+const disabledRow = () => {
+    return (
+        <React.Fragment>
+            <Table appearance="data-table">
+                <thead>
+                    <tr>
+                        <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                        <Th textAlign="left" cellSpacing="none">Campaign</Th>
+                        <Th width="19%" textAlign="left">Last edited</Th>
+                        <Th width="72">
+                            <span className="cmds-g-visuallyhidden">Other actions</span>
+                        </Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {selectableTableData.map((item, i) => (
+                        <Tr
+                            onSelect={(event) => {
+
+                                const isUnchecked = !(event as React.FormEvent<HTMLInputElement>).currentTarget.checked;
+
+                                const isMouseEvent = (event as React.MouseEvent).nativeEvent.offsetX;
+
+                                this.onSelectChange(item.id);
+                                if (event && isMouseEvent && isUnchecked) {
+                                    const element = (document.activeElement as HTMLElement);
+
+                                    if (element) {
+                                        element.blur();
+                                    }
+                                }
+                            }}
+                            isSelectableVisible={true}
+                            isSelectable={true}
+                            id={item.id}
+                            actions={tableActionsData}
+                            href={item.href}
+                            label={item.campaignName}
+                            isDisabled={item.isSelectable === false && true}
+                        >
+                            <Td verticalAlign="middle">{item.campaignName}</Td>
+                            <Td verticalAlign="middle" textAlign="left">
+                                <div>
+                                <div>{item.lastEdited}</div>
+                                {item.extra ?
+                                <div>{item.extra}</div> : null}
+                                {item.additional ?
+                                        <div>{item.additional}</div> : null
+                                }
+                                </div>
+                            </Td>
+                        </Tr>
+                    ))}
+                </tbody>
+            </Table>
+        </React.Fragment>
+    );
+}
+
 const examples = [
 
     {
@@ -3649,6 +3709,26 @@ const examples = [
         component: tableRowLeft,
     },
     {
+        name: 'Disabled row',
+        category: 'Table row',
+        component: disabledRow,
+    },
+    {
+        name: 'Selected row',
+        category: 'Table row',
+        component: tableWithIsSelected,
+    },
+    {
+        name: 'Row fade',
+        category: 'Table row',
+        component: fadingTable,
+    },
+    {
+        name: 'Actions Hidden',
+        category: 'Table row',
+        component: tableWithActionsHidden,
+    },
+    {
         name: 'No spacing',
         category: 'Cell spacing',
         component: cellSpacingNone,
@@ -3659,11 +3739,6 @@ const examples = [
         component: hasBorderBottom,
     },
     {
-        name: 'First entry fades in and out when active / inactive',
-        category: 'IsActive Fading',
-        component: fadingTable,
-    },
-    {
         name: 'Compact',
         category: 'Density',
         component: densityCompactTable,
@@ -3672,16 +3747,6 @@ const examples = [
         name: 'Comfortable',
         category: 'Density',
         component: densityComfortableTable,
-    },
-    {
-        name: 'Actions Hidden',
-        category: 'isActionsHidden',
-        component: tableWithActionsHidden,
-    },
-    {
-        name: 'Selected',
-        category: 'isSelected',
-        component: tableWithIsSelected,
     },
     {
         name: 'Default',

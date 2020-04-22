@@ -1,3 +1,6 @@
+#### 9.1.0 (22 Apr 2020)
+* Add: `isDisabled` property to allow a row to be disabled.
+
 #### 9.0.11 (20 Apr 2020)
 * Fix: Decrease sticky header left padding area to be flush with checkbox size.
 
