@@ -205,14 +205,16 @@
       "/packages/cm-header/src/HeaderDataProvider.jsx",
       "/packages/website/",
       "/packages/heading/",
-      "/packages/confetti/"
+      "/packages/confetti/",
+      "/packages/modal/node_modules/"
     ],
     "testPathIgnorePatterns": [
       "/templates/",
       "/packages/cm-header/src/HeaderDataProvider.jsx",
       "/packages/website/",
       "/packages/heading/",
-      "/packages/css-global/src/"
+      "/packages/css-global/src/",
+      "/packages/modal/node_modules/"
     ],
     "transformIgnorePatterns": [
       "/node_modules/(?!(@cm-utils/.+/.*?\\.js$))"
