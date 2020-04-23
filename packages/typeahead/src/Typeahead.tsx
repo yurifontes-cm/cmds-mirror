@@ -61,7 +61,7 @@ interface Props {
     /** Allows to add new text in the input field */
     allowNewText?: boolean;
     /** Default value for the input field */
-    defaultValue?: string;
+    defaultValue?: string | Data[];
     /** Allows new options to be created in the Typeahead menu */
     isCreatable?: boolean;
     /** Whether the menu is open */
@@ -254,6 +254,7 @@ class Typeahead extends PureComponent<Props, State> {
                     isDisabled={isDisabled}
                     instanceId={id}
                     isMulti={isMulti}
+                    defaultValue={defaultValue as Data[]}
                     placeholder={placeholder}
                     noOptionsMessage={(inputObj) => (hideNoOptions ? null : 'No options')}
                     styles={prefixText && (colourStyles as any)}
