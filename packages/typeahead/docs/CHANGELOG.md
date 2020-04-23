@@ -1,3 +1,7 @@
+#### 6.5.1 (23 Apr 2020)
+* Fix: Add `option` type for `defaultValue` to allow option from dataset to be used as a value.
+* Fix: Make `errorMessage` and `isValidNewOption` optional.
+
 #### 6.5.0 (10 Mar 2020)
 * Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 

@@ -13,7 +13,6 @@ const SetupMonolith = () => {
 
     return (
         <React.Fragment>
-
             <WalkthroughIntroduction heading="Set up monolith front-end">
                 If you've never set up the monolith front-end, this section will give you what you need to get started.
                 In this section we'll cover what you need to install to get your first build running.
@@ -40,10 +39,18 @@ const SetupMonolith = () => {
                         using to build everything with.
                     </li>
                     <li>
+                        Use yarn to install <Highlight>Lerna</Highlight>. In the createsend.com directory run{' '}
+                        <Highlight>yarn global add lerna</Highlight>
+                    </li>
+                    <li>
+                        Run <Highlight>lerna bootstrap</Highlight> - this will ensure the new Eng prod front end
+                        deployment set-up will have access to the same packages as the classic monolith.
+                    </li>
+                    {/* <li>
                         Ensure you're in <Highlight>/createsend.com/app</Highlight>, then type{' '}
                         <Highlight>yarn</Highlight> - this will install dependencies, if its your first time it'll take
                         a few minutes.
-                    </li>
+                    </li> */}
                 </ol>
             </Spacing>
 
@@ -51,12 +58,13 @@ const SetupMonolith = () => {
                 <h3>Step 2: Verify your install worked</h3>
             </Spacing>
             <p>
-                Ensure you've pulled the latest copy of master, run <Highlight>yarn run build</Highlight> to see if it
+                Ensure you've pulled the latest copy of master, make sure you're in{' '}
+                <Highlight>createsend.com/app</Highlight> then run <Highlight>yarn run build</Highlight> to see if it
                 builds correctly.
             </p>
             <img className="c-walkthrough-image" src={yarnruntest} alt="Yarn run build" />
         </React.Fragment>
     );
-}
+};
 
 export {SetupMonolith};

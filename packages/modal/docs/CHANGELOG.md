@@ -1,3 +1,6 @@
+#### 15.0.0 (20 April 2020)
+* Change: Introduce a better way to manage consistency between our close buttons. This now brings in a dependency which will need its css brought to any app using it. (we'll need to import `@cmds/close-button/dist/component.css`)
+
 #### 14.2.0 (27 Mar 2020)
 * Add: New `structured` appearance, allowing for flexible Modal content with a structured header and footer (if `actions` are supplied).
 

@@ -11,6 +11,9 @@ import {exampleRegister} from '~examples/Examples';
 import {ComponentAPI} from './ComponentAPI';
 import {InstallationInstructions} from './InstallationInstructions';
 
+import {docsVariablesByName} from '../../docsVariablesByName';
+import {ComponentSpecs} from './ComponentSpecs';
+
 const Content = ({data}) => {
     const {ga = () => {}} = window;
 
@@ -36,6 +39,9 @@ const Content = ({data}) => {
         changelogData,
         qaHook,
     } = data;
+
+    const componentSpecs = docsVariablesByName[name];
+
     const ComponentPreview = componentPreviewRegister[name];
     const ExampleMarkup = exampleRegister[name];
     const ComponentGuidelines = guidelinesRegister[name];
@@ -51,6 +57,7 @@ const Content = ({data}) => {
     const propsSection = props ? ['props'] : [];
     const testingSection = qaHook !== '' ? ['testing'] : [];
     const changelogSection = changelog ? ['changelog'] : [];
+    const specs = componentSpecs ? ['specs'] : [];
 
     const constructedSections = [
         ...usageSection,
@@ -59,6 +66,7 @@ const Content = ({data}) => {
         'installation',
         ...testingSection,
         ...changelogSection,
+        ...specs,
     ];
 
     const [currentTab, setActiveTab] = useState(0);
@@ -212,6 +220,11 @@ const Content = ({data}) => {
                                     </Spacing>
                                 </div>
                             </Spacing>
+                        </Tab>
+                    )}
+                    {Boolean(componentSpecs && componentSpecs.length !== 0) && (
+                        <Tab id="specs" title="Specs">
+                            <ComponentSpecs name={name} />
                         </Tab>
                     )}
                 </Tabs>

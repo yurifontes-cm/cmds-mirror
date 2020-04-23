@@ -1,6 +1,6 @@
 import React, {Component} from 'react';
 import {Button} from '../src/Button';
-import {AddIcon, CloseCircleIcon, ThumbnailIcon, ListIcon} from '@cmds/icon';
+import {AddIcon, CloseCircleIcon, HorizontalArrowIcon, ThumbnailIcon, ListIcon} from '@cmds/icon';
 
 type State = {
     isLoading: boolean;
@@ -130,6 +130,29 @@ const buttonIconLeft = () => (
     </Button>
 );
 
+const buttonIconLinkSecondary = () => (
+    <React.Fragment>
+        <div style={{marginBottom: '2rem'}}>
+            <Button id="iconleft" appearance="link-secondary">
+                <HorizontalArrowIcon size="16" />
+                Nevermind
+            </Button>
+        </div>
+        <div style={{marginBottom: '2rem'}}>
+            <Button id="iconleft" appearance="link-secondary">
+                <AddIcon size="16" />
+                Bleach
+            </Button>
+        </div>
+        <div>
+            <Button id="iconleft" appearance="link-secondary">
+                In Utero
+                <HorizontalArrowIcon direction="right" size="16" />
+            </Button>
+        </div>
+    </React.Fragment>
+);
+
 const iconOnly = () => (
     <Button id="noneaddicon" iconTitle="Add icon" isIconOnly={true}>
         <CloseCircleIcon size="32" />
@@ -237,6 +260,11 @@ const examples = [
         name: 'Button icon right',
         category: 'Icon variants',
         component: buttonIconRight
+    },
+    {
+        name: 'Button icon link secondary',
+        category: 'Icon variants',
+        component: buttonIconLinkSecondary
     },
     {
         name: 'Button icon left',

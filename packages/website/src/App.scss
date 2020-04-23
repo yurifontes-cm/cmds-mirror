@@ -35,6 +35,8 @@
 @import '@cmds/card-layout/dist/component.css';
 @import '@cmds/datepicker/dist/component.css';
 @import '@cmds/status-bar/dist/component.css';
+@import '@cmds/close-button/dist/component.css';
+
 /* autoprefixer: off */
 @import '@cmds/card/dist/component.css';
 /* autoprefixer: on */
@@ -175,7 +177,6 @@ dd + dt {
     margin-bottom: 2rem;
 }
 
-
 .c-sidebar__category-button-caret {
     color: $cmds-g-color-almost-black;
     display: inline-block;
@@ -207,7 +208,6 @@ dd + dt {
 
 .c-sidebar__category-list {
     margin-top: 0.5rem;
-
 }
 
 .c-category-heading {

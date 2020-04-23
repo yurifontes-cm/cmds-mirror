@@ -96,6 +96,26 @@ const multiTypeahead = () => (
     />
 );
 
+const preloadedOptions = [
+    {value: 'ryan', label: 'Ryan'},
+    {value: 'chris', label: 'Chris'},
+    {value: 'georgie', label: 'Georgie'},
+]
+
+const multiTypeaheadPreloaded = () => (
+    <Typeahead
+        label="Multiple"
+        id="multi"
+        onChange={(selected) => {
+            console.log('you selected', selected);
+        }}
+        isMulti={true}
+        data={preloadedOptions}
+        defaultValue={[preloadedOptions[1], preloadedOptions[2]]}
+    />
+);
+
+
 const disabledTypeahead = () => (
     <Typeahead
         label="Disabled Typeahead"
@@ -361,6 +381,12 @@ const examples = [
     {
         name: 'Multi typeahead',
         component: multiTypeahead,
+        category: 'Multi',
+    },
+    {
+        name: 'Multi typeahead preloaded',
+        component: multiTypeaheadPreloaded,
+        category: 'Multi',
     },
     {
         name: 'Typeahead with error message',

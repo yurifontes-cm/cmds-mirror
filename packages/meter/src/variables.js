@@ -14,11 +14,13 @@ const variables = [
 		'id': '$cmds-meter-length',
 		'value': '65px',
 		category: categories.size,
+		displayProperty: 'padding',
 	},
 	{
 		'id': '$cmds-meter-stroke-width',
 		'value': '10px',
 		category: categories.size,
+		displayProperty: 'padding',
 	},
 ];
 

@@ -1,14 +1,8 @@
 import React, {PureComponent} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import {CloseButton} from '@cmds/close-button';
 import './Box.scss';
-
-import {CloseIcon} from '@cmds/icon';
-
-// eslint-disable-next-line max-len
-const closeSVGPath =
-    // eslint-disable-next-line max-len
-    'M12 10.586L6.707 5.293a1 1 0 0 0-1.414 1.414L10.586 12l-5.293 5.293a1 1 0 0 0 1.414 1.414L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414L13.414 12l5.293-5.293a1 1 0 1 0-1.414-1.414L12 10.586z';
 
 type Appearance = 'dark' | 'light';
 
@@ -154,9 +148,7 @@ class Box extends PureComponent<Props, {}> {
             <div className={classList}>
                 {children}
                 {onClose && (
-                    <button aria-label="Close the banner" className="cmds-box__close" onClick={onClose}>
-                        <CloseIcon size="16" />
-                    </button>
+                    <CloseButton ariaLabel="Close the banner" size="small" spacing="wide" onClick={onClose} className="cmds-box__close" />
                 )}
             </div>
         );

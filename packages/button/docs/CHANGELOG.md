@@ -1,3 +1,11 @@
+#### 10.0.0 (23 Apr 2020)
+
+-   Fix: Apply spacing between icon and text when icon has a wrapper.
+
+#### 9.3.7 (21 Apr 2020)
+
+-   Fix: Apply transparent border to disabled link button appearance.
+
 #### 9.3.1 (3 Apr 2020)
 
 -   Add: type onFocus and onBlur.
