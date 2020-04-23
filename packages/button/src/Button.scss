@@ -289,11 +289,13 @@
     width: rem($cmds-button-icon-dimensions);
 }
 
-// Provide margin if there is svg icon
+// Provide margin if there is svg icon or icon wrapper
+.cmds-icon-wrapper + .cmds-button__text,
 .cmds-icon + .cmds-button__text {
     margin-left: rem($cmds-button-icon-margin);
 }
 
+.cmds-button__text + .cmds-icon-wrapper,
 .cmds-button__text + .cmds-icon {
     margin-left: rem($cmds-button-icon-margin);
 }
