@@ -33,7 +33,7 @@ interface Props {
     /** Id, adds a qa hook and attaches the label to the input */
     id: string;
     /** Sets the error message, dependant on isInvalid */
-    errorMessage: string;
+    errorMessage?: string;
     /** Custom filter - predicate on what options to show  */
     customFilter?: (candidate: Candidate, input: string) => boolean;
     /** Visually hides the label. */
@@ -67,7 +67,7 @@ interface Props {
     /** Whether the menu is open */
     isMenuOpen?: boolean;
     /** Determines whether the "create new ..." option should be displayed based on the current input value, select value and options array. */
-    isValidNewOption: (value: string) => boolean;
+    isValidNewOption?: (value: string) => boolean;
     /** (isCreatable) Exposes the onBlur */
     onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void;
     /** (isCreatable) Exposes the onFocus */

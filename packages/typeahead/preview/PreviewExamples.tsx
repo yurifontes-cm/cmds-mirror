@@ -111,7 +111,6 @@ const multiTypeaheadPreloaded = () => (
         }}
         isMulti={true}
         data={preloadedOptions}
-        // placeholder="Select your name"
         defaultValue={[preloadedOptions[1], preloadedOptions[2]]}
     />
 );
