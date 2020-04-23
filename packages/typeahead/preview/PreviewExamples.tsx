@@ -381,12 +381,12 @@ const examples = [
     {
         name: 'Multi typeahead',
         component: multiTypeahead,
-        category: 'Multi'
+        category: 'Multi',
     },
     {
         name: 'Multi typeahead preloaded',
         component: multiTypeaheadPreloaded,
-        category: 'Multi'
+        category: 'Multi',
     },
     {
         name: 'Typeahead with error message',
