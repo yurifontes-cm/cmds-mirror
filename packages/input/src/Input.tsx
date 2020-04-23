@@ -126,24 +126,6 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
         required: false,
     };
 
-    constructor(props: any) {
-        super(props);
-
-        const {value} = this.props;
-
-        this.state = {
-            counter: value ? value.length : 0,
-            value: value ? value : '',
-        };
-    }
-
-    updateCounter = (e: React.ChangeEvent<HTMLInputElement>) => {
-        this.setState({
-            counter: e.target.value.length,
-            value: e.target.value,
-        });
-    };
-
     render() {
         const {
             connectRight,
@@ -219,8 +201,7 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
                                 required={required}
                                 type={type}
                                 ref={ref}
-                                onChange={this.updateCounter}
-                                value={this.state.value}
+                                value={this.props.value}
                             />
                             {icon && iconPosition === 'right' && (
                                 <div className="cmds-input__icon cmds-input-icon--position-right">{icon}</div>
@@ -231,7 +212,7 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
                                 {formHint}
                                 {isCounterVisible && (
                                     <div className="cmds-input__counter-number">
-                                        {this.state.counter} / {maxLength}
+                                        {this.props.value ? this.props.value.length : 0} / {maxLength}
                                     </div>
                                 )}
                             </div>
