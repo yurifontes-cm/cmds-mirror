@@ -96,6 +96,11 @@ const multiTypeahead = () => (
     />
 );
 
+const preloadedOptions = [
+    {value: 'ryan', label: 'Ryan'},
+    {value: 'chris', label: 'Chris'},
+    {value: 'georgie', label: 'Georgie'},
+]
 
 const multiTypeaheadPreloaded = () => (
     <Typeahead
@@ -105,13 +110,9 @@ const multiTypeaheadPreloaded = () => (
             console.log('you selected', selected);
         }}
         isMulti={true}
-        data={[
-            {value: 'ryan', label: 'Ryan'},
-            {value: 'chris', label: 'Chris'},
-            {value: 'georgie', label: 'Georgie'},
-        ]}
+        data={preloadedOptions}
         placeholder="Select your name"
-        defaultValue={[{value: 'chris', label: 'Chris'}]}
+        defaultValue={[preloadedOptions[1], preloadedOptions[2]]}
     />
 );
 
