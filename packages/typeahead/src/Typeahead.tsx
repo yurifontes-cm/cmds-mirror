@@ -106,7 +106,7 @@ class Typeahead extends PureComponent<Props, State> {
     handleChange = (value: {value: string; label: string}) => {
         this.setState({
             ...this.state,
-            value: value.label,
+            value: value && value.label,
         });
 
         this.props.onChange(value);
@@ -176,10 +176,12 @@ class Typeahead extends PureComponent<Props, State> {
         }
     };
 
+    // nope, can't be null
     creatableHandleChange = (newValue: any) => {
+
         this.setState({
             ...this.state,
-            value: newValue.label,
+            value: newValue && newValue.label,
             inputValue: '',
         });
 
