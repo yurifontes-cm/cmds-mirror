@@ -99,7 +99,7 @@ class Typeahead extends PureComponent<Props, State> {
     componentDidUpdate(prevProps: Props) {
         // for the blank value updated asynchronously
         if (prevProps.defaultValue !== this.props.defaultValue) {
-            this.setState({...this.state, value: this.props.defaultValue});
+            this.setState({...this.state, value: this.props.defaultValue as string});
         }
     }
 
@@ -135,7 +135,7 @@ class Typeahead extends PureComponent<Props, State> {
         this.setState({inputValue: ''});
 
         if (this.props.defaultValue && !this.state.value) {
-            this.setState({value: this.props.defaultValue});
+            this.setState({value: this.props.defaultValue as string});
         }
 
         if (this.props.onBlur) {
