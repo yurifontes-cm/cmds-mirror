@@ -92,7 +92,7 @@ class Typeahead extends PureComponent<Props, State> {
 
         this.state = {
             inputValue: '',
-            value: props.defaultValue,
+            value: props.defaultValue as string,
         };
     }
 
