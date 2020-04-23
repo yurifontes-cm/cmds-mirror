@@ -207,16 +207,15 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
                                 <div className="cmds-input__icon cmds-input-icon--position-right">{icon}</div>
                             )}
                         </div>
-                        {Boolean(description || isInvalid) && (
-                            <div className="cmds-input__counter">
-                                {formHint}
-                                {isCounterVisible && (
-                                    <div className="cmds-input__counter-number">
-                                        {this.props.value ? this.props.value.length : 0} / {maxLength}
-                                    </div>
-                                )}
-                            </div>
-                        )}
+
+                        <div className="cmds-input__counter">
+                            <div>{Boolean(description || isInvalid) && formHint}</div>
+                            {isCounterVisible && (
+                                <div className="cmds-input__counter-number">
+                                    {this.props.value ? this.props.value.length : 0} / {maxLength}
+                                </div>
+                            )}
+                        </div>
                     </div>
                     {connectRight}
                 </div>
