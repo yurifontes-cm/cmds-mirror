@@ -87,7 +87,7 @@ interface Props {
 class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
     static propTypes = {
         connectRight: PropTypes.node,
-        description: PropTypes.string,
+        description: PropTypes.node,
         disabled: PropTypes.bool,
         errorBlock: PropTypes.bool,
         errorMessage: PropTypes.string,

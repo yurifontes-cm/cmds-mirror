@@ -25,7 +25,9 @@ const examples = [
     {
         name: 'Description',
         category: 'Default',
-        component: () => <Input id="desc" description="Write in the input" label="Standard with description" />,
+        component: () => <Input id="desc" description={
+            <div>Write in the input, <a href="https://cmds.campmon.com/">or go to CMDS</a></div>
+        } label="Standard with description" />,
     },
     {
         name: 'Error',

@@ -24,7 +24,7 @@ class FormHint extends PureComponent<Props> {
         /** Allows you to extend the class */
         className: PropTypes.string,
         /** Allows you to set a descriptive text below the input */
-        description: PropTypes.string,
+        description: PropTypes.node,
         /**  Sets the error message, dependant on isInvalid */
         errorMessage: PropTypes.string,
         /** A unique identifier for the component. */
