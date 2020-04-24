@@ -445,9 +445,14 @@
     word-wrap: break-word; // [1]
 }
 
-.cmds-table--density-compact .cmds-td {
+.cmds-table.cmds-table--density-compact .cmds-td {
     padding-bottom: rem($cmds-table-density-compact-td-vertical-spacing);
     padding-top: rem($cmds-table-density-compact-td-vertical-spacing);
+}
+
+.cmds-table.cmds-table--density-compact .cmds-tr.is-favorite .cmds-td,
+.cmds-table.cmds-table--density-compact .cmds-tr.is-selectable .cmds-td {
+    height: auto;
 }
 
 .cmds-td--left-padding:not(:first-child):not(.cmds-td--actions) {

@@ -1,3 +1,6 @@
+#### 9.2.0 (24 Apr 2020)
+* Add: Apply compact density to selectable and favoritable table types.
+
 #### 9.1.0 (22 Apr 2020)
 * Add: `isDisabled` property to allow a row to be disabled.
 * Fix: Hide checkbox when `isSelectableVisible` is false.

@@ -874,6 +874,190 @@ const densityCompactTable = () => {
     );
 }
 
+const DensityCompactSelectable = () => {
+    return (
+        <React.Fragment>
+            <Table density="compact" isSticky={true} appearance="data-table">
+                <thead>
+                    <tr>
+                        <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                        <Th textAlign="left" cellSpacing="none">Campaign</Th>
+                        <Th width="19%" textAlign="left">Last edited</Th>
+                        <Th width="72">
+                            <span className="cmds-g-visuallyhidden">Other actions</span>
+                        </Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {selectableTableData.map((item, i) => (
+                        <Tr
+                            onSelect={(event) => {
+
+                                const isUnchecked = !(event as React.FormEvent<HTMLInputElement>).currentTarget.checked;
+
+                                const isMouseEvent = (event as React.MouseEvent).nativeEvent.offsetX;
+
+                                this.onSelectChange(item.id);
+                                if (event && isMouseEvent && isUnchecked) {
+                                    const element = (document.activeElement as HTMLElement);
+
+                                    if (element) {
+                                        element.blur();
+                                    }
+                                }
+                            }}
+                            isSelectableVisible={true}
+                            isSelectable={true}
+                            id={item.id}
+                            actions={tableActionsData}
+                            href={item.href}
+                            label={item.campaignName}
+                        >
+                            <Td verticalAlign="middle">{item.campaignName}</Td>
+                            <Td verticalAlign="middle" textAlign="left">
+                                <div>
+                                <div>{item.lastEdited}</div>
+                                {item.extra ?
+                                <div>{item.extra}</div> : null}
+                                {item.additional ?
+                                        <div>{item.additional}</div> : null
+                                }
+                                </div>
+                            </Td>
+                        </Tr>
+                    ))}
+                </tbody>
+            </Table>
+        </React.Fragment>
+    );
+}
+
+const DensityCompactMultiLine = () => {
+    return (
+        <React.Fragment>
+            <Table density="compact" isSticky={true} appearance="data-table">
+                <thead>
+                    <tr>
+                        <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                        <Th textAlign="left" cellSpacing="none">Campaign</Th>
+                        <Th width="19%" textAlign="left">Last edited</Th>
+                        <Th width="72">
+                            <span className="cmds-g-visuallyhidden">Other actions</span>
+                        </Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {selectableTableData.map((item, i) => (
+                        <Tr
+                            onSelect={(event) => {
+
+                                const isUnchecked = !(event as React.FormEvent<HTMLInputElement>).currentTarget.checked;
+
+                                const isMouseEvent = (event as React.MouseEvent).nativeEvent.offsetX;
+
+                                this.onSelectChange(item.id);
+                                if (event && isMouseEvent && isUnchecked) {
+                                    const element = (document.activeElement as HTMLElement);
+
+                                    if (element) {
+                                        element.blur();
+                                    }
+                                }
+                            }}
+                            isSelectableVisible={true}
+                            isSelectable={true}
+                            id={item.id}
+                            actions={tableActionsData}
+                            href={item.href}
+                            label={item.campaignName}
+                        >
+                            <Td verticalAlign="middle">
+                                <div>{item.campaignName}</div>
+                                <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>
+                            </Td>
+                            <Td verticalAlign="middle" textAlign="left">
+                                <div>
+                                <div>{item.lastEdited}</div>
+                                {item.extra ?
+                                <div>{item.extra}</div> : null}
+                                {item.additional ?
+                                        <div>{item.additional}</div> : null
+                                }
+                                </div>
+                            </Td>
+                        </Tr>
+                    ))}
+                </tbody>
+            </Table>
+        </React.Fragment>
+    );
+}
+
+const DensityCompactFavorite = () => {
+    return (
+        <React.Fragment>
+            <Spacing below="large">
+                <Banner>
+                    <Spacing below="small"><p>The hidden cell for the checkbox needs to have a width of 0 so that the star is flush with the left edge:</p></Spacing>
+                    <pre>&lt;Th width="0"&gt;&lt;span className="cmds-g-visuallyhidden"&gt;Select&lt;/span&gt;&lt;/Th&gt;</pre>
+                </Banner>
+            </Spacing>
+            <Table density="compact" isSticky={true} appearance="data-table">
+                <thead>
+                    <tr>
+                        <Th width="0"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                        <Th textAlign="left" cellSpacing="none">Campaign</Th>
+                        <Th width="19%" textAlign="left">Last edited</Th>
+                        <Th width="72">
+                            <span className="cmds-g-visuallyhidden">Other actions</span>
+                        </Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {selectableTableData.map((item, i) => (
+                        <Tr
+                            onSelect={(event) => {
+
+                                const isUnchecked = !(event as React.FormEvent<HTMLInputElement>).currentTarget.checked;
+
+                                const isMouseEvent = (event as React.MouseEvent).nativeEvent.offsetX;
+
+                                this.onSelectChange(item.id);
+                                if (event && isMouseEvent && isUnchecked) {
+                                    const element = (document.activeElement as HTMLElement);
+
+                                    if (element) {
+                                        element.blur();
+                                    }
+                                }
+                            }}
+                            isSelectableVisible={true}
+                            isFavoriteEnabled={true}
+                            isSelectable={true}
+                            id={item.id}
+                            actions={tableActionsData}
+                            href={item.href}
+                            label={item.campaignName}
+                        >
+                            <Td verticalAlign="middle">{item.campaignName}</Td>
+                            <Td verticalAlign="middle" textAlign="left">
+                                <div>
+                                <div>{item.lastEdited}</div>
+                                {item.extra ?
+                                <div>{item.extra}</div> : null}
+                                {item.additional ?
+                                        <div>{item.additional}</div> : null
+                                }
+                                </div>
+                            </Td>
+                        </Tr>
+                    ))}
+                </tbody>
+            </Table>
+        </React.Fragment>
+    );
+}
+
 const densityComfortableTable = () => {
     return (
         <Table density="comfortable">
@@ -2195,7 +2379,9 @@ class FavoriteSelectableTable extends Component<{}, FavoriteTableState> {
             <React.Fragment>
                 <Spacing below="large">
                     <Banner>
-                        <p>Unfilled stars should be visible at all times</p>
+                        <p>Unfilled stars should be visible at all times.</p>
+                        <Spacing below="small"><p>The hidden cell for the checkbox needs to have a width of 0 so that the star is flush with the left edge:</p></Spacing>
+                        <pre>&lt;Th width="0"&gt;&lt;span className="cmds-g-visuallyhidden"&gt;Select&lt;/span&gt;&lt;/Th&gt;</pre>
                     </Banner>
                 </Spacing>
                 <Table appearance="data-table">
@@ -2861,6 +3047,11 @@ const StickyComfortable = () => {
 const StickyComfortableWithOffset = () => {
     return (
         <React.Fragment>
+            <Spacing below="large">
+                <Banner>
+                    <p>The sticky banner with the grey background lives outside of the Table. <code>offset={60}</code> is applied to the table headers to allow the table to continue to be sticky but 60 pixels from the top of the page to allow the grey banner to stay at the top.</p>
+                </Banner>
+            </Spacing>
             <div
                 style={{
                     alignItems: 'center',
@@ -3185,6 +3376,11 @@ const StickyComfortableWithOffset = () => {
 const StickyCompactWithOffset = () => {
     return (
         <React.Fragment>
+            <Spacing below="large">
+                <Banner>
+                    <p>The sticky banner with the grey background lives outside of the Table. <code>offset={60}</code> is applied to the table headers to allow the table to continue to be sticky but 60 pixels from the top of the page to allow the grey banner to stay at the top.</p>
+                </Banner>
+            </Spacing>
             <div
                 style={{
                     alignItems: 'center',
@@ -3509,6 +3705,11 @@ const StickyCompactWithOffset = () => {
 const StickyCompactWithOffsetSelectable = () => {
     return (
         <React.Fragment>
+            <Spacing below="large">
+                <Banner>
+                    <p>The sticky banner with the grey background lives outside of the Table. <code>offset={60}</code> is applied to the table headers to allow the table to continue to be sticky but 60 pixels from the top of the page to allow the grey banner to stay at the top.</p>
+                </Banner>
+            </Spacing>
             <div
                 style={{
                     alignItems: 'center',
@@ -3561,7 +3762,10 @@ const StickyCompactWithOffsetSelectable = () => {
                             href={item.href}
                             label={item.campaignName}
                         >
-                            <Td verticalAlign="middle">{item.campaignName}</Td>
+                            <Td verticalAlign="middle">
+                                <div>{item.campaignName}</div>
+                                <div style={{fontSize: '14px', color: '#777'}}>22 April 2020, 11:05am</div>
+                            </Td>
                             <Td verticalAlign="middle" textAlign="left">
                                 <div>
                                 <div>{item.lastEdited}</div>
@@ -3701,17 +3905,12 @@ const examples = [
     {
         name: 'Default table',
         category: 'Table row',
-        component: tableRow,
+        component: fadingTable,
     },
     {
-        name: 'Text aligned left',
+        name: 'Actions Hidden',
         category: 'Table row',
-        component: tableRowLeft,
-    },
-    {
-        name: 'Disabled row',
-        category: 'Table row',
-        component: disabledRow,
+        component: tableWithActionsHidden,
     },
     {
         name: 'Selected row',
@@ -3719,14 +3918,9 @@ const examples = [
         component: tableWithIsSelected,
     },
     {
-        name: 'Row fade',
+        name: 'Disabled row',
         category: 'Table row',
-        component: fadingTable,
-    },
-    {
-        name: 'Actions Hidden',
-        category: 'Table row',
-        component: tableWithActionsHidden,
+        component: disabledRow,
     },
     {
         name: 'No spacing',
@@ -3747,6 +3941,21 @@ const examples = [
         name: 'Comfortable',
         category: 'Density',
         component: densityComfortableTable,
+    },
+    {
+        name: 'Compact selectable',
+        category: 'Density',
+        component: DensityCompactSelectable,
+    },
+    {
+        name: 'Compact selectable and multi line',
+        category: 'Density',
+        component: DensityCompactMultiLine,
+    },
+    {
+        name: 'Compact selectable and favorite',
+        category: 'Density',
+        component: DensityCompactFavorite,
     },
     {
         name: 'Default',
