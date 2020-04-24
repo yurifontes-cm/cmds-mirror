@@ -440,75 +440,6 @@ const verticalAlignmentMiddle = () => (
     </Table>
 );
 
-const campaignsTable = () => (
-    <Table>
-        <thead>
-            <tr>
-                <Th width="61%" textAlign="left">Campaign</Th>
-                <Th width="19%" textAlign="left">Created</Th>
-                <Th width="10%" textAlign="center">Content</Th>
-                <Th width="10%">Recipients</Th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <Td><a href="https://cmds.campmon.com">Keep on Running</a></Td>
-                <Td>Tuesday, 9 July 2019</Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-            </tr>
-            <tr>
-                <Td><a href="https://cmds.campmon.com">Murder on the Dancefloor</a></Td>
-                <Td>Thursday, 4 July 2019</Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-                <Td textAlign="center"><div style={{color: '#555'}}><CloseCircleIcon isActive={true} size="16" /></div></Td>
-            </tr>
-            <tr>
-                <Td><a href="https://cmds.campmon.com">Why Don’t We Do Something</a></Td>
-                <Td>Thursday, 4 July 2019</Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-                <Td textAlign="center"><div style={{color: '#555'}}><CloseCircleIcon isActive={true} size="16" /></div></Td>
-            </tr>
-            <tr>
-                <Td><a href="https://cmds.campmon.com">Test campaign – 1 July 2019</a></Td>
-                <Td>Monday, 1 July 2019</Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-            </tr>
-            <tr>
-                <Td><a href="https://cmds.campmon.com">This Old Heart of Mine</a></Td>
-                <Td>Thursday, 13 June 2019</Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-            </tr>
-            <tr>
-                <Td><a href="https://cmds.campmon.com">Superboy and Supergirl</a></Td>
-                <Td>Wednesday, 12 June 2019</Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-            </tr>
-            <tr>
-                <Td><a href="https://cmds.campmon.com">Love Really Hurts Without You</a></Td>
-                <Td>Wednesday, 5 June 2019</Td>
-                <Td textAlign="center"><div style={{color: '#555'}}><CloseCircleIcon isActive={true} size="16" /></div></Td>
-                <Td textAlign="center"><div style={{color: '#555'}}><CloseCircleIcon isActive={true} size="16" /></div></Td>
-            </tr>
-            <tr>
-                <Td><a href="https://cmds.campmon.com">Everybody Wants to Rule the World</a></Td>
-                <Td>Friday, 23 November 2018</Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-            </tr>
-            <tr>
-                <Td><a href="https://cmds.campmon.com">I bless the rains down in Africa!</a></Td>
-                <Td>Wednesday, 21 November 2018</Td>
-                <Td textAlign="center"><div style={{color: '#70a438'}}><TickIcon isActive={true} size="16" /></div></Td>
-                <Td textAlign="center"><div style={{color: '#555'}}><CloseCircleIcon isActive={true} size="16" /></div></Td>
-            </tr>
-        </tbody>
-    </Table>
-);
-
 const tableRow = () => (
     <Table>
         <thead>
@@ -865,7 +796,6 @@ const cellSpacingNone = () => (
         </tbody>
     </Table>
 );
-
 
 const hasBorderBottom = () => (
     <Table hasBorderBottom={true}>
@@ -2090,12 +2020,14 @@ const selectableTableData = [
         href: 'https://cmds.campmon.com/',
         campaignName: 'I’ll Race You Home',
         lastEdited: '1 day ago',
+        isSelectable: false,
     },
     {
         id: '6',
         href: 'https://cmds.campmon.com/',
         campaignName: 'She Knows',
         lastEdited: '2 days ago',
+        isSelectable: false,
     },
     {
         id: '7',
@@ -3852,6 +3784,65 @@ const StickyCompactWithOffsetSelectable = () => {
     );
 }
 
+const disabledRow = () => {
+    return (
+        <React.Fragment>
+            <Table appearance="data-table">
+                <thead>
+                    <tr>
+                        <Th width="24px"><span className="cmds-g-visuallyhidden">Select</span></Th>
+                        <Th textAlign="left" cellSpacing="none">Campaign</Th>
+                        <Th width="19%" textAlign="left">Last edited</Th>
+                        <Th width="72">
+                            <span className="cmds-g-visuallyhidden">Other actions</span>
+                        </Th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {selectableTableData.map((item, i) => (
+                        <Tr
+                            onSelect={(event) => {
+
+                                const isUnchecked = !(event as React.FormEvent<HTMLInputElement>).currentTarget.checked;
+
+                                const isMouseEvent = (event as React.MouseEvent).nativeEvent.offsetX;
+
+                                this.onSelectChange(item.id);
+                                if (event && isMouseEvent && isUnchecked) {
+                                    const element = (document.activeElement as HTMLElement);
+
+                                    if (element) {
+                                        element.blur();
+                                    }
+                                }
+                            }}
+                            isSelectableVisible={true}
+                            isSelectable={true}
+                            id={item.id}
+                            actions={tableActionsData}
+                            href={item.href}
+                            label={item.campaignName}
+                            isDisabled={item.isSelectable === false && true}
+                        >
+                            <Td verticalAlign="middle">{item.campaignName}</Td>
+                            <Td verticalAlign="middle" textAlign="left">
+                                <div>
+                                <div>{item.lastEdited}</div>
+                                {item.extra ?
+                                <div>{item.extra}</div> : null}
+                                {item.additional ?
+                                        <div>{item.additional}</div> : null
+                                }
+                                </div>
+                            </Td>
+                        </Tr>
+                    ))}
+                </tbody>
+            </Table>
+        </React.Fragment>
+    );
+}
+
 const examples = [
 
     {
@@ -3881,10 +3872,6 @@ const examples = [
     {
         name: 'Vertical alignment middle',
         component: verticalAlignmentMiddle,
-    },
-    {
-        name: 'Campaigns table',
-        component: campaignsTable,
     },
     {
         name: 'Table with checkbox',
@@ -3918,12 +3905,17 @@ const examples = [
     {
         name: 'Default table',
         category: 'Table row',
-        component: tableRow,
+        component: fadingTable,
     },
     {
-        name: 'Text aligned left',
+        name: 'Actions Hidden',
         category: 'Table row',
-        component: tableRowLeft,
+        component: tableWithActionsHidden,
+    },
+    {
+        name: 'Selected',
+        category: 'Table row',
+        component: tableWithIsSelected,
     },
     {
         name: 'No spacing',
@@ -3934,11 +3926,6 @@ const examples = [
         name: 'Has border bottom',
         category: 'Border',
         component: hasBorderBottom,
-    },
-    {
-        name: 'First entry fades in and out when active / inactive',
-        category: 'IsActive Fading',
-        component: fadingTable,
     },
     {
         name: 'Compact',
@@ -3964,16 +3951,6 @@ const examples = [
         name: 'Compact selectable and favorite',
         category: 'Density',
         component: DensityCompactFavorite,
-    },
-    {
-        name: 'Actions Hidden',
-        category: 'isActionsHidden',
-        component: tableWithActionsHidden,
-    },
-    {
-        name: 'Selected',
-        category: 'isSelected',
-        component: tableWithIsSelected,
     },
     {
         name: 'Default',

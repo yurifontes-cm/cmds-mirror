@@ -20,7 +20,12 @@ const prefilled = () => (
 );
 
 const description = () => (
-    <Textarea description="Some of the foods you like to eat should be written in this box." id="textarea-description" label="Eat food">
+    <Textarea description={
+        <div>
+            Some of the <a href="https://cmds.campmon.com">foods you like to eat</a> should be written in this box.
+        </div>
+    }
+    id="textarea-description" label="Eat food">
         Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine pastrami doner pork
         belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.
     </Textarea>

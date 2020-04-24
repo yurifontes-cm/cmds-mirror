@@ -33,7 +33,7 @@ interface Props {
     /** Id, adds a qa hook and attaches the label to the input */
     id: string;
     /** Sets the error message, dependant on isInvalid */
-    errorMessage: string;
+    errorMessage?: string;
     /** Custom filter - predicate on what options to show  */
     customFilter?: (candidate: Candidate, input: string) => boolean;
     /** Visually hides the label. */
@@ -61,13 +61,13 @@ interface Props {
     /** Allows to add new text in the input field */
     allowNewText?: boolean;
     /** Default value for the input field */
-    defaultValue?: string;
+    defaultValue?: string | Data[];
     /** Allows new options to be created in the Typeahead menu */
     isCreatable?: boolean;
     /** Whether the menu is open */
     isMenuOpen?: boolean;
     /** Determines whether the "create new ..." option should be displayed based on the current input value, select value and options array. */
-    isValidNewOption: (value: string) => boolean;
+    isValidNewOption?: (value: string) => boolean;
     /** (isCreatable) Exposes the onBlur */
     onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void;
     /** (isCreatable) Exposes the onFocus */
@@ -92,21 +92,21 @@ class Typeahead extends PureComponent<Props, State> {
 
         this.state = {
             inputValue: '',
-            value: props.defaultValue,
+            value: props.defaultValue as string,
         };
     }
 
     componentDidUpdate(prevProps: Props) {
         // for the blank value updated asynchronously
         if (prevProps.defaultValue !== this.props.defaultValue) {
-            this.setState({...this.state, value: this.props.defaultValue});
+            this.setState({...this.state, value: this.props.defaultValue as string});
         }
     }
 
     handleChange = (value: {value: string; label: string}) => {
         this.setState({
             ...this.state,
-            value: value.label,
+            value: value && value.label,
         });
 
         this.props.onChange(value);
@@ -135,7 +135,7 @@ class Typeahead extends PureComponent<Props, State> {
         this.setState({inputValue: ''});
 
         if (this.props.defaultValue && !this.state.value) {
-            this.setState({value: this.props.defaultValue});
+            this.setState({value: this.props.defaultValue as string});
         }
 
         if (this.props.onBlur) {
@@ -176,10 +176,12 @@ class Typeahead extends PureComponent<Props, State> {
         }
     };
 
+    // nope, can't be null
     creatableHandleChange = (newValue: any) => {
+
         this.setState({
             ...this.state,
-            value: newValue.label,
+            value: newValue && newValue.label,
             inputValue: '',
         });
 
@@ -254,6 +256,7 @@ class Typeahead extends PureComponent<Props, State> {
                     isDisabled={isDisabled}
                     instanceId={id}
                     isMulti={isMulti}
+                    defaultValue={defaultValue as Data[]}
                     placeholder={placeholder}
                     noOptionsMessage={(inputObj) => (hideNoOptions ? null : 'No options')}
                     styles={prefixText && (colourStyles as any)}
