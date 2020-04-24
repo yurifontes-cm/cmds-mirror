@@ -3913,9 +3913,14 @@ const examples = [
         component: tableWithActionsHidden,
     },
     {
-        name: 'Selected',
+        name: 'Selected row',
         category: 'Table row',
         component: tableWithIsSelected,
+    },
+    {
+        name: 'Disabled row',
+        category: 'Table row',
+        component: disabledRow,
     },
     {
         name: 'No spacing',
