@@ -145,15 +145,17 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                     {children}
                 </textarea>
                 <div className="cmds-textarea__counter">
-                    {Boolean(description || isInvalid) && (
-                        <FormHint
-                            block={errorBlock}
-                            description={description}
-                            errorMessage={errorMessage}
-                            id={`${id}-hint`}
-                            isInvalid={isInvalid}
-                        />
-                    )}
+                    <div>
+                        {Boolean(description || isInvalid) && (
+                            <FormHint
+                                block={errorBlock}
+                                description={description}
+                                errorMessage={errorMessage}
+                                id={`${id}-hint`}
+                                isInvalid={isInvalid}
+                            />
+                        )}
+                    </div>
                     {isCounterVisible && (
                         <div className="cmds-textarea__counter-number">
                             {children ? children.length : 0} / {maxLength}
