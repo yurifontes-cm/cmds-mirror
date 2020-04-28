@@ -25,7 +25,7 @@ exports[`Input should render correctly 1`] = `
         />
       </div>
       <div
-        class="cmds-input__counter"
+        class="cmds-input__hints"
       >
         <div />
       </div>
