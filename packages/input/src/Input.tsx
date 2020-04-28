@@ -47,6 +47,10 @@ interface Props {
      */
     id: string;
     /**
+     * Display the character counter
+     */
+    isCounterVisible?: boolean;
+    /**
      * Allows the input to become focused – only one element in a form is permitted to have this set to `true`.
      */
     isFocused?: boolean;
@@ -84,7 +88,12 @@ interface Props {
     qaOverride?: string;
 }
 
-class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> {
+interface State {
+    counter: number;
+    value: string;
+}
+
+class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, State> {
     static propTypes = {
         connectRight: PropTypes.node,
         description: PropTypes.node,
@@ -95,6 +104,7 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> 
         icon: PropTypes.node,
         iconPosition: PropTypes.oneOf(['left', 'right']),
         id: PropTypes.string.isRequired,
+        isCounterVisible: PropTypes.bool,
         isFocused: PropTypes.bool,
         isInvalid: PropTypes.bool,
         label: PropTypes.string.isRequired,
@@ -128,6 +138,7 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> 
             icon,
             iconPosition,
             id,
+            isCounterVisible,
             isInvalid,
             isFocused,
             type,
@@ -190,12 +201,21 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> 
                                 required={required}
                                 type={type}
                                 ref={ref}
+                                value={this.props.value}
                             />
                             {icon && iconPosition === 'right' && (
                                 <div className="cmds-input__icon cmds-input-icon--position-right">{icon}</div>
                             )}
                         </div>
-                        {Boolean(description || isInvalid) && formHint}
+
+                        <div className="cmds-input__hints">
+                            <div>{Boolean(description || isInvalid) && formHint}</div>
+                            {isCounterVisible && (
+                                <div className="cmds-input__counter">
+                                    {this.props.value ? this.props.value.length : 0} / {maxLength}
+                                </div>
+                            )}
+                        </div>
                     </div>
                     {connectRight}
                 </div>
@@ -211,6 +231,6 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>> 
  *
  * `aria-invalid` is used to indicate that the value entered into an input field does not conform to the format expected by the application.
  */
-export const Input = forwardRef((props: Props & React.HTMLProps<HTMLInputElement>, ref:any) => {
+export const Input = forwardRef((props: Props & React.HTMLProps<HTMLInputElement>, ref: any) => {
     return <InputRaw ref={ref} {...props} />;
 });

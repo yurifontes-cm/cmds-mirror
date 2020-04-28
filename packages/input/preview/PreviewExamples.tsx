@@ -52,6 +52,78 @@ const examples = [
         component: () => <Input id="required" label="Hide me!" required={true} showRequiredStar={true} />,
     },
     {
+        name: 'Default',
+        category: 'With counter',
+        component: () => <Input id="standard" label="Standard input" isCounterVisible={true} maxLength={30} />,
+    },
+    {
+        name: 'Description with initial value',
+        category: 'With counter',
+        component: () => (
+            <Input
+                id="desc"
+                description="Write in the input"
+                isCounterVisible={true}
+                maxLength={30}
+                label="Standard with description"
+                value="This is an initial value"
+            />
+        ),
+    },
+    {
+        name: 'Description',
+        category: 'With counter',
+        component: () => (
+            <Input
+                id="desc"
+                description="Write in the input"
+                isCounterVisible={true}
+                maxLength={30}
+                label="Standard with description"
+            />
+        ),
+    },
+    {
+        name: 'Counter not visible - 30 maxLength',
+        category: 'With counter',
+        component: () => (
+            <Input id="desc" description="Write in the input" maxLength={30} label="Standard with description" />
+        ),
+    },
+    {
+        name: 'Error',
+        category: 'With counter',
+        component: () => (
+            <Input
+                id="errormessage"
+                errorMessage="Uh oh! Spaghettio"
+                isInvalid={true}
+                label="Standard with error"
+                isCounterVisible={true}
+                maxLength={30}
+            />
+        ),
+    },
+    {
+        name: 'Error and Button added with connectRight',
+        category: 'With counter',
+        component: () => (
+            <div>
+                <Input
+                    errorMessage="Ruh oh what if it’s a really long error message doop de wop doop la de da everybody wants to rule the world also give me your phone number"
+                    id="input-error-connectright"
+                    isCounterVisible={true}
+                    isInvalid={true}
+                    label="Your alias"
+                    maxLength={30}
+                    required={true}
+                    showRequiredStar={true}
+                    connectRight={<Button>Search</Button>}
+                />
+            </div>
+        ),
+    },
+    {
         name: 'With icon',
         category: 'With icon',
         component: () => (
