@@ -1,6 +1,6 @@
 {
   "name": "@cmds/typeahead",
-  "version": "6.5.2",
+  "version": "6.5.4",
   "description": "",
   "main": "dist",
   "module": "dist/esm/index.js",

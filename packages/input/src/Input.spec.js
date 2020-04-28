@@ -137,6 +137,6 @@ describe('Input', () => {
             />
         );
 
-        expect(wrapper.find('.cmds-input__counter-number').length).toEqual(1);
+        expect(wrapper.find('.cmds-input__counter').length).toEqual(1);
     });
 });

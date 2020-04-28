@@ -1,3 +1,6 @@
+#### 6.3.0 (24 Apr 2020)
+* Change: Update `description` to be ReactNode type.
+
 #### 6.2.0 (10 Mar 2020)
 * Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 

@@ -22,8 +22,12 @@ exports[`Input should render correctly 1`] = `
           id="yep"
           maxlength="255"
           type="text"
-          value=""
         />
+      </div>
+      <div
+        class="cmds-input__hints"
+      >
+        <div />
       </div>
     </div>
   </div>

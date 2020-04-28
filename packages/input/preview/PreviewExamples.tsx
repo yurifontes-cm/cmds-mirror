@@ -25,7 +25,9 @@ const examples = [
     {
         name: 'Description',
         category: 'Default',
-        component: () => <Input id="desc" description="Write in the input" label="Standard with description" />,
+        component: () => <Input id="desc" description={
+            <div>Write in the input, <a href="https://cmds.campmon.com/">or go to CMDS</a></div>
+        } label="Standard with description" />,
     },
     {
         name: 'Error',
@@ -50,8 +52,13 @@ const examples = [
         component: () => <Input id="required" label="Hide me!" required={true} showRequiredStar={true} />,
     },
     {
+        name: 'Default',
+        category: 'With counter',
+        component: () => <Input id="standard" label="Standard input" isCounterVisible={true} maxLength={30} />,
+    },
+    {
         name: 'Description with initial value',
-        category: 'With Counter',
+        category: 'With counter',
         component: () => (
             <Input
                 id="desc"
@@ -65,7 +72,7 @@ const examples = [
     },
     {
         name: 'Description',
-        category: 'With Counter',
+        category: 'With counter',
         component: () => (
             <Input
                 id="desc"
@@ -78,14 +85,14 @@ const examples = [
     },
     {
         name: 'Counter not visible - 30 maxLength',
-        category: 'With Counter',
+        category: 'With counter',
         component: () => (
             <Input id="desc" description="Write in the input" maxLength={30} label="Standard with description" />
         ),
     },
     {
         name: 'Error',
-        category: 'With Counter',
+        category: 'With counter',
         component: () => (
             <Input
                 id="errormessage"
@@ -99,7 +106,7 @@ const examples = [
     },
     {
         name: 'Error and Button added with connectRight',
-        category: 'With Counter',
+        category: 'With counter',
         component: () => (
             <div>
                 <Input
