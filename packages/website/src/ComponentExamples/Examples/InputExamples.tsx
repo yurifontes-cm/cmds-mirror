@@ -17,10 +17,13 @@ const InputExamplePreview = ({componentProps}: ComponentProps) => {
         hasPlaceholder,
         hasLabel,
         hasDescription,
+        isCounterVisible,
         placeholder,
         icon,
         required,
     } = componentProps;
+
+    console.log(componentProps);
 
     return (
         <Input
@@ -49,6 +52,7 @@ const InputExamplePreview = ({componentProps}: ComponentProps) => {
             icon={icon !== 'none' && <SearchIcon size="16" />}
             iconPosition={(icon === 'right' && 'right') || (icon === 'left' && 'left')}
             showRequiredStar={required && true}
+            maxLength={isCounterVisible && '30'}
         />
     );
 };
@@ -85,6 +89,7 @@ const InputExamples = () => {
             required: false,
             isInvalid: false,
             disabled: false,
+            isCounterVisible: false,
         },
         conditionalProperties: {
             required: {
@@ -184,6 +189,10 @@ const InputExamples = () => {
                 type: 'boolean',
                 disabledBy: {},
             },
+            isCounterVisible: {
+                type: 'boolean',
+                disabledBy: {},
+            },
             connectRight: {
                 type: 'function',
                 disabledBy: {
@@ -223,6 +232,7 @@ const InputExamples = () => {
                     required: false,
                     isInvalid: false,
                     disabled: false,
+                    isCounterVisible: false,
                 }}
                 attributesData={{
                     Attributes: [
@@ -261,6 +271,12 @@ const InputExamples = () => {
                             propName: 'disabled',
                             value: false,
                             displayName: 'Disabled',
+                        },
+                        {
+                            type: 'boolean',
+                            propName: 'isCounterVisible',
+                            value: false,
+                            displayName: 'Counter',
                         },
                     ],
                     'Connect right': [
