@@ -1,13 +1,15 @@
 import React, {useEffect} from 'react';
-import {WalkthroughIntroduction} from './WalkthroughIntroduction';
-import {Highlight} from './Highlight';
 import {Spacing} from '@cmds/spacing';
+import {Codeblock} from '@cmds/codeblock';
+
+import {WalkthroughIntroduction} from './../WalkthroughIntroduction';
+import {Highlight} from './../Highlight';
+
 import yarnruncreateAppType from './yarnruncreate-apptype.png';
 import yarnruncreateContext from './yarnruncreate-context.png';
 import yarnruncreateFeedback from './yarnruncreate-feedback.png';
 import yarnruncreateName from './yarnruncreate-name.png';
 import createdapp from './created-app.png';
-import {Codeblock} from '@cmds/codeblock';
 
 const CreateMonolithApp = () => {
     useEffect(() => {
@@ -148,6 +150,6 @@ const CreateMonolithApp = () => {
             </Spacing>
         </React.Fragment>
     );
-}
+};
 
 export {CreateMonolithApp};

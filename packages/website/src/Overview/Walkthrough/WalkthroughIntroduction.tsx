@@ -10,15 +10,13 @@ const WalkthroughIntroduction = ({heading, children}) => {
             </Spacing>
 
             <Spacing bottom="medium">
-                <p className="c-walkthrough-introduction">
-                    {children}
-                </p>
+                <p className="c-walkthrough-introduction">{children}</p>
                 <Spacing top="small">
                     <Divider />
                 </Spacing>
             </Spacing>
         </React.Fragment>
     );
-}
+};
 
 export {WalkthroughIntroduction};

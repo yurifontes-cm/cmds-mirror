@@ -1,8 +1,6 @@
 import React from 'react';
 import {Spacing} from '@cmds/spacing';
-import {Highlight} from './Highlight';
-import {WalkthroughIntroduction} from './WalkthroughIntroduction';
-
+import {WalkthroughIntroduction} from './../WalkthroughIntroduction';
 
 const BuildingWithCMDS = () => {
     return (
