@@ -13,6 +13,7 @@ import {LocalProxy} from './LocalProxy/LocalProxy';
 import {BuildingWithCMDS} from './BuildingWithCMDS/BuildingWithCMDS';
 import {UsingPreviewApp} from './UsingPreviewApp/UsingPreviewApp';
 import {BasicReact} from './BasicReact/BasicReact';
+import {HooksInPractice} from './HooksInPractice/HooksInPractice';
 
 const Walkthrough = ({routeProps}) => {
     const containerRef = useRef(null);
@@ -109,10 +110,24 @@ const Walkthrough = ({routeProps}) => {
 
                         <Spacing top="large">
                             <WalkthroughNavigation
-                                to="/walkthrough/getting-started"
-                                toTitle="Getting Started"
+                                to="/walkthrough/hooks-in-practice"
+                                toTitle="Hooks in Practice"
                                 from="/walkthrough/using-preview-app"
                                 fromTitle="Using the Preview App"
+                            />
+                        </Spacing>
+                    </Route>
+                    <Route path="/walkthrough/hooks-in-practice">
+                        <WalkthroughTypography>
+                            <HooksInPractice />
+                        </WalkthroughTypography>
+
+                        <Spacing top="large">
+                            <WalkthroughNavigation
+                                to="/walkthrough/getting-started"
+                                toTitle="Getting Started"
+                                from="/walkthrough/basic-react"
+                                fromTitle="Basic"
                             />
                         </Spacing>
                     </Route>

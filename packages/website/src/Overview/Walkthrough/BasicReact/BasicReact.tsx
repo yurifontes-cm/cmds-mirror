@@ -6,17 +6,19 @@ import {WalkthroughIntroduction} from './../WalkthroughIntroduction';
 const BasicReact = () => {
     return (
         <React.Fragment>
-            <WalkthroughIntroduction heading="Hooks in Practice">
+            <WalkthroughIntroduction heading="Basic React">
                 Hooks may be the future of CM React development, but there are many existing applications where
                 non-hooks React is used. This guide is to help you understand or maintain some of CM's older React
                 applications.
             </WalkthroughIntroduction>
 
-            <Banner appearance="caution" heading="Work in progress">
-                This article is currently being worked on please ignore or use at your own risk.
-            </Banner>
+            <Spacing top="small" bottom="small">
+                <Banner appearance="caution" heading="Work in progress">
+                    This article is currently being worked on please ignore or use at your own risk.
+                </Banner>
+            </Spacing>
 
-            <p>Intro copy</p>
+            <p>Do some intro here</p>
 
             <Spacing top="medium" bottom="small">
                 <h3>State</h3>
