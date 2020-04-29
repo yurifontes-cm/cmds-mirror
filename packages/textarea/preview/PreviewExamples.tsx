@@ -126,6 +126,22 @@ Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground roun
         ),
     },
     {
+        name: 'With description',
+        category: 'With counter',
+        component: () => (
+            <Textarea
+                description="Some of the foods you like to eat should be written in this box."
+                id="textarea-description"
+                label="Eat food"
+                isCounterVisible={true}
+                maxLength={100}>
+                Bacon !% 23 ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin,
+                pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow
+                drumstick strip steak jerky.
+            </Textarea>
+        ),
+    },
+    {
         name: 'With error message',
         category: 'With counter',
         component: () => (

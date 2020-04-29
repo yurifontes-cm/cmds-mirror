@@ -46,12 +46,12 @@
  * Character counter
  */
 
-.cmds-textarea__counter {
+.cmds-textarea__hints {
     display: flex;
     justify-content: space-between;
 }
 
-.cmds-textarea__counter-number {
+.cmds-textarea__counter {
     color: $cmds-textarea-counter-text-color;
     font-size: rem($cmds-textarea-counter-font-size);
     margin-left: rem($cmds-textarea-counter-left-spacing);

@@ -18,6 +18,11 @@ exports[`Textarea should render focused 1`] = `
     placeholder="Placeholder text"
     required={false}
   />
+  <div
+    className="cmds-textarea__hints"
+  >
+    <div />
+  </div>
 </div>
 `;
 
@@ -38,6 +43,11 @@ exports[`Textarea should render with a hidden label 1`] = `
     id="hidden-label"
     required={false}
   />
+  <div
+    className="cmds-textarea__hints"
+  >
+    <div />
+  </div>
 </div>
 `;
 
@@ -59,6 +69,11 @@ exports[`Textarea should render with a placeholder 1`] = `
     placeholder="Placeholder text"
     required={false}
   />
+  <div
+    className="cmds-textarea__hints"
+  >
+    <div />
+  </div>
 </div>
 `;
 
@@ -82,5 +97,10 @@ exports[`Textarea should render with a placeholder and pre-filled text 1`] = `
   >
     Hello!
   </textarea>
+  <div
+    className="cmds-textarea__hints"
+  >
+    <div />
+  </div>
 </div>
 `;

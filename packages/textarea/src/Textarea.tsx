@@ -118,6 +118,8 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
             ...props
         } = this.props;
 
+        const childrenContent = maxLength && children ? (children as string).substring(0, maxLength) : children;
+
         return (
             <div className="cmds-textarea-wrapper">
                 <label
@@ -141,10 +143,11 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                         [`qa-${qaOverride}`]: qaOverride,
                     })}
                     id={id}
+                    maxLength={maxLength}
                     required={required}>
-                    {children}
+                    {childrenContent}
                 </textarea>
-                <div className="cmds-textarea__counter">
+                <div className="cmds-textarea__hints">
                     <div>
                         {Boolean(description || isInvalid) && (
                             <FormHint
@@ -157,8 +160,8 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                         )}
                     </div>
                     {isCounterVisible && (
-                        <div className="cmds-textarea__counter-number">
-                            {children ? children.length : 0} / {maxLength}
+                        <div className="cmds-textarea__counter">
+                            {childrenContent ? (childrenContent as string).length : 0} / {maxLength}
                         </div>
                     )}
                 </div>
