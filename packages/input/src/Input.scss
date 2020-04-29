@@ -118,15 +118,15 @@
  * Character counter
  */
 
-.cmds-input__counter {
+.cmds-input__hints {
     display: flex;
     justify-content: space-between;
 }
 
-.cmds-input__counter-number {
-    color: $cmds-g-color-text-secondary-medium;
-    font-size: rem(12);
-    margin-left: rem(20);
-    margin-top: rem(4);
+.cmds-input__counter {
+    color: $cmds-input-counter-text-color;
+    font-size: rem($cmds-input-counter-font-size);
+    margin-left: rem($cmds-input-counter-left-spacing);
+    margin-top: rem($cmds-input-counter-top-spacing);
     white-space: nowrap;
 }

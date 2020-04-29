@@ -5,7 +5,7 @@ import {FormHint} from '@cmds/form-hint';
 import './Textarea.scss';
 
 interface Props {
-    description?: string;
+    description?: React.ReactNode | React.ReactNode[];
     errorBlock: boolean;
     errorMessage?: string;
     hideLabel: boolean;
@@ -34,7 +34,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
         /**
          * Allows you to set a descriptive text below the textarea.
          */
-        description: PropTypes.string,
+        description: PropTypes.node,
         /**
          * Sets the form hint to be a block or be positioned absolutely
          */

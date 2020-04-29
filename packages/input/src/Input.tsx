@@ -96,7 +96,7 @@ interface State {
 class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, State> {
     static propTypes = {
         connectRight: PropTypes.node,
-        description: PropTypes.string,
+        description: PropTypes.node,
         disabled: PropTypes.bool,
         errorBlock: PropTypes.bool,
         errorMessage: PropTypes.string,
@@ -124,24 +124,6 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
         type: 'text',
         hideLabel: false,
         required: false,
-    };
-
-    constructor(props: any) {
-        super(props);
-
-        const {value} = this.props;
-
-        this.state = {
-            counter: value ? value.length : 0,
-            value: value ? value : '',
-        };
-    }
-
-    updateCounter = (e: React.ChangeEvent<HTMLInputElement>) => {
-        this.setState({
-            counter: e.target.value.length,
-            value: e.target.value,
-        });
     };
 
     render() {
@@ -219,23 +201,21 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
                                 required={required}
                                 type={type}
                                 ref={ref}
-                                onChange={this.updateCounter}
-                                value={this.state.value}
+                                value={this.props.value}
                             />
                             {icon && iconPosition === 'right' && (
                                 <div className="cmds-input__icon cmds-input-icon--position-right">{icon}</div>
                             )}
                         </div>
-                        {Boolean(description || isInvalid) && (
-                            <div className="cmds-input__counter">
-                                {formHint}
-                                {isCounterVisible && (
-                                    <div className="cmds-input__counter-number">
-                                        {this.state.counter} / {maxLength}
-                                    </div>
-                                )}
-                            </div>
-                        )}
+
+                        <div className="cmds-input__hints">
+                            <div>{Boolean(description || isInvalid) && formHint}</div>
+                            {isCounterVisible && (
+                                <div className="cmds-input__counter">
+                                    {this.props.value ? this.props.value.length : 0} / {maxLength}
+                                </div>
+                            )}
+                        </div>
                     </div>
                     {connectRight}
                 </div>

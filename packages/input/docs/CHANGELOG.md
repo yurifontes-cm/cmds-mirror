@@ -1,10 +1,16 @@
+#### 9.3.0 (28 Apr 2020)
+
+-   Add: Add the couter
+
 #### 9.2.2 (26 Mar 2020)
-* Fix: Inheritance issue with connectRight leaking margins to Select/Button/Inputs that were children of the connectRight element
+
+-   Fix: Inheritance issue with connectRight leaking margins to Select/Button/Inputs that were children of the connectRight element
 
 #### 9.2.0 (10 Mar 2020)
-* Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
 
-*  Add:  [#1052](https://git.campmon.com/CMDS/cmds/issues/1052) Provide ref prop accessible. ([@ryany](https://git.campmon.com/ryany))
+-   Add: qaOverride prop, this prop is designed to make it easier when replacing older UI and maintaining the same qa hook instead of only having the auto generated one.
+
+-   Add: [#1052](https://git.campmon.com/CMDS/cmds/issues/1052) Provide ref prop accessible. ([@ryany](https://git.campmon.com/ryany))
 
 #### 9.1.2 (14 Dec 2019)
 
