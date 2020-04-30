@@ -41,3 +41,20 @@
 .cmds-textarea--resize-vertical {
     resize: vertical;
 }
+
+/**
+ * Character counter
+ */
+
+.cmds-textarea__hints {
+    display: flex;
+    justify-content: space-between;
+}
+
+.cmds-textarea__counter {
+    color: $cmds-textarea-counter-text-color;
+    font-size: rem($cmds-textarea-counter-font-size);
+    margin-left: rem($cmds-textarea-counter-left-spacing);
+    margin-top: rem($cmds-textarea-counter-top-spacing);
+    white-space: nowrap;
+}

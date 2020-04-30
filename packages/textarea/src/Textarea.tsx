@@ -10,9 +10,11 @@ interface Props {
     errorMessage?: string;
     hideLabel: boolean;
     id: string;
+    isCounterVisible?: boolean;
     isFocused: boolean;
     isInvalid: boolean;
     label: string;
+    maxLength?: number;
     showRequiredStar: boolean;
     required: boolean;
     resize?: 'none' | 'horizontal' | 'vertical';
@@ -50,6 +52,10 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
          */
         id: PropTypes.string.isRequired,
         /**
+         * Display the character counter
+         */
+        isCounterVisible: PropTypes.bool,
+        /**
          * Allows the textarea to become focused.
          */
         isFocused: PropTypes.bool,
@@ -62,6 +68,10 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
          */
         label: PropTypes.string.isRequired,
         /**
+         * Specifies the maximum number of characters allowed in the textarea
+         */
+        maxLength: PropTypes.number,
+        /**
          * Shows a required star next to the label.
          */
         showRequiredStar: PropTypes.bool,
@@ -72,7 +82,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
         /**
          * Sets the resize option of the textarea.
          */
-        resize: PropTypes.oneOf(['none','horizontal','vertical']),
+        resize: PropTypes.oneOf(['none', 'horizontal', 'vertical']),
         /**
          * Explicitly creates a qa hook with `qa-` instead of using the auto-generated qa hook
          */
@@ -96,15 +106,19 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
             errorMessage,
             hideLabel,
             id,
+            isCounterVisible,
             isFocused,
             isInvalid,
             label,
+            maxLength,
             required,
             resize,
             showRequiredStar,
             qaOverride,
             ...props
         } = this.props;
+
+        const childrenContent = maxLength && children ? (children as string).substring(0, maxLength) : children;
 
         return (
             <div className="cmds-textarea-wrapper">
@@ -113,8 +127,7 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                         'cmds-g-visuallyhidden': hideLabel,
                         'cmds-label': true,
                     })}
-                    htmlFor={id}
-                >
+                    htmlFor={id}>
                     {label} {required && showRequiredStar && <span className="cmds-textarea-help-text--error">*</span>}
                 </label>
                 <textarea
@@ -130,19 +143,28 @@ class Textarea extends PureComponent<Props & React.HTMLProps<HTMLTextAreaElement
                         [`qa-${qaOverride}`]: qaOverride,
                     })}
                     id={id}
-                    required={required}
-                >
-                    {children}
+                    maxLength={maxLength}
+                    required={required}>
+                    {childrenContent}
                 </textarea>
-                {Boolean(description || isInvalid) && (
-                    <FormHint
-                        block={errorBlock}
-                        description={description}
-                        errorMessage={errorMessage}
-                        id={`${id}-hint`}
-                        isInvalid={isInvalid}
-                    />
-                )}
+                <div className="cmds-textarea__hints">
+                    <div>
+                        {Boolean(description || isInvalid) && (
+                            <FormHint
+                                block={errorBlock}
+                                description={description}
+                                errorMessage={errorMessage}
+                                id={`${id}-hint`}
+                                isInvalid={isInvalid}
+                            />
+                        )}
+                    </div>
+                    {isCounterVisible && (
+                        <div className="cmds-textarea__counter">
+                            {childrenContent ? (childrenContent as string).length : 0} / {maxLength}
+                        </div>
+                    )}
+                </div>
             </div>
         );
     }
