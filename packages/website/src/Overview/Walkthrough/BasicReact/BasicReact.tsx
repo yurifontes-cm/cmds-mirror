@@ -18,7 +18,7 @@ const BasicReact = () => {
                 </Banner>
             </Spacing>
 
-            <p>Do some intro here</p>
+            <p>INTRO HEREY HEREY</p>
 
             <Spacing top="medium" bottom="small">
                 <h3>State</h3>
