@@ -13,7 +13,7 @@ $cmds-label-spacing-below: $cmds-g-form-label-spacing-below;
     display: block;
     font-size: rem($cmds-label-font-size);
     font-weight: $cmds-label-font-weight;
-    margin-bottom: rem($cmds-label-spacing-below:);
+    margin-bottom: rem($cmds-label-spacing-below);
 }
 
 .cmds-label--hidden {
