@@ -1,3 +1,6 @@
+#### 9.2.1 (1 May 2020)
+* Fix: Typo in padding variable.
+
 #### 9.2.0 (24 Apr 2020)
 * Add: Apply compact density to selectable and favoritable table types.
 

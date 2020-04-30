@@ -108,7 +108,7 @@
 
     .cmds-th:first-child,
     .cmds-td:first-child {
-        padding-left: rem(cmds-table-data-th-td-left-spacing);
+        padding-left: rem($cmds-table-data-th-td-left-spacing);
     }
 
     .cmds-td.cmds-td--actions {
