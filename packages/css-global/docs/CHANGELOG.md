@@ -1,161 +1,212 @@
+#### 13.2.3 (1 May 2020)
+
+-   Fix: Fix the issue with NaNrem for Label margin-bottom.
+
 #### 13.2.2 (1 Apr 2020)
-* Fix: Replace placeholder utilities with actual CSS.
+
+-   Fix: Replace placeholder utilities with actual CSS.
 
 #### 13.1.0 (1 Apr 2020)
-* Add: Line clamp utilities for single line and two lines.
+
+-   Add: Line clamp utilities for single line and two lines.
 
 #### 13.0.0 (16 Dec 2019)
-* Change: Exclude divs/spans from typographic styles to promote semantic HTML
+
+-   Change: Exclude divs/spans from typographic styles to promote semantic HTML
 
 #### 12.0.0 (11 Dec 2019)
-* Change: Remove colour and margins from `.cmds-title`
+
+-   Change: Remove colour and margins from `.cmds-title`
 
 #### 11.0.0 (23 Oct 2019)
-* Update: Color of `a` element.
+
+-   Update: Color of `a` element.
 
 #### 10.4.0 (3 Sep 2019)
-* Add: Layout utilities
-* `.cmds-g-layout-vertical-center` - aligns vertically center (flex row)
-* `.cmds-g-layout-horizontal-center` - aligns horizontal center (flex row)
-* `.cmds-g-layout-pinned` - pins layout to either side
-* `.cmds-g-layout-grouping` - applies a grouping for related elements. We currently have 3 sizes - base, small, and tiny (`.cmds-g-layout-grouping--small`, `.cmds-g-layout-grouping--tiny`)
-* Container widths:
-* `.cmds-g-layout-contain-192`
-* `.cmds-g-layout-contain-232`
-* `.cmds-g-layout-contain-304`
-* `.cmds-g-layout-contain-480`
-* `.cmds-g-layout-contain-664`
-* `.cmds-g-layout-contain-768`
-* `.cmds-g-layout-contain-800`
-* `.cmds-g-layout-contain-896`
-* `.cmds-g-layout-contain-960`
-* `.cmds-g-layout-contain-1200`
+
+-   Add: Layout utilities
+-   `.cmds-g-layout-vertical-center` - aligns vertically center (flex row)
+-   `.cmds-g-layout-horizontal-center` - aligns horizontal center (flex row)
+-   `.cmds-g-layout-pinned` - pins layout to either side
+-   `.cmds-g-layout-grouping` - applies a grouping for related elements. We currently have 3 sizes - base, small, and tiny (`.cmds-g-layout-grouping--small`, `.cmds-g-layout-grouping--tiny`)
+-   Container widths:
+-   `.cmds-g-layout-contain-192`
+-   `.cmds-g-layout-contain-232`
+-   `.cmds-g-layout-contain-304`
+-   `.cmds-g-layout-contain-480`
+-   `.cmds-g-layout-contain-664`
+-   `.cmds-g-layout-contain-768`
+-   `.cmds-g-layout-contain-800`
+-   `.cmds-g-layout-contain-896`
+-   `.cmds-g-layout-contain-960`
+-   `.cmds-g-layout-contain-1200`
 
 #### 10.3.1 (8 Aug 2019)
-* Fix rem function missing from title font sizes.
+
+-   Fix rem function missing from title font sizes.
 
 #### 10.3.0 (8 Aug 2019)
-* Add new Envelop typography styles including size, weights and titles.
-* Move the old typography styles to legacy.
+
+-   Add new Envelop typography styles including size, weights and titles.
+-   Move the old typography styles to legacy.
 
 #### 10.2.0 (7 Aug 2019)
-* Remove the -ms-word-break as it does not behave well on IE11.
+
+-   Remove the -ms-word-break as it does not behave well on IE11.
 
 #### 9.0.2 (19 Mar 2019)
-* Change the break-word utility to work better with firefox.
+
+-   Change the break-word utility to work better with firefox.
 
 #### 8.1.0 (4 Dec 2018)
-* Add spacing utilities `cmds-spacing--horizontal-only` and `cmds-spacing--vertical-only` to apply spacing to only one axis.
+
+-   Add spacing utilities `cmds-spacing--horizontal-only` and `cmds-spacing--vertical-only` to apply spacing to only one axis.
 
 #### 7.8.0
-* Add `cmds-g-word-break` which allows us to hyphenated and break words in a cross browser compatible way
+
+-   Add `cmds-g-word-break` which allows us to hyphenated and break words in a cross browser compatible way
 
 #### 7.7.0 (29 May 2018)
-* Add list styling (`cmds-list` and `cmds-numbered-list`).
+
+-   Add list styling (`cmds-list` and `cmds-numbered-list`).
 
 #### 7.1.0 (26 Feb 2018)
-* Add style reset for `dfn`.
+
+-   Add style reset for `dfn`.
 
 #### 7.0.0 (20 Feb 2018)
-* Update colour of `cmds-link--secondary` to `inherit`.
+
+-   Update colour of `cmds-link--secondary` to `inherit`.
 
 #### 6.4.0 (13 Feb 2018)
-* Add `cmds-spacing--inner` for base spacing size.
-* Add `cmds-spacing--outer` for base spacing size.
+
+-   Add `cmds-spacing--inner` for base spacing size.
+-   Add `cmds-spacing--outer` for base spacing size.
 
 #### 6.3.0 (8 Feb 2018)
-* Add `cmds-link--secondary` class for secondary links.
+
+-   Add `cmds-link--secondary` class for secondary links.
 
 #### 6.2.0 (2 Feb 2018)
-* Add `cmds-scale-x` scale animation.
+
+-   Add `cmds-scale-x` scale animation.
 
 #### 6.1.0 (25 Jan 2018)
-* Add utility class to make an element `display: block`.
+
+-   Add utility class to make an element `display: block`.
 
 #### 6.0.0 (22 Jan 2018)
-* Add option to vertically centre items in a grid with `cmds-grid--v-center`.
-* Add option to equally space items horizontally with `cmds-grid--h-space-between`.
-* Add option to equally centre grid items horizontally with `cmds-grid--h-center`.
+
+-   Add option to vertically centre items in a grid with `cmds-grid--v-center`.
+-   Add option to equally space items horizontally with `cmds-grid--h-space-between`.
+-   Add option to equally centre grid items horizontally with `cmds-grid--h-center`.
 
 #### 5.0.1 (19 Jan 2018)
-* Remove unneeded spacing classes.
+
+-   Remove unneeded spacing classes.
 
 #### 5.0.0 (19 Jan 2018)
-* Update grid gutters to apply vertical and horizontal gutters.
+
+-   Update grid gutters to apply vertical and horizontal gutters.
 
 #### 4.0.0 (18 Jan 2018)
-* Add base link color.
+
+-   Add base link color.
 
 #### 3.1.0 (18 Jan 2018)
-* Add horizontal spacing rule options with `cmds-grid--gutter--<size>`.
+
+-   Add horizontal spacing rule options with `cmds-grid--gutter--<size>`.
 
 #### 3.0.0 (17 Jan 2018)
-* Remove `min-width` property from `l-container`.
+
+-   Remove `min-width` property from `l-container`.
 
 #### 2.1.0 (15 Jan 2018)
-* Add option to justify items in a grid with `cmds-grid--space-between`.
+
+-   Add option to justify items in a grid with `cmds-grid--space-between`.
 
 #### 2.0.0 (22 Dec 2017)
-* Add ability to export `.scss` files.
+
+-   Add ability to export `.scss` files.
 
 #### 1.10.0 (14 Dec 2017)
-* Add `l-container` class.
+
+-   Add `l-container` class.
 
 #### 1.9.4 (14 Dec 2017)
-* Update grid to `debug: false` by default.
+
+-   Update grid to `debug: false` by default.
 
 #### 1.9.3 (14 Dec 2017)
-* Update grid debugger.
+
+-   Update grid debugger.
 
 #### 1.9.0 (12 Dec 2017)
-* Update docs with headings.
+
+-   Update docs with headings.
 
 #### 1.6.3 (6 Dec 2017)
-* Add option to centre grid items with `cmds-grid--center`.
+
+-   Add option to centre grid items with `cmds-grid--center`.
 
 #### 1.6.2 (5 Dec 2017)
-* Update docs with layout examples.
+
+-   Update docs with layout examples.
 
 #### 1.6.1 (4 Dec 2017)
-* Update `css-tokens` and `css-mixins` to `css-internal`.
+
+-   Update `css-tokens` and `css-mixins` to `css-internal`.
 
 #### 1.6.0 (4 Dec 2017)
-* Rename `css-core` to `css-global`.
+
+-   Rename `css-core` to `css-global`.
 
 #### 1.5.0 (1 Dec 2017)
-* Add grid system (`cmds-grid`).
+
+-   Add grid system (`cmds-grid`).
 
 #### 1.4.2 (30 Nov 2017)
-* Move animation variables out of `css-global`.
+
+-   Move animation variables out of `css-global`.
 
 #### 1.4.1 (28 Nov 2017)
-* Bump `css-tokens` dependency version.
+
+-   Bump `css-tokens` dependency version.
 
 #### 1.4.0 (28 Nov 2017)
-* Set up compilation output.
+
+-   Set up compilation output.
 
 #### 1.3.2 (28 Nov 2017)
-* Update mixins to placeholders.
+
+-   Update mixins to placeholders.
 
 #### 1.3.1 (28 Nov 2017)
-* Add mixin for fade animation.
+
+-   Add mixin for fade animation.
 
 #### 1.3.0 (28 Nov 2017)
-* Add `slightfade` animation.
+
+-   Add `slightfade` animation.
 
 #### 1.2.0 (28 Nov 2017)
-* Add typography styles.
-* Add print styles.
+
+-   Add typography styles.
+-   Add print styles.
 
 #### 1.1.0 (28 Nov 2017)
-* Add `cmds-label` class.
+
+-   Add `cmds-label` class.
 
 #### 1.0.2 (27 Nov 2017)
-* Update selector names with `cmds` namespace.
+
+-   Update selector names with `cmds` namespace.
 
 #### 1.0.1 (27 Nov 2017)
-* Add normalise/reset.
-* Add utility for visibility.
+
+-   Add normalise/reset.
+-   Add utility for visibility.
 
 #### 1.0.0
-* 🎉 Initial Release
+
+-   🎉 Initial Release
