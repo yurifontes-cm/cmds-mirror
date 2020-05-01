@@ -92,6 +92,7 @@
     "@cm-tools/build-scripts": "^8.0.0",
     "@cm-tools/lint-scripts": "^3.0.2",
     "@cm-tools/package-audit": "^1.0.0",
+    "chalk": "^4.0.0",
     "es7-object-polyfill": "^1.0.1",
     "preload-webpack-plugin": "^2.3.0",
     "prerender-loader": "^1.2.0",
