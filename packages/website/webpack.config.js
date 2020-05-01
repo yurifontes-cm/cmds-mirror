@@ -12,6 +12,7 @@ const postcssImport = require('postcss-import');
 const postcssFunction = require('postcss-functions');
 const postcssVars = require('postcss-advanced-variables');
 const postcssRgba = require('postcss-hexrgba');
+const chalk = require('chalk');
 
 const SW_NAME = 'sw_wb-cmds-website';
 
@@ -191,7 +192,7 @@ module.exports = function(env = 'dev') {
                     test: /\.(t|j)sx?$/,
                     options: {
                         cacheDirectory: true,
-                    }
+                    },
                 },
                 {
                     test: /\.md$/,
@@ -224,9 +225,17 @@ module.exports = function(env = 'dev') {
                                         postcssFunction({
                                             functions: {
                                                 rem(pixel) {
+                                                    if (isNaN(pixel)) {
+                                                        console.log(chalk.red('Error: Broken rem function call'));
+                                                        process.exit(1);
+                                                    }
                                                     return pixel / 16 + 'rem';
                                                 },
                                                 em(pixel) {
+                                                    if (isNaN(pixel)) {
+                                                        console.log(chalk.red('Error: Broken em function call'));
+                                                        process.exit(1);
+                                                    }
                                                     return pixel / 16 + 'em';
                                                 },
                                             },
