@@ -40,6 +40,9 @@ const WalkthroughHome = () => {
                     {/* <li>
                         <Link to="/walkthrough/building-an-app-with-cmds/">Building your first app with CMDS</Link>
                     </li> */}
+                    <li>
+                        <Link to="/walkthrough/building-cm-app/">Choose your own adventure CM App (WIP)</Link>
+                    </li>
                 </ul>
             </Spacing>
 
@@ -71,6 +74,6 @@ const WalkthroughHome = () => {
             </Spacing>
         </React.Fragment>
     );
-}
+};
 
 export {WalkthroughHome};

@@ -14,6 +14,7 @@ import {BuildingWithCMDS} from './BuildingWithCMDS/BuildingWithCMDS';
 import {UsingPreviewApp} from './UsingPreviewApp/UsingPreviewApp';
 import {BasicReact} from './BasicReact/BasicReact';
 import {HooksInPractice} from './HooksInPractice/HooksInPractice';
+import {BuildACMApp} from './BuildACMApp/BuildACMApp';
 
 const Walkthrough = ({routeProps}) => {
     const containerRef = useRef(null);
@@ -120,6 +121,20 @@ const Walkthrough = ({routeProps}) => {
                     <Route path="/walkthrough/hooks-in-practice">
                         <WalkthroughTypography>
                             <HooksInPractice />
+                        </WalkthroughTypography>
+
+                        <Spacing top="large">
+                            <WalkthroughNavigation
+                                to="/walkthrough/getting-started"
+                                toTitle="Getting Started"
+                                from="/walkthrough/basic-react"
+                                fromTitle="Basic"
+                            />
+                        </Spacing>
+                    </Route>
+                    <Route path="/walkthrough/building-cm-app">
+                        <WalkthroughTypography>
+                            <BuildACMApp />
                         </WalkthroughTypography>
 
                         <Spacing top="large">
