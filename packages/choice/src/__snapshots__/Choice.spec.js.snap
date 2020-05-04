@@ -177,7 +177,7 @@ exports[`ChoiceGroup should render 1`] = `
         >
           <input
             checked={true}
-            className="cmds-choice-input"
+            className="cmds-choice-input cmds-choice-input--checkbox"
             id="test-1-tip"
             key="test-1-tip"
             onChange={[Function]}
