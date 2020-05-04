@@ -15,6 +15,8 @@ $cmds-choice-styled-checked-background-color: $cmds-g-color-blue-400;
 $cmds-choice-styled-indeterminate-border-color: $cmds-g-color-medium-grey;
 $cmds-choice-styled-radio-background: $cmds-g-color-white;
 $cmds-choice-styled-radio-size: 6;
+$cmds-choice-styled-hover-box-shadow: rgba(240, 240, 240, 0.5) 0 0 0 rem(6);
+$cmds-choice-styled-focus-box-shadow: $cmds-g-color-white 0 0 0 rem(2), $cmds-choice-styled-checked-background-color 0 0 0 rem(4);
 $cmds-choice-panel-label-background-color: $cmds-g-color-white;
 $cmds-choice-panel-label-border-color: $cmds-g-color-border-primary;
 $cmds-choice-panel-label-border-radius: $cmds-g-border-radius-small;

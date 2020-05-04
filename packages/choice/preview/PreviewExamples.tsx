@@ -240,36 +240,33 @@ const examples = [
             return (
                 <ThemeSwitcher theme="envelope-bridge">
                     <StatePanel>
-                        {({toggleRadio, checked}) => (
+                        {({handleCheckboxChange, checkbox}) => (
                             <form>
                                 <Choice
                                     type="checkbox"
-                                    checked={checked === '1'}
-                                    onChange={toggleRadio('1')}
+                                    onChange={handleCheckboxChange}
                                     id="songs-pre-selected_1"
                                     label="Island in the Sun 🌴"
                                     name="songs-pre-selected"
+                                    defaultChecked={true}
                                 />
                                 <Choice
                                     type="checkbox"
-                                    checked={checked === '2'}
-                                    onChange={toggleRadio('2')}
+                                    onChange={handleCheckboxChange}
                                     id="songs-pre-selected_2"
                                     label="Video Killed the Radio Star 📼"
                                     name="songs-pre-selected"
                                 />
                                 <Choice
                                     type="checkbox"
-                                    checked={checked === '3'}
-                                    onChange={toggleRadio('3')}
+                                    onChange={handleCheckboxChange}
                                     id="songs-pre-selected_3"
                                     label="Lightning Crashes 🌩"
                                     name="songs-pre-selected"
                                 />
                                 <Choice
                                     type="checkbox"
-                                    checked={checked === '4'}
-                                    onChange={toggleRadio('4')}
+                                    onChange={handleCheckboxChange}
                                     id="songs-pre-selected_4"
                                     label="The Ballad of John and Yoko 🎶"
                                     name="songs-pre-selected"

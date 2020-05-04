@@ -1,3 +1,7 @@
+#### 2.3.0 (4 May 2020)
+
+-   Add: Clear keyboard focus state for radio and checkbox types in default and list appearances.
+
 #### 2.2.0 (26 Mar 2020)
 
 -   Add: isIndeterminate prop, this prop is to show the indeterminate (visual only).
