@@ -42,6 +42,7 @@ export const FormLabel = ({children, htmlFor, type, ...props}: FormLabelProps) =
     return React.createElement(
         Tag,
         {
+            className: 'cmds-label',
             htmlFor,
             ...props,
         },
