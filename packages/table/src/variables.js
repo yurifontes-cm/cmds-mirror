@@ -95,12 +95,6 @@ const variables = [
         displayProperty: 'padding',
 	},
 	{
-		'id': '$cmds-table-tr-selectable-choice-checked-shadow',
-		'value': 'rgba(240, 240, 240, 0.5) 0 0 0 6px',
-		category: categories.shadow,
-        displayProperty: 'box-shadow',
-	},
-	{
 		'id': '$cmds-table-tr-favourite-hover-background-color',
 		'value': 'rgba($cmds-g-color-grey-200, 0.6)',
 		category: categories.color,
