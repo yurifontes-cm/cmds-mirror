@@ -1,3 +1,7 @@
+#### 9.2.2 (7 May 2020)
+* Fix: CSS specificity to combat inheritance issue for table row checkbox.
+* Fix: Remove box shadow override for table row checkbox to allow inheritance of focus state from peer dependency.
+
 #### 9.2.1 (1 May 2020)
 * Fix: Typo in padding variable.
 

@@ -242,7 +242,6 @@
         }
 
         .cmds-tr.is-selectable .cmds-td__choice-wrapper .cmds-choice-input:focus + .cmds-choice-styled {
-            box-shadow: $cmds-table-tr-selectable-choice-checked-shadow;
             opacity: 1;
         }
 
@@ -272,13 +271,13 @@
      */
 
     .cmds-tr.is-selectable.is-selectable--hidden {
-        .cmds-choice-input {
+        .cmds-td__choice-wrapper .cmds-choice-input {
             pointer-events: none;
         }
 
-        .cmds-choice-input,
-        .cmds-choice-input:focus + .cmds-choice-styled,
-        .cmds-choice-styled {
+        .cmds-td__choice-wrapper .cmds-choice-input,
+        .cmds-td__choice-wrapper .cmds-choice-input:focus + .cmds-choice-styled,
+        .cmds-td__choice-wrapper .cmds-choice-styled {
             opacity: 0;
         }
     }
@@ -303,7 +302,7 @@
         width: rem($cmds-table-choice-input-size);
     }
 
-    .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
+    .cmds-choice--none .cmds-choice-styled.cmds-choice-styled--checkbox .cmds-choice-styled__inner {
         border-width: rem($cmds-table-choice-inner-border-width);
         height: rem($cmds-table-choice-inner-height);
         top: rem(4);
