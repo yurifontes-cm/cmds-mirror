@@ -95,6 +95,29 @@ describe('Choice', () => {
         expect(wrapper.find('.cmds-choice-input').props().type).toEqual('checkbox');
     });
 
+    it('should render styled checkbox in compact panel appearance if isCheckboxVisible is set', () => {
+        const wrapper = mount(
+            <form>
+                <Choice isCheckboxVisible={true} appearance="compact-panel" id="songs_1" label="Island in the Sun 🌴" name="songs" type="checkbox" />
+            </form>
+        );
+
+        expect(wrapper.find('.cmds-choice-styled-wrapper').length).toEqual(1);
+        expect(wrapper.find('.cmds-choice-input.is-checkbox-visible').length).toEqual(1);
+    });
+
+    it('should not render styled checkbox if not compact panel appearance', () => {
+        const wrapper = mount(
+            <form>
+                <Choice isCheckboxVisible={true} appearance="panel" id="songs_1" label="Island in the Sun 🌴" name="songs" type="checkbox" />
+                <Choice isCheckboxVisible={true} id="songs_1" label="Island in the Sun 🌴" name="songs" type="checkbox" />
+            </form>
+        );
+
+        expect(wrapper.find('.cmds-choice-styled-wrapper').length).toEqual(0);
+        expect(wrapper.find('.cmds-choice-input.is-checkbox-visible').length).toEqual(0);
+    });
+
     it('should not accept blah as its appearance', () => {
         const wrapper = mount(
             <form>
