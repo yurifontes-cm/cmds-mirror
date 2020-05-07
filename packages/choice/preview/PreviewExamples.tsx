@@ -634,6 +634,64 @@ const examples = [
         ),
     },
     {
+        name: 'Panel',
+        category: 'Checkbox',
+        component: () => (
+            <StoryOuter>
+                <StatePanel>
+                    {({handleCheckboxChange, checkbox}) => {
+                        return (
+                            <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="panel"
+                                        type="checkbox"
+                                        heading="1 – 10"
+                                        name="storyOne"
+                                        label="That is small"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="panel"
+                                        type="checkbox"
+                                        name="storyTwo"
+                                        label="11 - 100"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="panel"
+                                        type="checkbox"
+                                        name="storyThree"
+                                        label="101 - 1,000"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        appearance="panel"
+                                        type="checkbox"
+                                        heading="1,000+ "
+                                        name="storyFour"
+                                        label="Quite a lot"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </StoryOuter>
+        ),
+    },
+    {
         name: 'Compact panel',
         category: 'Checkbox',
         component: () => (
@@ -680,6 +738,78 @@ const examples = [
                                         heading="1,000+ "
                                         name="storyFour"
                                         label="Quite a lot"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                            </div>
+                        );
+                    }}
+                </StatePanel>
+            </StoryOuter>
+        ),
+    },
+    {
+        name: 'Compact panel checkbox visible',
+        category: 'Checkbox',
+        component: () => (
+            <StoryOuter>
+                <StatePanel>
+                    {({handleCheckboxChange, checkbox}) => {
+                        return (
+                            <div className="cmds-grid cmds-grid--wrap cmds-grid--fluid">
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        isCheckboxVisible={true}
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        label="1 – 10"
+                                        name="storyOne"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        isCheckboxVisible={true}
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        name="storyTwo"
+                                        label="11 - 100"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        isCheckboxVisible={true}
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        name="storyThree"
+                                        label="101 - 1,000"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        isCheckboxVisible={true}
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        label="1,000+ "
+                                        name="storyFour"
+                                        id={uuid.v4()}
+                                        onChange={handleCheckboxChange}
+                                    />
+                                </div>
+                                <div className="cmds-grid-12 cmds-grid cmds-grid--fluid">
+                                    <Choice
+                                        isCheckboxVisible={true}
+                                        appearance="compact-panel"
+                                        type="checkbox"
+                                        heading="Chocolate Mudcake"
+                                        label="Something with a heading"
+                                        name="storyFive"
                                         id={uuid.v4()}
                                         onChange={handleCheckboxChange}
                                     />
