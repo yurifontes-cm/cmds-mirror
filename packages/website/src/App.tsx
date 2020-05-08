@@ -70,6 +70,8 @@ const ContentRoute = ({routeProps, name}) => {
     );
 };
 
+console.log('10:54');
+
 const App = () => {
     // april fools
     // const lolTheme = (event) => {

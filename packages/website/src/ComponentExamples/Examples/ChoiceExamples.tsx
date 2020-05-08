@@ -53,7 +53,7 @@ interface ComponentProps {
 }
 
 const ChoiceExamplePreview = ({componentProps}: ComponentProps) => {
-    const {appearance, type} = componentProps;
+    const {appearance, type, isCheckboxVisible} = componentProps;
 
     const [currentChoice, setChoice] = useState('');
 
@@ -80,8 +80,8 @@ const ChoiceExamplePreview = ({componentProps}: ComponentProps) => {
                                             id="1"
                                             checked={(type === 'radio') ? currentChoice === '1' : undefined}
                                             onChange={onChange('1')}
-                                            heading="Christopher Wright"
-                                            label="Avocado enthusiast"
+                                            heading={appearance === 'panel' && 'Christopher Wright'}
+                                            label={(isCheckboxVisible || appearance === 'compact-panel') ? 'Cherries' : 'Avocado enthusiast'}
                                             name="choice-example"
                                             {...componentProps}
                                         />
@@ -89,8 +89,8 @@ const ChoiceExamplePreview = ({componentProps}: ComponentProps) => {
                                             id="2"
                                             checked={(type === 'radio') ? currentChoice === '2' : undefined}
                                             onChange={onChange('2')}
-                                            heading="Mitchell Busby"
-                                            label="He doesn’t even go here!"
+                                            heading={appearance === 'panel' && 'Mitchell Busby'}
+                                            label={(isCheckboxVisible || appearance === 'compact-panel') ? 'Raspberries' : 'He doesn’t even go here!'}
                                             name="choice-example"
                                             {...componentProps}
                                         />
@@ -98,8 +98,8 @@ const ChoiceExamplePreview = ({componentProps}: ComponentProps) => {
                                             id="3"
                                             checked={(type === 'radio') ? currentChoice === '3' : undefined}
                                             onChange={onChange('3')}
-                                            heading="David Bowie"
-                                            label="Musician, deceased"
+                                            heading={appearance === 'panel' && 'David Bowie'}
+                                            label={(isCheckboxVisible || appearance === 'compact-panel') ? 'Grapes' : 'Musician, deceased'}
                                             name="choice-example"
                                             {...componentProps}
                                         />
@@ -107,8 +107,8 @@ const ChoiceExamplePreview = ({componentProps}: ComponentProps) => {
                                             id="4"
                                             checked={(type === 'radio') ? currentChoice === '4' : undefined}
                                             onChange={onChange('4')}
-                                            heading="Carly Rae Jepsen"
-                                            label="Musician"
+                                            heading={appearance === 'panel' && 'Carly Rae Jepsen'}
+                                            label={(isCheckboxVisible || appearance === 'compact-panel') ? 'Pears' : 'Musician'}
                                             name="choice-example"
                                             {...componentProps}
                                         />
@@ -223,7 +223,9 @@ const ChoiceExamples = () => {
             // checked={currentChoice === 'choice-1'} // radio
             // onChange={() => {setChoice('choice-1')} // radio
             // onChange={handleCheckboxChange} // checkbox, and add state wrapper`,
-        implicitProperties: {},
+        implicitProperties: {
+            isCheckboxVisible: false,
+        },
         conditionalProperties: {
             appearance: {
                 none: {
@@ -240,8 +242,7 @@ const ChoiceExamples = () => {
                 },
                 'compact-panel': {
                     appearance: 'compact-panel',
-                    heading: 'Christopher Wright',
-                    label: 'Avocado enthusiast',
+                    label: 'Raspberries',
                 },
             },
             type: {
@@ -274,6 +275,13 @@ const ChoiceExamples = () => {
             checked: {
                 type: 'boolean',
                 disabledBy: {}
+            },
+            isCheckboxVisible: {
+                type: 'boolean',
+                disabledBy: {
+                    appearance: ['none', 'list', 'panel'],
+                    type: ['radio', 'checkbox-group'],
+                }
             }
         }
     }
@@ -299,7 +307,8 @@ const ChoiceExamples = () => {
                             value: 'none',
                             displayName: 'None',
                             disabledByProps: {
-                                type: ['checkbox-group']
+                                type: ['checkbox-group'],
+                                isCheckboxVisible: [true],
                             }
                         },
                         {
@@ -309,6 +318,7 @@ const ChoiceExamples = () => {
                             displayName: 'List',
                             disabledByProps: {
                                 type: ['radio', 'checkbox-group'],
+                                isCheckboxVisible: [true],
                             }
                         },
                         {
@@ -317,7 +327,8 @@ const ChoiceExamples = () => {
                             value: 'panel',
                             displayName: 'Panel',
                             disabledByProps: {
-                                type: ['checkbox-group']
+                                type: ['checkbox-group'],
+                                isCheckboxVisible: [true],
                             }
                         },
                         {
@@ -337,7 +348,8 @@ const ChoiceExamples = () => {
                             value: 'radio',
                             displayName: 'Radio',
                             disabledByProps: {
-                                appearance: ['list']
+                                appearance: ['list'],
+                                isCheckboxVisible: [true],
                             }
                         },
                         {
@@ -352,7 +364,19 @@ const ChoiceExamples = () => {
                             value: 'checkbox-group',
                             displayName: 'Checkbox group',
                             disabledByProps: {
-                                appearance: ['list', 'panel', 'compact-panel']
+                                appearance: ['list', 'panel', 'compact-panel'],
+                            }
+                        },
+                    ],
+                    'Attributes': [
+                        {
+                            type: 'boolean',
+                            propName: 'isCheckboxVisible',
+                            value: 'true',
+                            displayName: 'Checkbox visible',
+                            disabledByProps: {
+                                appearance: ['none', 'list', 'panel'],
+                                type: ['radio', 'checkbox-group']
                             }
                         },
                     ],
