@@ -45,6 +45,11 @@
     }
 
     .cmds-table.cmds-table--is-sticky {
+        &.cmds-table--data-table .cmds-th:first-child,
+        &.cmds-table--data-table .cmds-td:first-child {
+            padding-left: 0;
+        }
+
         .cmds-th:first-child .cmds-th__inner { // [2]
             align-items: center;
             display: flex;
