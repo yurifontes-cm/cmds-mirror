@@ -20,7 +20,7 @@
         "dist"
     ],
     "cmds:status": "stable",
-    "category": "structure",
+    "category": "forms",
     "cmds:component": "form-label",
     "cmds:menuname": "FormLabel",
     "cmds:shortdesc": "A short description goes here",
