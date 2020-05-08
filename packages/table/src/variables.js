@@ -59,12 +59,6 @@ const variables = [
         displayProperty: 'border',
 	},
 	{
-		'id': '$cmds-table-data-th-td-left-spacing',
-		'value': '$cmds-g-space-base',
-		category: categories.spacing,
-        displayProperty: 'padding',
-	},
-	{
 		'id': '$cmds-table-data-td-actions-left-spacing',
 		'value': '$cmds-g-space-base',
 		category: categories.spacing,

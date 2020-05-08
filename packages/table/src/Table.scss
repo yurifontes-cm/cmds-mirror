@@ -106,11 +106,6 @@
         border-color: transparent;
     }
 
-    .cmds-th:first-child,
-    .cmds-td:first-child {
-        padding-left: rem($cmds-table-data-th-td-left-spacing);
-    }
-
     .cmds-td.cmds-td--actions {
         padding-left: rem($cmds-g-space-base);
         position: relative;
