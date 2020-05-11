@@ -1,33 +1,16 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import './FormLabel.scss';
 
 type FormLabelProps =
     | {
-          /**
-           * Child elements.
-           */
           children: React.ReactNode | React.ReactNode[];
-          /**
-           * The id of a labelable form-related element in the same document.
-           */
           htmlFor: string;
-          /**
-           * Either single for label or multi for legend.
-           */
           type: 'single';
       }
     | {
-          /**
-           * Child elements.
-           */
           children: React.ReactNode | React.ReactNode[];
-          /**
-           * The id of a labelable form-related element in the same document.
-           */
           htmlFor?: string;
-          /**
-           * Either single for label or multi for legend.
-           */
           type: 'multi';
       };
 
@@ -48,4 +31,19 @@ export const FormLabel = ({children, htmlFor, type, ...props}: FormLabelProps) =
         },
         children
     );
+};
+
+FormLabel.propTypes = {
+    /**
+     * Child elements.
+     */
+    children: PropTypes.node,
+    /**
+     * The id of a labelable form-related element in the same document. Only required for 'single' type.
+     */
+    htmlFor: PropTypes.string,
+    /**
+     * Either single for label or multi for legend.
+     */
+    type: PropTypes.oneOf(['single', 'multi']),
 };
