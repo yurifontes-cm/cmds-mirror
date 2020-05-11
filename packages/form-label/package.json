@@ -23,7 +23,7 @@
     "category": "forms",
     "cmds:component": "form-label",
     "cmds:menuname": "FormLabel",
-    "cmds:shortdesc": "A short description goes here",
+    "cmds:shortdesc": "It creates either label or legend element.",
     "webpack:entry": "src/index.ts",
     "publishConfig": {
         "access": "public",
