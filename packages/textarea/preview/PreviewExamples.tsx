@@ -23,9 +23,9 @@ const prefilled = () => (
 
 const description = () => (
     <Textarea description={
-        <div>
+        <React.Fragment>
             Some of the <a href="https://cmds.campmon.com">foods you like to eat</a> should be written in this box.
-        </div>
+        </React.Fragment>
     }
     id="textarea-description" label="Eat food">
         Bacon ipsum dolor amet leberkas landjaeger pastrami chuck pork tri-tip. Pork chicken boudin, pancetta swine pastrami doner pork
