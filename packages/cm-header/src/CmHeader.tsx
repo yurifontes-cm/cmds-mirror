@@ -5,6 +5,8 @@ import './CmHeader.scss';
 import {I18N, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES, NAVIGATION_PAGE} from './CmHeader.constants';
 import {LINKS_SKIP} from './CmHeader.paths';
 import {NotificationInboxActions} from './CmHeader.types';
+import {ActiveLayerContextProvider} from './ActiveLayerContext';
+
 import 'es7-object-polyfill';
 
 export type AccountType = string | 'Agency' | 'Direct' | 'MultiTeam';
@@ -158,6 +160,7 @@ const CmHeader = ({
     };
 
     return (
+        <ActiveLayerContextProvider>
         <div className="cmds-site-header">
             {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
                 <div>
@@ -181,6 +184,7 @@ const CmHeader = ({
                 </div>
             )}
         </div>
+        </ActiveLayerContextProvider>
     );
 };
 
