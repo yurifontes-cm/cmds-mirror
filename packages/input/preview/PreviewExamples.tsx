@@ -26,7 +26,7 @@ const examples = [
         name: 'Description',
         category: 'Default',
         component: () => <Input id="desc" description={
-            <div>Write in the input, <a href="https://cmds.campmon.com/">or go to CMDS</a></div>
+            <React.Fragment>Write in the input, <a href="https://cmds.campmon.com/">or go to CMDS</a></React.Fragment>
         } label="Standard with description" />,
     },
     {
