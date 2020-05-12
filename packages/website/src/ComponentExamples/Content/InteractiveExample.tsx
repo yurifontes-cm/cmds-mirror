@@ -170,13 +170,15 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
                                 const generateId = `${id}-${generateName}-${generateDisplayName}`;
                                 const generateGroupName = `interactive-${id}-${item.propName}`;
 
-                                const isPropertyDisabled = item.disabledByProps && (
+                                const isPropertyDisabled =
+                                    item.disabledByProps &&
                                     Object.keys(item.disabledByProps).some((disabledKey) => {
                                         const disabledArray = item.disabledByProps[disabledKey];
 
-                                        return disabledArray.some((disabledValue) => componentProps[disabledKey] === disabledValue);
-                                    }
-                                ));
+                                        return disabledArray.some(
+                                            (disabledValue) => componentProps[disabledKey] === disabledValue
+                                        );
+                                    });
 
                                 if (item.type === 'choice') {
                                     return (
@@ -248,52 +250,39 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
     };
 
     displayButtonControls = (id, controlsData, componentProps) => {
-        return (
-            Object.keys(controlsData).map((controlType, index) => {
-                const item = controlsData[index];
-                const generateDisplayName = item.displayName
-                    .toLowerCase()
-                    .replace(/\s+/g, '-');
-                const generateId = `${id}-${generateDisplayName}`;
+        return Object.keys(controlsData).map((controlType, index) => {
+            const item = controlsData[index];
+            const generateDisplayName = item.displayName.toLowerCase().replace(/\s+/g, '-');
+            const generateId = `${id}-${generateDisplayName}`;
 
-                if (item.type === 'button') {
-                    return (
-                        <Button
-                            id={generateId}
-                            appearance="secondary"
-                            size="small"
-                            onClick={item.onClick}
-                        >
-                            {item.displayName}
-                        </Button>
-                    );
-                }
-            })
-        );
-    }
+            if (item.type === 'button') {
+                return (
+                    <Button id={generateId} appearance="secondary" size="small" onClick={item.onClick}>
+                        {item.displayName}
+                    </Button>
+                );
+            }
+        });
+    };
 
     displayToggleControls = (id, controlsData, componentProps) => {
-        return (
-            Object.keys(controlsData).map((controlType, index) => {
-                const item = controlsData[index];
-                const generateDisplayName = item.displayName
-                    .toLowerCase()
-                    .replace(/\s+/g, '-');
-                const generateId = `${id}-${generateDisplayName}`;
+        return Object.keys(controlsData).map((controlType, index) => {
+            const item = controlsData[index];
+            const generateDisplayName = item.displayName.toLowerCase().replace(/\s+/g, '-');
+            const generateId = `${id}-${generateDisplayName}`;
 
-                if (item.type === 'toggle') {
-                    return (
-                        <Toggle
-                            checked={componentProps[item.propName] === true}
-                            id={generateId}
-                            label={item.displayName}
-                            onChange={this.toggleChoice(item.propName)}
-                        />
-                    );
-                }
-            })
-        );
-    }
+            if (item.type === 'toggle') {
+                return (
+                    <Toggle
+                        checked={componentProps[item.propName] === true}
+                        id={generateId}
+                        label={item.displayName}
+                        onChange={this.toggleChoice(item.propName)}
+                    />
+                );
+            }
+        });
+    };
 
     render() {
         const {
@@ -310,7 +299,7 @@ class InteractiveExample extends Component<InteractiveExampleProps, InteractiveE
         const {componentProps} = this.state;
 
         const showComponentPreview = (
-            <div className="doc-component-preview doc-component-preview--no-border">
+            <div id={`example-preview`} className="doc-component-preview doc-component-preview--no-border">
                 <div className="doc-component-preview__label">
                     <Lozenge>Preview</Lozenge>
                 </div>

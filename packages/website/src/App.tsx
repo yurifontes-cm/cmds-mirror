@@ -70,33 +70,11 @@ const ContentRoute = ({routeProps, name}) => {
     );
 };
 
-console.log('10:54');
-
 const App = () => {
-    // april fools
-    // const lolTheme = (event) => {
-    //     const appWrapper = document.querySelector('.c-docs-app');
-
-    //     if (event.target.checked) {
-    //         appWrapper.classList.add('lol-dark');
-    //     } else {
-    //         appWrapper.classList.remove('lol-dark');
-    //     }
-    // };
-
     return (
         <Router>
             <ScrollToTop />
             <div className="l-docs-app c-docs-app">
-                {/* April fools */}
-                {/* <div style={{position: 'absolute', right: '1rem', top: '1rem'}}>
-                    <Toggle
-                        id="toggle-theme"
-                        label="Toggle lol mode"
-                        onChange={lolTheme}
-                        hideLabel={true}
-                    />
-                </div> */}
                 <Sidebar />
                 {/** Overview routes  */}
                 <Route exact={true} path="/browse" render={() => <BrowseExplorer />} />/
