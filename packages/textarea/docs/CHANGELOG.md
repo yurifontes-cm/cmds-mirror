@@ -1,3 +1,6 @@
+#### 7.0.0 (12 May 2020)
+-   Change: Update FormHint dependency.
+
 #### 6.4.0 (29 Apr 2020)
 
 -   Add: Add the couter
