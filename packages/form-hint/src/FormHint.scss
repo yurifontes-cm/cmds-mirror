@@ -4,13 +4,15 @@
 .cmds-form-hint {
     color: $cmds-form-hint-text-color;
     font-size: rem($cmds-form-hint-font-size);
-    font-style: $cmds-form-hint-font-style;
     margin-top: rem($cmds-form-hint-spacing-above);
+
+    & > a {
+        color: inherit;
+    }
 }
 
 .cmds-form-hint.is-invalid {
     color: $cmds-form-hint-invalid-text-color;
-    font-style: $cmds-form-hint-invalid-font-style;
 }
 
 .cmds-form-hint--no-block {
