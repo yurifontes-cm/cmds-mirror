@@ -1,11 +1,13 @@
 import React from 'react';
 import classNames from 'classnames';
 
+
 interface NotificationButtonProps {
     isActive: boolean;
     onNotificationButtonClick: () => void;
 }
 const NotificationButton = React.forwardRef(({isActive, onNotificationButtonClick}: NotificationButtonProps, ref: any) => {
+
     return (
         <button ref={ref} aria-live="polite" id="notification-button" onClick={onNotificationButtonClick} className="cmds-button cmds-button--none cmds-button--icon-only qa-button-notification-button cmds-notification-inbox__btn">
             <span className="cmds-button__inner">
