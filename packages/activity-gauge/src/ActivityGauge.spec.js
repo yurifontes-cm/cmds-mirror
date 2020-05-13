@@ -3,17 +3,6 @@ import {ActivityGauge} from './ActivityGauge';
 import {render, screen, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 
-// describe('CloseButton', () => {
-//     it('should have a working qaHook', () => {
-
-//         const {container} = render(<CloseButton qaHook="hook-test" />);
-
-//         const qaHook = container.querySelector('.qa-hook-test');
-
-//         expect(qaHook).toBeTruthy();
-//     })
-// });
-
 describe('ActivityGauge', () => {
 
     it('should render (default with heading)', () => {
