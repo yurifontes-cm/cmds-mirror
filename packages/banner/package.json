@@ -49,7 +49,7 @@
     "prop-types": "^15.7.2"
   },
   "peerDependencies": {
-    "@cmds/icon": "^8.1.2",
+    "@cmds/icon": "^8.1.4",
     "react": "^16.13.1"
   },
   "devDependencies": {

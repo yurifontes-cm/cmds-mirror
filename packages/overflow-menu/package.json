@@ -47,10 +47,10 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/react-preview-app": "^3.3.9",
-    "@cmds/button": "^9.3.2",
+    "@cmds/button": "^10.0.0",
     "@cmds/css-internal": "*",
     "@cmds/divider": "^3.1.0",
-    "@cmds/icon": "^8.1.2",
+    "@cmds/icon": "^8.1.4",
     "es7-object-polyfill": "^1.0.1",
     "react-hotkeys": "^2.0.0"
   },
@@ -58,9 +58,9 @@
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "@cmds/button": "^9.3.2",
+    "@cmds/button": "^10.0.0",
     "@cmds/divider": "^3.1.0",
-    "@cmds/icon": "^8.1.2",
+    "@cmds/icon": "^8.1.4",
     "react": "^16.13.1"
   }
 }

@@ -41,7 +41,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "^5.2.6",
+    "@cmds/css-internal": "*",
     "prop-types": "^15.7.2"
   },
   "peerDependencies": {

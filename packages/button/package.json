@@ -47,13 +47,13 @@
   "private": false,
   "license": "ISC",
   "peerDependencies": {
-    "@cmds/icon": "^8.1.2",
+    "@cmds/icon": "^8.1.4",
     "@cmds/spinner": "^5.0.1",
     "react": "^16.13.1"
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.9",
-    "@cmds/icon": "^8.1.2",
+    "@cmds/icon": "^8.1.4",
     "@cmds/spinner": "^5.0.1",
     "cross-env": "^7.0.2"
   },

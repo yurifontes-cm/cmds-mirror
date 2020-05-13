@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.2.2",
-    "@cmds/button": "^9.3.2"
+    "@cmds/button": "^10.0.0"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"
 }
