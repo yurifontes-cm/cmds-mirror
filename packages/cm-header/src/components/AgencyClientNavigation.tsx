@@ -24,11 +24,6 @@ interface AgencyClientNavigationProps {
     clientId: string;
 }
 
-interface AgencyClientNavigationState {
-    isActive: boolean;
-    searchFilter?: string;
-}
-
 const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientId}: AgencyClientNavigationProps) => {
 
     const [isActive, setActive] = useState(false);
@@ -45,9 +40,9 @@ const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientI
         // if it switches from close, focus the trigger
 
         if (isActive === false) {
-            // const {current} = trigger;
+            const {current} = trigger;
 
-            // current.focus();
+            current.focus();
         }
     }, [isActive]);
 
@@ -65,18 +60,17 @@ const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientI
         event!.preventDefault();
         const menu = menuPanel.current;
 
-        // focusNextElementInList(menu!);
+        focusNextElementInList(menu!);
     }
 
     const enterMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
 
         setActive(true);
-        setHeaderLayerActive();
 
         const menu = menuPanel.current;
 
-        // focusFirstElement(menu!);
+        focusFirstElement(menu!);
 
     }
 
@@ -84,7 +78,7 @@ const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientI
         event!.preventDefault();
         const menu = menuPanel.current;
 
-        // focusPreviousElementInList(menu!);
+        focusPreviousElementInList(menu!);
 
     }
 

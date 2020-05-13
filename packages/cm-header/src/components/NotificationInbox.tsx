@@ -1,5 +1,4 @@
 import React, {PureComponent, useRef, useEffect, useState, useContext} from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {GlobalHotKeys, HotKeys} from 'react-hotkeys';
 import {ReactClickOutside} from '@cm-utils/react-click-outside';
@@ -24,7 +23,7 @@ interface NotificationInboxState {
 
 const NotificationInbox = ({
     notifications = [],
-    actions = {actionOnNotification: (action: NotificationInboxAction, notificationType?: number) => {}},
+    actions = {actionOnNotification: () => {}},
 }: NotificationInboxProps) => {
     const menuPanel = useRef(null);
     const trigger = useRef(null);
@@ -63,7 +62,7 @@ const NotificationInbox = ({
 
     const downMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
-        const menu = menuPanel.current
+        const menu = menuPanel!.current!;
 
         focusNextElementInList(menu);
 
@@ -74,17 +73,15 @@ const NotificationInbox = ({
 
         setInboxVisible(true);
 
-        //     const menu = this.menuPanel.current;
+        const menu = menuPanel!.current!;
 
-        //     focusFirstElement(menu);
+        focusFirstElement(menu);
 
-        // });
-
-    }
+    };
 
     const upMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
-        const menu = menuPanel.current;
+        const menu = menuPanel!.current!;
 
         focusPreviousElementInList(menu);
 

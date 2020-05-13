@@ -100,9 +100,9 @@ const MemberNavigation = ({
 
         setActive(true);
 
-        // const menu = this.menuPanel.current;
+        const menu = menuPanel.current;
 
-        //  focusFirstElement(menu);
+         focusFirstElement(menu!);
 
 
     }
@@ -111,7 +111,7 @@ const MemberNavigation = ({
         event!.preventDefault();
         const menu = menuPanel.current;
 
-        focusPreviousElementInList(menu);
+        focusPreviousElementInList(menu!);
     }
 
     return (<ul className="cmds-header__member-navigation">
