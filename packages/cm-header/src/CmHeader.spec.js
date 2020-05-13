@@ -24,56 +24,56 @@ describe('CMHeader', () => {
         expect(onClick).toHaveBeenCalled();
     });
 
-    describe('Qa hooks', () => {
-            it('should have the basic qa hooks available on render', () => {
-                const data = {
-                    accountType: 'Direct',
-                    backgroundColor: 'ffffff',
-                    billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
-                    billingPlanSelected: false,
-                    clientName: 'chrisw',
-                    clientId: '7A9C2FC7378FE3A5',
-                    email: 'chrisw@campaignmonitor.com',
-                    logoUrl: '',
-                    name: 'Chris',
-                    permissions: {
-                        automation: true,
-                        campaigns: true,
-                        insights: true,
-                        integrations: true,
-                        overview: true,
-                        subscribers: true,
-                        transactional: true,
-                    },
-                    siteName: 'Campaign Monitor',
-                };
+    // describe('Qa hooks', () => {
+    //         it('should have the basic qa hooks available on render', () => {
+    //             const data = {
+    //                 accountType: 'Direct',
+    //                 backgroundColor: 'ffffff',
+    //                 billingPlanSource: '87DD930BBF7CF572F0C37F9A767567B045DDE021D1D8496A',
+    //                 billingPlanSelected: false,
+    //                 clientName: 'chrisw',
+    //                 clientId: '7A9C2FC7378FE3A5',
+    //                 email: 'chrisw@campaignmonitor.com',
+    //                 logoUrl: '',
+    //                 name: 'Chris',
+    //                 permissions: {
+    //                     automation: true,
+    //                     campaigns: true,
+    //                     insights: true,
+    //                     integrations: true,
+    //                     overview: true,
+    //                     subscribers: true,
+    //                     transactional: true,
+    //                 },
+    //                 siteName: 'Campaign Monitor',
+    //             };
 
-                const {container} = render(<div><CmHeader {...data} /></div>);
+    //             const {container} = render(<div><CmHeader {...data} /></div>);
 
-                const siteHeaderQaHook = container.querySelector('.qa-site-header');
+    //             const siteHeaderQaHook = container.querySelector('.qa-site-header');
                 
-                expect(siteHeaderQaHook).toBeTruthy();
-                const siteHeaderDirectQaHook = container.querySelector('.qa-site-header-direct');
+    //             expect(siteHeaderQaHook).toBeTruthy();
+    //             const siteHeaderDirectQaHook = container.querySelector('.qa-site-header-direct');
 
-                const navMainLinkCampaignsQaHook = container.querySelector('.qa-nav-main-link-Campaigns');
+    //             const navMainLinkCampaignsQaHook = container.querySelector('.qa-nav-main-link-Campaigns');
 
-                const navMainLinkAutomationQaHook = container.querySelector('.qa-nav-main-link-Automation');
+    //             const navMainLinkAutomationQaHook = container.querySelector('.qa-nav-main-link-Automation');
 
-                const navMainLinkTransactionalQaHook = container.querySelector('.qa-nav-main-link-Transactional');
+    //             const navMainLinkTransactionalQaHook = container.querySelector('.qa-nav-main-link-Transactional');
 
-                const navMainLinkListsQaHook = container.querySelector('.qa-nav-main-link-Lists');
+    //             const navMainLinkListsQaHook = container.querySelector('.qa-nav-main-link-Lists');
 
-                const navMainLinkInsightsQaHook = container.querySelector('.qa-nav-main-link-Insights')
+    //             const navMainLinkInsightsQaHook = container.querySelector('.qa-nav-main-link-Insights')
 
-                const navMainLinkAppQaHook = container.querySelector('.qa-nav-main-link-App');
+    //             const navMainLinkAppQaHook = container.querySelector('.qa-nav-main-link-App');
 
-                const navHelpQaHook = container.querySelector('.qa-drop-down-menu-list-link-help')
+    //             const navHelpQaHook = container.querySelector('.qa-drop-down-menu-list-link-help')
 
-                const memberMenuTriggerQaHook = container.querySelector('.qa-member-menu-trigger');
+    //             const memberMenuTriggerQaHook = container.querySelector('.qa-member-menu-trigger');
 
-                const avatarQaHook = container.querySelector('.qa-avatar');
-    });
-    });
+    //             const avatarQaHook = container.querySelector('.qa-avatar');
+    // });
+    // });
 });
 
     
