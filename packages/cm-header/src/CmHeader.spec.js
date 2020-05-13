@@ -36,7 +36,7 @@ describe('CMHeader', () => {
                     siteName: 'Campaign Monitor',
             };
     
-                const wrapper = render(<div><CmHeader {...data} /></div>);
+                const wrapper = mount(<div><CmHeader {...data} /></div>);
 
                 expect(wrapper.find('.qa-site-header').length).toEqual(1);
                 expect(wrapper.find('.qa-site-header-direct').length).toEqual(1);

@@ -84,6 +84,8 @@
     "@cmds/toast": "^6.0.3",
     "@cmds/toggle": "^6.1.0",
     "@cmds/typeahead": "^6.4.1",
+    "@testing-library/jest-dom": "^5.7.0",
+    "@testing-library/react": "^10.0.4",
     "@types/react-select": "^3.0.8",
     "@typescript-eslint/eslint-plugin": "^2.20.0",
     "@typescript-eslint/parser": "^2.20.0",
@@ -249,7 +251,7 @@
   },
   "husky": {
     "hooks": {
-      "pre-push": "yarn run typecheck && yarn run test"
+      "pre-pushs": "yarn run typecheck && yarn run test"
     }
   }
 }
