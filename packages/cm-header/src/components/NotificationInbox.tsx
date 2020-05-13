@@ -21,10 +21,10 @@ interface NotificationInboxState {
     hasOpened: boolean;
 }
 
-const NotificationInbox = ({
+function NotificationInbox({
     notifications = [],
     actions = {actionOnNotification: () => {}},
-}: NotificationInboxProps) => {
+}: NotificationInboxProps) {
     const menuPanel = useRef(null);
     const trigger = useRef(null);
 

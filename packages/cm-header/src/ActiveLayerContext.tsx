@@ -21,7 +21,7 @@ interface ActiveLayerContextProviderProps {
     children: React.ReactNode;
 }
 
-const ActiveLayerContextProvider = ({children}: ActiveLayerContextProviderProps) => {
+function ActiveLayerContextProvider({children}: ActiveLayerContextProviderProps) {
     const [isHeaderLayerActive, setActiveLayer] = useState(false);
 
     const setHeaderLayerActive = () => {
