@@ -156,29 +156,29 @@ const CmHeader = ({
 
     return (
         <ActiveLayerContextProvider>
-        <div className="cmds-site-header">
-            {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
-                <div>
-                    <ul className="h-hide-visually" id="skip-links" tabIndex={-1}>
-                        <li>
-                            <a href={LINKS_SKIP.SKIP_PRIMARY_NAVIGATION}>{I18N.SKIP_PRIMARY_NAVIGATION}</a>
-                        </li>
-                        <li>
-                            <a href={LINKS_SKIP.SKIP_SECONDARY_NAVIGATION}>{I18N.SKIP_SECONDARY_NAVIGATION}</a>
-                        </li>
-                        <li>
-                            <a href={LINKS_SKIP.SKIP_MAIN_CONTENT}>{I18N.SKIP_MAIN_CONTENT}</a>
-                        </li>
-                    </ul>
+            <div className="cmds-site-header">
+                {lowerCaseChromeOptions !== CHROME_OPTIONS_TYPES.none && (
+                    <div>
+                        <ul className="h-hide-visually" id="skip-links" tabIndex={-1}>
+                            <li>
+                                <a href={LINKS_SKIP.SKIP_PRIMARY_NAVIGATION}>{I18N.SKIP_PRIMARY_NAVIGATION}</a>
+                            </li>
+                            <li>
+                                <a href={LINKS_SKIP.SKIP_SECONDARY_NAVIGATION}>{I18N.SKIP_SECONDARY_NAVIGATION}</a>
+                            </li>
+                            <li>
+                                <a href={LINKS_SKIP.SKIP_MAIN_CONTENT}>{I18N.SKIP_MAIN_CONTENT}</a>
+                            </li>
+                        </ul>
 
-                    {accountType === ACCOUNT_TYPES.direct ? (
-                        <DirectHeader {...headerProps} />
-                    ) : (
-                        <AgencyHeader accountType={accountType} {...headerProps} />
-                    )}
-                </div>
-            )}
-        </div>
+                        {accountType === ACCOUNT_TYPES.direct ? (
+                            <DirectHeader {...headerProps} />
+                        ) : (
+                            <AgencyHeader accountType={accountType} {...headerProps} />
+                        )}
+                    </div>
+                )}
+            </div>
         </ActiveLayerContextProvider>
     );
 };
