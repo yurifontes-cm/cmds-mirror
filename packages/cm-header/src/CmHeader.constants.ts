@@ -19,11 +19,6 @@ export const NAVIGATION_PAGE = {
     integrations: 'integrations',
 };
 
-export const HEADER_THEME = {
-    purple: 'purple',
-    blue: 'blue',
-};
-
 export const CLIENT_FILTER_THRESHOLD = 10;
 
 export const I18N = {

@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import {AgencyHeader} from './components/AgencyHeader';
 import {DirectHeader} from './components/DirectHeader';
 import './CmHeader.scss';
-import {I18N, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES, NAVIGATION_PAGE} from './CmHeader.constants';
+import {I18N, CHROME_OPTIONS_TYPES, ACCOUNT_TYPES} from './CmHeader.constants';
 import {LINKS_SKIP} from './CmHeader.paths';
 import {NotificationInboxActions} from './CmHeader.types';
 import {ActiveLayerContextProvider} from './ActiveLayerContext';
@@ -23,8 +23,6 @@ export type ActivePage =
     | 'transactional'
     | 'insights'
     | 'integrations';
-
-export type Theme = 'purple' | 'blue';
 
 export type ChromeOptions = 'none' | 'tabs' | 'all' | string;
 
@@ -77,7 +75,6 @@ export interface CmHeaderProps {
     notifications: Notification[];
     permissions: Permissions;
     siteName: string;
-    theme: 'purple' | 'blue';
     hasErrors?: boolean;
 }
 
@@ -120,7 +117,6 @@ const CmHeader = ({
         notificationCenter: false,
     },
     siteName = 'Site',
-    theme = 'purple',
     hasErrors,
 }: CmHeaderProps) => {
     const backgroundHexColor = backgroundColor || '#19a9e5';
@@ -151,7 +147,6 @@ const CmHeader = ({
             nonadmin: !admin,
         },
         siteName,
-        theme,
         clientId,
         clientName,
         logoUrl,

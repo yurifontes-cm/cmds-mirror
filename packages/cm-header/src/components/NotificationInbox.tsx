@@ -21,7 +21,7 @@ interface NotificationInboxState {
     hasOpened: boolean;
 }
 
-const NotificationInbox = ({notifications, actions}: NotificationInboxProps) => {
+const NotificationInboxa = ({notifications, actions}: NotificationInboxProps) => {
     const menuPanel = useRef(null);
     const trigger = useRef(null);
 
@@ -115,7 +115,7 @@ const NotificationInbox = ({notifications, actions}: NotificationInboxProps) => 
     );
 }
 
-class NotificationInboxa extends PureComponent<NotificationInboxProps, NotificationInboxState> {
+class NotificationInbox extends PureComponent<NotificationInboxProps, NotificationInboxState> {
     static propTypes = {
         /** Notification data  */
         notifications: PropTypes.array,

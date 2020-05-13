@@ -44,7 +44,7 @@ const MemberNavigation = ({
     notifications,
     permissions}: MenuNavigationProps) => {
 
-        const {setHeaderLayerActive, setHeaderLayerInactive, setHeaderLayer} = useContext(ActiveLayerContext);
+        const {setHeaderLayer} = useContext(ActiveLayerContext);
 
         const menuPanel = useRef(null);
         const trigger = useRef(null);
