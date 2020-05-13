@@ -26,5 +26,6 @@ module.exports = {
     testResultsProcessor: 'jest-teamcity-reporter',
     transformIgnorePatterns: ['/.+/.+/node_modules/(?!(@cm-utils/.+/.*?\\.js$))'],
     setupTestFrameworkScriptFile: '../../test/testSetup.js',
-    snapshotSerializers: ['enzyme-to-json/serializer']
+    snapshotSerializers: ['enzyme-to-json/serializer'],
+    setupFilesAfterEnv: ['./rtl.testSetup.js'], // react test lib
 };
