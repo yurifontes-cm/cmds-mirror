@@ -249,7 +249,7 @@
   },
   "husky": {
     "hooks": {
-      "pre-pushs": "yarn run typecheck && yarn run test"
+      "pre-push": "yarn run typecheck && yarn run test"
     }
   }
 }
