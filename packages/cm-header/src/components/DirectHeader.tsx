@@ -70,6 +70,7 @@ return (
             </nav>
         </SiteNavigationPanel>
     </header>
-)};
+)
+};
 
 export {DirectHeader};
