@@ -40,9 +40,10 @@ const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientI
         // if it switches from close, focus the trigger
 
         if (isActive === false) {
-            const {current} = trigger;
 
-            current.focus();
+            const target = trigger!.current!;
+
+            (target as HTMLElement).focus();
         }
     }, [isActive]);
 
