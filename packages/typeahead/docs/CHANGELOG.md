@@ -1,3 +1,6 @@
+#### 7.0.0 (13 May 2020)
+* Change: Update FormHint dependency.
+
 #### 6.5.1 (23 Apr 2020)
 * Fix: Add `option` type for `defaultValue` to allow option from dataset to be used as a value.
 * Fix: Make `errorMessage` and `isValidNewOption` optional.

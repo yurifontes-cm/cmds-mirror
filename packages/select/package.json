@@ -41,7 +41,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/form-hint": "^3.1.0",
+    "@cmds/form-hint": "^4.0.0",
     "@cmds/theme-switcher": "^0.1.1"
   },
   "peerDependencies": {
