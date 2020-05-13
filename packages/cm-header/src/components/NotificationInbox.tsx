@@ -38,9 +38,9 @@ const NotificationInbox = ({
         setHeaderLayer(isInboxVisible);
         if (isInboxVisible === false && prevInboxVisible === true) {
 
-            const {current} = trigger;
+            const target = trigger.current!;
 
-            current.focus();
+            (target as HTMLElement).focus();
 
         }
     }, [isInboxVisible]);
@@ -62,7 +62,7 @@ const NotificationInbox = ({
 
     const downMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
-        const menu = menuPanel!.current!;
+        const menu = menuPanel.current!;
 
         focusNextElementInList(menu);
 
@@ -81,7 +81,7 @@ const NotificationInbox = ({
 
     const upMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
-        const menu = menuPanel!.current!;
+        const menu = menuPanel.current!;
 
         focusPreviousElementInList(menu);
 
