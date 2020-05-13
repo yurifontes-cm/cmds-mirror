@@ -10,7 +10,7 @@ import {Client} from '../CmHeader.types';
 import {HotKeys, GlobalHotKeys, configure} from 'react-hotkeys';
 import {focusNextElementInList, focusPreviousElementInList, focusFirstElement} from '../CmHeaderUtils';
 import './agency-client-navigation.scss';
-import { ActiveLayerContext } from '../ActiveLayerContext';
+import {ActiveLayerContext} from '../ActiveLayerContext';
 
 configure({
     ignoreTags: [],
@@ -34,12 +34,14 @@ const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientI
     const [isActive, setActive] = useState(false);
     const [searchFilter, setSearchFilter] = useState('');
 
-    const {setHeaderLayerActive, setHeaderLayerInactive} = useContext(ActiveLayerContext);
+    const {setHeaderLayer} = useContext(ActiveLayerContext);
 
     const menuPanel = useRef(null);
     const trigger = useRef(null);
 
     useEffect(() => {
+
+        setHeaderLayer(isActive);
         // if it switches from close, focus the trigger
 
         if (isActive === false) {
@@ -52,16 +54,10 @@ const AgencyClientNavigation = ({logoUrl, siteName, clients, clientName, clientI
     const closeMenu = () => {
         setActive(false);
         setSearchFilter('');
-        setHeaderLayerInactive();
     };
 
     const toggleMenu = () => {
 
-        if (isActive) {
-            setHeaderLayerInactive();
-        } else {
-            setHeaderLayerActive();
-        }
         setActive(!isActive);
     }
 
