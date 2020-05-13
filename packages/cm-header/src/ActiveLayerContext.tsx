@@ -4,7 +4,8 @@ interface ActiveLayerContextProps {
     isHeaderLayerActive: boolean;
     setHeaderLayerActive: () => void;
     setHeaderLayerInactive: () => void;
-    toggleHeaderLayer: () => void,
+    toggleHeaderLayer: () => void;
+    setHeaderLayer: (value: boolean) => void;
 
 }
 
@@ -13,6 +14,7 @@ const ActiveLayerContext = React.createContext<ActiveLayerContextProps>({
     setHeaderLayerActive: () => {},
     setHeaderLayerInactive: () => {},
     toggleHeaderLayer: () => {},
+    setHeaderLayer: (value: boolean) => {},
 });
 
 interface ActiveLayerContextProviderProps {
@@ -30,6 +32,10 @@ const ActiveLayerContextProvider = ({children}: ActiveLayerContextProviderProps)
         setActiveLayer(false);
     }
 
+    const setHeaderLayer = (value: boolean) => {
+        setActiveLayer(value);
+    }
+
     const toggleHeaderLayer = () => {
         setActiveLayer(!isHeaderLayerActive);
     }
@@ -40,6 +46,7 @@ const ActiveLayerContextProvider = ({children}: ActiveLayerContextProviderProps)
             isHeaderLayerActive,
             setHeaderLayerActive,
             setHeaderLayerInactive,
+            setHeaderLayer,
             toggleHeaderLayer,
         }}>
             {children}

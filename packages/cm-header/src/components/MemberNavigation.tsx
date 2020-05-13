@@ -44,7 +44,7 @@ const MemberNavigation = ({
     notifications,
     permissions}: MenuNavigationProps) => {
 
-        const {setHeaderLayerActive, setHeaderLayerInactive} = useContext(ActiveLayerContext);
+        const {setHeaderLayerActive, setHeaderLayerInactive, setHeaderLayer} = useContext(ActiveLayerContext);
 
         const menuPanel = useRef(null);
         const trigger = useRef(null);
@@ -54,14 +54,16 @@ const MemberNavigation = ({
         const prevActive = usePrevious(isActive);
 
         useEffect(() => {
-        // if it's going to false, set focus to the trigger
-        if (isActive === false && prevActive === true) {
 
-            const {current} = trigger;
+            setHeaderLayer(isActive);
+            // if it's going to false, set focus to the trigger
+            if (isActive === false && prevActive === true) {
 
-            current.focus();
+                const {current} = trigger;
 
-        }
+                current.focus();
+
+            }
         }, [isActive]);
 
         const toggleActive = (event: any) => {
