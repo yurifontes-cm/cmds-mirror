@@ -18,8 +18,8 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@babel/parser": "^7.9.6",
-    "@babel/types": "^7.9.6",
+    "@babel/parser": "7.2.3",
+    "@babel/types": "7.2.2",
     "@cm-utils/pluralize": "^1.2.0",
     "@cm-utils/polyfills": "^3.4.3",
     "@cm-utils/react-toggle-active": "^2.2.0",
