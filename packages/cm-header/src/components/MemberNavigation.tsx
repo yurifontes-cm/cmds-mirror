@@ -59,9 +59,9 @@ const MemberNavigation = ({
             // if it's going to false, set focus to the trigger
             if (isActive === false && prevActive === true) {
 
-                const {current} = trigger;
+                const target = trigger!.current!;
 
-                current.focus();
+                (target as HTMLElement).focus();
 
             }
         }, [isActive]);
@@ -72,7 +72,7 @@ const MemberNavigation = ({
 
         const seekItem = (event: KeyboardEvent) => {
         event!.preventDefault();
-        const menu = menuPanel.current
+        const menu = menuPanel.current!;
         const {key} = event;
 
         focusFirstLetterElement(menu, key);
@@ -82,7 +82,7 @@ const MemberNavigation = ({
 
     const downMenu = (event?: KeyboardEvent) => {
         event!.preventDefault();
-        const menu = menuPanel.current
+        const menu = menuPanel.current!;
 
         focusNextElementInList(menu);
 
@@ -100,7 +100,7 @@ const MemberNavigation = ({
 
         setActive(true);
 
-        const menu = menuPanel.current;
+        const menu = menuPanel.current!;
 
          focusFirstElement(menu!);
 
