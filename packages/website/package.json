@@ -88,6 +88,7 @@
     },
     "devDependencies": {
         "@cm-tools/package-audit": "^1.0.0",
+        "babel-plugin-module-resolver": "^4.0.0",
         "chalk": "^4.0.0",
         "es7-object-polyfill": "^1.0.1",
         "preload-webpack-plugin": "^2.3.0",
