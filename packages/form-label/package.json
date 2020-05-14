@@ -33,7 +33,7 @@
   "license": "ISC",
   "dependencies": {
     "@cm-utils/react-preview-app": "^3.3.9",
-    "@cmds/css-internal": "5.2.16^"
+    "@cmds/css-internal": "^5.2.16"
   },
   "devDependencies": {
     "cross-env": "^7.0.2"

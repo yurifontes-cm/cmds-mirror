@@ -47,16 +47,16 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "5.2.16^",
+    "@cmds/css-internal": "^5.2.16",
     "@cmds/icon": "^8.1.4",
-    "@cmds/overflow-menu": "^4.1.0",
-    "@cmds/spinner": "^5.0.1"
+    "@cmds/overflow-menu": "^4.1.3",
+    "@cmds/spinner": "^5.0.3"
   },
   "devDependencies": {
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {
-    "@cmds/overflow-menu": "^4.1.0",
+    "@cmds/overflow-menu": "^4.1.3",
     "react": "^16.13.1"
   }
 }

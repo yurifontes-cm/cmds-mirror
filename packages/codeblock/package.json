@@ -42,7 +42,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "5.2.16^",
+    "@cmds/css-internal": "^5.2.16",
     "@types/prismjs": "^1.16.0",
     "clipboard-copy": "^3.1.0",
     "prismjs": "^1.17.1"

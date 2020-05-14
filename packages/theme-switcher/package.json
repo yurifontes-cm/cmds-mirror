@@ -13,7 +13,7 @@
     "prepublish": "cd ../.. && npm run prepub @cmds/theme-switcher",
     "preview": "cd ../.. && npm run preview @cmds/theme-switcher react",
     "start": "npm run preview",
-        "vars": "node -r esm ../../scripts/createvariables.js"
+    "vars": "node -r esm ../../scripts/createvariables.js"
   },
   "files": [
     "dist"
@@ -31,7 +31,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "5.2.16^"
+    "@cmds/css-internal": "^5.2.16"
   },
   "devDependencies": {
     "cross-env": "^7.0.2"
