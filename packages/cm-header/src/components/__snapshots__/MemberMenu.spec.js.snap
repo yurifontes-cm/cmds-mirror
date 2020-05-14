@@ -1,0 +1,144 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SecondaryMenu should render correctly for agency 1`] = `
+<div>
+  <div
+    style="position: relative;"
+  >
+    <div
+      class="cmds-header__drop-down-menu cmds-header__drop-down-menu--position-right qa-menu-target"
+    >
+      <div
+        class="cmds-header__drop-down-menu-inner"
+        id="menu-button-target-2"
+        style="margin-top: -14px;"
+      >
+        <ul>
+          <li
+            class="cmds-header__drop-down-menu-item"
+          >
+            <a
+              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-manage-account"
+              href="/settings/"
+              tabindex="0"
+            >
+              Account settings
+            </a>
+          </li>
+          <li
+            class="cmds-header__drop-down-menu-item"
+          >
+            <a
+              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-help"
+              href="/help-doc/campus-home"
+              tabindex="0"
+            >
+              Help
+            </a>
+          </li>
+          <li
+            class="cmds-header__drop-down-menu-item"
+          >
+            <a
+              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-logout"
+              href="/logout.aspx"
+              tabindex="0"
+            >
+              Log out
+            </a>
+          </li>
+        </ul>
+        <span
+          class="cmds-header__drop-down-tip"
+        >
+          <svg
+            aria-hidden="true"
+            class="cmds-icon cmds-icon--size-16 cmds-header__drop-down-arrow-icon"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 12 6"
+          >
+            <polygon
+              points="6 0 12 6 0 6"
+            />
+          </svg>
+          <span
+            class="cmds-header__drop-down-arrow-icon-overlap"
+          />
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`SecondaryMenu should render correctly for direct 1`] = `
+<div>
+  <div
+    style="position: relative;"
+  >
+    <div
+      class="cmds-header__drop-down-menu cmds-header__drop-down-menu--position-right qa-menu-target"
+    >
+      <div
+        class="cmds-header__drop-down-menu-inner"
+        id="menu-button-target-2"
+      >
+        <ul>
+          <li
+            class="cmds-header__drop-down-menu-item"
+          >
+            <a
+              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-manage-account"
+              href="/settings/"
+              tabindex="0"
+            >
+              Account settings
+            </a>
+          </li>
+          <li
+            class="cmds-header__drop-down-menu-item"
+          >
+            <a
+              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-help"
+              href="/help-doc/campus-home"
+              tabindex="0"
+            >
+              Help
+            </a>
+          </li>
+          <li
+            class="cmds-header__drop-down-menu-item"
+          >
+            <a
+              class="cmds-header__drop-down-menu-link qa-drop-down-menu-list-link-logout"
+              href="/logout.aspx"
+              tabindex="0"
+            >
+              Log out
+            </a>
+          </li>
+        </ul>
+        <span
+          class="cmds-header__drop-down-tip"
+        >
+          <svg
+            aria-hidden="true"
+            class="cmds-icon cmds-icon--size-16 cmds-header__drop-down-arrow-icon"
+            fill="currentColor"
+            focusable="false"
+            viewBox="0 0 12 6"
+          >
+            <polygon
+              points="6 0 12 6 0 6"
+            />
+          </svg>
+          <span
+            class="cmds-header__drop-down-arrow-icon-overlap"
+          />
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+`;

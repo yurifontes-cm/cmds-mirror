@@ -1,10 +1,11 @@
 import React from 'react';
-import {shallow} from 'enzyme';
+import {render, screen, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import {DirectLogo} from './DirectLogo';
 
 describe('DirectLogo', () => {
     it('should render correctly', () => {
-        const testComponent = shallow(<DirectLogo />);
-        expect(testComponent).toMatchSnapshot();
+        const {container} = render(<DirectLogo />);
+        expect(container).toMatchSnapshot();
     });
 });

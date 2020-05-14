@@ -1,5 +1,6 @@
 import React from 'react';
-import {mount, shallow} from 'enzyme';
+import {render, screen, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import {AgencyClientMenu} from './AgencyClientMenu';
 
 describe('AgencyClientMenu', () => {
@@ -15,7 +16,7 @@ describe('AgencyClientMenu', () => {
     ];
 
     it('should render the clients', () => {
-        const testComponent = shallow(<AgencyClientMenu clients={clients} />);
-        expect(testComponent).toMatchSnapshot();
+        const {container} = render(<AgencyClientMenu clients={clients} />);
+        expect(container).toMatchSnapshot();
     });
 });
