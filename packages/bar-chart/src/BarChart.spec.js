@@ -1,29 +1,12 @@
-import {mount, shallow} from 'enzyme';
 import React from 'react';
 import {BarChart} from './BarChart';
+import {render, screen, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 
-/**
- *  /**
-
-        data: PropTypes.arrayOf(
-            PropTypes.shape({
-                id: PropTypes.string.isRequired,
-                maxValue: PropTypes.number.isRequired,
-                value: PropTypes.number.isRequired,
-            })
-        ).isRequired,
-
-    TESTS
-
-    // it should render with the data provided
-    // it should show the value vs maxValue
-    // it shouldn't render if the data structure is incorrect
-    // if the maxvalue is less than the value, it should handle it
- */
 
 describe('BarChart', () => {
     it('should render', () => {
-        const wrapper = mount(
+        const {container} = render(
             <BarChart
                 data={[
                     {
@@ -50,6 +33,6 @@ describe('BarChart', () => {
             />
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toBeTruthy();
     });
 });
