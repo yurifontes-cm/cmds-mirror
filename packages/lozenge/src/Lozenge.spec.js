@@ -1,54 +1,54 @@
-import {shallow} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
 import React from 'react';
 import {Lozenge} from './Lozenge';
 
 describe('Lozenge', () => {
     it('should render', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Lozenge>Developer</Lozenge>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render its children', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Lozenge>
                 <p className="qa-test-lozenge">wow</p>
             </Lozenge>
         );
 
-        expect(wrapper.find('.qa-test-lozenge').length).toEqual(1);
+        expect(container.querySelector('.qa-test-lozenge')).toBeTruthy();
     });
 
     it('should render dark appearance', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Lozenge appearance="dark">
                 Yo
             </Lozenge>
         );
 
-        expect(wrapper.find('.cmds-lozenge--dark').length).toEqual(1);
+        expect(container.querySelector('.cmds-lozenge--dark')).toBeTruthy();
     });
 
     it('should render uppercase by default', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Lozenge>
                 Yo
             </Lozenge>
         );
 
-        expect(wrapper.find('.cmds-lozenge--uppercase').length).toEqual(1);
+        expect(container.querySelector('.cmds-lozenge--uppercase')).toBeTruthy();
     });
 
     it('should render lowercase', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Lozenge isUppercase={false}>
                 Yo
             </Lozenge>
         );
 
-        expect(wrapper.find('.cmds-lozenge--uppercase').length).toEqual(0);
+        expect(container.querySelector('.cmds-lozenge--uppercase')).toBeFalsy();
     });
 });
 

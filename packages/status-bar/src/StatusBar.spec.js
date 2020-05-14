@@ -1,11 +1,12 @@
-import {shallow} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {StatusBar} from './StatusBar';
 
 describe('StatusBar', () => {
     it('should render the status bar', () => {
-        const wrapper = shallow(<StatusBar level={2} />);
+        const {container} = render(<StatusBar level={2} />);
 
-        expect(wrapper.find('.cmds-status-bar--2').length).toEqual(1);
+        expect(container.querySelector('.cmds-status-bar--2')).toBeTruthy();
     });
 });

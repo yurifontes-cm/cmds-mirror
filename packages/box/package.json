@@ -45,7 +45,7 @@
   "license": "ISC",
   "dependencies": {
     "@cmds/close-button": "^1.0.0",
-    "@cmds/css-internal": "*",
+    "@cmds/css-internal": "^5.2.16",
     "cross-env": "^7.0.2",
     "prop-types": "^15.7.2"
   },

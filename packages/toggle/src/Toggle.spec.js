@@ -1,4 +1,5 @@
-import {mount, shallow} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Toggle} from './Toggle';
 
@@ -6,34 +7,34 @@ describe('Toggle', () => {
 
 
     it('should render the correct qa hook', () => {
-        const wrapper = shallow(<Toggle label="hokay" id="testymctest"
+        const {container} = render(<Toggle label="hokay" id="testymctest"
             name="bob" />);
 
-        expect(wrapper.find('.qa-toggle-label-testymctest').length).toEqual(1);
+        expect(container.querySelector('.qa-toggle-label-testymctest')).toBeTruthy();
     });
     it('should accept a label for the toggle', () => {
-        const wrapper = shallow(<Toggle label="hokay" id="yep"
+        const {container} = render(<Toggle label="hokay" id="yep"
             name="bob" />);
 
-        expect(wrapper.find('.qa-toggle-legend').text()).toEqual('hokay');
+        expect(container.querySelector('.qa-toggle-legend').textContent).toEqual('hokay');
     });
 
     it('should accept the checked attribute', () => {
-        const wrapper = shallow(<Toggle checked={true}
+        const {container} = render(<Toggle checked={true}
             id="yep"
             name="bob" />);
 
-        expect(wrapper.find('input[checked]').length).toEqual(1);
+        expect(container.querySelectorAll('input[checked]').length).toEqual(1);
     });
 
     it('should trigger the onChange handler', () => {
         const testFn = jest.fn();
 
-        const wrapper = shallow(<Toggle id="yep"
+        const {container} = render(<Toggle id="yep"
             name="bob"
             onChange={testFn} />);
 
-        wrapper.find('.qa-input-yep').simulate('change', {});
+        fireEvent.click(container.querySelector('.qa-input-yep'));
 
         expect(testFn).toHaveBeenCalled();
     });
@@ -41,29 +42,30 @@ describe('Toggle', () => {
     it('should trigger the Click handler', () => {
         const testFn = jest.fn();
 
-        const wrapper = shallow(<Toggle id="yep"
+        const {container} = render(<Toggle id="yep"
             name="bob"
             onClick={testFn} />);
 
-        wrapper.find('.qa-input-yep').simulate('click', {});
+
+        fireEvent.click(container.querySelector('.qa-input-yep'));
 
         expect(testFn).toHaveBeenCalled();
     });
 
     it('should have extensible class name', () => {
-        const wrapper = shallow(<Toggle className="hi"
+        const {container} = render(<Toggle className="hi"
             id="yep"
             name="bob" />);
 
-        expect(wrapper.find('.hi').length).toEqual(1);
+        expect(container.querySelectorAll('.hi').length).toEqual(1);
     });
 
     it('should apply disabled class', () => {
-        const wrapper = shallow(<Toggle disabled={true}
+        const {container} = render(<Toggle disabled={true}
             id="yep"
             name="bob" />);
 
-        expect(wrapper.find('.cmds-toggle.is-disabled').length).toEqual(1);
+        expect(container.querySelectorAll('.cmds-toggle.is-disabled').length).toEqual(1);
     });
 
 });

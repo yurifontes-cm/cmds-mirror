@@ -1,19 +1,66 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`AgencyClientMenu should render the clients 1`] = `
-<AgencyClientMenuBase
-  clients={
-    Array [
-      Object {
-        "id": "1",
-        "name": "bob",
-      },
-      Object {
-        "id": "2",
-        "name": "jimmy",
-      },
-    ]
-  }
-  innerRef={null}
-/>
+<div>
+  <div
+    class="cmds-header__drop-down-menu cmds-header__drop-down-menu--position-undefined qa-menu-target"
+  >
+    <div
+      class="cmds-header__drop-down-menu-inner"
+      id="menu-button-target-1"
+      style="margin-top: -16px; margin-left: 16px;"
+    >
+      <div>
+        <div
+          tabindex="-1"
+        >
+          <ul
+            class="cmds-header__client-filter qa-filter-results"
+          >
+            <li
+              role="presentation"
+            >
+              <a
+                class="cmds-header__drop-down-menu-link"
+                href="/?ID=1"
+                tabindex="0"
+              >
+                bob
+              </a>
+            </li>
+            <li
+              role="presentation"
+            >
+              <a
+                class="cmds-header__drop-down-menu-link"
+                href="/?ID=2"
+                tabindex="0"
+              >
+                jimmy
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <span
+        class="cmds-header__drop-down-tip"
+      >
+        <svg
+          aria-hidden="true"
+          class="cmds-icon cmds-icon--size-16 cmds-header__drop-down-arrow-icon"
+          fill="currentColor"
+          focusable="false"
+          viewBox="0 0 12 6"
+        >
+          <polygon
+            points="6 0 12 6 0 6"
+          />
+        </svg>
+        <span
+          class="cmds-header__drop-down-arrow-icon-overlap"
+        />
+      </span>
+    </div>
+  </div>
+</div>
 `;

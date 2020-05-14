@@ -1,145 +1,71 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`ChartLegend should render 1`] = `
-<ChartLegend
-  data={
-    Array [
-      Object {
-        "displayValue": "Item 1",
-        "id": "a",
-        "shade": "100",
-      },
-      Object {
-        "displayValue": "Item 2",
-        "id": "b",
-        "shade": "300",
-      },
-      Object {
-        "displayValue": "Item 3",
-        "id": "c",
-        "shade": "500",
-      },
-      Object {
-        "displayValue": "Item 4",
-        "id": "d",
-        "shade": "700",
-      },
-      Object {
-        "displayValue": "Item 5",
-        "id": "e",
-        "shade": "900",
-      },
-    ]
-  }
-  isHidden={true}
-  isStacked={false}
->
+<div>
   <ul
-    aria-hidden={true}
-    className="cmds-chart-legend"
+    aria-hidden="true"
+    class="cmds-chart-legend"
   >
     <li
-      className="cmds-chart-legend__item cmds-chart-legend__item--shade-100"
-      key="a"
+      class="cmds-chart-legend__item cmds-chart-legend__item--shade-100"
     >
       Item 1
     </li>
     <li
-      className="cmds-chart-legend__item cmds-chart-legend__item--shade-300"
-      key="b"
+      class="cmds-chart-legend__item cmds-chart-legend__item--shade-300"
     >
       Item 2
     </li>
     <li
-      className="cmds-chart-legend__item cmds-chart-legend__item--shade-500"
-      key="c"
+      class="cmds-chart-legend__item cmds-chart-legend__item--shade-500"
     >
       Item 3
     </li>
     <li
-      className="cmds-chart-legend__item cmds-chart-legend__item--shade-700"
-      key="d"
+      class="cmds-chart-legend__item cmds-chart-legend__item--shade-700"
     >
       Item 4
     </li>
     <li
-      className="cmds-chart-legend__item cmds-chart-legend__item--shade-900"
-      key="e"
+      class="cmds-chart-legend__item cmds-chart-legend__item--shade-900"
     >
       Item 5
     </li>
   </ul>
-</ChartLegend>
+</div>
 `;
 
 exports[`ChartLegend should render stacked 1`] = `
-<ChartLegend
-  data={
-    Array [
-      Object {
-        "displayValue": "Item 1",
-        "id": "a",
-        "shade": "100",
-      },
-      Object {
-        "displayValue": "Item 2",
-        "id": "b",
-        "shade": "300",
-      },
-      Object {
-        "displayValue": "Item 3",
-        "id": "c",
-        "shade": "500",
-      },
-      Object {
-        "displayValue": "Item 4",
-        "id": "d",
-        "shade": "700",
-      },
-      Object {
-        "displayValue": "Item 5",
-        "id": "e",
-        "shade": "900",
-      },
-    ]
-  }
-  isHidden={true}
-  isStacked={true}
->
+<div>
   <ul
-    aria-hidden={true}
-    className="cmds-chart-legend cmds-chart-legend--stacked"
+    aria-hidden="true"
+    class="cmds-chart-legend cmds-chart-legend--stacked"
   >
     <li
-      className="cmds-chart-legend__item cmds-chart-legend__item--shade-100"
-      key="a"
+      class="cmds-chart-legend__item cmds-chart-legend__item--shade-100"
     >
       Item 1
     </li>
     <li
-      className="cmds-chart-legend__item cmds-chart-legend__item--shade-300"
-      key="b"
+      class="cmds-chart-legend__item cmds-chart-legend__item--shade-300"
     >
       Item 2
     </li>
     <li
-      className="cmds-chart-legend__item cmds-chart-legend__item--shade-500"
-      key="c"
+      class="cmds-chart-legend__item cmds-chart-legend__item--shade-500"
     >
       Item 3
     </li>
     <li
-      className="cmds-chart-legend__item cmds-chart-legend__item--shade-700"
-      key="d"
+      class="cmds-chart-legend__item cmds-chart-legend__item--shade-700"
     >
       Item 4
     </li>
     <li
-      className="cmds-chart-legend__item cmds-chart-legend__item--shade-900"
-      key="e"
+      class="cmds-chart-legend__item cmds-chart-legend__item--shade-900"
     >
       Item 5
     </li>
   </ul>
-</ChartLegend>
+</div>
 `;

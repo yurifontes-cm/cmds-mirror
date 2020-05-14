@@ -21,114 +21,114 @@ import {
     TickIcon,
 } from './index';
 
-import {mount} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
 
 describe('Icon', () => {
     it('should render AddIcon', () => {
-        const wrapper = mount(<AddIcon color="red" size="16" />);
+        const {container} = render(<AddIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render ArrowDownIcon', () => {
-        const wrapper = mount(<ArrowDownIcon color="red" size="16" />);
+        const {container} = render(<ArrowDownIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render ArrowRightIcon', () => {
-        const wrapper = mount(<ArrowRightIcon color="red" size="16" />);
+        const {container} = render(<ArrowRightIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render CaretIcon', () => {
-        const wrapper = mount(<CaretIcon color="red" size="16" />);
+        const {container} = render(<CaretIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render CautionIcon', () => {
-        const wrapper = mount(<CautionIcon color="red" size="16" />);
+        const {container} = render(<CautionIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render CheckIcon', () => {
-        const wrapper = mount(<CheckIcon color="red" size="16" />);
+        const {container} = render(<CheckIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render CloseCircleIcon', () => {
-        const wrapper = mount(<CloseCircleIcon color="red" size="16" />);
+        const {container} = render(<CloseCircleIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render CloseIcon', () => {
-        const wrapper = mount(<CloseIcon color="red" size="16" />);
+        const {container} = render(<CloseIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render DownloadIcon', () => {
-        const wrapper = mount(<DownloadIcon color="red" size="16" />);
+        const {container} = render(<DownloadIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render HorizontalArrowIcon', () => {
-        const wrapper = mount(<HorizontalArrowIcon color="red" size="16" />);
+        const {container} = render(<HorizontalArrowIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render InfoIcon', () => {
-        const wrapper = mount(<InfoIcon color="red" size="16" />);
+        const {container} = render(<InfoIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render OverflowIcon', () => {
-        const wrapper = mount(<OverflowIcon size="16" />);
+        const {container} = render(<OverflowIcon size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render RemoveIcon', () => {
-        const wrapper = mount(<RemoveIcon color="red" size="16" />);
+        const {container} = render(<RemoveIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render ResetIcon', () => {
-        const wrapper = mount(<ResetIcon color="red" size="16" />);
+        const {container} = render(<ResetIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render SearchIcon', () => {
-        const wrapper = mount(<SearchIcon color="red" size="16" />);
+        const {container} = render(<SearchIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render StarIcon', () => {
-        const wrapper = mount(<StarIcon size="16" />);
+        const {container} = render(<StarIcon size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render StepsIcon', () => {
-        const wrapper = mount(<StepsIcon step={2} />);
+        const {container} = render(<StepsIcon step={2} />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render TickIcon', () => {
-        const wrapper = mount(<TickIcon color="red" size="16" />);
+        const {container} = render(<TickIcon color="red" size="16" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 });

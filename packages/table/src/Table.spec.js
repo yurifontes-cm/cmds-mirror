@@ -1,4 +1,5 @@
-import {mount, render} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Table} from './Table';
 import {Td} from './Td';
@@ -20,7 +21,7 @@ import {Tr} from './Tr';
 describe('Table', () => {
 
     it('should apply the qa hook to the table', () => {
-        const wrapper = render(
+        const {container} = render(
         <div>
             <Table id="testymctest">
                 <thead>
@@ -41,11 +42,11 @@ describe('Table', () => {
         </div>
         );
 
-        expect(wrapper.find('.qa-table-testymctest').length).toEqual(1);
+        expect(container.querySelector('.qa-table-testymctest')).toBeTruthy();
     })
 
     it('should render table with no padding', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Table id="no-padding" cellSpacing="none">
                 <thead>
                     <tr>
@@ -62,12 +63,12 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(wrapper.find('.cmds-table--cellspacing-none').length).toEqual(1);
+        expect(container.querySelector('.cmds-table--cellspacing-none')).toBeTruthy();
 
     });
 
     it('should render table with border bottom', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Table id="border-bottom" hasBorderBottom={true}>
                 <thead>
                     <tr>
@@ -84,12 +85,12 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(wrapper.find('.cmds-table--has-border-bottom').length).toEqual(1);
+        expect(container.querySelector('.cmds-table--has-border-bottom')).toBeTruthy();
 
     });
 
     it('should render subtle link', () => {
-        const wrapper = render(
+        const {container} = render(
             <Table id="subtlelink">
                 <thead>
                     <tr>
@@ -108,12 +109,12 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(wrapper.find('.cmds-td--subtle-link').length).toEqual(1);
+        expect(container.querySelector('.cmds-td--subtle-link')).toBeTruthy();
 
     });
 
     it('should apply the density class to the table', () => {
-        const wrapper = render(<div>
+        const {container} = render(<div>
             <Table id="dense" density="compact">
                 <thead>
                     <tr>
@@ -133,13 +134,13 @@ describe('Table', () => {
             </div>
         );
 
-        expect(wrapper.find('.cmds-table.cmds-table--density-compact').length).toEqual(1);
+        expect(container.querySelector('.cmds-table.cmds-table--density-compact')).toBeTruthy();
 
     });
 
 
     it('should render table row with 2 cells', () => {
-        const wrapper = render(
+        const {container} = render(
             <Table id="row2">
                 <thead>
                     <tr>
@@ -156,13 +157,13 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(wrapper.find('.cmds-tr').length).toEqual(1);
-        expect(wrapper.find('.cmds-td').length).toEqual(2);
+        expect(container.querySelector('.cmds-tr')).toBeTruthy();
+        expect(container.querySelectorAll('.cmds-td').length).toEqual(2);
 
     });
 
     it('should render active table row', () => {
-        const wrapper = render(
+        const {container} = render(
             <Table id="row2">
                 <thead>
                     <tr>
@@ -179,13 +180,13 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(wrapper.find('.cmds-tr').length).toEqual(1);
-        expect(wrapper.find('.is-active').length).toEqual(1);
+        expect(container.querySelector('.cmds-tr')).toBeTruthy();
+        expect(container.querySelector('.is-active')).toBeTruthy();
 
     });
 
     it('should render table overflow menu', () => {
-        const wrapper = render(
+        const {container} = render(
             <Table id="overflow">
                 <thead>
                     <tr>
@@ -230,11 +231,11 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(wrapper.find('.qa-button-trigger-overflow-menu-tr-2').length).toEqual(1);
+        expect(container.querySelector('.qa-button-trigger-overflow-menu-tr-2')).toBeTruthy();
     });
 
     it('should render first cell with link', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Table id="firstcelllink">
                 <thead>
                     <tr>
@@ -279,13 +280,13 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(wrapper.find('.cmds-td:first-child a').length).toEqual(1);
-        expect(wrapper.find('.cmds-td:first-child a').text()).toEqual('Down to the Sea');
-        expect(wrapper.find('.cmds-td:first-child a').props().href).toEqual('https://cmds.campmon.com/');
+        expect(container.querySelector('.cmds-td:first-child a')).toBeTruthy();
+        expect(container.querySelector('.cmds-td:first-child a').textContent).toEqual('Down to the Sea');
+        expect(container.querySelector('.cmds-td:first-child a').getAttribute('href')).toEqual('https://cmds.campmon.com/');
     });
 
     it('should render checkbox only when isSelectable is true and onSelect is supplied', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Table id="selectable" appearance="data-table">
                 <thead>
                     <tr>
@@ -365,12 +366,12 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(wrapper.find('.cmds-tr.is-selectable').length).toEqual(2);
-        expect(wrapper.find('.cmds-tr.is-selectable .cmds-td:first-child .cmds-choice').length).toEqual(2);
+        expect(container.querySelectorAll('.cmds-tr.is-selectable').length).toEqual(2);
+        expect(container.querySelectorAll('.cmds-tr.is-selectable .cmds-td:first-child .cmds-choice').length).toEqual(2);
     });
 
     it('should hide overflow menu if actions hidden', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Table id="selectable" appearance="data-table">
                 <thead>
                     <tr>
@@ -418,11 +419,11 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(wrapper.find('.cmds-tr.is-selectable .cmds-td__overflow-actions-menu .cmds-overflow-menu').length).toEqual(0);
+        expect(container.querySelector('.cmds-tr.is-selectable .cmds-td__overflow-actions-menu .cmds-overflow-menu')).toBeFalsy();
     });
 
     it('should show checkbox if isSelectableVisible is true', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Table id="selectable" appearance="data-table">
                 <thead>
                     <tr>
@@ -470,12 +471,12 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(wrapper.find('.cmds-tr.is-selectable.is-selectable--visible').length).toEqual(1);
-        expect(wrapper.find('.cmds-tr.is-selectable.is-selectable--hidden').length).toEqual(0);
+        expect(container.querySelector('.cmds-tr.is-selectable.is-selectable--visible')).toBeTruthy();
+        expect(container.querySelector('.cmds-tr.is-selectable.is-selectable--hidden')).toBeFalsy();
     });
 
     it('should hide checkbox if isSelectableVisible is false', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Table id="selectable" appearance="data-table">
                 <thead>
                     <tr>
@@ -523,13 +524,13 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(wrapper.find('.cmds-tr.is-selectable.is-selectable--visible').length).toEqual(0);
-        expect(wrapper.find('.cmds-tr.is-selectable.is-selectable--hidden').length).toEqual(1);
+        expect(container.querySelector('.cmds-tr.is-selectable.is-selectable--visible')).toBeFalsy();
+        expect(container.querySelector('.cmds-tr.is-selectable.is-selectable--hidden')).toBeTruthy();
     });
 
     it('should show favorite star and it should trigger onFavorite func', () => {
         const testFn = jest.fn();
-        const wrapper = mount(
+        const {container} = render(
             <Table id="selectable" appearance="data-table">
                 <thead>
                     <tr>
@@ -551,10 +552,10 @@ describe('Table', () => {
             </Table>
         );
 
-        expect(wrapper.find('.cmds-tr__favorite-input').length).toEqual(1);
-        expect(wrapper.find('.cmds-tr__favorite-styled').length).toEqual(1);
+        expect(container.querySelector('.cmds-tr__favorite-input')).toBeTruthy();
+        expect(container.querySelector('.cmds-tr__favorite-styled')).toBeTruthy();
 
-        wrapper.find('.cmds-tr__favorite-input').simulate('change', {});
+        fireEvent.click(container.querySelector('.cmds-tr__favorite-input'));
 
         expect(testFn).toHaveBeenCalled();
     });

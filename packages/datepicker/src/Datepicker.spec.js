@@ -1,4 +1,4 @@
-import {mount, shallow, render} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
 import React from 'react';
 import {Datepicker} from './Datepicker';
 
@@ -7,7 +7,7 @@ describe('Datepicker', () => {
      expect(true).toBe(true);   
     })
     // it('should render', () => {
-    //     const wrapper = render(
+    //     const {container} = render(
     //         <div>
     //             <Datepicker
     //                 date={{year: '2018', month: '12', day: '5'}}
@@ -18,7 +18,7 @@ describe('Datepicker', () => {
     //         </div>
     //     );
 
-    //     expect(wrapper.find('input').length).toBeGreaterThan(0);
+    //     expect(container.querySelector('input')).toBeTruthy();
     // });
 
     // it('adds no-label class', () => {

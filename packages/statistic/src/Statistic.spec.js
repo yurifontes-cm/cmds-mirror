@@ -1,4 +1,5 @@
-import {mount, shallow} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Statistic} from './Statistic';
 
@@ -19,12 +20,12 @@ import {Statistic} from './Statistic';
  */
 describe('Statistic', () => {
     it('should render with empty state if isEmpty is true', () => {
-        const wrapper = shallow(<Statistic id="empty-value" isEmpty={true} />);
+        const {container} = render(<Statistic id="empty-value" isEmpty={true} />);
 
-        expect(wrapper.find('.cmds-statistic__value').text()).toEqual('No results at this time—');
+        expect(container.querySelector('.cmds-statistic__value').textContent).toEqual('No results at this time—');
     });
     it('should render with value', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Statistic
                 id="value"
                 isValuePercentage={false}
@@ -32,10 +33,10 @@ describe('Statistic', () => {
             />
         );
 
-        expect(wrapper.find('.cmds-statistic__value').length).toEqual(1);
+        expect(container.querySelector('.cmds-statistic__value')).toBeTruthy();
     });
     it('should render with supplementary label', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Statistic
                 id="supp-label"
                 isValuePercentage={true}
@@ -46,10 +47,10 @@ describe('Statistic', () => {
             />
         );
 
-        expect(wrapper.find('.cmds-statistic__label').text()).toEqual('Metric for: Emails sent');
+        expect(container.querySelector('.cmds-statistic__label').textContent).toEqual('Metric for: Emails sent');
     });
     it('should render with label description', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Statistic
                 id="label-desc"
                 isValuePercentage={true}
@@ -61,6 +62,6 @@ describe('Statistic', () => {
             />
         );
 
-        expect(wrapper.find('.cmds-statistic__supplementary-label').text()).toEqual('489 emails');
+        expect(container.querySelector('.cmds-statistic__supplementary-label').textContent).toEqual('489 emails');
     })
 });

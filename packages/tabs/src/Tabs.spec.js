@@ -1,4 +1,5 @@
-import {mount, shallow, render} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Tabs} from './Tabs';
 import {Tab} from './Tab';
@@ -6,7 +7,7 @@ import {Tab} from './Tab';
 describe('Tabs', () => {
 
     it('should render with a correct qa hook', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Tabs id="testymctest" label="Subscribers">
                 <Tab
                     id="active"
@@ -18,11 +19,11 @@ describe('Tabs', () => {
             </Tabs>
         );
 
-        expect(wrapper.find('.qa-tabs-testymctest').length).toEqual(1);
+        expect(container.querySelectorAll('.qa-tabs-testymctest').length).toEqual(1);
     });
 
     it('should render a bright appearance', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Tabs id="appearance-bright" label="Subscribers" appearance="bright">
                 <Tab
                     id="active"
@@ -51,11 +52,11 @@ describe('Tabs', () => {
             </Tabs>
         );
 
-        expect(wrapper.find('.cmds-tabs--appearance-bright').length).toEqual(1);
+        expect(container.querySelectorAll('.cmds-tabs--appearance-bright').length).toEqual(1);
     });
 
     it('should hide the radio input', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Tabs label="Subscribers">
                 <Tab
                     id="active"
@@ -84,11 +85,11 @@ describe('Tabs', () => {
             </Tabs>
         );
 
-        expect(wrapper.find('.cmds-tabs__input.cmds-g-visuallyhidden').length).toEqual(4);
+        expect(container.querySelectorAll('.cmds-tabs__input.cmds-g-visuallyhidden').length).toEqual(4);
     });
 
     it('should show all tabs', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Tabs id="showalltabs" label="Subscribers">
                 <Tab
                     id="active"
@@ -117,11 +118,11 @@ describe('Tabs', () => {
             </Tabs>
         );
 
-        expect(wrapper.find('.cmds-tabs__tab').length).toEqual(4);
+        expect(container.querySelectorAll('.cmds-tabs__tab').length).toEqual(4);
     });
 
     it('should show supplementary text', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Tabs label="Subscribers">
                 <Tab
                     id="active"
@@ -133,11 +134,11 @@ describe('Tabs', () => {
             </Tabs>
         );
 
-        expect(wrapper.find('.cmds-tabs__supplementary').length).toEqual(1);
+        expect(container.querySelectorAll('.cmds-tabs__supplementary').length).toEqual(1);
     });
 
     it('should show tab panel content', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Tabs id="showtabpanel" label="Subscribers">
                 <Tab
                     id="active"
@@ -149,6 +150,6 @@ describe('Tabs', () => {
             </Tabs>
         );
 
-        expect(wrapper.find('.cmds-tabs__panel').length).toEqual(1);
+        expect(container.querySelectorAll('.cmds-tabs__panel').length).toEqual(1);
     });
 });

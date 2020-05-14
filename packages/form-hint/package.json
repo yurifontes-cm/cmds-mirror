@@ -40,7 +40,7 @@
   "license": "ISC",
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.9",
-    "@cmds/css-internal": "*",
+    "@cmds/css-internal": "^5.2.16",
     "cross-env": "^7.0.2"
   },
   "peerDependencies": {

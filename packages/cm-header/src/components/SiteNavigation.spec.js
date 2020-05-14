@@ -1,10 +1,11 @@
 import React from 'react';
 import {SiteNavigation} from './SiteNavigation';
-import {mount} from 'enzyme';
+import {render, screen, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 
 describe('Navigation', () => {
     it('should render direct correctly', () => {
-        const testComponent = mount(
+        const {container} = render(
             <SiteNavigation
                 accountType="Direct"
                 clientId="123"
@@ -22,11 +23,11 @@ describe('Navigation', () => {
             />
         );
 
-        expect(testComponent).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render permissions correctly', () => {
-        const testComponent = mount(
+        const {container} = render(
             <SiteNavigation
                 accountType="Direct"
                 clientId="123"
@@ -44,6 +45,6 @@ describe('Navigation', () => {
             />
         );
 
-        expect(testComponent).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 });

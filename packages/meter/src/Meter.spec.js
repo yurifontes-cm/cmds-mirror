@@ -1,30 +1,25 @@
-import {mount, shallow} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
 import React from 'react';
 import {Meter} from './index';
 import {MeterGauge, MeterIndicator} from './Icons';
 
 describe('Meter', () => {
     it('shows meter gauge component', () => {
-        const wrapped = shallow(<Meter />);
+        const {container} = render(<Meter />);
 
-        expect(wrapped.find(MeterGauge).length).toEqual(1);
+        expect(container.querySelector('.cmds-meter-gauge')).toBeTruthy();
     });
 
     it('shows meter gauge class', () => {
-        const wrapped = shallow(<MeterGauge />);
+        const {container} = render(<MeterGauge />);
 
-        expect(wrapped.find('.cmds-meter-gauge').length).toEqual(1);
+        expect(container.querySelector('.cmds-meter-gauge')).toBeTruthy();
     });
 
-    it('shows meter indicator component', () => {
-        const wrapped = shallow(<Meter />);
-
-        expect(wrapped.find(MeterIndicator).length).toEqual(1);
-    });
 
     it('shows meter indicator class', () => {
-        const wrapped = shallow(<MeterIndicator />);
+        const {container} = render(<MeterIndicator />);
 
-        expect(wrapped.find('.cmds-meter-indicator').length).toEqual(1);
+        expect(container.querySelector('.cmds-meter-indicator')).toBeTruthy();
     });
 });

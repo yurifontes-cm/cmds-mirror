@@ -1,16 +1,12 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`FormHint should render correctly 1`] = `
-<FormHint
-  block={true}
-  description="this would be under an input"
-  id="yep"
->
+<div>
   <div
-    className="cmds-form-hint qa-form-hint-yep"
+    class="cmds-form-hint qa-form-hint-yep"
     id="yep-hint"
   >
     this would be under an input
   </div>
-</FormHint>
+</div>
 `;

@@ -1,649 +1,491 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Icon should render AddIcon 1`] = `
-<AddIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
     viewBox="0 0 10 10"
   >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
-      viewBox="0 0 10 10"
-    >
-      <path
-        d="M10 4H6V0H4v4H0v2h4v4h2V6h4V4z"
-      />
-    </svg>
-  </Icon>
-</AddIcon>
+    <path
+      d="M10 4H6V0H4v4H0v2h4v4h2V6h4V4z"
+    />
+  </svg>
+</div>
 `;
 
 exports[`Icon should render ArrowDownIcon 1`] = `
-<ArrowDownIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
     viewBox="0 0 8 4"
   >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
-      viewBox="0 0 8 4"
-    >
-      <path
-        d="M0 0l4 4 4-4"
-        fillRule="evenodd"
-      />
-    </svg>
-  </Icon>
-</ArrowDownIcon>
+    <path
+      d="M0 0l4 4 4-4"
+      fill-rule="evenodd"
+    />
+  </svg>
+</div>
 `;
 
 exports[`Icon should render ArrowRightIcon 1`] = `
-<ArrowRightIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
     viewBox="0 0 14 12"
+  >
+    <path
+      d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
+      fill-rule="evenodd"
+    />
+  </svg>
+</div>
+`;
+
+exports[`Icon should render CaretIcon 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
+    viewBox="0 0 10 14"
+  >
+    <path
+      d="M4.95 4.07L2.12 1.244c-.39-.39-1.023-.39-1.413 0-.39.39-.39 1.024 0 1.414L3.95 5.9c.187.187.44.292.707.292h.585c.266 0 .52-.105.708-.292l3.242-3.243c.39-.39.39-1.024 0-1.414-.39-.39-1.024-.39-1.414 0L4.95 4.07z"
+      fill-rule="evenodd"
+      transform="translate(0 4)"
+    />
+  </svg>
+</div>
+`;
+
+exports[`Icon should render CautionIcon 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
+    viewBox="0 0 28 28"
+  >
+    <defs>
+      <circle
+        cx="14"
+        cy="14"
+        id="caution-a"
+        r="14"
+      />
+      <path
+        d="M8 14a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM6.517 3.002A.923.923 0 0 1 7.45 2h1.003a.93.93 0 0 1 .933 1.002l-.37 5.662a1.081 1.081 0 0 1-1.064 1.003 1.09 1.09 0 0 1-1.066-1.003l-.37-5.662z"
+        id="caution-c"
+      />
+    </defs>
+    <g
+      fill="none"
+      fill-rule="evenodd"
+    >
+      <mask
+        fill="#fff"
+        id="caution-b"
+      >
+        <use
+          xlink:href="#caution-a"
+        />
+      </mask>
+      <circle
+        cx="14"
+        cy="14"
+        r="13"
+        stroke="red"
+        stroke-width="2"
+      />
+      <g
+        mask="url(#caution-b)"
+      >
+        <g
+          transform="translate(6 6)"
+        >
+          <mask
+            fill="#fff"
+            id="caution-d"
+          >
+            <use
+              xlink:href="#caution-c"
+            />
+          </mask>
+          <use
+            fill="#434D5D"
+            fill-rule="nonzero"
+            xlink:href="#caution-c"
+          />
+          <g
+            mask="url(#caution-d)"
+          >
+            <path
+              d="M0 0h16v16H0z"
+              fill="red"
+            />
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>
+`;
+
+exports[`Icon should render CheckIcon 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
+    viewBox="0 0 17 17"
+  >
+    <path
+      d="M6.202 9.794L3.287 7.399 2 8.487l5.036 5.37C7.903 11.53 10.648 6.98 14 3.748L13.691 3c-3.65 2.347-6.3 5.308-7.49 6.794z"
+    />
+  </svg>
+</div>
+`;
+
+exports[`Icon should render CloseCircleIcon 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
+    viewBox="0 0 28 28"
+  >
+    <defs>
+      <circle
+        cx="14"
+        cy="14"
+        id="close-circle-a"
+        r="14"
+      />
+      <path
+        d="M9.428 8.042l3.281 3.279c.944.942-.47 2.357-1.413 1.415L8.01 9.454l-3.275 3.261c-.944.941-2.356-.476-1.411-1.417L6.596 8.04 3.352 4.798c-.944-.942.47-2.357 1.413-1.414l3.248 3.245 3.3-3.288c.946-.94 2.357.476 1.412 1.417L9.428 8.042z"
+        id="close-circle-c"
+      />
+    </defs>
+    <g
+      fill="none"
+      fill-rule="evenodd"
+    >
+      <mask
+        fill="#fff"
+        id="close-circle-b"
+      >
+        <use
+          xlink:href="#close-circle-a"
+        />
+      </mask>
+      <circle
+        cx="14"
+        cy="14"
+        r="13"
+        stroke="red"
+        stroke-width="2"
+      />
+      <g
+        mask="url(#close-circle-b)"
+      >
+        <g
+          transform="translate(6 6)"
+        >
+          <mask
+            fill="#fff"
+            id="close-circle-d"
+          >
+            <use
+              xlink:href="#close-circle-c"
+            />
+          </mask>
+          <use
+            fill="#434D5D"
+            fill-rule="nonzero"
+            xlink:href="#c"
+          />
+          <g
+            mask="url(#close-circle-d)"
+          >
+            <path
+              d="M0 0h16v16H0z"
+              fill="red"
+            />
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>
+`;
+
+exports[`Icon should render CloseIcon 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
+    viewBox="0 0 512 512"
+  >
+    <path
+      d="M437.5 386.6L306.9 256l130.6-130.6c14.1-14.1 14.1-36.8 0-50.9-14.1-14.1-36.8-14.1-50.9 0L256 205.1 125.4 74.5c-14.1-14.1-36.8-14.1-50.9 0-14.1 14.1-14.1 36.8 0 50.9L205.1 256 74.5 386.6c-14.1 14.1-14.1 36.8 0 50.9 14.1 14.1 36.8 14.1 50.9 0L256 306.9l130.6 130.6c14.1 14.1 36.8 14.1 50.9 0 14-14.1 14-36.9 0-50.9z"
+      fill-rule="evenodd"
+    />
+  </svg>
+</div>
+`;
+
+exports[`Icon should render DownloadIcon 1`] = `
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
+    viewBox="0 0 12 14"
+  >
+    <path
+      d="M5.525,3.975 L8.525,6.975 C8.825,7.275 8.825,7.725 8.525,8.025 L5.525,11.025 C5.375,11.175 5.225,11.25 5,11.25 C4.775,11.25 4.625,11.175 4.475,11.025 C4.175,10.725 4.175,10.275 4.475,9.975 L6.2,8.25 L0.5,8.25 C0.05,8.25 -0.25,7.95 -0.25,7.5 C-0.25,7.05 0.05,6.75 0.5,6.75 L6.2,6.75 L4.475,5.025 C4.175,4.725 4.175,4.275 4.475,3.975 C4.775,3.675 5.225,3.675 5.525,3.975 Z M11,3.00370697 C11,2.58744611 11.3328986,2.25 11.75,2.25 C12.1642136,2.25 12.5,2.59103584 12.5,3.00370697 L12.5,11.746293 C12.5,12.1625539 12.1671014,12.5 11.75,12.5 C11.3357864,12.5 11,12.1589642 11,11.746293 L11,3.00370697 Z"
+      fill="red"
+      fill-rule="evenodd"
+      id="Download"
+      transform="translate(6.125000, 7.375000) rotate(-270.000000) translate(-6.125000, -7.375000) "
+    />
+  </svg>
+</div>
+`;
+
+exports[`Icon should render HorizontalArrowIcon 1`] = `
+<div>
+  <div
+    class="cmds-icon-wrapper cmds-icon-wrapper--left"
   >
     <svg
       aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
+      class="cmds-icon cmds-icon--size-16"
       fill="red"
       focusable="false"
       viewBox="0 0 14 12"
     >
       <path
         d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
-        fillRule="evenodd"
+        fill-rule="evenodd"
       />
     </svg>
-  </Icon>
-</ArrowRightIcon>
-`;
-
-exports[`Icon should render CaretIcon 1`] = `
-<CaretIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
-    viewBox="0 0 10 14"
-  >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
-      viewBox="0 0 10 14"
-    >
-      <path
-        d="M4.95 4.07L2.12 1.244c-.39-.39-1.023-.39-1.413 0-.39.39-.39 1.024 0 1.414L3.95 5.9c.187.187.44.292.707.292h.585c.266 0 .52-.105.708-.292l3.242-3.243c.39-.39.39-1.024 0-1.414-.39-.39-1.024-.39-1.414 0L4.95 4.07z"
-        fillRule="evenodd"
-        transform="translate(0 4)"
-      />
-    </svg>
-  </Icon>
-</CaretIcon>
-`;
-
-exports[`Icon should render CautionIcon 1`] = `
-<CautionIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
-    viewBox="0 0 28 28"
-  >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
-      viewBox="0 0 28 28"
-    >
-      <defs>
-        <circle
-          cx="14"
-          cy="14"
-          id="caution-a"
-          r="14"
-        />
-        <path
-          d="M8 14a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM6.517 3.002A.923.923 0 0 1 7.45 2h1.003a.93.93 0 0 1 .933 1.002l-.37 5.662a1.081 1.081 0 0 1-1.064 1.003 1.09 1.09 0 0 1-1.066-1.003l-.37-5.662z"
-          id="caution-c"
-        />
-      </defs>
-      <g
-        fill="none"
-        fillRule="evenodd"
-      >
-        <mask
-          fill="#fff"
-          id="caution-b"
-        >
-          <use
-            xlinkHref="#caution-a"
-          />
-        </mask>
-        <circle
-          cx="14"
-          cy="14"
-          r="13"
-          stroke="red"
-          strokeWidth="2"
-        />
-        <g
-          mask="url(#caution-b)"
-        >
-          <g
-            transform="translate(6 6)"
-          >
-            <mask
-              fill="#fff"
-              id="caution-d"
-            >
-              <use
-                xlinkHref="#caution-c"
-              />
-            </mask>
-            <use
-              fill="#434D5D"
-              fillRule="nonzero"
-              xlinkHref="#caution-c"
-            />
-            <g
-              mask="url(#caution-d)"
-            >
-              <path
-                d="M0 0h16v16H0z"
-                fill="red"
-              />
-            </g>
-          </g>
-        </g>
-      </g>
-    </svg>
-  </Icon>
-</CautionIcon>
-`;
-
-exports[`Icon should render CheckIcon 1`] = `
-<CheckIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
-    viewBox="0 0 17 17"
-  >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
-      viewBox="0 0 17 17"
-    >
-      <path
-        d="M6.202 9.794L3.287 7.399 2 8.487l5.036 5.37C7.903 11.53 10.648 6.98 14 3.748L13.691 3c-3.65 2.347-6.3 5.308-7.49 6.794z"
-      />
-    </svg>
-  </Icon>
-</CheckIcon>
-`;
-
-exports[`Icon should render CloseCircleIcon 1`] = `
-<CloseCircleIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
-    viewBox="0 0 28 28"
-  >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
-      viewBox="0 0 28 28"
-    >
-      <defs>
-        <circle
-          cx="14"
-          cy="14"
-          id="close-circle-a"
-          r="14"
-        />
-        <path
-          d="M9.428 8.042l3.281 3.279c.944.942-.47 2.357-1.413 1.415L8.01 9.454l-3.275 3.261c-.944.941-2.356-.476-1.411-1.417L6.596 8.04 3.352 4.798c-.944-.942.47-2.357 1.413-1.414l3.248 3.245 3.3-3.288c.946-.94 2.357.476 1.412 1.417L9.428 8.042z"
-          id="close-circle-c"
-        />
-      </defs>
-      <g
-        fill="none"
-        fillRule="evenodd"
-      >
-        <mask
-          fill="#fff"
-          id="close-circle-b"
-        >
-          <use
-            xlinkHref="#close-circle-a"
-          />
-        </mask>
-        <circle
-          cx="14"
-          cy="14"
-          r="13"
-          stroke="red"
-          strokeWidth="2"
-        />
-        <g
-          mask="url(#close-circle-b)"
-        >
-          <g
-            transform="translate(6 6)"
-          >
-            <mask
-              fill="#fff"
-              id="close-circle-d"
-            >
-              <use
-                xlinkHref="#close-circle-c"
-              />
-            </mask>
-            <use
-              fill="#434D5D"
-              fillRule="nonzero"
-              xlinkHref="#c"
-            />
-            <g
-              mask="url(#close-circle-d)"
-            >
-              <path
-                d="M0 0h16v16H0z"
-                fill="red"
-              />
-            </g>
-          </g>
-        </g>
-      </g>
-    </svg>
-  </Icon>
-</CloseCircleIcon>
-`;
-
-exports[`Icon should render CloseIcon 1`] = `
-<CloseIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
-    viewBox="0 0 512 512"
-  >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
-      viewBox="0 0 512 512"
-    >
-      <path
-        d="M437.5 386.6L306.9 256l130.6-130.6c14.1-14.1 14.1-36.8 0-50.9-14.1-14.1-36.8-14.1-50.9 0L256 205.1 125.4 74.5c-14.1-14.1-36.8-14.1-50.9 0-14.1 14.1-14.1 36.8 0 50.9L205.1 256 74.5 386.6c-14.1 14.1-14.1 36.8 0 50.9 14.1 14.1 36.8 14.1 50.9 0L256 306.9l130.6 130.6c14.1 14.1 36.8 14.1 50.9 0 14-14.1 14-36.9 0-50.9z"
-        fillRule="evenodd"
-      />
-    </svg>
-  </Icon>
-</CloseIcon>
-`;
-
-exports[`Icon should render DownloadIcon 1`] = `
-<DownloadIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
-    viewBox="0 0 12 14"
-  >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
-      viewBox="0 0 12 14"
-    >
-      <path
-        d="M5.525,3.975 L8.525,6.975 C8.825,7.275 8.825,7.725 8.525,8.025 L5.525,11.025 C5.375,11.175 5.225,11.25 5,11.25 C4.775,11.25 4.625,11.175 4.475,11.025 C4.175,10.725 4.175,10.275 4.475,9.975 L6.2,8.25 L0.5,8.25 C0.05,8.25 -0.25,7.95 -0.25,7.5 C-0.25,7.05 0.05,6.75 0.5,6.75 L6.2,6.75 L4.475,5.025 C4.175,4.725 4.175,4.275 4.475,3.975 C4.775,3.675 5.225,3.675 5.525,3.975 Z M11,3.00370697 C11,2.58744611 11.3328986,2.25 11.75,2.25 C12.1642136,2.25 12.5,2.59103584 12.5,3.00370697 L12.5,11.746293 C12.5,12.1625539 12.1671014,12.5 11.75,12.5 C11.3357864,12.5 11,12.1589642 11,11.746293 L11,3.00370697 Z"
-        fill="red"
-        fillRule="evenodd"
-        id="Download"
-        transform="translate(6.125000, 7.375000) rotate(-270.000000) translate(-6.125000, -7.375000) "
-      />
-    </svg>
-  </Icon>
-</DownloadIcon>
-`;
-
-exports[`Icon should render HorizontalArrowIcon 1`] = `
-<HorizontalArrowIcon
-  color="red"
-  direction="left"
-  size="16"
->
-  <div
-    className="cmds-icon-wrapper cmds-icon-wrapper--left"
-  >
-    <Icon
-      color="red"
-      direction="left"
-      size="16"
-      viewBox="0 0 14 12"
-    >
-      <svg
-        aria-hidden="true"
-        className="cmds-icon cmds-icon--size-16"
-        fill="red"
-        focusable="false"
-        viewBox="0 0 14 12"
-      >
-        <path
-          d="M8.59 0L7.212 1.38 10.666 5H1.003C.45 5 0 5.444 0 6c0 .552.445 1 1.003 1h9.663l-3.454 3.622L8.59 12l5.17-5.42c.32-.336.32-.823 0-1.158L8.59 0z"
-          fillRule="evenodd"
-        />
-      </svg>
-    </Icon>
   </div>
-</HorizontalArrowIcon>
+</div>
 `;
 
 exports[`Icon should render InfoIcon 1`] = `
-<InfoIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
     viewBox="0 0 28 28"
   >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
-      viewBox="0 0 28 28"
+    <defs>
+      <circle
+        cx="14"
+        cy="14"
+        id="info-a"
+        r="14"
+      />
+      <path
+        d="M10.264 6l-1.89 5.74c-.415 1.094.296 1.231.618 1.094.298-.163.95-.525 1.312-1.026l.696.365C10.134 13.531 8.697 14 7.551 14c-2.37 0-1.057-2.26-1.057-2.26L7.82 7.344S6.12 7.034 6 7.04V6h4.264zM9 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"
+        id="info-c"
+      />
+    </defs>
+    <g
+      fill="none"
+      fill-rule="evenodd"
     >
-      <defs>
-        <circle
-          cx="14"
-          cy="14"
-          id="info-a"
-          r="14"
-        />
-        <path
-          d="M10.264 6l-1.89 5.74c-.415 1.094.296 1.231.618 1.094.298-.163.95-.525 1.312-1.026l.696.365C10.134 13.531 8.697 14 7.551 14c-2.37 0-1.057-2.26-1.057-2.26L7.82 7.344S6.12 7.034 6 7.04V6h4.264zM9 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"
-          id="info-c"
-        />
-      </defs>
-      <g
-        fill="none"
-        fillRule="evenodd"
+      <mask
+        fill="#fff"
+        id="info-b"
       >
-        <mask
-          fill="#fff"
-          id="info-b"
-        >
-          <use
-            xlinkHref="#info-a"
-          />
-        </mask>
-        <circle
-          cx="14"
-          cy="14"
-          r="13"
-          stroke="red"
-          strokeWidth="2"
+        <use
+          xlink:href="#info-a"
         />
+      </mask>
+      <circle
+        cx="14"
+        cy="14"
+        r="13"
+        stroke="red"
+        stroke-width="2"
+      />
+      <g
+        mask="url(#info-b)"
+      >
         <g
-          mask="url(#info-b)"
+          transform="translate(6 6)"
         >
-          <g
-            transform="translate(6 6)"
+          <mask
+            fill="#fff"
+            id="info-d"
           >
-            <mask
-              fill="#fff"
-              id="info-d"
-            >
-              <use
-                xlinkHref="#info-c"
-              />
-            </mask>
             <use
-              fill="#434D5D"
-              fillRule="nonzero"
-              xlinkHref="#c"
+              xlink:href="#info-c"
             />
-            <g
-              mask="url(#info-d)"
-            >
-              <path
-                d="M0 0h16v16H0z"
-                fill="red"
-              />
-            </g>
+          </mask>
+          <use
+            fill="#434D5D"
+            fill-rule="nonzero"
+            xlink:href="#c"
+          />
+          <g
+            mask="url(#info-d)"
+          >
+            <path
+              d="M0 0h16v16H0z"
+              fill="red"
+            />
           </g>
         </g>
       </g>
-    </svg>
-  </Icon>
-</InfoIcon>
+    </g>
+  </svg>
+</div>
 `;
 
 exports[`Icon should render OverflowIcon 1`] = `
-<OverflowIcon
-  size="16"
->
-  <Icon
-    color="currentColor"
-    size="16"
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="currentColor"
+    focusable="false"
     viewBox="-6 0 16 16"
   >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="currentColor"
-      focusable="false"
-      viewBox="-6 0 16 16"
-    >
-      <path
-        d="M2 12.113a1.512 1.512 0 1 1 0 3.024 1.512 1.512 0 0 1 0-3.024zm0-5.625a1.512 1.512 0 1 1 0 3.024 1.512 1.512 0 0 1 0-3.024zm.018-5.59a1.494 1.494 0 1 1 0 2.989 1.494 1.494 0 0 1 0-2.989z"
-        fillRule="evenodd"
-      />
-    </svg>
-  </Icon>
-</OverflowIcon>
+    <path
+      d="M2 12.113a1.512 1.512 0 1 1 0 3.024 1.512 1.512 0 0 1 0-3.024zm0-5.625a1.512 1.512 0 1 1 0 3.024 1.512 1.512 0 0 1 0-3.024zm.018-5.59a1.494 1.494 0 1 1 0 2.989 1.494 1.494 0 0 1 0-2.989z"
+      fill-rule="evenodd"
+    />
+  </svg>
+</div>
 `;
 
 exports[`Icon should render RemoveIcon 1`] = `
-<RemoveIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
     viewBox="0 0 10 10"
   >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
-      viewBox="0 0 10 10"
-    >
-      <path
-        d="M1 4h8v2H1z"
-      />
-    </svg>
-  </Icon>
-</RemoveIcon>
+    <path
+      d="M1 4h8v2H1z"
+    />
+  </svg>
+</div>
 `;
 
 exports[`Icon should render ResetIcon 1`] = `
-<ResetIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
     viewBox="0 0 10 10"
   >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
-      viewBox="0 0 10 10"
-    >
-      <path
-        d="M10 4H8.34A3.48 3.48 0 0 0 6.2 1.71L6 1.66V0H4v1.65A3.49 3.49 0 0 0 1.71 3.8V4H0v2h1.66A3.48 3.48 0 0 0 3.8 8.29l.2.05V10h2V8.35A3.49 3.49 0 0 0 8.29 6.2V6H10zM6.88 5.68a2 2 0 1 1-.07-1.53 2 2 0 0 1 .07 1.53z"
-      />
-    </svg>
-  </Icon>
-</ResetIcon>
+    <path
+      d="M10 4H8.34A3.48 3.48 0 0 0 6.2 1.71L6 1.66V0H4v1.65A3.49 3.49 0 0 0 1.71 3.8V4H0v2h1.66A3.48 3.48 0 0 0 3.8 8.29l.2.05V10h2V8.35A3.49 3.49 0 0 0 8.29 6.2V6H10zM6.88 5.68a2 2 0 1 1-.07-1.53 2 2 0 0 1 .07 1.53z"
+    />
+  </svg>
+</div>
 `;
 
 exports[`Icon should render SearchIcon 1`] = `
-<SearchIcon
-  color="red"
-  size="16"
->
-  <Icon
-    color="red"
-    size="16"
+<div>
+  <svg
+    aria-hidden="true"
+    class="cmds-icon cmds-icon--size-16"
+    fill="red"
+    focusable="false"
     viewBox="4 5 23 23"
   >
-    <svg
-      aria-hidden="true"
-      className="cmds-icon cmds-icon--size-16"
-      fill="red"
-      focusable="false"
-      viewBox="4 5 23 23"
-    >
-      <path
-        d="M24 23.543l-4.356-4.356c.875-1.168 1.4-2.614 1.4-4.186 0-3.865-3.135-7-7-7s-7 3.135-7 7 3.133 7 7 7c1.57 0 3.017-.524 4.185-1.398l4.355 4.356L24 23.543zM9.043 15c0-2.757 2.243-5 5-5s5 2.243 5 5-2.243 5-5 5-5-2.243-5-5z"
-        fillRule="evenodd"
-      />
-    </svg>
-  </Icon>
-</SearchIcon>
+    <path
+      d="M24 23.543l-4.356-4.356c.875-1.168 1.4-2.614 1.4-4.186 0-3.865-3.135-7-7-7s-7 3.135-7 7 3.133 7 7 7c1.57 0 3.017-.524 4.185-1.398l4.355 4.356L24 23.543zM9.043 15c0-2.757 2.243-5 5-5s5 2.243 5 5-2.243 5-5 5-5-2.243-5-5z"
+      fill-rule="evenodd"
+    />
+  </svg>
+</div>
 `;
 
 exports[`Icon should render StarIcon 1`] = `
-<StarIcon
-  isActive={false}
-  size="16"
->
+<div>
   <span
-    className="cmds-icon-wrapper cmds-icon-wrapper--star"
+    class="cmds-icon-wrapper cmds-icon-wrapper--star"
   >
-    <Icon
-      color="currentColor"
-      isActive={false}
-      size="16"
+    <svg
+      aria-hidden="true"
+      class="cmds-icon cmds-icon--size-16"
+      fill="currentColor"
+      focusable="false"
       viewBox="-2 -2 410 410"
     >
-      <svg
-        aria-hidden="true"
-        className="cmds-icon cmds-icon--size-16"
-        fill="currentColor"
-        focusable="false"
-        viewBox="-2 -2 410 410"
-      >
-        <path
-          d="M314.819 404.974c-3.292 0-6.634-.834-9.727-2.504l-102.154-56.176a.825.825 0 00-.848 0L99.936 402.47c-7.083 3.912-15.513 3.234-21.947-1.669-6.435-4.903-9.627-13.092-8.28-21.333L89.212 260.49a.99.99 0 00-.25-.835l-82.65-84.24c-5.737-5.841-7.732-14.396-5.288-22.324 2.494-7.928 8.929-13.614 16.81-14.814l114.225-17.369c.299-.052.548-.209.648-.522l51.077-108.233C187.326 4.643 194.458 0 202.49 0c8.03 0 15.164 4.642 18.705 12.153l51.077 108.233c.15.261.4.47.649.522l114.224 17.37c7.931 1.2 14.366 6.885 16.81 14.813 2.494 7.928.449 16.483-5.287 22.325l-82.552 84.291a.99.99 0 00-.249.835L335.37 379.52c1.347 8.241-1.845 16.378-8.28 21.333-3.641 2.713-7.93 4.121-12.27 4.121zm-111.31-100.058c2.737 0 5.433.683 7.925 2.047l83.702 45.928c.164.086.409.214.776-.042.368-.256.327-.555.286-.725l-16.013-97.315c-.94-5.757.899-11.685 4.902-15.779l67.689-68.87c.122-.128.327-.342.163-.768-.163-.427-.408-.512-.572-.512l-93.547-14.2c-5.555-.853-10.376-4.478-12.868-9.766l-41.79-88.488c-.081-.17-.204-.426-.653-.426-.45 0-.572.256-.653.426l-41.831 88.488c-2.492 5.245-7.312 8.913-12.868 9.766l-93.547 14.2c-.163.043-.45.085-.572.512-.122.426.082.64.164.768l67.688 68.87c4.045 4.094 5.883 9.98 4.902 15.779l-15.972 97.272c-.04.17-.082.47.286.725.368.256.613.128.776.043l83.661-45.928a17.012 17.012 0 017.966-2.005z"
-          fillRule="evenodd"
-        />
-      </svg>
-    </Icon>
+      <path
+        d="M314.819 404.974c-3.292 0-6.634-.834-9.727-2.504l-102.154-56.176a.825.825 0 00-.848 0L99.936 402.47c-7.083 3.912-15.513 3.234-21.947-1.669-6.435-4.903-9.627-13.092-8.28-21.333L89.212 260.49a.99.99 0 00-.25-.835l-82.65-84.24c-5.737-5.841-7.732-14.396-5.288-22.324 2.494-7.928 8.929-13.614 16.81-14.814l114.225-17.369c.299-.052.548-.209.648-.522l51.077-108.233C187.326 4.643 194.458 0 202.49 0c8.03 0 15.164 4.642 18.705 12.153l51.077 108.233c.15.261.4.47.649.522l114.224 17.37c7.931 1.2 14.366 6.885 16.81 14.813 2.494 7.928.449 16.483-5.287 22.325l-82.552 84.291a.99.99 0 00-.249.835L335.37 379.52c1.347 8.241-1.845 16.378-8.28 21.333-3.641 2.713-7.93 4.121-12.27 4.121zm-111.31-100.058c2.737 0 5.433.683 7.925 2.047l83.702 45.928c.164.086.409.214.776-.042.368-.256.327-.555.286-.725l-16.013-97.315c-.94-5.757.899-11.685 4.902-15.779l67.689-68.87c.122-.128.327-.342.163-.768-.163-.427-.408-.512-.572-.512l-93.547-14.2c-5.555-.853-10.376-4.478-12.868-9.766l-41.79-88.488c-.081-.17-.204-.426-.653-.426-.45 0-.572.256-.653.426l-41.831 88.488c-2.492 5.245-7.312 8.913-12.868 9.766l-93.547 14.2c-.163.043-.45.085-.572.512-.122.426.082.64.164.768l67.688 68.87c4.045 4.094 5.883 9.98 4.902 15.779l-15.972 97.272c-.04.17-.082.47.286.725.368.256.613.128.776.043l83.661-45.928a17.012 17.012 0 017.966-2.005z"
+        fill-rule="evenodd"
+      />
+    </svg>
   </span>
-</StarIcon>
+</div>
 `;
 
 exports[`Icon should render StepsIcon 1`] = `
-<StepsIcon
-  step={2}
->
+<div>
   <div
-    className="cmds-icon-step cmds-icon cmds-icon--size-28"
+    class="cmds-icon-step cmds-icon cmds-icon--size-28"
   >
     2
   </div>
-</StepsIcon>
+</div>
 `;
 
 exports[`Icon should render TickIcon 1`] = `
-<TickIcon
-  color="red"
-  isActive={false}
-  size="16"
->
+<div>
   <span
-    className="cmds-icon-wrapper cmds-icon-wrapper--tick"
+    class="cmds-icon-wrapper cmds-icon-wrapper--tick"
   >
-    <Icon
-      color="red"
-      size="16"
+    <svg
+      aria-hidden="true"
+      class="cmds-icon cmds-icon--size-16"
+      fill="red"
+      focusable="false"
       viewBox="0 0 54 54"
     >
-      <svg
-        aria-hidden="true"
-        className="cmds-icon cmds-icon--size-16"
-        fill="red"
-        focusable="false"
-        viewBox="0 0 54 54"
-      >
-        <circle
-          className="cmds-icon-tick__path cmds-icon-tick__circle"
-          cx="27"
-          cy="27"
-          fill="none"
-          r="25"
-        />
-        <path
-          className="cmds-icon-tick__path cmds-icon-tick__check"
-          d="M14.1 27.2l7.1 7.2 16.7-16.8"
-          fill="none"
-        />
-      </svg>
-    </Icon>
+      <circle
+        class="cmds-icon-tick__path cmds-icon-tick__circle"
+        cx="27"
+        cy="27"
+        fill="none"
+        r="25"
+      />
+      <path
+        class="cmds-icon-tick__path cmds-icon-tick__check"
+        d="M14.1 27.2l7.1 7.2 16.7-16.8"
+        fill="none"
+      />
+    </svg>
   </span>
-</TickIcon>
+</div>
 `;

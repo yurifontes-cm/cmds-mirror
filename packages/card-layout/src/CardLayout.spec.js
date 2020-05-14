@@ -1,18 +1,16 @@
-import {mount, shallow} from 'enzyme';
 import React from 'react';
 import { CardLayout } from './index';
+import {render, screen, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 
 describe('CardLayout', () => {
-    it('should work', () => {
-        expect(true).toBe(true);
-    })
 
     it('should apply cmds-l-card-layout--selectable class', () => {
-        const wrapper = mount(
+        const {container} = render(
             <CardLayout isSelectable={true} />
         );
 
-        expect(wrapper.find('.cmds-l-card-layout--selectable').length).toEqual(1);
+        expect(container.querySelector('.cmds-l-card-layout--selectable')).toBeTruthy();
     });
 
 });

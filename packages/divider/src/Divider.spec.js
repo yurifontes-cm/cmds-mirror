@@ -1,4 +1,4 @@
-import {shallow} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
 import React from 'react';
 import {Divider} from './Divider';
 
@@ -14,44 +14,44 @@ import {Divider} from './Divider';
 describe('Divider', () => {
 
     it('should render no spacing by default', () => {
-        const wrapper = shallow(<Divider />);
+        const {container} = render(<Divider />);
 
-        expect(wrapper.find('.cmds-divider').length).toEqual(1);
+        expect(container.querySelector('.cmds-divider')).toBeTruthy();
     });
 
     it('should render with small spacing', () => {
-        const wrapper = shallow(<Divider spacing="small" />);
+        const {container} = render(<Divider spacing="small" />);
 
-        expect(wrapper.find('.cmds-divider--spacing-small').length).toEqual(1);
+        expect(container.querySelector('.cmds-divider--spacing-small')).toBeTruthy();
     });
 
     it('should render with base spacing', () => {
-        const wrapper = shallow(<Divider spacing="base" />);
+        const {container} = render(<Divider spacing="base" />);
 
-        expect(wrapper.find('.cmds-divider--spacing-base').length).toEqual(1);
+        expect(container.querySelector('.cmds-divider--spacing-base')).toBeTruthy();
     });
 
     it('should render with large spacing', () => {
-        const wrapper = shallow(<Divider spacing="large" />);
+        const {container} = render(<Divider spacing="large" />);
 
-        expect(wrapper.find('.cmds-divider--spacing-large').length).toEqual(1);
+        expect(container.querySelector('.cmds-divider--spacing-large')).toBeTruthy();
     });
 
     it('should render with x-large spacing', () => {
-        const wrapper = shallow(<Divider spacing="x-large" />);
+        const {container} = render(<Divider spacing="x-large" />);
 
-        expect(wrapper.find('.cmds-divider--spacing-x-large').length).toEqual(1);
+        expect(container.querySelector('.cmds-divider--spacing-x-large')).toBeTruthy();
     });
 
     it('should render with xx large spacing', () => {
-        const wrapper = shallow(<Divider spacing="xx-large" />);
+        const {container} = render(<Divider spacing="xx-large" />);
 
-        expect(wrapper.find('.cmds-divider--spacing-xx-large').length).toEqual(1);
+        expect(container.querySelector('.cmds-divider--spacing-xx-large')).toBeTruthy();
     });
 
     it('should not render an option we do not control', () => {
-        const wrapper = shallow(<Divider spacing="5x-large" />);
+        const {container} = render(<Divider spacing="5x-large" />);
 
-        expect(wrapper.find('.cmds-divider--spacing-5x-large').length).toEqual(0);
+        expect(container.querySelector('.cmds-divider--spacing-5x-large')).toBeFalsy();
     });
 });

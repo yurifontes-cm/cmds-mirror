@@ -1,81 +1,81 @@
-import {mount, shallow} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
 import React from 'react';
 import {Progress} from './Progress';
 
 describe('Progress', () => {
     it('should render correctly', () => {
-        const wrapper = shallow(<Progress />);
+        const {container} = render(<Progress />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should set the color of the progress bar', () => {
-        const wrapper = shallow(<Progress color="green" />);
+        const {container} = render(<Progress color="green" />);
 
-        expect(wrapper.find('.cmds-progress--green').length).toEqual(1);
+        expect(container.querySelector('.cmds-progress--green')).toBeTruthy();
     });
 
     it('should not set a color that has not been predefined', () => {
-        const wrapper = shallow(<Progress color="fuscia" />);
+        const {container} = render(<Progress color="fuscia" />);
 
-        expect(wrapper.find('.cmds-progress--fuscia').length).toEqual(0);
+        expect(container.querySelector('.cmds-progress--fuscia')).toBeFalsy();
     });
 
     it('should accept and render children', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Progress>
                 <p className="qa-test-progress">Is this progress?</p>
             </Progress>
         );
 
-        expect(wrapper.find('.qa-test-progress').length).toEqual(1);
+        expect(container.querySelector('.qa-test-progress')).toBeTruthy();
     });
 
     it('should render the line appearance', () => {
-        const wrapper = shallow(<Progress appearance="line" />);
+        const {container} = render(<Progress appearance="line" />);
 
-        expect(wrapper.find('.cmds-progress--line').length).toEqual(1);
-        expect(wrapper.find('.cmds-progress--line-top').length).toEqual(0);
+        expect(container.querySelector('.cmds-progress--line')).toBeTruthy();
+        expect(container.querySelector('.cmds-progress--line-top')).toBeFalsy();
     });
 
     it('should render the line-top appearance', () => {
-        const wrapper = shallow(<Progress appearance="line-top" />);
+        const {container} = render(<Progress appearance="line-top" />);
 
-        expect(wrapper.find('.cmds-progress--line').length).toEqual(0);
-        expect(wrapper.find('.cmds-progress--line-top').length).toEqual(1);
+        expect(container.querySelector('.cmds-progress--line')).toBeFalsy();
+        expect(container.querySelector('.cmds-progress--line-top')).toBeTruthy();
     });
 
     it('should not render an appearance we have not preset', () => {
-        const wrapper = shallow(<Progress appearance="juicy-fruit" />);
+        const {container} = render(<Progress appearance="juicy-fruit" />);
 
-        expect(wrapper.find('.cmds-progress--juicy-fruit').length).toEqual(0);
+        expect(container.querySelector('.cmds-progress--juicy-fruit')).toBeFalsy();
     });
 
     it('should accept extended props', () => {
-        const wrapper = shallow(<Progress title="juicy-fruit" />);
+        const {container} = render(<Progress title="juicy-fruit" />);
 
-        expect(wrapper.find('div[title="juicy-fruit"]').length).toEqual(1);
+        expect(container.querySelector('div[title="juicy-fruit"]')).toBeTruthy();
     });
 
     it('should default to a green color, appearance line', () => {
-        const wrapper = shallow(<Progress />);
+        const {container} = render(<Progress />);
 
-        expect(wrapper.find('.cmds-progress--line').length).toEqual(1);
-        expect(wrapper.find('.cmds-progress--green').length).toEqual(1);
+        expect(container.querySelector('.cmds-progress--line')).toBeTruthy();
+        expect(container.querySelector('.cmds-progress--green')).toBeTruthy();
     });
 
     it('should render yellow color when specified', () => {
-        const wrapper = shallow(<Progress color="yellow" />);
+        const {container} = render(<Progress color="yellow" />);
 
-        expect(wrapper.find('.cmds-progress--line').length).toEqual(1);
-        expect(wrapper.find('.cmds-progress--yellow').length).toEqual(1);
+        expect(container.querySelector('.cmds-progress--line')).toBeTruthy();
+        expect(container.querySelector('.cmds-progress--yellow')).toBeTruthy();
     });
 
     it('should have aria values and roles that reflect the progress bar', () => {
-        const wrapper = shallow(<Progress />);
+        const {container} = render(<Progress />);
 
         // commented because it couldn't find it, even though it was there
-        // expect(wrapper.find('[aria-valuemin="0"]').length).toEqual(1);
-        expect(wrapper.find('[role="progressbar"]').length).toEqual(1);
+        // expect(container.querySelector('[aria-valuemin="0"]')).toBeTruthy();
+        expect(container.querySelector('[role="progressbar"]')).toBeTruthy();
     });
 });

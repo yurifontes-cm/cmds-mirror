@@ -1,5 +1,6 @@
 import React from 'react';
-import {mount, shallow} from 'enzyme';
+import {render, screen, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 
 import {Button} from './Button';
 import {AddIcon} from '@cmds/icon';
@@ -18,15 +19,15 @@ import {AddIcon} from '@cmds/icon';
 
 describe('Button component', () => {
     it('should render', () => {
-        const wrapper = shallow(<Button id="button">Button</Button>);
+        const {container} = render(<Button id="button">Button</Button>);
 
-        expect(wrapper.find('.cmds-button').length).toEqual(1);
+        expect(container).toBeTruthy();
     });
 
     it('should render its defaults', () => {
-        const wrapper = shallow(<Button id="button">Button</Button>);
+        const {container} = render(<Button id="button">Button</Button>);
 
-        const wrapperLink = shallow(
+        const {container: containerLink} = render(
             <Button
                 href="#"
                 id="button"
@@ -35,13 +36,13 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.find('.cmds-button--primary').length).toEqual(1);
-        expect(wrapperLink.find('.is-disabled').length).toEqual(0);
-        expect(wrapper.find('.cmds-button--icon-only').length).toEqual(0);
+        expect(container.querySelector('.cmds-button--primary')).toBeTruthy();
+        expect(containerLink.querySelector('.is-disabled')).toBeFalsy();
+        expect(container.querySelector('.cmds-button--icon-only')).toBeFalsy();
     });
 
     it('should render `cmds-button--primary` class', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button appearance="primary"
                 id="button"
             >
@@ -49,24 +50,24 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.find('.cmds-button--primary').length).toEqual(1);
+        expect(container.querySelector('.cmds-button--primary')).toBeTruthy();
     });
 
     it('should render Spinner and be disabled if `isLoading`', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Button id="button"
                 isLoading={true}
             >
                 Button
             </Button>);
 
-        expect(wrapper.find('.cmds-spinner').length).toEqual(1);
-        expect(wrapper.find('.is-disabled').length).toEqual(1);
-        expect(wrapper.find('button[disabled]').length).toEqual(1);
+        expect(container.querySelector('.cmds-spinner')).toBeTruthy();
+        expect(container.querySelector('.is-disabled')).toBeTruthy();
+        expect(container.querySelector('button[disabled]')).toBeTruthy();
     });
 
     it('should render `cmds-button--secondary` class', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button appearance="secondary"
                 id="button"
             >
@@ -74,11 +75,11 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.find('.cmds-button--secondary').length).toEqual(1);
+        expect(container.querySelector('.cmds-button--secondary')).toBeTruthy();
     });
 
     it('should render `cmds-button--danger` class', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button appearance="danger"
                 id="button"
             >
@@ -86,11 +87,11 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.find('.cmds-button--danger').length).toEqual(1);
+        expect(container.querySelector('.cmds-button--danger')).toBeTruthy();
     });
 
     it('should accept the link appearance', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button appearance="link"
                 id="button"
             >
@@ -98,11 +99,11 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.find('.cmds-button--link').length).toEqual(1);
+        expect(container.querySelector('.cmds-button--link')).toBeTruthy();
     });
 
     it('should accept the link-secondary appearance', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button appearance="link-secondary"
                 id="button"
             >
@@ -110,11 +111,11 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.find('.cmds-button--link-secondary').length).toEqual(1);
+        expect(container.querySelector('.cmds-button--link-secondary')).toBeTruthy();
     });
 
     it('should render `cmds-button--none` class', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button isIconOnly={true}
                 id="button"
             >
@@ -122,11 +123,11 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.find('.cmds-button--none').length).toEqual(1);
+        expect(container.querySelector('.cmds-button--none')).toBeTruthy();
     });
 
     it('should render `cmds-button--full` class', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button id="button"
                 size="full"
             >
@@ -134,12 +135,12 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.find('.cmds-button--full').length).toEqual(1);
+        expect(container.querySelector('.cmds-button--full')).toBeTruthy();
     });
 
 
     it('should render `disabled` attribute when a `<button>` element', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button id="button"
                 disabled={true}
             >
@@ -147,11 +148,11 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.find('button[disabled]').length).toEqual(1);
+        expect(container.querySelector('button[disabled]')).toBeTruthy();
     });
 
     it('should render `href` attribute when a `<button>` element', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button
                 href="http://campaignmonitor.com"
                 id="button"
@@ -160,11 +161,11 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.prop('href')).toEqual('http://campaignmonitor.com');
+        expect(container.querySelector('a').getAttribute('href')).toEqual('http://campaignmonitor.com');
     });
 
     it('should render `target` attribute and `href` must be provided', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button href="http://campaignmonitor.com"
                 id="button"
                 target="_blank">
@@ -172,12 +173,12 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.prop('href')).toEqual('http://campaignmonitor.com');
-        expect(wrapper.prop('target')).toEqual('_blank');
+        expect(container.querySelector('a').getAttribute('href')).toEqual('http://campaignmonitor.com');
+        expect(container.querySelector('a').getAttribute('target')).toEqual('_blank');
     });
 
     it('should render `disabled` attribute but no `href` attribute', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button href="http://campaignmonitor.com"
                 id="button"
                 disabled={true}>
@@ -185,11 +186,11 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.find('.is-disabled').length).toEqual(1);
+        expect(container.querySelector('.is-disabled')).toBeTruthy();
     });
 
     it('should apply the qa hook', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button appearance="danger"
                 className="qa-button-hook myclass"
                 id="testymctest">
@@ -197,22 +198,22 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.find('.qa-button-testymctest').length).toEqual(1);
+        expect(container.querySelector('.qa-button-testymctest')).toBeTruthy();
     });
 
     it('should render children when passed in', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button id="button">
                 Hello Button
                 <AddIcon />
             </Button>
         );
 
-        expect(wrapper.contains(<AddIcon />)).toEqual(true);
+        expect(container.textContent).toContain('Hello Button');
     });
 
     it('should render link class and `disabled` attribute', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Button appearance="link"
                 id="button"
                 disabled={true}>
@@ -220,9 +221,9 @@ describe('Button component', () => {
             </Button>
         );
 
-        expect(wrapper.find('.cmds-button[disabled]').length).toEqual(1);
+        expect(container.querySelector('.cmds-button[disabled]')).toBeTruthy();
 
-        expect(wrapper.find('.cmds-button--link').length).toEqual(1);
+        expect(container.querySelector('.cmds-button--link')).toBeTruthy();
 
     });
 });

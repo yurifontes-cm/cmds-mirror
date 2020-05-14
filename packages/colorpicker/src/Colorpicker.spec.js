@@ -1,19 +1,19 @@
-import {mount, shallow, render} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
 import React from 'react';
 import { ColorPicker } from './Colorpicker';
 
 
 describe('Colorpicker', () => {
     it('should render', () => {
-        const wrapper = render(<div><ColorPicker defaultColor="#fff" hideLabel={true} id="test-colorpicker" label="bob" onChange={() => {}} /></div>);
+        const {container} = render(<div><ColorPicker defaultColor="#fff" hideLabel={true} id="test-colorpicker" label="bob" onChange={() => {}} /></div>);
 
-        expect(wrapper.find('input').length).toBeGreaterThan(0);
+        expect(container.querySelector('input')).toBeTruthy();
     });
 
 
     it('should have the correct qa hook', () => {
-        const wrapper = render(<div><ColorPicker defaultColor="#fff" hideLabel={true} id="test-colorpicker" label="bob" onChange={() => {}} /></div>);
+        const {container} = render(<div><ColorPicker defaultColor="#fff" hideLabel={true} id="test-colorpicker" label="bob" onChange={() => {}} /></div>);
 
-        expect(wrapper.find('.qa-colorpicker-test-colorpicker').length).toEqual(1);
+        expect(container.querySelector('.qa-colorpicker-test-colorpicker')).toBeTruthy();
     });
 });
