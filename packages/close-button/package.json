@@ -32,7 +32,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "*",
+    "@cmds/css-internal": "5.2.16^",
     "@cmds/icon": "^8.1.4"
   },
   "devDependencies": {

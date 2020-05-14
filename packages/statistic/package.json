@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@cm-utils/react-preview-app": "^3.3.9",
-    "@cmds/css-internal": "*",
+    "@cmds/css-internal": "5.2.16^",
     "@cmds/status-badge": "^4.0.1",
     "@cmds/tooltip": "^4.0.2",
     "cross-env": "^7.0.2"

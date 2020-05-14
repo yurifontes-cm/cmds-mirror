@@ -58,7 +58,7 @@
     "cross-env": "^7.0.2"
   },
   "dependencies": {
-    "@cmds/css-internal": "*",
+    "@cmds/css-internal": "5.2.16^",
     "prop-types": "^15.7.2"
   },
   "gitHead": "7256126ea3ce031cd889a83ff189b583545e06bd"

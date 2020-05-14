@@ -47,7 +47,7 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cmds/css-internal": "*",
+    "@cmds/css-internal": "5.2.16^",
     "es7-object-polyfill": "^1.0.1"
   },
   "peerDependencies": {

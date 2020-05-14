@@ -61,7 +61,7 @@
     "@cm-tools/proxyrep": "^1.2.1",
     "@cm-utils/react-preview-app": "^3.3.9",
     "@cmds/css-global": "^13.1.4",
-    "@cmds/css-internal": "*",
+    "@cmds/css-internal": "5.2.16^",
     "@cmds/icon": "^8.1.4",
     "cross-env": "^7.0.2",
     "idb": "^2.1.3",
