@@ -1,21 +1,21 @@
-import {mount, shallow} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
 import React from 'react';
 import {FormLabel} from './index';
 
 describe('FormLabel', () => {
     it('should render label', () => {
-        const wrapper = mount(
+        const {container} = render(
             <FormLabel type="single" htmlFor="single-id">
                 This is label
             </FormLabel>
         );
 
-        expect(wrapper.find('label').length).toEqual(1);
+        expect(container.querySelector('label')).toBeTruthy();
     });
 
     it('should render legend', () => {
-        const wrapper = mount(<FormLabel type="multi">This is label</FormLabel>);
+        const wrapper = render(<FormLabel type="multi">This is label</FormLabel>);
 
-        expect(wrapper.find('legend').length).toEqual(1);
+        expect(wrapper.find('legend')).toBeTruthy();
     });
 });

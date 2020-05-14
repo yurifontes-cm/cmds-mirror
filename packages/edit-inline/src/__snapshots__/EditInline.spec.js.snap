@@ -1,35 +1,24 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`EditInline should render 1`] = `
-<EditInline
-  editButtonText="Rename"
-  id="default"
-  isEditable={false}
-  isInvalid={false}
-  onChange={[Function]}
-  onEditableChange={[Function]}
-  textValue="bob"
-  type="text"
->
+<div>
   <div
-    className="cmds-edit-inline"
+    class="cmds-edit-inline"
   >
     <div
-      className="cmds-edit-inline__content"
-      onClick={[Function]}
+      class="cmds-edit-inline__content"
     >
       <h1
         aria-live="assertive"
-        className="cmds-edit-inline__value"
+        class="cmds-edit-inline__value"
       />
       <button
-        className="cmds-edit-inline__button qa-edit-inline-button-default"
-        onClick={[Function]}
+        class="cmds-edit-inline__button qa-edit-inline-button-default"
         type="button"
       >
         Rename
       </button>
     </div>
   </div>
-</EditInline>
+</div>
 `;
