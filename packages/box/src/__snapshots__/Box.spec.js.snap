@@ -1,0 +1,15 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Box should render 1`] = `
+<Box
+  appearance="light"
+>
+  <div
+    className="cmds-box cmds-box--light"
+  >
+    <p>
+      Campaign Monitor
+    </p>
+  </div>
+</Box>
+`;
