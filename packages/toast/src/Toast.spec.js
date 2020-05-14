@@ -1,4 +1,5 @@
-import {mount, render, shallow} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Toast} from './Toast';
 import {Toaster} from './Toaster';
@@ -12,7 +13,7 @@ import {Toaster} from './Toaster';
  */
 describe('Toast', () => {
     it('should render the correct qa hook', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Toast id="testymctest">
                 <h3 className="cmds-toast__heading">Journey off</h3>
                 <p>No new subscribers will enter the journey.</p>
@@ -20,11 +21,11 @@ describe('Toast', () => {
             </Toast>
         );
 
-        expect(wrapper.find('.qa-toast-testymctest').length).toEqual(1);
+        expect(container.querySelectorAll('.qa-toast-testymctest').length).toEqual(1);
     });
 
     it('should render the correct qa hook on the close button', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Toast id="burnttoast" onClose={() => {console.log('aye')}}>
                 <h3 className="cmds-toast__heading">Journey off</h3>
                 <p>No new subscribers will enter the journey.</p>
@@ -32,13 +33,13 @@ describe('Toast', () => {
             </Toast>
         );
 
-        expect(wrapper.find('.qa-toast-close-burnttoast').length).toEqual(1);
+        expect(container.querySelectorAll('.qa-toast-close-burnttoast').length).toEqual(1);
     });
 });
 
 describe('Toaster', () => {
     it('should render the correct position', () => {
-        const wrapper = render(
+        const {container} = render(
             <div style={{position: 'relative', width: '100%', height: '100%', zIndex: '1', backgroundColor: 'rgba(236, 236, 237, 0.8)'}}>
                 <Toaster position="bottom-right">
                     <Toast id="duplicate-welcome" appearance="error" onClose={() => {console.log('Toast closed')}}>
@@ -54,7 +55,7 @@ describe('Toaster', () => {
             </div>
         );
 
-        expect(wrapper.find('.cmds-toaster--bottom-right').length).toEqual(1);
+        expect(container.querySelectorAll('.cmds-toaster--bottom-right').length).toEqual(1);
     });
 
 });
