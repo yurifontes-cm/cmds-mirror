@@ -1,8 +1,8 @@
 import {render, fireEvent} from '@testing-library/react';
-
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Tooltip} from './Tooltip';
-import '@testing-library/jest-dom/extend-expect';
+
 
 describe('Tooltip', () => {
     it('should have the correct qa hook', () => {
