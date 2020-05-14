@@ -1,8 +1,9 @@
-import {render, fireEvent} from '@testing-library/react';
+
 import React from 'react';
 import { SkeletonLoader } from './SkeletonLoader';
 import { SkeletonLoaderRow } from './SkeletonLoaderRow';
 import { SkeletonLoaderItem } from './SkeletonLoaderItem';
+import {render, fireEvent} from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 
 /**
