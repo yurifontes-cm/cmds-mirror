@@ -127,42 +127,43 @@ describe('Card', () => {
         expect(container.querySelector('.cmds-overflow-menu')).toBeTruthy();
     });
 
-    // it('Overflow menu should display contents when opened', () => {
-    //     const {container} = render(
-    //         <Card
-    //             id="seventh"
-    //             title="Can I please have a hot dog?"
-    //             actions={[
-    //                 {
-    //                     id: "duplicate",
-    //                     name: "Duplicate",
-    //                     onClick: () => {
-    //                         console.log("you clicked edit draft");
-    //                     }
-    //                 },
-    //                 {
-    //                     id: "duplicate-campaign",
-    //                     name: "Duplicate",
-    //                     onClick: () => {
-    //                         console.log("you clicked duplicate campaign");
-    //                     }
-    //                 },
-    //                 {
-    //                     id: "delete-campaign",
-    //                     name: "Delete",
-    //                     onClick: () => {
-    //                         console.log("you clicked delete");
-    //                     }
-    //                 }
-    //             ]}
-    //             thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
-    //             href="https://cmds.campmon.com/"
-    //         />
-    //     );
+    it('Overflow menu should display contents when opened', () => {
+        const {container} = render(
+            <Card
+                id="seventh"
+                title="Can I please have a hot dog?"
+                actions={[
+                    {
+                        id: "duplicate",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked edit draft");
+                        }
+                    },
+                    {
+                        id: "duplicate-campaign",
+                        name: "Duplicate",
+                        onClick: () => {
+                            console.log("you clicked duplicate campaign");
+                        }
+                    },
+                    {
+                        id: "delete-campaign",
+                        name: "Delete",
+                        onClick: () => {
+                            console.log("you clicked delete");
+                        }
+                    }
+                ]}
+                thumbnailUrl="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2F4.bp.blogspot.com%2F-XcoKpsTT18w%2FT0ZvFJmspwI%2FAAAAAAAAAUk%2F0ox435iEntY%2Fs1600%2FCute%2BDog.jpg&f=1&nofb=1"
+                href="https://cmds.campmon.com/"
+            />
+        );
 
-    //     container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner').simulate('click');
-    //     expect(container.querySelector('.cmds-overflow-menu__item').length).toEqual(3);
-    // });
+        fireEvent.click(container.querySelector('.cmds-overflow-menu__trigger .cmds-button__inner'));
+
+        expect(container.querySelector('.cmds-overflow-menu__item')).toBeTruthy();
+    });
 
     it('should render checkbox only when isSelectable is true and onSelect is supplied', () => {
         const {container} = render(
@@ -338,21 +339,21 @@ describe('Card', () => {
         expect(container.querySelector('.cmds-card.is-selectable.is-selectable--hidden')).toBeTruthy();
     });
 
-    // it('should show favorite star and it should trigger onFavorite func', () => {
-    //     const testFn = jest.fn();
-    //     const {container} = render(
-    //         <Card
-    //             id="favorite"
-    //             isFavoriteEnabled={true}
-    //             onFavorite={testFn}
-    //         />
-    //     );
+    it('should show favorite star and it should trigger onFavorite func', () => {
+        const testFn = jest.fn();
+        const {container} = render(
+            <Card
+                id="favorite"
+                isFavoriteEnabled={true}
+                onFavorite={testFn}
+            />
+        );
 
-    //     expect(container.querySelector('.cmds-card__favorite-input')).toBeTruthy();
-    //     expect(container.querySelector('.cmds-card__favorite-styled')).toBeTruthy();
+        expect(container.querySelector('.cmds-card__favorite-input')).toBeTruthy();
+        expect(container.querySelector('.cmds-card__favorite-styled')).toBeTruthy();
 
-    //     container.querySelector('.cmds-card__favorite-input').simulate('change', {});
+        fireEvent.click(container.querySelector('.cmds-card__favorite-input'));
 
-    //     expect(testFn).toHaveBeenCalled();
-    // });
+        expect(testFn).toHaveBeenCalled();
+    });
 });
