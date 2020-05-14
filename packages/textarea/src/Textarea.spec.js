@@ -1,16 +1,17 @@
-import {mount, shallow} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
+import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
 import {Textarea} from './Textarea';
 
 describe('Textarea', () => {
     it('should render correct qa hook', () => {
-        const wrapper = mount(<Textarea id="testymctest" isInvalid={true} label="Standard textarea" />);
+        const {container} = render(<Textarea id="testymctest" isInvalid={true} label="Standard textarea" />);
 
-        expect(wrapper.find('.qa-textarea-testymctest').length).toEqual(1);
+        expect(container.querySelectorAll('.qa-textarea-testymctest').length).toEqual(1);
     });
 
     it('should render the error block position', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Textarea
                 errorBlock={false}
                 errorMessage="shiiit"
@@ -20,11 +21,11 @@ describe('Textarea', () => {
             />
         );
 
-        expect(wrapper.find('.cmds-form-hint--no-block').length).toEqual(1);
+        expect(container.querySelectorAll('.cmds-form-hint--no-block').length).toEqual(1);
     });
 
     it('should render showRequiredStar if it is required', () => {
-        const allConditions = mount(
+        const {container: allConditions} = render(
             <Textarea
                 errorMessage="shiiit"
                 id="textarea"
@@ -34,7 +35,7 @@ describe('Textarea', () => {
             />
         );
 
-        const someConditions = mount(
+        const {container: someConditions} = render(
             <Textarea
                 errorMessage="shiiit"
                 id="textarea"
@@ -44,40 +45,40 @@ describe('Textarea', () => {
             />
         );
 
-        expect(allConditions.find('.cmds-textarea-help-text--error').text()).toEqual('*');
-        expect(someConditions.find('.cmds-textarea-help-text--error').length).toEqual(0);
+        expect(allConditions.querySelector('.cmds-textarea-help-text--error').textContent).toEqual('*');
+        expect(someConditions.querySelector('.cmds-textarea-help-text--error')).toBeFalsy();
     });
 
     it('should render focused', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Textarea id="focus" isFocused={true} label="Standard with focus" placeholder="Placeholder text" />
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render with a placeholder', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Textarea id="placeholder" label="Standard with placeholder" placeholder="Placeholder text" />
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     // TODO: it probably should only accept a text node to prevent errors
 
     it('should render with pre-filled text', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Textarea id="pre-filled" label="Standard with pre-filled text">
                 Hello!
             </Textarea>
         );
 
-        expect(wrapper.find('.cmds-textarea').text()).toEqual('Hello!');
+        expect(container.querySelector('.cmds-textarea').textContent).toEqual('Hello!');
     });
 
     it('should render with a placeholder and pre-filled text', () => {
-        const wrapper = shallow(
+        const {container} = render(
             <Textarea
                 id="placeholder-pre-filled"
                 label="Standard with placeholder and pre-filled text"
@@ -86,41 +87,41 @@ describe('Textarea', () => {
             </Textarea>
         );
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render with a description', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Textarea description="Type something in the textarea" id="description" label="Standard with description" />
         );
 
-        expect(wrapper.find('.cmds-form-hint').text()).toEqual('Type something in the textarea');
+        expect(container.querySelector('.cmds-form-hint').textContent).toEqual('Type something in the textarea');
     });
 
     it('should render with a hidden label', () => {
-        const wrapper = shallow(<Textarea hideLabel={true} id="hidden-label" label="Standard with hidden label" />);
+        const {container} = render(<Textarea hideLabel={true} id="hidden-label" label="Standard with hidden label" />);
 
-        expect(wrapper).toMatchSnapshot();
+        expect(container).toMatchSnapshot();
     });
 
     it('should render with an error if it is invalid', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Textarea errorMessage="Oh dear" id="error-message" isInvalid={true} label="Standard with error" />
         );
 
-        expect(wrapper.find('.cmds-textarea.is-invalid').length).toEqual(1);
+        expect(container.querySelectorAll('.cmds-textarea.is-invalid').length).toEqual(1);
 
-        expect(wrapper.find('.cmds-form-hint').text()).toEqual('Oh dear');
+        expect(container.querySelector('.cmds-form-hint').textContent).toEqual('Oh dear');
     });
 
     it('should render disabled', () => {
-        const wrapper = shallow(<Textarea disabled={true} id="disabled" label="Standard disabled textarea" />);
+        const {container} = render(<Textarea disabled={true} id="disabled" label="Standard disabled textarea" />);
 
-        expect(wrapper.find('textarea[disabled]').length).toEqual(1);
+        expect(container.querySelectorAll('textarea[disabled]').length).toEqual(1);
     });
 
     it('should render the counter', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Textarea
                 id="textarea-standard"
                 label="Eat food"
@@ -130,6 +131,6 @@ describe('Textarea', () => {
 Pork chicken boudin, pancetta swine pastrami doner pork belly salami ground round flank. Filet mignon bresaola brisket, cow drumstick strip steak jerky.`}</Textarea>
         );
 
-        expect(wrapper.find('.cmds-textarea__counter').length).toEqual(1);
+        expect(container.querySelectorAll('.cmds-textarea__counter').length).toEqual(1);
     });
 });
