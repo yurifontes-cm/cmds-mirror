@@ -19,6 +19,7 @@
     "license": "ISC",
     "dependencies": {
         "@babel/parser": "7.2.3",
+        "@babel/plugin-proposal-class-properties": "^7.8.3",
         "@babel/types": "7.2.2",
         "@cm-utils/pluralize": "^1.2.0",
         "@cm-utils/polyfills": "^3.4.3",
