@@ -25,6 +25,11 @@
     "tagreset": "node ./build/tagreset.js --tagversion"
   },
   "dependencies": {
+    "@babel/plugin-proposal-class-properties": "^7.8.3",
+    "@babel/plugin-proposal-object-rest-spread": "^7.9.6",
+    "@babel/preset-env": "^7.9.6",
+    "@babel/preset-react": "^7.9.4",
+    "@babel/preset-typescript": "^7.9.0",
     "@cm-utils/dom-click-outside": "^2.2.0",
     "@cm-utils/hex-to-rgb": "^3.2.0",
     "@cm-utils/is-color-dark": "^3.2.0",
@@ -101,6 +106,7 @@
     "eslint-plugin-react-hooks": "^2.4.0",
     "esm": "^3.2.25",
     "husky": "^4.2.3",
+    "identity-obj-proxy": "^3.0.0",
     "jest": "25.1.0",
     "jest-fetch-mock": "3.0.2",
     "jsdom": "^16.2.2",
@@ -126,10 +132,8 @@
     "typescript": "^3.8.2"
   },
   "devDependencies": {
-    "@cm-tools/build-scripts": "^8.0.0",
     "@cm-tools/package-audit": "^1.0.0",
     "@cm-tools/scaffold": "^1.1.0",
-    "@cm-tools/test-scripts": "^3.1.0",
     "@cmds/spinner": "^5.0.1",
     "@cmds/tooltip": "^4.1.1",
     "@types/classnames": "^2.2.7",
@@ -155,6 +159,7 @@
     "handlebars": "^4.7.3",
     "html-webpack-plugin": "^3.2.0",
     "inquirer": "^7.0.4",
+    "jest-teamcity-reporter": "^0.9.0",
     "lerna": "^2.8.0",
     "lint-staged": "^10.0.7",
     "mini-css-extract-plugin": "^0.5.0",
@@ -243,14 +248,7 @@
     "moduleNameMapper": {
       "^.+\\.(css|less|scss)$": "identity-obj-proxy"
     },
-    "setupFiles": [
-      "./test/testSetup.js",
-      "./test/raf.js"
-    ],
-    "testResultsProcessor": "jest-teamcity-reporter",
-    "snapshotSerializers": [
-      "enzyme-to-json/serializer"
-    ]
+    "testResultsProcessor": "jest-teamcity-reporter"
   },
   "husky": {
     "hooks": {

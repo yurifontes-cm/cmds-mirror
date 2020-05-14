@@ -14,8 +14,8 @@ describe('FormLabel', () => {
     });
 
     it('should render legend', () => {
-        const wrapper = render(<FormLabel type="multi">This is label</FormLabel>);
+        const {container} = render(<FormLabel type="multi">This is label</FormLabel>);
 
-        expect(wrapper.find('legend')).toBeTruthy();
+        expect(container.querySelector('legend')).toBeTruthy();
     });
 });
