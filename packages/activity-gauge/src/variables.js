@@ -43,7 +43,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-activity-gauge-percentage-value-font-size',
-		'value': '$cmds-g-font-size-large + 2',
+		'value': '$cmds-g-font-size-large',
 		category: categories.type,
 		displayProperty: 'font-size',
 	},
@@ -62,7 +62,7 @@ const variables = [
 	},
 	{
 		'id': '$cmds-activity-gauge-tooltip-text-size',
-		'value': '$cmds-g-font-size-large + 2',
+		'value': '$cmds-g-font-size-large',
 		category: categories.type,
 		displayProperty: 'font-size',
 	},

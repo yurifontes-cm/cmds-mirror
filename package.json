@@ -97,6 +97,7 @@
     "autoprefixer": "^9.7.6",
     "classnames": "^2.2.6",
     "core-js": "^3.4.7",
+    "css-hot-loader": "^1.4.4",
     "csso-webpack-plugin": "^2.0.0-beta.1",
     "date-fns": "^2.9.0",
     "es7-object-polyfill": "^1.0.1",
