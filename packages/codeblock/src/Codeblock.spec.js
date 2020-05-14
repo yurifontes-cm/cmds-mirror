@@ -1,4 +1,4 @@
-import {mount, shallow} from 'enzyme';
+import {render, fireEvent} from '@testing-library/react';
 import React from 'react';
 import { Codeblock } from './Codeblock';
 
@@ -43,57 +43,57 @@ describe('Codeblock', () => {
     export {Previews};`
 
     it('should render with the correct qa hooks', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Codeblock id="default-example">
                 {exampleDefault}
             </Codeblock>
         );
 
-        expect(wrapper.find('.qa-codeblock').length).toEqual(1);
-        expect(wrapper.find('.qa-codeblock-default-example').length).toEqual(1);
-        expect(wrapper.find('.qa-codeblock-button').length).toEqual(1);
-        expect(wrapper.find('.qa-codeblock-button-default-example').length).toEqual(1);
+        expect(container.querySelector('.qa-codeblock')).toBeTruthy();
+        expect(container.querySelector('.qa-codeblock-default-example')).toBeTruthy();
+        expect(container.querySelector('.qa-codeblock-button')).toBeTruthy();
+        expect(container.querySelector('.qa-codeblock-button-default-example')).toBeTruthy();
 
     });
 
     it('should render correct element for language', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Codeblock id="default-example">
                 {exampleDefault}
             </Codeblock>
         );
 
-        expect(wrapper.find('code').length).toEqual(1);
+        expect(container.querySelector('code')).toBeTruthy();
     });
 
     it('should render correct element for no language', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Codeblock id="none-example" language="none">
                 hey hey!
             </Codeblock>
         );
 
-        expect(wrapper.find('span').length).toEqual(1);
+        expect(container.querySelector('span')).toBeTruthy();
     });
 
     it('should render suffix text', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Codeblock id="suffix-example" language="none" suffixText="@campaignmonitor.com">
                 hey hey!
             </Codeblock>
         );
 
-        expect(wrapper.find('.cmds-codeblock__suffix-text').length).toEqual(1);
+        expect(container.querySelector('.cmds-codeblock__suffix-text')).toBeTruthy();
     });
 
     it('should not render suffix text if language is not none', () => {
-        const wrapper = mount(
+        const {container} = render(
             <Codeblock id="suffix-example" suffixText="@campaignmonitor.com">
                 hey hey!
             </Codeblock>
         );
 
-        expect(wrapper.find('.cmds-codeblock__suffix-text').length).toEqual(0);
+        expect(container.querySelector('.cmds-codeblock__suffix-text')).toBeFalsy();
     });
 
 });
