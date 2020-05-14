@@ -13,7 +13,6 @@ const postcssVars = require('postcss-advanced-variables');
 const postcssRgba = require('postcss-hexrgba');
 const chalk = require('chalk');
 
-
 module.exports = function(env = 'dev') {
     const {ifProd} = getIfUtils(env);
 
@@ -114,7 +113,7 @@ module.exports = function(env = 'dev') {
             new HtmlWebpackPlugin({
                 collapseBooleanAttributes: true,
                 filename: 'index.html',
-                title: 'CMDS Website',=
+                title: 'CMDS Website',
                 inject: true,
                 collapseInlineTagWhitespace: true,
                 collapseWhitespace: true,
