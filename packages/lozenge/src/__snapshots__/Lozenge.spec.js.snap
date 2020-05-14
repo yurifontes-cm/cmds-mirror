@@ -1,9 +1,11 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Lozenge should render 1`] = `
-<span
-  className="cmds-lozenge cmds-lozenge--light cmds-lozenge--uppercase"
->
-  Developer
-</span>
+<div>
+  <span
+    class="cmds-lozenge cmds-lozenge--light cmds-lozenge--uppercase"
+  >
+    Developer
+  </span>
+</div>
 `;
