@@ -15,6 +15,10 @@ interface Props {
      */
     description?: React.ReactNode;
     /**
+     * Allows you to add an action alongside the descriptive text, to the right of the Input.
+     */
+    descriptionAction?: React.ReactNode;
+    /**
      * Signals that the component is disabled.
      */
     disabled?: boolean;
@@ -97,6 +101,7 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
     static propTypes = {
         connectRight: PropTypes.node,
         description: PropTypes.node,
+        descriptionAction: PropTypes.node,
         disabled: PropTypes.bool,
         errorBlock: PropTypes.bool,
         errorMessage: PropTypes.string,
@@ -130,6 +135,7 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
         const {
             connectRight,
             description,
+            descriptionAction,
             disabled,
             errorBlock,
             errorMessage,
@@ -208,11 +214,18 @@ class InputRaw extends PureComponent<Props & React.HTMLProps<HTMLInputElement>, 
                             )}
                         </div>
 
-                        <div className="cmds-input__hints">
+                        <div className="cmds-input__below">
                             <div>{Boolean(description || isInvalid) && formHint}</div>
-                            {isCounterVisible && (
-                                <div className="cmds-input__counter">
-                                    {this.props.value ? this.props.value.length : 0} / {maxLength}
+                            {(descriptionAction || isCounterVisible) && (
+                                <div className="cmds-input__below-actions">
+                                    {descriptionAction && (
+                                        <div>{descriptionAction}</div>
+                                    )}
+                                    {isCounterVisible && (
+                                        <div className="cmds-input__counter">
+                                            {this.props.value ? this.props.value.length : 0} / {maxLength}
+                                        </div>
+                                    )}
                                 </div>
                             )}
                         </div>
