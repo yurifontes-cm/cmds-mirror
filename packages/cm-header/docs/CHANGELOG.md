@@ -1,3 +1,7 @@
+
+### 7.5.0 (15 May 2020)
+* Add: Feature to manage z-index dynamically internally in the Cm-Header. This will now elevate the cm-header to z-index 10 while any menu is open, and 2 when it is not.
+
 ### 7.4.6 (31 Mar 2020)
 * Fix: Recent Safari issue with a client unable to view Insights, we made the header data provider trigger that the navigation had loaded if it ran into a problem inside of the IndexedDb promise.
 
