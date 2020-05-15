@@ -46,16 +46,16 @@
   "private": false,
   "license": "ISC",
   "dependencies": {
-    "@cm-utils/react-preview-app": "^3.3.11",
     "@cmds/button": "^10.0.0",
-    "@cmds/css-internal": "^5.2.16",
     "@cmds/divider": "^3.1.2",
     "@cmds/icon": "^8.1.4",
     "es7-object-polyfill": "^1.0.1",
     "react-hotkeys": "^2.0.0"
   },
   "devDependencies": {
-    "cross-env": "^7.0.2"
+    "cross-env": "^7.0.2",
+    "@cmds/css-internal": "^5.2.16",
+    "@cm-utils/react-preview-app": "^3.3.11"
   },
   "peerDependencies": {
     "@cmds/button": "^10.0.0",
